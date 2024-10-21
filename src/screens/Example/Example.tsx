@@ -100,7 +100,7 @@ function Example() {
                 <IconByVariant path={'send'} stroke={colors.purple500} />
               </TouchableOpacity>
             </Skeleton>
-
+            <TouchableOpacity></TouchableOpacity>
             <TouchableOpacity
               onPress={onChangeTheme}
               style={[components.buttonCircle, gutters.marginBottom_16]}

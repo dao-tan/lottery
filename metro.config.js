@@ -1,23 +1,16 @@
-const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
+const { getDefaultConfig } = require('expo/metro-config');
+const path = require("path");
+const { withNativeWind } = require("nativewind/metro");
 
-const defaultConfig = getDefaultConfig(__dirname);
-const { assetExts, sourceExts } = defaultConfig.resolver;
+const projectRoot = __dirname;
+const config = getDefaultConfig(projectRoot, {
+  isCSSEnabled: true,
+});
 
-/**
- * Metro configuration
- * https://reactnative.dev/docs/metro
- *
- * @type {import('metro-config').MetroConfig}
- */
-const config = {
-  transformer: {
-    babelTransformerPath: require.resolve('react-native-svg-transformer'),
-    unstable_allowRequireContext: true,
-  },
-  resolver: {
-    sourceExts: [...sourceExts, 'svg'],
-    assetExts: assetExts.filter((ext) => ext !== 'svg'),
-  },
-};
+// 1. Watch all files within the monorepo
+// 2. Let Metro know where to resolve packages and in what order
+config.resolver.nodeModulesPaths = [path.resolve(projectRoot, "node_modules")];
 
-module.exports = mergeConfig(defaultConfig, config);
+// module.exports = config;
+
+module.exports = withNativeWind(config, { input: "./global.css" ,inlineRem: 16, });
