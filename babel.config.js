@@ -1,18 +1,25 @@
-/** @type {import('ts-jest').JestConfigWithTsJest} */
-module.exports = {
-  presets: ['module:@react-native/babel-preset'],
-  plugins: [
-    [
-      'module-resolver',
-      {
-        root: ['./src'],
-        extensions: ['.js', '.json'],
-        alias: {
-          '@': './src',
-        },
-      },
+const imageBabel = require("@unitools/babel-plugin-universal-image");
+const path = require("path");
+
+module.exports = function (api) {
+  api.cache(true);
+  return {
+    presets: [
+      ["babel-preset-expo", { jsxImportSource: "nativewind" }],
+      "nativewind/babel",
     ],
-    'inline-dotenv',
-    'react-native-reanimated/plugin', // needs to be last
-  ],
+    plugins: [
+      [
+        "module-resolver",
+        {
+          alias: {
+            "@unitools/image": "@unitools/image-expo",
+            "@unitools/router": "@unitools/router-expo",
+            "@unitools/link": "@unitools/link-expo",
+          },
+        },
+      ],
+      "react-native-reanimated/plugin",
+    ],
+  };
 };

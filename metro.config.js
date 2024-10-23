@@ -1,4 +1,4 @@
-const { getDefaultConfig } = require('expo/metro-config');
+const { getDefaultConfig } = require("expo/metro-config");
 const path = require("path");
 const { withNativeWind } = require("nativewind/metro");
 
@@ -13,4 +13,4 @@ config.resolver.nodeModulesPaths = [path.resolve(projectRoot, "node_modules")];
 
 // module.exports = config;
 
-module.exports = withNativeWind(config, { input: "./global.css" ,inlineRem: 16, });
+module.exports = withNativeWind(config, { input: "./global.css" });

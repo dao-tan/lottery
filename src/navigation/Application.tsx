@@ -1,25 +1,23 @@
-import type { RootStackParamList } from '@/navigation/types';
-
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, useTheme } from "@react-navigation/native";
+import { RootStackParamList } from "./types";
+import { Paths } from "./paths";
 import { createStackNavigator } from '@react-navigation/stack';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SignIn } from "../../screens/auth/signin";
+import HomeStayPage from "../../screens/home/HomestayPage";
 
-import { useTheme } from '@/theme';
-import { Paths } from '@/navigation/paths';
 
-import { Example, Startup } from '@/screens';
 
 const Stack = createStackNavigator<RootStackParamList>();
 
 function ApplicationNavigator() {
-  const { variant, navigationTheme } = useTheme();
 
   return (
     <SafeAreaProvider>
-      <NavigationContainer theme={navigationTheme}>
-        <Stack.Navigator key={variant} screenOptions={{ headerShown: false }}>
-          <Stack.Screen component={Startup} name={Paths.Startup} />
-          <Stack.Screen component={Example} name={Paths.Example} />
+      <NavigationContainer independent={true}>
+        <Stack.Navigator  screenOptions={{ headerShown: false }}>
+        <Stack.Screen component={SignIn} name={Paths.SignIn} />
+        <Stack.Screen component={HomeStayPage} name={Paths.Home} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
