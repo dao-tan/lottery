@@ -1,5 +1,5 @@
 import { setItem } from "../../../common/local_storage";
-import { instance ,apiClient} from "../../../services/instance"; // Adjust this line if you're using axios instead
+import {apiClient} from "../../../services/instance"; // Adjust this line if you're using axios instead
 const prefixUrl = `${process.env.API_URL ? process.env.API_URL : ''}`;
 
 export const AuthService = {
@@ -10,6 +10,8 @@ export const AuthService = {
         userName: userName,
         password: password
       });
+      console.log(response);
+
       let token = response.data['data']['accessToken'];
       let userId = response.data['data']['user']['id'];
 

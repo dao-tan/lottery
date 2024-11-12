@@ -1,9 +1,9 @@
 import type { StackScreenProps } from '@react-navigation/stack';
-import type { Paths } from '@/navigation/paths';
+import { Paths } from './paths';
 
 export type RootStackParamList = {
-  [Paths.Startup]: undefined;
-  [Paths.Example]: undefined;
+  [Paths.SignIn]: undefined;
+  [Paths.Home]: undefined;
 };
 
 export type RootScreenProps<

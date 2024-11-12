@@ -1,2 +1,3 @@
-import { Dashboard } from "@/screens/dashboard/dashboard-layout";
+import { Dashboard } from "../../src/screens/dashboard/dashboard-layout";
+
 export default Dashboard;

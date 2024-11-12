@@ -1,10 +1,11 @@
 
-import { instance } from '../../../services/instance';
-import { userSchema } from './schema';
-
+import { apiClient } from '../../../services/instance';
+import { UserRes } from './types';
+import {Response} from '../../response.types'
 export const UserServices = {
-  fetchOne: async (id: number) => {
-    const response = await instance.get(`users/${id}`).json();
-    return userSchema.parse(response);
+  fetchOne: async (): Promise<UserRes> => {
+    const response = await apiClient.get<Response<UserRes>>(`/api/auth/GetCurrentUser`);
+    console.log(response.data.data);
+    return response.data.data; // Return full user data here
   },
 };

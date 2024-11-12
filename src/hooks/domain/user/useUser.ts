@@ -1,18 +1,17 @@
-import type { User } from './schema';
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { UserServices } from './userService';
+import { UserRes } from './types';
 
 const enum UserQueryKey {
   fetchOne = 'fetchOneUser',
 }
 
-const useFetchOneQuery = (currentId: User['id']) =>
-  useQuery({
-    queryKey: [UserQueryKey.fetchOne, currentId],
-    queryFn: () => UserServices.fetchOne(currentId),
-    enabled: currentId >= 0,
+const useFetchOneQuery = () =>
+  useQuery<UserRes, Error>({
+    queryKey: [UserQueryKey.fetchOne, ],
+    queryFn: () => UserServices.fetchOne(),
   });
 
 export const useUser = () => {
