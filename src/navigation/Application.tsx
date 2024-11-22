@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RootStackParamList } from './types';
 import React from 'react';
 import { Paths } from './paths';
-import { SignIn } from '../screens/auth/signin';
+import { SignIn } from '../screens/auth/signin/sign-in';
 import HomeStayPage from '../screens/home/HomestayPage';
 
 const Stack = createStackNavigator<RootStackParamList>();

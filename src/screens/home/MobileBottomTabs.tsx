@@ -35,7 +35,7 @@ const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
               <VStack className="items-center">
                 <Icon
                   as={tab.icon}
-                  size={20}
+                  size='md'
                   className={`${
                     activeTab === tab.label
                       ? "text-typography-900"

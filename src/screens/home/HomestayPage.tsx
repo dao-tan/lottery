@@ -14,6 +14,7 @@ import MobileProfilePage from "./MobileProfilePage";
 import Explorepage from "./ExplorePage";
 import React from "react";
 
+
 const bottomTabs = [
   {
     icon: Home,
@@ -37,8 +38,9 @@ const bottomTabs = [
     label: "Profile",
   },
 ];
-
 const HomeStayPage = () => {
+  const [activeTab, setActiveTab] = React.useState("Home");
+
   useEffect(() => {
     if (Platform.OS === "web") {
       document.body.style.overflow = "hidden";
@@ -46,47 +48,28 @@ const HomeStayPage = () => {
     }
   }, []);
 
-  const [activeTab, setActiveTab] = React.useState("Home");
   return (
-    <>
+    <Box className="flex-1">
+      <StatusBar />
       <Box className="flex-1">
-        {/* <StatusBar />
-        <Box className="flex-1">
-          {activeTab === "Home" && <Explorepage setActiveTab={setActiveTab} />}
-          {activeTab === "Filter" && <Test1 />}
-          {activeTab === "Listing" && <Test2 />}
-            {activeTab === "Profile" && <MobileProfilePage />}
-        </Box> */}
-         <StatusBar />
-
-<Box className="flex-1">
-  <MobileProfilePage isActive={activeTab === "Profile"} />
-
-  <Explorepage setActiveTab={setActiveTab} activeTab={activeTab} />
-
-  <MobileModeChangeButton />
-</Box>
-        <Box className="h-[72px] items-center w-full flex md:hidden border-t border-outline-50">
-          <MobileBottomTabs
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-            bottomTabs={bottomTabs}
-          />
-        </Box>
+        {activeTab === "Home" && <Test />}
+        {activeTab === "Profile" && <MobileProfilePage isActive />}
+        {activeTab === "Explore" && (
+          <Test  />
+        )}
+        <MobileModeChangeButton />
       </Box>
-    </>
+      <Box className="h-[72px] items-center w-full flex md:hidden border-t border-outline-50">
+        <MobileBottomTabs
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          bottomTabs={bottomTabs}
+        />
+      </Box>
+    </Box>
   );
 };
-const Test1 =() => {
-return <></>
-};const Test2 =() => {
-  return <></>
-  };
-  const Test3 =() => {
-    return <>
-         <Box className="flex-1">
-         <Text className="mb-6">Are you sure, you want to logout?</Text>
-         </Box>
-      </>
-    };
+const Test = () => {
+  return <Text>jahjahjks</Text>
+}
 export default HomeStayPage;

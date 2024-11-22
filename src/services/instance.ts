@@ -1,11 +1,10 @@
-import ky from 'ky';
 import axios from 'axios';
 import { getItem } from '../common/local_storage';
 
 const prefixUrl = `${process.env.API_URL ? process.env.API_URL : ''}`;
 
 export const apiClient = axios.create({
-  baseURL:   'https://realtimepatrol.vn',
+  baseURL:   'https://testing.v2.kqxoso.online',
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
