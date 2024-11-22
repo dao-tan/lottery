@@ -34,7 +34,6 @@ import { RootStackParamList } from "../../../navigation/types";
 import React from "react";
 import { Paths } from "../../../navigation/paths";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import { useTranslation } from "react-i18next";
 import { Box, ScrollView } from "../../../components/ui";
 import { setItem } from "../../../common/local_storage";
 import { useI18n } from "../../../hooks";
