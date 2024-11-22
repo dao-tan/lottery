@@ -15,6 +15,7 @@ import {
   AvatarImage,
   LinkText,
   ScrollView,
+  Box,
 } from "../../components/ui";
 import {
   Blinds,
@@ -27,22 +28,25 @@ import {
 } from "lucide-react-native";
 import LogoutAlertDialog from "./LogoutAlertDialog";
 import { useUser } from "../../hooks/domain/user/useUser";
-import { UserRes } from "../../hooks/domain/user/types";
+import { UserDetailRes } from "../../hooks/domain/user/types";
+import { API_URL } from "../../services/instance";
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "../../navigation/types";
+import { Paths } from "../../navigation/paths";
 
 const MobileProfilePage = ({ isActive }: any) => {
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
     React.useState(false);
-    const { useFetchOneQuery } = useUser();
+  const { useFetchOneQuery } = useUser();
 
-    const { data: userRes, error, isLoading } = useFetchOneQuery();
+  const { data: userRes, error, isLoading } = useFetchOneQuery();
 
   return (
     <ScrollView style={{ display: isActive ? "flex" : "none" }}>
       <VStack className="px-5 py-4 flex-1" space="lg">
-        <Heading className="mb-1">PROFILE</Heading>
-        <ProfileCard user={userRes} />
-        <Divider className="my-2" />
-        <PersonalInfoSection />
+        <Heading className="mb-1">Profile</Heading>
+        {userRes != null ? <ProfileCard userDetailRes={userRes?.user} /> : null}
         <Divider className="my-2" />
         <HostingSection />
         <Divider className="my-2" />
@@ -61,55 +65,35 @@ const MobileProfilePage = ({ isActive }: any) => {
   );
 };
 
-const ProfileCard = ({ user }: { user: UserRes | undefined }) => {
-  if (!user) return null;
-console.log('saa' +user.fullName);
-
+const ProfileCard = ({ userDetailRes }: { userDetailRes: UserDetailRes }) => {
+  console.log('saa' + userDetailRes?.fullName);
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+  const navigationToProfileDetail = () => {
+    navigation.navigate(Paths.ProfileDetailScreen, { userDetailRes })
+  }
   return (
-    <HStack className="justify-between items-center">
-      <HStack space="md">
-        <Avatar className="bg-primary-500" source={{ uri: user.avatarUrl }}>
-          <Text>{user.fullName}</Text>
-        </Avatar>
-        <VStack>
-          <Text>{user.fullName}</Text>
-          <Text>Email: {user.email}</Text>
-        </VStack>
+    <Pressable onPress={navigationToProfileDetail}>
+      <HStack className="justify-between items-center" >
+        <HStack space="md">
+
+          <Avatar size="md" >
+            <AvatarFallbackText>Jane Doe</AvatarFallbackText>
+            <AvatarImage
+              source={{
+                uri: API_URL! + userDetailRes?.imageUrl,
+              }}
+            />
+          </Avatar>
+
+          <VStack>
+            <Text>{userDetailRes?.fullName}</Text>
+            <Text>Email: {userDetailRes?.email}</Text>
+          </VStack>
+        </HStack>
       </HStack>
-    </HStack>
+    </Pressable>
   );
 };
-// const ProfileCard = () => {
-//   return (
-//     <HStack className="justify-between items-center">
-//       <HStack space="md">
-//         <Avatar className="bg-primary-500">
-//           <AvatarFallbackText>Henry Stan</AvatarFallbackText>
-//           <AvatarImage
-//             source={{
-//               uri: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHw%3D&auto=format&fit=crop&w=800&q=60",
-//             }}
-//           />
-//         </Avatar>
-//         <VStack>
-//           <Text>Henry Stan</Text>
-//           <Link>
-//             <LinkText
-//               size="sm"
-//               className="text-typography-500 no-underline hover:text-typography-500 active:text-typography-500"
-//             >
-//               Show Profile
-//             </LinkText>
-//           </Link>
-//         </VStack>
-//       </HStack>
-//       <Pressable>
-//         <Icon as={ChevronRight} />
-//       </Pressable>
-//     </HStack>
-//   );
-// };
-
 const PersonalInfoSection = () => {
   return (
     <VStack space="lg">

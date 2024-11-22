@@ -62,7 +62,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
         resolver: zodResolver(loginOTPSchema),
     });
     const { toggleLanguage } = useI18n();
-    const { useGetEmailUserQuery, useLoginOtpMutation, useSendOtpUserMutation } = useAuth();
+    const { useGetEmailUserQuery, useLoginOtpMutation, useSendOtpUserMutation, } = useAuth();
     const { data: emailData, refetch: refetchEmail } = useGetEmailUserQuery(phoneNumber);
     const loginOtpMutation = useLoginOtpMutation();
     const { mutateAsync: mutateLoginOtpAsync } = useLoginOtpMutation();
@@ -72,6 +72,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
     const toast = useToast();
     const handleLoginOtp = async () => {
         console.log(otp);
+        console.log(phoneNumber);
 
         if (!otp || !phoneNumber) return;
         const req = {
@@ -89,6 +90,8 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
             navigation.navigate(Paths.Home);
             setLoading(false);
         } catch (e) {
+            console.log(e);
+            
             setLoading(false);
         }
         // loginOtpMutation.mutate(

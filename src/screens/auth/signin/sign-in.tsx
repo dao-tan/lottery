@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useToast } from "@/src/components/ui/toast";
 import { HStack } from "@/src/components/ui/hstack";
 import { VStack } from "@/src/components/ui/vstack";
@@ -35,6 +35,7 @@ import { RootStackParamList } from "../../../navigation/types";
 import React from "react";
 import { Paths } from "../../../navigation/paths";
 import { useAuth } from "../../../hooks/domain/authenticate/use_auth";
+import { getItem } from "../../../common/local_storage";
 
 
 const USERS = [
@@ -265,7 +266,19 @@ function LoginWithOTP() {
   } = useForm<LoginOTPSchemaType>({
     resolver: zodResolver(loginOTPSchema),
   });
+  useEffect(() => {
+    const getToken = async () => {
+      const token = await getItem('tokenUser');
+      if (token) {
+        console.log(token);
+        
+        navigation.navigate(Paths.Home);
+      }
+    }
 
+
+    getToken();
+  }, [navigation]);
   const onSubmit = async () => {
     if (!phoneNumber || !(phoneNumber.trim.length < 10)) {
       return;

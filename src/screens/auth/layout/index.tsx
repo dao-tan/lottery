@@ -22,14 +22,14 @@ export const AuthLayout = (props: AuthLayoutProps) => {
             space="md"
           >
             <Image
-              height="100%"
-              width="100%"
+              // height="100%"
+              // width="100%"
               source={require("@/assets/auth/radialGradient.png")}
               className="object-cover h-full w-full"
               alt="Radial Gradient"
             />
           </VStack>
-          <VStack className="md:items-center md:justify-center flex-1 w-full  p-9 md:gap-10 gap-16 md:m-auto md:w-1/2 h-full">
+          <VStack className="md:items-center md:justify-center flex-1 w-full  p-5 md:gap-10 gap-16 md:m-auto md:w-1/2 h-full">
             {props.children}
           </VStack>
         </HStack>

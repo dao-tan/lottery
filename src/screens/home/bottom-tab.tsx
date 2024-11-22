@@ -1,4 +1,4 @@
-import  { useEffect } from "react";
+import { useEffect } from "react";
 import { StatusBar, Platform } from "react-native";
 import {
   Plus,
@@ -10,9 +10,10 @@ import {
 import { Box, Text } from "../../components/ui";
 import MobileBottomTabs from "./MobileBottomTabs";
 import MobileModeChangeButton from "./MobileModeChangeButton";
-import MobileProfilePage from "./MobileProfilePage";
+import MobileProfilePage from "./profile-screen";
 import Explorepage from "./ExplorePage";
 import React from "react";
+import HomeScreen from "./home-screen";
 
 
 const bottomTabs = [
@@ -38,7 +39,7 @@ const bottomTabs = [
     label: "Profile",
   },
 ];
-const HomeStayPage = () => {
+const BottomTab = () => {
   const [activeTab, setActiveTab] = React.useState("Home");
 
   useEffect(() => {
@@ -52,10 +53,10 @@ const HomeStayPage = () => {
     <Box className="flex-1">
       <StatusBar />
       <Box className="flex-1">
-        {activeTab === "Home" && <Test />}
+        {activeTab === "Home" && <HomeScreen />}
         {activeTab === "Profile" && <MobileProfilePage isActive />}
         {activeTab === "Explore" && (
-          <Test  />
+          <HomeScreen />
         )}
         <MobileModeChangeButton />
       </Box>
@@ -69,7 +70,4 @@ const HomeStayPage = () => {
     </Box>
   );
 };
-const Test = () => {
-  return <Text>jahjahjks</Text>
-}
-export default HomeStayPage;
+export default BottomTab;

@@ -1,4 +1,11 @@
 export interface UserRes {
+    isAuthenticated: boolean;
+    user:            UserDetailRes;
+}
+
+
+
+export interface UserDetailRes {
   id: string;
   passwordHash: string;
   fullName: string;

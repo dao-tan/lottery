@@ -21,7 +21,9 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Routes from "../src/navigation/Application";
 import ApplicationNavigator from "../src/navigation/Application";
 import { SignIn } from "../src/screens/auth/signin/sign-in";
-import HomeStayPage from "../src/screens/home/HomestayPage";
+import OtpScreen from "../src/screens/auth/signin/otp-screen";
+import BottomTab from "../src/screens/home/bottom-tab";
+import ProfileDetailScreen from "../src/screens/home/profile-detail-screen";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -53,7 +55,14 @@ export default function App() {
     const toggleColorMode = async () => {
         setColorMode((prev) => (prev === "light" ? "dark" : "light"));
     };
-
+    const MyTheme = {
+        ...DefaultTheme,
+        colors: {
+            ...DefaultTheme.colors,
+            background: '#FFFFFF',
+            primary: '#FFFFFF',
+        },
+    };
     return (
         <QueryClientProvider client={queryClient}>
             <ThemeContext.Provider value={{ colorMode, toggleColorMode }}>
@@ -64,11 +73,13 @@ export default function App() {
                             backgroundColor: colorMode === "light" ? "#FFFFFF" : "#171717",
                         }}
                     >
-                        <NavigationContainer
-                        >
+                        <NavigationContainer theme={MyTheme} independent={true}>
                             <Stack.Navigator screenOptions={{ headerShown: false }}>
                                 <Stack.Screen component={SignIn} name={Paths.SignIn} />
-                                <Stack.Screen component={HomeStayPage} name={Paths.Home} />
+                                <Stack.Screen component={BottomTab} name={Paths.Home} />
+                                <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />
+                                <Stack.Screen component={ProfileDetailScreen} name={Paths.ProfileDetailScreen} />
+
                             </Stack.Navigator>
                         </NavigationContainer>
                     </SafeAreaView>

@@ -5,7 +5,7 @@ import { RootStackParamList } from './types';
 import React from 'react';
 import { Paths } from './paths';
 import { SignIn } from '../screens/auth/signin/sign-in';
-import HomeStayPage from '../screens/home/HomestayPage';
+import BottomTab from '../screens/home/bottom-tab';
 
 const Stack = createStackNavigator<RootStackParamList>();
 
@@ -17,10 +17,10 @@ function ApplicationNavigator() {
 
   return (
     <SafeAreaProvider>
-      <NavigationContainer independent={true} initialState={initialState}>
+      <NavigationContainer independent={true}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen component={SignIn} name={Paths.SignIn} />
-          <Stack.Screen component={HomeStayPage} name={Paths.Home} />
+          <Stack.Screen component={BottomTab} name={Paths.Home} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

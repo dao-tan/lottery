@@ -53,6 +53,7 @@ export const useAuth = () => {
     useCheckPhoneQuery,
     useLoginMutation,
     useGetEmailUserQuery,
-useSendOtpUserMutation,    useLoginOtpMutation
+    useSendOtpUserMutation,
+    useLoginOtpMutation
   };
 };

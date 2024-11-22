@@ -1,10 +1,10 @@
 import axios from 'axios';
 import { getItem } from '../common/local_storage';
 
-const prefixUrl = `${process.env.API_URL ? process.env.API_URL : ''}`;
+export const  API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 export const apiClient = axios.create({
-  baseURL:   'https://testing.v2.kqxoso.online',
+  baseURL:   API_URL,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',

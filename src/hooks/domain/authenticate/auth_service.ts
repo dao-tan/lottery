@@ -49,13 +49,10 @@ async  loginOtp(req: { phoneNumber: string; otp: string }): Promise<{
   refreshToken: string;
   isTfaEnabled: boolean;
 }> {
-    // Make the API call
+  // Make the API call
+  console.log(req);
     const res = (await apiClient.post<Response<any>>(`/api/login-otp/login`, req)).data;
-
-    // Extract necessary fields from the response
     const { accessToken, refreshToken, isTfaEnabled } = res.data;
-
-    // Return the required data
     return {
       accessToken,
       refreshToken,
