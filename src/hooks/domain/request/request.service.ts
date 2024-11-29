@@ -21,6 +21,7 @@ export const RequestService = {
     },
 
   async  invokeAction(requestId: string, requestActionId: string, req: RequestButtonReq) {
+console.log(requestId, requestActionId, req);
 
         return (await apiClient.post<Response<null>>(`/api/requests/${requestId}/actions/${requestActionId}`, req)).data.data
     },

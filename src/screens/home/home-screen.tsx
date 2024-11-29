@@ -109,7 +109,7 @@ const HomeScreen = () => {
                     {prizeStructureRes?.map(e => {
                         return (
                             <Pressable key={e.prizeStructureId} onPress={() => handleOpenProcessPopup(e.prizeStructureId)}>
-                                <Text className={`mb-2 text-xl ${e.name ? 'line-through' : ''}`}>
+                                <Text className={`mb-2 text-xl`}>
                                     {e.name}
                                 </Text>
                             </Pressable>

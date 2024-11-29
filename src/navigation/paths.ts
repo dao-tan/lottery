@@ -3,5 +3,7 @@ export const enum Paths {
   Home = 'Home',
   OtpScreen = 'OtpScreen',
   ProfileDetailScreen = 'ProfileDetailScreen',
-  DetailPrizeStructure='DetailPrizeStructure',
+  DetailPrizeStructure = 'DetailPrizeStructure',
+  TabLog='TabLog',
+
 }

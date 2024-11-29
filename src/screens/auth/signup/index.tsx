@@ -83,7 +83,7 @@ const SignUpWithLeftBackground = () => {
         placement: "bottom right",
         render: ({ id }) => {
           return (
-            <Toast nativeID={id} variant="accent" action="success">
+            <Toast nativeID={id} variant="solid" action="success">
               <ToastTitle>Success</ToastTitle>
             </Toast>
           );
@@ -95,7 +95,7 @@ const SignUpWithLeftBackground = () => {
         placement: "bottom right",
         render: ({ id }) => {
           return (
-            <Toast nativeID={id} variant="accent" action="error">
+            <Toast nativeID={id} variant="solid" action="error">
               <ToastTitle>Passwords do not match</ToastTitle>
             </Toast>
           );

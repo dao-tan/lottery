@@ -21,7 +21,7 @@
       "codeIsSentViaPhoneNumber": "Mã được gửi qua số điện thoại",
       "orEmail": "Hoặc email",
       "didNotReceiveOTP": "Không nhận được OTP",
-      "OtpExceedsTheRequestLimit": "OTP vượt quá giới hạn yêu cầu",
+      "otpExceedsTheRequestLimit": "OTP vượt quá giới hạn yêu cầu",
       "pleaseTryAgainLater": "Vui lòng thử lại sau",
       "enterTheConfirmationCode": "Nhập mã xác nhận",
       "cancel": "Hủy",
@@ -44,7 +44,7 @@
       "status": "Trạng thái",
       "processWaiting": "Chờ duyệt",
       "processDone": "Phê duyệt",
-      "reject": "Trả duyệt"
+      "reason":"Lý do"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",
@@ -53,7 +53,13 @@
     },
     "com": {
       "returnProcess": "Trả duyệt",
-      "approveProcess": "Duyệt"
+      "approveProcess": "Duyệt",
+      "reject": "Trả duyệt",
+      "processDone": "Đã duyệt",
+      "restartProcess": "Gửi duyệt lại",
+      "rejectProcess": "Từ chối duyệt",
+      "at": "lúc",
+      "processWaiting": "Chờ duyệt"
     }
   }
 }

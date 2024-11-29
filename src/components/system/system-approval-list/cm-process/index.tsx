@@ -6,6 +6,7 @@ import { useProcess } from '../../../../hooks/domain/process/use-process';
 import { useRequest } from '../../../../hooks/domain/request/use-request';
 import { t } from 'i18next';
 import PopupApprovalLog from '../popup-approval-log';
+import SystemOtpPopup from '../popup-otp';
 
 interface CustomCmProcessProps {
     requestId: string,
@@ -24,9 +25,11 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
         useGetLogsQuery,
         useInvokeActionMutation,
         useSendOtpMutation } = useRequest();
-    const { data: currentStateId, error, isLoading, isError, isSuccess } = useGetCurrentStateOfRequestQuery({ requestId });
-    const { data: activeButtons, isSuccess: actionButtonsIsSuccess } = useGetActiveButtonQuery({ requestId });
+    const { data: currentStateId, error, isLoading, isError, isSuccess, refetch: getCurrentState } = useGetCurrentStateOfRequestQuery({ requestId });
+    const { data: activeButtons, isSuccess: actionButtonsIsSuccess, refetch: getActiveButton } = useGetActiveButtonQuery({ requestId });
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isOtpOpen, setIsOtpOpen] = useState(false);
+    const [chooseButton, setChooseButton] = useState<RequestButtonRes>();
 
     useEffect(() => {
         if (isSuccess) {
@@ -36,7 +39,7 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
         if (actionButtonsIsSuccess) {
             setButtons(activeButtons)
         }
-    }, []);
+    },);
     const getButtons = async () => {
 
     }
@@ -44,19 +47,20 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
         setIsDialogOpen(true);
     }
     const invokeAction = (btn: RequestButtonRes, description: string = '') => {
-        // this._dialog.open<SystemOtpPopup>(SystemOtpPopup, {
-        //     disableClose: false,
-        //     data: {
-        //         item: btn,
-        //     },
-        // }).afterClosed().subscribe((data: string) => {
-        //     this.getStates(this.requestId);
-        // })
-        return;
+        setChooseButton(btn);
+        setIsOtpOpen(true);
     }
     const getStates = (request: string) => {
         setStateId(request)
     }
+    const refreshState = async () => {
+        if (requestId) {
+            console.log('Refreshing state for request ID:', requestId);
+            await getCurrentState();
+            await getActiveButton();
+        }
+    };
+
     return (
         <View style={styles.container}>
             {stateId && (
@@ -77,7 +81,7 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
                             onPress={onViewLogs}
                         >
                             <MaterialIcons name="check-circle" size={24} color="#fff" />
-                            <Text style={styles.buttonText}>com.processDone</Text>
+                            <Text style={styles.buttonText}>{t('com.processDone')}</Text>
                         </TouchableOpacity>
                     )}
                 </>
@@ -118,7 +122,7 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
                                 onPress={onViewLogs}
                             >
                                 <MaterialIcons name="cancel" size={24} color="#fff" />
-                                <Text style={styles.buttonText}>com.reject</Text>
+                                <Text style={styles.buttonText}>{t('com.reject')}</Text>
                             </TouchableOpacity>
                             <TouchableOpacity
                                 style={[styles.button, styles.restartButton]}
@@ -134,7 +138,16 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
                 return null;
             })}
             <PopupApprovalLog requestId={requestId} isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} />
+            {
+                chooseButton != null ? <SystemOtpPopup item={chooseButton!} isOpen={isOtpOpen} onClose={() => setIsOtpOpen(false)} onSendOtpSuccess={async (isSuccess) => {
+                    console.log("Received Request ID:", requestId);
+                    if (isSuccess && requestId) {
 
+                        refreshState();
+                        setIsOtpOpen(false);
+                    }
+                }}  /> : null
+            }
         </View>
     );
 

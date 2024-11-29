@@ -12,12 +12,14 @@ export const PrizeStructureService = {
         return res;
   },
     async getById(id: string) {
+        console.log('CALL API');
+
         return (await apiClient.get<Response<PrizeStructureRes>>(`/api/prize-structures/${id}`)).data.data
     },
       async update(id: string, body: PrizeStructureUpdateReq) {
-        return (await apiClient.put<Response<PrizeStructureRes>>(`api/prize-structures/${id}`, body)).data.data
+        return (await apiClient.put<Response<PrizeStructureRes>>(`/api/prize-structures/${id}`, body)).data.data
     },
        async delete(id: string) {
-        return (await apiClient.delete<Response<PrizeStructureRes>>(`api/prize-structures/${id}`)).data.data
+        return (await apiClient.delete<Response<PrizeStructureRes>>(`/api/prize-structures/${id}`)).data.data
     }
 };

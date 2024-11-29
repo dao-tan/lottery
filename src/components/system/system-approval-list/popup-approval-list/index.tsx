@@ -58,7 +58,6 @@ interface CustomSystemApprovalListProps {
   confirmText?: string;
   cancelText?: string;
   onConfirm?: () => void;
-  onCancel?: () => void;
   processTypeId: string;
   processId?: string;
   isDisable?: boolean;
@@ -73,7 +72,6 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
   confirmText = 'Confirm',
   cancelText = 'Cancel',
   onConfirm,
-  onCancel,
   processTypeId,
   processId,
   isDisable,
@@ -81,8 +79,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
 }) => {
   const ref = useRef(null);
   const handleCancel = () => {
-    if (onCancel) onCancel();
-    onClose();
+    if (onClose) onClose();
   };
   const { useGetAllProcessQuery } = useProcess();
   const { data } = useGetAllProcessQuery({ isUsed: true, processTypeId: processTypeId });
@@ -107,14 +104,19 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
   const handleInitProcess = async () => {
     console.log(selectedProcessId);
     if (!selectedProcessId) return;
-    const requestId = await mutateAsync({ processId: selectedProcessId, title: descriptionProcess });
-    console.log(requestId);
-    if (onRequestIdReceived) {
-      onRequestIdReceived(requestId);
+    try {
+      const requestId = await mutateAsync({ processId: selectedProcessId, title: descriptionProcess });
+      console.log(requestId);
+      if (onRequestIdReceived) {
+        onRequestIdReceived(requestId);
+      }
+      setDescriptionProcess('');
+      setSelectedProcessId('');
+      onClose();
+    } catch (e) {
+      console.log(e);
+
     }
-    setDescriptionProcess('');
-    setSelectedProcessId(''); if (onCancel) onCancel();
-    onClose();
   }
   const handleChange = (processId: string) => {
     setSelectedProcessId(processId); // Cập nhật processId

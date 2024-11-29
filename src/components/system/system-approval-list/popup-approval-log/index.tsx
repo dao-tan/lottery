@@ -66,6 +66,9 @@ import { useNavigation } from "@react-navigation/native";
 import { useRequest } from "../../../../hooks/domain/request/use-request";
 import { ProcessLogRes } from "../../../../hooks/domain/request/type";
 import { API_URL } from "../../../../services/instance";
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import { t } from "i18next";
+
 interface CustomPopupApprovalLogProps {
     requestId: string,
     isOpen: boolean;
@@ -114,23 +117,14 @@ const PopupApprovalLog: React.FC<CustomPopupApprovalLogProps> = ({
                 <ModalBackdrop />
                 <ModalContent >
                     <ModalHeader className="gap-2 items-start">
-                        <VStack className="gap-1">
-                            <Heading size="md" className="text-typography-950">
-                                Invite your team
-                            </Heading>
-                            <Text size="sm" className="text-typography-500">
-                                You have created a new project! Invite colleagues to collaborate
-                                on this project.
-                            </Text>
-                        </VStack>
+                        <Heading size="md" className="text-typography-950">
+                            {t('lottery.approvalProcess')}
+                        </Heading>
                         <ModalCloseButton onPress={onClose}>
                             <Icon as={CloseIcon} className="stroke-background-500" />
                         </ModalCloseButton>
                     </ModalHeader>
-                    <ModalBody
-                        className="mb-0"
-                        contentContainerClassName="gap-4 space-between flex-row items-center"
-                    >
+                    <ModalBody  >
                         {logGroups == null ? null : < TabLog logGroups={logGroups ?? []} />}
                     </ModalBody>
                 </ModalContent>
@@ -151,47 +145,51 @@ const TabLog = ({ logGroups }: {
 
     return (
         <Box className="border-b border-outline-50 md:border-b-0 md:border-transparent">
-            <Box className="py-5">
                 <HStack space="lg" className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
-                    <View>
-                        {logGroups.map((tab) => (
-                            <Pressable
-                                key={tab.index}
-                                className={`my-0.5 py-1 ${activeTab === tab.index ? "border-b-[3px]" : "border-b-0"} border-outline-900 hover:border-b-[3px] ${activeTab === tab.index
-                                    ? "hover:border-outline-900"
-                                    : "hover:border-outline-200"} `}
-                                onPress={() => setActiveTab(tab.index)}
+                    {logGroups.map((tab) => (
+                        <Pressable
+                            key={tab.index}
+                            className={`my-0.5 py-1 ${activeTab === tab.index ? "border-b-[3px]" : "border-b-0"} border-outline-900 hover:border-b-[3px] ${activeTab === tab.index
+                                ? "hover:border-outline-900"
+                                : "hover:border-outline-200"} `}
+                            onPress={() => setActiveTab(tab.index)}
+                        >
+                            <Text
+                                size="xl"
+                                className={`${activeTab === tab.index
+                                    ? "text-typography-900"
+                                    : "text-typography-600"} font-medium`}
                             >
-                                <Text
-                                    size="xl"
-                                    className={`${activeTab === tab.index
-                                        ? "text-typography-900"
-                                        : "text-typography-600"} font-medium`}
-                                >
-                                    {tab.name}
-                                </Text>
-                            </Pressable>
+                                {tab.name}
+                            </Text>
+                        </Pressable>
 
-                        ))}
-                        <FlatList
-                            data={activeTabGroup.logs}
-                            keyExtractor={(item, index) => `${index}`}
-                            renderItem={({ item }) => <LogItem log={item} />}
-                        />
-
-                    </View>
+                    ))}
+                </HStack>
+                <HStack space="lg" className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
+                    <FlatList
+                        data={activeTabGroup.logs}
+                        keyExtractor={(item, index) => `${index}`}
+                        renderItem={({ item, index }) => (
+                            <LogItem
+                                log={item}
+                                isLastItem={index === activeTabGroup.logs.length - 1}
+                            />
+                        )}
+                    />
 
                 </HStack>
             </Box>
-        </Box>
     );
 };
-const LogItem = ({ log }: {
-    log: ProcessLogRes
+const LogItem = ({ log, isLastItem }: {
+    log: ProcessLogRes,
+    isLastItem: boolean
 }) => {
+    console.log(log);
+
     return (
         <View>
-            <Divider orientation="vertical" className="h-10 items-center" />
             <VStack className="relative flex flex-auto">
                 <HStack>
                     <VStack className="mr-3">
@@ -218,7 +216,7 @@ const LogItem = ({ log }: {
                             {/* WAITING State */}
                             {log.stateId === 'WAITING' && (
                                 <View >
-                                    <Text >{log.stateName}</Text>
+                                    <Text >{t(log.stateName)}</Text>
                                     <Text>{log.stepName}</Text>
                                 </View>
                             )}
@@ -227,7 +225,7 @@ const LogItem = ({ log }: {
                             {log.stateId === 'RETURNED' && (
                                 <View>
                                     <Text>
-                                        {'com.rejectProcess'} {'com.at'}{' '}
+                                        {t('com.rejectProcess')} {t('com.at')}{' '}
                                         {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
                                     </Text>
                                     {log.title && (
@@ -242,7 +240,7 @@ const LogItem = ({ log }: {
                             {log.stateId === 'DONE' && (
                                 <View>
                                     <Text>
-                                        {log.stateName} {'com.at'}{' '}
+                                        {t(log.stateName)} {t('com.at')}{' '}
                                         {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
                                     </Text>
                                     <Text>&bull;</Text>
@@ -252,57 +250,18 @@ const LogItem = ({ log }: {
 
                             {/* RESTART State */}
                             {log.stateId === 'RESTART' && (
-                                <Text >
-                                    {log.stateName} {'com.at'}{' '}
+                                <Text>
+                                    {t(log.stateName)} {t('com.at')}{' '}
                                     {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
                                 </Text>
                             )}
                         </View>
                     </VStack>
                 </HStack>
-
-            </VStack>
+                {!isLastItem && <Divider orientation="vertical" className="h-10 items-center mx-6" />}
+         </VStack>
 
         </View>
     );
 }
-const MobileTopTabs = ({ topTabs, activeTab, setActiveTab }: any) => {
-    return (
-        <HStack className="content-center absolute top-0 justify-between w-full py-3 px-6">
-            {topTabs.map((tab: any) => {
-                return (
-                    <Pressable
-                        key={tab.label}
-                        onPress={() => {
-                            setActiveTab(tab.label);
-                        }}
-                        disabled={tab.disabled}
-                        //@ts-ignore
-                        opacity={tab.disabled ? 0.5 : 1}
-                    >
-                        <VStack className="items-center">
-                            <Icon
-                                as={tab.icon}
-                                size="md"
-                                className={`${activeTab === tab.label
-                                    ? "text-typography-900"
-                                    : "text-typography-400"
-                                    }`}
-                            />
-                            <Text
-                                size="xs"
-                                className={`${activeTab === tab.label
-                                    ? "text-typography-900"
-                                    : "text-typography-400"
-                                    }`}
-                            >
-                                {tab.label}
-                            </Text>
-                        </VStack>
-                    </Pressable>
-                );
-            })}
-        </HStack>
-    );
-};
 export default PopupApprovalLog;

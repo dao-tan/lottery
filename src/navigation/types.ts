@@ -1,13 +1,15 @@
 import type { StackScreenProps } from '@react-navigation/stack';
 import { Paths } from './paths';
 import { UserDetailRes } from '../hooks/domain/user/types';
+import { ProcessLogRes } from '../hooks/domain/request/type';
 
 export type RootStackParamList = {
   [Paths.SignIn]: undefined;
   [Paths.Home]: undefined;
   [Paths.OtpScreen]: { phoneNumber: string };
   [Paths.ProfileDetailScreen]: { userDetailRes: UserDetailRes }
-  [Paths.DetailPrizeStructure]:{id:string}
+  [Paths.DetailPrizeStructure]: { id: string }
+  [Paths.TabLog]:{logs: ProcessLogRes[]}
 };
 
 export type RootScreenProps<

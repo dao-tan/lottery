@@ -13,7 +13,6 @@ const useGetCurrentUserQuery = () =>
     queryKey: [UserQueryKey.getUser],
     queryFn: UserServices.getUserCurrent,
     staleTime: 1000 * 60 * 10,
-    cacheTime: 1000 * 60 * 30,
   });
 
 const useUserEditMutation = () => {
