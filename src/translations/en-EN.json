@@ -1,0 +1,60 @@
+{
+  "boilerplate": {
+    "common_appName": {
+      "full": "React Native Boilerplate",
+      "initials": "RNB"
+    },
+    "common_error": "Oops! Something went wrong.",
+    "screen_example": {
+      "hello_user": "Hi, my name is {{name}}",
+      "title": "Welcome on The $t(common_appName.full)",
+      "description": "Description",
+      "login": "Login",
+      "loginToUse": "Log in to use the application",
+      "phoneNumber": "Phone number",
+      "phoneNumberNotRegistered": "Phone number is not registered",
+      "required": "Required",
+      "inputOtpCode": "Enter OTP code",
+      "otpCodeNotValid": "OTP code is not valid",
+      "confirm": "Confirm",
+      "resend": "Resend",
+      "codeIsSentViaPhoneNumber": "Code is sent via phone number",
+      "orEmail": "Or email",
+      "didNotReceiveOTP": "Did not receive OTP?",
+      "OtpExceedsTheRequestLimit": "OTP exceeds the request limit",
+      "pleaseTryAgainLater": "Please try again later.",
+      "enterTheConfirmationCode": "Enter the confirmation code",
+      "cancel": "Cancel",
+      "fullName": "Full name",
+      "birthday": "Birthday",
+      "email": "Email",
+      "address": "Address",
+      "save": "Save",
+      "savedSuccessfully": "Saved successfully",
+      "dataSuccessfully!": "The data has been saved to the system successfully!",
+      "close":"Close",
+      "approvalProcess":"Approval process",
+      "initRequest":"Init request",
+      "prizeStructureDetail":"Prize structure detail",
+      "prizeStructureName":"Prize structure name",
+      "applicableDate":"Applicable date",
+      "prizeName":"Prize name",
+      "prizeValue":"Prize value",
+      "faceValue":"Face value",
+      "status":"Status",
+      "processWaiting":"Process waiting",
+      "processDone":"Process done",
+      "reject":"Reject"
+
+    },
+    "error_boundary": {
+      "title": "Oops! Something went wrong.",
+      "description": "We are sorry for the inconvenience. Please try again later.",
+      "cta": "Reload the screen"
+    },
+    "com":{
+      "returnProcess":"Return process",
+      "approveProcess":"Approve process"
+    }
+  }
+}

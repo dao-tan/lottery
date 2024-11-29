@@ -23,7 +23,7 @@ const MobileHeader = ({ title }: MobileHeaderProps) => {
                 >
                     <Icon as={ChevronLeftIcon} className="text-slate-900" />
                 </Pressable>
-                <Text className="text-xl  text-slate-900">{title}</Text>
+                <Text className="text-slate-900 bold" size="xl" >{title}</Text>
             </HStack>
         </HStack>
     );

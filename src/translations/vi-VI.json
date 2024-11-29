@@ -1,0 +1,59 @@
+{
+  "boilerplate": {
+    "common_appName": {
+      "full": "Boilerplate React Native",
+      "initials": "RNB"
+    },
+    "common_error": "Quelque chose s'est mal passé.",
+    "lottery": {
+      "hello_user": "Salut, je m'appelle {{name}}",
+      "title": "Bienvenue sur Le $t(common_appName.full)",
+      "description": "Mô tả",
+      "login": "Đăng nhập",
+      "loginToUse": "Đăng nhập để sử dụng ứng dụng",
+      "phoneNumber": "Số điện thoại",
+      "phoneNumberNotRegistered": "Số điện thoại chưa được đăng kí",
+      "required": "Bắt buộc",
+      "inputOtpCode": "Nhập mã OTP",
+      "otpCodeNotValid": "Mã OTP không xác thực",
+      "confirm": "Xác nhận",
+      "resend": "Gửi lại",
+      "codeIsSentViaPhoneNumber": "Mã được gửi qua số điện thoại",
+      "orEmail": "Hoặc email",
+      "didNotReceiveOTP": "Không nhận được OTP",
+      "OtpExceedsTheRequestLimit": "OTP vượt quá giới hạn yêu cầu",
+      "pleaseTryAgainLater": "Vui lòng thử lại sau",
+      "enterTheConfirmationCode": "Nhập mã xác nhận",
+      "cancel": "Hủy",
+      "fullName": "Họ và tên",
+      "birthday": "Ngày sinh",
+      "email": "Email",
+      "address": "Địa chỉ",
+      "save": "Lưu",
+      "savedSuccessfully": "Lưu thành công",
+      "dataSuccessfully": "Dữ liệu đã được lưu vào hệ thống thành công!",
+      "close": "Đóng",
+      "approvalProcess": "Quy trình phê duyệt",
+      "initRequest": "Khởi tạo quy trình",
+      "prizeStructureDetail": "Cơ cấu giải thưởng",
+      "prizeStructureName": "Tên cơ cấu giải thưởng",
+      "applicableDate": "Ngày áp dụng",
+      "prizeName": "Tên giải thưởng",
+      "prizeValue": "Giá trị giải thưởng",
+      "faceValue": "Mệnh giá",
+      "status": "Trạng thái",
+      "processWaiting": "Chờ duyệt",
+      "processDone": "Phê duyệt",
+      "reject": "Trả duyệt"
+    },
+    "error_boundary": {
+      "title": "Oups ! Quelque chose s'est mal passé.",
+      "description": "Nous sommes désolés pour le désagrément. Veuillez réessayer plus tard.",
+      "cta": "Recharger l'écran"
+    },
+    "com": {
+      "returnProcess": "Trả duyệt",
+      "approveProcess": "Duyệt"
+    }
+  }
+}

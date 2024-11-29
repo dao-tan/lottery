@@ -32,7 +32,6 @@ const bottomTabs = [
   {
     icon: MessageCircle,
     label: "Inbox",
-    disabled: false,
   },
   {
     icon: User,
@@ -55,18 +54,18 @@ const BottomTab = () => {
       <Box className="flex-1">
         {activeTab === "Home" && <HomeScreen />}
         {activeTab === "Profile" && <MobileProfilePage isActive />}
-        {activeTab === "Explore" && (
+        {activeTab === "Explore" &&
           <HomeScreen />
-        )}
-        {activeTab === "Filter" && (
+        }
+        {activeTab === "Filter" &&
           <HomeScreen />
-        )}
-        {activeTab === "Listing" && (
+        }
+        {activeTab === "Listing" &&
           <HomeScreen />
-        )}
+        }
         {/* <MobileModeChangeButton /> */}
       </Box>
-      <Box className="h-[72px] items-center w-full flex md:hidden border-t border-outline-50">
+      <Box className="h-[50px] items-center w-full flex md:hidden border-t border-outline-50">
         <MobileBottomTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}

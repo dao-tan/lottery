@@ -27,25 +27,29 @@ import {
   HeadsetIcon,
 } from "lucide-react-native";
 import LogoutAlertDialog from "./LogoutAlertDialog";
-import { useUser } from "../../hooks/domain/user/useUser";
+import { useUser } from "../../hooks/domain/user/use-user";
 import { UserDetailRes } from "../../hooks/domain/user/types";
 import { API_URL } from "../../services/instance";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
+import { ActivityIndicator } from "react-native";
 
 const MobileProfilePage = ({ isActive }: any) => {
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
     React.useState(false);
-  const { useFetchOneQuery } = useUser();
+  const { useGetCurrentUserQuery } = useUser();
 
-  const { data: userRes, error, isLoading } = useFetchOneQuery();
-
+  const { data: userRes, error, isLoading } = useGetCurrentUserQuery();
+  if (isLoading) {
+    return <ActivityIndicator className="items-center" size="small" color="#0000ff" />
+  }
   return (
     <ScrollView style={{ display: isActive ? "flex" : "none" }}>
       <VStack className="px-5 py-4 flex-1" space="lg">
         <Heading className="mb-1">Profile</Heading>
+
         {userRes != null ? <ProfileCard userDetailRes={userRes?.user} /> : null}
         <Divider className="my-2" />
         <HostingSection />

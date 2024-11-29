@@ -6,7 +6,8 @@ export type RootStackParamList = {
   [Paths.SignIn]: undefined;
   [Paths.Home]: undefined;
   [Paths.OtpScreen]: { phoneNumber: string };
-  [Paths.ProfileDetailScreen]:{userDetailRes:UserDetailRes}
+  [Paths.ProfileDetailScreen]: { userDetailRes: UserDetailRes }
+  [Paths.DetailPrizeStructure]:{id:string}
 };
 
 export type RootScreenProps<

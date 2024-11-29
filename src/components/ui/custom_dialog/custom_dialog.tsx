@@ -1,0 +1,71 @@
+import React from 'react';
+import {
+    Text,
+    Heading,
+    Button,
+    ButtonText,
+    AlertDialog,
+    AlertDialogBackdrop,
+    AlertDialogContent,
+    AlertDialogHeader,
+    AlertDialogBody,
+    AlertDialogFooter, } from '../../ui';
+
+interface CustomAlertDialogProps {
+    isOpen: boolean;
+    onClose: () => void;
+    title: string;
+    description: string;
+    confirmText?: string;
+    cancelText?: string;
+    onConfirm?: () => void;
+    onCancel?: () => void;
+}
+
+const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
+    isOpen,
+    onClose,
+    title,
+    description,
+    confirmText = 'Confirm',
+    cancelText = 'Cancel',
+    onConfirm,
+    onCancel,
+}) => {
+    const handleConfirm = () => {
+        if (onConfirm) onConfirm();
+        onClose();
+    };
+
+    const handleCancel = () => {
+        if (onCancel) onCancel();
+        onClose();
+    };
+
+    return (
+        <AlertDialog isOpen={isOpen} onClose={onClose} size="sm">
+            <AlertDialogBackdrop />
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <Heading size="md" className="font-semibold">
+                        {title}
+                    </Heading>
+                </AlertDialogHeader>
+                <AlertDialogBody className="mt-3 mb-4">
+                    <Text size="sm">{description}</Text>
+                </AlertDialogBody>
+                <AlertDialogFooter>
+                    <Button variant="outline" action="secondary" onPress={handleCancel} size="sm">
+                        <ButtonText>{cancelText}</ButtonText>
+                    </Button>
+                    {onConfirm != null ? <Button size="lg" onPress={handleConfirm}>
+                        <ButtonText>{confirmText}</ButtonText>
+                    </Button>:null }
+
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+    );
+};
+
+export default CustomAlertDialog;

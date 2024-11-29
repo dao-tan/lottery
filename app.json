@@ -1,6 +1,6 @@
 {
   "expo": {
-    
+
     "name": "XSBP",
     "slug": "XSBP",
     "version": "1.0.0",
@@ -47,9 +47,8 @@
         "projectId": "148098d1-7e19-4326-9814-dd661a192776"
       }
     },
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "1.0.0",
+    "newArchEnabled": true,
     "updates": {
       "url": "https://u.expo.dev/148098d1-7e19-4326-9814-dd661a192776"
     },

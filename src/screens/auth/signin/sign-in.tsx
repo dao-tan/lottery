@@ -34,24 +34,11 @@ import { useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from "../../../navigation/types";
 import React from "react";
 import { Paths } from "../../../navigation/paths";
-import { useAuth } from "../../../hooks/domain/authenticate/use_auth";
+import { useAuth } from "../../../hooks/domain/authenticate/use-auth";
 import { getItem } from "../../../common/local_storage";
+import { t } from "i18next";
 
 
-const USERS = [
-  {
-    email: "gabrial@gmail.com",
-    password: "Gabrial@123",
-  },
-  {
-    email: "tom@gmail.com",
-    password: "Tom@123",
-  },
-  {
-    email: "thomas@gmail.com",
-    password: "Thomas@1234",
-  },
-];
 const loginSchema = z.object({
   email: z.string().min(1, "Email is required").email(),
   password: z.string().min(1, "Password is required"),
@@ -65,186 +52,7 @@ const loginOTPSchema = z.object({
 
 type LoginOTPSchemaType = z.infer<typeof loginOTPSchema>;
 
-function LoginWithLeftBackground() {
-  const [userName, setUserName] = useState('');
-  const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<LoginSchemaType>({
-    resolver: zodResolver(loginSchema),
-  });
-  const toast = useToast();
-  const [validated, setValidated] = useState({
-    emailValid: true,
-    passwordValid: true,
-  });
-  const [showPassword, setShowPassword] = useState(false);
-  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-  const { useLoginMutation } = useAuth();
-  const loginMutation = useLoginMutation();
-  const handleLogin = () => {
-    loginMutation.mutate(
-      { userName, password },
-      {
-        onSuccess: () => {
-          console.log('Navigation to Home');
-          navigation.navigate(Paths.Home); // Adjust to your navigation setup
-        },
-      }
-    );
-  };
-  const handleState = () => {
-    setShowPassword((showState) => {
-      return !showState;
-    });
-  };
-  return (
-    <VStack className="max-w-[440px] w-full" space="md">
-      <VStack className="md:items-center" space="md">
-        <VStack>
-          <Heading className="md:text-center" size="3xl">
-            Log in
-          </Heading>
-          <Text>Login to start using App</Text>
-        </VStack>
-      </VStack>
-      <VStack className="w-full">
-        <VStack space="xl" className="w-full">
-          <FormControl
-            className="w-full"
-          >
-            <FormControlLabel>
-              <FormControlLabelText>Email</FormControlLabelText>
-            </FormControlLabel>
-            <Controller
-              defaultValue="administrator"
-              name="email"
-              control={control}
-              // rules={{
-              //   validate: async (value) => {
-              //     try {
-              //       await loginSchema.parseAsync({ email: value });
-              //       return true;
-              //     } catch (error: any) {
-              //       return error.message;
-              //     }
-              //   },
-              // }}
-              render={({ field: { onChange, onBlur, value } }) => (
-                <Input>
-                  <InputField
-                    placeholder="Enter email"
-                    value={value}
-                    onChangeText={(text) => {
-                      onChange(text);
-                      setUserName(text);
-
-                    }}
-                    onBlur={onBlur}
-                    returnKeyType="done"
-                  />
-                </Input>
-              )}
-            />
-            <FormControlError>
-              <FormControlErrorIcon as={AlertTriangle} />
-              <FormControlErrorText>
-                {errors?.email?.message ||
-                  (!validated.emailValid && "Email ID not found")}
-              </FormControlErrorText>
-            </FormControlError>
-          </FormControl>
-          {/* Label Message */}
-          <FormControl
-            isInvalid={!!errors.password || !validated.passwordValid}
-            className="w-full"
-          >
-            <FormControlLabel>
-              <FormControlLabelText>Password</FormControlLabelText>
-            </FormControlLabel>
-            <Controller
-              defaultValue=""
-              name="password"
-              control={control}
-              rules={{
-                validate: async (value) => {
-                  try {
-                    await loginSchema.parseAsync({ password: value });
-                    return true;
-                  } catch (error: any) {
-                    return error.message;
-                  }
-                },
-              }}
-              render={({ field: { onChange, onBlur, value } }) => (
-                <Input>
-                  <InputField
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Enter password"
-                    value={value}
-                    onChangeText={(text) => {
-                      onChange(text);
-                      setPassword(text);
-                    }} onBlur={onBlur}
-                    returnKeyType="done"
-                  />
-                  <InputSlot onPress={handleState} className="pr-3">
-                    <InputIcon as={showPassword ? EyeIcon : EyeOffIcon} />
-                  </InputSlot>
-                </Input>
-              )}
-            />
-            <FormControlError>
-              <FormControlErrorIcon as={AlertTriangle} />
-              <FormControlErrorText>
-                {errors?.password?.message ||
-                  (!validated.passwordValid && "Password was incorrect")}
-              </FormControlErrorText>
-            </FormControlError>
-          </FormControl>
-          <HStack className="w-full justify-between ">
-            <Link href="/auth/forgot-password">
-              <LinkText className="font-medium text-sm text-primary-700 group-hover/link:text-primary-600">
-                Forgot Password?
-              </LinkText>
-            </Link>
-          </HStack>
-        </VStack>
-        <VStack className="w-full my-7 " space="lg">
-          <Button className="w-full" onPress={handleLogin}>
-            <ButtonText className="font-medium">Log in</ButtonText>
-          </Button>
-          <Button
-            variant="outline"
-            action="secondary"
-            className="w-full gap-1"
-            onPress={() => { }}
-          >
-            <ButtonText className="font-medium">
-              Continue with Google
-            </ButtonText>
-            <ButtonIcon as={GoogleIcon} />
-          </Button>
-        </VStack>
-        <HStack className="self-center" space="sm">
-          <Text size="md">Don't have an account?</Text>
-          <Link href="/auth/signup">
-            <LinkText
-              className="font-medium text-primary-700 group-hover/link:text-primary-600  group-hover/pressed:text-primary-700"
-              size="md"
-            >
-              Sign up
-            </LinkText>
-          </Link>
-        </HStack>
-      </VStack>
-    </VStack>
-  );
-};
+;
 
 function LoginWithOTP() {
   const [triggerGetEmail, setTriggerGetEmail] = useState(false);
@@ -254,14 +62,12 @@ function LoginWithOTP() {
     phoneValid: true,
   });
   const { useCheckPhoneQuery } = useAuth();
-  const { refetch: refetchCheckPhone, data: checkPhoneData, isFetching } = useCheckPhoneQuery(phoneNumber);
+  const { refetch: refetchCheckPhone } = useCheckPhoneQuery(phoneNumber);
 
   type PersonalInfoSectionNavigationProp = StackNavigationProp<RootStackParamList>;
   const navigation = useNavigation<PersonalInfoSectionNavigationProp>();
   const {
     control,
-    handleSubmit,
-    reset,
     formState: { errors },
   } = useForm<LoginOTPSchemaType>({
     resolver: zodResolver(loginOTPSchema),
@@ -271,7 +77,7 @@ function LoginWithOTP() {
       const token = await getItem('tokenUser');
       if (token) {
         console.log(token);
-        
+
         navigation.navigate(Paths.Home);
       }
     }
@@ -303,10 +109,10 @@ function LoginWithOTP() {
   return (
     <VStack className="max-w-[440px] w-full" space="md">
       <Heading className="md:text-center gap-3" size="3xl">
-        {/* {t('screen_example.title')} */}
-        Đăng Nhập
+        {t('lottery.login')}
       </Heading>
-      <Text>Đăng nhập để sử dụng ứng dụng</Text>
+      <Text>{t('lottery.loginToUse')}
+      </Text>
       <VStack className="w-full">
         <VStack space="xl" className="w-full">
           <FormControl
@@ -314,7 +120,7 @@ function LoginWithOTP() {
             className="w-full"
           >
             <FormControlLabel>
-              <FormControlLabelText>Số điện thoại</FormControlLabelText>
+              <FormControlLabelText>{t('lottery.phoneNumber')}</FormControlLabelText>
             </FormControlLabel>
             <Controller
               defaultValue=""
@@ -333,7 +139,7 @@ function LoginWithOTP() {
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input>
                   <InputField
-                    placeholder="Nhập số điện thoại"
+                    placeholder={t('lottery.phoneNumber')}
                     value={value}
                     onChangeText={(text) => {
                       onChange(text);
@@ -350,12 +156,12 @@ function LoginWithOTP() {
               <FormControlErrorIcon as={AlertTriangle} />
               <FormControlErrorText>
                 {
-                  (!validated.phoneValid && "Số điện thoại chưa được đăng kí")}
+                  (!validated.phoneValid && t('lottery.phoneNumberNotRegistered'))}
               </FormControlErrorText>
             </FormControlError>
           </FormControl>
-          <Button className="w-full" onPress={onSubmit} disabled={loading} >
-            <ButtonText className="font-medium">Log in</ButtonText>
+          <Button className="w-full" onPress={onSubmit} isDisabled={loading} >
+            <ButtonText className="font-medium">{t('lottery.login')}</ButtonText>
           </Button>
         </VStack>
       </VStack>

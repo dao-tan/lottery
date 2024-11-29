@@ -4,30 +4,18 @@ import { HStack } from "@/src/components/ui/hstack";
 import { VStack } from "@/src/components/ui/vstack";
 import { Heading } from "@/src/components/ui/heading";
 import { Text } from "@/src/components/ui/text";
-import { LinkText } from "@/src/components/ui/link";
-import Link from "@unitools/link";
 import {
     FormControl,
     FormControlError,
     FormControlErrorIcon,
     FormControlErrorText,
-    FormControlLabel,
-    FormControlLabelText,
 } from "@/src/components/ui/form-control";
-import { Input, InputField, InputIcon, InputSlot } from "@/src/components/ui/input";
-import {
-    ArrowLeftIcon,
-    EyeIcon,
-    EyeOffIcon,
-    Icon,
-} from "@/src/components/ui/icon";
-import { Button, ButtonText, ButtonIcon } from "@/src/components/ui/button";
+import { Input, InputField } from "@/src/components/ui/input";
+import { Button, ButtonText } from "@/src/components/ui/button";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle } from "lucide-react-native";
-import { GoogleIcon } from "../../../../assets/icon/google";
-import { AuthLayout } from "../layout";
 import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
 import { RouteProp, useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from "../../../navigation/types";
@@ -37,7 +25,11 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 import { Box, ScrollView } from "../../../components/ui";
 import { setItem } from "../../../common/local_storage";
 import { useI18n } from "../../../hooks";
-import { useAuth } from "../../../hooks/domain/authenticate/use_auth";
+import { useAuth } from "../../../hooks/domain/authenticate/use-auth";
+import useCountdownTimer from "../../../hooks/domain/timer/timer";
+import MobileHeader from "../../../components/ui/header/header";
+import CustomAlertDialog from "../../../components/ui/custom_dialog/custom_dialog";
+import { t } from "i18next";
 
 const loginOTPSchema = z.object({
     phoneNumber: z.string().min(6, "Phone is required",)
@@ -49,32 +41,35 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
     const { phoneNumber } = route.params;
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [loading, setLoading] = useState(false);
+    const [isInvalid, setIsInvalid] = React.useState(false)
     const [validated, setValidated] = useState({
         otpValid: true,
     });
     const [otp, setOtp] = useState<string>('');
     const {
         control,
-        handleSubmit,
-        reset,
         formState: { errors },
     } = useForm<LoginOTPSchemaType>({
         resolver: zodResolver(loginOTPSchema),
     });
-    const { toggleLanguage } = useI18n();
     const { useGetEmailUserQuery, useLoginOtpMutation, useSendOtpUserMutation, } = useAuth();
     const { data: emailData, refetch: refetchEmail } = useGetEmailUserQuery(phoneNumber);
-    const loginOtpMutation = useLoginOtpMutation();
     const { mutateAsync: mutateLoginOtpAsync } = useLoginOtpMutation();
-
-    const { mutateAsync, isSuccess, isPending, isError } = useSendOtpUserMutation();
+    const [isOtpSent, setIsOtpSent] = useState(false);
+    const { minutes, seconds, timeLeft, startTimer, resetTimer } = useCountdownTimer(0.5);
+    const { mutateAsync, isSuccess, isPending, isError, error } = useSendOtpUserMutation();
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     const toast = useToast();
     const handleLoginOtp = async () => {
-        console.log(otp);
-        console.log(phoneNumber);
+        console.log(otp.length);
 
-        if (!otp || !phoneNumber) return;
+        if (otp.length < 6) {
+            setIsInvalid(true)
+            return;
+        } else {
+            setIsInvalid(false)
+        }
         const req = {
             phoneNumber: phoneNumber,
             otp: otp,
@@ -83,95 +78,85 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
             setLoading(true)
             const data = await mutateLoginOtpAsync(req);
             await setItem('tokenUser', data.accessToken);
-            console.log(data);
             setLoading(false);
             setValidated({ otpValid: true });
-            console.log('Navigation to Home');
             navigation.navigate(Paths.Home);
-            setLoading(false);
         } catch (e) {
             console.log(e);
-            
+            setValidated({ otpValid: false });
             setLoading(false);
+            setIsInvalid(false);
+            console.log(validated);
         }
-        // loginOtpMutation.mutate(
-        //     req,
-        //     {
-        //         onSuccess: (data) => {
-        //             if (!data.data) {
-        //                 setValidated({ otpValid: false })
-        //                 return;
-        //             };
-
-        //             setValidated({ otpValid: true });
-        //             console.log('Navigation to Home');
-        //             //  navigation.navigate(Paths.Home);
-        //         },
-        //         onError: (error) => {
-        //             setValidated({ otpValid: false });
-        //             console.error('Error during login:', error);
-        //         },
-        //     }
-        // );
     }
     const handleResendOtp = async () => {
         if (!phoneNumber) return;
-        const data = await mutateAsync({ phoneNumber });
-        console.log('OTP' + data.data);
-        console.log(isSuccess);
-        if (data.data) {
-            toast.show({
-                placement: "top right",
-                render: ({ id }) => {
-                    return (
-                        <Toast nativeID={id} action="success">
-                            <ToastTitle>{data.data.data}</ToastTitle>
-                        </Toast>
-                    );
-                },
-            });
-            return;
-        }
-        if (isError) {
-            toast.show({
-                placement: "top right",
-                render: ({ id }) => {
-                    return (
-                        <Toast nativeID={id} action="error">
-                            <ToastTitle>Error</ToastTitle>
-                        </Toast>
-                    );
-                },
-            });
-        }
+        try {
+            const otpRes = await mutateAsync({ phoneNumber });
+            console.log('OTP' + otpRes.data.data);
+            if (otpRes.data.data) {
+                toast.show({
+                    placement: "top right",
+                    render: ({ id }) => {
+                        return (
+                            <Toast nativeID={id} action="success">
+                                <ToastTitle>{otpRes.data.data}</ToastTitle>
+                            </Toast>
+                        );
+                    },
+                });
+                setIsOtpSent(true); // Đánh dấu là OTP chưa được gửi
+                resetTimer();
+                startTimer();
+                return;
+            }
+        } catch (e) {
+            setIsDialogOpen(true)
+            console.log(isError);
+            setIsOtpSent(false); // Đánh dấu là OTP chưa được gửi
+            resetTimer(); // Đặt lại thời gian
 
+        }
     }
+    if (isSuccess) {
+        console.log("OTP sent successfully");
+    }
+
+    if (isError) {
+        console.log(error.status);
+    }
+
+    if (isPending) {
+        console.log("Sending OTP...");
+    }
+    const handleClose = () => setIsDialogOpen(false)
+
     useEffect(() => {
         refetchEmail();
         handleResendOtp();
-    }, [phoneNumber, refetchEmail]);
+    }, []);
     return (
         <VStack className="max-w-[440px] w-full" space="md">
-            {/* <Box className="md:hidden">
-                <MobileHeader title={'Đăng nhập'} />
-            </Box> */}
+            <Box className="md:hidden">
+                <MobileHeader title={t('lottery.login')}/>
+            </Box>
             <ScrollView className="p-4"
             >
 
                 <VStack className="w-full gap-3">
                     <Heading className="md:text-center" size="3xl">
-                        Nhập mã xác nhận
+                        {t('lottery.enterTheConfirmationCode')}
                     </Heading>
                     <HStack >
-                        <Text>Mã được gửi qua số điện thoại: </Text>
+                        <Text>{t('lottery.codeIsSentViaPhoneNumber')}:</Text>
                         <Text className="text-red-500"> {phoneNumber} </Text>
                     </HStack>
                     <HStack >
-                        <Text>Hoặc email: </Text>
+                        <Text>{t('lottery.orEmail')}:</Text>
                         <Text className="text-red-500"> {emailData?.data.data} </Text>
                     </HStack>
                     <FormControl
-                        isInvalid={!!errors.phoneNumber || !validated.otpValid}
+                        isInvalid={!!errors.phoneNumber || !validated.otpValid || isInvalid}
                     >
                         <Controller
                             defaultValue=""
@@ -180,7 +165,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                             rules={{
                                 validate: async (value) => {
                                     try {
-                                        await loginOTPSchema.parseAsync({ password: value });
+                                        await loginOTPSchema.parseAsync({ phoneNumber: value });
                                         return true;
                                     } catch (error: any) {
                                         return error.message;
@@ -191,7 +176,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                                 <Input>
                                     <InputField
                                         maxLength={6}
-                                        placeholder="Nhập mã OTP"
+                                        placeholder={t('lottery.inputOtpCode')}
                                         value={value}
                                         onChangeText={(text) => {
                                             onChange(text);
@@ -206,20 +191,37 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                             <FormControlErrorIcon as={AlertTriangle} />
                             <FormControlErrorText>
                                 {
-                                    (!validated.otpValid && "Mã OTP không hợp lệ")}
+                                    isInvalid ? t('lottery.required') : ((!validated.otpValid) ? t('lottery.otpCodeNotValid')  : '')
+                                }
                             </FormControlErrorText>
                         </FormControlError>
                     </FormControl>
 
-                    <Button className="w-full" onPress={handleLoginOtp}>
-                        <ButtonText className="font-medium">Xác nhận</ButtonText>
+                    <Button className="w-full" onPress={handleLoginOtp} isDisabled={loading}>
+                        <ButtonText className="font-medium">{t('lottery.confirm')}</ButtonText>
                     </Button>
                     <HStack>
-                        <Text>Không nhận được OTP? </Text>
-                        <Text onPress={handleResendOtp} className="text-red-500 ml-2 underline">Gửi lại</Text>
+                        <Text>{t('lottery.didNotReceiveOTP')}? </Text>
+                        {timeLeft > 0 && isSuccess && <Text className="text-red-500 ml-2">
+                            {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+                        </Text>}
+                        {(timeLeft === 0 || !isOtpSent) && (
+                            <TouchableOpacity onPress={handleResendOtp} disabled={isPending}>
+                                <Text className="text-red-500 ml-2 underline" disabled={isPending}>
+                                    {t('lottery.resend')}
+                                </Text>
+                            </TouchableOpacity>
+                        )}
                     </HStack>
                 </VStack>
-
+                <CustomAlertDialog
+                    isOpen={isDialogOpen}
+                    onClose={() => setIsDialogOpen(false)}
+                    title={t('lottery.resend')}
+                    description={t('lottery.pleaseTryAgainLater')}
+                    cancelText={t('lottery.close')}
+                    onCancel={() => handleClose}
+                />
             </ScrollView>
 
         </VStack>

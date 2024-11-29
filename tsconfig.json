@@ -19,5 +19,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-, "src/common/local_storage.js"  ]
+, "src/common/local_storage.js", "src/hooks/domain/prize-structure/prize-structure.service.ts"  ]
 }

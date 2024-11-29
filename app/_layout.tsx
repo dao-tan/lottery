@@ -3,6 +3,7 @@ import {
     DarkTheme,
     DefaultTheme,
     NavigationContainer,
+    NavigationIndependentTree,
     ThemeProvider,
 } from "@react-navigation/native";
 import { useFonts } from "expo-font";
@@ -24,6 +25,8 @@ import { SignIn } from "../src/screens/auth/signin/sign-in";
 import OtpScreen from "../src/screens/auth/signin/otp-screen";
 import BottomTab from "../src/screens/home/bottom-tab";
 import ProfileDetailScreen from "../src/screens/home/profile-detail-screen";
+import '@/src/translations'
+import DetailPrizeStructure from "../src/screens/prize-structure/detail-prize-structure";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -73,15 +76,19 @@ export default function App() {
                             backgroundColor: colorMode === "light" ? "#FFFFFF" : "#171717",
                         }}
                     >
-                        <NavigationContainer theme={MyTheme} independent={true}>
-                            <Stack.Navigator screenOptions={{ headerShown: false }}>
-                                <Stack.Screen component={SignIn} name={Paths.SignIn} />
-                                <Stack.Screen component={BottomTab} name={Paths.Home} />
-                                <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />
-                                <Stack.Screen component={ProfileDetailScreen} name={Paths.ProfileDetailScreen} />
+                        <NavigationIndependentTree>
+                            <NavigationContainer theme={MyTheme} i18nIsDynamicList={true}>
+                                <Stack.Navigator screenOptions={{ headerShown: false }}>
+                                    <Stack.Screen component={SignIn} name={Paths.SignIn} />
+                                    <Stack.Screen component={BottomTab} name={Paths.Home} />
+                                    <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />
+                                    <Stack.Screen component={ProfileDetailScreen} name={Paths.ProfileDetailScreen} />
+                                    <Stack.Screen component={DetailPrizeStructure} name={Paths.DetailPrizeStructure} />
 
-                            </Stack.Navigator>
-                        </NavigationContainer>
+                                </Stack.Navigator>
+                            </NavigationContainer>
+                        </NavigationIndependentTree>
+
                     </SafeAreaView>
                 </GluestackUIProvider>
             </ThemeContext.Provider>

@@ -13,18 +13,18 @@ export interface UserDetailRes {
   activeFlag: string;
   deleteStatusFlag: string;
   defaultLanguage: string;
-  imageUrl?: string | null;
-  address?: string | null;
-  departmentId?: string | null;
-  reportToUserId?: string | null;
-  jobTitleId?: string | null;
-  phoneNumber?: string | null;
-  department?: string | null;
-  jobTitle?: string | null;
+  imageUrl?: string;
+  address?: string;
+  departmentId?: string;
+  reportToUserId?: string;
+  jobTitleId?: string;
+  phoneNumber?: string;
+  department?: string;
+  jobTitle?: string;
   userName: string;
   normalizedUserName: string;
-  email?: string | null;
-  normalizedEmail?: string | null;
+  email?: string;
+  normalizedEmail?: string;
   emailConfirmed: boolean;
   securityStamp: string;
   concurrencyStamp: string;
@@ -32,4 +32,22 @@ export interface UserDetailRes {
   twoFactorEnabled: boolean;
   lockoutEnabled: boolean;
   accessFailedCount: number;
+  roleId?: string;
+}
+export interface UserReq {
+    activeFlag: string;
+    address?: string;
+    birthdayValue?: Date;
+    deleteStatusFlag: string;
+    departmentId?: string;
+    email?: string;
+    fullName: string;
+    id: string;
+    imageUrl?: string;
+    jobTitleId?: string;
+    password?: string;
+    phoneNumber?: string;
+    reportToUserId?: string;
+    roleId?: string;
+    userName: string;
 }

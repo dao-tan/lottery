@@ -31,7 +31,7 @@ const LogoutAlertDialog = ({
   const handleLogout = () => {
     removeItem('tokenUser');
     setOpenLogoutAlertDialog(false);
-    navigation.navigate('SignIn');
+    navigation.navigate(Paths.SignIn);
   };
   return (
     <AlertDialog isOpen={openLogoutAlertDialog} onClose={handleClose}>
