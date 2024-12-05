@@ -70,9 +70,13 @@
       "customer": "Khách hàng",
       "rewardedOrderId": "Mã bảng kê",
       "ticketRewardOrderDate": "Ngảy bảng kê",
-      "general":"Thông tin chung",
+      "general": "Thông tin chung",
       "ticket": "Vé",
-              "ticketRewardOrderCode": "Mã bảng kê"
+      "ticketRewardOrderCode": "Mã bảng kê",
+      "choosePrize": "Chọn giải",
+      "choose": "Chọn",
+      "missingTicketType": "Thiếu mệnh giá",
+      "pleaseChooseTicketType": "Vui lòng chọn mệnh giá trước"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",

@@ -93,6 +93,7 @@ const CustomerCreateScreen = () => {
         handleSubmit(onSubmit)();
     };
     const onSubmit = (data: LoginSchemaType) => {
+        console.log('kkk');
 
     };
     return (

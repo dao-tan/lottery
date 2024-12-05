@@ -138,7 +138,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
     return (
         <VStack className="max-w-[440px] w-full" space="md">
             <Box className="md:hidden">
-                <MobileHeader title={t('lottery.login')}/>
+                <MobileHeader title={t('lottery.login')} />
             </Box>
             <ScrollView className="p-4"
             >
@@ -191,7 +191,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                             <FormControlErrorIcon as={AlertTriangle} />
                             <FormControlErrorText>
                                 {
-                                    isInvalid ? t('lottery.required') : ((!validated.otpValid) ? t('lottery.otpCodeNotValid')  : '')
+                                    isInvalid ? t('lottery.required') : ((!validated.otpValid) ? t('lottery.otpCodeNotValid') : '')
                                 }
                             </FormControlErrorText>
                         </FormControlError>

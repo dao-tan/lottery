@@ -73,7 +73,11 @@
       "ticketRewardOrderDate": "Ticket reward order date",
       "general": "General",
       "ticket": "Ticket",
-        "ticketRewardOrderCode": "Ticket reward order code"
+      "ticketRewardOrderCode": "Ticket reward order code",
+      "choosePrize": "Choose prize",
+      "choose": "Choose",
+      "missingTicketType": "Missing ticket type",
+      "pleaseChooseTicketType": "Please choose ticket type"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

@@ -19,6 +19,7 @@ import {
     Fab,
     FabIcon,
     FabLabel,
+    RefreshControl
 } from "../../components/ui";
 
 import {
@@ -32,23 +33,32 @@ import {
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RootStackParamList } from "../../navigation/types";
+import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { useCustomer } from "../../hooks/domain/customer/use-customer";
 import { API_URL } from "../../services/instance";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
+import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types";
 
 const TicketRewardOrderScreen = () => {
     const [isUsed, setIsUsed] = useState(true);
     const { useGetAllTicketRewardOrderQuery } = useTicketRewardOrder();
-    const { data: res, error, isLoading, isError } = useGetAllTicketRewardOrderQuery();
+    const params: RewardOrderParams = {
+        textSearch: null,
+        startDate: null,
+        endDate: null,
+        statusId: null,
+        customerTypeId: null,
+        isUsed: true,
+    };
+    const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderQuery(params);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const handleClose = () => setIsDialogOpen(false);
@@ -62,6 +72,12 @@ const TicketRewardOrderScreen = () => {
             .min(1, "Country is required")
             .max(100, "Country must be less than 100 characters"),
     });
+    useFocusEffect(
+        useCallback(() => {
+            // Reload data when the screen is focused
+            refetch();
+        }, [refetch])
+    );
     const {
         control,
         formState: { errors },
@@ -72,14 +88,24 @@ const TicketRewardOrderScreen = () => {
     });
 
     const navigate = () => {
-        navigation.navigate(Paths.CreateTicketRewardOrderScreen);
+        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
-        navigation.navigate(Paths.DetailTicketRewardOrderScreen, { id });
+        // navigation.navigate(Paths.DetailTicketRewardOrderScreen, { id });
+        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
     };
+    const [refreshing, setRefreshing] = React.useState(false);
+
+    const onRefresh = React.useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
+    }, []);
 
     return (
-        <SafeAreaView>
+        <SafeAreaView >
             <VStack className="px-4 md:px-10 md:pt-6 md:pb-0 max-w-[1500px] self-center  mb-20 md:mb-2"
                 space="xl">
                 <Box className="md:hidden">
@@ -103,7 +129,9 @@ const TicketRewardOrderScreen = () => {
                     </Button> */}
                 </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" color="#0000ff" /> : (isError || !res) ? <Heading>Error fetching todos</Heading> : (
-                    <ScrollView>
+                    <ScrollView refreshControl={
+                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                    }>
                         <VStack className="gap-5">
                             {res.map((item, index) => {
                                 return (
@@ -124,21 +152,21 @@ const TicketRewardOrderScreen = () => {
                                                 {item.businessAgencyMemberName ?? '_'}
                                             </Text>
                                             <HStack className="justify-between" space="md" reversed={false} >
-                                                    <Box
-                                                        // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                        className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                            ? "bg-primary-500" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW' ? "bg-primary-500"
-                                                                : ""
-                                                            }`}
-                                                    >
-                                                        <Text className='text-typography-0'>
-                                                            {item.statusName ?? '_'}
-                                                        </Text>
-                                                    </Box>
-                                                    <Text >
-                                                    {new Intl.NumberFormat('de-DE').format(item.totalAmount??0)}
+                                                <Box
+                                                    // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
+                                                    className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                            : ""
+                                                        }`}
+                                                >
+                                                    <Text className='text-typography-0'>
+                                                        {item.statusName ?? '_'}
                                                     </Text>
-                                                </HStack>
+                                                </Box>
+                                                <Text >
+                                                    {new Intl.NumberFormat('de-DE').format(item.totalAmount ?? 0)}
+                                                </Text>
+                                            </HStack>
 
                                         </VStack>
                                     </Pressable>

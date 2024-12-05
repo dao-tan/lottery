@@ -25,7 +25,7 @@ export interface TicketRewardedOrderRes {
 }
 
 export interface TicketRewardedOrderReq {
-    ticketRewardedOrderId?: string;
+    ticketRewardedOrderId: string | null;
     ticketRewardedOrderDate: string;
     statusId: string;
     ticketTypePriceId: string;
@@ -57,15 +57,17 @@ export interface TicketRewardedOrderDetailReq {
     prizeStructureDetailId: string | null;
     ticketQuantity: number | null;
     prizePrice: number;
+    prizeName?: string;
+
 }
 
 export interface RewardOrderParams
 {
-    textSearch?: string;
-    startDate?: string;
-    endDate?: string;
-    statusId?: string;
-    customerTypeId?: string;
+    textSearch?: string | null;
+    startDate?: string | null;
+    endDate?: string | null;
+    statusId?: string | null;
+    customerTypeId?: string | null;
     isUsed?: boolean
 }
 

@@ -12,10 +12,14 @@ export type RootStackParamList = {
   [Paths.TabLog]: { logs: ProcessLogRes[] };
   [Paths.CustomerCreateScreen]: undefined;
   [Paths.TicketRewardOrderScreen]: undefined;
-  [Paths.CreateTicketRewardOrderScreen]: undefined;
+  [Paths.CreateTicketRewardOrderScreen]: {action:Actions, id?: string };
   [Paths.DetailTicketRewardOrderScreen]:{ id: string }
 };
 
 export type RootScreenProps<
   S extends keyof RootStackParamList = keyof RootStackParamList,
 > = StackScreenProps<RootStackParamList, S>;
+export const enum Actions {
+  New = 'New',
+  Edit = 'Edit',
+}

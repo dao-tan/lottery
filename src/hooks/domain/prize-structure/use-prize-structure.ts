@@ -22,6 +22,12 @@ const usePrizeStructureByIdQuery = (ticketTypePriceId: string) => {
     queryFn: () => PrizeStructureService.getById(ticketTypePriceId),
   });
 };
+const getByTicketTypePriceIdQuery = (ticketTypePriceId: string) => {
+  return useQuery({
+    queryKey: [AuthQueryKey.getById,ticketTypePriceId],
+    queryFn: () => PrizeStructureService.getByTicketTypePriceId(ticketTypePriceId),
+  });
+};
 const usePrizeStructureUpdateMutation = () => {
   return useMutation({
     mutationFn: ({ id, body }: { id: string , body:PrizeStructureUpdateReq}) =>
@@ -32,6 +38,7 @@ export const usePrizeStructure = () => {
   return {
     useGetAllPrizeStructureQuery,
     usePrizeStructureUpdateMutation,
-    usePrizeStructureByIdQuery
+    usePrizeStructureByIdQuery,
+    getByTicketTypePriceIdQuery
   };
 };

@@ -12,8 +12,7 @@ export const PrizeStructureService = {
         return res;
   },
     async getById(id: string) {
-        console.log('hhh');
-
+        console.log('hhh', id);
         return (await apiClient.get<Response<PrizeStructureRes>>(`/api/prize-structures/${id}`)).data.data
     },
       async update(id: string, body: PrizeStructureUpdateReq) {
@@ -21,5 +20,8 @@ export const PrizeStructureService = {
     },
        async delete(id: string) {
         return (await apiClient.delete<Response<PrizeStructureRes>>(`/api/prize-structures/${id}`)).data.data
+       },
+    async    getByTicketTypePriceId(ticketTypePriceId: string) {
+        return (await apiClient.get<Response<PrizeStructureRes>>(`/api/prize-structures/ticket-type/${ticketTypePriceId}`)).data.data
     }
 };

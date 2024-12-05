@@ -150,6 +150,7 @@ const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, 
                         <Box className="bg-gray-700 p-2 w-[20%]">
                             <Text className="text-typography-0">{prizeStructureByIdRes?.prizeStructureStatus}</Text>
                         </Box>
+                        {prizeStructureByIdRes?.prizeStructureDetails.map((e, index)=>(<Text>{e.prizeName}</Text>))}
                         <ScrollView horizontal={true}>
                             <Box className="p-3 bg-background-0 rounded-lg overflow-hidden">
                                 <Table className="w-[1000px]">

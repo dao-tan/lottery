@@ -17,6 +17,8 @@ export interface PrizeStructureDetailRes {
     prizePrice: number;
     rewardTypeId: string | null;
     prizeStructure: PrizeStructureRes;
+    //temp
+    ticketQuantity: number | null;
 }
 
 export interface PrizeStructureCreateReq {

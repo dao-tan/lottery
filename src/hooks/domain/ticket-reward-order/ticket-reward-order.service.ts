@@ -5,29 +5,31 @@ import { CustomerTypeRes, RewardOrderParams, TicketRewardedOrderReq, TicketRewar
 
 
 export const TicketRewardOrderService = {
-  async getAll(params?: RewardOrderParams) {
-        return (await apiClient.get<Response<TicketRewardedOrderRes[]>>('api/ticket-reward-orders', {
+    async getAll(params?: RewardOrderParams) {
+        console.log('GET ALL');
+        
+        return (await apiClient.get<Response<TicketRewardedOrderRes[]>>('/api/ticket-reward-orders', {
             params: { ...params }
         })).data.data;
     },
 
     async getById(id: string) {
-        return (await apiClient.get<Response<TicketRewardedOrderRes>>(`api/ticket-reward-orders/${id}`)).data.data
+        return (await apiClient.get<Response<TicketRewardedOrderRes>>(`/api/ticket-reward-orders/${id}`)).data.data
     },
 
     async create(req: TicketRewardedOrderReq) {
-        return (await apiClient.post<Response<TicketRewardedOrderRes>>('api/ticket-reward-orders', req)).data.data
+        return (await apiClient.post<Response<TicketRewardedOrderRes>>('/api/ticket-reward-orders', req)).data.data
     },
 
     async update(id: string, body: TicketRewardedOrderReq) {
-        return (await apiClient.put<Response<TicketRewardedOrderRes>>(`api/ticket-reward-orders/${id}`, body)).data.data;
+        return (await apiClient.put<Response<TicketRewardedOrderRes>>(`/api/ticket-reward-orders/${id}`, body)).data.data;
     },
 
     async delete(id: string) {
-        return (await apiClient.delete<Response<TicketRewardedOrderRes>>(`api/ticket-reward-orders/${id}`)).data.data
+        return (await apiClient.delete<Response<TicketRewardedOrderRes>>(`/api/ticket-reward-orders/${id}`)).data.data
     },
 
     async getCustomerTypes() {
-        return (await apiClient.get<Response<CustomerTypeRes[]>>(`api/ticket-reward-orders/customer-types`)).data.data
+        return (await apiClient.get<Response<CustomerTypeRes[]>>(`/api/ticket-reward-orders/customer-types`)).data.data
     }
 };

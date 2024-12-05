@@ -9,16 +9,20 @@ const enum TicketRewardOrderQueryKey {
   getAll = 'getAll',
   getById = 'getById',
 }
+export { TicketRewardOrderQueryKey };
+
 const useGetAllTicketRewardOrderQuery = (params?: RewardOrderParams) => {
   return useQuery({
     queryKey: [TicketRewardOrderQueryKey.getAll,params],
     queryFn: () => TicketRewardOrderService.getAll(params),
+    staleTime:0
   });
 };
 const useTicketRewardOrderByIdQuery = (id: string) => {
   return useQuery({
     queryKey: [TicketRewardOrderQueryKey.getById,id],
     queryFn: () => TicketRewardOrderService.getById(id),
+     staleTime:0
   });
 };
 const useTickerRewardOrderUpdateMutation = () => {
@@ -27,10 +31,24 @@ const useTickerRewardOrderUpdateMutation = () => {
       TicketRewardOrderService.update(id, body),
   });
 };
+const useTickerRewardOrderCreateMutation = () => {
+  return useMutation({
+    mutationFn: ({  body }: {  body:TicketRewardedOrderReq}) =>
+      TicketRewardOrderService.create(body),
+  });
+};
 export const useTicketRewardOrder = () => {
+  const client = useQueryClient();
+  const invalidateQuery = (queryKeys: TicketRewardOrderQueryKey[]) =>
+    client.invalidateQueries({
+      queryKey: queryKeys,
+    });
+
   return {
+    invalidateQuery,
     useGetAllTicketRewardOrderQuery,
     useTicketRewardOrderByIdQuery,
-   useTickerRewardOrderUpdateMutation
+    useTickerRewardOrderUpdateMutation,
+   useTickerRewardOrderCreateMutation
   };
 };
