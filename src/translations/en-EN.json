@@ -45,7 +45,35 @@
       "processWaiting": "Process waiting",
       "processDone": "Process done",
       "reject": "Reject",
-      "reason": "Reason"
+      "reason": "Reason",
+      "senOtp": "Send OTP",
+      "add": "Add",
+      "update": "Update",
+      "customerCode": "Customer code",
+      "customerName": "Customer name",
+      "shortName": "Short name",
+      "faxNumber": "fax number",
+      "legalRepresentative": "Legal representative",
+      "DateOfEstablishment": "Date of establishment",
+      "PersonnelSize": "Personnel size",
+      "fax": "Fax",
+      "note": "Note",
+      "customerCreate": "Customer create",
+      "autoGenerateCode": "Auto generate code",
+      "ticketRewardOrder": "Ticket reward order",
+      "createTicketRewardOrder": "Create ticket reward order",
+      "ticketRewardOrderDetail": "Ticket reward order detail",
+      "detail": "Detail",
+      "winningPrize": "Winning prize",
+      "rewardedOrder": "Rewarded order",
+      "diary": "Diary",
+      "deliver": "Deliver",
+      "customer": "Customer",
+      "rewardedOrderId": "Rewarded order id",
+      "ticketRewardOrderDate": "Ticket reward order date",
+      "general": "General",
+      "ticket": "Ticket",
+        "ticketRewardOrderCode": "Ticket reward order code"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",
@@ -55,9 +83,9 @@
     "com": {
       "returnProcess": "Return process",
       "approveProcess": "Approve process",
-      "rejectProcess":"Reject process",
-      "at":"at",
-      "processWaiting":"Process waiting"
+      "rejectProcess": "Reject process",
+      "at": "at",
+      "processWaiting": "Process waiting"
     }
   }
 }

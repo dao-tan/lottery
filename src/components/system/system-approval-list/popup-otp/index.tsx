@@ -3,71 +3,34 @@ import {
     HStack,
     Text,
     Heading,
-    Avatar,
     VStack,
-    Link,
     Icon,
-    Pressable,
-    Divider,
     Button,
     ButtonText,
-    AvatarFallbackText,
-    AvatarImage,
-    LinkText,
-    ScrollView,
-    View,
-    Center,
     Modal,
     ModalBackdrop,
     ModalContent,
     CloseIcon,
     ModalBody,
     ModalCloseButton,
-    ModalFooter,
     ModalHeader,
     FormControl,
     FormControlError,
     FormControlErrorIcon,
     FormControlErrorText,
-    FormControlLabel,
-    FormControlLabelText,
-    Select,
-    SelectBackdrop,
-    SelectContent,
-    SelectDragIndicator,
-    SelectDragIndicatorWrapper,
-    SelectIcon,
-    SelectInput,
-    SelectItem,
-    SelectPortal,
-    SelectTrigger,
     Input,
     InputField,
-    CopyIcon,
-    Box,
-    FlatList,
     useToast,
     Toast,
     ToastTitle,
     ToastDescription,
 } from "../../../ui";
 import {
-    Blinds,
-    ChevronRight,
-    Settings,
-    Tablets,
-    User,
-    MessageCircleQuestionIcon,
-    HeadsetIcon,
-    AlertCircle,
-    ChevronDownIcon,
     AlertTriangle,
 } from "lucide-react-native";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
 import { useRequest } from "../../../../hooks/domain/request/use-request";
 import { ProcessLogRes, RequestButtonReq, RequestButtonRes } from "../../../../hooks/domain/request/type";
 import { useUser } from "../../../../hooks";
@@ -84,7 +47,7 @@ interface CustomPopupOtpProps {
 
 }
 const loginOTPSchema = z.object({
-    phoneNumber: z.string().min(6, "Phone is required",)
+    otp: z.string().min(6, "Phone is required",)
 });
 
 type LoginOTPSchemaType = z.infer<typeof loginOTPSchema>;
@@ -104,19 +67,15 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
         otpValid: true,
     });
     const [isOtpSent, setIsOtpSent] = useState(false);
-    const [isUsed, setIsUsed] = useState(true);
     const {
-        useInvokeActionMutation,
-        useGetLogsQuery } = useRequest();
-    const [logGroups, setLogGroups] = useState<{ name: string; logs: ProcessLogRes[], index: number }[]>([]);
+        useInvokeActionMutation } = useRequest();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes } = useGetCurrentUserQuery(); // Sử dụng lại dữ liệu từ cache
     const { useSendOtpUserMutation, } = useAuth();
     const { minutes, seconds, timeLeft, startTimer, resetTimer } = useCountdownTimer(0.5);
-    const { mutateAsync, isSuccess, isPending, isError, error } = useSendOtpUserMutation();
+    const { mutateAsync, isSuccess, isPending, isError } = useSendOtpUserMutation();
     const toast = useToast();
     const [otp, setOtp] = useState<string>('');
-    const [description, setDescription] = useState<string>('');
     const { mutateAsync: invokeMutationAsync, } = useInvokeActionMutation();
     const [isOpenPopupApprovalReturn, setOpenPopupApprovalReturn] = useState(false);
 
@@ -287,11 +246,11 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                         <VStack className="w-full gap-3">
 
                             <FormControl
-                                isInvalid={!!errors.phoneNumber || !validated.otpValid}
+                                isInvalid={!!errors.otp || !validated.otpValid}
                             >
                                 <Controller
                                     defaultValue=""
-                                    name="phoneNumber"
+                                    name="otp"
                                     control={control}
                                     rules={{
                                         validate: async (value) => {
@@ -339,7 +298,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                                 {(timeLeft === 0 || !isOtpSent) && (
                                     <TouchableOpacity onPress={handleResendOtp} disabled={isPending}>
                                         <Text className="text-red-500 ml-2 underline" disabled={isPending}>
-                                            {t('lottery.resend')}
+                                            {t('lottery.senOtp')}
                                         </Text>
                                     </TouchableOpacity>
                                 )}
@@ -350,7 +309,6 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
             </Modal>
             <SystemApprovalReturnPopup isOpen={isOpenPopupApprovalReturn} onClose={() => handleClosePopup} onSave={function (data?: { description: string; }): void {
                 if (data?.description) {
-                    setDescription(data.description);
                     handleClosePopup();
                     handleReturn(data.description);
                 }

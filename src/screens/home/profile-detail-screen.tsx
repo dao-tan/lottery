@@ -1,46 +1,27 @@
-import React, { useEffect, useState } from "react";
 import {
-    HStack,
     Text,
-    Heading,
     Avatar,
     VStack,
     Box,
-    Icon,
-    Pressable,
-    Divider,
     Button,
     ButtonText,
     AvatarFallbackText,
     AvatarImage,
-    LinkText,
     ScrollView,
-    Center,
     AvatarBadge,
     Input,
     InputField,
 } from "../../components/ui";
-import {
-    Blinds,
-    ChevronRight,
-    Settings,
-    Tablets,
-    User,
-    MessageCircleQuestionIcon,
-    HeadsetIcon,
-    ChevronLeftIcon,
-} from "lucide-react-native";
-import LogoutAlertDialog from "./LogoutAlertDialog";
 import { useUser } from "../../hooks/domain/user/use-user";
-import { UserDetailRes, UserReq } from "../../hooks/domain/user/types";
+import { UserReq } from "../../hooks/domain/user/types";
 import { RootStackParamList } from "../../navigation/types";
-import { RouteProp, useNavigation } from "@react-navigation/native";
+import { RouteProp } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { StackNavigationProp } from "@react-navigation/stack";
 import MobileHeader from "../../components/ui/header/header";
 import { API_URL } from "../../services/instance";
 import { t } from "i18next";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import React, { useEffect, useState } from "react";
 
 
 
@@ -136,7 +117,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                             <InputField
                                 value={userReq.fullName}
                                 placeholder='Enter Text here...'
-                                onChangeText={(text) => handleInputChange('fullName', text)}
+                                onChangeText={(text: string) => handleInputChange('fullName', text)}
                             />
                         </Input>
                         <Text className="text-md text-dark" size="xl">{t('lottery.birthday')}</Text>
@@ -144,7 +125,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                             <InputField
                                 value={new Date(userDetailRes.birthdayValue).toLocaleDateString()}
                                 placeholder='Enter Text here...'
-                                onChangeText={(text) => handleInputChange('birthdayValue', text)}
+                                onChangeText={(text: string) => handleInputChange('birthdayValue', text)}
 
                             />
                         </Input>
@@ -153,7 +134,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                             <InputField
                                 value={userDetailRes.phoneNumber ?? ''}
                                 placeholder='Enter Text here...'
-                                onChangeText={(text) => handleInputChange('phoneNumber', text)}
+                                onChangeText={(text: string) => handleInputChange('phoneNumber', text)}
 
                             />
                         </Input>
@@ -162,7 +143,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                             <InputField
                                 value={userDetailRes.email ?? ''}
                                 placeholder='Enter Text here...'
-                                onChangeText={(text) => handleInputChange('email', text)}
+                                onChangeText={(text: string) => handleInputChange('email', text)}
 
                             />
                         </Input>
@@ -171,7 +152,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                             <InputField
                                 value={userDetailRes.address ?? ''}
                                 placeholder='Enter Text here...'
-                                onChangeText={(text) => handleInputChange('address', text)}
+                                onChangeText={(text: string) => handleInputChange('address', text)}
                             />
                         </Input>
                     </VStack>

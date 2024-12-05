@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Text,
   Heading,
@@ -13,17 +12,19 @@ import {
   AlertDialogCloseButton,
   AlertDialogBody,
   AlertDialogFooter,
-} from "../../../src/components/ui";
+} from "../../components/ui";
 import { removeItem } from "../../common/local_storage";
 import { Paths } from "../../navigation/paths";
 import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "../../navigation/types";
+import React from "react";
 
 const LogoutAlertDialog = ({
   openLogoutAlertDialog,
   setOpenLogoutAlertDialog,
 }: any) => {
-  const navigation = useNavigation();
-
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const handleClose = () => {
     removeItem('tokenUser');
     setOpenLogoutAlertDialog(false);

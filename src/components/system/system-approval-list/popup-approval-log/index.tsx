@@ -5,68 +5,25 @@ import {
     Heading,
     Avatar,
     VStack,
-    Link,
     Icon,
     Pressable,
     Divider,
-    Button,
-    ButtonText,
     AvatarFallbackText,
     AvatarImage,
-    LinkText,
-    ScrollView,
     View,
-    Center,
     Modal,
     ModalBackdrop,
     ModalContent,
     CloseIcon,
     ModalBody,
     ModalCloseButton,
-    ModalFooter,
     ModalHeader,
-    FormControl,
-    FormControlError,
-    FormControlErrorIcon,
-    FormControlErrorText,
-    FormControlLabel,
-    FormControlLabelText,
-    Select,
-    SelectBackdrop,
-    SelectContent,
-    SelectDragIndicator,
-    SelectDragIndicatorWrapper,
-    SelectIcon,
-    SelectInput,
-    SelectItem,
-    SelectPortal,
-    SelectTrigger,
-    Input,
-    InputField,
-    CopyIcon,
     Box,
     FlatList,
 } from "../../../ui";
-import {
-    Blinds,
-    ChevronRight,
-    Settings,
-    Tablets,
-    User,
-    MessageCircleQuestionIcon,
-    HeadsetIcon,
-    AlertCircle,
-    ChevronDownIcon,
-} from "lucide-react-native";
-import { Controller, useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
 import { useRequest } from "../../../../hooks/domain/request/use-request";
 import { ProcessLogRes } from "../../../../hooks/domain/request/type";
 import { API_URL } from "../../../../services/instance";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { t } from "i18next";
 
 interface CustomPopupApprovalLogProps {
@@ -77,10 +34,9 @@ interface CustomPopupApprovalLogProps {
 const PopupApprovalLog: React.FC<CustomPopupApprovalLogProps> = ({
     requestId, isOpen, onClose
 }) => {
-    const [isUsed, setIsUsed] = useState(true);
     const {
         useGetLogsQuery } = useRequest();
-    const { data: logsRes, error, isLoading, isError, isSuccess } = useGetLogsQuery({ requestId });
+    const { data: logsRes, isSuccess } = useGetLogsQuery({ requestId });
     const [logGroups, setLogGroups] = useState<{ name: string; logs: ProcessLogRes[], index: number }[]>([]);
     useEffect(() => {
         if (isSuccess) {
@@ -94,7 +50,7 @@ const PopupApprovalLog: React.FC<CustomPopupApprovalLogProps> = ({
                 return m;
             }, [[]]);
 
-            const test = splitValues
+            const logs = splitValues
                 .filter(e => e.length > 0)
                 .map((e, i) => ({
                     name: `Lần ${i + 1}`,
@@ -102,7 +58,7 @@ const PopupApprovalLog: React.FC<CustomPopupApprovalLogProps> = ({
                     index: i,
                 }));
 
-            setLogGroups(test);
+            setLogGroups(logs);
         }
     }, [isSuccess, logsRes]);
 
@@ -145,41 +101,41 @@ const TabLog = ({ logGroups }: {
 
     return (
         <Box className="border-b border-outline-50 md:border-b-0 md:border-transparent">
-                <HStack space="lg" className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
-                    {logGroups.map((tab) => (
-                        <Pressable
-                            key={tab.index}
-                            className={`my-0.5 py-1 ${activeTab === tab.index ? "border-b-[3px]" : "border-b-0"} border-outline-900 hover:border-b-[3px] ${activeTab === tab.index
-                                ? "hover:border-outline-900"
-                                : "hover:border-outline-200"} `}
-                            onPress={() => setActiveTab(tab.index)}
+            <HStack space="lg" className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
+                {logGroups.map((tab) => (
+                    <Pressable
+                        key={tab.index}
+                        className={`my-0.5 py-1 ${activeTab === tab.index ? "border-b-[3px]" : "border-b-0"} border-outline-900 hover:border-b-[3px] ${activeTab === tab.index
+                            ? "hover:border-outline-900"
+                            : "hover:border-outline-200"} `}
+                        onPress={() => setActiveTab(tab.index)}
+                    >
+                        <Text
+                            size="xl"
+                            className={`${activeTab === tab.index
+                                ? "text-typography-900"
+                                : "text-typography-600"} font-medium`}
                         >
-                            <Text
-                                size="xl"
-                                className={`${activeTab === tab.index
-                                    ? "text-typography-900"
-                                    : "text-typography-600"} font-medium`}
-                            >
-                                {tab.name}
-                            </Text>
-                        </Pressable>
+                            {tab.name}
+                        </Text>
+                    </Pressable>
 
-                    ))}
-                </HStack>
-                <HStack space="lg" className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
-                    <FlatList
-                        data={activeTabGroup.logs}
-                        keyExtractor={(item, index) => `${index}`}
-                        renderItem={({ item, index }) => (
-                            <LogItem
-                                log={item}
-                                isLastItem={index === activeTabGroup.logs.length - 1}
-                            />
-                        )}
-                    />
+                ))}
+            </HStack>
+            <HStack space="lg" className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
+                <FlatList
+                    data={activeTabGroup.logs}
+                    keyExtractor={(item, index) => `${index}`}
+                    renderItem={({ item, index }) => (
+                        <LogItem
+                            log={item}
+                            isLastItem={index === activeTabGroup.logs.length - 1}
+                        />
+                    )}
+                />
 
-                </HStack>
-            </Box>
+            </HStack>
+        </Box>
     );
 };
 const LogItem = ({ log, isLastItem }: {
@@ -259,7 +215,7 @@ const LogItem = ({ log, isLastItem }: {
                     </VStack>
                 </HStack>
                 {!isLastItem && <Divider orientation="vertical" className="h-10 items-center mx-6" />}
-         </VStack>
+            </VStack>
 
         </View>
     );

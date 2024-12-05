@@ -1,15 +1,8 @@
 import React, { useRef, useState } from 'react';
 import {
-  Text,
   Heading,
   Button,
   ButtonText,
-  AlertDialog,
-  AlertDialogBackdrop,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogBody,
-  AlertDialogFooter,
   Select,
   SelectTrigger,
   SelectInput,
@@ -27,7 +20,6 @@ import {
   FormControl,
   FormControlLabelText,
   FormControlLabel,
-  Center,
   Modal,
   ModalBackdrop,
   ModalContent,
@@ -37,11 +29,9 @@ import {
   ModalFooter,
   Icon,
   CloseIcon,
-  HStack,
   VStack,
   Textarea,
   TextareaInput,
-  Pressable,
 } from '../../../ui';
 import { useProcess } from '../../../../hooks/domain/process/use-process';
 import { AlertCircle } from 'lucide-react-native';

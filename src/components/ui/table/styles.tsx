@@ -1,3 +1,4 @@
+
 import { tva } from '@gluestack-ui/nativewind-utils/tva';
 import { isWeb } from '@gluestack-ui/nativewind-utils/IsWeb';
 
@@ -42,3 +43,4 @@ export const tableDataStyle = tva({
 export const tableCaptionStyle = tva({
   base: `${captionTableStyle} px-6 py-[14px] text-[16px] font-normal leading-[22px] text-typography-800 bg-background-50 font-roboto`,
 });
+

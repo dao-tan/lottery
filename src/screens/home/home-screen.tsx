@@ -43,6 +43,10 @@ import {
     SelectTrigger,
     Input,
     InputField,
+    Grid,
+    GridItem,
+    CheckIcon,
+    Box,
 } from "../../components/ui";
 import {
     Blinds,
@@ -54,8 +58,21 @@ import {
     HeadsetIcon,
     AlertCircle,
     ChevronDownIcon,
+    Home,
+    MessageCircle,
+    Plus,
+    SlidersHorizontal,
+    ClipboardCheck,
+    ReceiptText,
+    ClipboardList,
+    LucideIcon,
+    Truck,
+    LayoutTemplate,
+    MonitorCheck,
+    Tag,
+    PieChart,
 } from "lucide-react-native";
-import LogoutAlertDialog from "./LogoutAlertDialog";
+import LogoutAlertDialog from "./logout-alert-dialog";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { UserDetailRes } from "../../hooks/domain/user/types";
 import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
@@ -70,6 +87,12 @@ import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
+import { API_URL } from "../../services/instance";
+interface CreatorData {
+    icon: string;
+    name: string;
+    description: string;
+}
 
 const HomeScreen = () => {
     const [isUsed, setIsUsed] = useState(true);
@@ -77,10 +100,12 @@ const HomeScreen = () => {
     const { data: prizeStructureRes, error, isLoading, isError } = useGetAllPrizeStructureQuery('', isUsed);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const { mutateAsync } = usePrizeStructureUpdateMutation();
+
+    const { useGetCurrentUserQuery } = useUser();
+
+    const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const handleClose = () => setIsDialogOpen(false);
-    const handleOpenProcessPopup = async (id: string) => {
-        console.log(id);
+    const handleOpenProcessPopup =  (id: string) => {
         navigation.navigate(Paths.DetailPrizeStructure, { id })
     }
     type userSchemaDetails = z.infer<typeof userSchema>;
@@ -98,31 +123,183 @@ const HomeScreen = () => {
     } = useForm<userSchemaDetails>({
         resolver: zodResolver(userSchema),
     });
-    const handleUpdate = async (requestId: string) => {
+    const options = [
+        {
+            icon: ClipboardCheck,
+            label: "Bảng kê vé trúng",
+            path: Paths.TicketRewardOrderScreen
+        },
+        {
+            icon: ReceiptText,
+            label: "Phiếu thanh toán",
+            path: Paths.CustomerCreateScreen
 
-        // const res = await mutateAsync({ id: requestId, body: descriptionProcess });
+
+        },
+        {
+            icon: ClipboardList,
+            label: "Phiếu đề nghị chuyển khoản",
+            path: Paths.CustomerCreateScreen
+
+        },
+    ];
+    const options2 = [
+        {
+            icon: Truck,
+            label: "Phiếu bàn giao BKVT",
+            path: Paths.CustomerCreateScreen
+        },
+        {
+            icon: LayoutTemplate,
+            label: "Bảng liệt kê",
+            path: Paths.CustomerCreateScreen
+        },
+        {
+            icon: MonitorCheck,
+            label: "Màn hình kiểm đếm vé trúng",
+            path: Paths.CustomerCreateScreen
+        },
+    ];
+    const options3 = [
+        {
+            icon: ClipboardCheck,
+            label: "BBGN VTT giao thẩm định",
+            path: Paths.CustomerCreateScreen
+
+        },
+        {
+            icon: Tag,
+            label: "BBGN VTT NK lưu trữ",
+            path: Paths.CustomerCreateScreen
+
+        },
+        {
+            icon: PieChart,
+            label: "Báo cáo trả thưởng",
+            path: Paths.CustomerCreateScreen
+
+        },
+    ];
+    const navigationToProfileDetail = () => {
+
     }
+
     return (
-        <VStack className="h-full items-center bg-background-0 m-5">
+        <VStack className="mx-2">
+            <Pressable onPress={navigationToProfileDetail}>
+                <HStack className="justify-between items-center" >
+                    <HStack space="md">
+
+                        <Avatar size="md" >
+                            <AvatarFallbackText>{userRes?.user.fullName}</AvatarFallbackText>
+                            <AvatarImage
+                                source={{
+                                    uri: API_URL! + userRes?.user?.imageUrl,
+                                }}
+                            />
+                        </Avatar>
+
+                        <VStack>
+                            <Text>{userRes?.user?.fullName}</Text>
+                            <Text>{userRes?.user?.email}</Text>
+                        </VStack>
+                    </HStack>
+                </HStack>
+            </Pressable>
             {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Error fetching todos</Heading> : (
-                <View>
-                    {prizeStructureRes?.map(e => {
+                <ScrollView className="p-2">
+                    {prizeStructureRes?.map((e, index) => {
                         return (
-                            <Pressable key={e.prizeStructureId} onPress={() => handleOpenProcessPopup(e.prizeStructureId)}>
+                            <Pressable key={index} onPress={() => handleOpenProcessPopup(e.prizeStructureId)}>
                                 <Text className={`mb-2 text-xl`}>
                                     {e.name}
                                 </Text>
                             </Pressable>
                         );
                     })}
+                    <VStack className="gap-5">
+                        <DashboardOptions options={options} />
+                        <DashboardOptions options={options2} />
+                        <DashboardOptions options={options3} />
+                    </VStack>
 
-                </View>)}
 
-
+                </ScrollView>)}
         </VStack>
 
 
     );
 };
 
+const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: string; path: keyof RootStackParamList }[] }) => {
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const navigate = (path: keyof RootStackParamList) => {
+        if (path == null) return
+        navigation.navigate(path);
+    };
+
+    return (
+
+        <Box className="rounded-xl border border-border-300 bg-white p-5 bg-gray-50">
+            <HStack className="justify-between flex-wrap" space="lg">
+                {options.map((e, index) => {
+                    return (
+                        <Pressable key={index} onPress={() => navigate(e.path)}>
+
+                            <VStack className="items-center max-w-[100px] gap-2">
+                                <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
+                                    <Icon
+                                        as={e.icon}
+                                        size='xl'
+                                        className="text-typography-400 items-center text-blue-600"
+                                    />
+                                </Box>
+                                <Text className="text-center text-black">
+                                    {e.label}
+                                </Text>
+                            </VStack>
+                        </Pressable>
+                    )
+                })}
+            </HStack>
+
+        </Box>
+    );
+};
+
+
+const Section = ({ data }: { data: CreatorData[] }) => {
+    return (
+
+        <Grid className="gap-4" _extra={{
+            className: 'grid-cols-9',
+        }}>
+            <GridItem
+                className="bg-background-50 p-3 rounded-md text-center"
+                _extra={{
+                    className: 'col-span-3',
+                }}
+            >
+                <Text>A</Text>
+            </GridItem>
+            <GridItem
+                className="bg-background-50 p-3 rounded-md text-center"
+                _extra={{
+                    className: 'col-span-3',
+                }}
+            >
+                <Text>B</Text>
+            </GridItem>
+            <GridItem
+                className="bg-background-50 p-3 rounded-md text-center"
+                _extra={{
+                    className: 'col-span-3',
+                }}
+            >
+                <Text>C</Text>
+            </GridItem>
+        </Grid>
+
+    );
+};
 export default HomeScreen;

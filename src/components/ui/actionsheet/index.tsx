@@ -1,5 +1,4 @@
 'use client';
-import React, { useMemo } from 'react';
 import { H4 } from '@expo/html-elements';
 import { Svg } from 'react-native-svg';
 import { createActionsheet } from '@gluestack-ui/actionsheet';
@@ -24,6 +23,8 @@ import {
   AnimatePresence,
   createMotionAnimatedComponent,
 } from '@legendapp/motion';
+import { useMemo } from 'react';
+import React = require('react');
 
 type IPrimitiveIcon = {
   height?: number | string;

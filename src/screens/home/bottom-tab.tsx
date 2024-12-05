@@ -8,12 +8,12 @@ import {
   SlidersHorizontal,
 } from "lucide-react-native";
 import { Box, Text } from "../../components/ui";
-import MobileBottomTabs from "./MobileBottomTabs";
-import MobileModeChangeButton from "./MobileModeChangeButton";
+import MobileModeChangeButton from "./mobile-mode-change-button";
 import MobileProfilePage from "./profile-screen";
-import Explorepage from "./ExplorePage";
-import React from "react";
 import HomeScreen from "./home-screen";
+import MobileBottomTabs from "./mobile-bottom-tabs";
+import CustomerListScreen from "../customer/customer-list";
+import React from "react";
 
 
 const bottomTabs = [
@@ -55,10 +55,10 @@ const BottomTab = () => {
         {activeTab === "Home" && <HomeScreen />}
         {activeTab === "Profile" && <MobileProfilePage isActive />}
         {activeTab === "Explore" &&
-          <HomeScreen />
+          <CustomerListScreen />
         }
         {activeTab === "Filter" &&
-          <HomeScreen />
+          <CustomerListScreen />
         }
         {activeTab === "Listing" &&
           <HomeScreen />

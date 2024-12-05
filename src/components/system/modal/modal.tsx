@@ -1,16 +1,9 @@
 
 import React, { useRef, useState } from 'react';
 import {
-    Text,
     Heading,
     Button,
     ButtonText,
-    AlertDialog,
-    AlertDialogBackdrop,
-    AlertDialogContent,
-    AlertDialogHeader,
-    AlertDialogBody,
-    AlertDialogFooter,
     Select,
     SelectTrigger,
     SelectInput,
@@ -28,14 +21,12 @@ import {
     FormControl,
     FormControlLabelText,
     FormControlLabel,
-    Center,
     Modal,
     ModalBackdrop,
     ModalContent,
     ModalCloseButton,
     ModalHeader,
     ModalBody,
-    ModalFooter,
     Icon,
     CloseIcon,
     HStack,
@@ -43,8 +34,7 @@ import {
     Input,
     InputField,
 } from '../../ui';
-import { useProcess } from '../../../hooks/domain/process/use-process';
-import { AlertCircle, AlertCircleIcon, Keyboard } from 'lucide-react-native';
+import { AlertCircle } from 'lucide-react-native';
 import { z } from 'zod';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';

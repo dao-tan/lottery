@@ -46,3 +46,4 @@ export * from './view';
 export * from './virtualized-list';
 export * from './vstack';
 export * from './table';
+export * from './grid';

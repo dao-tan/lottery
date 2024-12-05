@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { RequestButtonRes } from '../../../../hooks/domain/request/type';
-import { useProcess } from '../../../../hooks/domain/process/use-process';
 import { useRequest } from '../../../../hooks/domain/request/use-request';
 import { t } from 'i18next';
 import PopupApprovalLog from '../popup-approval-log';
@@ -14,18 +13,13 @@ interface CustomCmProcessProps {
 }
 
 const CmProcess: React.FC<CustomCmProcessProps> = ({
-    requestId,
-    modelChange
-}) => {
+    requestId}) => {
     const [isReject, setIsReject] = useState(false);
     const [buttons, setButtons] = useState<RequestButtonRes[]>([]);
     const [stateId, setStateId] = useState('');
     const { useGetActiveButtonQuery,
-        useGetCurrentStateOfRequestQuery,
-        useGetLogsQuery,
-        useInvokeActionMutation,
-        useSendOtpMutation } = useRequest();
-    const { data: currentStateId, error, isLoading, isError, isSuccess, refetch: getCurrentState } = useGetCurrentStateOfRequestQuery({ requestId });
+        useGetCurrentStateOfRequestQuery } = useRequest();
+    const { data: currentStateId, isSuccess, refetch: getCurrentState } = useGetCurrentStateOfRequestQuery({ requestId });
     const { data: activeButtons, isSuccess: actionButtonsIsSuccess, refetch: getActiveButton } = useGetActiveButtonQuery({ requestId });
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isOtpOpen, setIsOtpOpen] = useState(false);
@@ -33,25 +27,18 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
 
     useEffect(() => {
         if (isSuccess) {
-            console.log(currentStateId);
             setStateId(currentStateId);
         }
         if (actionButtonsIsSuccess) {
             setButtons(activeButtons)
         }
     },);
-    const getButtons = async () => {
-
-    }
     const onViewLogs = async () => {
         setIsDialogOpen(true);
     }
     const invokeAction = (btn: RequestButtonRes, description: string = '') => {
         setChooseButton(btn);
         setIsOtpOpen(true);
-    }
-    const getStates = (request: string) => {
-        setStateId(request)
     }
     const refreshState = async () => {
         if (requestId) {
@@ -60,7 +47,6 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
             await getActiveButton();
         }
     };
-
     return (
         <View style={styles.container}>
             {stateId && (

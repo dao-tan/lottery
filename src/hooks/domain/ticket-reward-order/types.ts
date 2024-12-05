@@ -1,0 +1,75 @@
+export interface TicketRewardedOrderRes {
+    ticketRewardedOrderId: string;
+    ticketRewardedOrderDate: string;
+    statusId: string;
+    statusName?: string;
+    ticketTypePriceId: string;
+    ticketTypePriceName?: string;
+    customerTypeId: string;
+    customerTypeName?: string;
+    businessAgencyId: string | null;
+    businessAgencyName: string | null;
+    businessAgencyMemberId: string | null;
+    businessAgencyMemberName: string | null;
+    customerName: string | null;
+    citizenIdNumber: string | null;
+    customerAddress: string | null;
+    receivedById: string | null;
+    receivedUserName: string | null;
+    receivedUserDepartmentName: string | null;
+    description: string | null;
+    isUsed: boolean | null;
+    requestId: string | null;
+    totalAmount?: number;
+    ticketRewardedOrderDetails: TicketRewardedOrderDetailRes[];
+}
+
+export interface TicketRewardedOrderReq {
+    ticketRewardedOrderId?: string;
+    ticketRewardedOrderDate: string;
+    statusId: string;
+    ticketTypePriceId: string;
+    customerTypeId: string;
+    businessAgencyId: string | null;
+    businessAgencyMemberId: string | null;
+    customerName: string | null;
+    citizenIdNumber: string | null;
+    customerAddress: string | null;
+    receivedById: string | null;
+    description: string | null;
+    isUsed: boolean | null;
+    requestId: string | null;
+    totalAmount?: number;
+    ticketRewardedOrderDetails: TicketRewardedOrderDetailReq[];
+}
+
+export interface TicketRewardedOrderDetailRes {
+    ticketRewardedOrderDetailId?: string;
+    ticketRewardedOrderId?: string;
+    prizeStructureDetailId: string | null;
+    ticketQuantity: number | null;
+    prizePrice: number;
+}
+
+export interface TicketRewardedOrderDetailReq {
+    ticketRewardedOrderDetailId?: string;
+    ticketRewardedOrderId?: string;
+    prizeStructureDetailId: string | null;
+    ticketQuantity: number | null;
+    prizePrice: number;
+}
+
+export interface RewardOrderParams
+{
+    textSearch?: string;
+    startDate?: string;
+    endDate?: string;
+    statusId?: string;
+    customerTypeId?: string;
+    isUsed?: boolean
+}
+
+export interface CustomerTypeRes {
+    id: string | null;
+    name: string | null;
+}

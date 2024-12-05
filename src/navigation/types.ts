@@ -9,7 +9,11 @@ export type RootStackParamList = {
   [Paths.OtpScreen]: { phoneNumber: string };
   [Paths.ProfileDetailScreen]: { userDetailRes: UserDetailRes }
   [Paths.DetailPrizeStructure]: { id: string }
-  [Paths.TabLog]:{logs: ProcessLogRes[]}
+  [Paths.TabLog]: { logs: ProcessLogRes[] };
+  [Paths.CustomerCreateScreen]: undefined;
+  [Paths.TicketRewardOrderScreen]: undefined;
+  [Paths.CreateTicketRewardOrderScreen]: undefined;
+  [Paths.DetailTicketRewardOrderScreen]:{ id: string }
 };
 
 export type RootScreenProps<

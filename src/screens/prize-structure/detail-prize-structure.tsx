@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
     HStack,
     Text,
@@ -84,9 +84,8 @@ import {
 } from '../../components/ui';
 import CmProcess from "../../components/system/system-approval-list/cm-process";
 import { PrizeStructureUpdateReq } from "../../hooks/domain/prize-structure/types";
+import React from "react";
 const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailPrizeStructure> }) => {
-    const [requestId, setRequestId] = useState('');
-    const [isUsed, setIsUsed] = useState(true);
     const { useGetAllPrizeStructureQuery, usePrizeStructureUpdateMutation, usePrizeStructureByIdQuery } = usePrizeStructure();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const { mutateAsync } = usePrizeStructureUpdateMutation();
@@ -116,19 +115,11 @@ const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, 
         console.log(prizeStructureUpdateReq);
 
         try {
-            const res = await mutateAsync({ id: prizeStructureUpdateReq.prizeStructureId, body: prizeStructureUpdateReq });
-            console.log('AAAA', res);
-            setRequestId(requestId);
+            await mutateAsync({ id: prizeStructureUpdateReq.prizeStructureId, body: prizeStructureUpdateReq });
         } catch (e) {
             console.log(e);
-            setRequestId('')
         }
     }
-    useEffect(() => {
-        if (isSuccess && prizeStructureByIdRes?.requestId != null) {
-            setRequestId(prizeStructureByIdRes?.requestId!);
-        }
-    }, []);
     return (
         <VStack className="h-full w-full bg-background-0">
             <Box className="md:hidden">
@@ -137,7 +128,7 @@ const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, 
             <ScrollView>
                 {prizeStructureIsLoading ? <Heading>Loading...</Heading> : prizeStructureByIdIsError ? <Heading>Error fetching todos</Heading> : (
                     <View className="m-5 gap-2">
-                        {requestId != '' ? <CmProcess requestId={requestId} modelChange={function (value: string): void {
+                        {prizeStructureByIdRes?.requestId != null ? <CmProcess requestId={prizeStructureByIdRes?.requestId!} modelChange={function (value: string): void {
                             throw new Error("Function not implemented.");
                         }} /> : null}
 
@@ -272,7 +263,7 @@ const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, 
                 title={t('lottery.resend')}
                 description={t('lottery.pleaseTryAgainLater')}
                 cancelText={t('lottery.close')}
-                onRequestIdReceived={async (requestId) => {
+                onRequestIdReceived={async (requestId: string) => {
                     console.log("Received Request ID:", requestId);
                     if (requestId) {
                         // await  getPrizeStructure();

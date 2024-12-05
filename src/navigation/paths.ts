@@ -5,5 +5,9 @@ export const enum Paths {
   ProfileDetailScreen = 'ProfileDetailScreen',
   DetailPrizeStructure = 'DetailPrizeStructure',
   TabLog='TabLog',
+  CustomerCreateScreen = 'CustomerCreateScreen',
+  TicketRewardOrderScreen = 'TicketRewardOrderScreen',
+  CreateTicketRewardOrderScreen = 'CreateTicketRewardOrderScreen',
+  DetailTicketRewardOrderScreen= "DetailTicketRewardOrderScreen"
 
 }

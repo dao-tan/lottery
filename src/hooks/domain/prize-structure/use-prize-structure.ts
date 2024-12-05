@@ -16,10 +16,10 @@ const useGetAllPrizeStructureQuery = (textSearch?: string,isUsed?: boolean) => {
     queryFn: () => PrizeStructureService.getAll(textSearch, isUsed),
   });
 };
-const usePrizeStructureByIdQuery = (id: string) => {
+const usePrizeStructureByIdQuery = (ticketTypePriceId: string) => {
   return useQuery({
-    queryKey: [AuthQueryKey.getById,id],
-    queryFn: () => PrizeStructureService.getById(id),
+    queryKey: [AuthQueryKey.getById,ticketTypePriceId],
+    queryFn: () => PrizeStructureService.getById(ticketTypePriceId),
   });
 };
 const usePrizeStructureUpdateMutation = () => {

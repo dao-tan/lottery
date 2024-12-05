@@ -12,7 +12,7 @@ export const PrizeStructureService = {
         return res;
   },
     async getById(id: string) {
-        console.log('CALL API');
+        console.log('hhh');
 
         return (await apiClient.get<Response<PrizeStructureRes>>(`/api/prize-structures/${id}`)).data.data
     },

@@ -1,4 +1,3 @@
-import React, { useEffect } from "react";
 import {
   HStack,
   Text,
@@ -26,7 +25,7 @@ import {
   MessageCircleQuestionIcon,
   HeadsetIcon,
 } from "lucide-react-native";
-import LogoutAlertDialog from "./LogoutAlertDialog";
+import LogoutAlertDialog from "./logout-alert-dialog";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { UserDetailRes } from "../../hooks/domain/user/types";
 import { API_URL } from "../../services/instance";
@@ -35,6 +34,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
 import { ActivityIndicator } from "react-native";
+import React from "react";
 
 const MobileProfilePage = ({ isActive }: any) => {
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
@@ -81,7 +81,7 @@ const ProfileCard = ({ userDetailRes }: { userDetailRes: UserDetailRes }) => {
         <HStack space="md">
 
           <Avatar size="md" >
-            <AvatarFallbackText>Jane Doe</AvatarFallbackText>
+            <AvatarFallbackText>{userDetailRes.fullName}</AvatarFallbackText>
             <AvatarImage
               source={{
                 uri: API_URL! + userDetailRes?.imageUrl,

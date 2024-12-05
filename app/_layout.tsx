@@ -19,14 +19,16 @@ import { RootStackParamList } from "../src/navigation/types";
 import { createStackNavigator } from "@react-navigation/stack";
 import { SafeAreaView } from "../src/components/ui/safe-area-view";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import Routes from "../src/navigation/Application";
-import ApplicationNavigator from "../src/navigation/Application";
 import { SignIn } from "../src/screens/auth/signin/sign-in";
 import OtpScreen from "../src/screens/auth/signin/otp-screen";
 import BottomTab from "../src/screens/home/bottom-tab";
 import ProfileDetailScreen from "../src/screens/home/profile-detail-screen";
 import '@/src/translations'
 import DetailPrizeStructure from "../src/screens/prize-structure/detail-prize-structure";
+import CustomerCreateScreen from "../src/screens/customer/create-customer";
+import TicketRewardOrderScreen from "../src/screens/ticket-reward-order/ticket-reward-order";
+import { CreateTicketRewardOrderScreen, } from "../src/screens/ticket-reward-order/create-ticket-reward-order";
+import DetailTicketRewardOrderScreen from "../src/screens/ticket-reward-order/detail-ticket-reward-order";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -84,7 +86,10 @@ export default function App() {
                                     <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />
                                     <Stack.Screen component={ProfileDetailScreen} name={Paths.ProfileDetailScreen} />
                                     <Stack.Screen component={DetailPrizeStructure} name={Paths.DetailPrizeStructure} />
-
+                                    <Stack.Screen component={TicketRewardOrderScreen} name={Paths.TicketRewardOrderScreen} />
+                                    <Stack.Screen component={CreateTicketRewardOrderScreen} name={Paths.CreateTicketRewardOrderScreen} />
+                                    <Stack.Screen component={CustomerCreateScreen} name={Paths.CustomerCreateScreen} />
+                                    <Stack.Screen component={DetailTicketRewardOrderScreen} name={Paths.DetailTicketRewardOrderScreen} />
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>

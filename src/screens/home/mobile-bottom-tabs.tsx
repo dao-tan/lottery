@@ -3,8 +3,8 @@ import { Pressable } from "../../components/ui/pressable";
 import { VStack } from "../../components/ui/vstack";
 import { Icon } from "../../components/ui/icon";
 import { useContext } from "react";
-import React from "react";
 import { ThemeContext } from "../../../app/_layout";
+import React from "react";
 
 const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
   const [modalVisible, setModalVisible] = React.useState(false);
