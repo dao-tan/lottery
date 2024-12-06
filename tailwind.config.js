@@ -20,6 +20,11 @@ module.exports = {
       xl: "1280px",
     },
     extend: {
+      flex: {
+        '0': '0 0 auto',
+        '2': '2 2 1%',
+        '3': '3 3 1%',
+      },
       colors: {
         primary: {
           0: "var(--color-primary-0)",
@@ -272,6 +277,41 @@ module.exports = {
         'screen-15': '15vw',
         'screen-10': '10vw',
         'screen-5': '5vw'
+      }),
+      width: ({ theme }) => ({
+        ...theme('spacing'),
+        screen: '100vw',
+        'screen-95': '95vw',
+        'screen-90': '90vw',
+        'screen-80': '80vw',
+        'screen-60': '60vw',
+        'screen-50': '50vw',
+        'screen-40': '40vw',
+        'screen-35': '35vw',
+        'screen-30': '30vw',
+        'screen-25': '25vw',
+        'screen-20': '20vw',
+        'screen-15': '15vw',
+        'screen-10': '10vw',
+        'screen-5': '5vw'
+      }),
+
+      height: ({ theme }) => ({
+        ...theme('spacing'),
+        screen: '100vh',
+        'screen-95': '95vh',
+        'screen-90': '90vh',
+        'screen-80': '80vh',
+        'screen-60': '60vh',
+        'screen-50': '50vh',
+        'screen-40': '40vh',
+        'screen-35': '35vh',
+        'screen-30': '30vh',
+        'screen-25': '25vh',
+        'screen-20': '20vh',
+        'screen-15': '15vh',
+        'screen-10': '10vh',
+        'screen-5': '5vh'
       }),
     },
   },
