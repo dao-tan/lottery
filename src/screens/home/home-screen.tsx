@@ -185,11 +185,10 @@ const HomeScreen = () => {
     }
 
     return (
-        <VStack className="p-4">
+        <VStack className="p-4 h-full gap-4">
             <Pressable onPress={navigationToProfileDetail}>
                 <HStack className="justify-between items-center" >
                     <HStack space="md">
-
                         <Avatar size="md" >
                             <AvatarFallbackText>{userRes?.user.fullName}</AvatarFallbackText>
                             <AvatarImage
@@ -211,7 +210,7 @@ const HomeScreen = () => {
                     {prizeStructureRes?.map((e, index) => {
                         return (
                             <Pressable key={index} onPress={() => handleOpenProcessPopup(e.prizeStructureId)}>
-                                <Text className={`mb-2 text-xl`}>
+                                <Text className={` text-xl`}>
                                     {e.name}
                                 </Text>
                             </Pressable>

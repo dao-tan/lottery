@@ -65,7 +65,7 @@ const BottomTab = () => {
         }
         {/* <MobileModeChangeButton /> */}
       </Box>
-      <Box className="h-[50px] items-center w-full flex md:hidden border-t border-outline-50">
+      <Box className="p-4 -mt-4 items-center w-full flex md:hidden border-t border-outline-50">
         <MobileBottomTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}

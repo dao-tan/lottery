@@ -1,4 +1,4 @@
-import { HStack,Text } from "../../components/ui";
+import { HStack, Text } from "../../components/ui";
 import { Pressable } from "../../components/ui/pressable";
 import { VStack } from "../../components/ui/vstack";
 import { Icon } from "../../components/ui/icon";
@@ -12,7 +12,7 @@ const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
 
   return (
     <>
-      <HStack className="content-center absolute bottom-0 justify-between w-full py-3 px-6 md:hidden">
+      <HStack className=" justify-between w-full  md:hidden  ">
         {bottomTabs.map((tab: any) => {
           return (
             <Pressable
@@ -29,19 +29,17 @@ const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
                 <Icon
                   as={tab.icon}
                   size='md'
-                  className={`${
-                    activeTab === tab.label
-                      ? "text-typography-900"
-                      : "text-typography-400"
-                  }`}
+                  className={`${activeTab === tab.label
+                    ? "text-typography-900"
+                    : "text-typography-400"
+                    }`}
                 />
                 <Text
                   size="xs"
-                  className={`${
-                    activeTab === tab.label
-                      ? "text-typography-900"
-                      : "text-typography-400"
-                  }`}
+                  className={`${activeTab === tab.label
+                    ? "text-typography-900"
+                    : "text-typography-400"
+                    }`}
                 >
                   {tab.label}
                 </Text>
@@ -50,7 +48,7 @@ const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
           );
         })}
       </HStack>
-{/*
+      {/*
       <ListYourPlaceModal
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
