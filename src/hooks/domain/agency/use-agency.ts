@@ -18,7 +18,7 @@ const useGetCurrentUserAgencyQuery = () => {
   return useQuery({
     queryKey: [AgencyKey.getAll],
     queryFn: () => AgencyService.getCurrentUserAgency(),
-    staleTime: 1000 * 60 * 10,
+   // staleTime: 1000 * 60 * 10,
   });
 };
 

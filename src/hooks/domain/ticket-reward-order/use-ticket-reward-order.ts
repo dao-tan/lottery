@@ -8,6 +8,8 @@ import { RewardOrderParams, TicketRewardedOrderReq } from './types';
 const enum TicketRewardOrderQueryKey {
   getAll = 'getAll',
   getById = 'getById',
+    getCustomerTypes = 'getCustomerTypes',
+
 }
 export { TicketRewardOrderQueryKey };
 
@@ -20,7 +22,7 @@ const useGetAllTicketRewardOrderQuery = (params?: RewardOrderParams) => {
 };
 const useGetAllCustomerTypeQuery = () => {
   return useQuery({
-    queryKey: [TicketRewardOrderQueryKey.getAll,],
+    queryKey: [TicketRewardOrderQueryKey.getCustomerTypes,],
     queryFn: () => TicketRewardOrderService.getCustomerTypes(),
   });
 };

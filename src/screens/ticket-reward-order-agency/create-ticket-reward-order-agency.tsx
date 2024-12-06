@@ -118,7 +118,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         ticketTypePriceId: '',
 
         customerTypeId: 'AGENCY',
-        businessAgencyId: userRes?.user.id!,
+        businessAgencyId: userRes?.id!,
         businessAgencyMemberId: null,
         customerName: null,
         citizenIdNumber: null,
@@ -163,14 +163,13 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         calculateTotal();
         ticketRewardedOrderReq.ticketRewardedOrderDate = data.ticketRewardedOrderDate;
         ticketRewardedOrderReq.isUsed = true;
-        ticketRewardedOrderReq.businessAgencyMemberId = userRes?.user.id!;
+        ticketRewardedOrderReq.businessAgencyMemberId = userRes?.id!;
         ticketRewardedOrderReq.businessAgencyId = userCurrentAgency?.businessAgencyId!;
         ticketRewardedOrderReq.ticketTypePriceId = data.ticketTypePriceId;
         ticketRewardedOrderReq.ticketRewardedOrderDetails = [...selectedRewards]
         ticketRewardedOrderReq.ticketRewardedOrderId = (data.ticketRewardedOrderId && data.ticketRewardedOrderId.trim() !== '') ? data.ticketRewardedOrderId : null;
-        ticketRewardedOrderReq.businessAgencyMemberId = userCurrentAgency?.members.find((e) => e.userId === userRes?.user.id)?.businessAgencyMemberId!;
+        ticketRewardedOrderReq.businessAgencyMemberId = userCurrentAgency?.members.find((e) => e.userId === userRes?.id)?.businessAgencyMemberId!;
         if (action == Actions.New) {
-            console.log('New');
             console.log(ticketRewardedOrderReq);
             try {
                 await createTicketRewardOrderAsync({ body: ticketRewardedOrderReq })
@@ -182,8 +181,6 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             }
         }
         if (action == Actions.Edit && ticketRewardedOrderReq.ticketRewardedOrderId != null) {
-            console.log('Edit');
-
             try {
                 console.log(ticketRewardedOrderReq);
 
@@ -215,7 +212,6 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             reset();
             refetch();
             invalidateQuery([TicketRewardOrderQueryKey.getAll]);
-
         }
         if (action == Actions.Edit && isUpdateSuccess) {
             invalidateQuery([TicketRewardOrderQueryKey.getById]);
@@ -238,10 +234,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 console.error("ticketRewardedOrderDetails is not a valid array");
             }
         }
-        if (isCreateError) {
-            console.log('kkkkss');
-
-        }
+       
     }, [isCreateSuccess, isDetailSuccess, isUpdateSuccess]);
     const handleActionSheet = async () => {
         try {
@@ -333,7 +326,6 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                             <VStack>
                                 <ScrollView>
                                     <VStack className="gap-3 p-4 w-full">
-
                                         <CMInput
                                             className="w-full"
                                             name="ticketRewardedOrderId"
@@ -343,7 +335,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                             handleKeyPress={handleKeyPress}
                                             errors={errors}
                                             validationSchema={customerCreateSchema}
-                                        ></CMInput>
+                                        />
                                         <CMInput
                                             className="w-full"
                                             name="ticketRewardedOrderDate"
@@ -355,9 +347,8 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                             isRequired={true}
                                             handleInPutPress={() => showCalendar()}
                                             type="datepicker"
-                                        >
+                                        />
 
-                                        </CMInput>
                                         <CMInput
                                             type='readonly'
                                             className="w-full"
@@ -369,20 +360,19 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                             errors={errors}
                                             isReadOnly={true}
                                             validationSchema={customerCreateSchema}
-                                        >
+                                        />
 
-                                        </CMInput>
                                         <CMInput
                                             className="w-full"
                                             name="businessAgencyId"
-                                            inputText={userRes?.user.fullName}
+                                            inputText={userRes?.fullName}
                                             control={control}
                                             label="lottery.shipper"
                                             handleKeyPress={handleKeyPress}
                                             errors={errors}
                                             isReadOnly={true}
                                             validationSchema={customerCreateSchema}
-                                        ></CMInput>
+                                        />
                                         <FormControl isInvalid={!!errors.ticketTypePriceId}>
                                             <FormControlLabel className="mb-2">
                                                 <FormControlLabelText>{t('lottery.faceValue')}</FormControlLabelText>

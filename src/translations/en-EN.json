@@ -83,7 +83,8 @@
         "showSelected":"Show selected",
         "shipper":"Shipper",
         "unitReceiveBy":"Unit receive by",
-        "customerType":"Customer type"
+        "customerType":"Customer type",
+        "receiveBy":"Receive by"
       },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

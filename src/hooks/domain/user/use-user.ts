@@ -14,7 +14,7 @@ const useGetCurrentUserQuery = () =>
   useQuery({
     queryKey: [UserQueryKey.getUser],
     queryFn: UserServices.getUserCurrent,
-    staleTime: 1000 * 60 * 10,
+    staleTime: 0,
   });
 
 const useUserEditMutation = () => {
@@ -26,21 +26,21 @@ const useUserEditMutation = () => {
 
 const useGetAllUserQuery = (filter?: { activeFlag?: string, searchNameOrId?: string}) => {
   return useQuery({
-    queryKey: [UserQueryKey.getAll,filter],
+    queryKey: [UserQueryKey.getAll, filter],
     queryFn: () => UserServices.get(filter),
   });
 };
 export const useUser = () => {
-  const client = useQueryClient();
-  const invalidateQuery = (queryKeys: UserQueryKey[]) =>
-    client.invalidateQueries({
-      queryKey: queryKeys,
-    });
+  // const client = useQueryClient();
+  // const invalidateQuery = (queryKeys: UserQueryKey[]) =>
+  //   client.invalidateQueries({
+  //     queryKey: queryKeys,
+  //   });
 
   return {
     useGetCurrentUserQuery,
     useGetAllUserQuery,
-    invalidateQuery,
+   // invalidateQuery,
     useUserEditMutation
   };
 };

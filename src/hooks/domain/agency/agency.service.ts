@@ -31,6 +31,8 @@ export const AgencyService = {
         return (await apiClient.delete<Response<AgencyDetailRes>>(`/api/agencies/${agencyId}/members/${agencyMemberId}`)).data.data;
     },
     async getCurrentUserAgency() {
+        console.log('call USER');
+        
         return (await apiClient.get<Response<AgencyDetailRes>>(`/api/agencies/current-user`)).data.data;
     },
     async getAllChildAgency(agencyId: string, params?: { textSearch?: string, isUsed?: boolean }) {

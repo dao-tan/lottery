@@ -76,13 +76,14 @@
       "choosePrize": "Chọn giải",
       "choose": "Chọn",
       "missingTicketType": "Thiếu mệnh giá",
-      "pleaseChooseTicketType": "Vui lòng chọn mệnh giá trước"
-    ,"idExit": "Mã đã tồn tại",
-    "ticketRewardedOrderIdAlreadyInSystem":"Mã bảng kê đã được khai báo trong hệ thống.",
-    "showSelected": "Hiển thị đã chọn",
-    "shipper": "Người giao",
-    "unitReceiveBy": "Đơn vị nhận",
-    "customerType": "Loại khách hàng"
+      "pleaseChooseTicketType": "Vui lòng chọn mệnh giá trước",
+      "idExit": "Mã đã tồn tại",
+      "ticketRewardedOrderIdAlreadyInSystem": "Mã bảng kê đã được khai báo trong hệ thống.",
+      "showSelected": "Hiển thị đã chọn",
+      "shipper": "Người giao",
+      "unitReceiveBy": "Đơn vị nhận",
+      "customerType": "Loại khách hàng",
+      "receiveBy": "Người nhận"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",

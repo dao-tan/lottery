@@ -27,7 +27,6 @@ import {
 } from "lucide-react-native";
 import LogoutAlertDialog from "./logout-alert-dialog";
 import { useUser } from "../../hooks/domain/user/use-user";
-import { UserDetailRes } from "../../hooks/domain/user/types";
 import { API_URL } from "../../services/instance";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -35,6 +34,7 @@ import { RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
 import { ActivityIndicator } from "react-native";
 import React from "react";
+import { UserRes } from "../../hooks/domain/user/types";
 
 const MobileProfilePage = ({ isActive }: any) => {
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
@@ -50,7 +50,7 @@ const MobileProfilePage = ({ isActive }: any) => {
       <VStack className="p-4" space="lg">
         <Heading className="mb-1">Profile</Heading>
 
-        {userRes != null ? <ProfileCard userDetailRes={userRes?.user} /> : null}
+        {userRes != null ? <ProfileCard userDetailRes={userRes} /> : null}
         <Divider className="my-2" />
         <HostingSection />
         <Divider className="my-2" />
@@ -69,7 +69,7 @@ const MobileProfilePage = ({ isActive }: any) => {
   );
 };
 
-const ProfileCard = ({ userDetailRes }: { userDetailRes: UserDetailRes }) => {
+const ProfileCard = ({ userDetailRes }: { userDetailRes: UserRes }) => {
   console.log('saa' + userDetailRes?.fullName);
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const navigationToProfileDetail = () => {
