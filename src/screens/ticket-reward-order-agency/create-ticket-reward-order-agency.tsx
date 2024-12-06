@@ -94,22 +94,20 @@ import { Paths } from "../../navigation/paths";
 const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const action = route.params.action;
     const customerCreateSchema = z.object({
-        ticketRewardedOrderId: z.string(),//MA BANG KE
-        ticketRewardedOrderDate: z.string().min(1, t("lottery.required"),),//NGAY BANG KE
-        businessAgencyId: z.string().min(1, t("lottery.required"),),//KHACH HANG
-        businessAgencyMemberId: z.string().min(1, t("lottery.required"),),//
+        ticketRewardedOrderId: z.string(),
+        ticketRewardedOrderDate: z.string().min(1, t("lottery.required"),),
+        businessAgencyMemberId: z.string(),
+        businessAgencyId: z.string(),
         ticketTypePriceId: z.string().min(1, t("lottery.required")),
-        customerTypeId: z.string().min(1, t("lottery.required")),
-        receivedById: z.string().min(1, t("lottery.required")),//NGUOI NHAN
     });
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
 
-    const { useGetAllUserQuery } = useUser();
-    const { data: userRes, } = useGetAllUserQuery();
-    const {  useGetAllAgencyQuery } = useAgency();
-    const { data: agencies, isSuccess: isGetAllAgency } = useGetAllAgencyQuery({isUsed:true});
+    const { useGetCurrentUserQuery } = useUser();
+    const { data: userRes, } = useGetCurrentUserQuery();
+    const { useGetCurrentUserAgencyQuery } = useAgency();
+    const { data: userCurrentAgency, isSuccess: isUserCurrentAgencySuccess } = useGetCurrentUserAgencyQuery();
     const { useTicketTypeByIdQuery } = useTicketType();
     const { data: ticketTypes } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const [ticketRewardedOrderReq, setTicketRewardedOrderReq] = React.useState<TicketRewardedOrderReq>({
@@ -117,8 +115,8 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         ticketRewardedOrderDate: '',
         statusId: 'TICKET_REWARD_ORDER_STATUS_NEW',
         ticketTypePriceId: '',
-        customerTypeId: '',
-        businessAgencyId: null,
+        customerTypeId: 'AGENCY',
+        businessAgencyId: userRes?.user.id!,
         businessAgencyMemberId: null,
         customerName: null,
         citizenIdNumber: null,
@@ -163,12 +161,12 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         calculateTotal();
         ticketRewardedOrderReq.ticketRewardedOrderDate = data.ticketRewardedOrderDate;
         ticketRewardedOrderReq.isUsed = true;
-        ticketRewardedOrderReq.businessAgencyMemberId = data.businessAgencyMemberId;
-        ticketRewardedOrderReq.businessAgencyId = data.businessAgencyId;
+        ticketRewardedOrderReq.businessAgencyMemberId = userRes?.user.id!;
+        ticketRewardedOrderReq.businessAgencyId = userCurrentAgency?.businessAgencyId!;
         ticketRewardedOrderReq.ticketTypePriceId = data.ticketTypePriceId;
         ticketRewardedOrderReq.ticketRewardedOrderDetails = [...selectedRewards]
         ticketRewardedOrderReq.ticketRewardedOrderId = (data.ticketRewardedOrderId && data.ticketRewardedOrderId.trim() !== '') ? data.ticketRewardedOrderId : null;
-        ticketRewardedOrderReq.businessAgencyMemberId = null;
+        ticketRewardedOrderReq.businessAgencyMemberId = userCurrentAgency?.members.find((e) => e.userId === userRes?.user.id)?.businessAgencyMemberId!;
         if (action == Actions.New) {
             console.log('New');
             console.log(ticketRewardedOrderReq);
@@ -226,7 +224,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             reset({
                 ticketRewardedOrderId: res.ticketRewardedOrderId || '',
                 ticketRewardedOrderDate: res.ticketRewardedOrderDate || new Date().toISOString(),
-                customerTypeId: res.customerTypeId || '',
+                businessAgencyMemberId: res.businessAgencyMemberId || '',
                 businessAgencyId: res.businessAgencyId || '',
                 ticketTypePriceId: res.ticketTypePriceId || ''
             });
@@ -401,55 +399,30 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                 </FormControlErrorText>
                                             </FormControlError>
                                         </FormControl>
-                                        <FormControl isInvalid={!!errors.customerTypeId}>
-                                            <FormControlLabel className="mb-2">
+
+                                        <FormControl
+                                            className="w-full"
+                                        >
+                                            <FormControlLabel>
                                                 <FormControlLabelText>{t('lottery.customer')}</FormControlLabelText>
-                                                <FormControlLabelText className="text-red-600">*</FormControlLabelText>
                                             </FormControlLabel>
                                             <Controller
                                                 defaultValue=""
-                                                name="customerTypeId"
+                                                name="businessAgencyMemberId"
                                                 control={control}
-                                                rules={{
-                                                    validate: async (value) => {
-                                                        try {
-                                                            await customerCreateSchema.parseAsync({ customerName: value });
-                                                            return true;
-                                                        } catch (error: any) {
-                                                            return error.message;
-                                                        }
-                                                    },
-                                                }}
-                                                render={({ field: { onChange, value } }) => (
-
-                                                    <Select className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}
-                                                        onValueChange={(value) => setValue('customerTypeId', value)} >
-                                                        <SelectTrigger variant="outline" size="md" >
-                                                            <SelectInput
-                                                                value={new Intl.NumberFormat('de-DE').format(handleTicketType(value))}
-                                                                placeholder={t('lottery.faceValue')} />
-                                                            <SelectIcon className="mr-3" as={ChevronDownIcon} />
-                                                        </SelectTrigger>
-                                                        <SelectPortal>
-                                                            <SelectBackdrop />
-                                                            <SelectContent className='h-full'>
-                                                                <SelectDragIndicatorWrapper>
-                                                                    <SelectDragIndicator />
-                                                                </SelectDragIndicatorWrapper>
-                                                                {agencies?.map((e, index) => (
-                                                                    <SelectItem key={index} label={e.name} value={e.businessAgencyId} />
-                                                                ))}
-                                                            </SelectContent>
-                                                        </SelectPortal>
-                                                    </Select>
+                                                render={({ field: { onChange, onBlur, value } }) => (
+                                                    <Input size="lg" isReadOnly={true}>
+                                                        <InputField
+                                                            size="xl"
+                                                            value={userCurrentAgency?.name}
+                                                            onChangeText={onChange}
+                                                            onBlur={onBlur}
+                                                            onSubmitEditing={handleKeyPress}
+                                                            returnKeyType="done"
+                                                        />
+                                                    </Input>
                                                 )}
                                             />
-                                            <FormControlError>
-                                                <FormControlErrorIcon as={AlertTriangle} />
-                                                <FormControlErrorText>
-                                                    {errors?.ticketTypePriceId?.message && t('lottery.required')}
-                                                </FormControlErrorText>
-                                            </FormControlError>
                                         </FormControl>
                                         <FormControl
                                             className="w-full"
@@ -464,7 +437,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                 render={({ field: { onChange, onBlur, value } }) => (
                                                     <Input size="lg" isReadOnly={true}>
                                                         <InputField
-                                                            value={value}
+                                                            value={userRes?.user.fullName}
                                                             onChangeText={onChange}
                                                             onBlur={onBlur}
                                                             onSubmitEditing={handleKeyPress}
@@ -496,6 +469,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                 render={({ field: { onChange, value } }) => (
 
                                                     <Select className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}
+                                                        //  defaultValue={handleTicketType}
                                                         onValueChange={(value) => setValue('ticketTypePriceId', value)} >
                                                         <SelectTrigger variant="outline" size="md" >
                                                             <SelectInput
@@ -547,10 +521,10 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                         children={() => (
                             <ScrollView >
 
-                                <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
-                                    <HStack className="justify-between items-center">
+                                <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                    <HStack className="flex justify-between items-center">
                                         <Text
-                                            className="text-typography-900 font-bold "
+                                            className="text-typography-900 font-bold flex-shrink"
                                             numberOfLines={2} // Limit to 2 lines
                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                         >
@@ -666,7 +640,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                     </CheckboxIndicator>
                                     <CheckboxLabel>{t('lottery.showSelected')}</CheckboxLabel>
                                 </Checkbox>
-                                </HStack>
+                            </HStack>
                         </HStack>
                     </Box>
                     <ScrollView className="w-full" scrollEnabled={true}>
@@ -869,4 +843,4 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         </View>
     );
 };
-export { CreateTicketRewardOrderAgencyScreen as CreateTicketRewardOrderScreen, };
+export { CreateTicketRewardOrderAgencyScreen };

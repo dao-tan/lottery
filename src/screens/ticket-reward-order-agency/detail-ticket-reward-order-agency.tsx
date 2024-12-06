@@ -31,7 +31,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigateToEdit = (id: string) => {
-        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.CreateTicketRewardOrderAgencyScreen, { action: Actions.Edit, id: id });
     };
     return (
         <View className="h-full w-full bg-background-0">

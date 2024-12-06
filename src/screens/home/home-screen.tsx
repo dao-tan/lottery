@@ -143,7 +143,7 @@ const HomeScreen = () => {
         },
         {
             icon: ClipboardList,
-            label: "Phiếu đề nghị chuyển khoản",
+            label: "Phiếu đề\nnghị chuyển khoản",
             path: Paths.CustomerCreateScreen
 
         },
@@ -250,7 +250,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                     return (
                         <Pressable key={index} onPress={() => navigate(e.path)}>
 
-                            <VStack className="items-center max-w-screen-20 gap-2">
+                            <VStack className="items-center max-w-[100px] gap-2">
                                 <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
                                     <Icon
                                         as={e.icon}

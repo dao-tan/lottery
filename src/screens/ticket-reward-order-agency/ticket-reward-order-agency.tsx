@@ -33,6 +33,7 @@ import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types";
+import { debounce } from 'lodash';
 
 const TicketRewardOrderAgencyScreen = () => {
     const [isUsed, setIsUsed] = useState(true);
@@ -45,8 +46,12 @@ const TicketRewardOrderAgencyScreen = () => {
         customerTypeId: null,
         isUsed: true,
     };
-    const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderQuery(params);
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [textSearch, setTextSearch] = useState<string | null>(null);
+
+    const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderQuery({
+        ...params,
+        textSearch,
+    });    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const handleClose = () => setIsDialogOpen(false);
     const handleOpenProcessPopup = async (id: string) => {
@@ -75,14 +80,21 @@ const TicketRewardOrderAgencyScreen = () => {
     });
 
     const navigate = () => {
-        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreateTicketRewardOrderAgencyScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
-        navigation.navigate(Paths.DetailTicketRewardOrderScreen, { id });
-      //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.DetailTicketRewardOrderAgencyScreen, { id });
+        //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
     };
     const [refreshing, setRefreshing] = React.useState(false);
+    const debouncedSearch = debounce((text: string) => {
+        setTextSearch(text);
+        refetch();
+    }, 500); // Gọi API sau 500ms kể từ lần nhập cuối
 
+    const handleSearch = (text: string) => {
+        debouncedSearch(text);
+    };
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
@@ -93,30 +105,29 @@ const TicketRewardOrderAgencyScreen = () => {
 
     return (
         <SafeAreaView >
-            <VStack className="px-4 md:px-10 md:pt-6 md:pb-0 max-w-[1500px] self-center  mb-20 md:mb-2"
+            <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketRewardOrder')} />
                 </Box>
-                <HStack space="md" className="items-center w-full">
+                <HStack space="md" className="items-center w-full px-4">
                     <Input
                         className="text-center md:hidden border-border-100"
                         style={{ flex: 3 }}
+
                     >
-                        <InputField placeholder="Search" />
+                        <InputField
+                            placeholder="Search"
+                            // value={textSearch || ''}
+                            onChangeText={(e) => handleSearch(e)}
+                        />
                         <InputSlot className="pr-3">
                             <InputIcon as={QrCodeIcon} />
                         </InputSlot>
                     </Input>
-                    {/* <Button
-                        onPress={onSubmit}
-                        className="bg-primary-500 rounded-md"
-                    >
-                        <ButtonText className="font-medium">{t('lottery.add')}</ButtonText>
-                    </Button> */}
                 </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" color="#0000ff" /> : (isError || !res) ? <Heading>Error fetching todos</Heading> : (
-                    <ScrollView refreshControl={
+                    <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5">
@@ -176,8 +187,7 @@ const TicketRewardOrderAgencyScreen = () => {
                 placement="bottom right"
                 onPress={navigate}
             >
-                {/* ShoppingCartIcon is imported from 'lucide-react-native' */}
-                <FabIcon as={AddIcon} className="h-4 w-4" />
+                <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
             </Fab>
         </SafeAreaView>
     );
