@@ -77,7 +77,9 @@
       "choosePrize": "Choose prize",
       "choose": "Choose",
       "missingTicketType": "Missing ticket type",
-      "pleaseChooseTicketType": "Please choose ticket type"
+      "pleaseChooseTicketType": "Please choose ticket type",
+      "idExit":"Exist code",
+        "ticketRewardedOrderIdAlreadyInSystem": "Ticket rewarded order id already in system"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

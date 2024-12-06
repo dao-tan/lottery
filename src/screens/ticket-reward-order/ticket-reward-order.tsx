@@ -91,8 +91,8 @@ const TicketRewardOrderScreen = () => {
         navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
-        // navigation.navigate(Paths.DetailTicketRewardOrderScreen, { id });
-        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.DetailTicketRewardOrderScreen, { id });
+      //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
     };
     const [refreshing, setRefreshing] = React.useState(false);
 

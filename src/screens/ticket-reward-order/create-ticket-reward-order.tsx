@@ -98,6 +98,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     });
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isDialogOpenError, setIsDialogOpenError] = useState(false);
+
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const { useGetCurrentUserAgencyQuery } = useAgency();
@@ -161,7 +163,10 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             try {
                 await createTicketRewardOrderAsync({ body: ticketRewardedOrderReq })
             } catch (error) {
-                console.error('Error updating order:', error);
+                // if (error == "message.ticketRewardedOrderIdAlreadyInSystem") {
+                console.log(error);
+                setIsDialogOpenError(true);
+                //  }
             }
         }
         if (action == Actions.Edit && ticketRewardedOrderReq.ticketRewardedOrderId != null) {
@@ -178,7 +183,10 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
     };
     const [showActionSheet, setShowActionSheet] = React.useState(false)
-    const handleClose = () => setShowActionSheet(false)
+    const handleClose = () => {
+        setShowActionSheet(false);
+        setIsDialogOpenError(false);
+    }
     const Tab = createMaterialTopTabNavigator();
     const handleKeyPress = () => {
         Keyboard.dismiss();
@@ -201,9 +209,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             invalidateQuery([TicketRewardOrderQueryKey.getById]);
             setIsDialogOpen(true);
         }
-        if (isDetailSuccess && res && action == Actions.Edit) {
+        if (isDetailSuccess && res && action == Actions.Edit && !isUpdateSuccess) {
             console.log('Ticket reward order detail', res);
-
             reset({
                 ticketRewardedOrderId: res.ticketRewardedOrderId || '',
                 ticketRewardedOrderDate: res.ticketRewardedOrderDate || new Date().toISOString(),
@@ -218,6 +225,9 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             } else {
                 console.error("ticketRewardedOrderDetails is not a valid array");
             }
+        }
+        if (isCreateError) {
+            console.log('kkkkss');
 
         }
     }, [isCreateSuccess, isDetailSuccess, isUpdateSuccess]);
@@ -278,18 +288,15 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         };
         console.log(selectedRewards);
         ticketRewardedOrderReq.totalAmount = totalPrice.total;
-        console.log(ticketRewardedOrderReq.totalAmount);
-
     }
 
     const filterQuantity = (prizeStructureDetailId: string) => {
         return selectedRewards.find(d => d.prizeStructureDetailId === prizeStructureDetailId)?.ticketQuantity?.toString();
 
     }
-    const handleTicketType = () => {
+    const handleTicketType = (ticketTypePriceId: string) => {
         if (!ticketTypes) return 0;
-        return ticketTypes!.find(d => d.ticketTypePriceId === res?.ticketTypePriceId)?.price ?? 0;
-
+        return ticketTypes!.find(d => d.ticketTypePriceId === ticketTypePriceId)?.price ?? 0;
     }
     return (
         <View className="h-full w-full bg-background-0">
@@ -450,16 +457,18 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 }}
                                                 render={({ field: { onChange, value } }) => (
 
-                                                    <Select
+                                                    <Select className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}
                                                         //  defaultValue={handleTicketType}
                                                         onValueChange={(value) => setValue('ticketTypePriceId', value)} >
                                                         <SelectTrigger variant="outline" size="md" >
-                                                            <SelectInput value={new Intl.NumberFormat('de-DE').format(handleTicketType())} placeholder={t('lottery.faceValue')} />
+                                                            <SelectInput
+                                                                value={new Intl.NumberFormat('de-DE').format(handleTicketType(value))}
+                                                                placeholder={t('lottery.faceValue')} />
                                                             <SelectIcon className="mr-3" as={ChevronDownIcon} />
                                                         </SelectTrigger>
                                                         <SelectPortal>
                                                             <SelectBackdrop />
-                                                            <SelectContent>
+                                                            <SelectContent className='h-full'>
                                                                 <SelectDragIndicatorWrapper>
                                                                     <SelectDragIndicator />
                                                                 </SelectDragIndicatorWrapper>
@@ -776,6 +785,14 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 onClose={handleCloseDialog}
                 title={t('lottery.savedSuccessfully')}
                 description={t('lottery.dataSuccessfully')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
+            <CustomAlertDialog
+                isOpen={isDialogOpenError}
+                onClose={handleClose}
+                title={t('lottery.idExit')}
+                description={t('lottery.ticketRewardedOrderIdAlreadyInSystem')}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />

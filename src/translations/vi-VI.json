@@ -77,6 +77,8 @@
       "choose": "Chọn",
       "missingTicketType": "Thiếu mệnh giá",
       "pleaseChooseTicketType": "Vui lòng chọn mệnh giá trước"
+    ,"idExit": "Mã đã tồn tại",
+    "ticketRewardedOrderIdAlreadyInSystem":"Mã bảng kê đã được khai báo trong hệ thống."
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",

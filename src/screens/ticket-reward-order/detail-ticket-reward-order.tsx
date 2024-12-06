@@ -8,7 +8,8 @@ import {
     Divider,
     Heading,
     Icon,
-    ArrowRightIcon
+    ArrowRightIcon,
+    Pressable
 } from "../../components/ui";
 
 import React from "react";
@@ -16,22 +17,37 @@ import { ActivityIndicator } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { RouteProp } from "@react-navigation/native";
+import { RouteProp, useNavigation } from "@react-navigation/native";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
-import { RootStackParamList } from "../../navigation/types";
+import { Actions, RootStackParamList } from "../../navigation/types";
+import { Edit } from "lucide-react-native";
+import { StackNavigationProp } from "@react-navigation/stack";
 
 
 const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const { useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
     const { data: res, error, isLoading, isError } = useTicketRewardOrderByIdQuery(route.params.id);
     const Tab = createMaterialTopTabNavigator();
-
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const navigateToEdit = (id: string) => {
+        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
+    };
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
                 <Box className="md:hidden">
-                    <MobileHeader title={t('lottery.ticketRewardOrderDetail')} />
+                    <MobileHeader
+                        title={t('lottery.ticketRewardOrderDetail')}
+                        rightComponent={
+                            res?.ticketRewardedOrderId != null ? (
+                                <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
+                                    <Icon as={Edit} className="text-blue-500" size='xl'/>
+                                </Pressable>
+                            ) : null
+                        }
+                    />
+
                 </Box>
 
                 <Tab.Navigator>

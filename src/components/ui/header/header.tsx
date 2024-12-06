@@ -6,15 +6,17 @@ import React from "react";
 
 type MobileHeaderProps = {
     title: string;
+    rightComponent?: React.ReactNode;
 };
 
-const MobileHeader = ({ title }: MobileHeaderProps) => {
+const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     return (
         <HStack
             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
             space="md"
         >
+            {/* Phần bên trái */}
             <HStack className="items-center" space="xl">
                 <Pressable
                     onPress={() => {
@@ -23,8 +25,15 @@ const MobileHeader = ({ title }: MobileHeaderProps) => {
                 >
                     <Icon as={ChevronLeftIcon} className="text-slate-900" />
                 </Pressable>
-                <Text className="text-slate-900 bold" size="xl" >{title}</Text>
+                <Text className="text-slate-900 bold" size="xl">{title}</Text>
             </HStack>
+
+            {/* Phần bên phải */}
+            {rightComponent && (
+                <HStack className="items-center">
+                    {rightComponent}
+                </HStack>
+            )}
         </HStack>
     );
 };
