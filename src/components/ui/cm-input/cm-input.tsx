@@ -18,9 +18,10 @@ interface CMInputProps {
     placeholder?: string;
     children?: any;
     isReadOnly?: boolean;
+    inputText?: string | null;
 }
 
-const CMInput: React.FC<CMInputProps> = ({ name, control, label, defaultValue = "", handleKeyPress, handleInPutPress, errors, validationSchema, className, children, placeholder, isReadOnly }) => {
+const CMInput: React.FC<CMInputProps> = ({ name, control, label, defaultValue = "", handleKeyPress, handleInPutPress, errors, validationSchema, className, children, placeholder, isReadOnly, inputText }) => {
     const { t } = useTranslation();
 
     return (
@@ -43,16 +44,15 @@ const CMInput: React.FC<CMInputProps> = ({ name, control, label, defaultValue = 
                     },
                 }}
                 render={({ field: { onChange, onBlur, value } }) => (
-                    <Input>
+                    <Input isReadOnly={isReadOnly}>
                         <InputField
-                            value={value}
+                            value={inputText ?? value}
                             placeholder={t(placeholder)}
                             onChangeText={onChange}
                             onBlur={onBlur}
                             onSubmitEditing={handleKeyPress}
                             returnKeyType="done"
                             onPress={handleInPutPress}
-                            readOnly={isReadOnly}
                         />
                     </Input>
                 )}
