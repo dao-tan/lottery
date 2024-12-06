@@ -1,34 +1,25 @@
-import FontAwesome from "@expo/vector-icons/FontAwesome";
+import { GluestackUIProvider } from "@/src/components/ui/gluestack-ui-provider";
+import '@/src/translations';
 import {
-    DarkTheme,
     DefaultTheme,
     NavigationContainer,
-    NavigationIndependentTree,
-    ThemeProvider,
+    NavigationIndependentTree
 } from "@react-navigation/native";
-import { useFonts } from "expo-font";
-import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
-import { GluestackUIProvider } from "@/src/components/ui/gluestack-ui-provider";
-import { useColorScheme } from "@/src/components/useColorScheme";
-import "../global.css";
+import { createStackNavigator } from "@react-navigation/stack";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
-import { Paths } from "../src/navigation/paths";
-import { RootStackParamList } from "../src/navigation/types";
-import { createStackNavigator } from "@react-navigation/stack";
+import "../global.css";
 import { SafeAreaView } from "../src/components/ui/safe-area-view";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { SignIn } from "../src/screens/auth/signin/sign-in";
+import { Paths } from "../src/navigation/paths";
 import OtpScreen from "../src/screens/auth/signin/otp-screen";
+import { SignIn } from "../src/screens/auth/signin/sign-in";
+import CustomerCreateScreen from "../src/screens/customer/create-customer";
 import BottomTab from "../src/screens/home/bottom-tab";
 import ProfileDetailScreen from "../src/screens/home/profile-detail-screen";
-import '@/src/translations'
 import DetailPrizeStructure from "../src/screens/prize-structure/detail-prize-structure";
-import CustomerCreateScreen from "../src/screens/customer/create-customer";
-import TicketRewardOrderScreen from "../src/screens/ticket-reward-order/ticket-reward-order";
 import { CreateTicketRewardOrderScreen, } from "../src/screens/ticket-reward-order/create-ticket-reward-order";
 import DetailTicketRewardOrderScreen from "../src/screens/ticket-reward-order/detail-ticket-reward-order";
+import TicketRewardOrderScreen from "../src/screens/ticket-reward-order/ticket-reward-order";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -93,7 +84,6 @@ export default function App() {
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>
-
                     </SafeAreaView>
                 </GluestackUIProvider>
             </ThemeContext.Provider>

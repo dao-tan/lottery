@@ -92,7 +92,7 @@ const TicketRewardOrderScreen = () => {
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailTicketRewardOrderScreen, { id });
-      //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
+        //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
     };
     const [refreshing, setRefreshing] = React.useState(false);
 
@@ -106,15 +106,15 @@ const TicketRewardOrderScreen = () => {
 
     return (
         <SafeAreaView >
-            <VStack className="px-4 md:px-10 md:pt-6 md:pb-0 max-w-[1500px] self-center  mb-20 md:mb-2"
+            <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketRewardOrder')} />
                 </Box>
-                <HStack space="md" className="items-center w-full">
+                <HStack space="md" className="items-center w-full px-4">
                     <Input
-                        className="text-center md:hidden border-border-100"
-                        style={{ flex: 3 }}
+                        className="text-center md:hidden border-border-100 "
+                        style={{ flex: 1 }}
                     >
                         <InputField placeholder="Search" />
                         <InputSlot className="pr-3">
@@ -129,7 +129,7 @@ const TicketRewardOrderScreen = () => {
                     </Button> */}
                 </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" color="#0000ff" /> : (isError || !res) ? <Heading>Error fetching todos</Heading> : (
-                    <ScrollView refreshControl={
+                    <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5">
