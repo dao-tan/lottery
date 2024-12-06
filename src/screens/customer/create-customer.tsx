@@ -37,6 +37,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Keyboard } from "react-native";
 import { AlertTriangle } from "lucide-react-native";
 import { theme } from "../../common/color/theme";
+import CmInput from "@/src/components/ui/cm-input/cm-input";
 
 
 
@@ -93,7 +94,7 @@ const CustomerCreateScreen = () => {
         handleSubmit(onSubmit)();
     };
     const onSubmit = (data: LoginSchemaType) => {
-        console.log('kkk');
+        console.log(data);
 
     };
     return (
@@ -109,208 +110,60 @@ const CustomerCreateScreen = () => {
                 }}
             >
                 <VStack className="gap-3 p-4">
-                    <FormControl
-                        isInvalid={!!errors?.customerCode}
-                        className="w-full"
+                    <CmInput
+                        className="w-full "
+                        name="customerCode"
+                        control={control}
+                        label="lottery.customerCode"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
+                    ></CmInput>
+                    <CmInput
+                        className="w-full "
+                        name="customerName"
+                        control={control}
+                        label="lottery.customerName"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
+                    ></CmInput>
+                    <CmInput
+                        className="w-full "
+                        name="customerCode"
+                        control={control}
+                        label="lottery.shortName"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
                     >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.customerCode')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-                            rules={{
-                                validate: async (value) => {
-                                    try {
-                                        await customerCreateSchema.parseAsync({ email: value });
-                                        return true;
-                                    } catch (error: any) {
-                                        return error.message;
-                                    }
-                                },
-                            }}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        placeholder={t("lottery.autoGenerateCode")}
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-                        <FormControlError>
-                            <FormControlErrorIcon as={AlertTriangle} />
-                            <FormControlErrorText>
-                                {errors?.customerCode?.message}
-                            </FormControlErrorText>
-                        </FormControlError>
-                    </FormControl>
-                    <FormControl
-                        isInvalid={!!errors?.customerName}
-                        className="w-full"
+                    </CmInput>
+                    <CmInput
+                        className="w-full "
+                        name="faxNumber"
+                        control={control}
+                        label="lottery.faxNumber"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
                     >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.customerName')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerName"
-                            control={control}
-                            rules={{
-                                validate: async (value) => {
-                                    try {
-                                        await customerCreateSchema.parseAsync({ email: value });
-                                        return true;
-                                    } catch (error: any) {
-                                        return error.message;
-                                    }
-                                },
-                            }}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-                        <FormControlError>
-                            <FormControlErrorIcon as={AlertTriangle} />
-                            <FormControlErrorText>
-                                {errors?.customerName?.message}
-                            </FormControlErrorText>
-                        </FormControlError>
-                    </FormControl><FormControl
-                        className="w-full"
+                        {console.log('errors', errors)}
+                    </CmInput>
+                    <CmInput
+                        className="w-full "
+                        name="customerCode"
+                        control={control}
+                        label="lottery.legalRepresentative"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
                     >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.shortName')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-                    </FormControl><FormControl
-                        isInvalid={!!errors?.faxNumber}
-                        className="w-full"
+                    </CmInput>
+                    <CmInput
+                        validationSchema={customerCreateSchema}
+                        className="w-full "
+                        name="faxNumber"
+                        control={control}
+                        label="lottery.faxNumber"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
                     >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.faxNumber')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="faxNumber"
-                            control={control}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-                        <FormControlError>
-                            <FormControlErrorIcon as={AlertTriangle} />
-                            <FormControlErrorText>
-                                {errors?.faxNumber?.message}
-                            </FormControlErrorText>
-                        </FormControlError>
-                    </FormControl><FormControl
-                        className="w-full"
-                    >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.legalRepresentative')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-
-                    </FormControl><FormControl
-                        className="w-full"
-                    >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.DateOfEstablishment')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-
-                    </FormControl>
-                    {/* <FormControl
-                        className="w-full"
-                    >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.PersonnelSize')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-                    </FormControl> */}
+                    </CmInput>
                     <Text className="text-black">
                         {t('lottery.PersonnelSize')}
                     </Text>
@@ -343,103 +196,35 @@ const CustomerCreateScreen = () => {
                             </SelectContent>
                         </SelectPortal>
                     </Select>
+                    <CmInput
+                        className="w-full "
+                        name="customerCode"
+                        control={control}
+                        label="lottery.email"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
+                    ></CmInput>
 
-                    <FormControl
-                        className="w-full"
+                    <CmInput
+                        className="w-full "
+                        name="customerCode"
+                        control={control}
+                        label="lottery.fax"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
+                    ></CmInput>
+                    <CmInput
+                        className="w-full "
+                        name="customerCode"
+                        control={control}
+                        label="lottery.address"
+                        handleKeyPress={handleKeyPress}
+                        errors={errors}
                     >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.email')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
 
-                    </FormControl><FormControl
-                        className="w-full"
-                    >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.phoneNumber')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-
-                    </FormControl><FormControl
-                        className="w-full"
-                    >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.fax')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-
-                    </FormControl><FormControl
-                        className="w-full"
-                    >
-                        <FormControlLabel>
-                            <FormControlLabelText>{t('lottery.address')}</FormControlLabelText>
-                        </FormControlLabel>
-                        <Controller
-                            defaultValue=""
-                            name="customerCode"
-                            control={control}
-
-                            render={({ field: { onChange, onBlur, value } }) => (
-                                <Input>
-                                    <InputField
-                                        value={value}
-                                        onChangeText={onChange}
-                                        onBlur={onBlur}
-                                        onSubmitEditing={handleKeyPress}
-                                        returnKeyType="done"
-                                    />
-                                </Input>
-                            )}
-                        />
-
-                    </FormControl>
+                    </CmInput>
                 </VStack>
-            </ScrollView>
+            </ScrollView >
             <Button
                 className="mx-3"
                 size="md"
@@ -460,7 +245,7 @@ const CustomerCreateScreen = () => {
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
-        </VStack>
+        </VStack >
     );
 };
 export default CustomerCreateScreen;

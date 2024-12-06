@@ -71,7 +71,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useCustomer } from "../../hooks/domain/customer/use-customer";
 import { useCallback, useEffect, useRef, useState } from "react";
 import React from "react";
-import { ActivityIndicator, Keyboard, TextInput } from "react-native";
+import { ActivityIndicator, Keyboard, TextInput, TouchableWithoutFeedback } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
@@ -89,6 +89,7 @@ import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
+import CMInput from "@/src/components/ui/cm-input/cm-input";
 
 
 const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
@@ -115,6 +116,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         ticketRewardedOrderDate: '',
         statusId: 'TICKET_REWARD_ORDER_STATUS_NEW',
         ticketTypePriceId: '',
+
         customerTypeId: 'AGENCY',
         businessAgencyId: userRes?.user.id!,
         businessAgencyMemberId: null,
@@ -288,6 +290,8 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     const [isCalendarVisible, setCalendarVisible] = useState(false);
 
     const showCalendar = () => {
+        console.log('1');
+
         setCalendarVisible(true);
     };
     const calculateTotal = () => {
@@ -329,124 +333,56 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                             <VStack>
                                 <ScrollView>
                                     <VStack className="gap-3 p-4 w-full">
-                                        <FormControl
-                                            className="w-full"
-                                        >
-                                            <FormControlLabel>
-                                                <FormControlLabelText>{t('lottery.ticketRewardOrderCode')}</FormControlLabelText>
-                                                <FormControlLabelText className="text-red-600">*</FormControlLabelText>
-                                            </FormControlLabel>
-                                            <Controller
-                                                defaultValue=""
-                                                name="ticketRewardedOrderId"
-                                                control={control}
-                                                render={({ field: { onChange, onBlur, value } }) => (
-                                                    <Input size="lg">
-                                                        <InputField
-                                                            readOnly={true}
-                                                            placeholder={t("lottery.autoGenerateCode")}
-                                                            value={value}
-                                                            onChangeText={onChange}
-                                                            onBlur={onBlur}
-                                                            onSubmitEditing={handleKeyPress}
-                                                            returnKeyType="done"
-                                                        />
-                                                    </Input>
-                                                )}
-                                            />
-                                        </FormControl>
-                                        <FormControl
-                                            isInvalid={!!errors?.ticketRewardedOrderDate}
-                                            className="w-full"
 
-                                        >
-                                            <FormControlLabel>
-                                                <FormControlLabelText>{t('lottery.ticketRewardOrderDate')}</FormControlLabelText>
-                                                <FormControlLabelText className="text-red-600">*</FormControlLabelText>
-                                            </FormControlLabel>
-                                            <Controller
-
-                                                defaultValue=""
-                                                name="ticketRewardedOrderDate"
-                                                control={control}
-                                                rules={{
-                                                    validate: async (value) => {
-                                                        try {
-                                                            await customerCreateSchema.parseAsync({ ticketRewardedOrderDate: value });
-                                                            return true;
-                                                        } catch (error: any) {
-                                                            return error.message;
-                                                        }
-                                                    },
-                                                }}
-                                                render={({ field: { onChange, onBlur, value } }) => (
-                                                    <Input size="lg" isReadOnly={true}>
-                                                        <InputField
-                                                            value={new Date(value).toLocaleDateString()}
-                                                            onChangeText={onChange}
-                                                            onBlur={onBlur}
-                                                            onSubmitEditing={handleKeyPress}
-                                                            returnKeyType="done"
-                                                            onPress={() => showCalendar()}
-                                                        />
-                                                    </Input>
-                                                )}
-                                            />
-                                            <FormControlError>
-                                                <FormControlErrorIcon as={AlertTriangle} size="md" />
-                                                <FormControlErrorText>
-                                                    {errors?.ticketRewardedOrderDate?.message}
-                                                </FormControlErrorText>
-                                            </FormControlError>
-                                        </FormControl>
-
-                                        <FormControl
+                                        <CMInput
                                             className="w-full"
-                                        >
-                                            <FormControlLabel>
-                                                <FormControlLabelText>{t('lottery.customer')}</FormControlLabelText>
-                                            </FormControlLabel>
-                                            <Controller
-                                                defaultValue=""
-                                                name="businessAgencyMemberId"
-                                                control={control}
-                                                render={({ field: { onChange, onBlur, value } }) => (
-                                                    <Input size="lg" isReadOnly={true}>
-                                                        <InputField
-                                                            size="xl"
-                                                            value={userCurrentAgency?.name}
-                                                            onChangeText={onChange}
-                                                            onBlur={onBlur}
-                                                            onSubmitEditing={handleKeyPress}
-                                                            returnKeyType="done"
-                                                        />
-                                                    </Input>
-                                                )}
-                                            />
-                                        </FormControl>
-                                        <FormControl
+                                            name="ticketRewardedOrderId"
+                                            control={control}
+                                            placeholder="lottery.autoGenerateCode"
+                                            label="lottery.ticketRewardOrderCode"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={customerCreateSchema}
+                                        ></CMInput>
+                                        <CMInput
                                             className="w-full"
+                                            name="ticketRewardedOrderDate"
+                                            control={control}
+                                            label="lottery.ticketRewardOrderDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar()}
+                                            type="datepicker"
                                         >
-                                            <FormControlLabel>
-                                                <FormControlLabelText>{t('lottery.shipper')}</FormControlLabelText>
-                                            </FormControlLabel>
-                                            <Controller
-                                                defaultValue=""
-                                                name="businessAgencyId"
-                                                control={control}
-                                                render={({ field: { onChange, onBlur, value } }) => (
-                                                    <Input size="lg" isReadOnly={true}>
-                                                        <InputField
-                                                            value={userRes?.user.fullName}
-                                                            onChangeText={onChange}
-                                                            onBlur={onBlur}
-                                                            onSubmitEditing={handleKeyPress}
-                                                            returnKeyType="done"
-                                                        />
-                                                    </Input>
-                                                )}
-                                            />
-                                        </FormControl>
+
+                                        </CMInput>
+                                        <CMInput
+                                            type='readonly'
+                                            className="w-full"
+                                            name="businessAgencyMemberId"
+                                            inputText={userCurrentAgency?.name}
+                                            control={control}
+                                            label="lottery.customer"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                        >
+
+                                        </CMInput>
+                                        <CMInput
+                                            className="w-full"
+                                            name="businessAgencyId"
+                                            inputText={userRes?.user.fullName}
+                                            control={control}
+                                            label="lottery.shipper"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                        ></CMInput>
                                         <FormControl isInvalid={!!errors.ticketTypePriceId}>
                                             <FormControlLabel className="mb-2">
                                                 <FormControlLabelText>{t('lottery.faceValue')}</FormControlLabelText>

@@ -19,15 +19,19 @@ interface CMInputProps {
     children?: any;
     isReadOnly?: boolean;
     inputText?: string | null;
+    type?: string;
+    isRequired?: boolean;
 }
 
-const CMInput: React.FC<CMInputProps> = ({ name, control, label, defaultValue = "", handleKeyPress, handleInPutPress, errors, validationSchema, className, children, placeholder, isReadOnly, inputText }) => {
+const CMInput: React.FC<CMInputProps> = ({ name, control, label, defaultValue = "", handleKeyPress, handleInPutPress, errors, validationSchema, className, children, placeholder, isReadOnly, inputText, type = 'text', isRequired }) => {
     const { t } = useTranslation();
 
     return (
         <FormControl isInvalid={!!errors?.[name]} className={className}>
             <FormControlLabel>
                 <FormControlLabelText>{t(label)}</FormControlLabelText>
+                {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
+
             </FormControlLabel>
             <Controller
                 defaultValue={defaultValue}
@@ -45,15 +49,38 @@ const CMInput: React.FC<CMInputProps> = ({ name, control, label, defaultValue = 
                 }}
                 render={({ field: { onChange, onBlur, value } }) => (
                     <Input isReadOnly={isReadOnly}>
-                        <InputField
-                            value={inputText ?? value}
+                        {inputText && (
+                            <InputField
+                                value={inputText}
+                                placeholder={t(placeholder)}
+                                onChangeText={onChange}
+                                onBlur={onBlur}
+                                onSubmitEditing={handleKeyPress}
+                                returnKeyType="done"
+                                onPress={handleInPutPress}
+                            />
+                        )}
+                        {type == 'datepicker' && (
+                            <InputField
+                                value={new Date(value).toLocaleDateString('vi-VN')}
+                                placeholder={t(placeholder)}
+                                onChangeText={onChange}
+                                onBlur={onBlur}
+                                onSubmitEditing={handleKeyPress}
+                                returnKeyType="done"
+                                onPress={handleInPutPress}
+                            />
+                        )}
+                        {type == 'text' && (<InputField
+                            value={value}
                             placeholder={t(placeholder)}
                             onChangeText={onChange}
                             onBlur={onBlur}
                             onSubmitEditing={handleKeyPress}
                             returnKeyType="done"
                             onPress={handleInPutPress}
-                        />
+                        />)}
+
                     </Input>
                 )}
             />
