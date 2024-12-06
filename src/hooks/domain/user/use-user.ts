@@ -6,6 +6,8 @@ import { UserReq, UserRes } from './types';
 
 const enum UserQueryKey {
   getUser = 'getUser',
+  getAll = 'getAll',
+
 }
 
 const useGetCurrentUserQuery = () =>
@@ -21,6 +23,13 @@ const useUserEditMutation = () => {
       UserServices.userEdit(id, userReq),
   });
 };
+
+const useGetAllUserQuery = (filter?: { activeFlag?: string, searchNameOrId?: string}) => {
+  return useQuery({
+    queryKey: [UserQueryKey.getAll,filter],
+    queryFn: () => UserServices.get(filter),
+  });
+};
 export const useUser = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: UserQueryKey[]) =>
@@ -30,6 +39,7 @@ export const useUser = () => {
 
   return {
     useGetCurrentUserQuery,
+    useGetAllUserQuery,
     invalidateQuery,
     useUserEditMutation
   };

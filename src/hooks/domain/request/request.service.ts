@@ -3,7 +3,7 @@ import { apiClient } from "../../../services/instance"; // Adjust this line if y
 import { Response } from "../../response.types";
 import { PrizeStructureRes, PrizeStructureUpdateReq } from "../prize-structure/types";
 import { ProcessRes } from "../process/type";
-import { ProcessLogRes, RequestButtonReq, RequestButtonRes } from "./type";
+import { ProcessLogRes, RequestButtonReq, RequestButtonRes } from "./types";
 
 
 export const RequestService = {

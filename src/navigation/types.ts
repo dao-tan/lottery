@@ -1,7 +1,7 @@
 import type { StackScreenProps } from '@react-navigation/stack';
 import { Paths } from './paths';
 import { UserDetailRes } from '../hooks/domain/user/types';
-import { ProcessLogRes } from '../hooks/domain/request/type';
+import { ProcessLogRes } from '../hooks/domain/request/types';
 
 export type RootStackParamList = {
   [Paths.SignIn]: undefined;
@@ -13,7 +13,10 @@ export type RootStackParamList = {
   [Paths.CustomerCreateScreen]: undefined;
   [Paths.TicketRewardOrderScreen]: undefined;
   [Paths.CreateTicketRewardOrderScreen]: {action:Actions, id?: string };
-  [Paths.DetailTicketRewardOrderScreen]:{ id: string }
+  [Paths.DetailTicketRewardOrderScreen]: { id: string };
+    [Paths.TicketRewardOrderAgencyScreen]: undefined;
+  [Paths.CreateTicketRewardOrderAgencyScreen]: {action:Actions, id?: string };
+  [Paths.DetailTicketRewardOrderAgencyScreen]:{ id: string }
 };
 
 export type RootScreenProps<

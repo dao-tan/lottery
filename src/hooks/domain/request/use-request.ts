@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { RequestService } from './request.service';
-import { RequestButtonReq } from './type';
+import { RequestButtonReq } from './types';
 
 
 

@@ -50,7 +50,15 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
                 </Box>
 
-                <Tab.Navigator>
+                <Tab.Navigator
+                    screenOptions={{
+                        tabBarActiveTintColor: '#2563eb',
+                        tabBarInactiveTintColor: 'gray',
+                        tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
+                        tabBarLabelStyle: { fontSize: 14 },
+                        tabBarStyle: { backgroundColor: '#f8f8f8' },
+                    }}
+                >
                     <Tab.Screen
                         name={t('lottery.detail')}
                         children={() => (
@@ -182,24 +190,21 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                             </Text>
                                             <Divider />
                                             {res?.ticketRewardedOrderDetails.map((ticket, index) => (
-                                                <VStack key={index} className="gap-7">
+                                                <VStack key={index} className="gap-5">
                                                     <HStack className="justify-between gap-4">
                                                         <VStack className="gap-2">
                                                             <Text className="text-lg font-medium text-typography-900">
-                                                                {ticket.prizePrice}
+                                                                {new Intl.NumberFormat('de-DE').format(ticket.prizePrice ?? 0)}
                                                             </Text>
                                                             <Text>
-                                                                {ticket.ticketQuantity} {t("lottery.ticket")} X {ticket.prizePrice}
+                                                                {ticket.ticketQuantity} {t("lottery.ticket")} X {new Intl.NumberFormat('de-DE').format(ticket.prizePrice ?? 0)}
                                                             </Text>
                                                         </VStack>
-                                                        <HStack className="items-center">
-                                                            <Text className="text-lg font-medium text-typography-900">
-                                                                {(ticket.ticketQuantity ?? 0) * ticket.prizePrice}
-                                                            </Text>
-                                                            <Icon as={ArrowRightIcon} className="m-2 w-4 h-4" />
-                                                        </HStack>
+                                                        <Text className="text-lg font-medium text-typography-900">
+                                                            {new Intl.NumberFormat('de-DE').format((ticket.ticketQuantity ?? 0) * ticket.prizePrice)}
+                                                        </Text>
                                                     </HStack>
-                                                    {index !== res.ticketRewardedOrderDetails.length - 1 && <Divider />}
+                                                    {index !== res?.ticketRewardedOrderDetails.length - 1 && <Divider />}
                                                 </VStack>
                                             ))}
 

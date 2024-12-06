@@ -127,6 +127,11 @@ const HomeScreen = () => {
         {
             icon: ClipboardCheck,
             label: "Bảng kê vé trúng",
+            path: Paths.TicketRewardOrderAgencyScreen
+        },
+        {
+            icon: ClipboardCheck,
+            label: "Bảng kê vé công ty",
             path: Paths.TicketRewardOrderScreen
         },
         {

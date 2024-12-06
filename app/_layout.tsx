@@ -20,6 +20,8 @@ import DetailPrizeStructure from "../src/screens/prize-structure/detail-prize-st
 import { CreateTicketRewardOrderScreen, } from "../src/screens/ticket-reward-order/create-ticket-reward-order";
 import DetailTicketRewardOrderScreen from "../src/screens/ticket-reward-order/detail-ticket-reward-order";
 import TicketRewardOrderScreen from "../src/screens/ticket-reward-order/ticket-reward-order";
+import TicketRewardOrderAgencyScreen from "../src/screens/ticket-reward-order-agency/ticket-reward-order";
+import DetailTicketRewardOrderAgencyScreen from "../src/screens/ticket-reward-order-agency/detail-ticket-reward-order";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -81,6 +83,8 @@ export default function App() {
                                     <Stack.Screen component={CreateTicketRewardOrderScreen} name={Paths.CreateTicketRewardOrderScreen} />
                                     <Stack.Screen component={CustomerCreateScreen} name={Paths.CustomerCreateScreen} />
                                     <Stack.Screen component={DetailTicketRewardOrderScreen} name={Paths.DetailTicketRewardOrderScreen} />
+                                    <Stack.Screen component={TicketRewardOrderAgencyScreen} name={Paths.TicketRewardOrderAgencyScreen} />
+                                    <Stack.Screen component={DetailTicketRewardOrderAgencyScreen} name={Paths.DetailTicketRewardOrderAgencyScreen} />
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>

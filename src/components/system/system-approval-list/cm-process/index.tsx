@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { RequestButtonRes } from '../../../../hooks/domain/request/type';
+import { RequestButtonRes } from '../../../../hooks/domain/request/types';
 import { useRequest } from '../../../../hooks/domain/request/use-request';
 import { t } from 'i18next';
 import PopupApprovalLog from '../popup-approval-log';
@@ -13,7 +13,7 @@ interface CustomCmProcessProps {
 }
 
 const CmProcess: React.FC<CustomCmProcessProps> = ({
-    requestId}) => {
+    requestId }) => {
     const [isReject, setIsReject] = useState(false);
     const [buttons, setButtons] = useState<RequestButtonRes[]>([]);
     const [stateId, setStateId] = useState('');
@@ -132,7 +132,7 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
                         refreshState();
                         setIsOtpOpen(false);
                     }
-                }}  /> : null
+                }} /> : null
             }
         </View>
     );

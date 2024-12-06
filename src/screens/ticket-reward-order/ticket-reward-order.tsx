@@ -2,33 +2,22 @@ import {
     HStack,
     Text,
     Heading,
-    Avatar,
     VStack,
     ScrollView,
-    AvatarImage,
     SafeAreaView,
     Input,
     InputField,
     InputIcon,
     InputSlot,
     Box,
-    Icon,
-    Button,
-    ButtonText,
     AddIcon,
     Fab,
     FabIcon,
-    FabLabel,
     RefreshControl
 } from "../../components/ui";
 
 import {
-    Blinds,
-    ChevronRight,
     QrCodeIcon,
-    SearchIcon,
-    ShoppingCartIcon,
-    View,
 } from "lucide-react-native";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -37,8 +26,6 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCustomer } from "../../hooks/domain/customer/use-customer";
-import { API_URL } from "../../services/instance";
 import { useCallback, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";

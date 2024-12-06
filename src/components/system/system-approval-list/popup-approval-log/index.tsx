@@ -22,7 +22,7 @@ import {
     FlatList,
 } from "../../../ui";
 import { useRequest } from "../../../../hooks/domain/request/use-request";
-import { ProcessLogRes } from "../../../../hooks/domain/request/type";
+import { ProcessLogRes } from "../../../../hooks/domain/request/types";
 import { API_URL } from "../../../../services/instance";
 import { t } from "i18next";
 
