@@ -10,5 +10,10 @@ export const UserServices = {
   },
   async userEdit(id: string, req: UserReq) {
         return (await apiClient.put<Response>(`/api/users/${encodeURIComponent(id)}`, req)).data;
+  },
+ async  get(filter: { activeFlag?: string, searchNameOrId?: string} = {}) {
+        return (await apiClient.get<Response<UserRes[]>>('/api/users', {
+            params: filter
+        })).data.data;
     }
 };

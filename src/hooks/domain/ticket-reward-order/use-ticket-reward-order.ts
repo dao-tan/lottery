@@ -18,6 +18,12 @@ const useGetAllTicketRewardOrderQuery = (params?: RewardOrderParams) => {
     staleTime:0
   });
 };
+const useGetAllCustomerTypeQuery = () => {
+  return useQuery({
+    queryKey: [TicketRewardOrderQueryKey.getAll,],
+    queryFn: () => TicketRewardOrderService.getCustomerTypes(),
+  });
+};
 const useTicketRewardOrderByIdQuery = (id: string) => {
   return useQuery({
     queryKey: [TicketRewardOrderQueryKey.getById,id],
@@ -69,6 +75,7 @@ export const useTicketRewardOrder = () => {
     useGetAllTicketRewardOrderQuery,
     useTicketRewardOrderByIdQuery,
     useTickerRewardOrderUpdateMutation,
-   useTickerRewardOrderCreateMutation
+    useTickerRewardOrderCreateMutation,
+   useGetAllCustomerTypeQuery
   };
 };

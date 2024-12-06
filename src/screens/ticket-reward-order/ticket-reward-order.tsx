@@ -2,33 +2,22 @@ import {
     HStack,
     Text,
     Heading,
-    Avatar,
     VStack,
     ScrollView,
-    AvatarImage,
     SafeAreaView,
     Input,
     InputField,
     InputIcon,
     InputSlot,
     Box,
-    Icon,
-    Button,
-    ButtonText,
     AddIcon,
     Fab,
     FabIcon,
-    FabLabel,
     RefreshControl
 } from "../../components/ui";
 
 import {
-    Blinds,
-    ChevronRight,
     QrCodeIcon,
-    SearchIcon,
-    ShoppingCartIcon,
-    View,
 } from "lucide-react-native";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -37,8 +26,6 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCustomer } from "../../hooks/domain/customer/use-customer";
-import { API_URL } from "../../services/instance";
 import { useCallback, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
@@ -46,6 +33,7 @@ import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types";
+import { debounce } from "lodash";
 
 const TicketRewardOrderScreen = () => {
     const [isUsed, setIsUsed] = useState(true);
@@ -58,8 +46,12 @@ const TicketRewardOrderScreen = () => {
         customerTypeId: null,
         isUsed: true,
     };
-    const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderQuery(params);
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [textSearch, setTextSearch] = useState<string | null>(null);
+
+    const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderQuery({
+        ...params,
+        textSearch,
+    });    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const handleClose = () => setIsDialogOpen(false);
     const handleOpenProcessPopup = async (id: string) => {
@@ -104,6 +96,16 @@ const TicketRewardOrderScreen = () => {
         }, 2000);
     }, []);
 
+
+    const debouncedSearch = debounce((text: string) => {
+        setTextSearch(text);
+        refetch();
+    }, 500); // Gọi API sau 500ms kể từ lần nhập cuối
+
+    const handleSearch = (text: string) => {
+        debouncedSearch(text);
+    };
+
     return (
         <SafeAreaView >
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -113,20 +115,19 @@ const TicketRewardOrderScreen = () => {
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input
-                        className="text-center md:hidden border-border-100 "
-                        style={{ flex: 1 }}
+                        className="text-center md:hidden border-border-100"
+                        style={{ flex: 3 }}
+
                     >
-                        <InputField placeholder="Search" />
+                        <InputField
+                            placeholder="Search"
+                           // value={textSearch || ''}
+                            onChangeText={(e) => handleSearch(e)}
+                        />
                         <InputSlot className="pr-3">
                             <InputIcon as={QrCodeIcon} />
                         </InputSlot>
                     </Input>
-                    {/* <Button
-                        onPress={onSubmit}
-                        className="bg-primary-500 rounded-md"
-                    >
-                        <ButtonText className="font-medium">{t('lottery.add')}</ButtonText>
-                    </Button> */}
                 </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" color="#0000ff" /> : (isError || !res) ? <Heading>Error fetching todos</Heading> : (
                     <ScrollView className="px-4" refreshControl={
@@ -189,8 +190,7 @@ const TicketRewardOrderScreen = () => {
                 placement="bottom right"
                 onPress={navigate}
             >
-                {/* ShoppingCartIcon is imported from 'lucide-react-native' */}
-                <FabIcon as={AddIcon} className="h-4 w-4" />
+                <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
             </Fab>
         </SafeAreaView>
     );

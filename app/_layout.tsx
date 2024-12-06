@@ -20,6 +20,9 @@ import DetailPrizeStructure from "../src/screens/prize-structure/detail-prize-st
 import { CreateTicketRewardOrderScreen, } from "../src/screens/ticket-reward-order/create-ticket-reward-order";
 import DetailTicketRewardOrderScreen from "../src/screens/ticket-reward-order/detail-ticket-reward-order";
 import TicketRewardOrderScreen from "../src/screens/ticket-reward-order/ticket-reward-order";
+import TicketRewardOrderAgencyScreen from "../src/screens/ticket-reward-order-agency/ticket-reward-order-agency";
+import DetailTicketRewardOrderAgencyScreen from "../src/screens/ticket-reward-order-agency/detail-ticket-reward-order-agency";
+import { CreateTicketRewardOrderAgencyScreen } from "../src/screens/ticket-reward-order-agency/create-ticket-reward-order-agency";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -79,8 +82,11 @@ export default function App() {
                                     <Stack.Screen component={DetailPrizeStructure} name={Paths.DetailPrizeStructure} />
                                     <Stack.Screen component={TicketRewardOrderScreen} name={Paths.TicketRewardOrderScreen} />
                                     <Stack.Screen component={CreateTicketRewardOrderScreen} name={Paths.CreateTicketRewardOrderScreen} />
+                                    <Stack.Screen component={CreateTicketRewardOrderAgencyScreen} name={Paths.CreateTicketRewardOrderAgencyScreen} />
                                     <Stack.Screen component={CustomerCreateScreen} name={Paths.CustomerCreateScreen} />
                                     <Stack.Screen component={DetailTicketRewardOrderScreen} name={Paths.DetailTicketRewardOrderScreen} />
+                                    <Stack.Screen component={TicketRewardOrderAgencyScreen} name={Paths.TicketRewardOrderAgencyScreen} />
+                                    <Stack.Screen component={DetailTicketRewardOrderAgencyScreen} name={Paths.DetailTicketRewardOrderAgencyScreen} />
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>

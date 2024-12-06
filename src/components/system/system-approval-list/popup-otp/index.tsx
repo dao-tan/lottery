@@ -32,7 +32,7 @@ import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRequest } from "../../../../hooks/domain/request/use-request";
-import { ProcessLogRes, RequestButtonReq, RequestButtonRes } from "../../../../hooks/domain/request/type";
+import { ProcessLogRes, RequestButtonReq, RequestButtonRes } from "../../../../hooks/domain/request/types";
 import { useUser } from "../../../../hooks";
 import { t } from "i18next";
 import { TouchableOpacity } from "react-native";

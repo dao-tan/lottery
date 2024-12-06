@@ -8,6 +8,8 @@ export const enum Paths {
   CustomerCreateScreen = 'CustomerCreateScreen',
   TicketRewardOrderScreen = 'TicketRewardOrderScreen',
   CreateTicketRewardOrderScreen = 'CreateTicketRewardOrderScreen',
-  DetailTicketRewardOrderScreen= "DetailTicketRewardOrderScreen"
-
+  DetailTicketRewardOrderScreen = "DetailTicketRewardOrderScreen",
+  TicketRewardOrderAgencyScreen = 'TicketRewardOrderAgencyScreen',
+  CreateTicketRewardOrderAgencyScreen = 'CreateTicketRewardOrderAgencyScreen',
+  DetailTicketRewardOrderAgencyScreen= "DetailTicketRewardOrderAgencyScreen"
 }

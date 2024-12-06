@@ -79,8 +79,12 @@
       "missingTicketType": "Missing ticket type",
       "pleaseChooseTicketType": "Please choose ticket type",
       "idExit":"Exist code",
-        "ticketRewardedOrderIdAlreadyInSystem": "Ticket rewarded order id already in system"
-    },
+        "ticketRewardedOrderIdAlreadyInSystem": "Ticket rewarded order id already in system",
+        "showSelected":"Show selected",
+        "shipper":"Shipper",
+        "unitReceiveBy":"Unit receive by",
+        "customerType":"Customer type"
+      },
     "error_boundary": {
       "title": "Oops! Something went wrong.",
       "description": "We are sorry for the inconvenience. Please try again later.",

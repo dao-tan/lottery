@@ -8,6 +8,12 @@ const enum AgencyKey {
   getAll = 'getAll',
   getById = 'getById',
 }
+const useGetAllAgencyQuery = (params?: { textSearch?: string, isUsed?: boolean }) => {
+  return useQuery({
+    queryKey: [AgencyService.getAll,params],
+    queryFn: () => AgencyService.getAll(params),
+  });
+};
 const useGetCurrentUserAgencyQuery = () => {
   return useQuery({
     queryKey: [AgencyKey.getAll],
@@ -17,7 +23,14 @@ const useGetCurrentUserAgencyQuery = () => {
 };
 
 export const useAgency = () => {
+   const client = useQueryClient();
+  const invalidateQuery = (queryKeys: AgencyKey[]) =>
+    client.invalidateQueries({
+      queryKey: queryKeys,
+    });
   return {
- useGetCurrentUserAgencyQuery,
+    invalidateQuery,
+    useGetCurrentUserAgencyQuery,
+    useGetAllAgencyQuery,
   };
 };
