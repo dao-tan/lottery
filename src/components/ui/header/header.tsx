@@ -2,7 +2,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../../navigation/types";
 import { useNavigation } from "@react-navigation/native";
 import { ArrowLeftIcon, ChevronLeftIcon, HStack, Icon, Pressable, Text } from "../../ui";
-import React from "react";
+import React, { useState } from "react";
 
 type MobileHeaderProps = {
     title: string;
@@ -11,17 +11,21 @@ type MobileHeaderProps = {
 
 const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const [isPressed, setIsPressed] = useState(false);
     return (
         <HStack
             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
             space="md"
         >
             {/* Phần bên trái */}
-            <HStack className="items-center" space="xl">
+            <HStack className="items-center" space="md">
                 <Pressable
                     onPress={() => {
                         navigation.goBack();
                     }}
+                    onPressIn={() => setIsPressed(true)}
+                    onPressOut={() => setIsPressed(false)}
+                    className={`p-2 rounded-full bg-background-50 ${isPressed ? 'bg-background-200' : ''}`}
                 >
                     <Icon as={ChevronLeftIcon} className="text-slate-900" />
                 </Pressable>

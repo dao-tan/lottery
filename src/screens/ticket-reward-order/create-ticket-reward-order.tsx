@@ -510,10 +510,10 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                         children={() => (
                             <ScrollView >
 
-                                <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
-                                    <HStack className="justify-between items-center">
+                                <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                    <HStack className="flex justify-between items-center">
                                         <Text
-                                            className="text-typography-900 font-bold "
+                                            className="text-typography-900 font-bold flex-shrink"
                                             numberOfLines={2} // Limit to 2 lines
                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                         >

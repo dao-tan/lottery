@@ -171,7 +171,7 @@ function LoginWithOTP() {
 }
 export const SignIn = () => {
   return (
-    <AuthLayout>
+    <AuthLayout >
       <LoginWithOTP />
     </AuthLayout>
   );

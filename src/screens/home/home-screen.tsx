@@ -105,7 +105,7 @@ const HomeScreen = () => {
 
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const handleOpenProcessPopup =  (id: string) => {
+    const handleOpenProcessPopup = (id: string) => {
         navigation.navigate(Paths.DetailPrizeStructure, { id })
     }
     type userSchemaDetails = z.infer<typeof userSchema>;
@@ -185,7 +185,7 @@ const HomeScreen = () => {
     }
 
     return (
-        <VStack className="mx-2">
+        <VStack className="p-4">
             <Pressable onPress={navigationToProfileDetail}>
                 <HStack className="justify-between items-center" >
                     <HStack space="md">
@@ -207,7 +207,7 @@ const HomeScreen = () => {
                 </HStack>
             </Pressable>
             {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Error fetching todos</Heading> : (
-                <ScrollView className="p-2">
+                <ScrollView >
                     {prizeStructureRes?.map((e, index) => {
                         return (
                             <Pressable key={index} onPress={() => handleOpenProcessPopup(e.prizeStructureId)}>
@@ -240,13 +240,13 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
 
     return (
 
-        <Box className="rounded-xl border border-border-300 bg-white p-5 bg-gray-50">
+        <Box className="rounded-xl border border-border-300 p-5 bg-gray-50">
             <HStack className="justify-between flex-wrap" space="lg">
                 {options.map((e, index) => {
                     return (
                         <Pressable key={index} onPress={() => navigate(e.path)}>
 
-                            <VStack className="items-center max-w-[100px] gap-2">
+                            <VStack className="items-center max-w-screen-20 gap-2">
                                 <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
                                     <Icon
                                         as={e.icon}

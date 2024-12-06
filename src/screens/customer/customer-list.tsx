@@ -69,7 +69,7 @@ const CustomerListScreen = () => {
     return (
         // </VStack>
         <SafeAreaView>
-            <VStack className="px-4 md:px-10 md:pt-6 md:pb-0 h-full w-full max-w-[1500px] self-center  mb-20 md:mb-2"
+            <VStack className="p-4 px-4 md:px-10 md:pt-6 md:pb-0 h-full w-full max-w-[1500px] self-center  mb-20 md:mb-2"
                 space="xl">
                 <HStack space="md" className="items-center w-full">
                     <Input

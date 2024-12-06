@@ -47,7 +47,7 @@ const MobileProfilePage = ({ isActive }: any) => {
   }
   return (
     <ScrollView style={{ display: isActive ? "flex" : "none" }}>
-      <VStack className="px-5 py-4 flex-1" space="lg">
+      <VStack className="p-4" space="lg">
         <Heading className="mb-1">Profile</Heading>
 
         {userRes != null ? <ProfileCard userDetailRes={userRes?.user} /> : null}
@@ -100,7 +100,7 @@ const ProfileCard = ({ userDetailRes }: { userDetailRes: UserDetailRes }) => {
 };
 const PersonalInfoSection = () => {
   return (
-    <VStack space="lg">
+    <VStack >
       <HStack className="justify-between">
         <HStack space="md">
           <Icon as={User} />

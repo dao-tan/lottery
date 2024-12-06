@@ -42,7 +42,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                         rightComponent={
                             res?.ticketRewardedOrderId != null ? (
                                 <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
-                                    <Icon as={Edit} className="text-blue-500" size='xl'/>
+                                    <Icon as={Edit} size='xl' />
                                 </Pressable>
                             ) : null
                         }
