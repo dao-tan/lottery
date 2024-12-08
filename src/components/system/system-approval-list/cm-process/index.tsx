@@ -33,6 +33,12 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
             setButtons(activeButtons)
         }
     },);
+    useEffect(() => {
+        if (requestId) {
+            getCurrentState();
+            getActiveButton();
+        }
+    }, [requestId, getActiveButton]);
     const onViewLogs = async () => {
         setIsDialogOpen(true);
     }
@@ -148,11 +154,11 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center', // Centers the content inside the button
-        padding: 10,
+        padding: 7,
         borderRadius: 4,
         margin: 4,
-        paddingHorizontal: 30,
-        width: 150, // Fixed width for equal-sized buttons
+        paddingHorizontal: 20,
+        // width: 130,
     },
     buttonWaiting: {
         flexDirection: 'row',
@@ -179,6 +185,7 @@ const styles = StyleSheet.create({
     },
     rejectButton: {
         backgroundColor: '#ef4444', // Red
+        borderRadius: 20,
     },
     restartButton: {
         backgroundColor: '#4f46e5', // Indigo

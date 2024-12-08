@@ -7,6 +7,7 @@ import { AxiosError } from 'axios';
 const enum AgencyKey {
   getAll = 'getAll',
   getById = 'getById',
+  getCurrentUserAgency = 'getCurrentUserAgency'
 }
 const useGetAllAgencyQuery = (params?: { textSearch?: string, isUsed?: boolean }) => {
   return useQuery({
@@ -16,7 +17,7 @@ const useGetAllAgencyQuery = (params?: { textSearch?: string, isUsed?: boolean }
 };
 const useGetCurrentUserAgencyQuery = () => {
   return useQuery({
-    queryKey: [AgencyKey.getAll],
+    queryKey: [AgencyKey.getCurrentUserAgency],
     queryFn: () => AgencyService.getCurrentUserAgency(),
    // staleTime: 1000 * 60 * 10,
   });

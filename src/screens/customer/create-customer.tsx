@@ -37,7 +37,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Keyboard } from "react-native";
 import { AlertTriangle } from "lucide-react-native";
 import { theme } from "../../common/color/theme";
-import CmInput from "@/src/components/ui/cm-input/cm-input";
+import CmFormInput from "../../components/ui/cm-input/cm-form-input";
 
 
 
@@ -110,23 +110,23 @@ const CustomerCreateScreen = () => {
                 }}
             >
                 <VStack className="gap-3 p-4">
-                    <CmInput
+                    <CmFormInput
                         className="w-full "
                         name="customerCode"
                         control={control}
                         label="lottery.customerCode"
                         handleKeyPress={handleKeyPress}
                         errors={errors}
-                    ></CmInput>
-                    <CmInput
+                    ></CmFormInput>
+                    <CmFormInput
                         className="w-full "
                         name="customerName"
                         control={control}
                         label="lottery.customerName"
                         handleKeyPress={handleKeyPress}
                         errors={errors}
-                    ></CmInput>
-                    <CmInput
+                    ></CmFormInput>
+                    <CmFormInput
                         className="w-full "
                         name="customerCode"
                         control={control}
@@ -134,8 +134,8 @@ const CustomerCreateScreen = () => {
                         handleKeyPress={handleKeyPress}
                         errors={errors}
                     >
-                    </CmInput>
-                    <CmInput
+                    </CmFormInput>
+                    <CmFormInput
                         className="w-full "
                         name="faxNumber"
                         control={control}
@@ -144,8 +144,8 @@ const CustomerCreateScreen = () => {
                         errors={errors}
                     >
                         {console.log('errors', errors)}
-                    </CmInput>
-                    <CmInput
+                    </CmFormInput>
+                    <CmFormInput
                         className="w-full "
                         name="customerCode"
                         control={control}
@@ -153,8 +153,8 @@ const CustomerCreateScreen = () => {
                         handleKeyPress={handleKeyPress}
                         errors={errors}
                     >
-                    </CmInput>
-                    <CmInput
+                    </CmFormInput>
+                    <CmFormInput
                         validationSchema={customerCreateSchema}
                         className="w-full "
                         name="faxNumber"
@@ -163,7 +163,7 @@ const CustomerCreateScreen = () => {
                         handleKeyPress={handleKeyPress}
                         errors={errors}
                     >
-                    </CmInput>
+                    </CmFormInput>
                     <Text className="text-black">
                         {t('lottery.PersonnelSize')}
                     </Text>
@@ -196,24 +196,24 @@ const CustomerCreateScreen = () => {
                             </SelectContent>
                         </SelectPortal>
                     </Select>
-                    <CmInput
+                    <CmFormInput
                         className="w-full "
                         name="customerCode"
                         control={control}
                         label="lottery.email"
                         handleKeyPress={handleKeyPress}
                         errors={errors}
-                    ></CmInput>
+                    ></CmFormInput>
 
-                    <CmInput
+                    <CmFormInput
                         className="w-full "
                         name="customerCode"
                         control={control}
                         label="lottery.fax"
                         handleKeyPress={handleKeyPress}
                         errors={errors}
-                    ></CmInput>
-                    <CmInput
+                    ></CmFormInput>
+                    <CmFormInput
                         className="w-full "
                         name="customerCode"
                         control={control}
@@ -222,7 +222,7 @@ const CustomerCreateScreen = () => {
                         errors={errors}
                     >
 
-                    </CmInput>
+                    </CmFormInput>
                 </VStack>
             </ScrollView >
             <Button

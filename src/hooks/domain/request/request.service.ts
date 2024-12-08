@@ -11,8 +11,8 @@ export const RequestService = {
         return (await apiClient.get<Response<RequestButtonRes[]>>(`/api/requests/${requestId}/actions`, {})).data.data;
     },
 
-  async  getLogs(requestId: string) {
-
+  async getLogs(requestId: string) {
+    console.log('LOGGGGG');
         return (await apiClient.get<Response<ProcessLogRes[]>>(`/api/requests/${requestId}/logs`, {})).data.data;
     },
 

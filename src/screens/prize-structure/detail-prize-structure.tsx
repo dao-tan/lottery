@@ -59,7 +59,6 @@ import {
     ChevronDownIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
-import { UserDetailRes } from "../../hooks/domain/user/types";
 import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { t } from "i18next";
@@ -150,7 +149,7 @@ const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, 
                         <Box className="bg-gray-700 p-2 w-[20%]">
                             <Text className="text-typography-0">{prizeStructureByIdRes?.prizeStructureStatus}</Text>
                         </Box>
-                        {prizeStructureByIdRes?.prizeStructureDetails.map((e, index)=>(<Text>{e.prizeName}</Text>))}
+                        {prizeStructureByIdRes?.prizeStructureDetails.map((e, index) => (<Text>{e.prizeName}</Text>))}
                         <ScrollView horizontal={true}>
                             <Box className="p-3 bg-background-0 rounded-lg overflow-hidden">
                                 <Table className="w-[1000px]">
@@ -273,7 +272,7 @@ const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, 
                 }}
                 processTypeId={'PAGE_COLUMN_CONFIG_PRIZE_STRUCTURE'} />
         </VStack>
-    );
+    ); handleUpdate
 };
 
 export default DetailPrizeStructure;

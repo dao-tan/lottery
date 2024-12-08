@@ -38,7 +38,7 @@ export interface TicketRewardedOrderReq {
     receivedById: string | null;
     description: string | null;
     isUsed: boolean | null;
-    requestId: string | null;
+    requestId?: string | null;
     totalAmount?: number;
     ticketRewardedOrderDetails: TicketRewardedOrderDetailReq[];
 }

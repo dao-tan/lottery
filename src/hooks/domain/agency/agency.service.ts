@@ -6,8 +6,11 @@ import { AgencyRes, AgencyReq, AgencyDetailRes } from "./types";
 
 
 export const AgencyService = {
-   async getAll(params?: { textSearch?: string, isUsed?: boolean }) {
-        return (await apiClient.get<Response<AgencyRes[]>>(`/api/agencies`, { params })).data.data;
+    async getAll(params?: { textSearch?: string, isUsed?: boolean }) {
+        var res = (await apiClient.get<Response<AgencyRes[]>>(`/api/agencies`, { params })).data.data;
+        console.log(res);
+        
+        return res;
     },
 
     async add(req: AgencyReq) {
@@ -32,7 +35,7 @@ export const AgencyService = {
     },
     async getCurrentUserAgency() {
         console.log('call USER');
-        
+
         return (await apiClient.get<Response<AgencyDetailRes>>(`/api/agencies/current-user`)).data.data;
     },
     async getAllChildAgency(agencyId: string, params?: { textSearch?: string, isUsed?: boolean }) {

@@ -89,7 +89,7 @@ const CustomerListScreen = () => {
                     </Button>
                 </HStack>
                 <HStack className="h-full w-full">
-                    {isLoading ? <ActivityIndicator className="items-center" size="small" color="#0000ff" /> : (isError || !customers) ? <Heading>Error fetching todos</Heading> : (
+                    {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !customers) ? <Heading>Error fetching todos</Heading> : (
                         <ScrollView>
                             <VStack
                                 className="border border-border-300 rounded-lg px-4 py-2 items-center justify-between"

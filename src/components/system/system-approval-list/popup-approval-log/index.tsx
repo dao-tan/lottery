@@ -20,6 +20,7 @@ import {
     ModalHeader,
     Box,
     FlatList,
+    ScrollView,
 } from "../../../ui";
 import { useRequest } from "../../../../hooks/domain/request/use-request";
 import { ProcessLogRes } from "../../../../hooks/domain/request/types";
@@ -36,8 +37,10 @@ const PopupApprovalLog: React.FC<CustomPopupApprovalLogProps> = ({
 }) => {
     const {
         useGetLogsQuery } = useRequest();
-    const { data: logsRes, isSuccess } = useGetLogsQuery({ requestId });
-    const [logGroups, setLogGroups] = useState<{ name: string; logs: ProcessLogRes[], index: number }[]>([]);
+    const { data: logsRes, refetch, isSuccess } = useGetLogsQuery({
+        requestId,
+
+    }); const [logGroups, setLogGroups] = useState<{ name: string; logs: ProcessLogRes[], index: number }[]>([]);
     useEffect(() => {
         if (isSuccess) {
             const splitValues = logsRes.reduce<ProcessLogRes[][]>((m, o) => {
@@ -61,6 +64,11 @@ const PopupApprovalLog: React.FC<CustomPopupApprovalLogProps> = ({
             setLogGroups(logs);
         }
     }, [isSuccess, logsRes]);
+    useEffect(() => {
+        if (isOpen && requestId) {
+            refetch();
+        }
+    }, [isOpen, requestId, refetch]);
 
     return (
         <>
@@ -89,52 +97,36 @@ const PopupApprovalLog: React.FC<CustomPopupApprovalLogProps> = ({
 
     );
 };
-const TabLog = ({ logGroups }: {
-    logGroups: {
-        name: string;
-        logs: ProcessLogRes[];
-        index: number;
-    }[]
-}) => {
+
+const TabLog = ({ logGroups }: { logGroups: { name: string; logs: ProcessLogRes[]; index: number }[] }) => {
     const [activeTab, setActiveTab] = React.useState(0);
     const activeTabGroup = logGroups[activeTab] || { logs: [], name: '', index: 0 };
 
     return (
-        <Box className="border-b border-outline-50 md:border-b-0 md:border-transparent">
-            <HStack space="lg" className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
-                {logGroups.map((tab) => (
-                    <Pressable
-                        key={tab.index}
-                        className={`my-0.5 py-1 ${activeTab === tab.index ? "border-b-[3px]" : "border-b-0"} border-outline-900 hover:border-b-[3px] ${activeTab === tab.index
-                            ? "hover:border-outline-900"
-                            : "hover:border-outline-200"} `}
-                        onPress={() => setActiveTab(tab.index)}
-                    >
-                        <Text
-                            size="xl"
-                            className={`${activeTab === tab.index
-                                ? "text-typography-900"
-                                : "text-typography-600"} font-medium`}
+        <Box className="flex-1">
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                <HStack className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
+                    {logGroups.map((tab) => (
+                        <Pressable
+                            key={tab.index}
+                            className={`my-0.5 py-1 px-4 ${activeTab === tab.index ? "border-b-[3px]" : "border-b-0"} border-outline-900 hover:border-b-[3px] ${activeTab === tab.index ? "hover:border-outline-900" : "hover:border-outline-200"}`}
+                            onPress={() => setActiveTab(tab.index)}
                         >
-                            {tab.name}
-                        </Text>
-                    </Pressable>
+                            <Text
+                                size="xl"
+                                className={`${activeTab === tab.index ? "text-typography-900" : "text-typography-600"} font-medium`}
+                            >
+                                {tab.name}
+                            </Text>
+                        </Pressable>
+                    ))}
+                </HStack>
+            </ScrollView>
 
-                ))}
-            </HStack>
-            <HStack space="lg" className="mx-0.5 xl:gap-5 2xl:gap-6 my-2">
-                <FlatList
-                    data={activeTabGroup.logs}
-                    keyExtractor={(item, index) => `${index}`}
-                    renderItem={({ item, index }) => (
-                        <LogItem
-                            log={item}
-                            isLastItem={index === activeTabGroup.logs.length - 1}
-                        />
-                    )}
-                />
-
-            </HStack>
+            {/* Tab Content */}
+            {activeTabGroup.logs.map((item, index) => (
+                <LogItem key={index} log={item} isLastItem={index === activeTabGroup.logs.length - 1} />
+            ))}
         </Box>
     );
 };
@@ -145,79 +137,73 @@ const LogItem = ({ log, isLastItem }: {
     console.log(log);
 
     return (
-        <View>
-            <VStack className="relative flex flex-auto">
-                <HStack>
-                    <VStack className="mr-3">
-                        <Avatar size="md" >
-                            <AvatarFallbackText>{log.userName}</AvatarFallbackText>
-                            <AvatarImage
-                                source={{
-                                    uri: API_URL! + log?.userImageUrl,
-                                }}
-                            />
-                        </Avatar>
-                    </VStack>
-                    <VStack className="gap-1">
-                        <Text className=" text-base font-semibold leading-5">
-                            {log.userName}
+        <VStack className="relative flex flex-auto">
+            <HStack>
+                <VStack className="mr-3">
+                    <Avatar size="md" >
+                        <AvatarFallbackText>{log.userName}</AvatarFallbackText>
+                        <AvatarImage
+                            source={{
+                                uri: API_URL! + log?.userImageUrl,
+                            }}
+                        />
+                    </Avatar>
+                </VStack>
+                <VStack className="gap-2">
+                    <Text className=" text-base font-semibold leading-5">
+                        {log.userName}
+                    </Text>
+                    {log.stateId === 'STARTED' && (
+                        <Text >
+                            {log.title} {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
                         </Text>
+                    )}
+                    {log.stateId === 'WAITING' && (
                         <View >
-                            {/* STARTED State */}
-                            {log.stateId === 'STARTED' && (
-                                <Text >
-                                    {log.title} {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
-                                </Text>
-                            )}
-                            {/* WAITING State */}
-                            {log.stateId === 'WAITING' && (
-                                <View >
-                                    <Text >{t(log.stateName)}</Text>
-                                    <Text>{log.stepName}</Text>
-                                </View>
-                            )}
+                            <Text >{t(log.stateName)}</Text>
+                            <Text>{log.stepName}</Text>
+                        </View>
+                    )}
 
-                            {/* RETURNED State */}
-                            {log.stateId === 'RETURNED' && (
-                                <View>
-                                    <Text>
-                                        {t('com.rejectProcess')} {t('com.at')}{' '}
-                                        {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
-                                    </Text>
-                                    {log.title && (
-                                        <View >
-                                            <Text>{log.title}</Text>
-                                        </View>
-                                    )}
-                                </View>
-                            )}
+                    {log.stateId === 'RETURNED' && (
+                        <View className="gap-2">
+                            <Text className="text-red-600 text-md">
+                                {t('com.rejectProcess')} {t('com.at')}{' '}
+                                {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
+                            </Text>
+                            {log.title && (
+                                <Box
+                                    className="bg-slate-300 p-3"
+                                >
+                                    <Text className="text-md text-black">{log.title}</Text>
+                                </Box>
 
-                            {/* DONE State */}
-                            {log.stateId === 'DONE' && (
-                                <View>
-                                    <Text>
-                                        {t(log.stateName)} {t('com.at')}{' '}
-                                        {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
-                                    </Text>
-                                    <Text>&bull;</Text>
-                                    <Text >{log.stepName}</Text>
-                                </View>
-                            )}
-
-                            {/* RESTART State */}
-                            {log.stateId === 'RESTART' && (
-                                <Text>
-                                    {t(log.stateName)} {t('com.at')}{' '}
-                                    {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
-                                </Text>
                             )}
                         </View>
-                    </VStack>
-                </HStack>
-                {!isLastItem && <Divider orientation="vertical" className="h-10 items-center mx-6" />}
-            </VStack>
+                    )}
 
-        </View>
+                    {log.stateId === 'DONE' && (
+                        <View>
+                            <Text className="text-green-600">
+                                {t(log.stateName)} {t('com.at')}{' '}
+                                {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
+                            </Text>
+                            {/* <Text>&bull;</Text> */}
+                            <Text >{log.stepName}</Text>
+                        </View>
+                    )}
+
+                    {log.stateId === 'RESTART' && (
+                        <Text>
+                            {t(log.stateName)} {t('com.at')}{' '}
+                            {new Date(log.createDate!).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}
+                        </Text>
+                    )}
+                </VStack>
+            </HStack>
+            {!isLastItem && <Divider orientation="vertical" className="h-10 items-center mx-6" />}
+        </VStack>
+
     );
 }
 export default PopupApprovalLog;

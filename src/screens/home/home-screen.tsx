@@ -74,7 +74,6 @@ import {
 } from "lucide-react-native";
 import LogoutAlertDialog from "./logout-alert-dialog";
 import { useUser } from "../../hooks/domain/user/use-user";
-import { UserDetailRes } from "../../hooks/domain/user/types";
 import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { t } from "i18next";
@@ -195,40 +194,40 @@ const HomeScreen = () => {
                 <HStack className="justify-between items-center" >
                     <HStack space="md">
                         <Avatar size="md" >
-                            <AvatarFallbackText>{userRes?.user.fullName}</AvatarFallbackText>
+                            <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
                             <AvatarImage
                                 source={{
-                                    uri: API_URL! + userRes?.user?.imageUrl,
+                                    uri: API_URL! + userRes?.imageUrl,
                                 }}
                             />
                         </Avatar>
 
                         <VStack>
-                            <Text>{userRes?.user?.fullName}</Text>
-                            <Text>{userRes?.user?.email}</Text>
+                            <Text>{userRes?.fullName}</Text>
+                            <Text>{userRes?.email}</Text>
                         </VStack>
                     </HStack>
                 </HStack>
             </Pressable>
-            {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Error fetching todos</Heading> : (
-                <ScrollView >
-                    {prizeStructureRes?.map((e, index) => {
-                        return (
-                            <Pressable key={index} onPress={() => handleOpenProcessPopup(e.prizeStructureId)}>
-                                <Text className={` text-xl`}>
-                                    {e.name}
-                                </Text>
-                            </Pressable>
-                        );
-                    })}
-                    <VStack className="gap-5">
-                        <DashboardOptions options={options} />
-                        <DashboardOptions options={options2} />
-                        <DashboardOptions options={options3} />
-                    </VStack>
+            {/* {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Error fetching todos</Heading> : ( */}
+            <ScrollView >
+                {prizeStructureRes?.map((e, index) => {
+                    return (
+                        <Pressable key={index} onPress={() => handleOpenProcessPopup(e.prizeStructureId)}>
+                            <Text className={` text-xl`}>
+                                {e.name}
+                            </Text>
+                        </Pressable>
+                    );
+                })}
+                <VStack className="gap-5">
+                    <DashboardOptions options={options} />
+                    <DashboardOptions options={options2} />
+                    <DashboardOptions options={options3} />
+                </VStack>
 
 
-                </ScrollView>)}
+            </ScrollView>
         </VStack>
 
 

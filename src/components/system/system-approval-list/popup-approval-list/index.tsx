@@ -39,6 +39,7 @@ import { z } from 'zod';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
+import { ActivityIndicator } from 'react-native';
 
 interface CustomSystemApprovalListProps {
   isOpen: boolean;
@@ -51,7 +52,7 @@ interface CustomSystemApprovalListProps {
   processTypeId: string;
   processId?: string;
   isDisable?: boolean;
-  onRequestIdReceived?: (requestId: string) => void;//Call back
+  onRequestIdReceived?: (requestId: string, description: string) => void;//Call back
 }
 
 const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
@@ -87,25 +88,28 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
   } = useForm<userSchemaDetails>({
     resolver: zodResolver(userSchema),
   });
+  const [isLoading, setIsLoading] = useState(false);
   const [descriptionProcess, setDescriptionProcess] = useState('');
   const [selectedProcessId, setSelectedProcessId] = useState('');
   const { useInitProcessMutation } = useProcess();
   const { mutateAsync, isSuccess, isPending, isError, error } = useInitProcessMutation();
   const handleInitProcess = async () => {
+    setIsLoading(true);
     console.log(selectedProcessId);
     if (!selectedProcessId) return;
     try {
       const requestId = await mutateAsync({ processId: selectedProcessId, title: descriptionProcess });
       console.log(requestId);
       if (onRequestIdReceived) {
-        onRequestIdReceived(requestId);
+        onRequestIdReceived(requestId, descriptionProcess);
       }
       setDescriptionProcess('');
       setSelectedProcessId('');
+      setIsLoading(false);
       onClose();
     } catch (e) {
       console.log(e);
-
+      setIsLoading(false);
     }
   }
   const handleChange = (processId: string) => {
@@ -159,7 +163,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
                 render={({ field: { onChange, onBlur, value } }) => (
                   <Select selectedValue={value} onValueChange={handleChange}
                   >
-                    <SelectTrigger className='justify-between' variant="outline" size="md">
+                    <SelectTrigger className='justify-between mb-100' variant="outline" size="md">
                       <SelectInput />
                       <SelectIcon className="mr-3" as={ChevronDownIcon} />
                     </SelectTrigger>
@@ -169,7 +173,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
                         <SelectDragIndicatorWrapper>
                           <SelectDragIndicator />
                         </SelectDragIndicatorWrapper>
-                        {data == null ? null : data.map((item) => <SelectItem label={item.processName} value={item.processId}
+                        {data == null ? null : data.map((item, index) => <SelectItem key={index} label={item.processName} value={item.processId}
                         />)}
                       </SelectContent>
                     </SelectPortal>
@@ -188,7 +192,9 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
                 <FormControlLabelText>{t('lottery.description')}</FormControlLabelText>
               </FormControlLabel>
               <Textarea>
-                <TextareaInput value={descriptionProcess} />
+                <TextareaInput value={descriptionProcess} onChangeText={(value) => {
+
+                }} />
               </Textarea>
             </FormControl>
 
@@ -200,13 +206,16 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
             variant="outline"
             action="secondary"
             onPress={handleCancel}
+            disabled={isLoading}
           >
-            <ButtonText>{t('lottery.cancel')}</ButtonText>
+            {!isLoading ? <ButtonText>{t('lottery.cancel')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+
           </Button>
           <Button
             onPress={handleInitProcess}
+            disabled={isLoading}
           >
-            <ButtonText>{t('lottery.initRequest')}</ButtonText>
+            {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
           </Button>
         </ModalFooter>
       </ModalContent>

@@ -14,7 +14,8 @@ const useGetCurrentUserQuery = () =>
   useQuery({
     queryKey: [UserQueryKey.getUser],
     queryFn: UserServices.getUserCurrent,
-    staleTime: 0,
+    staleTime: 1000 * 60, // 1 phút
+   // refetchInterval: 1000 * 60 * 5, // Cache giữ trong 5 phút
   });
 
 const useUserEditMutation = () => {

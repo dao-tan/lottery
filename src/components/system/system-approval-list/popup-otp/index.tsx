@@ -35,7 +35,7 @@ import { useRequest } from "../../../../hooks/domain/request/use-request";
 import { ProcessLogRes, RequestButtonReq, RequestButtonRes } from "../../../../hooks/domain/request/types";
 import { useUser } from "../../../../hooks";
 import { t } from "i18next";
-import { TouchableOpacity } from "react-native";
+import { ActivityIndicator, TouchableOpacity } from "react-native";
 import useCountdownTimer from "../../../../hooks/domain/timer/timer";
 import { useAuth } from "../../../../hooks/domain/authenticate/use-auth";
 import SystemApprovalReturnPopup from "../pop-up-approval-return";
@@ -62,7 +62,8 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
     } = useForm<LoginOTPSchemaType>({
         resolver: zodResolver(loginOTPSchema),
     });
-    const [loading, setLoading] = useState(false);
+    const [sendOtpLoading, setSendOtpLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const [validated, setValidated] = useState({
         otpValid: true,
     });
@@ -86,9 +87,10 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
         }
     };
     const handleResendOtp = async () => {
-        var phoneNumber = userRes?.user.phoneNumber;
+        var phoneNumber = userRes?.phoneNumber;
         if (!phoneNumber) return;
         try {
+            setSendOtpLoading(true);
             const otpRes = await mutateAsync({ phoneNumber });
             console.log('OTP' + otpRes.data.data);
             if (otpRes.data.data) {
@@ -105,6 +107,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                 setIsOtpSent(true); // Đánh dấu là OTP chưa được gửi
                 resetTimer();
                 startTimer();
+                setSendOtpLoading(false);
                 return;
             }
         } catch (e) {
@@ -123,6 +126,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                     );
                 },
             });
+            setSendOtpLoading(false);
         }
     }
     const handleReturn = async (description: string) => {
@@ -144,7 +148,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
             if (onSendOtpSuccess) onSendOtpSuccess(true);
         } catch (e) {
             setValidated({ otpValid: false });
-            setLoading(false);
+            setIsLoading(false);
         }
         reset();
     }
@@ -163,7 +167,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
             otp: otp
         }
         try {
-            setLoading(true)
+            setIsLoading(true)
             // const data = await mutateLoginOtpAsync(req);
             // await setItem('tokenUser', data.accessToken);
             if (item.buttonId === 'RETURN') {
@@ -197,14 +201,14 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                 })
                 if (onSendOtpSuccess) onSendOtpSuccess(true);
             }
-            setLoading(false);
+            setIsLoading(false);
             setValidated({ otpValid: true });
             reset();
             //  navigation.navigate(Paths.Home);
         } catch (e) {
             console.log(e);
             setValidated({ otpValid: false });
-            setLoading(false);
+            setIsLoading(false);
             console.log(validated);
         }
     }
@@ -228,11 +232,11 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                             </Heading>
                             <HStack >
                                 <Text>{t('lottery.codeIsSentViaPhoneNumber')}:</Text>
-                                <Text className="text-red-500"> {userRes?.user.phoneNumber} </Text>
+                                <Text className="text-red-500"> {userRes?.phoneNumber} </Text>
                             </HStack>
                             <HStack >
                                 <Text>{t('lottery.orEmail')}:</Text>
-                                <Text className="text-red-500"> {userRes?.user.email} </Text>
+                                <Text className="text-red-500"> {userRes?.email} </Text>
                             </HStack>
                         </VStack>
                         <ModalCloseButton onPress={onClose}>
@@ -287,8 +291,9 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                                 </FormControlError>
                             </FormControl>
 
-                            <Button className="w-full" onPress={handleConfirmOtp} isDisabled={loading}>
-                                <ButtonText className="font-medium">{t('lottery.confirm')}</ButtonText>
+                            <Button className="w-full" onPress={handleConfirmOtp} isDisabled={isLoading}>
+                                {!isLoading ? <ButtonText>{t('lottery.confirm')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+
                             </Button>
                             <HStack>
                                 <Text>{t('lottery.didNotReceiveOTP')}? </Text>
@@ -296,11 +301,12 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                                     {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
                                 </Text>}
                                 {(timeLeft === 0 || !isOtpSent) && (
-                                    <TouchableOpacity onPress={handleResendOtp} disabled={isPending}>
-                                        <Text className="text-red-500 ml-2 underline" disabled={isPending}>
-                                            {t('lottery.senOtp')}
-                                        </Text>
-                                    </TouchableOpacity>
+                                    !sendOtpLoading ?
+                                        <TouchableOpacity onPress={handleResendOtp} disabled={sendOtpLoading}>
+                                            <Text className="text-red-500 ml-2 underline" disabled={sendOtpLoading}>
+                                                {t('lottery.senOtp')}
+                                            </Text>
+                                        </TouchableOpacity> : <ActivityIndicator className="items-center" size="small" />
                                 )}
                             </HStack>
                         </VStack>

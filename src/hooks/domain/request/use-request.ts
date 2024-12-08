@@ -43,7 +43,14 @@ const useSendOtpMutation = () => {
   });
 };
 export const useRequest = () => {
+   const client = useQueryClient();
+  const invalidateQuery = (queryKeys: ProcessKey[]) =>
+    client.invalidateQueries({
+      queryKey: queryKeys,
+    });
+
   return {
+    invalidateQuery,
     useGetActiveButtonQuery,
     useGetCurrentStateOfRequestQuery,
     useGetLogsQuery,

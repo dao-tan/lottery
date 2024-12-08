@@ -33,7 +33,6 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
         address: userDetailRes.address,
         birthdayValue: userDetailRes.birthdayValue,
         deleteStatusFlag: userDetailRes.deleteStatusFlag,
-        departmentId: userDetailRes.departmentId,
         email: userDetailRes.email,
         fullName: userDetailRes.fullName,
         id: userDetailRes.id,
@@ -115,7 +114,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                         <Text className="text-md text-dark" size="xl">{t('lottery.fullName')}</Text>
                         <Input variant="outline" size="md" isDisabled={false} isInvalid={false} isReadOnly={false} >
                             <InputField
-                                value={userReq.fullName}
+                                value={userReq.fullName ?? ''}
                                 placeholder='Enter Text here...'
                                 onChangeText={(text: string) => handleInputChange('fullName', text)}
                             />
