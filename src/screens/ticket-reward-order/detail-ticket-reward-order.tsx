@@ -341,9 +341,11 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                         name={t('lottery.document')}
                         children={() => {
                             return (
-                                <CmDocument id='' modelChange={function (value: string): void {
-                                    throw new Error("Function not implemented.");
-                                }} />
+                                isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                                    res?.ticketRewardedOrderId ?
+                                        <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_REWARDED_ORDER' pageKey={res?.ticketRewardedOrderId ?? ''} />
+                                        : null
+                                )
                             );
                         }}
                     />

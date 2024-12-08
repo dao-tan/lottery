@@ -5,7 +5,7 @@ import { CameraIcon, LinkIcon } from "lucide-react-native";
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { useActivity } from "../../../hooks/domain/activity/use-activity";
 import Refresh from "../../ui/error/error";
-import { ActivityIndicator, FlatList } from "react-native";
+import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { format } from "date-fns";
 
 interface CustomCmActivityProps {
@@ -16,6 +16,7 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
     pageId, pageKey }) => {
     const { useActivityByIdQuery } = useActivity();
     const { data: activities, refetch, isLoading, isError, isSuccess } = useActivityByIdQuery(pageId, pageKey);
+    const [isRefreshing, setIsRefreshing] = React.useState(false);
     useEffect(() => {
         if (pageId && pageKey) {
             refetch();
@@ -25,6 +26,13 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
 
         }
     }, [pageId, pageKey]);
+    const onRefresh = React.useCallback(() => {
+        setIsRefreshing(true);
+        setTimeout(async () => {
+            setIsRefreshing(false);
+            await refetch();
+        }, 2000);
+    }, []);
     return (
         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
             <FlatList
@@ -68,6 +76,11 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
                         </HStack>
                     </VStack>
                 )}
+                ItemSeparatorComponent={() => <Box className="h-4" />} // Adds spacing between items
+                contentContainerStyle={{ paddingVertical: 10 }} // Adds padding to the list
+                refreshControl={
+                    <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
+                }
             />
 
         )
