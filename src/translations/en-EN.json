@@ -101,7 +101,20 @@
       "sendForApproval": "Send for approval",
       "delete": "Delete",
       "recallRequest": "Recall request",
-      "document": "Document"
+      "document": "Document",
+      "doYouWantToSaveChange": "Do you want to save change?",
+      "ticketReturnOrder": "Ticket return order",
+      "ticketReturnOrderDetail": "Ticket return order detail",
+      "ticketPeriod": "Ticket period",
+      "rewardDate": "Reward date",
+      "qtyByAgency": "Quantity (payer writes)",
+      "intoMoney": "Into money",
+      "payer": "Payer",
+      "reward": "Reward",
+      "ticketReturn": "Ticket return",
+      "agency": "Agency",
+      "another": "Another",
+      "home": "Home"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",
@@ -114,7 +127,10 @@
       "rejectProcess": "Reject process",
       "at": "at",
       "processWaiting": "Process waiting",
-      "reject": "Reject"
+      "reject": "Reject",
+      "new": "New",
+      "approval": "Approval",
+      "done": "Done"
     }
   }
 }

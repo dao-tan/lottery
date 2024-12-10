@@ -11,5 +11,11 @@ export const enum Paths {
   DetailTicketRewardOrderScreen = "DetailTicketRewardOrderScreen",
   TicketRewardOrderAgencyScreen = 'TicketRewardOrderAgencyScreen',
   CreateTicketRewardOrderAgencyScreen = 'CreateTicketRewardOrderAgencyScreen',
-  DetailTicketRewardOrderAgencyScreen= "DetailTicketRewardOrderAgencyScreen"
+  DetailTicketRewardOrderAgencyScreen = "DetailTicketRewardOrderAgencyScreen",
+  TicketReturnOrderAgencyScreen = "TicketReturnOrderAgencyScreen",
+  DetailTicketReturnOrderAgencyScreen = "DetailTicketReturnOrderAgencyScreen",
+  CreateTicketReturnOrderAgencyScreen = "CreateTicketReturnOrderAgencyScreen",
+  TicketReturnOrderCompanyScreen = "TicketReturnOrderCompanyScreen",
+  DetailTicketReturnOrderCompanyScreen = "DetailTicketReturnOrderCompanyScreen",
+  CreateTicketReturnOrderCompanyScreen ="CreateTicketReturnOrderCompanyScreen"
 }

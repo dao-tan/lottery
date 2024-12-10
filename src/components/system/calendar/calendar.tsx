@@ -127,22 +127,15 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
                             const utcDateString = selectedDate.toISOString();
                             onDateSelect(utcDateString)
                             setSelected(date.dateString)
-
-                            // onDateSelect(utcDateString)
-                            // setSelected(utcDateString)
-                            // const convert = new Date(date.timestamp);
-                            // const utcDateString = convert.toISOString();
-                            // onDateSelect(utcDateString)
-                            // setSelected(utcDateString)
                         }}
                         markedDates={{
-                            [selected]: { selected: true, disableTouchEvent: true, selectedDotColor: '#00adf5', }
+                            [selected]: { selected: true, disableTouchEvent: true, selectedDotColor: '#2563eb', }
                         }}
                         theme={{
-                            selectedDayBackgroundColor: '#00adf5', // Nền bên trong vòng tròn
+                            selectedDayBackgroundColor: '#2563eb', // Nền bên trong vòng tròn
                             selectedDayTextColor: '#ffffff', // Màu chữ khi được chọn
-                            todayTextColor: '#00adf5', // Màu chữ của ngày hiện tại
-                            arrowColor: '#00adf5', // Màu mũi tên tháng
+                            todayTextColor: '#2563eb', // Màu chữ của ngày hiện tại
+                            arrowColor: '#2563eb', // Màu mũi tên tháng
                             monthTextColor: '#333', // Màu tiêu đề tháng
                             textMonthFontWeight: 'bold', // Đậm chữ tháng
                             textDayFontSize: 16, // Kích thước chữ ngày

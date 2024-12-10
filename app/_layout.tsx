@@ -23,6 +23,12 @@ import TicketRewardOrderScreen from "../src/screens/ticket-reward-order/ticket-r
 import TicketRewardOrderAgencyScreen from "../src/screens/ticket-reward-order-agency/ticket-reward-order-agency";
 import DetailTicketRewardOrderAgencyScreen from "../src/screens/ticket-reward-order-agency/detail-ticket-reward-order-agency";
 import { CreateTicketRewardOrderAgencyScreen } from "../src/screens/ticket-reward-order-agency/create-ticket-reward-order-agency";
+import TicketReturnOrderAgencyScreen from "../src/screens/ticket-return-agency/ticket-return-agency";
+import DetailTicketReturnOrderAgencyScreen from "../src/screens/ticket-return-agency/detail-ticket-return-order-agency";
+import { CreateTicketReturnOrderAgencyScreen } from "../src/screens/ticket-return-agency/create-ticket-return-order-agency";
+import TicketReturnOrderCompanyScreen from "../src/screens/ticket-return-company/ticket-return-company";
+import { CreateTicketReturnOrderCompanyScreen } from "../src/screens/ticket-return-company/create-ticket-return-order-company";
+import DetailTicketReturnOrderCompanyScreen from "../src/screens/ticket-return-company/detail-ticket-return-order-company";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -87,6 +93,13 @@ export default function App() {
                                     <Stack.Screen component={DetailTicketRewardOrderScreen} name={Paths.DetailTicketRewardOrderScreen} />
                                     <Stack.Screen component={TicketRewardOrderAgencyScreen} name={Paths.TicketRewardOrderAgencyScreen} />
                                     <Stack.Screen component={DetailTicketRewardOrderAgencyScreen} name={Paths.DetailTicketRewardOrderAgencyScreen} />
+                                    <Stack.Screen component={TicketReturnOrderAgencyScreen} name={Paths.TicketReturnOrderAgencyScreen} />
+                                    <Stack.Screen component={DetailTicketReturnOrderAgencyScreen} name={Paths.DetailTicketReturnOrderAgencyScreen} />
+                                    <Stack.Screen component={CreateTicketReturnOrderAgencyScreen} name={Paths.CreateTicketReturnOrderAgencyScreen} />
+                                    <Stack.Screen component={TicketReturnOrderCompanyScreen} name={Paths.TicketReturnOrderCompanyScreen} />
+                                    <Stack.Screen component={DetailTicketReturnOrderCompanyScreen} name={Paths.DetailTicketReturnOrderCompanyScreen} />
+                                    <Stack.Screen component={CreateTicketReturnOrderCompanyScreen} name={Paths.CreateTicketReturnOrderCompanyScreen} />
+
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>

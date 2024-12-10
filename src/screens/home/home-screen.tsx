@@ -134,11 +134,14 @@ const HomeScreen = () => {
             path: Paths.TicketRewardOrderScreen
         },
         {
+            icon: ClipboardCheck,
+            label: t('lottery.ticketReturnOrder'),
+            path: Paths.TicketReturnOrderAgencyScreen
+        },
+        {
             icon: ReceiptText,
             label: "Phiếu thanh toán",
             path: Paths.CustomerCreateScreen
-
-
         },
         {
             icon: ClipboardList,
@@ -146,6 +149,7 @@ const HomeScreen = () => {
             path: Paths.CustomerCreateScreen
 
         },
+
     ];
     const options2 = [
         {
@@ -233,42 +237,37 @@ const HomeScreen = () => {
 
     );
 };
-
 const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: string; path: keyof RootStackParamList }[] }) => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigate = (path: keyof RootStackParamList) => {
-        if (path == null) return
+        if (path == null) return;
         navigation.navigate(path);
     };
 
     return (
-
         <Box className="rounded-xl border border-border-300 p-5 bg-gray-50">
-            <HStack className="justify-between flex-wrap" space="lg">
-                {options.map((e, index) => {
-                    return (
-                        <Pressable key={index} onPress={() => navigate(e.path)}>
-
-                            <VStack className="items-center max-w-[100px] gap-2">
-                                <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
-                                    <Icon
-                                        as={e.icon}
-                                        size='xl'
-                                        className="text-typography-400 items-center text-blue-600"
-                                    />
-                                </Box>
-                                <Text className="text-center text-black">
-                                    {e.label}
-                                </Text>
-                            </VStack>
-                        </Pressable>
-                    )
-                })}
+            <HStack className="flex-wrap gap-5 justify-evenly">
+                {options.map((e, index) => (
+                    <Pressable key={index} onPress={() => navigate(e.path)}>
+                        <VStack className="items-center max-w-[100px] gap-2">
+                            <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
+                                <Icon
+                                    as={e.icon}
+                                    size="xl"
+                                    className="text-typography-400 items-center text-blue-600"
+                                />
+                            </Box>
+                            <Text className="text-center text-black">
+                                {e.label}
+                            </Text>
+                        </VStack>
+                    </Pressable>
+                ))}
             </HStack>
-
         </Box>
     );
 };
+
 
 
 const Section = ({ data }: { data: CreatorData[] }) => {

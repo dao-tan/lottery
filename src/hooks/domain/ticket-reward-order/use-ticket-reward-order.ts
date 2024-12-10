@@ -6,29 +6,28 @@ import { RewardOrderParams, TicketRewardedOrderReq } from './types';
 
 
 const enum TicketRewardOrderQueryKey {
-  getAll = 'getAll',
-  getById = 'getById',
-    getCustomerTypes = 'getCustomerTypes',
-
+  getAllTicketRewardOrder = 'getAllTicketRewardOrder',
+  getByIdTicketRewardOrder = 'getByIdTicketRewardOrder',
+    getCustomerTypesTicketRewardOrder = 'getCustomerTypesTicketRewardOrder',
 }
 export { TicketRewardOrderQueryKey };
 
 const useGetAllTicketRewardOrderQuery = (params?: RewardOrderParams) => {
   return useQuery({
-    queryKey: [TicketRewardOrderQueryKey.getAll,params],
+    queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrder,params],
     queryFn: () => TicketRewardOrderService.getAll(params),
     staleTime:0
   });
 };
 const useGetAllCustomerTypeQuery = () => {
   return useQuery({
-    queryKey: [TicketRewardOrderQueryKey.getCustomerTypes,],
+    queryKey: [TicketRewardOrderQueryKey.getCustomerTypesTicketRewardOrder,],
     queryFn: () => TicketRewardOrderService.getCustomerTypes(),
   });
 };
 const useTicketRewardOrderByIdQuery = (id: string) => {
   return useQuery({
-    queryKey: [TicketRewardOrderQueryKey.getById,id],
+    queryKey: [TicketRewardOrderQueryKey.getByIdTicketRewardOrder,id],
     queryFn: () => TicketRewardOrderService.getById(id),
      staleTime:0
   });

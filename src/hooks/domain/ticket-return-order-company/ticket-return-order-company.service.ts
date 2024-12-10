@@ -1,0 +1,27 @@
+import { tap } from "lodash";
+import { setItem } from "../../../common/local_storage";
+import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
+import { Response } from "../../response.types";
+import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq } from "./types";
+import { ReturnOrderParams } from "../ticket-return-order-agency/types";
+
+
+export const TicketReturnOrderCompanyService = {
+    async getAll(params?: ReturnOrderParams) {
+        return (await apiClient.get<Response<CompanyTicketReturnOrderRes[]>>('api/company-ticket-return-orders', {
+            params: {...params }
+        })).data.data;
+    },
+   async getById(id: string) {
+        return (await apiClient.get<Response<CompanyTicketReturnOrderRes>>(`api/company-ticket-return-orders/${id}`)).data.data
+    },
+  async  create(body: CompanyTicketReturnOrderCreateReq) {
+        return (await apiClient.post<Response<CompanyTicketReturnOrderRes>>('api/company-ticket-return-orders', body)).data.data
+    },
+  async  update(id: string, body: CompanyTicketReturnOrderUpdateReq) {
+        return (await apiClient.put<Response<CompanyTicketReturnOrderRes>>(`api/company-ticket-return-orders/${id}`, body)).data.data
+    },
+   async delete(id: string) {
+        return (await apiClient.delete<Response<boolean>>(`api/company-ticket-return-orders/${id}`)).data.data;
+    }
+};

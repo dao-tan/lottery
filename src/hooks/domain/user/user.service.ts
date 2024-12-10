@@ -5,8 +5,6 @@ import {Response} from '../../response.types'
 export const UserServices = {
  getUserCurrent: async (): Promise<UserRes> => {
     const response = await apiClient.get<Response<{ isAuthenticated: boolean; user: UserRes }>>(`/api/auth/GetCurrentUser`);
-console.log(response.data.data);
-
     return response.data.data.user;
 },
 

@@ -5,11 +5,11 @@ import { ProcessService } from './process.service';
 
 
 const enum ProcessKey {
-  getAll = 'getAll',
+  getAllProcess = 'getAllProcess',
 }
 const useGetAllProcessQuery = (param: { processTypeId?: string, processNameQuery?: string, isUsed: boolean }) => {
   return useQuery({
-    queryKey: [ProcessKey.getAll,param],
+    queryKey: [ProcessKey.getAllProcess,param],
     queryFn: () => ProcessService.getAllProcess(param),
   });
 };

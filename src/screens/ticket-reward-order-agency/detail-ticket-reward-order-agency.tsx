@@ -94,16 +94,19 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     }, []);
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="flex-1">
+            <VStack className="flex-1 gap-3">
                 <Box className="md:hidden">
                     <MobileHeader
                         title={t('lottery.ticketRewardOrderDetail')}
                         rightComponent={
-                            res?.ticketRewardedOrderId != null ? (
-                                <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
-                                    <Icon as={Edit} className="text-blue-500" size='xl' />
-                                </Pressable>
-                            ) : null
+                            res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
+                                ? null
+                                :
+                                res?.ticketRewardedOrderId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
+                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                    </Pressable>
+                                ) : null
                         }
                     />
 
@@ -137,9 +140,9 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                     console.log(value, 'QUY TRINH');
 
                                                 }} /> : null : null} */}
-                                                <HStack>
+                                                <HStack className="gap-3">
 
-                                                    <VStack className="flex-1">
+                                                    <VStack className="flex-1 gap-3">
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
@@ -153,7 +156,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         </Text>
                                                     </VStack>
 
-                                                    <VStack className="flex-1">
+                                                    <VStack className="flex-1 gap-3">
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
@@ -167,8 +170,8 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         </Text>
                                                     </VStack>
                                                 </HStack>
-                                                <HStack>
-                                                    <VStack className="flex-1">
+                                                <HStack className="gap-3">
+                                                    <VStack className="flex-1 gap-3">
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
@@ -182,7 +185,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         </Text>
                                                     </VStack>
 
-                                                    <VStack className="flex-1">
+                                                    <VStack className="flex-1 gap-3">
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
@@ -203,7 +206,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         </HStack>
                                                     </VStack>
                                                 </HStack>
-                                                <VStack>
+                                                <VStack className="gap-3">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -216,7 +219,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         {res?.businessAgencyName || res?.customerName}
                                                     </Text>
                                                 </VStack>
-                                                <VStack>
+                                                <VStack className="gap-3">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -231,7 +234,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                                 res?.businessAgencyMemberName ?? '_' : res?.citizenIdNumber}
                                                     </Text>
                                                 </VStack>
-                                                <VStack>
+                                                <VStack className="gap-3">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -306,7 +309,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                     <Tab.Screen
                         name={t('lottery.winningPrize')}
                         children={() => (
-                            <VStack className="flex-1">
+                            <VStack className="flex-1 gap-3">
                                 <ScrollView className="flex-1" refreshControl={
                                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                 }>

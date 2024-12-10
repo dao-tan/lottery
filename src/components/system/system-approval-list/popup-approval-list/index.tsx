@@ -40,6 +40,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
 import { ActivityIndicator } from 'react-native';
+import CmFormInput from '../../../ui/cm-input/cm-form-input';
 
 interface CustomSystemApprovalListProps {
   isOpen: boolean;
@@ -78,7 +79,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
   const userSchema = z.object({
     process: z
       .string()
-      .min(1, "Process is required")
+      .min(1, t('lottery.required'))
   });
   const {
     control,
@@ -94,10 +95,10 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
   const { useInitProcessMutation } = useProcess();
   const { mutateAsync, isSuccess, isPending, isError, error } = useInitProcessMutation();
   const handleInitProcess = async () => {
-    setIsLoading(true);
     console.log(selectedProcessId);
     if (!selectedProcessId) return;
     try {
+      setIsLoading(true);
       const requestId = await mutateAsync({ processId: selectedProcessId, title: descriptionProcess });
       console.log(requestId);
       if (onRequestIdReceived) {
@@ -107,6 +108,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
       setSelectedProcessId('');
       setIsLoading(false);
       onClose();
+      reset();
     } catch (e) {
       console.log(e);
       setIsLoading(false);
@@ -139,13 +141,44 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
         </ModalHeader>
         <ModalBody>
           <VStack space="2xl">
-            <FormControl
+            <CmFormInput
+              className="w-full ios:pb-20 android:pb-10"
+              name="process"
+              control={control}
+              placeholder={t('lottery.approvalProcess')}
+              label={t("lottery.approvalProcess")}
+              type="select"
+              isReadOnly={isLoading}
+              isRequired={true}
+              onInputChange={(value: string) => {
+                handleChange(value);
+              }}
+              validationSchema={userSchema}
+              options={data?.map((e) => ({
+                label: e.processName ?? "",
+                value: e.processId ?? "",
+              }))}
+              errors={errors}
+            />
+            <FormControl>
+              <FormControlLabel className="mb-2">
+                <FormControlLabelText>{t('lottery.description')}</FormControlLabelText>
+              </FormControlLabel>
+              <Textarea>
+                <TextareaInput value={descriptionProcess} onChangeText={(value) => {
+
+                }} />
+              </Textarea>
+            </FormControl>
+            {/* <FormControl
               isInvalid={
-                (!!errors.process) && !!errors.process
+                !!errors.process
               }
             >
               <FormControlLabel className="mb-2">
                 <FormControlLabelText>{t('lottery.approvalProcess')}</FormControlLabelText>
+                <FormControlLabelText className='text-red-500'>*</FormControlLabelText>
+
               </FormControlLabel>
               <Controller
                 name="process"
@@ -169,7 +202,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
                     </SelectTrigger>
                     <SelectPortal>
                       <SelectBackdrop />
-                      <SelectContent>
+                      <SelectContent className={"pb-20"}>
                         <SelectDragIndicatorWrapper>
                           <SelectDragIndicator />
                         </SelectDragIndicatorWrapper>
@@ -183,7 +216,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
               <FormControlError>
                 <FormControlErrorIcon as={AlertCircle} size="md" />
                 <FormControlErrorText>
-                  {errors?.process?.message}
+                  {errors?.process?.message && t('lottery.required')}
                 </FormControlErrorText>
               </FormControlError>
             </FormControl>
@@ -196,7 +229,8 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
 
                 }} />
               </Textarea>
-            </FormControl>
+            </FormControl> */}
+
 
 
           </VStack>
@@ -212,7 +246,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
 
           </Button>
           <Button
-            onPress={handleInitProcess}
+            onPress={handleSubmit(handleInitProcess)}
             disabled={isLoading}
           >
             {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}

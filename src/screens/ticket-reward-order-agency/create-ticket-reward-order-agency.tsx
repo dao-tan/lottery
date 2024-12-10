@@ -2,30 +2,11 @@ import {
     Text,
     VStack,
     ScrollView,
-    SafeAreaView,
-    Input,
-    InputField,
     Box,
     Button,
     ButtonText,
-    FormControl,
-    FormControlError,
-    FormControlErrorIcon,
-    FormControlErrorText,
-    FormControlLabel,
-    FormControlLabelText,
     Textarea,
     TextareaInput,
-    Select,
-    SelectBackdrop,
-    SelectContent,
-    SelectDragIndicator,
-    SelectDragIndicatorWrapper,
-    SelectIcon,
-    SelectInput,
-    SelectItem,
-    SelectPortal,
-    SelectTrigger,
     HStack,
     Pressable,
     View,
@@ -36,61 +17,47 @@ import {
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
-    ActionsheetItem,
-    ActionsheetItemText,
     Checkbox,
     CheckboxIcon,
     CheckboxIndicator,
     CheckboxLabel,
-    CheckboxGroup,
-    ArrowRightIcon,
     TrashIcon,
     useToast,
     Toast,
     ToastTitle,
-    Modal,
-    EditIcon,
-    ButtonIcon,
-    CloseIcon,
     ChevronLeftIcon,
     Heading
 } from "../../components/ui";
 
 import {
-    AlertCircle,
-    AlertTriangle,
     CheckIcon,
-    ChevronDownIcon,
     CircleMinus,
     CirclePlus,
-    DeleteIcon,
     QrCodeIcon,
 } from "lucide-react-native";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCustomer } from "../../hooks/domain/customer/use-customer";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import React from "react";
-import { ActivityIndicator, Keyboard, TextInput, TouchableWithoutFeedback } from "react-native";
+import { ActivityIndicator, Keyboard, TextInput } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { NavigationContainer, NavigationIndependentTree, RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
-import { createStackNavigator, StackNavigationProp } from "@react-navigation/stack";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
 import { TicketRewardOrderQueryKey, useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { TicketRewardedOrderDetailReq, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
 import { useUser } from "../../hooks";
 import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
 import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
-import { PrizeStructureDetailRes } from "../../hooks/domain/prize-structure/types";
-import { Calendar, LocaleConfig } from 'react-native-calendars';
 import CalendarPicker from "../../components/system/calendar/calendar";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
+import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 
 
 const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
@@ -237,7 +204,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
     }, [isDetailSuccess]);
     useEffect(() => {
-        if (userCurrentAgency && action == Actions.New) {
+        if (userCurrentAgency && action == Actions.New && isUserCurrentAgencySuccess) {
             setValue('businessAgencyId', userCurrentAgency?.name);
             ticketRewardedOrderReq.businessAgencyId = userCurrentAgency?.businessAgencyId!;
             var agencyMember = userCurrentAgency?.members.find((e) => e.userId === userRes?.id);
@@ -248,7 +215,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     useEffect(() => {
         if (action == Actions.Edit && isUpdateSuccess) {
             setIsDialogOpen(true);
-            invalidateQuery([TicketRewardOrderQueryKey.getById]);
+            invalidateQuery([TicketRewardOrderQueryKey.getByIdTicketRewardOrder]);
         }
     }, [isUpdateSuccess]);
     useEffect(() => {
@@ -256,7 +223,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             console.log('Ticket reward order created successfully!');
             setIsDialogOpen(true);
             reset();
-            invalidateQuery([TicketRewardOrderQueryKey.getAll]);
+            invalidateQuery([TicketRewardOrderQueryKey.getAllTicketRewardOrder]);
         }
     }, [isCreateSuccess]);
     const handleActionSheet = async () => {
@@ -524,7 +491,6 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
             </VStack>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
-                <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />

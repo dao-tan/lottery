@@ -1,13 +1,13 @@
+import { UserRes } from './../hooks/domain/user/types';
 import type { StackScreenProps } from '@react-navigation/stack';
 import { Paths } from './paths';
-import { UserDetailRes } from '../hooks/domain/user/types';
 import { ProcessLogRes } from '../hooks/domain/request/types';
 
 export type RootStackParamList = {
   [Paths.SignIn]: undefined;
   [Paths.Home]: undefined;
   [Paths.OtpScreen]: { phoneNumber: string };
-  [Paths.ProfileDetailScreen]: { userDetailRes: UserDetailRes }
+  [Paths.ProfileDetailScreen]: { userDetailRes: UserRes }
   [Paths.DetailPrizeStructure]: { id: string }
   [Paths.TabLog]: { logs: ProcessLogRes[] };
   [Paths.CustomerCreateScreen]: undefined;
@@ -16,7 +16,13 @@ export type RootStackParamList = {
   [Paths.DetailTicketRewardOrderScreen]: { id: string };
     [Paths.TicketRewardOrderAgencyScreen]: undefined;
   [Paths.CreateTicketRewardOrderAgencyScreen]: {action:Actions, id?: string };
-  [Paths.DetailTicketRewardOrderAgencyScreen]:{ id: string }
+  [Paths.DetailTicketRewardOrderAgencyScreen]: { id: string }
+  [Paths.TicketReturnOrderAgencyScreen]: undefined;
+  [Paths.DetailTicketReturnOrderAgencyScreen]: { id: string }
+  [Paths.CreateTicketReturnOrderAgencyScreen]: {action:Actions, id?: string };
+  [Paths.TicketReturnOrderCompanyScreen]: undefined;
+  [Paths.DetailTicketReturnOrderCompanyScreen]: { id: string }
+  [Paths.CreateTicketReturnOrderCompanyScreen]: {action:Actions, id?: string };
 };
 
 export type RootScreenProps<

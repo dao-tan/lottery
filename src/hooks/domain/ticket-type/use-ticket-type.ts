@@ -5,19 +5,19 @@ import { AxiosError } from 'axios';
 
 
 const enum TicketTypeQueryKey {
-  getAll = 'getAll',
-  getById = 'getById',
+  getAllTicketType = 'TicketType',
+  getByIdTicketType = 'TicketType',
 }
 const useGetAllTicketTypeQuery = () => {
   return useQuery({
-    queryKey: [TicketTypeQueryKey.getAll],
+    queryKey: [TicketTypeQueryKey.getAllTicketType],
     queryFn: () => TicketTypeService.get(),
     staleTime: 1000 * 60 * 10,
   });
 };
 const useTicketTypeByIdQuery = (id: string) => {
   return useQuery({
-    queryKey: [TicketTypeQueryKey.getById,id],
+    queryKey: [TicketTypeQueryKey.getByIdTicketType,id],
     queryFn: () => TicketTypeService.getById(id),
     staleTime: 1000 * 60 * 10,
   });

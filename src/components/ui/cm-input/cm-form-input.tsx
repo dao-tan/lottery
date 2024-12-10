@@ -1,12 +1,12 @@
 import React from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, ChevronDownIcon } from 'lucide-react-native';
 import { FormControl, FormControlError, FormControlErrorIcon, FormControlErrorText, FormControlLabel, FormControlLabelText } from '../form-control';
 import { Input, InputField } from '../input';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, KeyboardTypeOptions } from 'react-native';
 import { Select, SelectTrigger, SelectInput, SelectIcon, SelectPortal, SelectBackdrop, SelectContent, SelectDragIndicatorWrapper, SelectDragIndicator, SelectItem } from '../select';
-
+import { ChevronDownIcon, Icon, Text } from '../../ui'
+import { AlertTriangle } from 'lucide-react-native';
 interface CmFormInputProps {
     name: string;
     className: string;
@@ -22,12 +22,14 @@ interface CmFormInputProps {
     isReadOnly?: boolean;
     inputText?: string | null;
     type?: string;
+    keyboardType?: KeyboardTypeOptions
     isRequired?: boolean;
     options?: { label: string; value: string }[];
     onInputChange?: (name: string,) => void;
+    maxLength?: number,
 }
 
-const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, defaultValue = "", handleKeyPress, handleInPutPress, errors, validationSchema, className, children, placeholder, isReadOnly, inputText, type = 'text', isRequired, onInputChange, options = [], }) => {
+const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, defaultValue = "", handleKeyPress, handleInPutPress, errors, validationSchema, className, children, placeholder, isReadOnly, inputText, type = 'text', isRequired, onInputChange, options = [], keyboardType, maxLength }) => {
     const { t } = useTranslation();
 
     return (
@@ -55,8 +57,6 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                     <>
                         {type === "select" ? (
                             <Select
-                                // className="w-full ios:pb-20 android:pb-10"
-
                                 onValueChange={(val) => {
                                     onChange(val);
                                     if (onInputChange) {
@@ -67,11 +67,13 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                             >
                                 <SelectTrigger className="w-full justify-between" variant="outline" size="md">
                                     <SelectInput placeholder={t(placeholder)} />
-                                    <SelectIcon className="mr-3" as={ChevronDownIcon} />
+                                    <Icon className="mr-3" as={ChevronDownIcon} size="md" />
+
+                                    {/* <SelectIcon className="mr-3 text-slate-300" color='text-slate-300' as={ChevronDownIcon} /> */}
                                 </SelectTrigger>
                                 <SelectPortal>
                                     <SelectBackdrop />
-                                    <SelectContent className="h-full">
+                                    <SelectContent className="h-full pb-20">
                                         {options && options.length > 0 ? (
                                             <>
                                                 <SelectDragIndicatorWrapper>
@@ -80,6 +82,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                                 {options.map((option, index) => (
                                                     <SelectItem key={index} label={option.label} value={option.value} />
                                                 ))}
+
                                             </>
                                         ) : (
                                             <ActivityIndicator className="items-center" size="small" />
@@ -115,10 +118,12 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 {type == 'text' && (<InputField
                                     value={value}
                                     //  defaultValue={'klkk'}
+                                    keyboardType={keyboardType}
                                     placeholder={t(placeholder)}
                                     onBlur={onBlur}
                                     onSubmitEditing={handleKeyPress}
                                     returnKeyType="done"
+                                    maxLength={maxLength}
                                     onPress={handleInPutPress}
                                     onChangeText={(val) => {
                                         onChange(val);

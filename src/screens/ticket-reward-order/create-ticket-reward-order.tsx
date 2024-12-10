@@ -271,13 +271,13 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             setIsDialogOpen(true);
             reset();
             refetch();
-            invalidateQuery([TicketRewardOrderQueryKey.getAll]);
+            invalidateQuery([TicketRewardOrderQueryKey.getAllTicketRewardOrder]);
 
         }
     }, [isCreateSuccess]);
     useEffect(() => {
         if (action == Actions.Edit && isUpdateSuccess) {
-            invalidateQuery([TicketRewardOrderQueryKey.getById]);
+            invalidateQuery([TicketRewardOrderQueryKey.getByIdTicketRewardOrder]);
             setIsDialogOpen(true);
         }
     }, [isUpdateSuccess]);
@@ -679,7 +679,6 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
             </VStack>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
-                <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />

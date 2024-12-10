@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
         borderRadius: 4,
         margin: 4,
         paddingHorizontal: 20,
-        // width: 130,
+        width: 130,
     },
     buttonWaiting: {
         flexDirection: 'row',
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
         padding: 10,
         borderRadius: 20,
         margin: 4,
-        width: 150, // Matches the size of other buttons
+        width: 130, // Matches the size of other buttons
     },
     buttonText: {
         color: '#fff',
@@ -175,16 +175,16 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
     waitingButton: {
-        backgroundColor: '#f59e0b', // Yellow
+        backgroundColor: '#CA8A04', // Yellow
     },
     doneButton: {
-        backgroundColor: '#10b981', // Green
+        backgroundColor: '#16A34A', // Green
     },
     approveButton: {
-        backgroundColor: '#2563eb', // Blue
+        backgroundColor: '#2563EB', // Blue
     },
     rejectButton: {
-        backgroundColor: '#ef4444', // Red
+        backgroundColor: '#DC2626', // Red
         borderRadius: 20,
     },
     restartButton: {

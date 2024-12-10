@@ -12,7 +12,15 @@ import {
     Pressable,
     Button,
     ButtonText,
-    TrashIcon
+    TrashIcon,
+    AlertDialog,
+    AlertDialogBackdrop,
+    AlertDialogBody,
+    AlertDialogCloseButton,
+    AlertDialogContent,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    CloseIcon
 } from "../../components/ui";
 
 import React, { useEffect, useState } from "react";
@@ -51,11 +59,14 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         }
     };
     const [refreshing, setRefreshing] = React.useState(false);
-    useEffect(() => {
-        if (route.params.id) {
-            refetch();
-        }
-    }, [route.params.id, refetch]);
+    const [isDelete, setIsDelete] = React.useState(false);
+    const [isRecall, setIsRecall] = React.useState(false);
+
+    // useEffect(() => {
+    //     if (route.params.id) {
+    //         refetch();
+    //     }
+    // }, [route.params.id, refetch]);
 
     const handleUpdate = async (requestId?: string) => {
         const prizeStructureUpdateReq = res as TicketRewardedOrderReq;
@@ -67,6 +78,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         try {
             await mutateAsync({ id: prizeStructureUpdateReq.ticketRewardedOrderId!, body: prizeStructureUpdateReq });
             setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false)
         } catch (e) {
             alert('Lỗi khởi tạo quy trình duyệt, vui lòng thử lại sau');
             console.log(e);
@@ -93,16 +105,19 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     }, []);
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="flex-1">
+            <VStack className="flex-1 gap-3">
                 <Box className="md:hidden">
                     <MobileHeader
                         title={t('lottery.ticketRewardOrderDetail')}
                         rightComponent={
-                            res?.ticketRewardedOrderId != null ? (
-                                <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
-                                    <Icon as={Edit} className="text-blue-500" size='xl' />
-                                </Pressable>
-                            ) : null
+                            res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
+                                ? null
+                                :
+                                res?.ticketRewardedOrderId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
+                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                    </Pressable>
+                                ) : null
                         }
                     />
 
@@ -138,9 +153,9 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                             console.log(value, 'QUY TRINH');
 
                                                         }} /> : null}
-                                                <HStack>
+                                                <HStack className="gap-3">
 
-                                                    <VStack className="flex-1">
+                                                    <VStack className="flex-1 gap-3">
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
@@ -154,7 +169,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         </Text>
                                                     </VStack>
 
-                                                    <VStack className="flex-1">
+                                                    <VStack className="flex-1 gap-3">
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
@@ -168,8 +183,8 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         </Text>
                                                     </VStack>
                                                 </HStack>
-                                                <HStack>
-                                                    <VStack className="flex-1">
+                                                <HStack className="gap-3">
+                                                    <VStack className="flex-1 gap-3">
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
@@ -183,7 +198,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         </Text>
                                                     </VStack>
 
-                                                    <VStack className="flex-1">
+                                                    <VStack className="flex-1 gap-3">
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
@@ -204,7 +219,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         </HStack>
                                                     </VStack>
                                                 </HStack>
-                                                <VStack>
+                                                <VStack className="gap-3">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -217,7 +232,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         {res?.businessAgencyName || res?.customerName}
                                                     </Text>
                                                 </VStack>
-                                                <VStack>
+                                                <VStack className="gap-3">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -232,7 +247,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                                 res?.businessAgencyMemberName ?? '_' : res?.citizenIdNumber}
                                                     </Text>
                                                 </VStack>
-                                                <VStack>
+                                                <VStack className="gap-3">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -258,7 +273,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                                 ? null
                                                                 : (
                                                                     <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => handleDelete()}>
+                                                                        <Pressable onPress={() => setIsDelete(true)}>
                                                                             <Icon as={TrashIcon} className="text-red-600" size='md' />
                                                                         </Pressable>
                                                                         <Text className="text-sm text-red-600">
@@ -283,7 +298,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                                 )
                                                                 : (
                                                                     <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => handleUpdate()}>
+                                                                        <Pressable onPress={() => setIsRecall(true)}>
                                                                             <Icon as={SendIcon} className="text-gray-600" size='xl' />
                                                                         </Pressable>
                                                                         <Text>
@@ -307,7 +322,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                     <Tab.Screen
                         name={t('lottery.winningPrize')}
                         children={() => (
-                            <VStack className="flex-1">
+                            <VStack className="flex-1 gap-3">
                                 <ScrollView className="flex-1" refreshControl={
                                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                 }>
@@ -379,6 +394,50 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                     }
                 }}
                 processTypeId={'PAGE_COLUMN_CONFIG_TICKET_REWARDED_ORDER'} />
+            <AlertDialog isOpen={isDelete} onClose={() => setIsDelete(false)}>
+                <AlertDialogBackdrop />
+                <AlertDialogContent className="p-4">
+                    <AlertDialogHeader>
+                        <Heading>{t('lottery.delete')}</Heading>
+                        <AlertDialogCloseButton>
+                            <Icon as={CloseIcon} />
+                        </AlertDialogCloseButton>
+                    </AlertDialogHeader>
+                    <AlertDialogBody className="" contentContainerClassName="">
+                        <Text className="mb-6">{t('lottery.doYouWantToSaveChange')}</Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                        <Button variant="outline" action="secondary" onPress={() => setIsDelete(false)}>
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button action="negative" onPress={handleDelete}>
+                            <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+            <AlertDialog isOpen={isRecall} onClose={() => setIsRecall(false)}>
+                <AlertDialogBackdrop />
+                <AlertDialogContent className="p-4">
+                    <AlertDialogHeader>
+                        <Heading>{t('lottery.recallRequest')}</Heading>
+                        <AlertDialogCloseButton>
+                            <Icon as={CloseIcon} />
+                        </AlertDialogCloseButton>
+                    </AlertDialogHeader>
+                    <AlertDialogBody className="" contentContainerClassName="">
+                        <Text className="mb-6">{t('lottery.doYouWantToSaveChange')}</Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                        <Button variant="outline" action="secondary" onPress={() => setIsRecall(false)}>
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button action="negative" onPress={() => handleUpdate()}>
+                            <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </View>
 
     );

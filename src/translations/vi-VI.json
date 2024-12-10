@@ -100,7 +100,20 @@
       "sendForApproval": "Gửi phê duyệt",
       "delete": "Xóa",
       "recallRequest": "Thu hồi phê duyệt",
-      "document": "Tài liệu"
+      "document": "Tài liệu",
+      "doYouWantToSaveChange": "Bạn có muốn lưu thay đổi không?",
+      "ticketReturnOrder": "Bảng kê vé ế",
+      "ticketPeriod": "Kỳ vé",
+      "rewardDate": "Ngày mở thưởng",
+      "qtyByAgency": "Số lượng (người trả ghi)",
+      "intoMoney": "Thành tiền",
+      "payer": "Người trả",
+      "ticketReturnOrderDetail": "Chi tiết bảng kê vé ế",
+      "reward": "Trả thưởng",
+      "ticketReturn": "Trả ế",
+      "agency": "Đại lý",
+      "another": "Khác",
+      "home": "Trang chủ"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",
@@ -115,7 +128,10 @@
       "restartProcess": "Gửi duyệt lại",
       "rejectProcess": "Từ chối duyệt",
       "at": "lúc",
-      "processWaiting": "Chờ duyệt"
+      "processWaiting": "Chờ duyệt",
+      "new": "Tạo mới",
+      "approval": "Đã xác nhận",
+      "done": "Hoàn thành"
     }
   }
 }

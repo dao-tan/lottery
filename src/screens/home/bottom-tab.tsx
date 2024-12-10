@@ -14,32 +14,36 @@ import HomeScreen from "./home-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
 import CustomerListScreen from "../customer/customer-list";
 import React from "react";
+import { t } from "i18next";
+import TicketReturnScreen from "./ticket-return";
+import AgencyScreen from "./agency";
+import RewardScreen from "./reward";
 
 
 const bottomTabs = [
   {
     icon: Home,
-    label: "Home",
+    label: t('lottery.home'),
   },
   {
     icon: SlidersHorizontal,
-    label: "Filter",
+    label: t('lottery.reward'),
   },
   {
     icon: Plus,
-    label: "Listing",
+    label: t('lottery.ticketReturn'),
   },
   {
     icon: MessageCircle,
-    label: "Inbox",
+    label: t('lottery.agency'),
   },
   {
     icon: User,
-    label: "Profile",
+    label: t('lottery.another'),
   },
 ];
 const BottomTab = () => {
-  const [activeTab, setActiveTab] = React.useState("Home");
+  const [activeTab, setActiveTab] = React.useState(t('lottery.home'));
 
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -52,15 +56,15 @@ const BottomTab = () => {
     <Box className="flex-1">
       <StatusBar />
       <Box className="flex-1">
-        {activeTab === "Home" && <HomeScreen />}
-        {activeTab === "Profile" && <MobileProfilePage isActive />}
-        {activeTab === "Explore" &&
-          <CustomerListScreen />
+        {activeTab === t('lottery.home') && <HomeScreen />}
+        {activeTab === t('lottery.ticketReturn') && <TicketReturnScreen />}
+        {activeTab === t('lottery.agency') &&
+          <AgencyScreen />
         }
-        {activeTab === "Filter" &&
-          <CustomerListScreen />
+        {activeTab === t('lottery.reward') &&
+          <RewardScreen />
         }
-        {activeTab === "Listing" &&
+        {activeTab === t('lottery.another') &&
           <HomeScreen />
         }
         {/* <MobileModeChangeButton /> */}

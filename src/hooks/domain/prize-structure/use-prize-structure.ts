@@ -5,26 +5,25 @@ import { PrizeStructureUpdateReq } from './types';
 
 
 
-const enum AuthQueryKey {
-  getAll = 'getAll',
-    getById = 'getById',
-
+const enum PrizeStructureQueryKey {
+  getAllPrizeStructure = 'getAllPrizeStructure',
+    getByIdPrizeStructure = 'getByIdPrizeStructure',
 }
 const useGetAllPrizeStructureQuery = (textSearch?: string,isUsed?: boolean) => {
   return useQuery({
-    queryKey: [AuthQueryKey.getAll,textSearch],
+    queryKey: [PrizeStructureQueryKey.getAllPrizeStructure,textSearch],
     queryFn: () => PrizeStructureService.getAll(textSearch, isUsed),
   });
 };
 const usePrizeStructureByIdQuery = (ticketTypePriceId: string) => {
   return useQuery({
-    queryKey: [AuthQueryKey.getById,ticketTypePriceId],
+    queryKey: [PrizeStructureQueryKey.getByIdPrizeStructure,ticketTypePriceId],
     queryFn: () => PrizeStructureService.getById(ticketTypePriceId),
   });
 };
 const getByTicketTypePriceIdQuery = (ticketTypePriceId: string) => {
   return useQuery({
-    queryKey: [AuthQueryKey.getById,ticketTypePriceId],
+    queryKey: [PrizeStructureQueryKey.getByIdPrizeStructure,ticketTypePriceId],
     queryFn: () => PrizeStructureService.getByTicketTypePriceId(ticketTypePriceId),
   });
 };
