@@ -52,6 +52,7 @@ import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
 import CalendarPicker from "../../components/system/calendar/calendar";
 import { getDefaultDates } from "../../common/time/time";
+import CmScannerQrCode from "../../components/system/scanner/scaner";
 
 const TicketRewardOrderAgencyScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -87,12 +88,6 @@ const TicketRewardOrderAgencyScreen = () => {
             .min(1, "Country is required")
             .max(100, "Country must be less than 100 characters"),
     });
-    useFocusEffect(
-        useCallback(() => {
-            // Reload data when the screen is focused
-            refetch();
-        }, [refetch])
-    );
     const {
         control,
         formState: { errors },
@@ -101,6 +96,7 @@ const TicketRewardOrderAgencyScreen = () => {
     } = useForm<userSchemaDetails>({
         resolver: zodResolver(userSchema),
     });
+    const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
 
     const navigate = () => {
         navigation.navigate(Paths.CreateTicketRewardOrderAgencyScreen, { action: Actions.New });
@@ -130,7 +126,19 @@ const TicketRewardOrderAgencyScreen = () => {
             await refetch();
         }, 2000);
     }, []);
-
+    if (isScannerOpen) {
+        return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
+            console.log(e);
+            setLocalParams((prevParams) => ({
+                ...prevParams,
+                textSearch: e,
+            }));
+            setParams((prevParams) => ({
+                ...prevParams,
+                textSearch: e,
+            }));
+        }} onClose={() => setScannerOpen(false)} />)
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -145,21 +153,22 @@ const TicketRewardOrderAgencyScreen = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input
-                        className="text-center md:hidden border-border-100"
-                        style={{ flex: 3 }}
-
-                    >
+                    <Input className="text-center md:hidden border-border-100 flex-1">
                         <InputField
                             placeholder="Search"
-                            // value={textSearch || ''}
-                            onChangeText={(e) => handleSearch(e)}
+                            defaultValue={params.textSearch ?? ''}
+                            onChangeText={(e) => {
+                                handleSearch(e)
+                            }}
                         />
                         <InputSlot className="pr-3">
-                            <InputIcon as={QrCodeIcon} />
+                            <Pressable onPress={() => setScannerOpen(true)}>
+                                <Icon as={QrCodeIcon} size="md" className="text-gray-500" />
+                            </Pressable>
                         </InputSlot>
                     </Input>
                 </HStack>
+
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
                     <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />

@@ -215,7 +215,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     useEffect(() => {
         if (action == Actions.Edit && isUpdateSuccess) {
             setIsDialogOpen(true);
-            invalidateQuery([TicketRewardOrderQueryKey.getByIdTicketRewardOrder]);
+            //   invalidateQuery([TicketRewardOrderQueryKey.getByIdTicketRewardOrder]);
         }
     }, [isUpdateSuccess]);
     useEffect(() => {
@@ -223,7 +223,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             console.log('Ticket reward order created successfully!');
             setIsDialogOpen(true);
             reset();
-            invalidateQuery([TicketRewardOrderQueryKey.getAllTicketRewardOrder]);
+            //invalidateQuery([TicketRewardOrderQueryKey.getAllTicketRewardOrder]);
         }
     }, [isCreateSuccess]);
     const handleActionSheet = async () => {

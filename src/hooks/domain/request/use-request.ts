@@ -33,7 +33,15 @@ const useGetLogsQuery = ({requestId}:{ requestId: string}) => {
 const useInvokeActionMutation = () => {
   return useMutation({
     mutationFn: ({ requestId, requestActionId, req }: {requestId: string, requestActionId: string, req: RequestButtonReq }) =>
-      RequestService.invokeAction( requestId, requestActionId, req ),
+      RequestService.invokeAction(requestId, requestActionId, req),
+//  onSuccess: (_, { requestId }) => {
+//       client.invalidateQueries({
+//         queryKey: [ProcessKey.getActiveButton, id],
+//       });
+//       client.invalidateQueries({
+//         queryKey: [ProcessKey.getAllTicketRewardCompany],
+//       });
+//     },
   });
 };
 const useSendOtpMutation = () => {

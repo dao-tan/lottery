@@ -62,15 +62,26 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const [isDelete, setIsDelete] = React.useState(false);
     const [isRecall, setIsRecall] = React.useState(false);
 
-    // useEffect(() => {
-    //     if (route.params.id) {
-    //         refetch();
-    //     }
-    // }, [route.params.id, refetch]);
-
     const handleUpdate = async (requestId?: string) => {
         const prizeStructureUpdateReq = res as TicketRewardedOrderReq;
         prizeStructureUpdateReq.requestId = requestId;
+        if (!requestId) prizeStructureUpdateReq.statusId = 'TICKET_REWARD_ORDER_STATUS_NEW';
+        console.log(prizeStructureUpdateReq);
+        if (!prizeStructureUpdateReq.ticketRewardedOrderId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        try {
+            await mutateAsync({ id: prizeStructureUpdateReq.ticketRewardedOrderId!, body: prizeStructureUpdateReq });
+            setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false)
+        } catch (e) {
+            alert('Lỗi khởi tạo quy trình duyệt, vui lòng thử lại sau');
+            console.log(e);
+        }
+    }
+    const handleUpdateStatus = async (status: string) => {
+        const prizeStructureUpdateReq = res as TicketRewardedOrderReq;
+        prizeStructureUpdateReq.statusId = status ?? 'TICKET_REWARD_ORDER_STATUS_NEW';
         console.log(prizeStructureUpdateReq);
         if (!prizeStructureUpdateReq.ticketRewardedOrderId) {
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
@@ -150,6 +161,14 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 {
                                                     res?.requestId != null ?
                                                         <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
+                                                            if (value == 'DONE') {
+                                                                handleUpdateStatus('TICKET_REWARD_ORDER_STATUS_APPROVED');
+                                                                return;
+                                                            }
+                                                            if (value == 'RETURN') {
+                                                                handleUpdateStatus('TICKET_REWARD_ORDER_STATUS_NEW');
+                                                                return;
+                                                            }
                                                             console.log(value, 'QUY TRINH');
 
                                                         }} /> : null}
@@ -287,24 +306,26 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         {
                                                             !res?.requestId
                                                                 ? (
-                                                                    <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                                    <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                                        <VStack className="gap-2 items-center">
                                                                             <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                        </Pressable>
-                                                                        <Text>
-                                                                            {t('lottery.sendForApproval')}
-                                                                        </Text>
-                                                                    </VStack>
+                                                                            <Text>
+                                                                                {t('lottery.sendForApproval')}
+                                                                            </Text>
+                                                                        </VStack>
+                                                                    </Pressable>
+
                                                                 )
                                                                 : (
-                                                                    <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => setIsRecall(true)}>
+                                                                    <Pressable onPress={() => setIsRecall(true)}>
+                                                                        <VStack className="gap-2 items-center">
                                                                             <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                        </Pressable>
-                                                                        <Text>
-                                                                            {t('lottery.recallRequest')}
-                                                                        </Text>
-                                                                    </VStack>
+                                                                            <Text>
+                                                                                {t('lottery.recallRequest')}
+                                                                            </Text>
+                                                                        </VStack>
+                                                                    </Pressable>
+
                                                                 )
                                                         }
                                                     </HStack>

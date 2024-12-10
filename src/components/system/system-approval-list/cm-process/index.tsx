@@ -13,10 +13,11 @@ interface CustomCmProcessProps {
 }
 
 const CmProcess: React.FC<CustomCmProcessProps> = ({
-    requestId }) => {
+    requestId, modelChange }) => {
     const [isReject, setIsReject] = useState(false);
     const [buttons, setButtons] = useState<RequestButtonRes[]>([]);
     const [stateId, setStateId] = useState('');
+    const [isUpdateStatusProcess, setIsUpdateStatusProcess] = useState(false);
     const { useGetActiveButtonQuery,
         useGetCurrentStateOfRequestQuery } = useRequest();
     const { data: currentStateId, isSuccess, refetch: getCurrentState } = useGetCurrentStateOfRequestQuery({ requestId });
@@ -28,31 +29,38 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
     useEffect(() => {
         if (isSuccess) {
             setStateId(currentStateId);
+
         }
         if (actionButtonsIsSuccess) {
             setButtons(activeButtons)
         }
     },);
-    useEffect(() => {
-        if (requestId) {
-            getCurrentState();
-            getActiveButton();
-        }
-    }, [requestId, getActiveButton]);
+    // useEffect(() => {
+    //     if (requestId) {
+    //         console.log('2');
+    //         getCurrentState();
+    //         getActiveButton();
+    //     }
+    // }, [requestId]);
     const onViewLogs = async () => {
         setIsDialogOpen(true);
     }
     const invokeAction = (btn: RequestButtonRes, description: string = '') => {
+        console.log('a');
+
         setChooseButton(btn);
         setIsOtpOpen(true);
     }
-    const refreshState = async () => {
+    const getStates = async () => {
         if (requestId) {
             console.log('Refreshing state for request ID:', requestId);
-            await getCurrentState();
+            var res = await getCurrentState();
             await getActiveButton();
+            modelChange(res.data ?? '');
         }
     };
+
+
     return (
         <View style={styles.container}>
             {stateId && (
@@ -134,8 +142,7 @@ const CmProcess: React.FC<CustomCmProcessProps> = ({
                 chooseButton != null ? <SystemOtpPopup item={chooseButton!} isOpen={isOtpOpen} onClose={() => setIsOtpOpen(false)} onSendOtpSuccess={async (isSuccess) => {
                     console.log("Received Request ID:", requestId);
                     if (isSuccess && requestId) {
-
-                        refreshState();
+                        getStates();
                         setIsOtpOpen(false);
                     }
                 }} /> : null

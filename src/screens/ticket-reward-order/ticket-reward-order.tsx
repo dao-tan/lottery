@@ -26,7 +26,8 @@ import {
     ButtonText,
     ActionsheetItem,
     ActionsheetItemText,
-    ChevronRightIcon
+    ChevronRightIcon,
+
 } from "../../components/ui";
 
 import {
@@ -40,7 +41,7 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
@@ -50,8 +51,8 @@ import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types"
 import { debounce } from 'lodash';
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
-import CalendarPicker from "../../components/system/calendar/calendar";
 import { getDefaultDates } from "../../common/time/time";
+import CmScannerQrCode from "../../components/system/scanner/scaner";
 
 const TicketRewardOrderScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -79,6 +80,7 @@ const TicketRewardOrderScreen = () => {
     const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderQuery(
         params,
     );
+    const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     type userSchemaDetails = z.infer<typeof userSchema>;
     const userSchema = z.object({
@@ -87,12 +89,7 @@ const TicketRewardOrderScreen = () => {
             .min(1, "Country is required")
             .max(100, "Country must be less than 100 characters"),
     });
-    useFocusEffect(
-        useCallback(() => {
-            // Reload data when the screen is focused
-            refetch();
-        }, [refetch])
-    );
+
     const {
         control,
         formState: { errors },
@@ -123,6 +120,7 @@ const TicketRewardOrderScreen = () => {
         setParams(localParams);
         setShowActionsheet(false);
     };
+
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
@@ -131,13 +129,26 @@ const TicketRewardOrderScreen = () => {
         }, 2000);
     }, []);
 
+    if (isScannerOpen) {
+        return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
+            console.log(e);
+            setLocalParams((prevParams) => ({
+                ...prevParams,
+                textSearch: e,
+            }));
+            setParams((prevParams) => ({
+                ...prevParams,
+                textSearch: e,
+            }));
+        }} onClose={() => setScannerOpen(false)} />)
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
-                        <Pressable onPress={() => setShowActionsheet(true)
+                        <Pressable onPress={() => setScannerOpen(true)
                         }>
                             <Icon as={FilterIcon} className="text-blue-500" size='xl' />
                         </Pressable>
@@ -145,26 +156,27 @@ const TicketRewardOrderScreen = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input
-                        className="text-center md:hidden border-border-100"
-                        style={{ flex: 3 }}
-
-                    >
+                    <Input className="text-center md:hidden border-border-100 flex-1">
                         <InputField
                             placeholder="Search"
-                            // value={textSearch || ''}
-                            onChangeText={(e) => handleSearch(e)}
+                            defaultValue={params.textSearch ?? ''}
+                            onChangeText={(e) => {
+                                handleSearch(e)
+                            }}
                         />
                         <InputSlot className="pr-3">
-                            <InputIcon as={QrCodeIcon} />
+                            <Pressable onPress={() => setScannerOpen(true)}>
+                                <Icon as={QrCodeIcon} size="md" className="text-gray-500" />
+                            </Pressable>
                         </InputSlot>
                     </Input>
                 </HStack>
+
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
-                    <ScrollView className="px-4" refreshControl={
+                    <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
-                        <VStack className="gap-5">
+                        <VStack className="gap-5 px-4">
                             {res.map((item, index) => {
                                 return (
                                     <Pressable key={index} onPress={() => navigateDetail(item.ticketRewardedOrderId)}>
@@ -205,7 +217,6 @@ const TicketRewardOrderScreen = () => {
                                 );
                             })}
                         </VStack>
-
 
                     </ScrollView>
                 )
@@ -371,9 +382,13 @@ const TicketRewardOrderScreen = () => {
                 </ActionsheetContent>
             </Actionsheet>}
 
+
         </View>
 
     );
+
 };
+
+
 
 export default TicketRewardOrderScreen;

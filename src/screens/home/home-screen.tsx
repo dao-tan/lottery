@@ -214,7 +214,7 @@ const HomeScreen = () => {
                 </HStack>
             </Pressable>
             {/* {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Error fetching todos</Heading> : ( */}
-            <ScrollView >
+            {/* <ScrollView >
                 {prizeStructureRes?.map((e, index) => {
                     return (
                         <Pressable key={index} onPress={() => handleOpenProcessPopup(e.prizeStructureId)}>
@@ -231,7 +231,7 @@ const HomeScreen = () => {
                 </VStack>
 
 
-            </ScrollView>
+            </ScrollView> */}
         </VStack>
 
 

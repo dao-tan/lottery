@@ -33,18 +33,22 @@ const useTicketRewardOrderByIdQuery = (id: string) => {
   });
 };
 const useTickerRewardOrderUpdateMutation = () => {
+     const client = useQueryClient();
   return useMutation({
     mutationFn: ({ id, body }: { id: string , body:TicketRewardedOrderReq}) =>
       TicketRewardOrderService.update(id, body),
+     onSuccess: (_, { id }) => {
+      client.invalidateQueries({
+        queryKey: [TicketRewardOrderQueryKey.getByIdTicketRewardOrder, id],
+      });
+      client.invalidateQueries({
+        queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrder],
+      });
+    },
   });
 };
-// const useTickerRewardOrderCreateMutation = () => {
-//   return useMutation({
-//     mutationFn: ({  body }: {  body:TicketRewardedOrderReq}) =>
-//       TicketRewardOrderService.create(body),
-//   });
-//};
 const useTickerRewardOrderCreateMutation = () => {
+    const client = useQueryClient();
   return useMutation({
     mutationFn: async ({ body }: { body: TicketRewardedOrderReq }) => {
       try {
@@ -57,6 +61,11 @@ const useTickerRewardOrderCreateMutation = () => {
         }
         throw new Error("An unexpected error occurred");
       }
+    },
+     onSuccess: () => {
+      client.invalidateQueries({
+        queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrder],
+      });
     },
     onError: (error: any) => {
       console.error("Error creating ticket reward order:", error.message);

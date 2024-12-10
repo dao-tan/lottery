@@ -140,10 +140,10 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const [selectedRewards, setSelectedRewards] = useState<TicketRewardedOrderDetailReq[]>([]);
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
 
-    const { invalidateQuery, useGetAllCustomerTypeQuery, useTickerRewardOrderUpdateMutation, useTickerRewardOrderCreateMutation, useGetAllTicketRewardOrderQuery, useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
-    const { refetch } = useGetAllTicketRewardOrderQuery({
-        isUsed: true,
-    });
+    const { useGetAllCustomerTypeQuery, useTickerRewardOrderUpdateMutation, useTickerRewardOrderCreateMutation, useGetAllTicketRewardOrderQuery, useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
+    // const { refetch } = useGetAllTicketRewardOrderQuery({
+    //     isUsed: true,
+    // });
     const { data: customerTypes, isLoading: isCustomerTypeLoading, isError: isCustomerTypeError, isSuccess: isCustomerTypeSuccess } = useGetAllCustomerTypeQuery();
     const { data: res, isSuccess: isDetailSuccess, refetch: getTicketRewardOrderById } =
         action === Actions.Edit ? useTicketRewardOrderByIdQuery(route.params?.id!) : { data: null, };
@@ -270,14 +270,14 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         if (isCreateSuccess) {
             setIsDialogOpen(true);
             reset();
-            refetch();
-            invalidateQuery([TicketRewardOrderQueryKey.getAllTicketRewardOrder]);
+            //  refetch();
+            //  invalidateQuery([TicketRewardOrderQueryKey.getAllTicketRewardOrder]);
 
         }
     }, [isCreateSuccess]);
     useEffect(() => {
         if (action == Actions.Edit && isUpdateSuccess) {
-            invalidateQuery([TicketRewardOrderQueryKey.getByIdTicketRewardOrder]);
+            // invalidateQuery([TicketRewardOrderQueryKey.getByIdTicketRewardOrder]);
             setIsDialogOpen(true);
         }
     }, [isUpdateSuccess]);

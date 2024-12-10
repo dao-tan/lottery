@@ -14,7 +14,9 @@
     "preset": "jest-expo"
   },
   "dependencies": {
+    "@expo/config": "^8.1.1",
     "@expo/html-elements": "^0.4.2",
+    "@expo/metro-config": "^0.10.0",
     "@expo/vector-icons": "^14.0.0",
     "@gluestack-ui/accordion": "^1.0.6",
     "@gluestack-ui/actionsheet": "^0.2.46",
@@ -64,6 +66,7 @@
     "axios": "^1.7.7",
     "date-fns": "^4.1.0",
     "expo": "~52.0.14",
+    "expo-camera": "~16.0.9",
     "expo-font": "~13.0.1",
     "expo-image": "~2.0.3",
     "expo-linking": "~7.0.3",

@@ -5,7 +5,6 @@ import {  FileReq, FileRes,  } from "./types";
 
 export const ActivityService = {
     async getAllFiles(pageId: string, pageKey?: string) {
-        console.log('sss');
         return (await apiClient.get<Response<FileRes[]>>(`/api/files/${pageId}`, { params: {  pageKey: pageKey, },
         })).data.data;
     },
