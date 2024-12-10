@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import { getItem } from '../common/local_storage';
 
 export const  API_URL = process.env.EXPO_PUBLIC_API_URL;
@@ -18,7 +18,7 @@ apiClient.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
+  (error: AxiosError) => {
     return Promise.reject(error);
   }
 );
@@ -26,25 +26,11 @@ apiClient.interceptors.response.use(
   (response) => {
     return response;
   },
-  async (error) => {
+  async (error: AxiosError) => {
     const originalRequest = error.config;
-    if (error.response.status === 401 && !originalRequest._retry) {
-      originalRequest._retry = true;
-      // const refreshToken = localStorage.getItem('refreshToken');
-      // if (refreshToken) {
-      //   try {
-      //     const response = await axios.post(`${BASE_URL}/refreshToken`, {refreshToken});
-      //     // don't use axious instance that already configured for refresh token api call
-      //     const newAccessToken = response.data.accessToken;
-      //     localStorage.setItem('accessToken', newAccessToken);  //set new access token
-      //     originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-      //     return axios(originalRequest); //recall Api with new token
-      //   } catch (error) {
-      //     // Handle token refresh failure
-      //     // mostly logout the user and re-authenticate by login again
-      //   }
-      // }
-    }
+    // if (error.response.status === 401 && !originalRequest._retry) {
+    //   originalRequest._retry = true;
+    // }
     return Promise.reject(error);
   }
 );

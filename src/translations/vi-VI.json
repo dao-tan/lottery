@@ -113,7 +113,9 @@
       "ticketReturn": "Trả ế",
       "agency": "Đại lý",
       "another": "Khác",
-      "home": "Trang chủ"
+      "home": "Trang chủ",
+      "attachLink": "Đính kèm đường dẫn",
+      "ticketRewardOrderDelivery": "Ticket reward order delivery"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",

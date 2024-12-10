@@ -114,7 +114,9 @@
       "ticketReturn": "Ticket return",
       "agency": "Agency",
       "another": "Another",
-      "home": "Home"
+      "home": "Home",
+      "attachLink": "Attach link",
+      "ticketRewardOrderDelivery": "Phiếu bàn giao BKVT"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",
