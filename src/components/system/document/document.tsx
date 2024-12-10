@@ -1,13 +1,13 @@
 import { t } from "i18next";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Button, ButtonText, Divider, HStack, Icon, Pressable, ScrollView, VStack, Text, ActionsheetContent, Actionsheet, ActionsheetBackdrop, ChevronRightIcon, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Checkbox, CheckboxIcon, CheckboxIndicator, CheckboxLabel, View, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, CheckIcon, Box, Avatar, AvatarBadge, AvatarFallbackText, AvatarImage, FlatList, Center } from "../../ui";
 import { CameraIcon, FileArchive, ImageIcon, LinkIcon } from "lucide-react-native";
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { useDocument } from "../../../hooks/domain/document/use-document";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import Refresh from "../../ui/error/error";
 import { format } from "date-fns";
-
+import * as ImagePicker from 'expo-image-picker';
+import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
 interface CustomCmProcessProps {
     pageId: string,
     pageKey: string
@@ -17,10 +17,8 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
     const { useGetAllFileQuery } = useDocument();
     const { data: files, refetch, isLoading, isError, isSuccess } = useGetAllFileQuery(pageId, pageKey);
     const [showActionSheet, setShowActionSheet] = React.useState(false)
-
-
     const [isRefreshing, setIsRefreshing] = React.useState(false);
-
+    const { useUploadFileCreateMutation } = useUploadFile();
     useEffect(() => {
         if (pageId && pageKey) {
             refetch();
@@ -30,24 +28,26 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
 
         }
     }, [pageId, pageKey]);
-    const handleOpenImagePicker = () => {
-        console.log('kkk');
+    const [image, setImage] = useState<string | null>(null);
 
-        launchImageLibrary(
-            {
-                mediaType: "photo",
-                selectionLimit: 1, // Chọn 1 ảnh (bạn có thể chỉnh sửa)
-            },
-            (response) => {
-                if (response.didCancel) {
-                    console.log("User cancelled image picker");
-                } else if (response.errorCode) {
-                    console.error("ImagePicker Error: ", response.errorMessage);
-                } else {
-                    console.log("Selected image: ", response.assets);
-                }
+    const pickImage = async () => {
+        // No permissions request is necessary for launching the image library
+        let result = await ImagePicker.launchCameraAsync({
+            mediaTypes: ['images', 'videos'],
+            allowsEditing: true,
+            aspect: [4, 3],
+            quality: 1,
+            base64: true,
+
+        });
+
+        if (!result.canceled) {
+            if (result.assets[0].base64) {
+                const file = new File([result.assets[0].base64], "image.jpg", { type: "image/jpeg" });
+                useUploadFileCreateMutation({ body: file });
             }
-        );
+            setImage(result.assets[0].uri);
+        }
     };
     const onRefresh = React.useCallback(() => {
         setIsRefreshing(true);
@@ -66,7 +66,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                     >
                         {t('lottery.document')}
                     </Text>
-                    {/* <HStack className="gap-2">
+                    <HStack className="gap-2">
                         <Button
                             size="md"
                             variant="solid"
@@ -74,7 +74,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                         >
                             <ButtonText>{t('lottery.add')}</ButtonText>
                         </Button>
-                    </HStack> */}
+                    </HStack>
                 </HStack>
                 <Divider />
                 {
@@ -166,7 +166,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                         className="justify-end gap-5"
                     >
 
-                        <Pressable onPress={handleOpenImagePicker}>
+                        <Pressable onPress={pickImage}>
                             <Box className="bg-slate-100 p-3">
                                 <Icon as={CameraIcon} className="text-slate-500" />
                             </Box>
@@ -193,7 +193,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                             className="mx-3 mt-4"
                             size="md"
                             variant="solid"
-                            onPress={handleOpenImagePicker}
+                            onPress={pickImage}
                         >
                             <ButtonText>{t('lottery.choose')}</ButtonText>
                         </Button>
