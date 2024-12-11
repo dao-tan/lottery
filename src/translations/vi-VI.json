@@ -122,7 +122,8 @@
       "totalNumberOfStatements": "Tổng số lượng bảng kê",
       "handoverInformation": "Bàn giao",
       "totalNumberOfStatementsToBeTransferred": "Tổng SL Bảng Kê cần CK",
-      "ticketReward": "Bảng kê"
+      "ticketReward": "Bảng kê",
+      "ticketNumberNeedsDetailedInformation": "SL vé cần thông tin chi tiết (vé)"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",

@@ -183,9 +183,10 @@ const TicketRewardOrderDeliverScreen = () => {
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW' ? "bg-primary-500"
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? "bg-green-500"
                                                             : ""
-                                                        }`}
+                                                        }
+                                                            `}
                                                 >
                                                     <Text className='text-typography-0'>
                                                         {t(item.statusName ?? '_')}

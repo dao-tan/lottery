@@ -73,7 +73,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 <SelectPortal preventScroll={true}>
                                     <SelectBackdrop />
                                     <SelectContent
-                                        className="max-h-[90%] min-h-[50%] overflow-y-auto pb-20"
+                                        className="max-h-[90%] min-h-[50%] overflow-y-auto"
                                     >
                                         {options && options.length > 0 ? (
                                             <>

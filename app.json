@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "XSBP",
-    "slug": "XSBP",
+    "name": "Xổ số bình phước",
+    "slug": "binh-phuoc-lottery",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "XSBP",
+    "icon": "./assets/images/logo.jpg",
+    "scheme": "binh-phuoc-lottery",
     "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/images/splash.png",
+      "image": "./assets/images/logo.jpg",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -21,7 +21,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "foregroundImage": "./assets/images/logo.jpg",
         "backgroundColor": "#ffffff"
       },
       "package": "com.techpro.lottery"
@@ -42,7 +42,8 @@
           "recordAudioAndroid": true
         }
       ],
-      "expo-image-picker"
+      "expo-image-picker",
+      "react-native-compressor"
     ],
     "experiments": {
       "typedRoutes": true

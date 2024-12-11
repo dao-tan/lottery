@@ -128,7 +128,8 @@
       "numberTicketsRequiringDetailedInformation": "Số lượng vé cần thông tin chi tiết (vé)",
       "lottery.requestTransfer": "Yêu cầu chuyển khoản",
       "com.million": "{{ amount }} triệu",
-      "ticketReward": "Ticket reward"
+      "ticketReward": "Ticket reward",
+      "ticketNumberNeedsDetailedInformation": "Ticket number needs detailed information (ticket)"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

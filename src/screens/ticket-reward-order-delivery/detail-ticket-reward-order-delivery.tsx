@@ -12,7 +12,8 @@ import {
     Pressable,
     Button,
     ButtonText,
-    TrashIcon
+    TrashIcon,
+    ChevronRightIcon
 } from "../../components/ui";
 
 import React, { useEffect, useState } from "react";
@@ -35,7 +36,7 @@ import { CmActivity } from "../../components/system/activity/activity";
 import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
 import { AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
-import { TicketRewardedOrderDeliveryUpdateReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
+import { TicketRewardedOrderDeliveryItemDetailRes, TicketRewardedOrderDeliveryUpdateReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
 
 
 const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -72,6 +73,9 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
             await refetch();
         }, 2000);
     }, []);
+    const handleTotal = () => {
+        return res?.details.reduce((sum, item) => sum + (item.totalAmount || 0), 0);
+    };
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -173,7 +177,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                         <HStack space="md" reversed={false} >
                                                             <Box
                                                                 className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW'
-                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? "bg-green-500"
                                                                         : ""
                                                                     }`}
                                                             >
@@ -332,7 +336,111 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                             </VStack>
                         )}
                     />
+                    <Tab.Screen
+                        name={t('lottery.winningPrize')}
+                        children={() => (
+                            // <VStack className="flex-1 gap-3">
+                            //     <ScrollView className="flex-1" refreshControl={
+                            //         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            //     }>
+                            //         <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between m-3" space="sm">
+                            //             <Text className="text-slate-800 font-medium text-lg">
+                            //                 {t('lottery.winningPrize')} ({t("lottery.vnd")})
+                            //             </Text>
+                            //             <Divider />
+                            //             {res?.details.map((ticket, index) => (
+                            //                 <React.Fragment key={index}>
+                            //                     <WinningPrizeItem ticket={ticket} index={index} />
+                            //                     <Divider />
+                            //                 </React.Fragment>
+                            //             ))}
+                            //         </VStack>
+                            //     </ScrollView>
+                            //     <HStack className="text-lg px-4 py-4 justify-between bg-white border-t border-border-300 fixed bottom-0 left-0 right-0">
+                            //         <Text className="text-slate-800 font-semibold">
+                            //             {t('lottery.total')}
+                            //         </Text>
+                            //         <Text className="text-slate-800 text-base font-semibold">
+                            //             {new Intl.NumberFormat('de-DE').format(handleTotal() ?? 0)}
+                            //         </Text>
+                            //     </HStack>
+                            // </VStack>
+                            <VStack className="flex-1">
+                                <VStack className="flex-1 border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                    <HStack className="flex justify-between items-center">
+                                        <Text
+                                            className="text-typography-900 font-bold flex-shrink"
+                                        >
+                                            {t('lottery.reward')}
+                                        </Text>
 
+                                    </HStack>
+                                    <Divider />
+                                    {
+                                        isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                                            <FlatList
+                                                data={res?.details}
+                                                keyExtractor={(item, index) => item.ticketRewardedOrderDeliveryDetailId || index.toString()}
+                                                renderItem={({ item }) => (
+                                                    <HStack className="gap-3  w-full p-3 justify-between">
+                                                        {/* <HStack className="flex-1">
+                                                            <VStack className="gap-2">
+                                                                <Text numberOfLines={1} className="text-md font-medium text-typography-900">
+                                                                    {item.ticketRewardedOrderId}
+                                                                </Text>
+                                                                <Text className="text-sm">{item.agencyName}</Text>
+                                                            </VStack>
+                                                        </HStack>
+                                                        <HStack className="flex-1">
+                                                            <VStack className="items-end">
+                                                                <Text className="text-md font-medium text-typography-900">
+                                                                    CK
+                                                                </Text>
+                                                                <Text>{new Intl.NumberFormat('de-DE').format(item.totalAmount ?? 0)}</Text>
+                                                            </VStack>
+                                                            <Icon as={ChevronRightIcon} className="m-2 w-6 h-6" />
+                                                        </HStack> */}
+                                                        <VStack className="flex-1 gap-2">
+                                                            <Text numberOfLines={1} ellipsizeMode="tail" className="text-md font-medium text-typography-900">
+                                                                {item.ticketRewardedOrderId}
+                                                            </Text>
+                                                            <Text numberOfLines={1} ellipsizeMode="tail" className="text-sm">{item.agencyName}</Text>
+                                                        </VStack>
+                                                        <VStack className=" flex-1 items-end gap-2">
+                                                            <Text className="text-md font-medium text-typography-900">
+                                                                CK
+                                                            </Text>
+                                                            <Text>{new Intl.NumberFormat('de-DE').format(item.totalAmount ?? 0)}</Text>
+
+                                                        </VStack>
+                                                        <Icon as={ChevronRightIcon} className="w-6 h-6" />
+
+
+                                                    </HStack>
+                                                )}
+                                                ItemSeparatorComponent={() => <Box className="h-4" />} // Adds spacing between items
+                                                contentContainerStyle={{ paddingVertical: 10 }} // Adds padding to the list
+                                            // refreshControl={
+                                            //     <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
+                                            // }
+                                            />
+
+                                        )
+                                    }
+
+                                </VStack>
+                                <HStack className="text-lg px-4 py-4 justify-between bg-white border-t border-border-300 fixed bottom-0 left-0 right-0">
+                                    <Text className="text-slate-800 font-semibold">
+                                        {t('lottery.total')}
+                                    </Text>
+                                    <Text className="text-slate-800 text-base font-semibold">
+                                        {new Intl.NumberFormat('de-DE').format(handleTotal() ?? 0)}
+                                    </Text>
+                                </HStack>
+                            </VStack>
+
+                        )}
+                    />
                     <Tab.Screen
                         name={t('lottery.document')}
                         children={() => {
@@ -380,20 +488,20 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
     );
 
 };
-const WinningPrizeItem = ({ ticket, index, }: { ticket: TicketRewardedOrderDetailRes, index: number }) => {
+const WinningPrizeItem = ({ ticket, index, }: { ticket: TicketRewardedOrderDeliveryItemDetailRes, index: number }) => {
     return (
         <VStack className="gap-7 py-4">
             <HStack className="justify-between gap-4">
                 <VStack className="gap-2">
                     <Text className="text-md font-medium text-typography-900">
-                        {new Intl.NumberFormat('de-DE').format(ticket.prizePrice ?? 0)}
+                        {ticket.ticketRewardedOrderId}
                     </Text>
                     <Text className="text-sm">
-                        {ticket.ticketQuantity} {t("lottery.ticket")} X {new Intl.NumberFormat('de-DE').format(ticket.prizePrice ?? 0)}
+                        {ticket.agencyName}
                     </Text>
                 </VStack>
                 <Text className="text-slate-500 font-medium text-typography-900">
-                    {new Intl.NumberFormat('de-DE').format((ticket.ticketQuantity ?? 0) * ticket.prizePrice)}
+                    {new Intl.NumberFormat('de-DE').format(ticket.totalAmount ?? 0)}
                 </Text>
             </HStack>
         </VStack>

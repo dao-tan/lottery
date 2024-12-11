@@ -4716,21 +4716,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-core@npm:5.62.3":
-  version: 5.62.3
-  resolution: "@tanstack/query-core@npm:5.62.3"
-  checksum: 6105d00fb6d6a5ffcec86f7781990d805d9d50092f52ae2fa92a0fdbecd55cac757059a1f38cd107c0abbe9a2bd0ce3b8f2ce354fecb1b73a014dea374990305
+"@tanstack/query-core@npm:5.62.7":
+  version: 5.62.7
+  resolution: "@tanstack/query-core@npm:5.62.7"
+  checksum: ffc708d8eed91d3ae5ad860e7db97cec0c14625e9ac3da6b5b87f71c4012c4d21c92732b30f60ff78d1d37e94fc6f454e4752a50ab69c91925e169674eb50a03
   languageName: node
   linkType: hard
 
 "@tanstack/react-query@npm:^5.59.8":
-  version: 5.62.3
-  resolution: "@tanstack/react-query@npm:5.62.3"
+  version: 5.62.7
+  resolution: "@tanstack/react-query@npm:5.62.7"
   dependencies:
-    "@tanstack/query-core": 5.62.3
+    "@tanstack/query-core": 5.62.7
   peerDependencies:
     react: ^18 || ^19
-  checksum: dc7ead76788924193bdd791c3a6fe0b85aff51252a1067b87f6a78ebab08d09476c5941773a970afb3700f79077406ce5de81fb7fb6a1131581afe0d92626601
+  checksum: 2f41fac4115d2a00ff70868119b8525ac40f4e2c06421175c1dbaa0d4fc01f6ca67257e137b7483810ace3b3fbbaf5fb21c7f7403d7ce23d60f5e4136c7ca3dd
   languageName: node
   linkType: hard
 
@@ -4865,11 +4865,11 @@ __metadata:
   linkType: hard
 
 "@types/node@npm:*":
-  version: 22.10.1
-  resolution: "@types/node@npm:22.10.1"
+  version: 22.10.2
+  resolution: "@types/node@npm:22.10.2"
   dependencies:
     undici-types: ~6.20.0
-  checksum: 5a9b81500f288a8fb757b61bd939f99f72b6cb59347a5bae52dd1c2c87100ebbaa9da4256ef3cb9add2090e8704cda1d9a1ffc14ccd5db47a6466c8bae10ebcb
+  checksum: b22401e6e7d1484e437d802c72f5560e18100b1257b9ad0574d6fe05bebe4dbcb620ea68627d1f1406775070d29ace8b6b51f57e7b1c7b8bafafe6da7f29c843
   languageName: node
   linkType: hard
 
@@ -5182,6 +5182,7 @@ __metadata:
     react-i18next: ^15.1.1
     react-native: 0.76
     react-native-calendars: ^1.1307.0
+    react-native-compressor: ^1.10.3
     react-native-gesture-handler: ~2.20.2
     react-native-image-picker: ^7.2.2
     react-native-pager-view: 6.5.1
@@ -9805,9 +9806,9 @@ __metadata:
   linkType: hard
 
 "ky@npm:^1.7.2":
-  version: 1.7.2
-  resolution: "ky@npm:1.7.2"
-  checksum: 70bd8f09d8e3d4796602f03dd29b1991ba9f3f92187dad9384356c1f37938eb3ad5417063365ef1cb5a2b2d83b95ccd70d4fb84edae337c24d0a4ad560f47b08
+  version: 1.7.3
+  resolution: "ky@npm:1.7.3"
+  checksum: 9088e809b2e9443be92a2db609020a821e119510ff3a299294cad6e60d79b345f2a24c3112c2816406287b7f1ccd08820cba9bf68259fc058c7c0d7e6e2381b5
   languageName: node
   linkType: hard
 
@@ -12049,6 +12050,16 @@ __metadata:
     moment:
       optional: true
   checksum: 1fc559d66bf0c687c09ba9462f243051127154efb4e0e293ddbabdfe8a64523ca114c905d853a2b911626b32c2f25abdb1de39cd07e8865d8c6a970991175195
+  languageName: node
+  linkType: hard
+
+"react-native-compressor@npm:^1.10.3":
+  version: 1.10.3
+  resolution: "react-native-compressor@npm:1.10.3"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: f4bc726af36b34fe1413373d8a76512f796931e73ddb92c0f75868a2909b1fb537b93b0f1e85974d061adde7f01935b88f194dc03dd0947a6cc1e8992b9727c1
   languageName: node
   linkType: hard
 
@@ -14670,8 +14681,8 @@ react-native-reanimated@latest:
   linkType: hard
 
 "zod@npm:^3.23.8":
-  version: 3.24.0
-  resolution: "zod@npm:3.24.0"
-  checksum: 32bdab0bbedfb719295a505dd8c76926af40b50f9d3ceacdcabd9c5905a95b4bb7313d95c924d8eab93afc8682f80eec5b24e4cfe2bbb14f5566be8d3176c421
+  version: 3.24.1
+  resolution: "zod@npm:3.24.1"
+  checksum: dcd5334725b29555593c186fd6505878bb7ccb4f5954f728d2de24bf71f9397492d83bdb69d5b8a376eb500a02273ae0691b57deb1eb8718df3f64c77cc5534a
   languageName: node
   linkType: hard
