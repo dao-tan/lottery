@@ -1,12 +1,14 @@
 export interface TicketRewardedOrderDeliveryCreateReq {
-    ticketRewardedOrderDeliveryId?: string;
-    ticketRewardedOrderDeliveryDate: string;
-    zoneId: string;
     deliveryById?: string;
+    description?: string;
+    details: TicketRewardedOrderDeliveryItemDetailReq[];
     receiverById?: string;
+    ticketRewardedOrderDeliveryDate: string;
+    ticketRewardedOrderDeliveryId?: string;
     totalTicketRewardedOrder?: number;
     totalTransferred?: number;
-    description?: string;
+    zoneId: string;
+    statusId: string
 }
 
 export interface TicketRewardedOrderDeliveryDetailRes {
@@ -31,8 +33,8 @@ export interface TicketRewardedOrderDeliveryDetailRes {
 }
 
 export interface TicketRewardedOrderDeliveryItemDetailReq {
-    ticketRewardedOrderDeliveryDetailId: string;
-    ticketRewardedOrderDeliveryId: string;
+    ticketRewardedOrderDeliveryDetailId: string|null;
+    ticketRewardedOrderDeliveryId?: string;
     ticketRewardedOrderId: string;
     ticketDetail15?: number;
     ticketDetail30?: number;
@@ -42,7 +44,7 @@ export interface TicketRewardedOrderDeliveryItemDetailReq {
 
 export interface TicketRewardedOrderDeliveryItemDetailRes {
     ticketRewardedOrderDeliveryDetailId: string;
-    ticketRewardedOrderDeliveryId: string;
+    ticketRewardedOrderDeliveryId?: string|null;
     ticketRewardedOrderId: string;
     ticketDetail15?: number;
     ticketDetail30?: number;
@@ -85,4 +87,12 @@ export interface TicketRewardedOrderDeliveryUpdateReq {
     totalTransferred?: number;
     description?: string;
     details: TicketRewardedOrderDeliveryItemDetailReq[];
+}
+export interface RewardOrderDeliverParams
+{
+    textSearch?: string|null;
+        startDate?: string|null
+        endDate?: string|null;
+        status?: string|null;
+        zoneId?: string|null;
 }

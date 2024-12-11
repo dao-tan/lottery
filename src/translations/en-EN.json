@@ -116,7 +116,19 @@
       "another": "Another",
       "home": "Home",
       "attachLink": "Attach link",
-      "ticketRewardOrderDelivery": "Phiếu bàn giao BKVT"
+      "ticketRewardOrderDelivery": "Ticket reward order delivery",
+      "ticketRewardOrderDeliveryDetail": "Ticket reward order delivery detail",
+      "region": "Region",
+      "deliveryUnit": "Delivery unit",
+      "totalNumberOfStatements": "Total number of statements",
+      "totalNumberOfStatementsToBeTransferred": "Total number of statements to be transferred",
+      "dateFounded": "Date founded",
+      "handoverInformation": "Hand over information",
+      "agencyName": "Agency name",
+      "numberTicketsRequiringDetailedInformation": "Số lượng vé cần thông tin chi tiết (vé)",
+      "lottery.requestTransfer": "Yêu cầu chuyển khoản",
+      "com.million": "{{ amount }} triệu",
+      "ticketReward": "Ticket reward"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

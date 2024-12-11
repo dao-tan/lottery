@@ -7,6 +7,7 @@ import { ActivityIndicator, KeyboardTypeOptions } from 'react-native';
 import { Select, SelectTrigger, SelectInput, SelectIcon, SelectPortal, SelectBackdrop, SelectContent, SelectDragIndicatorWrapper, SelectDragIndicator, SelectItem } from '../select';
 import { ChevronDownIcon, Icon, Text } from '../../ui'
 import { AlertTriangle } from 'lucide-react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 interface CmFormInputProps {
     name: string;
     className: string;
@@ -68,12 +69,12 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 <SelectTrigger className="w-full justify-between" variant="outline" size="md">
                                     <SelectInput placeholder={t(placeholder)} />
                                     <Icon className="mr-3" as={ChevronDownIcon} size="md" />
-
-                                    {/* <SelectIcon className="mr-3 text-slate-300" color='text-slate-300' as={ChevronDownIcon} /> */}
                                 </SelectTrigger>
-                                <SelectPortal>
+                                <SelectPortal preventScroll={true}>
                                     <SelectBackdrop />
-                                    <SelectContent className="h-full pb-20">
+                                    <SelectContent
+                                        className="max-h-[90%] min-h-[50%] overflow-y-auto pb-20"
+                                    >
                                         {options && options.length > 0 ? (
                                             <>
                                                 <SelectDragIndicatorWrapper>
@@ -81,16 +82,16 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                                 </SelectDragIndicatorWrapper>
                                                 {options.map((option, index) => (
                                                     <SelectItem key={index} label={option.label} value={option.value} />
-                                                ))}
 
+                                                ))}
                                             </>
                                         ) : (
                                             <ActivityIndicator className="items-center" size="small" />
                                         )}
                                     </SelectContent>
                                 </SelectPortal>
-
                             </Select>
+
                         ) : (
                             <Input isReadOnly={isReadOnly}>
                                 {/* {inputText && (
@@ -117,7 +118,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 )}
                                 {type == 'text' && (<InputField
                                     value={value}
-                                    //  defaultValue={'klkk'}
+                                    defaultValue={'defaultValue'}
                                     keyboardType={keyboardType}
                                     placeholder={t(placeholder)}
                                     onBlur={onBlur}

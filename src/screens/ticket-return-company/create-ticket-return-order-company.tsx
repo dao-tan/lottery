@@ -2,91 +2,38 @@ import {
     Text,
     VStack,
     ScrollView,
-    SafeAreaView,
     Input,
     InputField,
     Box,
     Button,
     ButtonText,
     FormControl,
-    FormControlError,
-    FormControlErrorIcon,
-    FormControlErrorText,
     FormControlLabel,
     FormControlLabelText,
     Textarea,
     TextareaInput,
-    Select,
-    SelectBackdrop,
-    SelectContent,
-    SelectDragIndicator,
-    SelectDragIndicatorWrapper,
-    SelectIcon,
-    SelectInput,
-    SelectItem,
-    SelectPortal,
-    SelectTrigger,
     HStack,
-    Pressable,
     View,
-    Divider,
-    Icon,
-    ActionsheetBackdrop,
-    Actionsheet,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetItem,
-    ActionsheetItemText,
-    Checkbox,
-    CheckboxIcon,
-    CheckboxIndicator,
-    CheckboxLabel,
-    CheckboxGroup,
-    ArrowRightIcon,
-    TrashIcon,
-    useToast,
-    Toast,
-    ToastTitle,
-    Modal,
-    EditIcon,
-    ButtonIcon,
-    CloseIcon,
-    ChevronLeftIcon,
-    CheckIcon,
-    ChevronDownIcon,
-    Heading,
 } from "../../components/ui";
 
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCustomer } from "../../hooks/domain/customer/use-customer";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import React from "react";
-import { ActivityIndicator, Keyboard, RefreshControl, TextInput } from "react-native";
+import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { NavigationContainer, NavigationIndependentTree, RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
-import { createStackNavigator, StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardOrderQueryKey, useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
 import { useUser } from "../../hooks";
-import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
-import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
-import { PrizeStructureDetailRes } from "../../hooks/domain/prize-structure/types";
-import { Calendar, LocaleConfig } from 'react-native-calendars';
 import CalendarPicker from "../../components/system/calendar/calendar";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import { AlertTriangle, QrCodeIcon, CircleMinus, CirclePlus } from "lucide-react-native";
 import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { AgencyTicketReturnOrderCreateReq, AgencyTicketReturnOrderUpdateReq, convertResToUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
-import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
 import { useTicketPeriod } from "../../hooks/domain/ticket-period/use-ticket-period";
 import Refresh from "../../components/ui/error/error";
 import { CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-company/types";

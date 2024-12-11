@@ -2744,12 +2744,13 @@ __metadata:
   linkType: hard
 
 "@jridgewell/gen-mapping@npm:^0.3.2, @jridgewell/gen-mapping@npm:^0.3.5":
-  version: 0.3.6
-  resolution: "@jridgewell/gen-mapping@npm:0.3.6"
+  version: 0.3.5
+  resolution: "@jridgewell/gen-mapping@npm:0.3.5"
   dependencies:
-    "@jridgewell/sourcemap-codec": 1.4.16-beta.0
+    "@jridgewell/set-array": ^1.2.1
+    "@jridgewell/sourcemap-codec": ^1.4.10
     "@jridgewell/trace-mapping": ^0.3.24
-  checksum: b0279fbcb3a8910005268a4effef61641dfd6e818bb9a6b817e8452037b4570f02035efc4ce0f1771ce9e457df67a1102415c67d6e8cef158c13b931c59b1041
+  checksum: ff7a1764ebd76a5e129c8890aa3e2f46045109dabde62b0b6c6a250152227647178ff2069ea234753a690d8f3c4ac8b5e7b267bbee272bffb7f3b0a370ab6e52
   languageName: node
   linkType: hard
 
@@ -2757,6 +2758,13 @@ __metadata:
   version: 3.1.2
   resolution: "@jridgewell/resolve-uri@npm:3.1.2"
   checksum: 83b85f72c59d1c080b4cbec0fef84528963a1b5db34e4370fa4bd1e3ff64a0d80e0cee7369d11d73c704e0286fb2865b530acac7a871088fbe92b5edf1000870
+  languageName: node
+  linkType: hard
+
+"@jridgewell/set-array@npm:^1.2.1":
+  version: 1.2.1
+  resolution: "@jridgewell/set-array@npm:1.2.1"
+  checksum: 832e513a85a588f8ed4f27d1279420d8547743cc37fcad5a5a76fc74bb895b013dfe614d0eed9cb860048e6546b798f8f2652020b4b2ba0561b05caa8c654b10
   languageName: node
   linkType: hard
 
@@ -2770,14 +2778,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jridgewell/sourcemap-codec@npm:1.4.16-beta.0":
-  version: 1.4.16-beta.0
-  resolution: "@jridgewell/sourcemap-codec@npm:1.4.16-beta.0"
-  checksum: 752df8a73a91d1a86b19be9b0e7e5b0151794c991d60d3d319805fb82e15e10d51acb8269a1cfb56845b1323ea42625622e5d4975ff7d0e6580a26e13e2f0727
-  languageName: node
-  linkType: hard
-
-"@jridgewell/sourcemap-codec@npm:^1.4.14":
+"@jridgewell/sourcemap-codec@npm:^1.4.10, @jridgewell/sourcemap-codec@npm:^1.4.14":
   version: 1.5.0
   resolution: "@jridgewell/sourcemap-codec@npm:1.5.0"
   checksum: 05df4f2538b3b0f998ea4c1cd34574d0feba216fa5d4ccaef0187d12abf82eafe6021cec8b49f9bb4d90f2ba4582ccc581e72986a5fcf4176ae0cfeb04cf52ec
@@ -5160,6 +5161,7 @@ __metadata:
     expo-camera: ~16.0.9
     expo-font: ~13.0.1
     expo-image: ~2.0.3
+    expo-image-picker: ~16.0.3
     expo-linking: ~7.0.3
     expo-router: ~4.0.11
     expo-splash-screen: ~0.29.13
@@ -7423,6 +7425,26 @@ __metadata:
     expo: "*"
     react: "*"
   checksum: 7f504cff563ae865d4138c0c5aa9f71a77d4edfbb3d9decde94691832bc7cb9fb9c27ddd64cfdfe81c63c4486102a79213ff8690c7b4c3973bd4e08e87f184cf
+  languageName: node
+  linkType: hard
+
+"expo-image-loader@npm:~5.0.0":
+  version: 5.0.0
+  resolution: "expo-image-loader@npm:5.0.0"
+  peerDependencies:
+    expo: "*"
+  checksum: 7741b4b926124a1f85e51b0b8c8c9adc37fccf0654eaa0e715cb55cffc716bdc149c0421120f9bec69a69643d3328ec8562899b4aa37a0fdcecfb6fe3cf6f985
+  languageName: node
+  linkType: hard
+
+"expo-image-picker@npm:~16.0.3":
+  version: 16.0.3
+  resolution: "expo-image-picker@npm:16.0.3"
+  dependencies:
+    expo-image-loader: ~5.0.0
+  peerDependencies:
+    expo: "*"
+  checksum: b5a35d51cdabf5ca23013e69fe3f8250f7828ecb3c74840b058e969d80c009797e994a39a44e77f8b47711b6766ce62b6eece5d4cc7053784a99634b1485669c
   languageName: node
   linkType: hard
 

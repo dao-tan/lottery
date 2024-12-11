@@ -115,7 +115,14 @@
       "another": "Khác",
       "home": "Trang chủ",
       "attachLink": "Đính kèm đường dẫn",
-      "ticketRewardOrderDelivery": "Ticket reward order delivery"
+      "ticketRewardOrderDelivery": "Phiếu bàn giao BKVT",
+      "ticketRewardOrderDeliveryDetail": "Chi tiết phiếu bàn giao BKVT",
+      "region": "Vùng",
+      "deliveryUnit": "Đơn vị giao",
+      "totalNumberOfStatements": "Tổng số lượng bảng kê",
+      "handoverInformation": "Bàn giao",
+      "totalNumberOfStatementsToBeTransferred": "Tổng SL Bảng Kê cần CK",
+      "ticketReward": "Bảng kê"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",

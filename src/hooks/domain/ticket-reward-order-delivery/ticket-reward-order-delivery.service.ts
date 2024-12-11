@@ -1,17 +1,11 @@
 import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { TicketRewardedOrderDeliveryRes, TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryUpdateReq } from "./types";
+import { TicketRewardedOrderDeliveryRes, TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryUpdateReq, RewardOrderDeliverParams } from "./types";
 
 
 export const TicketRewardOrderDeliveryService = {
-   async  get(params: {
-        textSearch?: string;
-        startDate?: string;
-        endDate?: string;
-        status?: string;
-        zoneId?: string;
-    }) {
+   async  get(params?: RewardOrderDeliverParams) {
         return (await apiClient.get<Response<TicketRewardedOrderDeliveryRes[]>>(`api/ticket-reward-order-deliveries`, { params })).data.data;
     },
 

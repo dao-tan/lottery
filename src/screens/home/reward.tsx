@@ -42,13 +42,31 @@ const RewardScreen = () => {
         },
         {
             icon: ClipboardList,
-            label: "Phiếu đề\nnghị chuyển khoản",
+            label: "Phiếu đề\nnghị CK",
             path: null
 
         },
 
     ];
+    const options2 = [
+        {
+            icon: ClipboardCheck,
+            label: "Bảng bàn giao\nBKVT",
+            path: Paths.TicketRewardOrderDeliverScreen
+        },
+        {
+            icon: ReceiptText,
+            label: "Bảng liệt kê",
+            path: null
+        },
+        {
+            icon: ClipboardList,
+            label: "Màn hình kiểm\nđếm vé trúng",
+            path: null
 
+        },
+
+    ];
     const navigationToProfileDetail = () => {
 
     }
@@ -77,6 +95,8 @@ const RewardScreen = () => {
             <ScrollView >
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
+                    <DashboardOptions options={options2} />
+
                 </VStack>
             </ScrollView>
         </VStack>

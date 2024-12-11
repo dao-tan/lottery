@@ -22,7 +22,10 @@ export type RootStackParamList = {
   [Paths.CreateTicketReturnOrderAgencyScreen]: {action:Actions, id?: string };
   [Paths.TicketReturnOrderCompanyScreen]: undefined;
   [Paths.DetailTicketReturnOrderCompanyScreen]: { id: string }
-  [Paths.CreateTicketReturnOrderCompanyScreen]: {action:Actions, id?: string };
+  [Paths.CreateTicketReturnOrderCompanyScreen]: { action: Actions, id?: string };
+  [Paths.TicketRewardOrderDeliverScreen]: undefined;
+  [Paths.DetailTicketRewardOrderDeliveryScreen]: { id: string };
+  [Paths.CreateTicketRewardOrderDeliverScreen]: {action:Actions, id?: string };
 };
 
 export type RootScreenProps<
