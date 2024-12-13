@@ -42,7 +42,7 @@ const AgencyScreen = () => {
         },
         {
             icon: ClipboardCheck,
-            label: t('lottery.ticketReturnOrder'),
+            label: t('Bảng kê\nvé ế'),
             path: Paths.TicketReturnOrderAgencyScreen
         },
     ];

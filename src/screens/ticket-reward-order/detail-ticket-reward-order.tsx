@@ -20,10 +20,14 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
-    CloseIcon
+    CloseIcon,
+    useToast,
+    Toast,
+    ToastTitle,
+    Spinner
 } from "../../components/ui";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
@@ -41,8 +45,10 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 
+import * as SunmiPrinterLibrary from './../../../src/index'
 
 const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
+    const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const { useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
     const { data: res, error, isLoading, isError, refetch } = useTicketRewardOrderByIdQuery(route.params.id);
     const Tab = createMaterialTopTabNavigator();
@@ -58,6 +64,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
         }
     };
+    const toast = useToast()
     const [refreshing, setRefreshing] = React.useState(false);
     const [isDelete, setIsDelete] = React.useState(false);
     const [isRecall, setIsRecall] = React.useState(false);
@@ -114,7 +121,164 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             await refetch();
         }, 2000);
     }, []);
+    const handleBarcode = useCallback(async (id: string) => {
+        console.log(id);
 
+        try {
+            // Call the prepare function
+            onPressPrepare();
+
+            // Print Barcode with the ID
+            // await SunmiPrinterLibrary.printText(`ID: ${id}`);
+            SunmiPrinterLibrary.printLabelLocate();
+            await SunmiPrinterLibrary.lineWrap(1);
+            // await SunmiPrinterLibrary.printBarcode(
+            //     '{C' + id, // Example barcode data
+            //     'CODE128',
+            //     80, // Barcode height
+            //     2,   // Barcode width
+            //     'textUnderBarcode' // Text under the barcode
+            // );
+            await SunmiPrinterLibrary.printQRCode(id, 8, 'middle')
+            SunmiPrinterLibrary.cutPaper()
+            // await SunmiPrinterLibrary.lineWrap(1);
+            SunmiPrinterLibrary.printLabelOutput();
+        } catch (error) {
+            console.warn(error);
+            toast.show({
+                placement: "top right",
+                render: ({ id }) => {
+                    return (
+                        <Toast nativeID={id} action="error">
+                            <ToastTitle>{`onPressPrintBarcode failed. ${error}`}</ToastTitle>
+                        </Toast>
+                    );
+                },
+            });
+        }
+    }, [toast]);
+    const handleTotalQuantity = () => {
+        return res?.ticketRewardedOrderDetails.reduce((sum, item) => sum + (item.ticketQuantity || 0), 0);
+    };
+    const onPressPrintTable = useCallback(async () => {
+        try {
+            setIsLoadingPrint(true);
+            await onPressPrepare();
+            //  SunmiPrinterLibrary.printHR('star')
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
+            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.printText('Bảng kê vé trúng')
+            SunmiPrinterLibrary.lineWrap(1)
+            const {
+                serialNumber,
+                printerVersion,
+                serviceVersion,
+                printerModal,
+                paperWidth,
+                pixelWidth,
+            } = await SunmiPrinterLibrary.getPrinterInfo()
+
+            const widths = [30, 25]
+            SunmiPrinterLibrary.printColumnsString(
+                ['Mã bảng kê:', res?.ticketRewardedOrderId ?? '',],
+                widths,
+                ['left', 'left'],
+
+            )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Ngày bảng kê:', !res?.ticketRewardedOrderDate ? '' : new Date(res?.ticketRewardedOrderDate!).toLocaleDateString(),],
+                widths,
+                ['left', 'left'],
+
+            )
+
+            SunmiPrinterLibrary.printColumnsString(
+                ['Khách hàng:', res?.businessAgencyName ?? '',],
+                widths,
+                ['left', 'left'],
+
+            )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Người giao:', res?.businessAgencyMemberName ?? '',],
+                widths,
+                ['left', 'left'],
+
+            )
+            // SunmiPrinterLibrary.printColumnsString(
+            //     ['Mệnh giá:', !res?.ticketTypePriceName ? '' : new Intl.NumberFormat('vi-VN').format(Number.parseInt(res.ticketTypePriceName))],
+            //     widths,
+            //     ['left', 'left']
+            // )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity() ?? 0)],
+                widths,
+                ['left', 'left']
+            )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Tổng tiền:', !res?.totalAmount ? '' : new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
+                widths,
+                ['left', 'left']
+            )
+            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.printQRCode(res?.ticketRewardedOrderId ?? '', 8, 'middle')
+            SunmiPrinterLibrary.lineWrap(1)
+            //  SunmiPrinterLibrary.printHR('star')
+            SunmiPrinterLibrary.lineWrap(3)
+            SunmiPrinterLibrary.cutPaper()
+            setIsLoadingPrint(false);
+        } catch (error) {
+            setIsLoadingPrint(false);
+            console.warn(error)
+        }
+    }, [toast])
+    const onPressPrepare = useCallback(async () => {
+        try {
+            toast.show({
+                placement: "top right",
+                render: ({ id }) => {
+                    return (
+                        <Toast nativeID={id}>
+                            <ToastTitle>{`Vui lòng chờ!`}</ToastTitle>
+                        </Toast>
+                    );
+                },
+            });
+            const isPrepared: boolean = await SunmiPrinterLibrary.prepare()
+            console.log(`isPrepared is ${isPrepared}`)
+            const {
+                serialNumber,
+                printerVersion,
+                serviceVersion,
+                printerModal,
+                paperWidth,
+                pixelWidth,
+            } = await SunmiPrinterLibrary.getPrinterInfo()
+            console.log(`serialNumber is ${serialNumber}`)
+            console.log(`printerVersion is ${printerVersion}`)
+            console.log(`serviceVersion is ${serviceVersion}`)
+            console.log(`printerModal is ${printerModal}`)
+            console.log(`paperWidth is ${paperWidth}`)
+            console.log(`pixelWidth is ${pixelWidth}`)
+
+            const printedLength = await SunmiPrinterLibrary.getPrintedLength()
+            console.log(`printedLength is ${printedLength}`)
+
+            const { value, description } = await SunmiPrinterLibrary.getPrinterState()
+            console.log(`getPrinterState is (${value}, ${description}).`)
+        } catch (error) {
+            console.warn(error)
+            toast.show({
+                placement: "top right",
+                render: ({ id }) => {
+                    return (
+                        <Toast nativeID={id} action="error">
+                            <ToastTitle>{`Vui lòng thử lại`}</ToastTitle>
+                        </Toast>
+                    );
+                },
+            });
+        }
+    }, [toast])
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -151,7 +315,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                                     <VStack className="h-full">
                                         <ScrollView className="flex-1" refreshControl={
-                                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                            <RefreshControl refreshing={refreshing} onRefresh={onPressPrepare} />
                                         }>
                                             <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
                                                 <HStack className="justify-between">
@@ -159,10 +323,13 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     >
                                                         {t('lottery.general')}
                                                     </Text>
-                                                    <Pressable >
-                                                        <Icon as={PrinterIcon} size='xl' />
+                                                    <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable()}>
+                                                        {isLoadingPrint ? (
+                                                            <ActivityIndicator className="items-center" size="small" />
+                                                        ) : (
+                                                            <Icon as={PrinterIcon} size="xl" />
+                                                        )}
                                                     </Pressable>
-
                                                 </HStack>
                                                 <Divider />
                                                 {

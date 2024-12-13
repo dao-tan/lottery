@@ -13,10 +13,13 @@ import {
     Button,
     ButtonText,
     TrashIcon,
-    ChevronRightIcon
+    ChevronRightIcon,
+    Toast,
+    ToastTitle,
+    useToast
 } from "../../components/ui";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
@@ -25,7 +28,7 @@ import { RouteProp, useNavigation } from "@react-navigation/native";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, SendHorizonalIcon, SendIcon } from "lucide-react-native";
+import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
@@ -37,6 +40,7 @@ import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-ord
 import { AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
 import { TicketRewardedOrderDeliveryItemDetailRes, TicketRewardedOrderDeliveryUpdateReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
+import * as SunmiPrinterLibrary from './../../../src/index'
 
 
 const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -50,6 +54,9 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
     };
     const [isLoading, setIsLoading] = useState(false);
     const [refreshing, setRefreshing] = React.useState(false);
+    const toast = useToast()
+    const [isLoadingPrint, setIsLoadingPrint] = useState(false);
+    const [total, setTotal] = useState(0);
 
     const handleDelete = async (id: string) => {
 
@@ -74,8 +81,111 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
         }, 2000);
     }, []);
     const handleTotal = () => {
-        return res?.details.reduce((sum, item) => sum + (item.totalAmount || 0), 0);
+        let total = res?.details.reduce((sum, item) => sum + (item.totalAmount || 0), 0);
+        setTotal(total ?? 0);
+        return total;
     };
+    const onPressPrepare = useCallback(async () => {
+        try {
+            toast.show({
+                placement: "top right",
+                render: ({ id }) => {
+                    return (
+                        <Toast nativeID={id}>
+                            <ToastTitle>{`Vui lòng chờ!`}</ToastTitle>
+                        </Toast>
+                    );
+                },
+            });
+            const isPrepared: boolean = await SunmiPrinterLibrary.prepare()
+            console.log(`isPrepared is ${isPrepared}`)
+            const {
+                serialNumber,
+                printerVersion,
+                serviceVersion,
+                printerModal,
+                paperWidth,
+                pixelWidth,
+            } = await SunmiPrinterLibrary.getPrinterInfo()
+            console.log(`serialNumber is ${serialNumber}`)
+            console.log(`printerVersion is ${printerVersion}`)
+            console.log(`serviceVersion is ${serviceVersion}`)
+            console.log(`printerModal is ${printerModal}`)
+            console.log(`paperWidth is ${paperWidth}`)
+            console.log(`pixelWidth is ${pixelWidth}`)
+
+            const printedLength = await SunmiPrinterLibrary.getPrintedLength()
+            console.log(`printedLength is ${printedLength}`)
+
+            const { value, description } = await SunmiPrinterLibrary.getPrinterState()
+            console.log(`getPrinterState is (${value}, ${description}).`)
+        } catch (error) {
+            console.warn(error)
+            toast.show({
+                placement: "top right",
+                render: ({ id }) => {
+                    return (
+                        <Toast nativeID={id} action="error">
+                            <ToastTitle>{`Vui lòng thử lại`}</ToastTitle>
+                        </Toast>
+                    );
+                },
+            });
+        }
+    }, [toast])
+    const onPressPrintTable = useCallback(async () => {
+        try {
+            setIsLoadingPrint(true);
+            await onPressPrepare();
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
+            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.printText('Phiếu bàn giao BKVT')
+            SunmiPrinterLibrary.lineWrap(1)
+            const {
+                serialNumber,
+                printerVersion,
+                serviceVersion,
+                printerModal,
+                paperWidth,
+                pixelWidth,
+            } = await SunmiPrinterLibrary.getPrinterInfo()
+
+            const widths = [30, 25]
+            SunmiPrinterLibrary.printColumnsString(
+                ['Mã bảng kê:', res?.ticketRewardedWorkOrderId ?? '',],
+                widths,
+                ['left', 'left'],
+
+            )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Ngày bảng kê:', !res?.ticketRewardedOrderDeliveryDate ? '' : new Date(res?.ticketRewardedOrderDeliveryDate!).toLocaleDateString(),],
+                widths,
+                ['left', 'left'],
+
+            )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Số lượng BK:', !res?.totalTicketRewardedOrder ? '' : new Intl.NumberFormat('vi-VN').format(res.totalTicketRewardedOrder ?? 0)],
+                widths,
+                ['left', 'left']
+            )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Tổng số tiền:', new Intl.NumberFormat('vi-VN').format(handleTotal() ?? 0)],
+                widths,
+                ['left', 'left']
+            )
+
+            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.printQRCode(res?.ticketRewardedWorkOrderId ?? '', 8, 'middle')
+            SunmiPrinterLibrary.lineWrap(1)
+            //  SunmiPrinterLibrary.printHR('star')
+            SunmiPrinterLibrary.lineWrap(3)
+            SunmiPrinterLibrary.cutPaper()
+            setIsLoadingPrint(false);
+        } catch (error) {
+            setIsLoadingPrint(false);
+            console.warn(error)
+        }
+    }, [toast])
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -115,10 +225,19 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                         }>
                                             <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
-                                                <Text className="text-slate-800 font-medium text-lg"
-                                                >
-                                                    {t('lottery.general')}
-                                                </Text>
+                                                <HStack className="justify-between">
+                                                    <Text className="text-slate-800 font-semibold text-lg"
+                                                    >
+                                                        {t('lottery.general')}
+                                                    </Text>
+                                                    <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable()}>
+                                                        {isLoadingPrint ? (
+                                                            <ActivityIndicator className="items-center" size="small" />
+                                                        ) : (
+                                                            <Icon as={PrinterIcon} size="xl" />
+                                                        )}
+                                                    </Pressable>
+                                                </HStack>
                                                 <Divider />
                                                 {/* {res?.customerTypeId == "CUSTOMER" ? res?.requestId != null ? <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
                                                     console.log(value, 'QUY TRINH');

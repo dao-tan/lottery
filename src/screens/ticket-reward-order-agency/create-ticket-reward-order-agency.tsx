@@ -204,14 +204,21 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
     }, [isDetailSuccess]);
     useEffect(() => {
-        if (userCurrentAgency && action == Actions.New && isUserCurrentAgencySuccess) {
+        if (userCurrentAgency && action === Actions.New && isUserCurrentAgencySuccess) {
             setValue('businessAgencyId', userCurrentAgency?.name);
             ticketRewardedOrderReq.businessAgencyId = userCurrentAgency?.businessAgencyId!;
-            var agencyMember = userCurrentAgency?.members.find((e) => e.userId === userRes?.id);
-            setValue('businessAgencyMemberId', agencyMember?.fullName ?? '');
-            ticketRewardedOrderReq.businessAgencyMemberId = agencyMember?.businessAgencyMemberId ?? '';
+
+            // Check if userCurrentAgency.members is defined before calling find
+            if (userCurrentAgency?.members) {
+                var agencyMember = userCurrentAgency.members.find((e) => e.userId === userRes?.id);
+                setValue('businessAgencyMemberId', agencyMember?.fullName ?? '');
+                ticketRewardedOrderReq.businessAgencyMemberId = agencyMember?.businessAgencyMemberId ?? '';
+            } else {
+                console.warn("Members not found in userCurrentAgency");
+            }
         }
-    }, [isUserCurrentAgencySuccess]);
+    }, [isUserCurrentAgencySuccess, userCurrentAgency, userRes, action]);
+
     useEffect(() => {
         if (action == Actions.Edit && isUpdateSuccess) {
             setIsDialogOpen(true);

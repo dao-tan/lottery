@@ -27,7 +27,10 @@ interface SunmiPrinterLibrary {
   setFontName: (fontName: FontName) => Promise<void>
   setBold: (isBold: boolean) => Promise<void>
   setFontSize: (fontSize: number) => Promise<void>
-  printText: (text: string) => Promise<void>
+    printText: (text: string) => Promise<void>
+    labelLocate: () => Promise<void>
+  labelOutput: () => Promise<void>
+
   printTextWithFont: (
     text: string,
     typeface: Typeface,
@@ -423,6 +426,14 @@ export const setDefaultFontSize = () =>
  */
 export const printText = Platform.select<(text: string) => Promise<void>>({
   android: (text) => sunmiPrinterLibrary.printText(text),
+  default: () => Promise.reject(OS_DOES_NOT_SUPPORT),
+})
+export const printLabelLocate= Platform.select<() => void>({
+  android: () => sunmiPrinterLibrary.labelLocate(),
+  default: () => Promise.reject(OS_DOES_NOT_SUPPORT),
+})
+export const printLabelOutput= Platform.select<() => void>({
+  android: () => sunmiPrinterLibrary.labelOutput(),
   default: () => Promise.reject(OS_DOES_NOT_SUPPORT),
 })
 
