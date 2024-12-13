@@ -102,7 +102,7 @@
       "recallRequest": "Thu hồi phê duyệt",
       "document": "Tài liệu",
       "doYouWantToSaveChange": "Bạn có muốn lưu thay đổi không?",
-      "ticketReturnOrder": "Bảng kê vé ế",
+      "ticketReturnOrder": "Bảng kê\nvé ế",
       "ticketPeriod": "Kỳ vé",
       "rewardDate": "Ngày mở thưởng",
       "qtyByAgency": "Số lượng (người trả ghi)",
@@ -123,7 +123,10 @@
       "handoverInformation": "Bàn giao",
       "totalNumberOfStatementsToBeTransferred": "Tổng SL Bảng Kê cần CK",
       "ticketReward": "Bảng kê",
-      "ticketNumberNeedsDetailedInformation": "SL vé cần thông tin chi tiết (vé)"
+      "ticketNumberNeedsDetailedInformation": "SL vé cần thông tin chi tiết (vé)",
+      "logOut": "Đăng xuất",
+      "logOutDes": "Bạn có chắc chắn đăng xuất không?",
+      "profile": "Thông tin cá nhân"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",

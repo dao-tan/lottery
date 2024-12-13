@@ -103,7 +103,7 @@
       "recallRequest": "Recall request",
       "document": "Document",
       "doYouWantToSaveChange": "Do you want to save change?",
-      "ticketReturnOrder": "Ticket return order",
+      "ticketReturnOrder": "Ticket\nreturn order",
       "ticketReturnOrderDetail": "Ticket return order detail",
       "ticketPeriod": "Ticket period",
       "rewardDate": "Reward date",
@@ -129,7 +129,9 @@
       "lottery.requestTransfer": "Yêu cầu chuyển khoản",
       "com.million": "{{ amount }} triệu",
       "ticketReward": "Ticket reward",
-      "ticketNumberNeedsDetailedInformation": "Ticket number needs detailed information (ticket)"
+      "ticketNumberNeedsDetailedInformation": "Ticket number needs detailed information (ticket)",
+      "logOut": "Log out",
+      "profile": "Profile"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

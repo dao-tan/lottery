@@ -272,7 +272,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                         paddingBottom: 160,
                                         flexGrow: 1,
                                     }}>
-                                    <VStack className="gap-5 p-4 w-full">
+                                    <VStack className="gap-4 p-4 w-full">
                                         <CmFormInput
                                             className="w-full"
                                             name="ticketRewardedOrderDeliveryId"
@@ -410,11 +410,11 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
 
                                             />
                                         </HStack>
-                                        <Text className="font-medium text-black">
+                                        <Text className="text-lg text-black font-medium">
                                             {t('lottery.note')}
                                         </Text>
-                                        <Textarea size="sm" isReadOnly={isLoading}>
-                                            <TextareaInput defaultValue={createReq.description ?? ''}
+                                        <Textarea size="lg" isReadOnly={isLoading}>
+                                            <TextareaInput size="xl" defaultValue={createReq.description ?? ''}
                                                 onChangeText={(value) => {
                                                     createReq.description = value;
                                                 }}
@@ -1029,7 +1029,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
             </Actionsheet>
             {
                 <Button
-                    className="mx-3 bg-blue-600"
+                    className="m-3 bg-blue-600"
                     size="md"
                     variant="solid"
                     onPress={onSubmit}

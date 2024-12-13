@@ -35,8 +35,8 @@ import { RootStackParamList } from "../../../navigation/types";
 import React from "react";
 import { Paths } from "../../../navigation/paths";
 import { useAuth } from "../../../hooks/domain/authenticate/use-auth";
-import { getItem } from "../../../common/local_storage";
 import { t } from "i18next";
+import { getItem } from "../../../common/local_storage";
 
 
 const loginSchema = z.object({

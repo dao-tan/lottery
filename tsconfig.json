@@ -1,6 +1,8 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "jsx": "react",
     "strict": true,
     "baseUrl": ".",
@@ -19,5 +21,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-, "src/common/local_storage.js", "src/hooks/domain/prize-structure/prize-structure.service.ts"  ]
+, "src/common/local_storage.tsx", "src/hooks/domain/prize-structure/prize-structure.service.ts"  ]
 }

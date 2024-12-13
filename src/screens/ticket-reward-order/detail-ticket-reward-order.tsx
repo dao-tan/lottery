@@ -32,7 +32,7 @@ import { RouteProp, useNavigation } from "@react-navigation/native";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, SendHorizonalIcon, SendIcon } from "lucide-react-native";
+import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
@@ -114,6 +114,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             await refetch();
         }, 2000);
     }, []);
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -152,11 +153,17 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                         <ScrollView className="flex-1" refreshControl={
                                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                         }>
-                                            <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
-                                                <Text className="text-slate-800 font-medium text-lg"
-                                                >
-                                                    {t('lottery.general')}
-                                                </Text>
+                                            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                                                <HStack className="justify-between">
+                                                    <Text className="text-slate-800 font-semibold text-lg"
+                                                    >
+                                                        {t('lottery.general')}
+                                                    </Text>
+                                                    <Pressable >
+                                                        <Icon as={PrinterIcon} size='xl' />
+                                                    </Pressable>
+
+                                                </HStack>
                                                 <Divider />
                                                 {
                                                     res?.requestId != null ?

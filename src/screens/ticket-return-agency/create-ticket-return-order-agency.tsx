@@ -154,9 +154,8 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
     const onSubmit = async () => {
         if (action == Actions.New) {
-            setIsLoading(true);
             if (!ticketReturnOrderCreateReq.businessAgencyMemberId || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
-
+            setIsLoading(true);
             try {
                 await createTicketReturnOrderAsync({ body: ticketReturnOrderCreateReq })
                 setIsLoading(false);
@@ -273,7 +272,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 <MobileHeader title={t('lottery.ticketReturnOrder')} />
             </Box>
             <VStack className="bg-background-0 flex-1">
-                {isUserCurrentAgencyLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketPeriodError || isUserCurrentAgencyError) ? <Refresh onPress={refetch} /> : (
+                {isUserCurrentAgencyLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketPeriodError) ? <Refresh onPress={refetch} /> : (
 
                     // {isUserCurrentAgencyLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketPeriodError || isUserCurrentAgencyError) ? <Refresh onPress={onRefresh} /> : (
                     <ScrollView showsVerticalScrollIndicator={false}
@@ -317,7 +316,6 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                     className="flex-1 ios:pb-20 android:pb-10"
                                     name="ticketPeriod"
                                     control={control}
-                                    placeholder={t('lottery.ticketPeriod')}
                                     label="lottery.ticketPeriod"
                                     type="select"
                                     isRequired={true}
@@ -336,7 +334,6 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                     className="flex-1"
                                     name="rewardDate"
                                     control={control}
-                                    placeholder="lottery.rewardDate"
                                     label="lottery.rewardDate"
                                     handleKeyPress={handleKeyPress}
                                     errors={errors}
@@ -354,7 +351,6 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                     className="flex-1"
                                     name="faceValue"
                                     control={control}
-                                    placeholder="lottery.faceValue"
                                     label="lottery.faceValue"
                                     handleKeyPress={handleKeyPress}
                                     errors={errors}
@@ -368,7 +364,6 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                     className="flex-1"
                                     name="quantity"
                                     control={control}
-                                    placeholder="lottery.qtyByAgency"
                                     label="lottery.qtyByAgency"
                                     handleKeyPress={handleKeyPress}
                                     keyboardType="numeric"
@@ -396,7 +391,6 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                 className="flex-1"
                                 name="intoMoney"
                                 control={control}
-                                placeholder="lottery.intoMoney"
                                 label="lottery.intoMoney"
                                 handleKeyPress={handleKeyPress}
                                 errors={errors}
@@ -409,7 +403,6 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                 className="w-full ios:pb-20 android:pb-10"
                                 name="payer"
                                 control={control}
-                                placeholder={t('lottery.payer')}
                                 label="lottery.payer"
                                 type="select"
                                 isRequired={true}
@@ -423,10 +416,10 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                 }))}
                                 errors={errors}
                             />
-                            <Text className="font-medium text-black">
+                            <Text className="text-lg text-black font-medium">
                                 {t('lottery.note')}
                             </Text>
-                            <Textarea size="sm" isReadOnly={isLoading}>
+                            <Textarea size="lg" isReadOnly={isLoading}>
                                 <TextareaInput defaultValue={ticketReturnOrderCreateReq.description ?? ''}
                                     onChangeText={(value) => {
                                         ticketReturnOrderCreateReq.description = value;
@@ -443,7 +436,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             </VStack>
             {
                 !isUserCurrentAgencyLoading || !isTicketPeriodLoading ? <Button
-                    className="mx-3 bg-blue-600"
+                    className="m-3 bg-blue-600"
                     size="md"
                     variant="solid"
                     onPress={onSubmit}

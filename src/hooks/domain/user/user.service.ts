@@ -3,7 +3,7 @@ import { apiClient } from '../../../services/instance';
 import { UserReq, UserRes } from './types';
 import {Response} from '../../response.types'
 export const UserServices = {
- getUserCurrent: async (): Promise<UserRes> => {
+async getUserCurrent ()  {
     const response = await apiClient.get<Response<{ isAuthenticated: boolean; user: UserRes }>>(`/api/auth/GetCurrentUser`);
     return response.data.data.user;
 },

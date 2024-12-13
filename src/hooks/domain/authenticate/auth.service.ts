@@ -36,7 +36,7 @@ export const AuthService = {
   },
 
   sendOTP(phoneNumber: string) {
-    return apiClient.post<Response<string>>(`/api/login-otp/send-otp/${phoneNumber}`, {});
+    return apiClient.post<Response<string>>(`api/login-otp/send-otp/${phoneNumber}`, {});
   },
 
   // loginOtp(req: { phoneNumber: string, otp: string }) {

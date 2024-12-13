@@ -326,6 +326,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             setMemberAgency([...selectedAgency.members]);
         }
     }
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
@@ -351,7 +352,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                             paddingBottom: 160,
                                             flexGrow: 1,
                                         }}>
-                                        <VStack className="gap-3 p-4 w-full">
+                                        <VStack className="gap-4 p-4 w-full">
                                             <CmFormInput
                                                 className="w-full"
                                                 name="ticketRewardedOrderId"
@@ -454,13 +455,13 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
                                             {customerType === "CUSTOMER" && (
                                                 <>
-                                                    <FormControl isReadOnly={isLoading}>
+                                                    <FormControl isReadOnly={isLoading} size="lg">
                                                         <FormControlLabel>
                                                             <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
                                                             <FormControlLabelText className="text-red-600">*</FormControlLabelText>
                                                         </FormControlLabel>
-                                                        <Input variant="outline" size="md" >
-                                                            <InputField
+                                                        <Input variant="outline" size="lg" >
+                                                            <InputField className='text-black text-xl'
                                                                 defaultValue={ticketRewardedOrderReq.customerName ?? ''}
                                                                 placeholder={t('lottery.fullName')} onChangeText={(value) => {
                                                                     ticketRewardedOrderReq.customerName = value;
@@ -468,13 +469,13 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                             />
                                                         </Input>
                                                     </FormControl>
-                                                    <FormControl isReadOnly={isLoading}>
+                                                    <FormControl isReadOnly={isLoading} size="lg">
                                                         <FormControlLabel>
                                                             <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
                                                             <FormControlLabelText className="text-red-600">*</FormControlLabelText>
                                                         </FormControlLabel>
-                                                        <Input variant="outline" size="md" >
-                                                            <InputField
+                                                        <Input variant="outline" size="lg" >
+                                                            <InputField className='text-black text-xl'
                                                                 defaultValue={ticketRewardedOrderReq.citizenIdNumber ?? ''}
                                                                 placeholder={t('lottery.identityNumber')} onChangeText={(value) => {
                                                                     ticketRewardedOrderReq.citizenIdNumber = value;
@@ -482,13 +483,13 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                             />
                                                         </Input>
                                                     </FormControl>
-                                                    <FormControl isReadOnly={isLoading}>
+                                                    <FormControl isReadOnly={isLoading} size="lg">
                                                         <FormControlLabel>
                                                             <FormControlLabelText>{t('lottery.address')}</FormControlLabelText>
                                                             <FormControlLabelText className="text-red-600">*</FormControlLabelText>
                                                         </FormControlLabel>
-                                                        <Input variant="outline" size="md" >
-                                                            <InputField
+                                                        <Input variant="outline" size="lg" >
+                                                            <InputField className='text-black text-xl'
                                                                 defaultValue={ticketRewardedOrderReq.customerAddress ?? ''}
                                                                 placeholder={t('lottery.address')} onChangeText={(value) => {
                                                                     ticketRewardedOrderReq.customerAddress = value;
@@ -519,12 +520,12 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 }))}
                                                 errors={errors}
                                             />
-                                            <FormControl isReadOnly={isLoading} >
+                                            <FormControl isReadOnly={isLoading} size="lg" >
                                                 <FormControlLabel>
                                                     <FormControlLabelText>{t('lottery.receivedByUnit')}</FormControlLabelText>
                                                 </FormControlLabel>
                                                 <Input variant="outline" size="md" isReadOnly={true} >
-                                                    <InputField
+                                                    <InputField className='text-typography-900 text-xl'
                                                         placeholder={t('lottery.receivedByUnit')} value={receivedDepartmentName}
                                                     />
                                                 </Input>
@@ -544,16 +545,16 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 }}
                                                 validationSchema={customerCreateSchema}
                                                 options={ticketTypes?.map((e) => ({
-                                                    label: e.price.toString(),
+                                                    label: e.name.toString(),
                                                     value: e.ticketTypePriceId ?? "",
                                                 }))}
                                                 errors={errors}
                                             />
-                                            <Text className="font-medium text-black">
+                                            <Text className="text-lg text-black font-medium">
                                                 {t('lottery.note')}
                                             </Text>
-                                            <Textarea size="sm" isReadOnly={isLoading}>
-                                                <TextareaInput defaultValue={ticketRewardedOrderReq.description ?? ''}
+                                            <Textarea size="lg" isReadOnly={isLoading}>
+                                                <TextareaInput className='text-black text-xl' defaultValue={ticketRewardedOrderReq.description ?? ''}
                                                     onChangeText={(value) => {
                                                         ticketRewardedOrderReq.description = value;
 
@@ -641,7 +642,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                     />
                 </Tab.Navigator>
                 <Button
-                    className="mx-3 bg-blue-600"
+                    className="m-3  bg-blue-600"
                     size="md"
                     variant="solid"
                     onPress={handleSubmit(onSubmit)}

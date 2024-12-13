@@ -9,7 +9,7 @@ import { format } from "date-fns";
 import * as ImagePicker from 'expo-image-picker';
 import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
 import CmInput from "../../ui/cm-input/cm-input";
-import { Image } from 'react-native-compressor';
+// import { Image } from 'react-native-compressor';
 interface CustomCmProcessProps {
     pageId: string,
     pageKey: string
@@ -58,11 +58,11 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
         if (!result.canceled) {
             console.log(result);
 
-            const file = await Image.compress(result.assets[0]?.uri, {
-                compressionMethod: 'manual',
-                maxWidth: 1000,
-                quality: 0.8,
-            });
+            // const file = await Image.compress(result.assets[0]?.uri, {
+            //     compressionMethod: 'manual',
+            //     maxWidth: 1000,
+            //     quality: 0.8,
+            // });
             // if (result.assets[0].base64) {
             //     const file = new File([result.assets[0].base64], "image.jpg", { type: "image/jpeg" });
             //     var res = await uploadDocument({ body: file });
@@ -85,7 +85,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
             console.log(result);
             var files = result.assets as unknown as File;
             var res = await uploadDocument({ body: files });
-            setImage([...res]);
+            // setImage([...res]);
             // }
         }
     };

@@ -23,13 +23,13 @@ import React from "react";
 import { Paths } from "../../../navigation/paths";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { Box, ScrollView } from "../../../components/ui";
-import { setItem } from "../../../common/local_storage";
 import { useI18n } from "../../../hooks";
 import { useAuth } from "../../../hooks/domain/authenticate/use-auth";
 import useCountdownTimer from "../../../hooks/domain/timer/timer";
 import MobileHeader from "../../../components/ui/header/header";
 import CustomAlertDialog from "../../../components/ui/custom_dialog/custom_dialog";
 import { t } from "i18next";
+import { setItem } from "../../../common/local_storage";
 
 const loginOTPSchema = z.object({
     phoneNumber: z.string().min(6, "Phone is required",)
@@ -118,17 +118,17 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
 
         }
     }
-    if (isSuccess) {
-        console.log("OTP sent successfully");
-    }
+    // if (isSuccess) {
+    //     console.log("OTP sent successfully");
+    // }
 
-    if (isError) {
-        console.log(error.status);
-    }
+    // if (isError) {
+    //     console.log(error.status);
+    // }
 
-    if (isPending) {
-        console.log("Sending OTP...");
-    }
+    // if (isPending) {
+    //     console.log("Sending OTP...");
+    //}
     const handleClose = () => setIsDialogOpen(false)
 
     useEffect(() => {

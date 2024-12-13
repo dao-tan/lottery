@@ -1,12 +1,13 @@
 {
   "expo": {
     "name": "Xổ số bình phước",
-    "slug": "binh-phuoc-lottery",
+    "slug": "binhphuoc-lottery",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/logo.jpg",
-    "scheme": "binh-phuoc-lottery",
+    "scheme": "lottery",
     "userInterfaceStyle": "automatic",
+    "jsEngine": "hermes",
     "splash": {
       "image": "./assets/images/logo.jpg",
       "resizeMode": "contain",
@@ -24,7 +25,11 @@
         "foregroundImage": "./assets/images/logo.jpg",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.techpro.lottery"
+      "package": "com.techpro.lottery",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -42,8 +47,7 @@
           "recordAudioAndroid": true
         }
       ],
-      "expo-image-picker",
-      "react-native-compressor"
+      "expo-image-picker"
     ],
     "experiments": {
       "typedRoutes": true
@@ -53,14 +57,14 @@
         "origin": false
       },
       "eas": {
-        "projectId": "148098d1-7e19-4326-9814-dd661a192776"
+        "projectId": "aa6a3344-9c31-4b04-9ccb-dca9e6535071"
       }
     },
     "runtimeVersion": "1.0.0",
     "newArchEnabled": true,
     "updates": {
-      "url": "https://u.expo.dev/148098d1-7e19-4326-9814-dd661a192776"
+      "url": "https://u.expo.dev/aa6a3344-9c31-4b04-9ccb-dca9e6535071"
     },
-    "owner": "gluestack"
+    "owner": "techpro-sdx"
   }
 }

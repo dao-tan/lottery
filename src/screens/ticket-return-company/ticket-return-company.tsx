@@ -141,7 +141,6 @@ const TicketReturnOrderCompanyScreen = () => {
                             <Icon as={FilterIcon} className="text-blue-500" size='xl' />
                         </Pressable>
                     } />
-
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input

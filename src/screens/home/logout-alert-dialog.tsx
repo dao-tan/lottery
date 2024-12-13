@@ -19,6 +19,7 @@ import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import React from "react";
+import { t } from "i18next";
 
 const LogoutAlertDialog = ({
   openLogoutAlertDialog,
@@ -39,20 +40,20 @@ const LogoutAlertDialog = ({
       <AlertDialogBackdrop />
       <AlertDialogContent className="p-4">
         <AlertDialogHeader>
-          <Heading>Logout</Heading>
+          <Heading>{t("lottery.logOut")}</Heading>
           <AlertDialogCloseButton>
             <Icon as={CloseIcon} />
           </AlertDialogCloseButton>
         </AlertDialogHeader>
         <AlertDialogBody className="" contentContainerClassName="">
-          <Text className="mb-6">Are you sure, you want to logout?</Text>
+          <Text className="mb-6">{t("lottery.logOutDes")}</Text>
         </AlertDialogBody>
         <AlertDialogFooter>
           <Button variant="outline" action="secondary" onPress={handleClose}>
-            <ButtonText>Cancel</ButtonText>
+            <ButtonText>{t("lottery.cancel")}</ButtonText>
           </Button>
           <Button action="negative" onPress={handleLogout}>
-            <ButtonText className="text-white">Logout</ButtonText>
+            <ButtonText className="text-white">{t("lottery.logOut")}</ButtonText>
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

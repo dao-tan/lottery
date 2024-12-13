@@ -87,6 +87,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { API_URL } from "../../services/instance";
+
 interface CreatorData {
     icon: string;
     name: string;
@@ -191,7 +192,15 @@ const HomeScreen = () => {
     const navigationToProfileDetail = () => {
 
     }
-
+    // const printTestPage = async () => {
+    //     try {
+    //         // Initialize the printer
+    //         await SunmiPrinterLibrary.prepare();
+    //         console.log("Printed successfully!");
+    //     } catch (error) {
+    //         console.error("Failed to print:", error);
+    //     }
+    // };
     return (
         <VStack className="p-4 h-full gap-4">
             <Pressable onPress={navigationToProfileDetail}>

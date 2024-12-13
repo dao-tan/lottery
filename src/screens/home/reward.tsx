@@ -32,31 +32,30 @@ const RewardScreen = () => {
     const options = [
         {
             icon: ClipboardCheck,
-            label: "Bảng kê vé trúng",
+            label: "Bảng kê\nvé trúng",
             path: Paths.TicketRewardOrderScreen
         },
         {
             icon: ReceiptText,
-            label: "Phiếu thanh toán",
+            label: "Phiếu\nthanh toán",
             path: null
         },
         {
             icon: ClipboardList,
             label: "Phiếu đề\nnghị CK",
             path: null
-
         },
 
     ];
     const options2 = [
         {
             icon: ClipboardCheck,
-            label: "Bảng bàn giao\nBKVT",
+            label: "Bảng bàn\ngiao BKVT",
             path: Paths.TicketRewardOrderDeliverScreen
         },
         {
             icon: ReceiptText,
-            label: "Bảng liệt kê",
+            label: "Bảng\nliệt kê",
             path: null
         },
         {

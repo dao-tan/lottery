@@ -35,8 +35,9 @@ import { Paths } from "../../navigation/paths";
 import { ActivityIndicator } from "react-native";
 import React from "react";
 import { UserRes } from "../../hooks/domain/user/types";
+import { t } from "i18next";
 
-const MobileProfilePage = ({ isActive }: any) => {
+const MobileProfilePage = () => {
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
     React.useState(false);
   const { useGetCurrentUserQuery } = useUser();
@@ -46,16 +47,18 @@ const MobileProfilePage = ({ isActive }: any) => {
     return <ActivityIndicator className="items-center" size="small" />
   }
   return (
-    <ScrollView style={{ display: isActive ? "flex" : "none" }}>
+    <ScrollView
+    //  style={{ display: isActive ? "flex" : "none" }}
+    >
       <VStack className="p-4" space="lg">
-        <Heading className="mb-1">Profile</Heading>
+        <Heading className="mb-1">{t("lottery.profile")}</Heading>
 
         {userRes != null ? <ProfileCard userDetailRes={userRes} /> : null}
         <Divider className="my-2" />
-        <HostingSection />
+        {/* <HostingSection />
         <Divider className="my-2" />
         <SupportSection />
-        <Divider className="my-2" />
+        <Divider className="my-2" /> */}
         <LogoutButton
           openLogoutAlertDialog={openLogoutAlertDialog}
           setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
@@ -184,7 +187,7 @@ const LogoutButton = ({ setOpenLogoutAlertDialog }: any) => {
         setOpenLogoutAlertDialog(true);
       }}
     >
-      <ButtonText>Logout</ButtonText>
+      <ButtonText>{t("lottery.logOut")}</ButtonText>
     </Button>
   );
 };

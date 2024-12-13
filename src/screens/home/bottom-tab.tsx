@@ -65,7 +65,7 @@ const BottomTab = () => {
           <RewardScreen />
         }
         {activeTab === t('lottery.another') &&
-          <HomeScreen />
+          <MobileProfilePage />
         }
         {/* <MobileModeChangeButton /> */}
       </Box>

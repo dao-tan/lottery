@@ -142,6 +142,7 @@ const TicketRewardOrderScreen = () => {
             }));
         }} onClose={() => setScannerOpen(false)} />)
     }
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"

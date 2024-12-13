@@ -34,13 +34,14 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
     const { t } = useTranslation();
 
     return (
-        <FormControl isInvalid={!!errors?.[name]} className={className}>
+        <FormControl isInvalid={!!errors?.[name]} className={className} size='lg'>
             <FormControlLabel>
                 <FormControlLabelText>{t(label)}</FormControlLabelText>
                 {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
 
             </FormControlLabel>
             <Controller
+
                 defaultValue={defaultValue}
                 name={name}
                 control={control}
@@ -66,14 +67,14 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 }}
                                 selectedValue={value}
                             >
-                                <SelectTrigger className="w-full justify-between" variant="outline" size="md">
+                                <SelectTrigger className="w-full justify-between" variant="outline" size="lg">
                                     <SelectInput placeholder={t(placeholder)} />
                                     <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                                 </SelectTrigger>
                                 <SelectPortal preventScroll={true}>
                                     <SelectBackdrop />
                                     <SelectContent
-                                        className="max-h-[90%] min-h-[50%] overflow-y-auto"
+                                        className="max-h-[90%] min-h-[50%] overflow-y-auto text-black text-xl"
                                     >
                                         {options && options.length > 0 ? (
                                             <>
@@ -82,7 +83,6 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                                 </SelectDragIndicatorWrapper>
                                                 {options.map((option, index) => (
                                                     <SelectItem key={index} label={option.label} value={option.value} />
-
                                                 ))}
                                             </>
                                         ) : (
@@ -107,16 +107,19 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 )} */}
                                 {type == 'datepicker' && (
                                     <InputField
+                                        className='text-typography-900 text-xl'
                                         value={new Date(value).toLocaleDateString('vi-VN')}
                                         placeholder={t(placeholder)}
                                         onChangeText={onChange}
                                         onBlur={onBlur}
                                         onSubmitEditing={handleKeyPress}
                                         returnKeyType="done"
+                                        readOnly={true}
                                         onPress={handleInPutPress}
                                     />
                                 )}
                                 {type == 'text' && (<InputField
+                                    className='text-typography-900 text-xl'
                                     value={value}
                                     defaultValue={'defaultValue'}
                                     keyboardType={keyboardType}
@@ -126,6 +129,11 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                     returnKeyType="done"
                                     maxLength={maxLength}
                                     onPress={handleInPutPress}
+
+                                    // style={{
+                                    //     color: 'black',
+                                    //     fontSize: 16,
+                                    // }}
                                     onChangeText={(val) => {
                                         onChange(val);
                                         if (onInputChange) {

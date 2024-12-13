@@ -311,97 +311,99 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                         name={t('lottery.detail')}
                         children={() => (
                             <VStack className="h-full w-full bg-background-0">
-                                {isUserCurrentAgencyLoading || isUserCurrentLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserCurrentAgencyError) ? <Heading>Error fetching todos</Heading> : (
-                                    <ScrollView>
-                                        <VStack className="gap-3 p-4 w-full">
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="ticketRewardedOrderId"
-                                                control={control}
-                                                placeholder="lottery.autoGenerateCode"
-                                                label="lottery.ticketRewardOrderCode"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={isLoading || action == Actions.Edit}
-                                                validationSchema={customerCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                    console.log(value);
+                                {isUserCurrentAgencyLoading || isUserCurrentLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" />
+                                    //: (isUserCurrentAgencyError) ? <Heading>Error fetching todos</Heading>
+                                    : (
+                                        <ScrollView>
+                                            <VStack className="gap-3 p-4 w-full">
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="ticketRewardedOrderId"
+                                                    control={control}
+                                                    placeholder="lottery.autoGenerateCode"
+                                                    label="lottery.ticketRewardOrderCode"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={isLoading || action == Actions.Edit}
+                                                    validationSchema={customerCreateSchema}
+                                                    onInputChange={function (value: string): void {
+                                                        console.log(value);
 
-                                                    ticketRewardedOrderReq.ticketRewardedOrderId = value
-                                                }}
-                                            />
-
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="ticketRewardedOrderDate"
-                                                control={control}
-                                                label="lottery.ticketRewardOrderDate"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={isLoading}
-                                                validationSchema={customerCreateSchema}
-                                                isRequired={true}
-                                                handleInPutPress={() => showCalendar()}
-                                                type="datepicker" />
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="businessAgencyId"
-                                                control={control}
-                                                label="lottery.customer"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={true}
-                                                validationSchema={customerCreateSchema}
-                                            />
-
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="businessAgencyMemberId"
-                                                control={control}
-                                                label="lottery.shipper"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={true}
-                                                validationSchema={customerCreateSchema}
-                                            />
-
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="ticketTypePriceId"
-                                                control={control}
-                                                placeholder={t('lottery.faceValue')}
-                                                label="lottery.faceValue"
-                                                type="select"
-                                                isRequired={true}
-                                                isReadOnly={isLoading}
-                                                onInputChange={function (value: string): void {
-                                                    ticketRewardedOrderReq.ticketTypePriceId = value;
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={ticketTypes?.map((e) => ({
-                                                    label: e.price.toString(),
-                                                    value: e.ticketTypePriceId ?? "",
-                                                }))}
-                                                errors={errors}
-                                            />
-
-                                            <Text className="font-medium text-black">
-                                                {t('lottery.note')}
-                                            </Text>
-                                            <Textarea size="sm" isReadOnly={isLoading}>
-                                                <TextareaInput defaultValue={ticketRewardedOrderReq.description ?? ''}
-
-                                                    onChangeText={(value) => {
-                                                        ticketRewardedOrderReq.description = value;
-
+                                                        ticketRewardedOrderReq.ticketRewardedOrderId = value
                                                     }}
                                                 />
-                                            </Textarea>
 
-                                        </VStack>
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="ticketRewardedOrderDate"
+                                                    control={control}
+                                                    label="lottery.ticketRewardOrderDate"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={isLoading}
+                                                    validationSchema={customerCreateSchema}
+                                                    isRequired={true}
+                                                    handleInPutPress={() => showCalendar()}
+                                                    type="datepicker" />
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="businessAgencyId"
+                                                    control={control}
+                                                    label="lottery.customer"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={true}
+                                                    validationSchema={customerCreateSchema}
+                                                />
 
-                                    </ScrollView>
-                                )
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="businessAgencyMemberId"
+                                                    control={control}
+                                                    label="lottery.shipper"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={true}
+                                                    validationSchema={customerCreateSchema}
+                                                />
+
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="ticketTypePriceId"
+                                                    control={control}
+                                                    placeholder={t('lottery.faceValue')}
+                                                    label="lottery.faceValue"
+                                                    type="select"
+                                                    isRequired={true}
+                                                    isReadOnly={isLoading}
+                                                    onInputChange={function (value: string): void {
+                                                        ticketRewardedOrderReq.ticketTypePriceId = value;
+                                                    }}
+                                                    validationSchema={customerCreateSchema}
+                                                    options={ticketTypes?.map((e) => ({
+                                                        label: e.name.toString(),
+                                                        value: e.ticketTypePriceId ?? "",
+                                                    }))}
+                                                    errors={errors}
+                                                />
+
+                                                <Text className="text-lg text-black font-medium">
+                                                    {t('lottery.note')}
+                                                </Text>
+                                                <Textarea size="lg" isReadOnly={isLoading}>
+                                                    <TextareaInput defaultValue={ticketRewardedOrderReq.description ?? ''}
+
+                                                        onChangeText={(value) => {
+                                                            ticketRewardedOrderReq.description = value;
+
+                                                        }}
+                                                    />
+                                                </Textarea>
+
+                                            </VStack>
+
+                                        </ScrollView>
+                                    )
                                 }
 
 
@@ -480,7 +482,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                     />
                 </Tab.Navigator>
                 <Button
-                    className="mx-3 bg-blue-600"
+                    className="m-3 bg-blue-600"
                     size="md"
                     variant="solid"
                     onPress={handleSubmit(onSubmit)}

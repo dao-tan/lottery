@@ -32,7 +32,7 @@ const AgencyScreen = () => {
     const options = [
         {
             icon: ClipboardCheck,
-            label: "Thông tin đại lý",
+            label: "Thông tin\nđại lý",
             path: ""
         },
         {

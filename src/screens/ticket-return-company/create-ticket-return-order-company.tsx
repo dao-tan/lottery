@@ -483,7 +483,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             </VStack>
             {
                 !isUserLoading || !isTicketPeriodLoading ? <Button
-                    className="mx-3 bg-blue-600"
+                    className="m-3 bg-blue-600"
                     size="md"
                     variant="solid"
                     onPress={onSubmit}
