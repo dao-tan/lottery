@@ -32,6 +32,8 @@ import DetailTicketReturnOrderCompanyScreen from "../src/screens/ticket-return-c
 import TicketRewardOrderDeliverScreen from "../src/screens/ticket-reward-order-delivery/ticket-reward-order-delivery";
 import DetailTicketRewardOrderDeliveryScreen from "../src/screens/ticket-reward-order-delivery/detail-ticket-reward-order-delivery";
 import { CreateTicketRewardOrderDeliverScreen } from "../src/screens/ticket-reward-order-delivery/create-ticket-reward-order-delivery";
+import PaymentOrderScreen from "../src/screens/payment-order/payment-order";
+import DetailPaymentOrderScreen from "../src/screens/payment-order/payment-order-detail";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -105,6 +107,8 @@ export default function App() {
                                     <Stack.Screen component={TicketRewardOrderDeliverScreen} name={Paths.TicketRewardOrderDeliverScreen} />
                                     <Stack.Screen component={DetailTicketRewardOrderDeliveryScreen} name={Paths.DetailTicketRewardOrderDeliveryScreen} />
                                     <Stack.Screen component={CreateTicketRewardOrderDeliverScreen} name={Paths.CreateTicketRewardOrderDeliverScreen} />
+                                    <Stack.Screen component={PaymentOrderScreen} name={Paths.PaymentOrderScreen} />
+                                    <Stack.Screen component={DetailPaymentOrderScreen} name={Paths.DetailPaymentOrderScreen} />
 
                                 </Stack.Navigator>
                             </NavigationContainer>

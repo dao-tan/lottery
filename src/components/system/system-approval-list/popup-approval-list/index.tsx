@@ -164,7 +164,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
               <FormControlLabel className="mb-2">
                 <FormControlLabelText>{t('lottery.description')}</FormControlLabelText>
               </FormControlLabel>
-              <Textarea>
+              <Textarea isReadOnly={true}>
                 <TextareaInput value={descriptionProcess} onChangeText={(value) => {
 
                 }} />

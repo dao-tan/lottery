@@ -45,7 +45,6 @@ const useTickerReturnOrderAgencyCreateMutation = () => {
     const client = useQueryClient();
   return useMutation({
     mutationFn: async ({ body }: { body: AgencyTicketReturnOrderCreateReq }) => {
-
       try {
         const response = await TicketReturnOrderAgencyService.create(body);
         return response;

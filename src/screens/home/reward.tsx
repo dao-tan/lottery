@@ -38,7 +38,7 @@ const RewardScreen = () => {
         {
             icon: ReceiptText,
             label: "Phiếu\nthanh toán",
-            path: null
+            path: Paths.PaymentOrderScreen
         },
         {
             icon: ClipboardList,

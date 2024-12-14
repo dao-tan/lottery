@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "Xổ số bình phước",
+    "name": "XSKT Bình Phước",
     "slug": "binhphuoc-lottery",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/logo.jpg",
+    "icon": "./assets/images/logo-xoso.png",
     "scheme": "lottery",
     "userInterfaceStyle": "automatic",
     "jsEngine": "hermes",
@@ -22,7 +22,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/logo.jpg",
+        "foregroundImage": "./assets/images/logo-xoso.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.techpro.lottery",

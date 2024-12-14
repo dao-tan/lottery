@@ -6,6 +6,7 @@
     "jsx": "react",
     "strict": true,
     "baseUrl": ".",
+    "declaration": false,
     "paths": {
       "@/*": [
         "./*"
