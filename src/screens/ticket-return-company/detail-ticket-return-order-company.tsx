@@ -156,7 +156,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Ngày bảng kê:', !res?.ticketReturnOrderDate ? '' : new Date(res?.ticketReturnOrderDate!).toLocaleDateString(),],
+                ['Ngày bảng kê:', !res?.ticketReturnOrderDate ? '' : new Date(res?.ticketReturnOrderDate!).toLocaleDateString('vi-VN'),],
                 widths,
                 ['left', 'left'],
 
@@ -286,7 +286,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                                             numberOfLines={1} // Limit to 2 lines
                                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                                         >
-                                                            {res?.ticketReturnOrderDate ? new Date(res?.ticketReturnOrderDate!).toLocaleDateString() : null}
+                                                            {res?.ticketReturnOrderDate ? new Date(res?.ticketReturnOrderDate!).toLocaleDateString('vi-VN') : null}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>
@@ -315,7 +315,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                                             numberOfLines={1} // Limit to 2 lines
                                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                                         >
-                                                            {res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate!).toLocaleDateString() : null}
+                                                            {res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate!).toLocaleDateString('vi-VN') : null}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>

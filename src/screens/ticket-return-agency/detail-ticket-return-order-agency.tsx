@@ -268,7 +268,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                             numberOfLines={1} // Limit to 2 lines
                                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                                         >
-                                                            {res?.ticketReturnOrderDate ? new Date(res?.ticketReturnOrderDate!).toLocaleDateString() : null}
+                                                            {res?.ticketReturnOrderDate ? new Date(res?.ticketReturnOrderDate!).toLocaleDateString('vi-VN') : null}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>
@@ -297,7 +297,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                             numberOfLines={1} // Limit to 2 lines
                                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                                         >
-                                                            {res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate!).toLocaleDateString() : null}
+                                                            {res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate!).toLocaleDateString('vi-VN') : null}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>

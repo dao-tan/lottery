@@ -122,7 +122,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                         <Text className="text-md text-dark" size="xl">{t('lottery.birthday')}</Text>
                         <Input variant="outline" size="md" isDisabled={false} isInvalid={false} isReadOnly={false} >
                             <InputField
-                                value={new Date(userDetailRes.birthdayValue).toLocaleDateString()}
+                                value={new Date(userDetailRes.birthdayValue).toLocaleDateString('vi-VN')}
                                 placeholder='Enter Text here...'
                                 onChangeText={(text: string) => handleInputChange('birthdayValue', text)}
 

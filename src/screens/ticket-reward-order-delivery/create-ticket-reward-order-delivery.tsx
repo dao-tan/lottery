@@ -611,7 +611,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
 
                                                 </VStack>
                                                 <VStack className="rounded-lg px-4 py-4  w-1/2">
-                                                    <Text> {item.ticketRewardedOrderDate ? new Date(item?.ticketRewardedOrderDate!).toLocaleDateString() : null}
+                                                    <Text> {item.ticketRewardedOrderDate ? new Date(item?.ticketRewardedOrderDate!).toLocaleDateString('vi-VN') : null}
                                                     </Text>
                                                     <Text>{new Intl.NumberFormat('de-DE').format(item.totalAmount ?? 0)}</Text>
 

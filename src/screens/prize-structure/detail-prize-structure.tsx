@@ -140,7 +140,7 @@ const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, 
                             </VStack>
                             <VStack>
                                 <Text className="text-dark ">{t('lottery.applicableDate')}</Text>
-                                <Text>{prizeStructureByIdRes?.appliedDate == null ? '' : new Date(prizeStructureByIdRes?.appliedDate!).toLocaleDateString()}</Text>
+                                <Text>{prizeStructureByIdRes?.appliedDate == null ? '' : new Date(prizeStructureByIdRes?.appliedDate!).toLocaleDateString('vi-VN')}</Text>
                             </VStack>
                         </HStack>
                         <Text className="text-dark ">

@@ -158,7 +158,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Ngày bảng kê:', !res?.ticketRewardedOrderDeliveryDate ? '' : new Date(res?.ticketRewardedOrderDeliveryDate!).toLocaleDateString(),],
+                ['Ngày bảng kê:', !res?.ticketRewardedOrderDeliveryDate ? '' : new Date(res?.ticketRewardedOrderDeliveryDate!).toLocaleDateString('vi-VN'),],
                 widths,
                 ['left', 'left'],
 
@@ -268,7 +268,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                             numberOfLines={1} // Limit to 2 lines
                                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                                         >
-                                                            {res?.ticketRewardedOrderDeliveryDate ? new Date(res?.ticketRewardedOrderDeliveryDate!).toLocaleDateString() : null}
+                                                            {res?.ticketRewardedOrderDeliveryDate ? new Date(res?.ticketRewardedOrderDeliveryDate!).toLocaleDateString('vi-VN') : null}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>

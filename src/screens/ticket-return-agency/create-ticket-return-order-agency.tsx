@@ -210,7 +210,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 ticketReturnOrderDate: res?.ticketReturnOrderDate || '',
                 ticketPeriod: res.ticketPeriod.ticketPeriodId,
                 faceValue: res.ticketPeriod.ticketTypePricePrice.toString() || '',
-                rewardDate: res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate).toLocaleDateString() : '',
+                rewardDate: res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate).toLocaleDateString('vi-VN') : '',
                 quantity: res.quantity.toString() || '',
                 intoMoney: res.totalAmount.toString() ?? '',
                 payer: res.agencyMemberName
@@ -247,7 +247,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         const newFaceValue = res?.ticketTypePricePrice ?? 0;
         setValue(
             'rewardDate',
-            res?.rewardDate ? new Date(res.rewardDate).toLocaleDateString() : ''
+            res?.rewardDate ? new Date(res.rewardDate).toLocaleDateString('vi-VN') : ''
         );
         setValue('faceValue', new Intl.NumberFormat('de-DE').format(newFaceValue));
         setFaceValue(newFaceValue); // Cập nhật faceValue

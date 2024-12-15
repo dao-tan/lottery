@@ -105,7 +105,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                     >
                         {t('lottery.document')}
                     </Text>
-                    <HStack className="gap-2">
+                    {/* <HStack className="gap-2">
                         <Button
                             size="md"
                             variant="solid"
@@ -113,7 +113,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                         >
                             <ButtonText>{t('lottery.add')}</ButtonText>
                         </Button>
-                    </HStack>
+                    </HStack> */}
                 </HStack>
                 <Divider />
                 {

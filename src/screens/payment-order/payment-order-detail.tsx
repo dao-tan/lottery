@@ -183,7 +183,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             //  SunmiPrinterLibrary.printHR('star')
             SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
             SunmiPrinterLibrary.lineWrap(1)
-            SunmiPrinterLibrary.printText('Bảng kê vé trúng')
+            SunmiPrinterLibrary.printText('Phiếu thanh toán')
             SunmiPrinterLibrary.lineWrap(1)
             const {
                 serialNumber,
@@ -196,13 +196,13 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
             const widths = [30, 25]
             SunmiPrinterLibrary.printColumnsString(
-                ['Mã bảng kê:', res?.ticketRewardedOrderId ?? '',],
+                ['Mã phiếu:', res?.paymentOrderId ?? '',],
                 widths,
                 ['left', 'left'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Ngày bảng kê:', !res?.paymentOrderDate ? '' : new Date(res?.paymentOrderDate!).toLocaleDateString(),],
+                ['Ngày bảng kê:', !res?.paymentOrderDate ? '' : new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN'),],
                 widths,
                 ['left', 'left'],
 
@@ -215,7 +215,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Người giao:', res?.businessAgencyMemberName ?? '',],
+                ['Nhân viên ủy quyền:', res?.businessAgencyMemberName ?? '',],
                 widths,
                 ['left', 'left'],
 
@@ -290,16 +290,16 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 <Box className="md:hidden">
                     <MobileHeader
                         title={t('lottery.paymentOrderDetail')}
-                        rightComponent={
-                            res?.statusId === "PAYMENT_ORDER_STATUS_APPROVED" || res?.statusId === "PAYMENT_ORDER_STATUS_DONE"
-                                ? null
-                                :
-                                res?.ticketRewardedOrderId != null ? (
-                                    <Pressable onPress={() => navigateToEdit(res?.paymentOrderId!)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
-                                    </Pressable>
-                                ) : null
-                        }
+                    // rightComponent={
+                    //     res?.statusId === "PAYMENT_ORDER_STATUS_APPROVED" || res?.statusId === "PAYMENT_ORDER_STATUS_DONE"
+                    //         ? null
+                    //         :
+                    //         res?.ticketRewardedOrderId != null ? (
+                    //             <Pressable onPress={() => navigateToEdit(res?.paymentOrderId!)}>
+                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
+                    //             </Pressable>
+                    //         ) : null
+                    // }
                     />
 
                 </Box>
@@ -377,7 +377,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                             numberOfLines={1} // Limit to 2 lines
                                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                                         >
-                                                            {new Date(res?.paymentOrderDate!).toLocaleDateString()}
+                                                            {new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN')}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>
