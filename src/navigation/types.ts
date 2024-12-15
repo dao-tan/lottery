@@ -27,7 +27,8 @@ export type RootStackParamList = {
   [Paths.DetailTicketRewardOrderDeliveryScreen]: { id: string };
   [Paths.CreateTicketRewardOrderDeliverScreen]: { action: Actions, id?: string };
   [Paths.PaymentOrderScreen]: undefined;
-  [Paths.DetailPaymentOrderScreen]: { id: string }
+  [Paths.DetailPaymentOrderScreen]: { id: string };
+  [Paths.CreatePaymentOrderScreen]: {action:Actions, id?: string };
 };
 
 export type RootScreenProps<

@@ -100,7 +100,7 @@ const PaymentOrderScreen = () => {
     });
 
     const navigate = () => {
-        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreatePaymentOrderScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailPaymentOrderScreen, { id });
@@ -147,7 +147,7 @@ const PaymentOrderScreen = () => {
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
                 <Box className="md:hidden">
-                    <MobileHeader title={t('lottery.paymentOder')} rightComponent={
+                    <MobileHeader title={t('lottery.paymentOrder')} rightComponent={
                         <Pressable onPress={() => setScannerOpen(true)
                         }>
                             <Icon as={FilterIcon} className="text-blue-500" size='xl' />

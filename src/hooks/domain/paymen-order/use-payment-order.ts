@@ -2,24 +2,24 @@ import { getAllItems } from './../../../common/local_storage';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { PaymentOrderService } from './paymen-order.service';
 import { AxiosError } from 'axios';
-import { PaymentOrderUpdateReq, PaymentOrderUpdateWorkflowRequestReq, SearchParam } from './types';
+import { PaymentOrderCreateReq, PaymentOrderUpdateReq, PaymentOrderUpdateWorkflowRequestReq, SearchParam } from './types';
 
 
 
-const enum PaymentOderKey {
+const enum paymentOrderKey {
   getAllPaymentOrder = 'getAllPaymentOrder',
   getPaymentOrderById = 'getPaymentOrderById',
 }
 
 const usePaymentOrderByIdQuery = (id: string,) => {
   return useQuery({
-    queryKey: [PaymentOderKey.getPaymentOrderById],
+    queryKey: [paymentOrderKey.getPaymentOrderById],
     queryFn: () => PaymentOrderService.getById(id),
   });
 };
 const useGetAllPaymentOrderQuery = (param: SearchParam) => {
   return useQuery({
-    queryKey: [PaymentOderKey.getPaymentOrderById,param],
+    queryKey: [paymentOrderKey.getPaymentOrderById,param],
     queryFn: () => PaymentOrderService.getAll(param),
   });
 };
@@ -33,7 +33,7 @@ const useUpdateWorkflowRequestMutation = () => {
       } catch (error:any) {
         console.log(error);
         if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].description;
+          const errorMessage = error.response.data.errors[0].key;
           throw errorMessage;
         }
         throw new Error("An unexpected error occurred");
@@ -44,7 +44,7 @@ const useUpdateWorkflowRequestMutation = () => {
     },
      onSuccess: () => {
       client.invalidateQueries({
-        queryKey: [PaymentOderKey.getAllPaymentOrder],
+        queryKey: [paymentOrderKey.getAllPaymentOrder],
       });
     },
   });
@@ -59,7 +59,7 @@ const useUpdatePaymentMutation = () => {
       } catch (error:any) {
         console.log(error);
         if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].description;
+          const errorMessage = error.response.data.errors[0].key;
           throw errorMessage;
         }
         throw new Error("An unexpected error occurred");
@@ -70,14 +70,40 @@ const useUpdatePaymentMutation = () => {
     },
      onSuccess: () => {
       client.invalidateQueries({
-        queryKey: [PaymentOderKey.getAllPaymentOrder],
+        queryKey: [paymentOrderKey.getAllPaymentOrder],
+      });
+    },
+  });
+};
+const useCreatePaymentMutation = () => {
+    const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (req: PaymentOrderCreateReq) => {
+      try {
+        const response = await PaymentOrderService.create(req);
+        return response;
+      } catch (error:any) {
+        console.log(error);
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+    onError: (error: any) => {
+     // console.error("Error creating ticket reward order:", error.message);
+    },
+     onSuccess: () => {
+      client.invalidateQueries({
+        queryKey: [paymentOrderKey.getAllPaymentOrder],
       });
     },
   });
 };
 export const usePaymentOrder = () => {
    const client = useQueryClient();
-  const invalidateQuery = (queryKeys: PaymentOderKey[]) =>
+  const invalidateQuery = (queryKeys: paymentOrderKey[]) =>
     client.invalidateQueries({
       queryKey: queryKeys,
     });
@@ -86,6 +112,7 @@ export const usePaymentOrder = () => {
     usePaymentOrderByIdQuery,
     useGetAllPaymentOrderQuery,
     useUpdateWorkflowRequestMutation,
- useUpdatePaymentMutation
+    useUpdatePaymentMutation,
+ useCreatePaymentMutation
   };
 };

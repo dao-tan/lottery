@@ -58,13 +58,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const { data: res, error, isLoading, isError, refetch } = usePaymentOrderByIdQuery(route.params.id);
     const { mutateAsync } = useUpdatePaymentMutation();
     const navigateToEdit = (id: string) => {
-        if (res?.customerTypeId == "AGENCY") {
-            navigation.navigate(Paths.CreateTicketRewardOrderAgencyScreen, { action: Actions.Edit, id: id });
-
-        } else {
-            navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
-
-        }
+        navigation.navigate(Paths.CreatePaymentOrderScreen, { action: Actions.Edit, id: id });
     };
     const toast = useToast()
     const [refreshing, setRefreshing] = React.useState(false);
@@ -138,13 +132,10 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             await refetch();
         }, 2000);
     }, []);
-    const [paymentOrderDetails, setPaymentOrderDetails] = useState<PaymentOrderDetailRes[]>([]);
     const [incomes, setIncomes] = useState<PaymentOrderDetailRes[]>([]);
     const [expenditures, setExpenditures] = useState<PaymentOrderDetailRes[]>([]);
     useEffect(() => {
         if (res && res.paymentOrderDetails) {
-            setPaymentOrderDetails(res.paymentOrderDetails ?? []);
-
             // Compute incomes
             const computedIncomes = res.paymentOrderDetails
                 .filter(
@@ -256,6 +247,8 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             console.warn(error)
         }
     }, [toast])
+
+
     const onPressPrepare = async () => {
         const isPrepared: boolean = await SunmiPrinterLibrary.prepare()
         toast.show({
@@ -296,13 +289,13 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             <VStack className="flex-1 gap-3">
                 <Box className="md:hidden">
                     <MobileHeader
-                        title={t('lottery.ticketRewardOrderDetail')}
+                        title={t('lottery.paymentOrderDetail')}
                         rightComponent={
                             res?.statusId === "PAYMENT_ORDER_STATUS_APPROVED" || res?.statusId === "PAYMENT_ORDER_STATUS_DONE"
                                 ? null
                                 :
                                 res?.ticketRewardedOrderId != null ? (
-                                    <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
+                                    <Pressable onPress={() => navigateToEdit(res?.paymentOrderId!)}>
                                         <Icon as={Edit} className="text-blue-500" size='xl' />
                                     </Pressable>
                                 ) : null
@@ -364,7 +357,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
-                                                            {t('lottery.paymentOder')}
+                                                            {t('lottery.paymentOrder')}
                                                         </Text>
                                                         <Text
                                                             numberOfLines={1} // Limit to 2 lines
@@ -610,7 +603,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 <Divider />
                                                 {incomes.map((income, index) => (
                                                     // Hiển thị nếu có incomeExpenditure
-                                                    <VStack >
+                                                    <VStack key={index} >
                                                         {
                                                             income.totalIncomeExpenditureId === 'TOTAL_INCOME' ?
                                                                 <Box key={index} className="bg-gray-100 p-5 mb-5">
@@ -696,7 +689,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 <Divider />
                                                 {expenditures.map((income, index) => (
                                                     // Hiển thị nếu có incomeExpenditure
-                                                    <VStack >
+                                                    <VStack key={index} >
                                                         {
                                                             income.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE' ?
                                                                 <Box key={index} className="bg-gray-100 p-5 mb-5">

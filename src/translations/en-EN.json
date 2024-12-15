@@ -132,7 +132,7 @@
       "ticketNumberNeedsDetailedInformation": "Ticket number needs detailed information (ticket)",
       "logOut": "Log out",
       "profile": "Profile",
-      "paymentOder": "Payment order",
+      "paymentOrder": "Payment order",
       "voteNumber": "Vote number",
       "authorizedOfficer": "Authorized officer",
       "transferRequest": "Transfer request",
@@ -147,7 +147,10 @@
       "payable": "b) Phải chi = (I-II<0):",
       "makeTransferRequest": "Make a transfer request",
       "Revenues": "Revenues",
-      "expenses": "Expenses"
+      "expenses": "Expenses",
+      "bonusPayment": "BonusPayment",
+      "done2": "Done",
+      "paymentOrderDetail": "Payment order detail"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

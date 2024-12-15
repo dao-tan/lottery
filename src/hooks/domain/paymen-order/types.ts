@@ -70,17 +70,17 @@ export interface PaymentOrderUpdateReq {
     description: string | null;
     isUsed: boolean | null;
     requestId?: string | null;
-    paymentOrderDetails: PaymentOrderDetailUpdateReq[];
-    ticketRewardedOrder: TicketRewardedOrderReq | null;
+    paymentOrderDetails: PaymentOrderDetailRes[];
+   // ticketRewardedOrder: TicketRewardedOrderReq | null;
 }
 
 export interface PaymentOrderDetailRes {
     paymentOrderDetailId: string;
     paymentOrderId: string;
     incomeExpenditureId: string | null;
-    amount: number | null;
+    amount?: number | null;
     totalIncomeExpenditureId: string | null;
-    incomeExpenditure: IncomeExpenditureRes;
+    incomeExpenditure?: IncomeExpenditureRes| null;
 }
 
 export interface PaymentOrderDetailCreateReq {
@@ -101,3 +101,17 @@ export interface PaymentOrderDetailUpdateReq {
 export interface PaymentOrderUpdateWorkflowRequestReq {
     requestId: string;
 }
+
+export const mapPaymentOrderDetailResToUpdateReq = (
+    resList: PaymentOrderDetailRes[]
+): PaymentOrderDetailUpdateReq[] => {
+    console.log('resList',resList);
+
+    return resList.map((res) => ({
+        paymentOrderDetailId: res.paymentOrderDetailId,
+        paymentOrderId: res.paymentOrderId,
+        incomeExpenditureId: res.incomeExpenditureId,
+        amount: res.amount ?? null, // Default to null if `amount` is undefined
+        totalIncomeExpenditureId: res.totalIncomeExpenditureId,
+    }));
+};

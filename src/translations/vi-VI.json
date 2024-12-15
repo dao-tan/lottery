@@ -127,9 +127,9 @@
       "logOut": "Đăng xuất",
       "logOutDes": "Bạn có chắc chắn đăng xuất không?",
       "profile": "Thông tin cá nhân",
-      "paymentOder": "Phiếu thanh toán",
+      "paymentOrder": "Phiếu thanh toán",
       "voteNumber": "Số phiếu",
-      "dateFounded": "Ngày thành lập",
+      "dateFounded": "Ngày lập",
       "authorizedOfficer": "Nhân viên ủy quyền",
       "transferRequest": "Đề nghị chuyển khoản",
       "transferred": "Đã chuyển khoản",
@@ -143,7 +143,10 @@
       "payable": "b) Phải chi = (I-II<0):",
       "makeTransferRequest": "Lập đề nghị chuyển khoản",
       "revenues": "Các khoản thu",
-      "expenses": "Các khoản chi"
+      "expenses": "Các khoản chi",
+      "bonusPayment": "Chi trả thưởng",
+      "done2": "Xong",
+      "paymentOrderDetail": "Chi tiết phiếu thanh toán"
     },
     "error_boundary": {
       "title": "Oups ! Quelque chose s'est mal passé.",

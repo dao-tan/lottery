@@ -56,7 +56,7 @@ const useTickerRewardOrderCreateMutation = () => {
         return response;
       } catch (error: any) {
         if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].description;
+          const errorMessage = error.response.data.errors[0].key;
           throw errorMessage;
         }
         throw new Error("An unexpected error occurred");
