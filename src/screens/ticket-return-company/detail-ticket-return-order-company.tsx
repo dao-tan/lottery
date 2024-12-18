@@ -140,7 +140,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             SunmiPrinterLibrary.lineWrap(1);
 
             SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Bảng kê trả lại')
+            SunmiPrinterLibrary.printText('Bảng kê vé trả lại')
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.setTextStyle('bold', false);
 
