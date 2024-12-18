@@ -28,7 +28,7 @@
         <key>CFBundleURLSchemes</key>
         <array>
           <string>lottery</string>
-          <string>com.techpro.lottery</string>
+          <string>com.techpro.app.lottery</string>
         </array>
       </dict>
     </array>
