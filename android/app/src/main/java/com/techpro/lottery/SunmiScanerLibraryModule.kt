@@ -1,4 +1,4 @@
-package com.techpro.app.lottery
+package com.techpro.lottery
 
 import android.app.Activity
 import android.content.Context

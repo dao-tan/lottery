@@ -1,4 +1,4 @@
-package com.techpro.app.lottery
+package com.techpro.lottery
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build
