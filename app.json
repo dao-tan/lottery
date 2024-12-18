@@ -18,14 +18,14 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.techpro.lottery"
+      "bundleIdentifier": "com.techpro.app.lottery"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/app-icon.jpg",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.techpro.lottery",
+      "package": "com.techpro.app.lottery",
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO"

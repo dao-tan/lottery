@@ -86,9 +86,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.techpro.lottery'
+    namespace 'com.techpro.app.lottery'
     defaultConfig {
-        applicationId 'com.techpro.lottery'
+        applicationId 'com.techpro.app.lottery'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

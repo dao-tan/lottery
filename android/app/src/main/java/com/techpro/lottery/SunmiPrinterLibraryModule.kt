@@ -1,4 +1,4 @@
-package com.techpro.lottery
+package com.techpro.app.lottery
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
