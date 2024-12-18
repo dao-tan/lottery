@@ -30,7 +30,7 @@ import { AlertTriangle } from "lucide-react-native";
 import { GoogleIcon } from "../../../../assets/icon/google";
 import { AuthLayout } from "../layout";
 import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
-import { useNavigation } from '@react-navigation/native';
+import { CommonActions, useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from "../../../navigation/types";
 import React from "react";
 import { Paths } from "../../../navigation/paths";
@@ -77,8 +77,12 @@ function LoginWithOTP() {
       const token = await getItem('tokenUser');
       if (token) {
         console.log(token);
-
-        navigation.navigate(Paths.Home);
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 0,
+            routes: [{ name: Paths.Home }],
+          })
+        );
       }
     }
 

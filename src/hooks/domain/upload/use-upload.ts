@@ -4,11 +4,13 @@ import { AxiosError } from "axios";
 
 const useUploadFileCreateMutation = () => {
     return useMutation({
-        mutationFn: async ({ body }: { body: File }) => {
+        mutationFn: async ({ body }: { body: any }) => {
         return  await UploadService.upLoadFile(body).then((data) => {
                     return data
-                }).catch((error: AxiosError) => {
-                throw error.response;
+        }).catch((error) => {
+                    console.log(error);
+
+                throw error;
 
       })
         },

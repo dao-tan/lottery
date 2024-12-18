@@ -8,7 +8,6 @@ import {
     Divider,
     Heading,
     Icon,
-    ArrowRightIcon,
     Pressable,
     Button,
     ButtonText,
@@ -23,23 +22,19 @@ import {
     CloseIcon,
     useToast,
     Toast,
-    ToastTitle,
-    Spinner,
-    Center
+    ToastTitle
 } from "../../components/ui";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { RouteProp, useNavigation } from "@react-navigation/native";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
+import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
 import Refresh from "../../components/ui/error/error";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
@@ -48,15 +43,17 @@ import { CmActivity } from "../../components/system/activity/activity";
 
 import * as SunmiPrinterLibrary from '../../index'
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
-import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateReq } from "../../hooks/domain/paymen-order/types";
+import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateReq, PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
 
 const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const { usePaymentOrderByIdQuery, useUpdatePaymentMutation } = usePaymentOrder();
+    const { usePaymentOrderByIdQuery, useUpdatePaymentMutation, useUpdateWorkflowRequestMutation } = usePaymentOrder();
     const { data: res, error, isLoading, isError, refetch } = usePaymentOrderByIdQuery(route.params.id);
     const { mutateAsync } = useUpdatePaymentMutation();
+    const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
+
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.CreatePaymentOrderScreen, { action: Actions.Edit, id: id });
     };
@@ -85,43 +82,63 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         'BANK_TRANSFER_REQUEST_ODER'
     ];
     const handleUpdateWorkflow = async (requestId?: string) => {
-        const req = res as PaymentOrderUpdateReq;
-        req.requestId = requestId;
-        if (!req?.paymentOrderId) {
-            alert('Mã phiếu thanh toán null');
-        }
+        const req = {
+            requestId
+        } as PaymentOrderUpdateWorkflowRequestReq;
+        if (!res?.paymentOrderId) {
+            alert('Mã phiếu chưa hợp lệ');
+            return;
+        };
+        console.log(res?.paymentOrderId);
+
         try {
-            await mutateAsync({ id: res?.paymentOrderId!, req: req });
+            await updateProcess({ id: res?.paymentOrderId!, request: req });
             setIsDialogOpen(false);
-            if (isRecall) setIsRecall(false)
         } catch (e) {
             alert('Quy trình duyệt chưa được cập nhật');
             console.log(e);
         }
     }
+    const handleRecall = async () => {
+        const req = res as PaymentOrderUpdateReq;
+        req.requestId = null;
+        req.statusId = 'PAYMENT_ORDER_STATUS_NEW';
+        console.log(req);
+        if (!req.paymentOrderId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        try {
+            await mutateAsync({ id: req.paymentOrderId!, req: req });
+            setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false)
+        } catch (e) {
+            alert('Vui lòng thử lại sau');
+            console.log(e);
+        }
+    }
     const handleUpdateStatus = async (status: string) => {
-        // const prizeStructureUpdateReq = res as TicketRewardedOrderReq;
-        // prizeStructureUpdateReq.statusId = status ?? 'PAYMENT_ORDER_STATUS_NEW';
-        // console.log(prizeStructureUpdateReq);
-        // if (!prizeStructureUpdateReq.ticketRewardedOrderId) {
-        //     alert('Lỗi dữ liệu, vui lòng thử lại sau');
-        // }
-        // try {
-        //     await mutateAsync({ id: prizeStructureUpdateReq.ticketRewardedOrderId!, body: prizeStructureUpdateReq });
-        //     setIsDialogOpen(false);
-        //     if (isRecall) setIsRecall(false)
-        // } catch (e) {
-        //     alert('Lỗi khởi tạo quy trình duyệt, vui lòng thử lại sau');
-        //     console.log(e);
-        // }
+        const req = res as PaymentOrderUpdateReq;
+        req.statusId = status ?? 'PAYMENT_ORDER_STATUS_NEW';
+        console.log(req);
+        if (!req.paymentOrderId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        try {
+            await mutateAsync({ id: req.paymentOrderId!, req: req });
+            setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false)
+        } catch (e) {
+            alert('Vui lòng thử lại sau');
+            console.log(e);
+        }
     }
     const handleDelete = async () => {
         const req = res as PaymentOrderUpdateReq;
         req.isUsed = false;
-        if (!req.ticketRewardedOrderId) {
+        if (!req.paymentOrderId) {
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
         }
-        await mutateAsync({ id: req.ticketRewardedOrderId!, req: req });
+        await mutateAsync({ id: req.paymentOrderId!, req: req });
         navigation.goBack();
     }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -135,6 +152,8 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const [incomes, setIncomes] = useState<PaymentOrderDetailRes[]>([]);
     const [expenditures, setExpenditures] = useState<PaymentOrderDetailRes[]>([]);
     useEffect(() => {
+        console.log('kkk');
+
         if (res && res.paymentOrderDetails) {
             // Compute incomes
             const computedIncomes = res.paymentOrderDetails
@@ -176,23 +195,25 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }
     }, [res]);
 
-    const onPressPrintTable = useCallback(async () => {
+    const onPressPrintTable = useCallback(async (res: PaymentOrderRes) => {
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            //  SunmiPrinterLibrary.printHR('star')
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
-            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.lineWrap(1);
+            SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printText('Phiếu thanh toán')
             SunmiPrinterLibrary.lineWrap(1)
-            const {
-                serialNumber,
-                printerVersion,
-                serviceVersion,
-                printerModal,
-                paperWidth,
-                pixelWidth,
-            } = await SunmiPrinterLibrary.getPrinterInfo()
+            SunmiPrinterLibrary.setTextStyle('bold', false);
+            // const {
+            //     serialNumber,
+            //     printerVersion,
+            //     serviceVersion,
+            //     printerModal,
+            //     paperWidth,
+            //     pixelWidth,
+            // } = await SunmiPrinterLibrary.getPrinterInfo()
 
             const widths = [30, 25]
             SunmiPrinterLibrary.printColumnsString(
@@ -209,36 +230,19 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             )
 
             SunmiPrinterLibrary.printColumnsString(
-                ['Khách hàng:', res?.businessAgencyName ?? '',],
+                ['Khách hàng:', res.customerTypeId == 'AGENCY' ? res?.businessAgencyName ?? '' : res.customerName ?? '',],
                 widths,
                 ['left', 'left'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Nhân viên ủy quyền:', res?.businessAgencyMemberName ?? '',],
+                ['NV ủy quyền:', res?.businessAgencyMemberName ?? '',],
                 widths,
                 ['left', 'left'],
 
             )
-            // SunmiPrinterLibrary.printColumnsString(
-            //     ['Mệnh giá:', !res?.ticketTypePriceName ? '' : new Intl.NumberFormat('vi-VN').format(Number.parseInt(res.ticketTypePriceName))],
-            //     widths,
-            //     ['left', 'left']
-            // )
-            // SunmiPrinterLibrary.printColumnsString(
-            //     ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity() ?? 0)],
-            //     widths,
-            //     ['left', 'left']
-            // )
-            // SunmiPrinterLibrary.printColumnsString(
-            //     ['Tổng tiền:', !res?.t ? '' : new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
-            //     widths,
-            //     ['left', 'left']
-            // )
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.paymentOrderId ?? '', 8, 'middle')
-            SunmiPrinterLibrary.lineWrap(1)
-            //  SunmiPrinterLibrary.printHR('star')
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
             setIsLoadingPrint(false);
@@ -290,16 +294,16 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 <Box className="md:hidden">
                     <MobileHeader
                         title={t('lottery.paymentOrderDetail')}
-                    // rightComponent={
-                    //     res?.statusId === "PAYMENT_ORDER_STATUS_APPROVED" || res?.statusId === "PAYMENT_ORDER_STATUS_DONE"
-                    //         ? null
-                    //         :
-                    //         res?.ticketRewardedOrderId != null ? (
-                    //             <Pressable onPress={() => navigateToEdit(res?.paymentOrderId!)}>
-                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
-                    //             </Pressable>
-                    //         ) : null
-                    // }
+                        rightComponent={
+                            res?.statusId === "PAYMENT_ORDER_STATUS_APPROVED" || res?.statusId === "PAYMENT_ORDER_STATUS_DONE"
+                                ? null
+                                :
+                                res?.paymentOrderId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res?.paymentOrderId!)}>
+                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                    </Pressable>
+                                ) : null
+                        }
                     />
 
                 </Box>
@@ -328,13 +332,13 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     >
                                                         {t('lottery.general')}
                                                     </Text>
-                                                    <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable()}>
+                                                    {res ? <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable(res!)}>
                                                         {isLoadingPrint ? (
                                                             <ActivityIndicator className="items-center" size="small" />
                                                         ) : (
                                                             <Icon as={PrinterIcon} size="xl" />
                                                         )}
-                                                    </Pressable>
+                                                    </Pressable> : null}
                                                 </HStack>
                                                 <Divider />
                                                 {
@@ -564,15 +568,14 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
                                                                 )
                                                                 : (
-                                                                    <Pressable onPress={() => setIsRecall(true)}>
+                                                                    res.statusId != "PAYMENT_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
                                                                         <VStack className="gap-2 items-center">
                                                                             <Icon as={SendIcon} className="text-gray-600" size='xl' />
                                                                             <Text>
                                                                                 {t('lottery.recallRequest')}
                                                                             </Text>
                                                                         </VStack>
-                                                                    </Pressable>
-
+                                                                    </Pressable> : null
                                                                 )
                                                         }
                                                     </HStack>
@@ -605,8 +608,19 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     // Hiển thị nếu có incomeExpenditure
                                                     <VStack key={index} >
                                                         {
+                                                            income.incomeExpenditure ? <HStack className="justify-between items-center">
+                                                                <HStack className="flex-1 gap-2 py-2">
+                                                                    <Text className="font-medium">{!income.incomeExpenditure?.displayOrder ? '' : income.incomeExpenditure?.displayOrder.toString()}.
+                                                                    </Text>
+                                                                    <Text className="font-medium">{income.incomeExpenditure?.content ?? ''}
+                                                                    </Text>
+                                                                </HStack>
+                                                                <Text className="font-medium"> {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}</Text>
+                                                            </HStack> : null
+                                                        }
+                                                        {
                                                             income.totalIncomeExpenditureId === 'TOTAL_INCOME' ?
-                                                                <Box key={index} className="bg-gray-100 p-5 mb-5">
+                                                                <Box key={index} className="bg-gray-100 p-5 mb-2">
                                                                     <HStack className="justify-between">
                                                                         <Text className="text-typography-900 font-bold">
                                                                             {t('lottery.addRevenue')}
@@ -621,7 +635,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                         }
                                                         {
                                                             income.totalIncomeExpenditureId === 'RECEIVABLE' ?
-                                                                <Box key={index} className="bg-gray-100 p-5 mb-5">
+                                                                <Box key={index} className="bg-gray-100 p-5 mb-2">
                                                                     <HStack className="justify-between">
                                                                         <Text className="text-typography-900 font-bold">
                                                                             {t('lottery.receivable')}
@@ -650,7 +664,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                         }
                                                         {
                                                             income.totalIncomeExpenditureId === 'BANK_TRANSFERRED' ?
-                                                                <HStack className="justify-between py-5">
+                                                                <HStack className="justify-between py-2">
                                                                     <Text className="text-typography-900 font-bold">
                                                                         {t('lottery.transferred')}:
                                                                     </Text>
@@ -687,18 +701,41 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     {t('lottery.expenses')}
                                                 </Text>
                                                 <Divider />
-                                                {expenditures.map((income, index) => (
+                                                {expenditures.map((expenditure, index) => (
+
                                                     // Hiển thị nếu có incomeExpenditure
                                                     <VStack key={index} >
                                                         {
-                                                            income.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE' ?
-                                                                <Box key={index} className="bg-gray-100 p-5 mb-5">
+                                                            expenditure.incomeExpenditure ? <HStack className="justify-between items-center">
+                                                                <HStack className="flex-1 gap-2 py-2">
+                                                                    <Text className="font-medium">{index + 1}
+                                                                    </Text>
+                                                                    <Text className="font-medium">{expenditure.incomeExpenditure?.content ?? ''}
+                                                                    </Text>
+                                                                </HStack>
+                                                                <Text className="font-medium"> {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}</Text>
+                                                            </HStack> : null
+                                                        }
+                                                        {
+                                                            expenditure.totalIncomeExpenditureId === 'BONUS_PAYMENT' ? <HStack className="justify-between items-center">
+                                                                <HStack className="flex-1 gap-2 py-2">
+                                                                    <Text className="font-medium">{index + 1}.
+                                                                    </Text>
+                                                                    <Text className="font-medium">{t('lottery.bonusPayment')}
+                                                                    </Text>
+                                                                </HStack>
+                                                                <Text className="font-medium"> {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}</Text>
+                                                            </HStack> : null
+                                                        }
+                                                        {
+                                                            expenditure.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE' ?
+                                                                <Box key={index} className="bg-gray-100 p-5 mb-2">
                                                                     <HStack className="justify-between">
                                                                         <Text className="text-typography-900 font-bold">
                                                                             {t('lottery.plusExpenses')}
                                                                         </Text>
                                                                         <Text className="text-md font-medium text-typography-900">
-                                                                            {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                                            {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
                                                                         </Text>
                                                                     </HStack>
                                                                 </Box>
@@ -706,14 +743,14 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
                                                         }
                                                         {
-                                                            income.totalIncomeExpenditureId === 'PAYABLE' ?
-                                                                <Box key={index} className="bg-gray-100 p-5 mb-5">
+                                                            expenditure.totalIncomeExpenditureId === 'PAYABLE' ?
+                                                                <Box key={index} className="bg-gray-100 p-5 mb-2">
                                                                     <HStack className="justify-between">
                                                                         <Text className="text-typography-900 font-bold">
                                                                             {t('lottery.payable')}
                                                                         </Text>
                                                                         <Text className="text-md font-medium text-typography-900">
-                                                                            {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                                            {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
                                                                         </Text>
                                                                     </HStack>
 
@@ -721,13 +758,13 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                                 : null
                                                         }
                                                         {
-                                                            income.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY' ?
+                                                            expenditure.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY' ?
                                                                 <HStack className="justify-between">
                                                                     <Text className="text-typography-900 font-bold">
                                                                         {t('lottery.actuallyExpenseTM')}:
                                                                     </Text>
                                                                     <Text className="text-md font-medium text-typography-900">
-                                                                        {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                                        {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
                                                                     </Text>
                                                                 </HStack>
 
@@ -735,13 +772,13 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                                 : null
                                                         }
                                                         {
-                                                            income.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER' ?
-                                                                <HStack className="justify-between py-5">
+                                                            expenditure.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER' ?
+                                                                <HStack className="justify-between py-2">
                                                                     <Text className="text-typography-900 font-bold">
                                                                         {t('lottery.makeTransferRequest')}:
                                                                     </Text>
                                                                     <Text className="text-md font-medium text-typography-900">
-                                                                        {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                                        {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
                                                                     </Text>
                                                                 </HStack>
                                                                 : null
@@ -772,7 +809,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                             return (
                                 isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                                     res?.ticketRewardedOrderId ?
-                                        <CmDocument pageId='PAGE_COLUMN_CONFIG_PAYMENT_ORDER' pageKey={res?.ticketRewardedOrderId ?? ''} />
+                                        <CmDocument pageId='PAGE_COLUMN_CONFIG_PAYMENT_ORDER' pageKey={res?.paymentOrderId ?? ''} />
                                         : null
                                 )
                             );
@@ -784,7 +821,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                             return (
                                 isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                                     res?.ticketRewardedOrderId ?
-                                        <CmActivity pageId={"PAGE_COLUMN_CONFIG_PAYMENT_ORDER"} pageKey={res?.ticketRewardedOrderId ?? ''} />
+                                        <CmActivity pageId={"PAGE_COLUMN_CONFIG_PAYMENT_ORDER"} pageKey={res?.paymentOrderId ?? ''} />
                                         : null
                                 )
 
@@ -846,7 +883,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                         <Button variant="outline" action="secondary" onPress={() => setIsRecall(false)}>
                             <ButtonText>{t('lottery.cancel')}</ButtonText>
                         </Button>
-                        <Button action="negative" onPress={() => handleUpdateWorkflow()}>
+                        <Button action="negative" onPress={() => handleRecall()}>
                             <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
                         </Button>
                     </AlertDialogFooter>
@@ -857,23 +894,5 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     );
 
 };
-const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentOrderDetailRes, index: number }) => {
-    return (
-        <VStack className="gap-7 py-4">
-            <HStack className="justify-between gap-4">
-                <VStack className="gap-2">
-                    <Text className="text-md font-medium text-typography-900">
-                        {new Intl.NumberFormat('de-DE').format(ticket.amount ?? 0)}
-                    </Text>
-                    <Text className="text-sm">
-                        {ticket.totalIncomeExpenditureId} {t("lottery.ticket")} X {new Intl.NumberFormat('de-DE').format(ticket.amount ?? 0)}
-                    </Text>
-                </VStack>
-                <Text className="text-slate-500 font-medium text-typography-900">
-                    {/* {new Intl.NumberFormat('de-DE').format((ticket.totalIncomeExpenditureId ?? 0) * ticket.totalIncomeExpenditureId)} */}
-                </Text>
-            </HStack>
-        </VStack>
-    );
-};
+
 export default DetailPaymentOrderScreen;

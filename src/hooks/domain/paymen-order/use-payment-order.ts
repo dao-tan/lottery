@@ -13,13 +13,13 @@ const enum paymentOrderKey {
 
 const usePaymentOrderByIdQuery = (id: string,) => {
   return useQuery({
-    queryKey: [paymentOrderKey.getPaymentOrderById],
+    queryKey: [paymentOrderKey.getPaymentOrderById, id],
     queryFn: () => PaymentOrderService.getById(id),
   });
 };
 const useGetAllPaymentOrderQuery = (param: SearchParam) => {
   return useQuery({
-    queryKey: [paymentOrderKey.getPaymentOrderById,param],
+    queryKey: [paymentOrderKey.getAllPaymentOrder,param],
     queryFn: () => PaymentOrderService.getAll(param),
   });
 };
@@ -31,7 +31,6 @@ const useUpdateWorkflowRequestMutation = () => {
         const response = await PaymentOrderService.updateWorkflowRequest(id, request);
         return response;
       } catch (error:any) {
-        console.log(error);
         if (error.response?.data?.errors) {
           const errorMessage = error.response.data.errors[0].key;
           throw errorMessage;
@@ -39,10 +38,10 @@ const useUpdateWorkflowRequestMutation = () => {
         throw new Error("An unexpected error occurred");
       }
     },
-    onError: (error: any) => {
-     // console.error("Error creating ticket reward order:", error.message);
-    },
-     onSuccess: () => {
+      onSuccess: (_, { id }) => {
+        client.invalidateQueries({
+        queryKey: [paymentOrderKey.getPaymentOrderById, id],
+      });
       client.invalidateQueries({
         queryKey: [paymentOrderKey.getAllPaymentOrder],
       });
@@ -65,10 +64,11 @@ const useUpdatePaymentMutation = () => {
         throw new Error("An unexpected error occurred");
       }
     },
-    onError: (error: any) => {
-     // console.error("Error creating ticket reward order:", error.message);
-    },
-     onSuccess: () => {
+
+      onSuccess: (_, { id }) => {
+        client.invalidateQueries({
+        queryKey: [paymentOrderKey.getPaymentOrderById, id],
+      });
       client.invalidateQueries({
         queryKey: [paymentOrderKey.getAllPaymentOrder],
       });
@@ -95,7 +95,7 @@ const useCreatePaymentMutation = () => {
      // console.error("Error creating ticket reward order:", error.message);
     },
      onSuccess: () => {
-      client.invalidateQueries({
+       client.invalidateQueries({
         queryKey: [paymentOrderKey.getAllPaymentOrder],
       });
     },

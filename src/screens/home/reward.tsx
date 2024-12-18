@@ -14,8 +14,12 @@ import {
 import {
     ClipboardCheck,
     ClipboardList,
+    LayoutDashboardIcon,
     LucideIcon,
+    MonitorCheckIcon,
+    ReceiptIcon,
     ReceiptText,
+    TruckIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -36,34 +40,34 @@ const RewardScreen = () => {
             path: Paths.TicketRewardOrderScreen
         },
         {
-            icon: ReceiptText,
+            icon: ReceiptIcon,
             label: "Phiếu\nthanh toán",
             path: Paths.PaymentOrderScreen
         },
-        {
-            icon: ClipboardList,
-            label: "Phiếu đề\nnghị CK",
-            path: null
-        },
+        // {
+        //     icon: ClipboardList,
+        //     label: "Phiếu đề\nnghị CK",
+        //     path: null
+        // },
 
     ];
     const options2 = [
         {
-            icon: ClipboardCheck,
-            label: "Bảng bàn\ngiao BKVT",
+            icon: TruckIcon,
+            label: "Phiếu bàn\ngiao BKVT",
             path: Paths.TicketRewardOrderDeliverScreen
         },
-        {
-            icon: ReceiptText,
-            label: "Bảng\nliệt kê",
-            path: null
-        },
-        {
-            icon: ClipboardList,
-            label: "Màn hình kiểm\nđếm vé trúng",
-            path: null
+        // {
+        //     icon: LayoutDashboardIcon,
+        //     label: "Bảng\nliệt kê",
+        //     path: null
+        // },
+        // {
+        //     icon: MonitorCheckIcon,
+        //     label: "Màn hình kiểm\nđếm vé trúng",
+        //     path: null
 
-        },
+        // },
 
     ];
     const navigationToProfileDetail = () => {
@@ -113,7 +117,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
 
     return (
         <Box className="rounded-xl border border-border-300 p-5 bg-gray-50">
-            <HStack className="flex-wrap gap-5 justify-evenly">
+            <HStack className="flex-wrap gap-5 justify-start">
                 {options.map((e, index) => (
                     <Pressable key={index} onPress={() => navigate(e.path)}>
                         <VStack className="items-center max-w-[100px] gap-2">

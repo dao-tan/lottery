@@ -17,7 +17,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
-import { RouteProp, useNavigation } from '@react-navigation/native';
+import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from "../../../navigation/types";
 import React from "react";
 import { Paths } from "../../../navigation/paths";
@@ -80,7 +80,13 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
             await setItem('tokenUser', data.accessToken);
             setLoading(false);
             setValidated({ otpValid: true });
-            navigation.navigate(Paths.Home);
+            //  navigation.navigate(Paths.Home);
+            navigation.dispatch(
+                CommonActions.reset({
+                    index: 0,
+                    routes: [{ name: Paths.Home }],
+                })
+            );
         } catch (e) {
             console.log(e);
             setValidated({ otpValid: false });

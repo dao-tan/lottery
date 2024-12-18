@@ -126,18 +126,23 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
-            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.lineWrap(1);
+
+            SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printText('Bảng kê vé trúng')
             SunmiPrinterLibrary.lineWrap(1)
-            const {
-                serialNumber,
-                printerVersion,
-                serviceVersion,
-                printerModal,
-                paperWidth,
-                pixelWidth,
-            } = await SunmiPrinterLibrary.getPrinterInfo()
+            SunmiPrinterLibrary.setTextStyle('bold', false);
+
+            // const {
+            //     serialNumber,
+            //     printerVersion,
+            //     serviceVersion,
+            //     printerModal,
+            //     paperWidth,
+            //     pixelWidth,
+            // } = await SunmiPrinterLibrary.getPrinterInfo()
 
             const widths = [30, 25]
             SunmiPrinterLibrary.printColumnsString(
@@ -325,7 +330,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         <HStack space="md" reversed={false} >
                                                             <Box
                                                                 className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_NEW'
-                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_DONE' ? "bg-green-600"
                                                                         : ""
                                                                     }`}
                                                             >

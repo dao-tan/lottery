@@ -107,7 +107,7 @@
       "ticketReturnOrderDetail": "Ticket return order detail",
       "ticketPeriod": "Ticket period",
       "rewardDate": "Reward date",
-      "qtyByAgency": "Quantity (payer writes)",
+      "qtyByAgency": "Quantity",
       "intoMoney": "Into money",
       "payer": "Payer",
       "reward": "Reward",
@@ -150,7 +150,14 @@
       "expenses": "Expenses",
       "bonusPayment": "BonusPayment",
       "done2": "Done",
-      "paymentOrderDetail": "Payment order detail"
+      "paymentOrderDetail": "Payment order detail",
+      "userIsNotInTheAgent": "The user is not in the agent",
+      "uerCurrentlyLoggedInIsNotInTheAgent": "The user currently logged in is not in the agent",
+      "previous": "previous",
+      "next": "Next",
+      "searchDescription": "Search by code or description",
+      "findByNumberOfVotes": "Search by code",
+      "findByTicketDeliveryCode": "Search by code"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

@@ -102,7 +102,7 @@ const TicketReturnOrderCompanyScreen = () => {
     if (error) console.log(error);
 
     const navigate = () => {
-        navigation.navigate(Paths.CreateTicketReturnOrderAgencyScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreateTicketReturnOrderCompanyScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailTicketReturnOrderCompanyScreen, { id });
@@ -143,14 +143,12 @@ const TicketReturnOrderCompanyScreen = () => {
                     } />
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input
+                    <Input size="xl"
                         className="text-center md:hidden border-border-100"
                         style={{ flex: 3 }}
-
                     >
                         <InputField
-                            placeholder="Search"
-                            // value={textSearch || ''}
+                            placeholder={t("lottery.searchDescription")}
                             onChangeText={(e) => handleSearch(e)}
                         />
                         <InputSlot className="pr-3">
@@ -184,12 +182,14 @@ const TicketReturnOrderCompanyScreen = () => {
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_RETURN_ORDERS_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_RETURN_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_RETURN_ORDERS_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_RETURN_ORDERS_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >
                                                     <Text className='text-typography-0'>
-                                                        {t(item.status ?? '_')}
+                                                        {
+                                                            item?.statusId === 'TICKET_RETURN_ORDERS_STATUS_NEW' ? t('lottery.new') : item?.statusId === 'TICKET_RETURN_ORDERS_STATUS_APPROVED' ? t('lottery.new') : item?.statusId === 'TICKET_RETURN_ORDERS_STATUS_DONE' ? t('lottery.done') : ''
+                                                        }
                                                     </Text>
                                                 </Box>
                                                 <Text className="text-md text-black font-medium">
@@ -202,8 +202,6 @@ const TicketReturnOrderCompanyScreen = () => {
                                 );
                             })}
                         </VStack>
-
-
                     </ScrollView>
                 )
                 }

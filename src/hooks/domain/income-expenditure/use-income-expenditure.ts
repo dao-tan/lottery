@@ -10,18 +10,22 @@ const enum IncomeExpenditureKey {
 
 }
 
-const useIncomeByTypeQuery = (params?: {textSearch?: string, typeId?: string}) => {
+const useIncomeByTypeQuery = (params?: { textSearch?: string; typeId?: string }, options?: { enabled?: boolean }) => {
   return useQuery({
-    queryKey: [IncomeExpenditureKey.getIncome,params],
+    queryKey: [IncomeExpenditureKey.getIncome, params],
     queryFn: () => IncomeExpenditureService.get(params),
+    enabled: options?.enabled ?? true, // Mặc định là true nếu không truyền
   });
 };
-const useExpenditureByTypeQuery = (params?: {textSearch?: string, typeId?: string}) => {
+
+const useExpenditureByTypeQuery = (params?: { textSearch?: string; typeId?: string }, options?: { enabled?: boolean }) => {
   return useQuery({
-    queryKey: [IncomeExpenditureKey.getExpenditure,params],
+    queryKey: [IncomeExpenditureKey.getExpenditure, params],
     queryFn: () => IncomeExpenditureService.get(params),
+    enabled: options?.enabled ?? true, // Mặc định là true nếu không truyền
   });
 };
+
 export const useIncomeExpenditure = () => {
    const client = useQueryClient();
   const invalidateQuery = (queryKeys: IncomeExpenditureKey[]) =>

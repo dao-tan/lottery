@@ -40,7 +40,7 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
@@ -53,14 +53,25 @@ import Refresh from "../../components/ui/error/error";
 import CalendarPicker from "../../components/system/calendar/calendar";
 import { getDefaultDates } from "../../common/time/time";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
+import { useAgency } from "../../hooks/domain/agency/use-agency";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 
 const TicketRewardOrderAgencyScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
-    const handleClose = () => setShowActionsheet(false);
+    const handleClose = () => {
+        setShowActionsheet(false);
+        setShowActionsheetStatus(false);
+        setScannerOpen(false);
+        setIsDialogOpenUserNotExistAgency(false);
+    };
     const handleCloseStatus = () => setShowActionsheetStatus(false);
     const { useGetAllTicketRewardOrderQuery } = useTicketRewardOrder();
+    const { useGetCurrentUserAgencyQuery } = useAgency();
+    const { data: userCurrentAgency, isLoading: isUserCurrentAgencyLoading, isError: isUserCurrentAgencyError, refetch: getUserAgencyCurrent, isSuccess: isGetUserAgencySuccess, error: userAgencyError } = useGetCurrentUserAgencyQuery();
+    const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
+
     const [localParams, setLocalParams] = useState<RewardOrderParams>({
         textSearch: null,
         startDate: startOfMonth,
@@ -81,23 +92,7 @@ const TicketRewardOrderAgencyScreen = () => {
         params,
     );
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
-    const {
-        control,
-        formState: { errors },
-        handleSubmit,
-        reset,
-    } = useForm<userSchemaDetails>({
-        resolver: zodResolver(userSchema),
-    });
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
-
     const navigate = () => {
         navigation.navigate(Paths.CreateTicketRewardOrderAgencyScreen, { action: Actions.New });
     };
@@ -139,6 +134,12 @@ const TicketRewardOrderAgencyScreen = () => {
             }));
         }} onClose={() => setScannerOpen(false)} />)
     }
+    useEffect(() => {
+        if (isUserCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
+            setIsDialogOpenUserNotExistAgency(true);
+        }
+    }, [isUserCurrentAgencyError]);
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -153,9 +154,9 @@ const TicketRewardOrderAgencyScreen = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input className="text-center md:hidden border-border-100 flex-1">
+                    <Input size="xl" className="text-center md:hidden border-border-100 flex-1">
                         <InputField
-                            placeholder="Search"
+                            placeholder={t("lottery.searchDescription")}
                             defaultValue={params.textSearch ?? ''}
                             onChangeText={(e) => {
                                 handleSearch(e)
@@ -169,8 +170,9 @@ const TicketRewardOrderAgencyScreen = () => {
                     </Input>
                 </HStack>
 
+
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
-                    <ScrollView className="px-4" refreshControl={
+                    !isUserCurrentAgencyError && <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5">
@@ -196,7 +198,7 @@ const TicketRewardOrderAgencyScreen = () => {
                                                 <Box
                                                     // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >
@@ -220,14 +222,14 @@ const TicketRewardOrderAgencyScreen = () => {
                 )
                 }
             </VStack>
-            <Fab
+            {!isUserCurrentAgencyError && <Fab
                 size="lg"
                 className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab>
+            </Fab>}
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
@@ -379,7 +381,14 @@ const TicketRewardOrderAgencyScreen = () => {
                     </ActionsheetItem>
                 </ActionsheetContent>
             </Actionsheet>}
-
+            <CustomAlertDialog
+                isOpen={isDialogOpenUserNotExistAgency}
+                onClose={handleClose}
+                title={t('lottery.userIsNotInTheAgent')}
+                description={t('lottery.uerCurrentlyLoggedInIsNotInTheAgent')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
         </View>
 
     );

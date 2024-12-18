@@ -21,6 +21,8 @@ export interface TicketRewardedOrderRes {
     isUsed: boolean | null;
     requestId: string | null;
     totalAmount?: number;
+    paymentOrderId?: string | null;
+    bankTransferRequestOrderId?:string | null;
     ticketRewardedOrderDetails: TicketRewardedOrderDetailRes[];
 }
 

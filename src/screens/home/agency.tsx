@@ -14,8 +14,10 @@ import {
 import {
     ClipboardCheck,
     ClipboardList,
+    ItalicIcon,
     LucideIcon,
     ReceiptText,
+    SquareArrowDownLeft,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -30,18 +32,18 @@ const AgencyScreen = () => {
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
-        {
-            icon: ClipboardCheck,
-            label: "Thông tin\nđại lý",
-            path: ""
-        },
+        // {
+        //     icon: ClipboardList,
+        //     label: "Thông tin\nđại lý",
+        //     path: ""
+        // },
         {
             icon: ClipboardCheck,
             label: "Bảng kê\nvé trúng",
             path: Paths.TicketRewardOrderAgencyScreen
         },
         {
-            icon: ClipboardCheck,
+            icon: SquareArrowDownLeft,
             label: t('Bảng kê\nvé ế'),
             path: Paths.TicketReturnOrderAgencyScreen
         },
@@ -82,7 +84,6 @@ const AgencyScreen = () => {
 
     );
 };
-
 const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: string; path: keyof RootStackParamList }[] }) => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigate = (path: keyof RootStackParamList) => {
@@ -92,7 +93,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
 
     return (
         <Box className="rounded-xl border border-border-300 p-5 bg-gray-50">
-            <HStack className="flex-wrap gap-5 justify-evenly">
+            <HStack className="flex-wrap gap-5 justify-start">
                 {options.map((e, index) => (
                     <Pressable key={index} onPress={() => navigate(e.path)}>
                         <VStack className="items-center max-w-[100px] gap-2">

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TextInput, View, Text } from 'react-native';
 import { formatCurrency } from '../../../common/util/currency-format';
+import { Input } from '../../ui';
 
 // Define the props for the CurrencyInput component
 interface CurrencyInputProps {
@@ -8,10 +9,10 @@ interface CurrencyInputProps {
     onChange: (value: number) => void; // callback to handle changes
     placeholder?: string;      // optional placeholder
     className?: string;
-
+    isDisabled?: boolean
 }
 
-const CurrencyInput: React.FC<CurrencyInputProps> = ({ className, value, onChange, placeholder = "" }) => {
+const CurrencyInput: React.FC<CurrencyInputProps> = ({ className, value, onChange, placeholder = "", isDisabled }) => {
     const [inputValue, setInputValue] = useState<string>(formatCurrency(value));
     const handleChange = (text: string) => {
         const rawValue = text.replace(/[^0-9]/g, ''); // Remove non-numeric characters
@@ -22,6 +23,7 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({ className, value, onChang
 
     return (
         <TextInput
+            editable={isDisabled}
             className={className}
             value={inputValue}
             onChangeText={handleChange}

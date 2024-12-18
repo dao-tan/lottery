@@ -2,10 +2,8 @@
 import { Response } from "../../response.types";
 import { Axios, AxiosError } from "axios";
 export const UploadService = {
-    async upLoadFile(file: File) {
+    async upLoadFile(file: any) {
     const formData = new FormData();
-    console.log('aaaaaaaa', file);
-    file
         formData.append('file', file);
        return (await apiClient.post<Response<string>>(`/api/storage/upload`, formData,{
         headers: {

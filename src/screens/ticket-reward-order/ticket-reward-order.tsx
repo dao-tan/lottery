@@ -90,15 +90,6 @@ const TicketRewardOrderScreen = () => {
             .max(100, "Country must be less than 100 characters"),
     });
 
-    const {
-        control,
-        formState: { errors },
-        handleSubmit,
-        reset,
-    } = useForm<userSchemaDetails>({
-        resolver: zodResolver(userSchema),
-    });
-
     const navigate = () => {
         navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.New });
     };
@@ -149,7 +140,7 @@ const TicketRewardOrderScreen = () => {
                 space="xl">
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
-                        <Pressable onPress={() => setScannerOpen(true)
+                        <Pressable onPress={() => setShowActionsheet(true)
                         }>
                             <Icon as={FilterIcon} className="text-blue-500" size='xl' />
                         </Pressable>
@@ -158,8 +149,8 @@ const TicketRewardOrderScreen = () => {
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input className="text-center md:hidden border-border-100 flex-1">
-                        <InputField
-                            placeholder="Search"
+                        <InputField size="xl"
+                            placeholder={t("lottery.searchDescription")}
                             defaultValue={params.textSearch ?? ''}
                             onChangeText={(e) => {
                                 handleSearch(e)
@@ -200,7 +191,7 @@ const TicketRewardOrderScreen = () => {
                                                 <Box
                                                     // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >

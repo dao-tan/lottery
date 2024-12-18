@@ -15,11 +15,27 @@ const useGetAllAgencyQuery = (params?: { textSearch?: string, isUsed?: boolean }
     queryFn: () => AgencyService.getAll(params),
   });
 };
+// const useGetCurrentUserAgencyQuery = () => {
+//   return useQuery({
+//     queryKey: [AgencyKey.getCurrentUserAgency],
+//     queryFn: () => AgencyService.getCurrentUserAgency(),
+//   });
+// };
 const useGetCurrentUserAgencyQuery = () => {
   return useQuery({
     queryKey: [AgencyKey.getCurrentUserAgency],
-    queryFn: () => AgencyService.getCurrentUserAgency(),
-   // staleTime: 1000 * 60 * 10,
+    queryFn: async () => {
+      try {
+        const response = await AgencyService.getCurrentUserAgency();
+        return response;
+      } catch (error: any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw new Error(errorMessage);
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
   });
 };
 

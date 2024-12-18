@@ -15,7 +15,7 @@ import {
 } from "../../components/ui";
 import { removeItem } from "../../common/local_storage";
 import { Paths } from "../../navigation/paths";
-import { useNavigation } from "@react-navigation/native";
+import { CommonActions, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import React from "react";
@@ -33,7 +33,13 @@ const LogoutAlertDialog = ({
   const handleLogout = () => {
     removeItem('tokenUser');
     setOpenLogoutAlertDialog(false);
-    navigation.navigate(Paths.SignIn);
+    // navigation.navigate(Paths.SignIn);
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: Paths.SignIn }],
+      })
+    );
   };
   return (
     <AlertDialog isOpen={openLogoutAlertDialog} onClose={handleClose}>

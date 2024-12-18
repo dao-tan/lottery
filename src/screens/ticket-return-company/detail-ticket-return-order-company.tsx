@@ -37,7 +37,7 @@ import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
 import { AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
-import { CompanyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-company/types";
+import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-company/types";
 import { useTicketReturnOrderCompany } from "../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company";
 import * as SunmiPrinterLibrary from './../../../src/index'
 
@@ -131,22 +131,27 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             });
         }
     }, [toast])
-    const onPressPrintTable = useCallback(async () => {
+    const onPressPrintTable = useCallback(async (res: CompanyTicketReturnOrderRes) => {
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
-            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.lineWrap(1);
+
+            SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printText('Bảng kê trả lại')
             SunmiPrinterLibrary.lineWrap(1)
-            const {
-                serialNumber,
-                printerVersion,
-                serviceVersion,
-                printerModal,
-                paperWidth,
-                pixelWidth,
-            } = await SunmiPrinterLibrary.getPrinterInfo()
+            SunmiPrinterLibrary.setTextStyle('bold', false);
+
+            // const {
+            //     serialNumber,
+            //     printerVersion,
+            //     serviceVersion,
+            //     printerModal,
+            //     paperWidth,
+            //     pixelWidth,
+            // } = await SunmiPrinterLibrary.getPrinterInfo()
 
             const widths = [30, 25]
             SunmiPrinterLibrary.printColumnsString(
@@ -192,8 +197,6 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
 
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.ticketReturnOrderId ?? '', 8, 'middle')
-            SunmiPrinterLibrary.lineWrap(1)
-            //  SunmiPrinterLibrary.printHR('star')
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
             setIsLoadingPrint(false);
@@ -246,13 +249,16 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                                     >
                                                         {t('lottery.general')}
                                                     </Text>
-                                                    <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable()}>
-                                                        {isLoadingPrint ? (
-                                                            <ActivityIndicator className="items-center" size="small" />
-                                                        ) : (
-                                                            <Icon as={PrinterIcon} size="xl" />
-                                                        )}
-                                                    </Pressable>
+                                                    {
+                                                        res ?
+                                                            <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable(res!)}>
+                                                                {isLoadingPrint ? (
+                                                                    <ActivityIndicator className="items-center" size="small" />
+                                                                ) : (
+                                                                    <Icon as={PrinterIcon} size="xl" />
+                                                                )}
+                                                            </Pressable> : null
+                                                    }
                                                 </HStack>
                                                 <Divider />
                                                 {/* {
@@ -343,12 +349,14 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                                         <HStack space="md" reversed={false} >
                                                             <Box
                                                                 className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_NEW'
-                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_DONE' ? "bg-green-600"
                                                                         : ""
                                                                     }`}
                                                             >
                                                                 <Text className='text-typography-0'>
-                                                                    {t(res?.status ?? '_')}
+                                                                    {
+                                                                        res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_NEW' ? t('lottery.new') : res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_APPROVED' ? t('lottery.new') : res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_DONE' ? t('lottery.done') : ''
+                                                                    }
                                                                 </Text>
                                                             </Box>
                                                         </HStack>

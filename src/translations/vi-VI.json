@@ -4,10 +4,7 @@
       "full": "Boilerplate React Native",
       "initials": "RNB"
     },
-    "common_error": "Quelque chose s'est mal passé.",
     "lottery": {
-      "hello_user": "Salut, je m'appelle {{name}}",
-      "title": "Bienvenue sur Le $t(common_appName.full)",
       "description": "Mô tả",
       "login": "Đăng nhập",
       "loginToUse": "Đăng nhập để sử dụng ứng dụng",
@@ -105,7 +102,7 @@
       "ticketReturnOrder": "Bảng kê vé ế",
       "ticketPeriod": "Kỳ vé",
       "rewardDate": "Ngày mở thưởng",
-      "qtyByAgency": "Số lượng (người trả ghi)",
+      "qtyByAgency": "Số lượng",
       "intoMoney": "Thành tiền",
       "payer": "Người trả",
       "ticketReturnOrderDetail": "Chi tiết bảng kê vé ế",
@@ -141,17 +138,19 @@
       "inDebt": "Còn lại (nợ)",
       "plusExpenses": "Cộng chi (II):",
       "payable": "b) Phải chi = (I-II<0):",
-      "makeTransferRequest": "Lập đề nghị chuyển khoản",
+      "makeTransferRequest": "Lập đề nghị\nchuyển khoản",
       "revenues": "Các khoản thu",
       "expenses": "Các khoản chi",
       "bonusPayment": "Chi trả thưởng",
       "done2": "Xong",
-      "paymentOrderDetail": "Chi tiết phiếu thanh toán"
-    },
-    "error_boundary": {
-      "title": "Oups ! Quelque chose s'est mal passé.",
-      "description": "Nous sommes désolés pour le désagrément. Veuillez réessayer plus tard.",
-      "cta": "Recharger l'écran"
+      "paymentOrderDetail": "Chi tiết phiếu thanh toán",
+      "userIsNotInTheAgent": "Người dùng không có trong đại lí",
+      "uerCurrentlyLoggedInIsNotInTheAgent": "Người dùng đang đăng nhập không có trong đại lí",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "searchDescription": "Tìm theo mã hoặc theo mô tả",
+      "findByNumberOfVotes": "Tìm theo số phiếu, mã bảng kê",
+      "findByTicketDeliveryCode": "Tìm theo số phiếu"
     },
     "com": {
       "returnProcess": "Trả duyệt",

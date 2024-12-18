@@ -101,22 +101,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         agencyMember: null,
         bankTransferRequestOrders: []
     });
-    let [updateReq, setUpdateReq] = useState<PaymentOrderUpdateReq>({
-        paymentOrderId: '',
-        paymentOrderDate: new Date().toISOString(),
-        ticketRewardedOrderId: null,
-        statusId: 'PAYMENT_ORDER_STATUS_NEW',
-        customerTypeId: 'AGENCY',
-        businessAgencyId: null,
-        businessAgencyMemberId: null,
-        customerName: null,
-        citizenIdNumber: null,
-        customerAddress: null,
-        description: null,
-        isUsed: null,
-        requestId: null,
-        paymentOrderDetails: [],
-    });
+
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [customerType, setCustomerType] = useState('AGENCY');
@@ -147,11 +132,19 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         'BANK_TRANSFER_REQUEST_ODER'
     ];
     const { useIncomeByTypeQuery, useExpenditureByTypeQuery, } = useIncomeExpenditure();
-    const { data: incomeRes, isLoading: isIncomeLoading, isSuccess: isIncomeSuccess } = useIncomeByTypeQuery({ textSearch: '', typeId: 'INCOME' });
-    const { data: expenditureRes, isLoading: isExpenditureLoading, isSuccess: isExpenditureSuccess } = useExpenditureByTypeQuery({ textSearch: '', typeId: 'EXPENDITURE' });
+    const shouldFetchData = action === Actions.New;
+    const { data: incomeRes, isLoading: isIncomeLoading, isSuccess: isIncomeSuccess } =
+        useIncomeByTypeQuery(
+            { textSearch: '', typeId: 'INCOME' },
+            { enabled: shouldFetchData } // Chỉ thực thi khi `shouldFetchData` là `true`
+        );
+    const { data: expenditureRes, isLoading: isExpenditureLoading, isSuccess: isExpenditureSuccess } =
+        useExpenditureByTypeQuery(
+            { textSearch: '', typeId: 'EXPENDITURE' },
+            { enabled: shouldFetchData }
+        );
     const { useGetAllAgencyQuery } = useAgency();
     const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError } = useGetAllAgencyQuery({ isUsed: true });
-    const { useTicketTypeByIdQuery } = useTicketType();
     const [expenditures, setExpenditures] = useState<PaymentOrderDetailRes[]>([
         {
             paymentOrderDetailId: '',
@@ -251,7 +244,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
     const { useGetAllTicketRewardOrderQuery } = useTicketRewardOrder();
     const { data: ticketRewardOrders, error, isLoading: isTicketRewardOrderLoading, isError, refetch } = useGetAllTicketRewardOrderQuery({ isUsed: true, statusId: 'TICKET_REWARD_ORDER_STATUS_APPROVED' });
-    const [showSelected, setShowSelected] = useState(false);
     const onSubmit = async () => {
         if (!createReq.customerTypeId || !createReq.paymentOrderDate) {
             alert(t('lottery.pleaseEnterFullRequired'));
@@ -266,22 +258,28 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 setIsLoading(false);
                 setIsDialogOpen(true);
             } catch (error) {
-                if (error == "message.ticketRewardedOrderIdAlreadyInSystem") {
+                if (error == "message.paymentOrderIdExisted") {
                     console.log(error);
                     setIsDialogOpenError(true);
-                    setIsLoading(false);
+
                 }
+                setIsLoading(false);
             }
         }
-        if (action == Actions.Edit && updateReq.paymentOrderId != null) {
+        if (action == Actions.Edit && createReq.paymentOrderId != null) {
             try {
                 // var res = mapPaymentOrderDetailResToUpdateReq([...incomes, ...expenditures]);
-                console.log('daaaaa', incomes);
+                createReq.paymentOrderDetails = [...incomes, ...expenditures]
+                console.log('daaaaa', createReq.paymentOrderDetails);
 
-                updateReq.paymentOrderDetails = [...incomes, ...expenditures];
-                console.log([...incomes, ...expenditures]);
+                //     .map((detail) => ({
+                //     ...detail,
+                //     paymentOrderId: updateReq.paymentOrderId || createReq.paymentOrderId,
+                //     paymentOrderDetailId: detail.paymentOrderDetailId,
+                // }));
 
-                await update({ id: updateReq.paymentOrderId, req: updateReq });
+
+                await update({ id: createReq.paymentOrderId, req: createReq });
                 setIsLoading(false);
                 setIsDialogOpen(true);
             } catch (error) {
@@ -309,7 +307,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         navigation.goBack();
     }
     useEffect(() => {
-        if (isIncomeSuccess && incomeRes) {
+        if (isIncomeSuccess && incomeRes && action == Actions.New) {
             const newItems = incomeRes.map(item => ({
                 paymentOrderDetailId: '',
                 paymentOrderId: '',
@@ -331,7 +329,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }
     }, [isIncomeSuccess, incomeRes]);
     useEffect(() => {
-        if (isExpenditureSuccess && expenditureRes) {
+        if (isExpenditureSuccess && expenditureRes && action == Actions.New) {
             const newItems = expenditureRes.map(item => ({
                 paymentOrderDetailId: '',
                 paymentOrderId: '',
@@ -353,6 +351,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
     useEffect(() => {
         if (res && isDetailSuccess) {
+            setCreateReq(res);
             reset({
                 paymentOrderId: res?.paymentOrderId || '',
                 paymentOrderDate: res?.paymentOrderDate || new Date().toISOString(),
@@ -364,17 +363,8 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 authorizedOfficer: res.businessAgencyMemberName || ''
 
             });
-            updateReq.paymentOrderId = res.paymentOrderId;
-            updateReq.paymentOrderDate = res.paymentOrderDate;
-            updateReq.ticketRewardedOrderId = res.ticketRewardedOrderId;
-            updateReq.statusId = res.statusId;
-            updateReq.customerTypeId = res.customerTypeId;
-            updateReq.businessAgencyMemberId = res.businessAgencyMemberId;
-            updateReq.customerName = res.customerName;
-            updateReq.citizenIdNumber = res.citizenIdNumber;
-            updateReq.description = res.description;
-            updateReq.isUsed = res.isUsed;
-            updateReq.requestId = res.requestId;
+            createReq.businessAgencyId = res.businessAgencyId;
+            setCustomerType(res.customerTypeId);
             // Compute incomes
             const computedIncomes = res.paymentOrderDetails
                 .filter(
@@ -391,7 +381,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     (a, b) =>
                         sortOrderIncome.indexOf(a.totalIncomeExpenditureId ?? '') - sortOrderIncome.indexOf(b.totalIncomeExpenditureId ?? "")
                 );
-            console.log('haha', computedIncomes);
+            //  console.log('haha', computedIncomes);
 
             setIncomes(computedIncomes);
             // Compute expenditures
@@ -411,7 +401,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                         sortOrderExpenditures.indexOf(a.totalIncomeExpenditureId ?? '') - sortOrderExpenditures.indexOf(b.totalIncomeExpenditureId ?? '')
                 );
             setExpenditures(computedExpenditures);
-            console.log('hihi', computedExpenditures);
+            // console.log('hihi', computedExpenditures);
         }
     }, [isDetailSuccess]);
     useEffect(() => {
@@ -637,18 +627,21 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     createReq.paymentOrderId = value
                                                 }}
                                             />
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="paymentOrderDate"
-                                                control={control}
-                                                label="lottery.dateFounded"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={isLoading}
-                                                validationSchema={customerCreateSchema}
-                                                isRequired={true}
-                                                handleInPutPress={() => showCalendar()}
-                                                type="datepicker" />
+                                            <Pressable onPress={showCalendar}>
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="paymentOrderDate"
+                                                    control={control}
+                                                    label="lottery.dateFounded"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={true}
+                                                    validationSchema={customerCreateSchema}
+                                                    isRequired={true}
+                                                    handleInPutPress={() => showCalendar()}
+                                                    type="datepicker" />
+                                            </Pressable>
+
                                             <CmFormInput
                                                 className="w-full ios:pb-20 android:pb-10"
                                                 name="ticketRewardOrder"
@@ -682,12 +675,15 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     if (value == 'CUSTOMER') {
                                                         setValue('businessAgencyId', '');
                                                         setValue('businessAgencyMemberId', '');
+                                                        setValue('authorizedOfficer', '');
                                                         createReq.businessAgencyId = null;
                                                         createReq.businessAgencyId = null;
+                                                        setValue('address', '');
                                                     } else {
                                                         createReq.customerAddress = null;
                                                         createReq.customerName = null;
                                                         createReq.citizenIdNumber = null;
+                                                        setValue('address', '');
 
                                                     }
 
@@ -824,7 +820,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 variant="solid"
                                                 onPress={() => setShowActionSheet(true)}
                                             >
-                                                <ButtonText>{t('lottery.choosePrize')}</ButtonText>
+                                                <ButtonText>{t('lottery.detail')}</ButtonText>
                                             </Button>
                                         </HStack>
                                         <Divider />
@@ -918,7 +914,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 variant="solid"
                                                 onPress={() => setShowActionSheetExpense(true)}
                                             >
-                                                <ButtonText>{t('lottery.choosePrize')}</ButtonText>
+                                                <ButtonText>{t('lottery.detail')}</ButtonText>
                                             </Button>
                                         </HStack>
                                         <Divider />
@@ -1032,21 +1028,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                 </Pressable>
                                 <Text className="text-slate-900 bold" size="xl">{t('lottery.incomeExpenditure')}</Text>
                             </HStack>
-                            <HStack className="items-center">
-                                <Checkbox
-                                    size="md"
-                                    isInvalid={false}
-                                    isDisabled={false}
-                                    isChecked={showSelected}
-                                    onChange={(value) => setShowSelected(value)}
-                                    value=""
-                                >
-                                    <CheckboxIndicator>
-                                        <CheckboxIcon as={CheckIcon} />
-                                    </CheckboxIndicator>
-                                    <CheckboxLabel>{t('lottery.showSelected')}</CheckboxLabel>
-                                </Checkbox>
-                            </HStack>
+
                         </HStack>
                     </Box>
                     <ScrollView className="w-full" scrollEnabled={true}>
@@ -1104,21 +1086,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                 </Pressable>
                                 <Text className="text-slate-900 bold" size="xl">{t('lottery.incomeExpenditure')}</Text>
                             </HStack>
-                            <HStack className="items-center">
-                                <Checkbox
-                                    size="md"
-                                    isInvalid={false}
-                                    isDisabled={false}
-                                    isChecked={showSelected}
-                                    onChange={(value) => setShowSelected(value)}
-                                    value=""
-                                >
-                                    <CheckboxIndicator>
-                                        <CheckboxIcon as={CheckIcon} />
-                                    </CheckboxIndicator>
-                                    <CheckboxLabel>{t('lottery.showSelected')}</CheckboxLabel>
-                                </Checkbox>
-                            </HStack>
+
                         </HStack>
                     </Box>
                     <ScrollView className="w-full" scrollEnabled={true}>

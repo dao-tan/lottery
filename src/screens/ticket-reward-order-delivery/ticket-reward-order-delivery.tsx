@@ -147,15 +147,30 @@ const TicketRewardOrderDeliverScreen = () => {
                     } />
 
                 </Box>
-                <HStack space="md" className="items-center w-full px-4">
-                    <Input
+                {/* <HStack space="md" className="items-center w-full px-4">
+                    <Input size="xl"
                         className="text-center md:hidden border-border-100"
                         style={{ flex: 3 }}
 
                     >
                         <InputField
-                            placeholder="Search"
+                            placeholder={t("lottery.findByTicketDeliveryCode")}
                             // value={textSearch || ''}
+                            onChangeText={(e) => handleSearch(e)}
+                        />
+                        <InputSlot className="pr-3">
+                            <InputIcon as={QrCodeIcon} />
+                        </InputSlot>
+                    </Input>
+                </HStack> */}
+                <HStack space="md" className="items-center w-full px-4">
+                    <Input size="xl"
+                        className="text-center md:hidden border-border-100"
+                        style={{ flex: 3 }}
+
+                    >
+                        <InputField
+                            placeholder={t("lottery.findByTicketDeliveryCode")}
                             onChangeText={(e) => handleSearch(e)}
                         />
                         <InputSlot className="pr-3">
@@ -183,7 +198,7 @@ const TicketRewardOrderDeliverScreen = () => {
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? "bg-green-500"
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }
                                                             `}

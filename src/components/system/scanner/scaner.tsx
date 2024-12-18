@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 import { CameraView, useCameraPermissions, CameraType } from 'expo-camera'; // Assuming you're using expo-camera
 import { t } from 'i18next';
-import { Center, CloseIcon, View, Text, Button, Box, Icon, HStack } from '../../ui';
+import { Center, CloseIcon, View, Text, Button, Box, Icon, HStack, ButtonText } from '../../ui';
 
 interface ScannerProps {
     isOpen: boolean;
@@ -23,9 +23,17 @@ const CmScannerQrCode: React.FC<ScannerProps> = ({ onClose, isOpen, onInputChang
     if (!permission.granted) {
         return (
             <View style={styles.container}>
-                <Text style={styles.message}>We need your permission to show the camera</Text>
-                <Button onPress={requestPermission}  >
+                <Text style={styles.message}>Ứng dụng cần cấp quyền camera</Text>
+                {/* <Button onPress={requestPermission}  >
                     Permission
+                </Button> */}
+                <Button
+                    className="mx-3"
+                    size="md"
+                    variant="solid"
+                    onPress={requestPermission}
+                >
+                    <ButtonText>Yêu cầu</ButtonText>
                 </Button>
             </View>
         );

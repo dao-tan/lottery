@@ -24,7 +24,15 @@ import {
     useToast,
     Toast,
     ToastTitle,
-    Spinner
+    Spinner,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetVirtualizedList,
+    ActionsheetItem,
+    ActionsheetItemText
 } from "../../components/ui";
 
 import React, { useCallback, useEffect, useState } from "react";
@@ -38,7 +46,7 @@ import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
+import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
 import Refresh from "../../components/ui/error/error";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
@@ -46,18 +54,19 @@ import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 
 import * as SunmiPrinterLibrary from './../../../src/index'
+import { getItem } from "../../common/local_storage";
 
 const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const { useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
-    const { data: res, error, isLoading, isError, refetch } = useTicketRewardOrderByIdQuery(route.params.id);
+    const { data: res, error, isLoading, isError, refetch, isSuccess } = useTicketRewardOrderByIdQuery(route.params.id);
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTickerRewardOrderUpdateMutation } = useTicketRewardOrder();
     const { mutateAsync } = useTickerRewardOrderUpdateMutation();
     const navigateToEdit = (id: string) => {
         if (res?.customerTypeId == "AGENCY") {
-            navigation.navigate(Paths.CreateTicketRewardOrderAgencyScreen, { action: Actions.Edit, id: id });
+            navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
 
         } else {
             navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
@@ -68,7 +77,6 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const [refreshing, setRefreshing] = React.useState(false);
     const [isDelete, setIsDelete] = React.useState(false);
     const [isRecall, setIsRecall] = React.useState(false);
-
     const handleUpdate = async (requestId?: string) => {
         const prizeStructureUpdateReq = res as TicketRewardedOrderReq;
         prizeStructureUpdateReq.requestId = requestId;
@@ -121,17 +129,21 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             await refetch();
         }, 2000);
     }, []);
+    const navigateToPaymentOrder = async (id: string) => {
+        navigation.navigate(Paths.DetailPaymentOrderScreen, { id });
+    }
+
     const handleBarcode = useCallback(async (id: string) => {
         console.log(id);
 
         try {
             // Call the prepare function
-            onPressPrepare();
+            await onPressPrepare();
 
             // Print Barcode with the ID
             // await SunmiPrinterLibrary.printText(`ID: ${id}`);
             SunmiPrinterLibrary.printLabelLocate();
-            await SunmiPrinterLibrary.lineWrap(1);
+            SunmiPrinterLibrary.lineWrap(1);
             // await SunmiPrinterLibrary.printBarcode(
             //     '{C' + id, // Example barcode data
             //     'CODE128',
@@ -139,7 +151,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             //     2,   // Barcode width
             //     'textUnderBarcode' // Text under the barcode
             // );
-            await SunmiPrinterLibrary.printQRCode(id, 8, 'middle')
+            SunmiPrinterLibrary.printQRCode(id, 8, 'middle')
             SunmiPrinterLibrary.cutPaper()
             // await SunmiPrinterLibrary.lineWrap(1);
             SunmiPrinterLibrary.printLabelOutput();
@@ -157,26 +169,31 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             });
         }
     }, [toast]);
-    const handleTotalQuantity = () => {
-        return res?.ticketRewardedOrderDetails.reduce((sum, item) => sum + (item.ticketQuantity || 0), 0);
+    const handleTotalQuantity = (ticketRewardedOrderDetails: TicketRewardedOrderDetailRes[]) => {
+        return ticketRewardedOrderDetails.reduce((sum, item) => sum + (item.ticketQuantity || 0), 0);
     };
-    const onPressPrintTable = useCallback(async () => {
+    const onPressPrintTable = useCallback(async (res: TicketRewardedOrderRes) => {
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            //  SunmiPrinterLibrary.printHR('star')
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
-            SunmiPrinterLibrary.lineWrap(1)
-            SunmiPrinterLibrary.printText('Bảng kê vé trúng')
-            SunmiPrinterLibrary.lineWrap(1)
-            const {
-                serialNumber,
-                printerVersion,
-                serviceVersion,
-                printerModal,
-                paperWidth,
-                pixelWidth,
-            } = await SunmiPrinterLibrary.getPrinterInfo()
+            // Apply bold text style
+            await SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.lineWrap(1);
+
+            // Reset text style (if needed)
+            await SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printText('Bảng kê vé trúng'); // Regular text
+            SunmiPrinterLibrary.lineWrap(1);
+            await SunmiPrinterLibrary.setTextStyle('bold', false);
+            // const {
+            //     serialNumber,
+            //     printerVersion,
+            //     serviceVersion,
+            //     printerModal,
+            //     paperWidth,
+            //     pixelWidth,
+            // } = await SunmiPrinterLibrary.getPrinterInfo()
 
             const widths = [30, 25]
             SunmiPrinterLibrary.printColumnsString(
@@ -191,7 +208,6 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 ['left', 'left'],
 
             )
-
             SunmiPrinterLibrary.printColumnsString(
                 ['Khách hàng:', res?.businessAgencyName ?? '',],
                 widths,
@@ -204,13 +220,8 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 ['left', 'left'],
 
             )
-            // SunmiPrinterLibrary.printColumnsString(
-            //     ['Mệnh giá:', !res?.ticketTypePriceName ? '' : new Intl.NumberFormat('vi-VN').format(Number.parseInt(res.ticketTypePriceName))],
-            //     widths,
-            //     ['left', 'left']
-            // )
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity() ?? 0)],
+                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
                 widths,
                 ['left', 'left']
             )
@@ -221,8 +232,6 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             )
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.ticketRewardedOrderId ?? '', 8, 'middle')
-            SunmiPrinterLibrary.lineWrap(1)
-            //  SunmiPrinterLibrary.printHR('star')
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
             setIsLoadingPrint(false);
@@ -315,7 +324,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                                     <VStack className="h-full">
                                         <ScrollView className="flex-1" refreshControl={
-                                            <RefreshControl refreshing={refreshing} onRefresh={onPressPrepare} />
+                                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                         }>
                                             <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
                                                 <HStack className="justify-between">
@@ -323,13 +332,18 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     >
                                                         {t('lottery.general')}
                                                     </Text>
-                                                    <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable()}>
-                                                        {isLoadingPrint ? (
-                                                            <ActivityIndicator className="items-center" size="small" />
-                                                        ) : (
-                                                            <Icon as={PrinterIcon} size="xl" />
-                                                        )}
-                                                    </Pressable>
+                                                    {
+                                                        res ? <Pressable disabled={isLoadingPrint}
+                                                            //   onPress={() => onPressPrintTable(res)}
+                                                            onPress={() => onPressPrintTable(res)}
+                                                        >
+                                                            {isLoadingPrint ? (
+                                                                <ActivityIndicator className="items-center" size="small" />
+                                                            ) : (
+                                                                <Icon as={PrinterIcon} size="xl" />
+                                                            )}
+                                                        </Pressable> : null
+                                                    }
                                                 </HStack>
                                                 <Divider />
                                                 {
@@ -399,9 +413,8 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         </Text>
                                                         <HStack space="md" reversed={false} >
                                                             <Box
-                                                                // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                                 className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
                                                                         : ""
                                                                     }`}
                                                             >
@@ -438,6 +451,32 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         {
                                                             res?.customerTypeId == "AGENCY" ?
                                                                 res?.businessAgencyMemberName ?? '_' : res?.citizenIdNumber}
+                                                    </Text>
+                                                </VStack>
+                                                <VStack className="gap-3">
+                                                    <Text
+                                                        className="font-medium text-slate-500"
+                                                    >
+                                                        {t('lottery.paymentOrder')}
+                                                    </Text>
+                                                    {res?.paymentOrderId ? <Text onPress={() => navigateToPaymentOrder(res?.paymentOrderId ?? '')}
+                                                        numberOfLines={1}
+                                                        ellipsizeMode="tail" className="text-blue-600" underline={true}
+                                                    >
+                                                        {res?.paymentOrderId ?? '_'}
+                                                    </Text> : ''}
+                                                </VStack>
+                                                <VStack className="gap-3">
+                                                    <Text
+                                                        className="font-medium text-slate-500"
+                                                    >
+                                                        {t('lottery.transferRequest')}
+                                                    </Text>
+                                                    <Text
+                                                        numberOfLines={1}
+                                                        ellipsizeMode="tail" className="text-blue-600" underline={true}
+                                                    >
+                                                        {res?.bankTransferRequestOrderId ?? '_'}
                                                     </Text>
                                                 </VStack>
                                                 <VStack className="gap-3">
@@ -491,14 +530,14 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
                                                                 )
                                                                 : (
-                                                                    <Pressable onPress={() => setIsRecall(true)}>
+                                                                    res.statusId != "TICKET_REWARD_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
                                                                         <VStack className="gap-2 items-center">
                                                                             <Icon as={SendIcon} className="text-gray-600" size='xl' />
                                                                             <Text>
                                                                                 {t('lottery.recallRequest')}
                                                                             </Text>
                                                                         </VStack>
-                                                                    </Pressable>
+                                                                    </Pressable> : null
 
                                                                 )
                                                         }

@@ -76,7 +76,7 @@ const CustomerListScreen = () => {
                         className="text-center md:hidden border-border-100"
                         style={{ flex: 3 }}
                     >
-                        <InputField placeholder="Search" />
+                        <InputField />
                         <InputSlot className="pr-3">
                             <InputIcon as={SearchIcon} />
                         </InputSlot>

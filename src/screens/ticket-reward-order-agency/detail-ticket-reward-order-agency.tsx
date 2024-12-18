@@ -29,7 +29,7 @@ import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
+import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
 import Refresh from "../../components/ui/error/error";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
@@ -146,26 +146,31 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             });
         }
     }, [toast])
-    const handleTotalQuantity = () => {
-        return res?.ticketRewardedOrderDetails.reduce((sum, item) => sum + (item.ticketQuantity || 0), 0);
+    const handleTotalQuantity = (ticketRewardedOrderDetails: TicketRewardedOrderDetailRes[]) => {
+        return ticketRewardedOrderDetails.reduce((sum, item) => sum + (item.ticketQuantity || 0), 0);
     };
-    const onPressPrintTable = useCallback(async () => {
+    const onPressPrintTable = useCallback(async (res: TicketRewardedOrderRes) => {
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            //  SunmiPrinterLibrary.printHR('star')
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
-            SunmiPrinterLibrary.lineWrap(1)
-            SunmiPrinterLibrary.printText('Bảng kê vé trúng')
-            SunmiPrinterLibrary.lineWrap(1)
-            const {
-                serialNumber,
-                printerVersion,
-                serviceVersion,
-                printerModal,
-                paperWidth,
-                pixelWidth,
-            } = await SunmiPrinterLibrary.getPrinterInfo()
+            // Apply bold text style
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.lineWrap(1);
+
+            // Reset text style (if needed)
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printText('Bảng kê vé trúng'); // Regular text
+            SunmiPrinterLibrary.lineWrap(1);
+            SunmiPrinterLibrary.setTextStyle('bold', false);
+            // const {
+            //     serialNumber,
+            //     printerVersion,
+            //     serviceVersion,
+            //     printerModal,
+            //     paperWidth,
+            //     pixelWidth,
+            // } = await SunmiPrinterLibrary.getPrinterInfo()
 
             const widths = [30, 25]
             SunmiPrinterLibrary.printColumnsString(
@@ -180,7 +185,6 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 ['left', 'left'],
 
             )
-
             SunmiPrinterLibrary.printColumnsString(
                 ['Khách hàng:', res?.businessAgencyName ?? '',],
                 widths,
@@ -193,13 +197,8 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 ['left', 'left'],
 
             )
-            // SunmiPrinterLibrary.printColumnsString(
-            //     ['Mệnh giá:', !res?.ticketTypePriceName ? '' : new Intl.NumberFormat('vi-VN').format(Number.parseInt(res.ticketTypePriceName))],
-            //     widths,
-            //     ['left', 'left']
-            // )
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity() ?? 0)],
+                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
                 widths,
                 ['left', 'left']
             )
@@ -210,8 +209,6 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             )
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.ticketRewardedOrderId ?? '', 8, 'middle')
-            SunmiPrinterLibrary.lineWrap(1)
-            //  SunmiPrinterLibrary.printHR('star')
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
             setIsLoadingPrint(false);
@@ -264,13 +261,13 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                     >
                                                         {t('lottery.general')}
                                                     </Text>
-                                                    <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable()}>
+                                                    {res ? <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable(res!)}>
                                                         {isLoadingPrint ? (
                                                             <ActivityIndicator className="items-center" size="small" />
                                                         ) : (
                                                             <Icon as={PrinterIcon} size="xl" />
                                                         )}
-                                                    </Pressable>
+                                                    </Pressable> : null}
                                                 </HStack>
                                                 <Divider />
                                                 {/* {res?.customerTypeId == "CUSTOMER" ? res?.requestId != null ? <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
@@ -332,7 +329,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                             <Box
                                                                 // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                                 className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW' ? "bg-primary-500"
+                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
                                                                         : ""
                                                                     }`}
                                                             >

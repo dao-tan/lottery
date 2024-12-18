@@ -6,12 +6,8 @@ import {
     HStack,
     View,
     Divider,
-    Heading,
     Icon,
-    ArrowRightIcon,
     Pressable,
-    Button,
-    ButtonText,
     TrashIcon,
     ChevronRightIcon,
     Toast,
@@ -19,27 +15,22 @@ import {
     useToast
 } from "../../components/ui";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { RouteProp, useNavigation } from "@react-navigation/native";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
+import { Edit, PrinterIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
 import Refresh from "../../components/ui/error/error";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
-import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
-import { AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
-import { TicketRewardedOrderDeliveryItemDetailRes, TicketRewardedOrderDeliveryUpdateReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
+import { TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryItemDetailRes } from "../../hooks/domain/ticket-reward-order-delivery/types";
 import * as SunmiPrinterLibrary from './../../../src/index'
 
 
@@ -53,7 +44,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
         navigation.navigate(Paths.CreateTicketRewardOrderDeliverScreen, { action: Actions.Edit, id: id });
     };
     const [isLoading, setIsLoading] = useState(false);
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const toast = useToast()
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const [total, setTotal] = useState(0);
@@ -73,7 +64,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
         }
     }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -133,26 +124,30 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
             });
         }
     }, [toast])
-    const onPressPrintTable = useCallback(async () => {
+    const onPressPrintTable = useCallback(async (res: TicketRewardedOrderDeliveryDetailRes) => {
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước')
-            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.lineWrap(1);
+
+            SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printText('Phiếu bàn giao BKVT')
             SunmiPrinterLibrary.lineWrap(1)
-            const {
-                serialNumber,
-                printerVersion,
-                serviceVersion,
-                printerModal,
-                paperWidth,
-                pixelWidth,
-            } = await SunmiPrinterLibrary.getPrinterInfo()
+            SunmiPrinterLibrary.setTextStyle('bold', false);
+            // const {
+            //     serialNumber,
+            //     printerVersion,
+            //     serviceVersion,
+            //     printerModal,
+            //     paperWidth,
+            //     pixelWidth,
+            // } = await SunmiPrinterLibrary.getPrinterInfo()
 
             const widths = [30, 25]
             SunmiPrinterLibrary.printColumnsString(
-                ['Mã bảng kê:', res?.ticketRewardedWorkOrderId ?? '',],
+                ['Mã bảng kê:', res?.ticketRewardedOrderDeliveryId ?? '',],
                 widths,
                 ['left', 'left'],
 
@@ -175,7 +170,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
             )
 
             SunmiPrinterLibrary.lineWrap(1)
-            SunmiPrinterLibrary.printQRCode(res?.ticketRewardedWorkOrderId ?? '', 8, 'middle')
+            SunmiPrinterLibrary.printQRCode(res?.ticketRewardedOrderDeliveryId ?? '', 8, 'middle')
             SunmiPrinterLibrary.lineWrap(1)
             //  SunmiPrinterLibrary.printHR('star')
             SunmiPrinterLibrary.lineWrap(3)
@@ -230,13 +225,16 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                     >
                                                         {t('lottery.general')}
                                                     </Text>
-                                                    <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable()}>
-                                                        {isLoadingPrint ? (
-                                                            <ActivityIndicator className="items-center" size="small" />
-                                                        ) : (
-                                                            <Icon as={PrinterIcon} size="xl" />
-                                                        )}
-                                                    </Pressable>
+                                                    {
+                                                        res ?
+                                                            <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable(res!)}>
+                                                                {isLoadingPrint ? (
+                                                                    <ActivityIndicator className="items-center" size="small" />
+                                                                ) : (
+                                                                    <Icon as={PrinterIcon} size="xl" />
+                                                                )}
+                                                            </Pressable> : null
+                                                    }
                                                 </HStack>
                                                 <Divider />
                                                 {/* {res?.customerTypeId == "CUSTOMER" ? res?.requestId != null ? <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
@@ -296,7 +294,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                         <HStack space="md" reversed={false} >
                                                             <Box
                                                                 className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW'
-                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? "bg-green-500"
+                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? "bg-green-600"
                                                                         : ""
                                                                     }`}
                                                             >
@@ -468,10 +466,10 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                             //             </Text>
                             //             <Divider />
                             //             {res?.details.map((ticket, index) => (
-                            //                 <React.Fragment key={index}>
+                            //                 <Fragment key={index}>
                             //                     <WinningPrizeItem ticket={ticket} index={index} />
                             //                     <Divider />
-                            //                 </React.Fragment>
+                            //                 </Fragment>
                             //             ))}
                             //         </VStack>
                             //     </ScrollView>

@@ -50,6 +50,7 @@ import Refresh from "../../components/ui/error/error";
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryItemDetailRes, TicketRewardedOrderDeliveryUpdateReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
+import CurrencyInput from "../../components/system/curency-input/curency-input";
 
 const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -287,18 +288,20 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                                 createReq.ticketRewardedOrderDeliveryId = value.trim()
                                             }}
                                         />
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="ticketRewardedOrderDeliveryDate"
-                                            control={control}
-                                            label="lottery.ticketRewardOrderDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar()}
-                                            type="datepicker" />
+                                        <Pressable onPress={showCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="ticketRewardedOrderDeliveryDate"
+                                                control={control}
+                                                label="lottery.ticketRewardOrderDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={customerCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendar()}
+                                                type="datepicker" />
+                                        </Pressable>
                                         <HStack className="gap-5">
                                             <CmFormInput
                                                 isReadOnly={isLoading}
@@ -495,7 +498,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
 
                                                 }}>
                                                     <HStack className="flex-1">
-                                                        <VStack className="items-end gap-2 ml-auto">
+                                                        <VStack className="items-end gap-2 ">
                                                             <Text className="text-md font-medium text-typography-900">
                                                                 {/* {e.isRequestTransferred ? 'CK' : 'KO CK'} */}
                                                                 CK
@@ -653,7 +656,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                         setShowActionSheetQuantity(false)
                                     }}
                                 >
-                                    <Icon as={ChevronsRightIcon} className="text-slate-900" />
+                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
                                 </Pressable>
                                 <Text className="text-slate-900 bold" size="xl">{t('lottery.ticketNumberNeedsDetailedInformation')}</Text>
                             </HStack>
@@ -661,15 +664,15 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                         </HStack>
                     </Box>
                     <ScrollView className="w-full max-h-[90%] min-h-[90%]" scrollEnabled={true}>
-                        <VStack className="gap-5 py-5">
+                        <VStack className="gap-5 py-2">
                             <HStack className="justify-between items-center">
-                                <HStack className="flex-1 items-center gap-3">
+                                <HStack className="flex-1">
                                     <Text>
                                         {t('15 triệu')}
                                     </Text>
                                 </HStack>
-                                <HStack className="flex-1 items-center gap-3 ml-auto">
-                                    <Pressable
+                                <HStack className="flex-1 gap-3 ">
+                                    {/* <Pressable
                                         onPress={() => {
                                             setSelectedRewardOrder((prevState) =>
                                                 prevState.map((item) =>
@@ -684,8 +687,8 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                         }}
                                     >
                                         <Icon as={CircleMinus} className="text-typography-500 w-7 h-7" />
-                                    </Pressable>
-                                    <TextInput
+                                    </Pressable> */}
+                                    {/* <TextInput
                                         style={{
                                             width: 100,
                                             height: 35,
@@ -734,8 +737,39 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                             }
                                         }}
                                         keyboardType="numeric"
-                                    />
-                                    <Pressable
+                                    /> */}
+                                    <CurrencyInput className="w-full" value={
+                                        selectedRewardOrder.find(
+                                            (item) => item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                        )?.ticketDetail15
+                                    } onChange={(e) => {
+                                        if (!e) {
+                                            setSelectedRewardOrder((prevState) =>
+                                                prevState.map((item) =>
+                                                    item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                                        ? {
+                                                            ...item,
+                                                            ticketDetail15: 0,
+                                                        }
+                                                        : item
+                                                )
+                                            );
+                                            return;
+                                        }
+                                        if (!isNaN(e)) {
+                                            setSelectedRewardOrder((prevState) =>
+                                                prevState.map((item) =>
+                                                    item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                                        ? {
+                                                            ...item,
+                                                            ticketDetail15: e,
+                                                        }
+                                                        : item
+                                                )
+                                            );
+                                        }
+                                    }} />
+                                    {/* <Pressable
                                         onPress={() => {
                                             setSelectedRewardOrder((prevState) =>
                                                 prevState.map((item) =>
@@ -750,22 +784,17 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                         }}
                                     >
                                         <Icon as={CirclePlus} className="text-typography-500 w-7 h-7" />
-                                    </Pressable>
+                                    </Pressable> */}
                                 </HStack>
                             </HStack>
+
                             <HStack className="justify-between items-center">
                                 <HStack className="flex-1 items-center gap-3">
-                                    <Text>
-                                        {t('30 triệu')}
-                                    </Text>
+                                    <Text>{t('30 triệu')}</Text>
                                 </HStack>
-                                <HStack className="justify-between items-center">
-                                    <HStack className="flex-1 items-center gap-3">
-                                        <Text>{t('30 triệu')}</Text>
-                                    </HStack>
-                                    <HStack className="flex-1 items-center gap-3 ml-auto">
-                                        {/* Nút Giảm */}
-                                        <Pressable
+                                <HStack className="flex-1 items-center gap-3 ">
+                                    {/* Nút Giảm */}
+                                    {/* <Pressable
                                             onPress={() => {
                                                 setSelectedRewardOrder((prevState) =>
                                                     prevState.map((item) =>
@@ -780,69 +809,83 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                             }}
                                         >
                                             <Icon as={CircleMinus} className="text-typography-500 w-7 h-7" />
-                                        </Pressable>
+                                        </Pressable> */}
 
-                                        {/* Input */}
-                                        <TextInput
-                                            style={{
-                                                width: 100,
-                                                height: 35,
-                                                borderWidth: 1,
-                                                borderRadius: 4,
-                                                paddingLeft: 10,
-                                                paddingRight: 10,
-                                            }}
-                                            maxLength={8}
-                                            value={
-                                                selectedRewardOrder.find(
-                                                    (item) => item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
-                                                )?.ticketDetail30?.toString() ?? '0'
-                                            }
-                                            onChangeText={(text) => {
-                                                const value = parseInt(text, 10);
-                                                setSelectedRewardOrder((prevState) =>
-                                                    prevState.map((item) =>
-                                                        item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
-                                                            ? {
-                                                                ...item,
-                                                                ticketDetail30: isNaN(value) ? 0 : value,
-                                                            }
-                                                            : item
-                                                    )
-                                                );
-                                            }}
-                                            keyboardType="numeric"
-                                        />
-
-                                        {/* Nút Tăng */}
-                                        <Pressable
-                                            onPress={() => {
-                                                setSelectedRewardOrder((prevState) =>
-                                                    prevState.map((item) =>
-                                                        item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
-                                                            ? {
-                                                                ...item,
-                                                                ticketDetail30: Math.max((item.ticketDetail30 ?? 0) + 1, 0),
-                                                            }
-                                                            : item
-                                                    )
-                                                );
-                                            }}
-                                        >
-                                            <Icon as={CirclePlus} className="text-typography-500 w-7 h-7" />
-                                        </Pressable>
-                                    </HStack>
+                                    {/* Input */}
+                                    {/* <TextInput
+                                        style={{
+                                            width: 100,
+                                            height: 35,
+                                            borderWidth: 1,
+                                            borderRadius: 4,
+                                            paddingLeft: 10,
+                                            paddingRight: 10,
+                                        }}
+                                        maxLength={8}
+                                        value={
+                                            selectedRewardOrder.find(
+                                                (item) => item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                            )?.ticketDetail30?.toString() ?? '0'
+                                        }
+                                        onChangeText={(text) => {
+                                            const value = parseInt(text, 10);
+                                            setSelectedRewardOrder((prevState) =>
+                                                prevState.map((item) =>
+                                                    item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                                        ? {
+                                                            ...item,
+                                                            ticketDetail30: isNaN(value) ? 0 : value,
+                                                        }
+                                                        : item
+                                                )
+                                            );
+                                        }}
+                                        keyboardType="numeric"
+                                    /> */}
+                                    <CurrencyInput className="w-full" value={
+                                        selectedRewardOrder.find(
+                                            (item) => item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                        )?.ticketDetail30
+                                    } onChange={(e) => {
+                                        setSelectedRewardOrder((prevState) =>
+                                            prevState.map((item) =>
+                                                item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                                    ? {
+                                                        ...item,
+                                                        ticketDetail30: isNaN(e) ? 0 : e,
+                                                    }
+                                                    : item
+                                            )
+                                        );
+                                    }} />
+                                    {/* Nút Tăng */}
+                                    {/* <Pressable
+                                        onPress={() => {
+                                            setSelectedRewardOrder((prevState) =>
+                                                prevState.map((item) =>
+                                                    item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                                        ? {
+                                                            ...item,
+                                                            ticketDetail30: Math.max((item.ticketDetail30 ?? 0) + 1, 0),
+                                                        }
+                                                        : item
+                                                )
+                                            );
+                                        }}
+                                    >
+                                        <Icon as={CirclePlus} className="text-typography-500 w-7 h-7" />
+                                    </Pressable> */}
                                 </HStack>
-
                             </HStack>
+
                             <HStack className="justify-between items-center">
                                 <HStack className="flex-1 items-center gap-3">
                                     <Text>
                                         {t('50 triệu')}
                                     </Text>
                                 </HStack>
-                                <HStack className="flex-1 items-center gap-3 ml-auto">
-                                    <Pressable
+                                <HStack className="flex-1 items-center gap-3">
+                                    {/* <Pressable
                                         onPress={() => {
                                             setSelectedRewardOrder((prevState) =>
                                                 prevState.map((item) =>
@@ -857,8 +900,8 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                         }}
                                     >
                                         <Icon as={CircleMinus} className="text-typography-500 w-7 h-7" />
-                                    </Pressable>
-                                    <TextInput
+                                    </Pressable> */}
+                                    {/* <TextInput
                                         style={{
                                             width: 100,
                                             height: 35,
@@ -905,8 +948,24 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                             }
                                         }}
                                         keyboardType="numeric"
-                                    />
-                                    <Pressable
+                                    /> */}
+                                    <CurrencyInput className="w-full" value={
+                                        selectedRewardOrder.find(
+                                            (item) => item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                        )?.ticketDetail50
+                                    } onChange={(e) => {
+                                        setSelectedRewardOrder((prevState) =>
+                                            prevState.map((item) =>
+                                                item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                                    ? {
+                                                        ...item,
+                                                        ticketDetail50: e,
+                                                    }
+                                                    : item
+                                            )
+                                        );
+                                    }} />
+                                    {/* <Pressable
                                         onPress={() => {
                                             setSelectedRewardOrder((prevState) =>
                                                 prevState.map((item) =>
@@ -921,7 +980,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                         }}
                                     >
                                         <Icon as={CirclePlus} className="text-typography-500 w-7 h-7" />
-                                    </Pressable>
+                                    </Pressable> */}
                                 </HStack>
                             </HStack>
                             <HStack className="justify-between items-center">
@@ -930,8 +989,8 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                         {t('2 tỉ')}
                                     </Text>
                                 </HStack>
-                                <HStack className="flex-1 items-center gap-3 ml-auto">
-                                    <Pressable
+                                <HStack className="flex-1 items-center gap-3 ">
+                                    {/* <Pressable
                                         onPress={() => {
                                             setSelectedRewardOrder((prevState) =>
                                                 prevState.map((item) =>
@@ -1010,7 +1069,23 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                         }}
                                     >
                                         <Icon as={CirclePlus} className="text-typography-500 w-7 h-7" />
-                                    </Pressable>
+                                    </Pressable> */}
+                                    <CurrencyInput className="w-full" value={
+                                        selectedRewardOrder.find(
+                                            (item) => item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                        )?.ticketDetail2T
+                                    } onChange={(e) => {
+                                        setSelectedRewardOrder((prevState) =>
+                                            prevState.map((item) =>
+                                                item.ticketRewardedOrderId === selectedRewardOrderEdit?.ticketRewardedOrderId
+                                                    ? {
+                                                        ...item,
+                                                        ticketDetail2T: e,
+                                                    }
+                                                    : item
+                                            )
+                                        );
+                                    }} />
                                 </HStack>
                             </HStack>
                         </VStack>

@@ -106,8 +106,9 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
+    const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
     const { useGetCurrentUserAgencyQuery } = useAgency();
-    const { data: userCurrentAgency, isLoading: isUserCurrentAgencyLoading, isError: isUserCurrentAgencyError, refetch: getUserAgencyCurrent, isSuccess: isGetUserAgencySuccess } = useGetCurrentUserAgencyQuery();
+    const { data: userCurrentAgency, isLoading: isUserCurrentAgencyLoading, isError: isUserCurrentAgencyError, refetch: getUserAgencyCurrent, isSuccess: isGetUserAgencySuccess, error: userAgencyError } = useGetCurrentUserAgencyQuery();
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, refetch } = userGetAllTicketPeriod();
     const [ticketReturnOrderCreateReq, setTicketRewardedOrderReq] = React.useState<AgencyTicketReturnOrderCreateReq>({
@@ -152,6 +153,12 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     const [faceValue, setFaceValue] = useState<number>(0);
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
 
+    useEffect(() => {
+        if (isUserCurrentAgencyError && userAgencyError.message.includes('Người dùng không có trong đại lí')) {
+            setIsDialogOpenUserNotExistAgency(true);
+        }
+    }, [isUserCurrentAgencyError]);
+
     const onSubmit = async () => {
         if (action == Actions.New) {
             if (!ticketReturnOrderCreateReq.businessAgencyMemberId || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
@@ -194,6 +201,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     const handleClose = () => {
         setShowActionSheet(false);
         setIsDialogOpenError(false);
+        setIsDialogOpenUserNotExistAgency(false);
     }
     const handleKeyPress = () => {
         Keyboard.dismiss();
@@ -298,18 +306,20 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                     ticketReturnOrderCreateReq.ticketReturnOrderId = value.trim()
                                 }}
                             />
-                            <CmFormInput
-                                className="w-full"
-                                name="ticketReturnOrderDate"
-                                control={control}
-                                label="lottery.ticketRewardOrderDate"
-                                handleKeyPress={handleKeyPress}
-                                errors={errors}
-                                isReadOnly={isLoading}
-                                validationSchema={customerCreateSchema}
-                                isRequired={true}
-                                handleInPutPress={() => showCalendar()}
-                                type="datepicker" />
+                            <Pressable onPress={showCalendar}>
+                                <CmFormInput
+                                    className="w-full"
+                                    name="ticketReturnOrderDate"
+                                    control={control}
+                                    label="lottery.ticketRewardOrderDate"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={true}
+                                    validationSchema={customerCreateSchema}
+                                    isRequired={true}
+                                    handleInPutPress={() => showCalendar()}
+                                    type="datepicker" />
+                            </Pressable>
                             <HStack className="gap-5">
                                 <CmFormInput
                                     isReadOnly={isLoading}
@@ -467,6 +477,14 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 onClose={handleClose}
                 title={t('lottery.idExit')}
                 description={t('lottery.ticketRewardedOrderIdAlreadyInSystem')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
+            <CustomAlertDialog
+                isOpen={isDialogOpenUserNotExistAgency}
+                onClose={handleClose}
+                title={t('lottery.userIsNotInTheAgent')}
+                description={t('lottery.uerCurrentlyLoggedInIsNotInTheAgent')}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />

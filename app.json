@@ -4,12 +4,12 @@
     "slug": "binhphuoc-lottery",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/logo-xoso.png",
+    "icon": "./assets/images/app-icon.jpg",
     "scheme": "lottery",
     "userInterfaceStyle": "automatic",
     "jsEngine": "hermes",
     "splash": {
-      "image": "./assets/images/logo.jpg",
+      "image": "./assets/images/logo-xoso.jpg",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -22,7 +22,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/logo-xoso.png",
+        "foregroundImage": "./assets/images/app-icon.jpg",
         "backgroundColor": "#ffffff"
       },
       "package": "com.techpro.lottery",
@@ -34,7 +34,7 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/app-icon.jpg"
     },
     "plugins": [
       "expo-router",
