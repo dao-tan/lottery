@@ -1,4 +1,4 @@
-package com.techpro.app.lottery
+package com.techpro.lottery
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule
