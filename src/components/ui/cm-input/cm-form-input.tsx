@@ -7,7 +7,6 @@ import { KeyboardTypeOptions } from 'react-native';
 import { Select, SelectTrigger, SelectInput, SelectPortal, SelectBackdrop, SelectContent, SelectDragIndicatorWrapper, SelectDragIndicator, SelectItem, SelectItemText } from '../select';
 import { Button, ButtonText, ChevronDownIcon, HStack, Icon, View } from '../../ui'
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
-import { ScrollView } from 'react-native-gesture-handler';
 interface CmFormInputProps {
     name: string;
     className: string;

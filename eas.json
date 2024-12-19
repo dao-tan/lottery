@@ -17,6 +17,13 @@
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "appleId": "daovotan3@gmail.com",
+        "ascAppId": "6739576063",
+        "appleTeamId": "C3Z548UUSR"
+      }
+
+    }
   }
 }
