@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { TicketReturnOrderAgencyService } from './ticket-return-order-agency.service';
 import { AxiosError } from 'axios';
 import { AgencyTicketReturnOrderCreateReq, AgencyTicketReturnOrderUpdateReq, ReturnOrderParams } from './types';
+import { PaymentOrderUpdateWorkflowRequestReq } from '../paymen-order/types';
 
 
 
@@ -68,7 +69,31 @@ const useTickerReturnOrderAgencyCreateMutation = () => {
     },
   });
 };
-
+const useUpdateWorkflowRequestMutation = () => {
+    const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, request }: { id: string, request: PaymentOrderUpdateWorkflowRequestReq}) => {
+      try {
+        const response = await TicketReturnOrderAgencyService.updateWorkflowRequest(id, request);
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+      onSuccess: (_, { id }) => {
+        client.invalidateQueries({
+        queryKey: [TicketReturnOrderQueryKey.getByIdTicketReturnOrder, id],
+      });
+      client.invalidateQueries({
+        queryKey: [TicketReturnOrderQueryKey.getAllTicketReturnOrder],
+      });
+    },
+  });
+};
 export const useTicketReturnOrderAgency = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketReturnOrderQueryKey[]) =>
@@ -81,6 +106,7 @@ export const useTicketReturnOrderAgency = () => {
     useGetAllTicketReturnOrderAgencyQuery,
     useTicketReturnOrderAgencyByIdQuery,
    useTickerReturnOrderAgencyUpdateMutation,
- useTickerReturnOrderAgencyCreateMutation,
+    useTickerReturnOrderAgencyCreateMutation,
+ useUpdateWorkflowRequestMutation
   };
 };

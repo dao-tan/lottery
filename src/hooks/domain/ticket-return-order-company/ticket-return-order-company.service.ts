@@ -4,6 +4,7 @@ import { apiClient } from "../../../services/instance"; // Adjust this line if y
 import { Response } from "../../response.types";
 import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq } from "./types";
 import { ReturnOrderParams } from "../ticket-return-order-agency/types";
+import { PaymentOrderUpdateWorkflowRequestReq } from "../paymen-order/types";
 
 
 export const TicketReturnOrderCompanyService = {
@@ -23,5 +24,8 @@ export const TicketReturnOrderCompanyService = {
     },
    async delete(id: string) {
         return (await apiClient.delete<Response<boolean>>(`api/company-ticket-return-orders/${id}`)).data.data;
-    }
+    },
+     async  updateWorkflowRequest(id: string, request: PaymentOrderUpdateWorkflowRequestReq) {
+            return (await apiClient.put<Response<CompanyTicketReturnOrderRes>>(`/api/company-ticket-return-orders/${encodeURIComponent(id)}/workflow-request`, request)).data.data;
+        }
 };

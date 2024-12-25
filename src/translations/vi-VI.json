@@ -163,7 +163,8 @@
       "processWaiting": "Chờ duyệt",
       "new": "Tạo mới",
       "approval": "Đã xác nhận",
-      "done": "Hoàn thành"
+      "done": "Hoàn thành",
+      "takeCareDone": "Hoàn thành"
     }
   }
 }

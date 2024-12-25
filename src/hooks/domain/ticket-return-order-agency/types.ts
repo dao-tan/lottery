@@ -14,6 +14,7 @@ export interface AgencyTicketReturnOrderRes {
     agencyMemberName: string;
     description: string | null;
     isUsed: boolean | null;
+    requestId: string| null;
 }
 export interface AgencyTicketReturnOrderCreateReq {
     ticketReturnOrderId: string | null;

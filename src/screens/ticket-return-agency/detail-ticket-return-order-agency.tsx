@@ -38,15 +38,18 @@ import { CmActivity } from "../../components/system/activity/activity";
 import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
 import { AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
 import * as SunmiPrinterLibrary from './../../../src/index'
+import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
 
 
 const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const { useTicketReturnOrderAgencyByIdQuery, useTickerReturnOrderAgencyUpdateMutation } = useTicketReturnOrderAgency();
+    const { useTicketReturnOrderAgencyByIdQuery, useTickerReturnOrderAgencyUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketReturnOrderAgency();
     const { data: res, error, isLoading, isError, refetch } = useTicketReturnOrderAgencyByIdQuery(route.params.id);
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useTickerReturnOrderAgencyUpdateMutation();
+    const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
+    const [isRecall, setIsRecall] = React.useState(false);
     const navigateToEdit = (id: string) => {
 
         navigation.navigate(Paths.CreateTicketReturnOrderAgencyScreen, { action: Actions.Edit, id: id });
@@ -74,6 +77,23 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             await refetch();
         }, 2000);
     }, []);
+    const handleUpdateWorkflow = async (requestId?: string) => {
+        const req = {
+            requestId
+        } as PaymentOrderUpdateWorkflowRequestReq;
+        if (!res?.ticketReturnOrderId) {
+            alert('Mã phiếu chưa hợp lệ');
+            return;
+        };
+
+        try {
+            await updateProcess({ id: res?.ticketReturnOrderId!, request: req });
+            setIsDialogOpen(false);
+        } catch (e) {
+            alert('Quy trình duyệt chưa được cập nhật');
+            console.log(e);
+        }
+    }
     const onPressPrepare = useCallback(async () => {
         try {
             toast.show({
@@ -191,6 +211,22 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             console.warn(error)
         }
     }, [toast])
+    const handleUpdateStatus = async (status: string) => {
+        const req = res as AgencyTicketReturnOrderUpdateReq;
+        req.statusId = status ?? 'TICKET_RETURN_ORDERS_NEW';
+        console.log(req);
+        if (!req.ticketReturnOrderId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        try {
+            await mutateAsync({ id: req.ticketReturnOrderId!, body: req });
+            setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false)
+        } catch (e) {
+            alert('Vui lòng thử lại sau');
+            console.log(e);
+        }
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -198,7 +234,8 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                     <MobileHeader
                         title={t('lottery.ticketReturnOrderDetail')}
                         rightComponent={
-                            res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
+
+                            res?.statusId === "TICKET_RETURN_ORDERS_STATUS_DONE"
                                 ? null
                                 :
                                 res?.ticketReturnOrderId != null ? (
@@ -244,10 +281,20 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                     </Pressable>
                                                 </HStack>
                                                 <Divider />
-                                                {/* {res?.customerTypeId == "CUSTOMER" ? res?.requestId != null ? <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
-                                                    console.log(value, 'QUY TRINH');
+                                                {
+                                                    res?.requestId != null ?
+                                                        <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
+                                                            if (value == 'DONE') {
+                                                                handleUpdateStatus('TICKET_RETURN_ORDERS_APPROVED');
+                                                                return;
+                                                            }
+                                                            if (value == 'RETURN') {
+                                                                handleUpdateStatus('TICKET_RETURN_ORDERS_NEW');
+                                                                return;
+                                                            }
+                                                            console.log(value, 'QUY TRINH');
 
-                                                }} /> : null : null} */}
+                                                        }} /> : null}
                                                 <HStack className="gap-3">
                                                     <VStack className="flex-1 gap-3">
                                                         <Text
@@ -330,7 +377,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         <HStack space="md" reversed={false} >
                                                             <Box
                                                                 className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_NEW'
-                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_DONE' ? "bg-green-600"
+                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_RETURN_ORDERS_STATUS_DONE' ? "bg-green-600"
                                                                         : ""
                                                                     }`}
                                                             >
@@ -400,14 +447,15 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
                                         </ScrollView >
                                         {
-                                            <View className="pt-4  bg-white border-t border-border-300">
-                                                {
-                                                    <HStack className="justify-evenly items-center">
-                                                        {/* Nút Delete */}
-                                                        {
-                                                            res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
-                                                                ? null
-                                                                : (
+
+                                            res?.statusId === "TICKET_RETURN_ORDERS_STATUS_DONE"
+                                                ? null
+                                                : <View className="pt-4  bg-white border-t border-border-300">
+                                                    {
+                                                        <HStack className="justify-evenly items-center">
+                                                            {/* Nút Delete */}
+                                                            {
+                                                                (
                                                                     <VStack className="gap-2 items-center">
                                                                         <Pressable onPress={() => handleDelete()}>
                                                                             <Icon as={TrashIcon} className="text-red-600" size='md' />
@@ -417,37 +465,36 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                                         </Text>
                                                                     </VStack>
                                                                 )
-                                                        }
+                                                            }
+                                                            {/* Nút Send for Approval hoặc Recall Request */}
+                                                            {
+                                                                !res?.requestId
+                                                                    ? (
+                                                                        <VStack className="gap-2 items-center">
+                                                                            <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                            </Pressable>
+                                                                            <Text>
+                                                                                {t('lottery.sendForApproval')}
+                                                                            </Text>
+                                                                        </VStack>
+                                                                    )
+                                                                    : (
+                                                                        res.statusId != "TICKET_RETURN_ORDERS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
+                                                                            <VStack className="gap-2 items-center">
+                                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                                <Text>
+                                                                                    {t('lottery.recallRequest')}
+                                                                                </Text>
+                                                                            </VStack>
+                                                                        </Pressable> : null
+                                                                    )
+                                                            }
+                                                        </HStack>
 
-                                                        {/* Nút Send for Approval hoặc Recall Request */}
-                                                        {/* {
-                                                            !res?.requestId
-                                                                ? (
-                                                                    <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => setIsDialogOpen(true)}>
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                        </Pressable>
-                                                                        <Text>
-                                                                            {t('lottery.sendForApproval')}
-                                                                        </Text>
-                                                                    </VStack>
-                                                                )
-                                                                : (
-                                                                    <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => handleUpdate()}>
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                        </Pressable>
-                                                                        <Text>
-                                                                            {t('lottery.recallRequest')}
-                                                                        </Text>
-                                                                    </VStack>
-                                                                )
-                                                        } */}
-                                                    </HStack>
 
-
-                                                }
-                                            </View>
+                                                    }
+                                                </View>
                                         }
                                     </VStack>
                                 )}
@@ -493,8 +540,8 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 onRequestIdReceived={async (requestId: string) => {
                     console.log("Received Request ID:", requestId);
                     if (requestId) {
-                        // await  getPrizeStructure();
-                        //  await handleUpdate(requestId);
+                        await handleUpdateWorkflow(requestId);
+
                     }
                 }}
                 processTypeId={'PAGE_COLUMN_CONFIG_TICKET_RETURN_ORDER'} />

@@ -56,6 +56,7 @@ import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-ord
 import { ReturnOrderParams } from "../../hooks/domain/ticket-return-order-agency/types";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import AccessControl from "../../components/system/asscess-control/access-control";
 
 const TicketReturnOrderAgencyScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -208,7 +209,7 @@ const TicketReturnOrderAgencyScreen = () => {
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_RETURN_ORDERS_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_RETURN_ORDER_STATUS_DONE' ? "bg-green-600"
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_RETURN_ORDERS_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_RETURN_ORDERS_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >
@@ -232,14 +233,19 @@ const TicketReturnOrderAgencyScreen = () => {
                 )
                 }
             </VStack>
-            {!isUserCurrentAgencyError && <Fab
-                size="lg"
-                className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
-                placement="bottom right"
-                onPress={navigate}
-            >
-                <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab>}
+            {!isUserCurrentAgencyError &&
+
+                <AccessControl accessId="NEW_BTN" url="agency-ticket-return-order">
+                    <Fab
+                        size="lg"
+                        className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
+                        placement="bottom right"
+                        onPress={navigate}
+                    >
+                        <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
+                    </Fab>
+                </AccessControl>
+            }
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">

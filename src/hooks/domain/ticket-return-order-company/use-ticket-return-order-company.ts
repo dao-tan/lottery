@@ -3,6 +3,7 @@ import { TicketReturnOrderCompanyService } from './ticket-return-order-company.s
 import { AxiosError } from 'axios';
 import { CompanyTicketReturnOrderUpdateReq, CompanyTicketReturnOrderCreateReq } from './types';
 import { ReturnOrderParams } from '../ticket-return-order-agency/types';
+import { PaymentOrderUpdateWorkflowRequestReq } from '../paymen-order/types';
 
 
 
@@ -68,7 +69,31 @@ const useTickerReturnOrderCompanyCreateMutation = () => {
     },
   });
 };
-
+const useUpdateWorkflowRequestCompanyMutation = () => {
+    const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, request }: { id: string, request: PaymentOrderUpdateWorkflowRequestReq}) => {
+      try {
+        const response = await TicketReturnOrderCompanyService.updateWorkflowRequest(id, request);
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+      onSuccess: (_, { id }) => {
+        client.invalidateQueries({
+        queryKey: [TicketReturnOrderQueryKey.getByIdTicketRewardCompany, id],
+      });
+      client.invalidateQueries({
+        queryKey: [TicketReturnOrderQueryKey.getAllTicketRewardCompany],
+      });
+    },
+  });
+};
 export const useTicketReturnOrderCompany = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketReturnOrderQueryKey[]) =>
@@ -81,6 +106,7 @@ export const useTicketReturnOrderCompany = () => {
     useGetAllTicketReturnOrderCompanyQuery,
     useTicketReturnOrderCompanyByIdQuery,
    useTickerReturnOrderCompanyUpdateMutation,
- useTickerReturnOrderCompanyCreateMutation,
+    useTickerReturnOrderCompanyCreateMutation,
+ useUpdateWorkflowRequestCompanyMutation
   };
 };

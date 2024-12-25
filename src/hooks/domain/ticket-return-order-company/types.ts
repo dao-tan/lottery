@@ -18,6 +18,7 @@ export interface CompanyTicketReturnOrderRes {
     receivedByDepartmentName: string | null;
     description: string | null;
     isUsed: boolean | null;
+    requestId: string | null;
 }
 export interface CompanyTicketReturnOrderCreateReq {
     ticketReturnOrderId: string | null;

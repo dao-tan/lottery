@@ -530,14 +530,16 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
                                                                 )
                                                                 : (
-                                                                    res.statusId != "TICKET_REWARD_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
-                                                                        <VStack className="gap-2 items-center">
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                            <Text>
-                                                                                {t('lottery.recallRequest')}
-                                                                            </Text>
-                                                                        </VStack>
-                                                                    </Pressable> : null
+                                                                    res.statusId != "TICKET_REWARD_ORDER_STATUS_DONE" ?
+                                                                        <Pressable onPress={() => setIsRecall(true)}>
+                                                                            <VStack className="gap-2 items-center">
+                                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                                <Text>
+                                                                                    {t('lottery.recallRequest')}
+                                                                                </Text>
+                                                                            </VStack>
+                                                                        </Pressable>
+                                                                        : null
 
                                                                 )
                                                         }

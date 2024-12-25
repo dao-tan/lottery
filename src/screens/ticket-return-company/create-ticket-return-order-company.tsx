@@ -128,7 +128,6 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
         if (action == Actions.Edit) {
             setIsLoading(true);
             ticketReturnOrderUpdateReq = ticketReturnOrderCreateReq as CompanyTicketReturnOrderUpdateReq;
-            console.log(ticketReturnOrderUpdateReq);
             if (!ticketReturnOrderUpdateReq.ticketReturnOrderId) { alert(t('Mã không tồn tại')); return; }
             try {
                 //   console.log('update', update);

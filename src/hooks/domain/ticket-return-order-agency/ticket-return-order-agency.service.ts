@@ -3,6 +3,7 @@ import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
 import { AgencyTicketReturnOrderCreateReq, AgencyTicketReturnOrderRes, AgencyTicketReturnOrderUpdateReq, ReturnOrderParams } from "./types";
+import { PaymentOrderUpdateWorkflowRequestReq } from "../paymen-order/types";
 
 
 export const TicketReturnOrderAgencyService = {
@@ -28,5 +29,9 @@ export const TicketReturnOrderAgencyService = {
     },
  async   delete(id: string) {
         return (await apiClient.delete<Response<boolean>>(`/api/agency-ticket-return-orders/${id}`)).data.data
-    }
+ },
+     // Patch update work flow request an existing ticket work order
+   async  updateWorkflowRequest(id: string, request: PaymentOrderUpdateWorkflowRequestReq) {
+         return (await apiClient.put<Response<AgencyTicketReturnOrderRes>>(`/api/agency-ticket-return-orders/${encodeURIComponent(id)}/workflow-request`, request)).data.data;
+     }
 };

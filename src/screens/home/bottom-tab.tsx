@@ -18,32 +18,46 @@ import { t } from "i18next";
 import TicketReturnScreen from "./ticket-return";
 import AgencyScreen from "./agency";
 import RewardScreen from "./reward";
+import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 
 
 const bottomTabs = [
   {
     icon: Home,
     label: t('lottery.home'),
+    screen: <HomeScreen />,
+    permission: null, // Always visible
   },
   {
     icon: SlidersHorizontal,
     label: t('lottery.reward'),
+    screen: <RewardScreen />,
+    permission: 'nav.rewardControl', // Requires `nav.rewardControl` permission
   },
   {
     icon: Plus,
     label: t('lottery.ticketReturn'),
+    screen: <TicketReturnScreen />,
+    permission: 'nav.rewardControl', // Requires `nav.rewardControl` permission
   },
   {
     icon: MessageCircle,
     label: t('lottery.agency'),
+    screen: <AgencyScreen />,
+    permission: 'nav.agency', // Requires `nav.agency` permission
   },
   {
     icon: User,
     label: t('lottery.another'),
+    screen: <MobileProfilePage />,
+    permission: null, // Always visible
   },
 ];
+
 const BottomTab = () => {
   const [activeTab, setActiveTab] = React.useState(t('lottery.home'));
+  const { useGetMenuPage } = useMenuPage();
+  const { data: menuPermissions, isLoading } = useGetMenuPage();
 
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -51,11 +65,19 @@ const BottomTab = () => {
       document.body.style.height = "100%";
     }
   }, []);
+  const filteredTabs = bottomTabs.filter(
+    (tab) =>
+      !tab.permission || // Include if no specific permission is required
+      menuPermissions?.some((permission) => permission.title === tab.permission)
+  );
+
+  const activeScreen = filteredTabs.find((tab) => tab.label === activeTab)?.screen;
+  console.log(activeScreen);
 
   return (
     <Box className="flex-1">
       <StatusBar />
-      <Box className="flex-1">
+      {/* <Box className="flex-1">
         {activeTab === t('lottery.home') && <HomeScreen />}
         {activeTab === t('lottery.ticketReturn') && <TicketReturnScreen />}
         {activeTab === t('lottery.agency') &&
@@ -67,13 +89,14 @@ const BottomTab = () => {
         {activeTab === t('lottery.another') &&
           <MobileProfilePage />
         }
-        {/* <MobileModeChangeButton /> */}
-      </Box>
+      </Box> */}
+      <Box className="flex-1">{activeScreen}</Box>
+
       <Box className="p-4 -mt-4 items-center w-full flex md:hidden border-t border-outline-50">
         <MobileBottomTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}
-          bottomTabs={bottomTabs}
+          bottomTabs={filteredTabs}
         />
       </Box>
     </Box>

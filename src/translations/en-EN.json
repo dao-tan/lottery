@@ -173,7 +173,8 @@
       "reject": "Reject",
       "new": "New",
       "approval": "Approval",
-      "done": "Done"
+      "done": "Done",
+      "takeCareDone": "Done"
     }
   }
 }
