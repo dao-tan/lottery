@@ -73,6 +73,14 @@ const RewardScreen = () => {
         // },
 
     ];
+    const options3 = [
+        {
+            icon: TruckIcon,
+            label: "BBGN VTT\nNK lưu trữ",
+            path: Paths.TicketTransferStorageOrderScreen
+        },
+
+    ];
     const navigationToProfileDetail = () => {
 
     }
@@ -102,6 +110,7 @@ const RewardScreen = () => {
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
                     <DashboardOptions options={options2} />
+                    <DashboardOptions options={options3} />
 
                 </VStack>
             </ScrollView>

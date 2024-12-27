@@ -164,7 +164,11 @@
       "bankName": "Ngân hàng",
       "votes": "Số phiếu",
       "search": "Tìm kiếm",
-      "paymentOrderDate": "Ngày lập phiếu thanh toán"
+      "paymentOrderDate": "Ngày lập phiếu thanh toán",
+      "ticketTransferStorageOrder": "Phiếu bàn giao vé trúng nhập kho lưu trữ",
+      "ticketTransferStorageOrderDetail": "Chi tiết phiếu bàn giao vé trúng nhập kho lưu trữ",
+      "handoverDate": "Ngày bàn giao",
+      "appraisalDate": "Ngày thẩm định"
     },
     "com": {
       "returnProcess": "Trả duyệt",
@@ -178,7 +182,9 @@
       "new": "Tạo mới",
       "approval": "Đã xác nhận",
       "done": "Hoàn thành",
-      "takeCareDone": "Hoàn thành"
+      "takeCareDone": "Hoàn thành",
+      "itemType": "Loại vé",
+      "parValue": "Mệnh giá (đồng)"
     }
   }
 }
