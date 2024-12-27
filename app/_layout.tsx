@@ -38,6 +38,8 @@ import { CreatePaymentOrderScreen } from "../src/screens/payment-order/create-pa
 import BankTransferRequestScreen from "../src/screens/bank-transfer-request/bank-transfer-request";
 import BankTransferRequestDetailScreen from "../src/screens/bank-transfer-request/bank-transfer-request-detail";
 import { BankTransferRequestCreateScreen } from "../src/screens/bank-transfer-request/create-bank-transfer-request";
+import AgencyInfoScreen from "@/src/screens/agency-info/agency-info-screen";
+import { CreateAgencyInfoScreen } from "@/src/screens/agency-info/create-agency-info";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -118,6 +120,9 @@ export default function App() {
                                     <Stack.Screen component={BankTransferRequestScreen} name={Paths.BankTransferRequestScreen} />
                                     <Stack.Screen component={BankTransferRequestDetailScreen} name={Paths.BankTransferRequestDetailScreen} />
                                     <Stack.Screen component={BankTransferRequestCreateScreen} name={Paths.BankTransferRequestCreateScreen} />
+
+                                    <Stack.Screen component={AgencyInfoScreen} name={Paths.AgencyInfoScreen} />
+                                    <Stack.Screen component={CreateAgencyInfoScreen} name={Paths.CreateAgencyInfoScreen} />
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>

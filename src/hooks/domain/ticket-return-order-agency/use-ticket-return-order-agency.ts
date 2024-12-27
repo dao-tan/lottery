@@ -9,30 +9,30 @@ import { PaymentOrderUpdateWorkflowRequestReq } from '../paymen-order/types';
 const enum TicketReturnOrderQueryKey {
   getAllTicketReturnOrder = 'getByIdTicketReturnOrder',
   getByIdTicketReturnOrder = 'getByIdTicketReturnOrder',
-    getCustomerTypesTicketReturnOrder = 'TicketReturnOrder',
+  getCustomerTypesTicketReturnOrder = 'TicketReturnOrder',
 
 }
 
 const useGetAllTicketReturnOrderAgencyQuery = (params?: ReturnOrderParams) => {
   return useQuery({
-     enabled: !!params?.agencyId,
-    queryKey: [TicketReturnOrderQueryKey.getAllTicketReturnOrder,params],
+    enabled: !!params?.agencyId,
+    queryKey: [TicketReturnOrderQueryKey.getAllTicketReturnOrder, params],
     queryFn: () => TicketReturnOrderAgencyService.getAll(params),
   });
 };
 const useTicketReturnOrderAgencyByIdQuery = (id: string) => {
   return useQuery({
     enabled: !!id,
-    queryKey: [TicketReturnOrderQueryKey.getByIdTicketReturnOrder,id],
+    queryKey: [TicketReturnOrderQueryKey.getByIdTicketReturnOrder, id],
     queryFn: () => TicketReturnOrderAgencyService.getById(id),
   });
 };
 const useTickerReturnOrderAgencyUpdateMutation = () => {
-    const client = useQueryClient();
+  const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, body }: { id: string , body:AgencyTicketReturnOrderUpdateReq}) =>
+    mutationFn: ({ id, body }: { id: string, body: AgencyTicketReturnOrderUpdateReq }) =>
       TicketReturnOrderAgencyService.update(id, body),
-      onSuccess: (_, { id }) => {
+    onSuccess: (_, { id }) => {
       client.invalidateQueries({
         queryKey: [TicketReturnOrderQueryKey.getByIdTicketReturnOrder, id],
       });
@@ -43,13 +43,13 @@ const useTickerReturnOrderAgencyUpdateMutation = () => {
   });
 };
 const useTickerReturnOrderAgencyCreateMutation = () => {
-    const client = useQueryClient();
+  const client = useQueryClient();
   return useMutation({
     mutationFn: async ({ body }: { body: AgencyTicketReturnOrderCreateReq }) => {
       try {
         const response = await TicketReturnOrderAgencyService.create(body);
         return response;
-      } catch (error:any) {
+      } catch (error: any) {
         console.log(error);
 
         if (error.response?.data?.errors) {
@@ -60,9 +60,9 @@ const useTickerReturnOrderAgencyCreateMutation = () => {
       }
     },
     onError: (error: any) => {
-     // console.error("Error creating ticket reward order:", error.message);
+      // console.error("Error creating ticket reward order:", error.message);
     },
-     onSuccess: () => {
+    onSuccess: () => {
       client.invalidateQueries({
         queryKey: [TicketReturnOrderQueryKey.getAllTicketReturnOrder],
       });
@@ -70,13 +70,13 @@ const useTickerReturnOrderAgencyCreateMutation = () => {
   });
 };
 const useUpdateWorkflowRequestMutation = () => {
-    const client = useQueryClient();
+  const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, request }: { id: string, request: PaymentOrderUpdateWorkflowRequestReq}) => {
+    mutationFn: async ({ id, request }: { id: string, request: PaymentOrderUpdateWorkflowRequestReq }) => {
       try {
         const response = await TicketReturnOrderAgencyService.updateWorkflowRequest(id, request);
         return response;
-      } catch (error:any) {
+      } catch (error: any) {
         if (error.response?.data?.errors) {
           const errorMessage = error.response.data.errors[0].key;
           throw errorMessage;
@@ -84,8 +84,8 @@ const useUpdateWorkflowRequestMutation = () => {
         throw new Error("An unexpected error occurred");
       }
     },
-      onSuccess: (_, { id }) => {
-        client.invalidateQueries({
+    onSuccess: (_, { id }) => {
+      client.invalidateQueries({
         queryKey: [TicketReturnOrderQueryKey.getByIdTicketReturnOrder, id],
       });
       client.invalidateQueries({
@@ -105,8 +105,8 @@ export const useTicketReturnOrderAgency = () => {
     invalidateQuery,
     useGetAllTicketReturnOrderAgencyQuery,
     useTicketReturnOrderAgencyByIdQuery,
-   useTickerReturnOrderAgencyUpdateMutation,
+    useTickerReturnOrderAgencyUpdateMutation,
     useTickerReturnOrderAgencyCreateMutation,
- useUpdateWorkflowRequestMutation
+    useUpdateWorkflowRequestMutation
   };
 };

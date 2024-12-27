@@ -1,17 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AgencyService } from './agency.service';
-import { AxiosError } from 'axios';
+import { AgencyReq } from './types';
 
 
 
 const enum AgencyKey {
-  getAll = 'getAll',
-  getById = 'getById',
-  getCurrentUserAgency = 'getCurrentUserAgency'
+  getAllAgency = 'getAllAgency',
+  getCurrentUserAgency = 'getCurrentUserAgency',
+  getAgencyChildren = 'getAgencyChildren'
 }
 const useGetAllAgencyQuery = (params?: { textSearch?: string, isUsed?: boolean }) => {
   return useQuery({
-    queryKey: [AgencyService.getAll,params],
+    queryKey: [AgencyService.getAll, params],
     queryFn: () => AgencyService.getAll(params),
   });
 };
@@ -38,9 +38,52 @@ const useGetCurrentUserAgencyQuery = () => {
     },
   });
 };
-
+const useGetAgencyChildrenQuery = (agencyId: string, textSearch?: string, isUse?: boolean) => {
+  return useQuery({
+    queryKey: [AgencyKey.getAgencyChildren, agencyId],
+    queryFn: async () => {
+      if (!agencyId) {
+        return []
+      }
+      try {
+        const response = await AgencyService.getAllChildAgency(agencyId, { textSearch, isUsed: isUse });
+        return response;
+      } catch (error: any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw new Error(errorMessage);
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+  });
+}
+const useCreateAgencyMutation = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ body }: { body: AgencyReq }) =>
+      AgencyService.add(body),
+    onSuccess: (_) => {
+      client.invalidateQueries({
+        queryKey: [AgencyService.getCurrentUserAgency],
+      });
+    },
+  });
+}
+const useUpdateAgencyMutation = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string, body: AgencyReq }) =>
+      AgencyService.update(id, body),
+    onSuccess: (_) => {
+      client.invalidateQueries({
+        queryKey: [AgencyService.getCurrentUserAgency],
+      });
+    },
+  });
+}
 export const useAgency = () => {
-   const client = useQueryClient();
+  const client = useQueryClient();
   const invalidateQuery = (queryKeys: AgencyKey[]) =>
     client.invalidateQueries({
       queryKey: queryKeys,
@@ -49,5 +92,9 @@ export const useAgency = () => {
     invalidateQuery,
     useGetCurrentUserAgencyQuery,
     useGetAllAgencyQuery,
+    useGetAgencyChildrenQuery,
+
+    useCreateAgencyMutation,
+    useUpdateAgencyMutation
   };
 };
