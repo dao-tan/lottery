@@ -23,5 +23,8 @@ export const enum Paths {
   CreateTicketRewardOrderDeliverScreen = "CreateTicketRewardOrderDeliverScreen",
   PaymentOrderScreen = "PaymentOrderScreen",
   DetailPaymentOrderScreen = "DetailPaymentOrderScreen",
-  CreatePaymentOrderScreen="CreatePaymentOrderScreen"
+  CreatePaymentOrderScreen = "CreatePaymentOrderScreen",
+  BankTransferRequestScreen = "BankTransferRequestScreen",
+  BankTransferRequestDetailScreen = "BankTransferRequestDetailScreen",
+BankTransferRequestCreateScreen = "BankTransferRequestCreateScreen",
 }

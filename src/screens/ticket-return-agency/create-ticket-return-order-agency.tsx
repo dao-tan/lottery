@@ -2,90 +2,34 @@ import {
     Text,
     VStack,
     ScrollView,
-    SafeAreaView,
-    Input,
-    InputField,
     Box,
     Button,
     ButtonText,
-    FormControl,
-    FormControlError,
-    FormControlErrorIcon,
-    FormControlErrorText,
-    FormControlLabel,
-    FormControlLabelText,
     Textarea,
     TextareaInput,
-    Select,
-    SelectBackdrop,
-    SelectContent,
-    SelectDragIndicator,
-    SelectDragIndicatorWrapper,
-    SelectIcon,
-    SelectInput,
-    SelectItem,
-    SelectPortal,
-    SelectTrigger,
     HStack,
     Pressable,
     View,
-    Divider,
-    Icon,
-    ActionsheetBackdrop,
-    Actionsheet,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetItem,
-    ActionsheetItemText,
-    Checkbox,
-    CheckboxIcon,
-    CheckboxIndicator,
-    CheckboxLabel,
-    CheckboxGroup,
-    ArrowRightIcon,
-    TrashIcon,
-    useToast,
-    Toast,
-    ToastTitle,
-    Modal,
-    EditIcon,
-    ButtonIcon,
-    CloseIcon,
-    ChevronLeftIcon,
-    CheckIcon,
-    ChevronDownIcon,
-    Heading,
 } from "../../components/ui";
 
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCustomer } from "../../hooks/domain/customer/use-customer";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import React from "react";
-import { ActivityIndicator, Keyboard, RefreshControl, TextInput } from "react-native";
+import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { NavigationContainer, NavigationIndependentTree, RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
-import { createStackNavigator, StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardOrderQueryKey, useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
-import { useUser } from "../../hooks";
-import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
-import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
-import { PrizeStructureDetailRes } from "../../hooks/domain/prize-structure/types";
-import { Calendar, LocaleConfig } from 'react-native-calendars';
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
 import CalendarPicker from "../../components/system/calendar/calendar";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import { AlertTriangle, QrCodeIcon, CircleMinus, CirclePlus } from "lucide-react-native";
 import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { AgencyTicketReturnOrderCreateReq, AgencyTicketReturnOrderUpdateReq, convertResToUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
+import { AgencyTicketReturnOrderCreateReq, AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
 import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
 import { useTicketPeriod } from "../../hooks/domain/ticket-period/use-ticket-period";
 import Refresh from "../../components/ui/error/error";
@@ -118,7 +62,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         quantity: 0,
         totalAmount: null,
         businessAgencyId: "",
-        businessAgencyMemberId: "",
+        businessAgencyMemberName: "",
         description: null,
         isUsed: true,
         statusId: 'TICKET_RETURN_ORDERS_STATUS_NEW'
@@ -130,7 +74,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         quantity: 0,
         totalAmount: null,
         businessAgencyId: "",
-        businessAgencyMemberId: "",
+        businessAgencyMemberName: "",
         description: null,
         isUsed: true,
         statusId: 'TICKET_RETURN_ORDERS_STATUS_NEW'
@@ -146,7 +90,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     type LoginSchemaType = z.infer<typeof customerCreateSchema>;
 
     const { useTickerReturnOrderAgencyUpdateMutation, useTickerReturnOrderAgencyCreateMutation, useTicketReturnOrderAgencyByIdQuery } = useTicketReturnOrderAgency();
-    const { data: res, isSuccess: isDetailSuccess } =
+    const { data: res, isSuccess: isDetailSuccess, } =
         action === Actions.Edit ? useTicketReturnOrderAgencyByIdQuery(route.params?.id!) : { data: null, };
     const { mutateAsync: updateTicketReturnOrderAsync, isSuccess: isUpdateSuccess, } = useTickerReturnOrderAgencyUpdateMutation();
     const { mutateAsync: createTicketReturnOrderAsync } = useTickerReturnOrderAgencyCreateMutation();
@@ -161,7 +105,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
     const onSubmit = async () => {
         if (action == Actions.New) {
-            if (!ticketReturnOrderCreateReq.businessAgencyMemberId || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
+            if (!ticketReturnOrderCreateReq.businessAgencyMemberName || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
             setIsLoading(true);
             try {
                 await createTicketReturnOrderAsync({ body: ticketReturnOrderCreateReq })
@@ -180,7 +124,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             setIsLoading(true);
             ticketReturnOrderUpdateReq = ticketReturnOrderCreateReq as AgencyTicketReturnOrderUpdateReq;
             console.log(ticketReturnOrderUpdateReq);
-            if (!ticketReturnOrderUpdateReq.businessAgencyMemberId || !ticketReturnOrderUpdateReq.ticketPeriodId || !ticketReturnOrderUpdateReq.ticketReturnOrderDate || !ticketReturnOrderUpdateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
+            if (!ticketReturnOrderUpdateReq.businessAgencyMemberName || !ticketReturnOrderUpdateReq.ticketPeriodId || !ticketReturnOrderUpdateReq.ticketReturnOrderDate || !ticketReturnOrderUpdateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
             if (!ticketReturnOrderUpdateReq.ticketReturnOrderId) { alert(t('Mã không tồn tại')); return; }
             try {
                 //   console.log('update', update);
@@ -221,14 +165,14 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 rewardDate: res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate).toLocaleDateString('vi-VN') : '',
                 quantity: res.quantity.toString() || '',
                 intoMoney: res.totalAmount.toString() ?? '',
-                payer: res.agencyMemberName
+                payer: res.businessAgencyMemberName
             });
             ticketReturnOrderCreateReq.ticketReturnOrderId = res.ticketReturnOrderId;
             ticketReturnOrderCreateReq.ticketReturnOrderDate = res.ticketReturnOrderDate;
             ticketReturnOrderCreateReq.ticketPeriodId = res.ticketPeriodId;
             ticketReturnOrderCreateReq.quantity = res.quantity;
             ticketReturnOrderCreateReq.totalAmount = res.totalAmount;
-            ticketReturnOrderCreateReq.businessAgencyMemberId = res.businessAgencyMemberId;
+            ticketReturnOrderCreateReq.businessAgencyMemberName = res.businessAgencyMemberName;
             ticketReturnOrderCreateReq.description = res.description;
             ticketReturnOrderCreateReq.isUsed = res.isUsed;
             ticketReturnOrderCreateReq.statusId = res.statusId;
@@ -414,16 +358,16 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                 name="payer"
                                 control={control}
                                 label="lottery.payer"
-                                type="select"
+                                //  type="select"
                                 isRequired={true}
                                 onInputChange={function (value: string): void {
-                                    ticketReturnOrderCreateReq.businessAgencyMemberId = value;
+                                    ticketReturnOrderCreateReq.businessAgencyMemberName = value;
                                 }}
                                 validationSchema={customerCreateSchema}
-                                options={userCurrentAgency?.members?.map((e) => ({
-                                    label: e.fullName ?? '',
-                                    value: e.businessAgencyMemberId ?? "",
-                                }))}
+                                // options={userCurrentAgency?.members?.map((e) => ({
+                                //     label: e.fullName ?? '',
+                                //     value: e.businessAgencyMemberId ?? "",
+                                // }))}
                                 errors={errors}
                             />
                             <Text className="text-lg text-black font-medium">

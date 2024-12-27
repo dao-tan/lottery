@@ -35,6 +35,9 @@ import { CreateTicketRewardOrderDeliverScreen } from "../src/screens/ticket-rewa
 import PaymentOrderScreen from "../src/screens/payment-order/payment-order";
 import DetailPaymentOrderScreen from "../src/screens/payment-order/payment-order-detail";
 import { CreatePaymentOrderScreen } from "../src/screens/payment-order/create-payment-order";
+import BankTransferRequestScreen from "../src/screens/bank-transfer-request/bank-transfer-request";
+import BankTransferRequestDetailScreen from "../src/screens/bank-transfer-request/bank-transfer-request-detail";
+import { BankTransferRequestCreateScreen } from "../src/screens/bank-transfer-request/create-bank-transfer-request";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -111,7 +114,10 @@ export default function App() {
                                     <Stack.Screen component={PaymentOrderScreen} name={Paths.PaymentOrderScreen} />
                                     <Stack.Screen component={DetailPaymentOrderScreen} name={Paths.DetailPaymentOrderScreen} />
                                     <Stack.Screen component={CreatePaymentOrderScreen} name={Paths.CreatePaymentOrderScreen} />
-
+                                    {/*PHIEU DE NGHI CK */}
+                                    <Stack.Screen component={BankTransferRequestScreen} name={Paths.BankTransferRequestScreen} />
+                                    <Stack.Screen component={BankTransferRequestDetailScreen} name={Paths.BankTransferRequestDetailScreen} />
+                                    <Stack.Screen component={BankTransferRequestCreateScreen} name={Paths.BankTransferRequestCreateScreen} />
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>

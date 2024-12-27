@@ -199,19 +199,19 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
         let selectedRewardOrders = ticketRewardOrders.filter((e) =>
             values.includes(e.ticketRewardedOrderId ?? '')
         );
-        console.log(selectedRewardOrders);
         let mappedDetails = selectedRewardOrders.map((e) => ({
             ticketRewardedOrderDeliveryDetailId: null,
             ticketRewardedOrderDeliveryId: createReq.ticketRewardedOrderDeliveryId,
             agencyName: e.businessAgencyName,
             totalAmount: e.totalAmount,
             ticketRewardedOrderId: e.ticketRewardedOrderId,
-            ticketDetail15: null,
-            ticketDetail30: null,
-            ticketDetail50: null,
-            ticketDetail2T: null,
-            isRequestTransferred: false,
-            totalTicketQuantity: 0
+            ticketDetail15: action == Actions.New ? null : res?.details.find((f) => e.ticketRewardedOrderId == f.ticketRewardedOrderId)?.ticketDetail15,
+            ticketDetail30: action == Actions.New ? null : res?.details.find((f) => e.ticketRewardedOrderId == f.ticketRewardedOrderId)?.ticketDetail30,
+            ticketDetail50: action == Actions.New ? null : res?.details.find((f) => e.ticketRewardedOrderId == f.ticketRewardedOrderId)?.ticketDetail50,
+            ticketDetail2T: action == Actions.New ? null : res?.details.find((f) => e.ticketRewardedOrderId == f.ticketRewardedOrderId)?.ticketDetail2T,
+            isRequestTransferred: action == Actions.New ? null : res?.details.find((f) => e.ticketRewardedOrderId == f.ticketRewardedOrderId)?.isRequestTransferred,
+            totalTicketQuantity: action == Actions.New ? null : res?.details.find((f) => e.ticketRewardedOrderId == f.ticketRewardedOrderId)?.totalTicketQuantity,
+            hasBankTransferRequestOrder: e.hasBankTransferRequestOrder
         }) as unknown as TicketRewardedOrderDeliveryItemDetailRes);
         createReq.details = [...mappedDetails];
         createReq.totalTransferred = createReq.details.filter((e) => e.isRequestTransferred).length;
@@ -500,8 +500,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                                     <HStack className="flex-1">
                                                         <VStack className="items-end gap-2 ">
                                                             <Text className="text-md font-medium text-typography-900">
-                                                                {/* {e.isRequestTransferred ? 'CK' : 'KO CK'} */}
-                                                                CK
+                                                                {e.hasBankTransferRequestOrder ? 'CK' : ''}
                                                             </Text>
                                                             <Text>{new Intl.NumberFormat('de-DE').format(e.totalAmount ?? 0)}</Text>
                                                         </VStack>

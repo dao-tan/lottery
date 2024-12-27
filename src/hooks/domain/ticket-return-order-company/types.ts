@@ -19,6 +19,7 @@ export interface CompanyTicketReturnOrderRes {
     description: string | null;
     isUsed: boolean | null;
     requestId: string | null;
+    businessAgencyMemberName: string | null;
 }
 export interface CompanyTicketReturnOrderCreateReq {
     ticketReturnOrderId: string | null;
@@ -27,7 +28,7 @@ export interface CompanyTicketReturnOrderCreateReq {
     quantity: number;
     totalAmount: number | null;
     businessAgencyId: string;
-    businessAgencyMemberId: string;
+    businessAgencyMemberName: string;
     receivedById: string | null;
     description: string | null;
     isUsed: boolean | null;
@@ -40,7 +41,7 @@ export interface CompanyTicketReturnOrderUpdateReq {
     quantity: number;
     totalAmount: number | null;
     businessAgencyId: string;
-    businessAgencyMemberId: string;
+    businessAgencyMemberName: string;
     receivedById: string | null;
     description: string | null;
     isUsed: boolean | null;

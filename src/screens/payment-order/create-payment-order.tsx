@@ -350,12 +350,12 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     }, [isExpenditureSuccess, expenditureRes]);
 
     useEffect(() => {
-        if (res && isDetailSuccess) {
+        if (res && isDetailSuccess && action == Actions.Edit) {
             setCreateReq(res);
             reset({
                 paymentOrderId: res?.paymentOrderId || '',
                 paymentOrderDate: res?.paymentOrderDate || new Date().toISOString(),
-                ticketRewardOrder: res?.ticketRewardedOrder?.ticketRewardedOrderId || '',
+                ticketRewardOrder: res?.ticketRewardedOrderId || '',
                 address: res?.customerAddress || '',
                 businessAgencyId: res?.businessAgencyName || '',
                 businessAgencyMemberId: res?.businessAgencyMemberName ?? '',

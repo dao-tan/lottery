@@ -14,7 +14,8 @@ export interface AgencyTicketReturnOrderRes {
     agencyMemberName: string;
     description: string | null;
     isUsed: boolean | null;
-    requestId: string| null;
+    requestId: string | null;
+    businessAgencyMemberName: string;
 }
 export interface AgencyTicketReturnOrderCreateReq {
     ticketReturnOrderId: string | null;
@@ -23,7 +24,7 @@ export interface AgencyTicketReturnOrderCreateReq {
     quantity: number;
     totalAmount: number | null;
     businessAgencyId: string;
-    businessAgencyMemberId: string;
+    businessAgencyMemberName: string;
     description: string | null;
     isUsed: boolean | null;
     statusId: string | null;
@@ -35,7 +36,7 @@ export interface AgencyTicketReturnOrderUpdateReq {
     quantity: number;
     totalAmount: number | null;
     businessAgencyId: string;
-    businessAgencyMemberId: string;
+    businessAgencyMemberName: string;
     description: string | null;
     isUsed: boolean | null;
     statusId: string | null;
@@ -75,7 +76,7 @@ export function convertResToUpdateReq(res: AgencyTicketReturnOrderRes): AgencyTi
     quantity: res.quantity,
     totalAmount: res.totalAmount ?? null,
     businessAgencyId: res.businessAgencyId,
-    businessAgencyMemberId: res.businessAgencyMemberId,
+    businessAgencyMemberName: res.businessAgencyMemberName,
     description: res.description ?? null,
     isUsed: res.isUsed ?? null,
     statusId: res.statusId ?? null,

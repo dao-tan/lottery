@@ -178,7 +178,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Người trả:', res?.agencyName ?? '',],
+                ['Người trả:', res?.businessAgencyMemberName ?? '',],
                 widths,
                 ['left', 'left'],
 
@@ -427,7 +427,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         numberOfLines={1}
                                                         ellipsizeMode="tail"
                                                     >
-                                                        {res?.agencyMemberName ?? '_'}
+                                                        {res?.businessAgencyMemberName ?? '_'}
                                                     </Text>
                                                 </VStack>
                                                 <VStack className="gap-3">

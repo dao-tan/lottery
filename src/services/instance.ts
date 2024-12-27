@@ -1,5 +1,9 @@
 import axios, { AxiosError } from 'axios';
 import { getItem } from '../common/local_storage';
+import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
+import { RootStackParamList } from '../navigation/types';
+import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
+import { Paths } from '../navigation/paths';
 
 export const  API_URL = process.env.EXPO_PUBLIC_API_URL;
 
@@ -27,10 +31,17 @@ apiClient.interceptors.response.use(
     return response;
   },
   async (error: AxiosError) => {
-    const originalRequest = error.config;
-    // if (error.response.status === 401 && !originalRequest._retry) {
-    //   originalRequest._retry = true;
-    // }
+    if (error.status === 401) {
+      console.log('jjj');
+//       const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+//  navigation.dispatch(
+//                  CommonActions.reset({
+//                      index: 0,
+//                      routes: [{ name: Paths.SignIn }],
+//                  })
+//              );
+//       return;
+    }
     return Promise.reject(error);
   }
 );

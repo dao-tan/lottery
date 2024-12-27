@@ -5,6 +5,8 @@ export interface TicketRewardedOrderRes {
     statusName?: string;
     ticketTypePriceId: string;
     ticketTypePriceName?: string;
+    ticketPeriodId?: string;
+    rewardDate?: string;
     customerTypeId: string;
     customerTypeName?: string;
     businessAgencyId: string | null;
@@ -21,11 +23,11 @@ export interface TicketRewardedOrderRes {
     isUsed: boolean | null;
     requestId: string | null;
     totalAmount?: number;
-    paymentOrderId?: string | null;
-    bankTransferRequestOrderId?:string | null;
+    hasBankTransferRequestOrder: boolean;
+    paymentOrderId?: string;
+    bankTransferRequestOrderId? : string;
     ticketRewardedOrderDetails: TicketRewardedOrderDetailRes[];
 }
-
 export interface TicketRewardedOrderReq {
     ticketRewardedOrderId: string | null;
     ticketRewardedOrderDate: string;

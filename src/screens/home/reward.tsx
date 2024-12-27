@@ -12,11 +12,14 @@ import {
     Box,
 } from "../../components/ui";
 import {
+    BanknoteIcon,
     ClipboardCheck,
     ClipboardList,
+    CreditCardIcon,
     LayoutDashboardIcon,
     LucideIcon,
     MonitorCheckIcon,
+    PiggyBankIcon,
     ReceiptIcon,
     ReceiptText,
     TruckIcon,
@@ -44,11 +47,11 @@ const RewardScreen = () => {
             label: "Phiếu\nthanh toán",
             path: Paths.PaymentOrderScreen
         },
-        // {
-        //     icon: ClipboardList,
-        //     label: "Phiếu đề\nnghị CK",
-        //     path: null
-        // },
+        {
+            icon: CreditCardIcon,
+            label: "Phiếu đề\nnghị CK",
+            path: Paths.BankTransferRequestScreen
+        },
 
     ];
     const options2 = [

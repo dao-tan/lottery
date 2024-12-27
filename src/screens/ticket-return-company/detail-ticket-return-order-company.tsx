@@ -197,7 +197,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Người trả:', res?.agencyMemberName ?? '',],
+                ['Người trả:', res?.businessAgencyMemberName ?? '',],
                 widths,
                 ['left', 'left'],
 
@@ -465,7 +465,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                                             numberOfLines={1} // Limit to 2 lines
                                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                                         >
-                                                            {res?.agencyMemberName ?? '_'}
+                                                            {res?.businessAgencyMemberName ?? '_'}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>

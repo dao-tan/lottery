@@ -157,7 +157,21 @@
       "next": "Next",
       "searchDescription": "Search by code or description",
       "findByNumberOfVotes": "Search by code",
-      "findByTicketDeliveryCode": "Search by code"
+      "findByTicketDeliveryCode": "Search by code",
+      "bankTransferRequestOrder": "Bank transfer request order",
+      "bankTransferRequestOrderIdExisted": "Bank transfer request order id existed",
+      "bankTransferRequestOrderDetail": "Bank transfer request order detail",
+      "numberProposedVotes": "Number proposed votes",
+      "findByNumberOfVotesOrPaymentOrderId": "Search by code",
+      "recommendedDate": "Recommended date",
+      "paymentAmount": "Payment amount",
+      "proponent": "Proponent",
+      "nameOfAccountOwner": "Name of account owner",
+      "bankAccountNumber": "Bank account number",
+      "bankName": "Bank",
+      "votes": "Number of votes",
+      "search": "Search",
+      "paymentOrderDate": "Payment order date"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

@@ -69,7 +69,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
         quantity: 0,
         totalAmount: 0,
         businessAgencyId: '',
-        businessAgencyMemberId: '',
+        businessAgencyMemberName: '',
         receivedById: null,
         description: null,
         isUsed: true,
@@ -82,7 +82,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
         quantity: 0,
         totalAmount: 0,
         businessAgencyId: '',
-        businessAgencyMemberId: '',
+        businessAgencyMemberName: '',
         receivedById: null,
         description: null,
         isUsed: true,
@@ -109,7 +109,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
     const onSubmit = async () => {
         console.log(ticketReturnOrderCreateReq);
 
-        if (!ticketReturnOrderCreateReq.businessAgencyMemberId || !ticketReturnOrderCreateReq.businessAgencyId || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
+        if (!ticketReturnOrderCreateReq.businessAgencyMemberName || !ticketReturnOrderCreateReq.businessAgencyId || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
         if (action == Actions.New) {
             setIsLoading(true);
             try {
@@ -130,7 +130,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             ticketReturnOrderUpdateReq = ticketReturnOrderCreateReq as CompanyTicketReturnOrderUpdateReq;
             if (!ticketReturnOrderUpdateReq.ticketReturnOrderId) { alert(t('Mã không tồn tại')); return; }
             try {
-                //   console.log('update', update);
+                console.log('update', ticketReturnOrderUpdateReq);
                 await updateTicketReturnOrderAsync({ id: ticketReturnOrderUpdateReq.ticketReturnOrderId!, body: ticketReturnOrderUpdateReq })
                 setIsLoading(false);
                 setIsDialogOpen(true);
@@ -174,7 +174,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                 rewardDate: res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate).toLocaleDateString('vi-VN') : '',
                 quantity: res.quantity.toString() || '',
                 intoMoney: res.totalAmount.toString() ?? '',
-                payer: res.agencyMemberName,
+                payer: res.businessAgencyMemberName ?? '',
                 customer: res.agencyName,
                 receive: res.receivedByName ?? '',
             });
@@ -184,7 +184,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             ticketReturnOrderCreateReq.ticketPeriodId = res.ticketPeriodId;
             ticketReturnOrderCreateReq.quantity = res.quantity;
             ticketReturnOrderCreateReq.totalAmount = res.totalAmount;
-            ticketReturnOrderCreateReq.businessAgencyMemberId = res.businessAgencyMemberId;
+            ticketReturnOrderCreateReq.businessAgencyMemberName = res.businessAgencyMemberName ?? '';
             ticketReturnOrderCreateReq.description = res.description;
             ticketReturnOrderCreateReq.isUsed = res.isUsed;
             ticketReturnOrderCreateReq.statusId = res.statusId;
@@ -413,21 +413,21 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                 errors={errors}
                             />
                             <CmFormInput
-                                className="flex-1"
+                                isReadOnly={isLoading}
+                                className="w-full ios:pb-20 android:pb-10"
                                 name="payer"
                                 control={control}
-                                label={t("lottery.payer")}
-                                type="select"
-                                isReadOnly={isLoading}
+                                label="lottery.payer"
+                                //  type="select"
                                 isRequired={true}
-                                onInputChange={(value: string) => {
-                                    ticketReturnOrderCreateReq.businessAgencyMemberId = value;
+                                onInputChange={function (value: string): void {
+                                    ticketReturnOrderCreateReq.businessAgencyMemberName = value;
                                 }}
                                 validationSchema={customerCreateSchema}
-                                options={memberAgency?.map((e) => ({
-                                    label: e.fullName ?? "",
-                                    value: e.businessAgencyMemberId ?? "",
-                                }))}
+                                // options={userCurrentAgency?.members?.map((e) => ({
+                                //     label: e.fullName ?? '',
+                                //     value: e.businessAgencyMemberId ?? "",
+                                // }))}
                                 errors={errors}
                             />
                             <CmFormInput

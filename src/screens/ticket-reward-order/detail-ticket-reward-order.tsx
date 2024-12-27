@@ -130,7 +130,12 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         }, 2000);
     }, []);
     const navigateToPaymentOrder = async (id: string) => {
+        if (!id) return;
         navigation.navigate(Paths.DetailPaymentOrderScreen, { id });
+    }
+    const navigateToBankTransferRequest = async (id: string) => {
+        if (!id) return;
+        navigation.navigate(Paths.BankTransferRequestDetailScreen, { id });
     }
 
     const handleBarcode = useCallback(async (id: string) => {
@@ -459,9 +464,9 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     >
                                                         {t('lottery.paymentOrder')}
                                                     </Text>
-                                                    {res?.paymentOrderId ? <Text onPress={() => navigateToPaymentOrder(res?.paymentOrderId ?? '')}
+                                                    {res?.paymentOrderId ? <Text underline={true} onPress={() => navigateToPaymentOrder(res?.paymentOrderId ?? '')}
                                                         numberOfLines={1}
-                                                        ellipsizeMode="tail" className="text-blue-600" underline={true}
+                                                        ellipsizeMode="tail" className="text-blue-600"
                                                     >
                                                         {res?.paymentOrderId ?? '_'}
                                                     </Text> : ''}
@@ -472,7 +477,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     >
                                                         {t('lottery.transferRequest')}
                                                     </Text>
-                                                    <Text
+                                                    <Text onPress={() => navigateToBankTransferRequest(res?.bankTransferRequestOrderId ?? '')}
                                                         numberOfLines={1}
                                                         ellipsizeMode="tail" className="text-blue-600" underline={true}
                                                     >

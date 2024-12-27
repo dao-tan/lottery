@@ -525,7 +525,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                         </VStack>
                                                         <VStack className=" flex-1 items-end gap-2">
                                                             <Text className="text-md font-medium text-typography-900">
-                                                                CK
+                                                                {item?.hasBankTransferRequestOrder ? 'CK' : ''}
                                                             </Text>
                                                             <Text>{new Intl.NumberFormat('de-DE').format(item.totalAmount ?? 0)}</Text>
 

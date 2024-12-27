@@ -150,7 +150,21 @@
       "next": "Tiếp",
       "searchDescription": "Tìm theo mã hoặc theo mô tả",
       "findByNumberOfVotes": "Tìm theo số phiếu, mã bảng kê",
-      "findByTicketDeliveryCode": "Tìm theo số phiếu"
+      "findByTicketDeliveryCode": "Tìm theo số phiếu",
+      "bankTransferRequestOrder": "Phiếu đề nghị chuyển khoản",
+      "bankTransferRequestOrderIdExisted": "Mã phiếu đề nghị chuyển khoản đã tồn tại",
+      "bankTransferRequestOrderDetail": "Chi tiết phiếu đề nghị CK",
+      "numberProposedVotes": "Số phiếu đề nghị",
+      "findByNumberOfVotesOrPaymentOrderId": "Tìm theo số phiếu đề nghị, số phiếu thanh toán",
+      "recommendedDate": "Ngày đề nghị",
+      "paymentAmount": "Số tiền thanh toán (đ)",
+      "proponent": "Người đề nghị",
+      "nameOfAccountOwner": "Tên chủ tài khoản",
+      "bankAccountNumber": "Số tài khoản",
+      "bankName": "Ngân hàng",
+      "votes": "Số phiếu",
+      "search": "Tìm kiếm",
+      "paymentOrderDate": "Ngày lập phiếu thanh toán"
     },
     "com": {
       "returnProcess": "Trả duyệt",

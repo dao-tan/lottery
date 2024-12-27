@@ -54,6 +54,7 @@ export interface TicketRewardedOrderDeliveryItemDetailRes {
     totalAmount?: number;
     totalTicketQuantity: number;
     isRequestTransferred: boolean;
+    hasBankTransferRequestOrder?: boolean;
 }
 
 export interface TicketRewardedOrderDeliveryRes {
