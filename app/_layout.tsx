@@ -38,6 +38,9 @@ import { CreatePaymentOrderScreen } from "../src/screens/payment-order/create-pa
 import BankTransferRequestScreen from "../src/screens/bank-transfer-request/bank-transfer-request";
 import BankTransferRequestDetailScreen from "../src/screens/bank-transfer-request/bank-transfer-request-detail";
 import { BankTransferRequestCreateScreen } from "../src/screens/bank-transfer-request/create-bank-transfer-request";
+import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
+import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
+import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -118,6 +121,10 @@ export default function App() {
                                     <Stack.Screen component={BankTransferRequestScreen} name={Paths.BankTransferRequestScreen} />
                                     <Stack.Screen component={BankTransferRequestDetailScreen} name={Paths.BankTransferRequestDetailScreen} />
                                     <Stack.Screen component={BankTransferRequestCreateScreen} name={Paths.BankTransferRequestCreateScreen} />
+
+                                    <Stack.Screen component={TicketTransferExpertiseOrderScreen} name={Paths.TicketTransferExpertiseOrderScreen} />
+                                    <Stack.Screen component={TicketTransferExpertiseOrderDetailScreen} name={Paths.TicketTransferExpertiseOrderDetailScreen} />
+                                    <Stack.Screen component={TicketTransferExpertiseOrderCreateScreen} name={Paths.TicketTransferExpertiseOrderCreateScreen} />
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>

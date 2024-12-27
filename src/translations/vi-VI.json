@@ -164,7 +164,14 @@
       "bankName": "Ngân hàng",
       "votes": "Số phiếu",
       "search": "Tìm kiếm",
-      "paymentOrderDate": "Ngày lập phiếu thanh toán"
+      "paymentOrderDate": "Ngày lập phiếu thanh toán",
+      "handoverDate": "Ngày bàn giao",
+      "applicationNumber": "Số phiếu",
+      "ticketTransferExpertiseOrder": "Phiếu bàn giao vé trúng thẩm định",
+      "comparisonDate": "Ngày so cùi",
+      "ticketType": "Loại vé",
+      "winningTicketHasUnusualElement": "ĐNTT vé trúng có YTBT"
+
     },
     "com": {
       "returnProcess": "Trả duyệt",
