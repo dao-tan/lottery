@@ -31,7 +31,13 @@ export interface TicketTransferExpertiseOrderRes {
     isUsed: boolean;
     ticketTransferExpertiseOrderDetails: TicketTransferExpertiseOrderDetailRes[];
 }
-
+export interface TicketRewardedWorkOrderDetailTicketRes {
+    ticketPeriodId: string | null;
+    rewardDate: string;
+    prizeStructureDetailId: string | null;
+    prizePrice: number;
+    quantity: number;
+}
 export interface TicketTransferExpertiseOrderDetailRes {
     ticketTransferExpertiseOrderDetailId: string;
     ticketTransferExpertiseOrderId: string | null;

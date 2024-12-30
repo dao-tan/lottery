@@ -5,6 +5,8 @@ import { SearchParam, TicketTransferExpertiseOrderCreateReq, TicketTransferExper
 const enum TicketTransferExpertiseKey {
   allTicketTransferExpertise = 'getAllTicketTransferExpertise',
   ticketTransferExpertiseById = 'getTicketTransferExpertiseById',
+  detailsFromTicketRewardedWorkOrderDetailTickets = 'getDetailsFromTicketRewardedWorkOrderDetailTickets',
+  
 }
 
 const useTicketTransferExpertiseByIdQuery = (id: string) => {
@@ -20,7 +22,13 @@ const useGetAllTicketTransferExpertiseQuery = (param: SearchParam) => {
     queryFn: () => TicketTransferExpertiseOrderService.getAll(param),
   });
 };
-
+const useGetDetailsFromTicketRewardedWorkOrderDetailTickets = (params:{ticketTypePriceId?: string| null, startDate?: string| null, endDate?:string| null} )=>{
+  return useQuery({
+    enabled:!!params.ticketTypePriceId && !!params.startDate && !!params.endDate, 
+    queryKey: [TicketTransferExpertiseKey.detailsFromTicketRewardedWorkOrderDetailTickets, params],
+    queryFn: () => TicketTransferExpertiseOrderService.getDetailsFromTicketRewardedWorkOrderDetailTickets(params),
+  });
+}
 const useUpdateWorkflowRequestMutation = () => {
   const client = useQueryClient();
   return useMutation({
@@ -119,5 +127,6 @@ export const useTicketTransferExpertise = () => {
     useUpdateWorkflowRequestMutation,
     useUpdateTicketTransferExpertiseMutation,
     useCreateTicketTransferExpertiseMutation,
+    useGetDetailsFromTicketRewardedWorkOrderDetailTickets
   };
 };

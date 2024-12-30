@@ -10,6 +10,8 @@ import {
     Pressable,
     View,
     Heading,
+    HStack,
+    Divider,
 } from "../../components/ui";
 
 import { useForm } from "react-hook-form";
@@ -35,89 +37,144 @@ import { CmSelectType } from "../../hooks/domain/common-code/types";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
-import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
-import { BankTransferRequestOrderCreateReq, BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
-
+import { TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderDetailCreateReq } from "@/src/hooks/domain/ticket-transfer-expertise-order/type";
+import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
+import  moment from 'moment'
+import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
+import { useUser } from "@/src/hooks";
+import Refresh from '../../components/ui/error/error';
+import { TicketRewardedWorkOrderDetailTicketRes } from '../../hooks/domain/ticket-transfer-expertise-order/type';
+import { cloneDeep } from "lodash";
 const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const action = route.params.action;
-    const bankTransferRequestCreateSchema = z.object({
-        bankTransferRequestOrderId: z.string(),//MA BANG KE
-        bankTransferRequestOrderDate: z.string().min(1, t("lottery.required"),),//NGAY BANG KE
-        paymentOrder: z.string(),
-        paymentOrderDate: z.string(),
-        zone: z.string(),
-        totalAmount: z.string(),
-        requestByType: z.string(),
-        businessAgency: z.string(),
-        businessAgencyMember: z.string(),
-        bankAccountName: z.string(),
-        bankAccountNumber: z.string(),
-        bankName: z.string(),
+    const ticketTransferExpertiseCreateSchema = z.object({
+        ticketTransferExpertiseOrderId: z.string(),//MA BANG KE
+        ticketTransferExpertiseOrderDate: z.string().min(1, t("lottery.required"),),//NGAY BANG KE
+        stubsComparedDateStartDate: z.string(),
+        stubsComparedDateEndDate: z.string(),
+        ticketTypeName: z.string(),
+        ticketTypePriceName: z.string(),
+        paymentProposalTicketUnusualId: z.string(),
+        deliveryByName: z.string(),
+        deliveryUnit: z.string(),
+        receivedByName: z.string(),
+        receivedUnit: z.string(),
+        remark: z.string(),
     });
-    const [createReq, setCreateReq] = useState<BankTransferRequestOrderCreateReq>({
-        bankTransferRequestOrderId: '',
-        bankTransferRequestOrderDate: new Date().toISOString(),
-        paymentOrderId: '',
-        statusId: 'BANK_TRANSFER_REQUEST_ORDER_STATUS_NEW',
-        zoneId: '',
-        totalAmount: 0,
-        requestByTypeId: 'AGENCY',
-        businessAgencyId: '',
-        businessAgencyMemberId: '',
-        bankAccountName: '',
-        bankAccountNumber: '',
-        bankName: '',
-        description: null,
+    const [createReq, setCreateReq] = useState<TicketTransferExpertiseOrderCreateReq>({
+        ticketTransferExpertiseOrderId: null,
+        ticketTransferExpertiseOrderDate: new Date().toISOString(),
+        paymentProposalTicketUnusualId: null,
+        statusId: 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW',
+        ticketTypeId: "ITEM_TYPE_VTT",
+        ticketTypePriceId: null,
+        deliveryById: null,
+        receivedById: null,
+        stubsComparedDateStartDate: moment().weekday(1).startOf('day').toISOString(),
+        stubsComparedDateEndDate: moment().weekday(7).endOf('day').toISOString(),
+        remark: null,
+        requestId: null,
         isUsed: true,
-        requestId: null
+        ticketTransferExpertiseOrderDetails: []
     });
-
+    const Tab = createMaterialTopTabNavigator();
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [requestByType, setRequestByType] = useState('AGENCY');
+
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
-    const { useGetAllPaymentOrderQuery } = usePaymentOrder();
-    const { useCreateBankTransferRequestMutation, useUpdateBankTransferRequestMutation, useBankTransferRequestByIdQuery } = useBankTransferRequest();
-    const { mutateAsync: create } = useCreateBankTransferRequestMutation();
-    const { mutateAsync: update } = useUpdateBankTransferRequestMutation();
+
+    const { useTicketTypeByIdQuery } = useTicketType(); 
+    const { data: ticketTypes } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+
+    const { useGetAllUserQuery } = useUser();
+    const { data: users } = useGetAllUserQuery({activeFlag: 'Y'});
+    const { useCreateTicketTransferExpertiseMutation, 
+        useGetDetailsFromTicketRewardedWorkOrderDetailTickets,useUpdateTicketTransferExpertiseMutation, useTicketTransferExpertiseByIdQuery } = useTicketTransferExpertise();
+        // const [params, setParams] = useState<{ticketTypePriceId?: string| null, startDate?: string| null, endDate?:string| null}>({
+        //     ticketTypePriceId: null,
+        //         startDate: moment().weekday(1).startOf('day').toISOString(),
+        //         endDate: moment().weekday(7).endOf('day').toISOString(),
+        //     });
+    const { data: details , isSuccess:isGetDetailSucess, isLoading:isGetDetailLoading, refetch: getDetail} = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ticketTypePriceId: createReq.ticketTypePriceId, startDate: createReq.stubsComparedDateStartDate, endDate: createReq.stubsComparedDateEndDate});
+    
+    const getComparedTicketData =  async ()=>{
+        await getDetail();
+    }
+        
+    const { mutateAsync: create } = useCreateTicketTransferExpertiseMutation();
+    const { mutateAsync: update } = useUpdateTicketTransferExpertiseMutation();
     const { data: res, isSuccess: isDetailSuccess, refetch } =
-        action === Actions.Edit ? useBankTransferRequestByIdQuery(route.params.id!) : { data: null, };
-    const { data: paymentOder, isLoading: isPaymentLoading } =
-        useGetAllPaymentOrderQuery({ statusId: 'PAYMENT_ORDER_STATUS_DONE' });
+        action === Actions.Edit ? useTicketTransferExpertiseByIdQuery(route.params.id!) : { data: null, };
+
     const { useCommonCodeById } = useCommonCode();
-    const { data: zones, refetch: getZone } = useCommonCodeById('ZONE')
     const { useGetAllAgencyQuery } = useAgency();
     const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError } = useGetAllAgencyQuery({ isUsed: true });
 
-    const requestByTypes: CmSelectType[] = [
-        { id: 'AGENCY', name: 'Đại lý' },
-        { id: 'AUTHORIZED_STAFF', name: 'Nhân viên uỷ quyền' }
-    ];
-    const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<bankTransferRequestSchemaType>({
-        resolver: zodResolver(bankTransferRequestCreateSchema),
+    const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<ticketTransferExpertiseSchemaType>({
+        resolver: zodResolver(ticketTransferExpertiseCreateSchema),
         defaultValues: {
-            bankTransferRequestOrderDate: new Date().toISOString(),
-            requestByType: 'Đại lý',
+            ticketTransferExpertiseOrderDate: new Date().toISOString(),
+            stubsComparedDateStartDate: moment().weekday(1).startOf('day').toISOString(),
+            stubsComparedDateEndDate: moment().weekday(7).endOf('day').toISOString(),
+            ticketTypeName: 'Vé số truyền thống'
         },
     });
-    type bankTransferRequestSchemaType = z.infer<typeof bankTransferRequestCreateSchema>;
+    const isNullOrWhiteSpace = (str: string| null) => {
+        return !str || /^\s*$/.test(str);
+    }
+
+    type ticketTransferExpertiseSchemaType = z.infer<typeof ticketTransferExpertiseCreateSchema>;
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
     const onSubmit = async () => {
-        if (!createReq.paymentOrderId || !createReq.bankTransferRequestOrderDate || !createReq.zoneId || !createReq.paymentOrderId || !createReq.totalAmount || !createReq.requestByTypeId || !createReq.businessAgencyId || !createReq.bankAccountName || !createReq.bankAccountNumber || !createReq.bankAccountName) {
+        const ticketTransferExpertiseOrderCreateReq: TicketTransferExpertiseOrderCreateReq = cloneDeep(createReq) as TicketTransferExpertiseOrderCreateReq;
+        if(details)
+        {
+            const ticketTransferExpertiseOrderDetails :TicketTransferExpertiseOrderDetailCreateReq[]  = details.map(e => ({
+                ticketPeriodId: e.ticketPeriodId!,
+                rewardDate: e.rewardDate,
+                prizeStructureDetailId : e.prizeStructureDetailId!,
+                quantity : e.quantity,
+                prizePrice : e.prizePrice,
+                remark : null,
+                ticketTransferExpertiseOrderId : null
+            }));
+            ticketTransferExpertiseOrderCreateReq.ticketTransferExpertiseOrderDetails = ticketTransferExpertiseOrderDetails;
+        }
+        //
+
+        if(isNullOrWhiteSpace(createReq.stubsComparedDateEndDate) 
+            || isNullOrWhiteSpace(createReq.stubsComparedDateStartDate)
+            || isNullOrWhiteSpace(createReq.ticketTransferExpertiseOrderDate)
+            || isNullOrWhiteSpace(createReq.ticketTypePriceId)
+            || isNullOrWhiteSpace(createReq.deliveryById) )
+        {
             alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
         setIsLoading(true);
         if (action == Actions.New) {
             try {
-                var req = createReq as BankTransferRequestOrderCreateReq;
-                console.log(req);
-                await create(req);
+                const ticketTransferExpertiseOrderCreateReq: TicketTransferExpertiseOrderCreateReq = cloneDeep(createReq) as TicketTransferExpertiseOrderCreateReq;
+                if(details)
+                {
+                    const ticketTransferExpertiseOrderDetails :TicketTransferExpertiseOrderDetailCreateReq[]  = details.map(e => ({
+                        ticketPeriodId: e.ticketPeriodId!,
+                        rewardDate: e.rewardDate,
+                        prizeStructureDetailId : e.prizeStructureDetailId!,
+                        quantity : e.quantity,
+                        prizePrice : e.prizePrice,
+                        remark : null,
+                        ticketTransferExpertiseOrderId : null
+                    }));
+                    ticketTransferExpertiseOrderCreateReq.ticketTransferExpertiseOrderDetails = ticketTransferExpertiseOrderDetails;
+                }
+                console.log(ticketTransferExpertiseOrderCreateReq);
+                await create(ticketTransferExpertiseOrderCreateReq);
                 setIsLoading(false);
                 setIsDialogOpen(true);
             } catch (error) {
-                if (error == "message.paymentOrderIdExisted") {
+                if (error == "message.paymentProposalTicketUnusualExisted") {
                     console.log(error);
                     setIsDialogOpenError(true);
 
@@ -125,22 +182,22 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 setIsLoading(false);
             }
         }
-        if (action == Actions.Edit && createReq.paymentOrderId != null) {
-            try {
-                console.log(createReq);
+        // if (action == Actions.Edit && createReq.paymentOrderId != null) {
+        //     try {
+        //         console.log(createReq);
 
-                var reqUpdate = createReq as BankTransferRequestOrderUpdateReq;
-                reqUpdate.businessAgencyMemberId = createReq.businessAgencyMemberId;
-                console.log(reqUpdate);
+        //         var reqUpdate = createReq as TicketTransferExpertiseOrderUpdateReq;
+        //         reqUpdate.businessAgencyMemberId = createReq.businessAgencyMemberId;
+        //         console.log(reqUpdate);
 
-                await update({ id: createReq.bankTransferRequestOrderId!, req: reqUpdate });
-                setIsLoading(false);
-                setIsDialogOpen(true);
-            } catch (error) {
-                console.error('Error updating order:', error);
-                setIsLoading(false);
-            }
-        }
+        //         await update({ id: createReq.ticketTransferExpertiseOrderId!, req: reqUpdate });
+        //         setIsLoading(false);
+        //         setIsDialogOpen(true);
+        //     } catch (error) {
+        //         console.error('Error updating order:', error);
+        //         setIsLoading(false);
+        //     }
+        // }
 
     };
     const handleClose = () => {
@@ -154,339 +211,418 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         setIsDialogOpen(false);
         navigation.goBack();
     }
-
+    // useEffect(() => {
+    //     if(isGetDetailSucess){
+    //         setIsGetDetail(false);
+    //     }   
+    // })
     useEffect(() => {
-        if (isDetailSuccess && res && action == Actions.Edit) {
-            reset({
-                bankTransferRequestOrderId: res.bankTransferRequestOrderId || '',
-                bankTransferRequestOrderDate: res?.bankTransferRequestOrderDate || '',
-                paymentOrder: res.paymentOrderId,
-                paymentOrderDate: res?.paymentOrderDate ? new Date(res!.paymentOrderDate).toLocaleDateString('vi-VN') : '',
-                zone: res?.zoneName,
-                requestByType: res.requestByTypeName,
-                businessAgency: res?.businessAgencyName,
-                businessAgencyMember: res?.businessAgencyMemberName ?? '',
-                bankAccountName: res?.bankAccountName,
-                bankAccountNumber: res?.bankAccountNumber,
-                bankName: res?.bankName,
-            });
+        // if (isDetailSuccess && res && action == Actions.Edit) {
+        //     reset({
+        //         ticketTransferExpertiseOrderId: res.ticketTransferExpertiseOrderId || '',
+        //         ticketTransferExpertiseOrderDate: res?.ticketTransferExpertiseOrderDate || '',
+        //         paymentOrder: res.paymentOrderId,
+        //         paymentOrderDate: res?.paymentOrderDate ? new Date(res!.paymentOrderDate).toLocaleDateString('vi-VN') : '',
+        //         zone: res?.zoneName,
+        //         requestByType: res.requestByTypeName,
+        //         businessAgency: res?.businessAgencyName,
+        //         businessAgencyMember: res?.businessAgencyMemberName ?? '',
+        //         bankAccountName: res?.bankAccountName,
+        //         bankAccountNumber: res?.bankAccountNumber,
+        //         bankName: res?.bankName,
+        //     });
 
-            createReq.bankTransferRequestOrderId = res.bankTransferRequestOrderId;
-            createReq.bankTransferRequestOrderDate = res.bankTransferRequestOrderDate;
-            createReq.paymentOrderId = res.paymentOrderId ?? '';
-            createReq.totalAmount = res.totalAmount;
-            createReq.requestByTypeId = res.requestByTypeId;
-            createReq.businessAgencyId = res.businessAgencyId;
-            createReq.businessAgencyMemberId = res.businessAgencyMemberId;
-            createReq.bankAccountName = res.bankAccountName;
-            createReq.bankAccountNumber = res.bankAccountNumber;
-            createReq.bankName = res.bankName;
-            createReq.description = res.description;
-            createReq.zoneId = res.zoneId;
-            createReq.statusId = res.statusId;
-            createReq.isUsed = res.isUsed;
-            createReq.requestId = res.requestId;
-            setCreateReq(createReq);
-            onChooseAgency();
-            setRequestByType(res.requestByTypeId ?? 'AGENCY');
-            setValue('businessAgencyMember', res?.businessAgencyMemberName ?? '');
-        }
+        //     createReq.ticketTransferExpertiseOrderId = res.ticketTransferExpertiseOrderId;
+        //     createReq.ticketTransferExpertiseOrderDate = res.ticketTransferExpertiseOrderDate;
+        //     createReq.paymentOrderId = res.paymentOrderId ?? '';
+        //     createReq.totalAmount = res.totalAmount;
+        //     createReq.requestByTypeId = res.requestByTypeId;
+        //     createReq.businessAgencyId = res.businessAgencyId;
+        //     createReq.businessAgencyMemberId = res.businessAgencyMemberId;
+        //     createReq.bankAccountName = res.bankAccountName;
+        //     createReq.bankAccountNumber = res.bankAccountNumber;
+        //     createReq.bankName = res.bankName;
+        //     createReq.description = res.description;
+        //     createReq.zoneId = res.zoneId;
+        //     createReq.statusId = res.statusId;
+        //     createReq.isUsed = res.isUsed;
+        //     createReq.requestId = res.requestId;
+        //     setCreateReq(createReq);
+        //     onChooseAgency();
+        //     setRequestByType(res.requestByTypeId ?? 'AGENCY');
+        //     setValue('businessAgencyMember', res?.businessAgencyMemberName ?? '');
+        // }
     }, [isDetailSuccess, res]);
 
     const [isCalendarVisible, setCalendarVisible] = useState(false);
+    const [isCalendarStartDateVisible, setCalendarStartDateVisible] = useState(false);
+    const [isCalendarEndDateVisible, setCalendarEndDateVisible] = useState(false);
 
     const showCalendar = () => {
         setCalendarVisible(true);
     };
-
+    const showCalendarStartDate = () => {
+        setCalendarStartDateVisible(true);
+    };
+    const showCalendarEndDate = () => {
+        setCalendarEndDateVisible(true);
+    };
     const onChooseAgency = () => {
-        if (!agencies || !createReq.businessAgencyId) return;
-        const selectedAgency = agencies!.find(agency => agency.businessAgencyId === createReq.businessAgencyId);
-        if (selectedAgency) {
+        // if (!agencies || !createReq.businessAgencyId) return;
+        // const selectedAgency = agencies!.find(agency => agency.businessAgencyId === createReq.businessAgencyId);
+        // if (selectedAgency) {
 
-            setMemberAgency([...selectedAgency.members]);
-        }
+        //     setMemberAgency([...selectedAgency.members]);
+        // }
     }
 
     const handleChoosePaymentOrder = (id: string) => {
-        if (!paymentOder) return;
-        var selectedOrder = paymentOder!.find(agency => agency.paymentOrderId === id);
-        if (selectedOrder) {
-            // createReq.paymentOrderDate = selectedOrder.paymentOrderDate;
-            const createReqAmount = selectedOrder.paymentOrderDetails?.find((e) => e.totalIncomeExpenditureId == 'BANK_TRANSFER_REQUEST_ODER')?.amount;
-            createReq.totalAmount = createReqAmount ?? null;
-            createReq.businessAgencyId = selectedOrder.businessAgencyId ?? '';
-            onChooseAgency();
-            createReq.businessAgencyMemberId = selectedOrder.businessAgencyMemberId;
-            setValue('paymentOrderDate', selectedOrder?.paymentOrderDate ? new Date(selectedOrder!.paymentOrderDate).toLocaleDateString('vi-VN') : '');
-            setValue('requestByType', selectedOrder.customerTypeName ?? '');
-            setValue('businessAgency', selectedOrder.businessAgencyName ?? '');
-            setValue('businessAgencyMember', selectedOrder.businessAgencyMemberName ?? '');
+        // if (!paymentOder) return;
+        // var selectedOrder = paymentOder!.find(agency => agency.paymentOrderId === id);
+        // if (selectedOrder) {
+        //     // createReq.paymentOrderDate = selectedOrder.paymentOrderDate;
+        //     const createReqAmount = selectedOrder.paymentOrderDetails?.find((e) => e.totalIncomeExpenditureId == 'BANK_TRANSFER_REQUEST_ODER')?.amount;
+        //     createReq.totalAmount = createReqAmount ?? null;
+        //     createReq.businessAgencyId = selectedOrder.businessAgencyId ?? '';
+        //     onChooseAgency();
+        //     createReq.businessAgencyMemberId = selectedOrder.businessAgencyMemberId;
+        //     setValue('paymentOrderDate', selectedOrder?.paymentOrderDate ? new Date(selectedOrder!.paymentOrderDate).toLocaleDateString('vi-VN') : '');
+        //     setValue('requestByType', selectedOrder.customerTypeName ?? '');
+        //     setValue('businessAgency', selectedOrder.businessAgencyName ?? '');
+        //     setValue('businessAgencyMember', selectedOrder.businessAgencyMemberName ?? '');
 
-        } else {
-            createReq.totalAmount = null;
-            createReq.businessAgencyId = '';
-            createReq.businessAgencyMemberId = null;
-        }
+        // } else {
+        //     createReq.totalAmount = null;
+        //     createReq.businessAgencyId = '';
+        //     createReq.businessAgencyMemberId = null;
+        // }
 
     }
 
 
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="flex-1">
-                <Box className="md:hidden">
-                    <MobileHeader title={t('lottery.bankTransferRequestOrder')} />
-                </Box>
+            <Box className="md:hidden">
+                <MobileHeader title={t('lottery.ticketTransferExpertiseOrder')} />
+            </Box>
+        <Tab.Navigator
+            screenOptions={{
+                tabBarActiveTintColor: '#2563eb',
+                tabBarInactiveTintColor: 'gray',
+                tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
+                tabBarLabelStyle: { fontSize: 14 },
+                tabBarStyle: { backgroundColor: '#f8f8f8' },
+            }}
+        >
+            <Tab.Screen
+                name={t('lottery.general')}
+                children={() => (
+                    <View className="h-full w-full bg-background-0">
+                    <VStack className="flex-1">
+                        <VStack className="h-full w-full bg-background-0">
+                            {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Error fetching todos</Heading> : (
+                                <ScrollView showsVerticalScrollIndicator={false}
+                                    contentContainerStyle={{
+                                        paddingBottom: 160,
+                                        flexGrow: 1,
+                                    }}>
+                                    <VStack className="gap-4 p-4 w-full">
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketTransferExpertiseOrderId"
+                                            control={control}
+                                            placeholder="lottery.autoGenerateCode"
+                                            label="lottery.votes"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={isLoading || action == Actions.Edit}
+                                            validationSchema={ticketTransferExpertiseCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                                createReq.ticketTransferExpertiseOrderId = value
+                                            }}
+                                        />
+                                        <Pressable onPress={showCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="ticketTransferExpertiseOrderDate"
+                                                control={control}
+                                                label="lottery.handoverDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={ticketTransferExpertiseCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendar()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <Pressable onPress={showCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="stubsComparedDateStartDate"
+                                                control={control}
+                                                label="lottery.comparisonDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={ticketTransferExpertiseCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendarStartDate()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <Pressable onPress={showCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="stubsComparedDateEndDate"
+                                                control={control}
+                                                label="lottery.comparisonDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={ticketTransferExpertiseCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendarEndDate()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="ticketTypeName"
+                                            control={control}
+                                            label="lottery.ticketType"
+                                            type="text"
+                                            isReadOnly={true}
+                                            validationSchema={ticketTransferExpertiseCreateSchema}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketTypePriceName"
+                                            control={control}
+                                            label="lottery.faceValue"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={ticketTransferExpertiseCreateSchema}
+                                            type="select"
+                                            isRequired= {true}
+                                            options={ticketTypes?.map((e) => ({
+                                                label: e.name ?? '',
+                                                value: e.ticketTypePriceId ?? "",
+                                            }))}
+                                            onInputChange={function (value: string): void {
+                                                createReq.ticketTypePriceId = value;
+                                                // setParams((prev) => ({ ...prev, ticketTypePriceId: value }));    
 
-                <VStack className="h-full w-full bg-background-0">
-                    {isAgencyLoading || isPaymentLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Error fetching todos</Heading> : (
-                        <ScrollView showsVerticalScrollIndicator={false}
-                            contentContainerStyle={{
-                                paddingBottom: 160,
-                                flexGrow: 1,
-                            }}>
-                            <VStack className="gap-4 p-4 w-full">
-                                <CmFormInput
-                                    className="w-full"
-                                    name="bankTransferRequestOrderId"
-                                    control={control}
-                                    placeholder="lottery.autoGenerateCode"
-                                    label="lottery.votes"
-                                    handleKeyPress={handleKeyPress}
-                                    errors={errors}
-                                    isReadOnly={isLoading || action == Actions.Edit}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    onInputChange={function (value: string): void {
-                                        createReq.bankTransferRequestOrderId = value
-                                    }}
-                                />
-                                <Pressable onPress={showCalendar}>
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="bankTransferRequestOrderDate"
-                                        control={control}
-                                        label="lottery.dateFounded"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={bankTransferRequestCreateSchema}
-                                        isRequired={true}
-                                        handleInPutPress={() => showCalendar()}
-                                        type="datepicker" />
-                                </Pressable>
-
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="paymentOrder"
-                                    control={control}
-                                    label="lottery.paymentOrder"
-                                    type="select"
-                                    isReadOnly={isLoading}
-                                    onInputChange={function (value: string): void {
-                                        createReq.paymentOrderId = value;
-                                        handleChoosePaymentOrder(value);
-                                    }}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    options={paymentOder?.map((e) => ({
-                                        label: e.paymentOrderId ?? "",
-                                        value: e.paymentOrderId ?? "",
-                                    }))}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full"
-                                    name="paymentOrderDate"
-                                    control={control}
-                                    label="lottery.paymentOrderDate"
-                                    handleKeyPress={handleKeyPress}
-                                    errors={errors}
-                                    isReadOnly={true}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                />
-                                <CmFormInput
-                                    isReadOnly={isLoading}
-                                    className="flex-1 ios:pb-20 android:pb-10"
-                                    name="zone"
-                                    control={control}
-                                    label={t("lottery.region")}
-                                    type="select"
-                                    isRequired={true}
-                                    onInputChange={function (value: string): void {
-                                        createReq.zoneId = value;
-                                    }}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    options={zones?.map((e) => ({
-                                        label: e.name ?? '',
-                                        value: e.id ?? "",
-                                    }))}
-                                    errors={errors}
-                                />
-                                <VStack>
-                                    <CurrencyInput label={t('lottery.paymentAmount')} value={res?.totalAmount ? res.totalAmount! : 0} isRequired={true} className="" onChange={(value) => {
-                                        createReq.totalAmount = value;
-                                        console.log(createReq);
-
-                                    }} />
-                                </VStack>
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="requestByType"
-                                    control={control}
-                                    label="lottery.proponent"
-                                    type="select"
-                                    isRequired={true}
-                                    isReadOnly={isLoading}
-                                    onInputChange={function (value: string): void {
-                                        createReq.requestByTypeId = value;
-                                        if (value == 'AGENCY') {
-                                            setRequestByType('AGENCY');
-                                            createReq.businessAgencyMemberId = null;
-                                            createReq.businessAgencyMemberId = null;
-                                            setValue('businessAgencyMember', '');
-                                        } else {
-                                            setRequestByType('AUTHORIZED_STAFF');
-                                        }
-                                    }}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    options={requestByTypes?.map((e) => ({
-                                        label: e.name ?? "",
-                                        value: e.id ?? "",
-                                    }))}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="businessAgency"
-                                    control={control}
-                                    label={t("lottery.customer")}
-                                    type="select"
-                                    isRequired={true}
-                                    isReadOnly={isLoading}
-                                    onInputChange={(value: string) => {
-                                        if (createReq.businessAgencyId != value) {
-                                            createReq.businessAgencyId = value;
-                                            createReq.businessAgencyMemberId = null;
-                                            setValue('businessAgencyMember', '');
-                                            onChooseAgency();
-                                        }
-                                    }}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    options={agencies?.map((e) => ({
-                                        label: e.name ?? "",
-                                        value: e.businessAgencyId ?? "",
-                                    }))}
-                                    errors={errors}
-                                />
-                                {/* Business Agency Member Select */}
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="businessAgencyMember"
-                                    control={control}
-                                    label={t("lottery.authorizedOfficer")}
-                                    type="select"
-                                    isReadOnly={isLoading || requestByType === 'AGENCY'}
-                                    onInputChange={(value: string) => {
-                                        console.log(value);
-
-                                        createReq.businessAgencyMemberId = value;
-                                    }}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    options={memberAgency?.map((e) => ({
-                                        label: e.fullName ?? "",
-                                        value: e.businessAgencyMemberId ?? "",
-                                    }))}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="bankAccountName"
-                                    control={control}
-                                    label={t("lottery.nameOfAccountOwner")}
-                                    isRequired={true}
-                                    isReadOnly={isLoading}
-                                    onInputChange={(value: string) => {
-                                        createReq.bankAccountName = value;
-                                    }}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="bankAccountNumber"
-                                    control={control}
-                                    label={t("lottery.bankAccountNumber")}
-                                    isRequired={true}
-                                    isReadOnly={isLoading}
-                                    onInputChange={(value: string) => {
-                                        createReq.bankAccountNumber = value;
-                                    }}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="bankName"
-                                    control={control}
-                                    label={t("lottery.bankName")}
-                                    isRequired={true}
-                                    isReadOnly={isLoading}
-                                    onInputChange={(value: string) => {
-                                        createReq.bankName = value;
-                                    }}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    errors={errors}
-                                />
-                                <Text className="text-lg text-black font-medium">
-                                    {t('lottery.note')}
+                                            }}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="paymentProposalTicketUnusualId"
+                                            control={control}
+                                            label="lottery.winningTicketHasUnusualElement"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={ticketTransferExpertiseCreateSchema}
+                                            type="select"
+                                            // onInputChange={function (value: string): void {
+                                            //     createReq.zoneId = value;
+                                            // }}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="deliveryByName"
+                                            control={control}
+                                            label="lottery.deliver"
+                                            isRequired={true}
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={ticketTransferExpertiseCreateSchema}
+                                            type="select"
+                                            options={users?.map((e) => ({
+                                                label: e.fullName ?? '',
+                                                value: e.id ?? "",
+                                            }))}
+                                            onInputChange={function (value: string): void {
+                                                createReq.deliveryById = value;
+                                                setValue('deliveryUnit', users?.find((e) => e.id == value)?.departmentName ?? '');
+                                            }}
+                                        />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="deliveryUnit"
+                                            control={control}
+                                            label="lottery.deliveryUnit"
+                                            type="text"
+                                            isReadOnly={true}
+                                            validationSchema={ticketTransferExpertiseCreateSchema}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="receivedByName"
+                                            control={control}
+                                            label="lottery.receiveBy"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={ticketTransferExpertiseCreateSchema}
+                                            type="select"
+                                            options={users?.map((e) => ({
+                                                label: e.fullName ?? '',
+                                                value: e.id ?? "",
+                                            }))}
+                                            onInputChange={function (value: string): void {
+                                                createReq.receivedById = value;
+                                                setValue('receivedUnit', users?.find((e) => e.id == value)?.departmentName ?? '');
+                                            }}
+                                        />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="receivedUnit"
+                                            control={control}
+                                            label="lottery.receivedByUnit"
+                                            type="text"
+                                            isReadOnly={true}
+                                            validationSchema={ticketTransferExpertiseCreateSchema}
+                                            errors={errors}
+                                        />
+                                        <Text className="text-lg text-black font-medium">
+                                            {t('lottery.note')}
+                                        </Text>
+                                        <Textarea size="lg" isReadOnly={isLoading}>
+                                            <TextareaInput className='text-black text-xl' defaultValue={createReq.remark ?? ''}
+                                                onChangeText={(value) => {
+                                                    createReq.remark = value;
+                                                }}
+                                            />
+                                        </Textarea>
+                                    </VStack>
+                                </ScrollView>
+                            )}
+                        </VStack>
+                    </VStack>
+                    <Button
+                        className="m-3  bg-blue-600"
+                        size="md"
+                        variant="solid"
+                        onPress={onSubmit}
+                        disabled={isLoading}
+                    >
+                        {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                    </Button>
+                    <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
+                        setCalendarVisible(false)
+                    }} onDateSelect={function (date: string): void {
+                        setValue('ticketTransferExpertiseOrderDate', date)
+                        createReq.ticketTransferExpertiseOrderDate = date;
+                        setCalendarVisible(false)
+                        // setParams((prev) => ({ ...prev, startDate: date }));    
+                    }} />
+                    <CalendarPicker visible={isCalendarStartDateVisible} onClose={function (): void {
+                        setCalendarStartDateVisible(false)
+                    }} onDateSelect={function (date: string): void {
+                        setValue('stubsComparedDateStartDate', date)
+                        createReq.stubsComparedDateStartDate = date;
+                        setCalendarStartDateVisible(false)
+                        // setParams((prev) => ({ ...prev, startDate: date }));    
+                    }} />
+                    <CalendarPicker visible={isCalendarEndDateVisible} onClose={function (): void {
+                        setCalendarEndDateVisible(false)
+                    }} onDateSelect={function (date: string): void {
+                        setValue('stubsComparedDateEndDate', date)
+                        createReq.stubsComparedDateEndDate = date;
+                        setCalendarEndDateVisible(false)
+                        // setParams((prev) => ({ ...prev, startDate: date }));    
+                    }} />
+                    <CustomAlertDialog
+                        isOpen={isDialogOpen}
+                        onClose={handleCloseDialog}
+                        title={t('lottery.savedSuccessfully')}
+                        description={t('lottery.dataSuccessfully')}
+                        cancelText={t('lottery.close')}
+                        onCancel={() => handleClose}
+                    />
+                    <CustomAlertDialog
+                        isOpen={isDialogOpenError}
+                        onClose={handleClose}
+                        title={t('lottery.idExit')}
+                        description={t('lottery.ticketRewardedOrderIdAlreadyInSystem')}
+                        cancelText={t('lottery.close')}
+                        onCancel={() => handleClose}
+                    />
+                </View>
+                )}
+            />
+            <Tab.Screen
+                name={t('lottery.genezxczxczral')}
+                children={() => (
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                    <ScrollView >
+                        <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                            <HStack className="flex justify-between items-center">
+                                <Text
+                                    className="text-typography-900 font-bold flex-shrink"
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.handoverInformation')}
                                 </Text>
-                                <Textarea size="lg" isReadOnly={isLoading}>
-                                    <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
-                                        onChangeText={(value) => {
-                                            createReq.description = value;
+                                <HStack className="gap-2">
+                                    <Button
+                                        onPress={getComparedTicketData}
+                                        size="md"
+                                        variant="solid"
+                                    >
+                                        <ButtonText>{t('lottery.getComparedTicketData')}</ButtonText>
+                                    </Button>
+                                    {/* <Icon as={QrCodeIcon} className="text-typography-500 w-10 h-10" /> */}
+                                </HStack>
+                            </HStack>
+                            <Divider />
+                            {
+                                <Text>1123123</Text>
+                                // selectedRewards.map((e, index) => (
+                                //     <VStack key={index} className="gap-5">
+                                //         <HStack className="justify-between gap-4">
+                                //             <HStack className="items-center gap-3">
+                                //                 <Pressable onPress={() => {
+                                //                     setValues((prev) =>
+                                //                         prev.filter((item) => item !== e.prizeStructureDetailId)
+                                //                     );
+                                //                     setSelectedRewards((prevState) =>
+                                //                         prevState.filter(
+                                //                             (item) => item.prizeStructureDetailId !== e.prizeStructureDetailId
+                                //                         )
+                                //                     );
 
-                                        }}
-                                    />
-                                </Textarea>
-                            </VStack>
+                                //                 }}>
+                                //                     <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
 
-                        </ScrollView>
-                    )}
+                                //                 </Pressable>
+                                //                 <VStack className="gap-2">
+                                //                     <Text className="text-md font-medium text-typography-900">
+                                //                         {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
+                                //                     </Text>
+                                //                     <Text className="text-sm">
+                                //                         {e.ticketQuantity} {t("lottery.ticket")} X {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
+                                //                     </Text>
+                                //                 </VStack>
+                                //             </HStack>
 
-                </VStack>
-            </VStack>
-            <Button
-                className="m-3  bg-blue-600"
-                size="md"
-                variant="solid"
-                onPress={onSubmit}
-                disabled={isLoading}
-            >
-                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-            </Button>
-            <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
-                setCalendarVisible(false)
-            }} onDateSelect={function (date: string): void {
-                setValue('bankTransferRequestOrderDate', date)
-                createReq.bankTransferRequestOrderDate = date;
-                setCalendarVisible(false)
-            }} />
-            <CustomAlertDialog
-                isOpen={isDialogOpen}
-                onClose={handleCloseDialog}
-                title={t('lottery.savedSuccessfully')}
-                description={t('lottery.dataSuccessfully')}
-                cancelText={t('lottery.close')}
-                onCancel={() => handleClose}
+                                //             <Text className="text-md font-medium text-typography-900">
+                                //                 {new Intl.NumberFormat('de-DE').format((e.ticketQuantity ?? 0) * e.prizePrice)}
+
+                                //             </Text>
+                                //         </HStack>
+                                //         {index !== selectedRewards.length - 1 && <Divider />}
+                                //     </VStack>
+                                // ))
+                            }
+                        </VStack>
+                    </ScrollView>
+                )}
             />
-            <CustomAlertDialog
-                isOpen={isDialogOpenError}
-                onClose={handleClose}
-                title={t('lottery.idExit')}
-                description={t('lottery.ticketRewardedOrderIdAlreadyInSystem')}
-                cancelText={t('lottery.close')}
-                onCancel={() => handleClose}
-            />
+
+        </Tab.Navigator>
         </View>
     );
 };

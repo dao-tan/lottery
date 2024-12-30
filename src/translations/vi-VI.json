@@ -170,8 +170,8 @@
       "ticketTransferExpertiseOrder": "Phiếu bàn giao vé trúng thẩm định",
       "comparisonDate": "Ngày so cùi",
       "ticketType": "Loại vé",
-      "winningTicketHasUnusualElement": "ĐNTT vé trúng có YTBT"
-
+      "winningTicketHasUnusualElement": "ĐNTT vé trúng có YTBT",
+      "getComparedTicketData": "Lấy dữ liệu vé đã so cùi"
     },
     "com": {
       "returnProcess": "Trả duyệt",

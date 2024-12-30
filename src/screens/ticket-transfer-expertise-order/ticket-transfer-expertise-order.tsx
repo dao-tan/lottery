@@ -101,7 +101,7 @@ const TicketTransferExpertiseOrderScreen = () => {
     });
 
     const navigate = () => {
-        navigation.navigate(Paths.BankTransferRequestCreateScreen, { action: Actions.New });
+        navigation.navigate(Paths.TicketTransferExpertiseOrderCreateScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.TicketTransferExpertiseOrderDetailScreen, { id });

@@ -3,7 +3,7 @@ import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
 import { SearchParam } from "../paymen-order/types";
-import { TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from "./type";
+import { TicketRewardedWorkOrderDetailTicketRes, TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from "./type";
 
 
 export const TicketTransferExpertiseOrderService = {
@@ -30,7 +30,11 @@ export const TicketTransferExpertiseOrderService = {
         return (await apiClient.patch<Response<TicketTransferExpertiseOrderRes>>(`api/ticket-transfer-expertise-orders/${encodeURIComponent(id)}/unused`)).data.data
     },
 
-   async updateWorkflowRequest(id: string, request: TicketTransferExpertiseOrderUpdateWorkflowRequestReq) {
+    async updateWorkflowRequest(id: string, request: TicketTransferExpertiseOrderUpdateWorkflowRequestReq) {
         return (await apiClient.put<Response<TicketTransferExpertiseOrderRes>>(`api/ticket-transfer-expertise-orders/${encodeURIComponent(id)}/workflow-request`, request)).data.data;
+    },
+    async getDetailsFromTicketRewardedWorkOrderDetailTickets(params: {ticketTypePriceId?: string| null, startDate?: string|null, endDate?:string|null}){
+        var res =(await apiClient.get<Response<TicketRewardedWorkOrderDetailTicketRes[]>>(`api/ticket-transfer-expertise-orders/details`, {params: { ...params }})).data.data;
+        return res;
     }
 };
