@@ -58,11 +58,44 @@ const useGetAgencyChildrenQuery = (agencyId: string, textSearch?: string, isUse?
     },
   });
 }
+const useGetAgencyByIdQuery = (id: string) => {
+  return useQuery({
+    queryKey: [AgencyService.getById, id],
+    queryFn: () => {
+      try{
+        return AgencyService.getById(id)
+      }
+      catch (error: any) {
+        console.log(error);
+        
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw new Error(errorMessage);
+        }
+        throw new Error("An unexpected error occurred");
+    }
+  }
+  });
+}
 const useCreateAgencyMutation = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ body }: { body: AgencyReq }) =>
-      AgencyService.add(body),
+    mutationFn: ({ body }: { body: AgencyReq }) =>{
+
+      try{
+        console.log(body)
+        return  AgencyService.add(body)}
+      catch (error: any) {
+        console.log(error);
+        
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw new Error(errorMessage);
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+
     onSuccess: (_) => {
       client.invalidateQueries({
         queryKey: [AgencyService.getCurrentUserAgency],
@@ -95,6 +128,7 @@ export const useAgency = () => {
     useGetAgencyChildrenQuery,
 
     useCreateAgencyMutation,
-    useUpdateAgencyMutation
+    useUpdateAgencyMutation,
+    useGetAgencyByIdQuery
   };
 };

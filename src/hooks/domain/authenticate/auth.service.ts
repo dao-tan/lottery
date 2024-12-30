@@ -10,7 +10,6 @@ export const AuthService = {
         userName: userName,
         password: password
       });
-      console.log(response);
 
       let token = response.data['data']['accessToken'];
       let userId = response.data['data']['user']['id'];

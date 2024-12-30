@@ -175,7 +175,9 @@
       "province":"Tỉnh/Thành phố",
       "street":"Số nhà/Đường phố",
       "members":"Nhân viên",
-      "agencyChild":"Đại lý con"
+      "agencyChild":"Đại lý con",
+      "addAgency":"Thêm đại lý",
+      "image":"Hình ảnh"
     },
     "com": {
       "returnProcess": "Trả duyệt",

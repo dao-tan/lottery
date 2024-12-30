@@ -14,6 +14,7 @@ import {
     VStack
 } from "../../components/ui";
 
+import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import { AgencyDetailRes, AgencyMemberRes } from "@/src/hooks/domain/agency/types";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { API_URL } from "@/src/services/instance";
@@ -21,7 +22,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import { DeleteIcon, Edit, HashIcon, MailIcon } from "lucide-react-native";
+import { DeleteIcon, Edit, MailIcon } from "lucide-react-native";
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator } from "react-native";
 import { RefreshControl } from "react-native-gesture-handler";
@@ -30,20 +31,21 @@ import Refresh from "../../components/ui/error/error";
 import MobileHeader from "../../components/ui/header/header";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Pre } from "@expo/html-elements";
-import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import { set } from "lodash";
 
 const AgencyInfoScreen = () => {
+    const [agencyId, setAgencyId] = useState('');
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const navigateToEdit = (id: string) => {
-        navigation.navigate(Paths.CreateAgencyInfoScreen, { action: Actions.Edit, id: id });
+    const navigateToEdit = (id: string, parentId:string) => {
+        navigation.navigate(Paths.CreateAgencyInfoScreen, { action: Actions.Edit, id: id,parentId: parentId });
     };
     const navigateToCreateNewAgency = (parentId: string) => {
         navigation.navigate(Paths.CreateAgencyInfoScreen, { action: Actions.New, parentId: parentId });
     }
-    const { useGetCurrentUserAgencyQuery, useGetAgencyChildrenQuery } = useAgency();
+    const navigateToAgencyChildDetail = (id: string) => {
+        setAgencyId(id);
+    }
+    const { useGetCurrentUserAgencyQuery, useGetAgencyChildrenQuery,useGetAgencyByIdQuery } = useAgency();
     const {
         data: userCurrentAgency,
         isLoading: isUserCurrentAgencyLoading,
@@ -51,8 +53,8 @@ const AgencyInfoScreen = () => {
         refetch: getUserAgencyCurrent,
         isSuccess: isGetUserAgencySuccess,
         error: userAgencyError
-    } = useGetCurrentUserAgencyQuery();
-
+    } = agencyId != '' || undefined ? useGetAgencyByIdQuery(agencyId) : useGetCurrentUserAgencyQuery();
+    
     const {
         data: agencyChildren,
         isLoading: isAgencyChildrenLoading,
@@ -61,7 +63,10 @@ const AgencyInfoScreen = () => {
         isSuccess: isGetAgencyChildrenSuccess,
         error: agencyChildrenError
     } = useGetAgencyChildrenQuery(userCurrentAgency?.businessAgencyId ?? '', '', true);
-
+    useEffect(() =>{
+        getUserAgencyCurrent();
+        getAgencyChildren();
+    },[agencyId])
     const [refreshing, setRefreshing] = React.useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
@@ -95,7 +100,7 @@ const AgencyInfoScreen = () => {
                     <MobileHeader
                         title={userCurrentAgency?.name ?? t('lottery.agencyInfo')}
                         rightComponent={
-                            <Pressable onPress={() => userCurrentAgency?.businessAgencyId && navigateToEdit(userCurrentAgency.businessAgencyId)}>
+                            <Pressable onPress={() => userCurrentAgency?.businessAgencyId && navigateToEdit(userCurrentAgency.businessAgencyId, userCurrentAgency.parentId ?? '')}>
                                 <Icon as={Edit} className="text-blue-500" size='xl' />
                             </Pressable>
                         }
@@ -103,6 +108,7 @@ const AgencyInfoScreen = () => {
                 </Box>
 
                 <Tab.Navigator
+                    
                     screenOptions={{
                         tabBarActiveTintColor: '#2563eb',
                         tabBarInactiveTintColor: 'gray',
@@ -173,7 +179,9 @@ const AgencyInfoScreen = () => {
                                                     <Text className="text-white font-medium">{t('lottery.add')}</Text>
                                                 </Button>
                                             </HStack>
-                                            <AgencyChild childAgencies={agencyChildren ?? []} />
+                                            <VStack className="gap-3">
+                                                <AgencyChild childAgencies={agencyChildren ?? []} navigateToAgencyChildDetail={navigateToAgencyChildDetail} />
+                                            </VStack>
                                         </ScrollView >
                                     </VStack>
                                 )}
@@ -277,6 +285,12 @@ const General = ({ userCurrentAgency, fileList }: { userCurrentAgency: AgencyDet
             />
         </HStack>
         <HStack className="gap-3">
+        <CmTextView
+                className="flex-1 gap-3"
+                title={t('lottery.phoneNumber')}
+                value={userCurrentAgency?.phoneNumber ?? '_'}
+                type='text'
+            />
             <CmTextView
                 className="flex-1 gap-3"
                 title={t('lottery.email')}
@@ -300,9 +314,13 @@ const General = ({ userCurrentAgency, fileList }: { userCurrentAgency: AgencyDet
             </Text>
 
             <VStack>
-                {fileList.map((element, index) => (
-                    <Link key={index} href={API_URL + element.url}><LinkText>{element.name}</LinkText></Link>
-                ))}
+            {Array.isArray(fileList) && fileList.length > 0 ? (
+                fileList.map((element, index) => (
+                    <Link key={index} href={`${API_URL}${element.url}`}>
+                        <LinkText>{element.name}</LinkText>
+                    </Link>
+                ))
+            ) : null}
             </VStack>
         </VStack>
     </VStack>
@@ -394,10 +412,12 @@ const Member = ({ members }: { members: AgencyMemberRes[] }) => {
         ))
     );
 }
-const AgencyChild = ({ childAgencies }: { childAgencies: AgencyDetailRes[] }) => {
+const AgencyChild = ({ childAgencies,navigateToAgencyChildDetail }: { childAgencies: AgencyDetailRes[],navigateToAgencyChildDetail(id:string):void }) => {
     return (
         childAgencies.map((childAgency, index) => (
-            <VStack key={index} className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5" space="sm">
+            <VStack key={index} className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 " space="md"
+                onTouchStart={()=>navigateToAgencyChildDetail(childAgency.businessAgencyId)}
+            >
                 <HStack
                     className="flex justify-between flex-1 gap-3"
                 >

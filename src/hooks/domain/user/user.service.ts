@@ -15,5 +15,8 @@ async getUserCurrent ()  {
         return (await apiClient.get<Response<UserRes[]>>('/api/users', {
             params: filter
         })).data.data;
-    }
+    },
+    async create(req: UserReq) {
+        return (await apiClient.post<Response>('/api/users', req)).data;
+    },
 };

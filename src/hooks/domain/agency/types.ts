@@ -19,6 +19,7 @@ export interface AgencyDetailRes {
     isUsed?: boolean;
     wardsId?: string;
     wardsName?: string;
+    parentId?: string;
 }
 
 export interface AgencyMemberRes {
