@@ -145,7 +145,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
             //     pixelWidth,
             // } = await SunmiPrinterLibrary.getPrinterInfo()
 
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã bảng kê:', res?.ticketRewardedOrderDeliveryId ?? '',],
                 widths,

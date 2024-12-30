@@ -215,7 +215,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             //     pixelWidth,
             // } = await SunmiPrinterLibrary.getPrinterInfo()
 
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã phiếu:', res?.paymentOrderId ?? '',],
                 widths,

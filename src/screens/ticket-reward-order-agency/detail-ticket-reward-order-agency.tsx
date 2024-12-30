@@ -31,6 +31,7 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 import * as SunmiPrinterLibrary from './../../../src/index'
+import { sampleImageBase64 } from "../../common/util/util";
 
 
 const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -148,62 +149,68 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            // Apply bold text style
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            // Print the image (center-aligned)
+            SunmiPrinterLibrary.setAlignment('center');
+            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
             SunmiPrinterLibrary.lineWrap(1);
-
-            // Reset text style (if needed)
             SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Bảng kê vé trúng'); // Regular text
-            SunmiPrinterLibrary.lineWrap(1);
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.printText('BẢNG KÊ VÉ TRÚNG');
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.setFontSize(25);
             SunmiPrinterLibrary.setTextStyle('bold', false);
-            // const {
-            //     serialNumber,
-            //     printerVersion,
-            //     serviceVersion,
-            //     printerModal,
-            //     paperWidth,
-            //     pixelWidth,
-            // } = await SunmiPrinterLibrary.getPrinterInfo()
-
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã bảng kê:', res?.ticketRewardedOrderId ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
                 ['Ngày bảng kê:', !res?.ticketRewardedOrderDate ? '' : new Date(res?.ticketRewardedOrderDate!).toLocaleDateString('vi-VN'),],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
                 ['Khách hàng:', res?.businessAgencyName ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
                 ['Người giao:', res?.businessAgencyMemberName ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
+            SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printColumnsString(
                 ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
                 widths,
-                ['left', 'left']
+                ['left', 'right']
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Tổng tiền:', !res?.totalAmount ? '' : new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
+                ['Tổng tiền:', new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
                 widths,
-                ['left', 'left']
+                ['left', 'right']
             )
+            SunmiPrinterLibrary.setTextStyle('bold', false);
+            // Tổng cộng
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.ticketRewardedOrderId ?? '', 8, 'middle')
+            await SunmiPrinterLibrary.printHR('line');
+            SunmiPrinterLibrary.printColumnsString(
+                [new Date(new Date().toISOString()).toLocaleDateString('vi-VN'), new Date(new Date().toISOString()).toLocaleTimeString('vi-VN', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                }),],
+                widths,
+                ['left', 'left',],
+
+            )
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
             setIsLoadingPrint(false);

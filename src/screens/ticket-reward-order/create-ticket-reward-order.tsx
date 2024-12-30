@@ -104,6 +104,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         requestId: null,
         totalAmount: 0,
         ticketRewardedOrderDetails: [],
+        businessAgencyMemberName: ''
     });
     const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
@@ -140,7 +141,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         console.log(ticketRewardedOrderReq);
 
         if (ticketRewardedOrderReq.customerTypeId === "AGENCY") {
-            if (!ticketRewardedOrderReq.businessAgencyId || !ticketRewardedOrderReq.businessAgencyMemberId) {
+            if (!ticketRewardedOrderReq.businessAgencyId || !ticketRewardedOrderReq.businessAgencyMemberName) {
                 alert(t('lottery.pleaseEnterFullRequired'));
                 return;
             }
@@ -221,10 +222,10 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             ticketRewardedOrderReq.citizenIdNumber = res.citizenIdNumber;
             ticketRewardedOrderReq.customerAddress = res.customerAddress;
             ticketRewardedOrderReq.requestId = res.requestId;
-            if (res.businessAgencyMemberId) {
-                setCustomer(res.businessAgencyMemberId!);
-                onChooseAgency();
-            }
+            // if (res.businessAgencyMemberId) {
+            //     setCustomer(res.businessAgencyMemberId!);
+            //     onChooseAgency();
+            // }
             setCustomerType(res.customerTypeId);
             if (Array.isArray(res.ticketRewardedOrderDetails)) {
                 const ids = res.ticketRewardedOrderDetails.map(t => t.prizeStructureDetailId ?? '');
@@ -437,17 +438,13 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         name="businessAgencyMemberId"
                                                         control={control}
                                                         label={t("lottery.shipper")}
-                                                        type="select"
                                                         isReadOnly={isLoading}
                                                         isRequired={true}
                                                         onInputChange={(value: string) => {
-                                                            ticketRewardedOrderReq.businessAgencyMemberId = value;
+                                                            ticketRewardedOrderReq.businessAgencyMemberName = value;
                                                         }}
                                                         validationSchema={customerCreateSchema}
-                                                        options={memberAgency?.map((e) => ({
-                                                            label: e.fullName ?? "",
-                                                            value: e.businessAgencyMemberId ?? "",
-                                                        }))}
+
                                                         errors={errors}
                                                     />
                                                 </>

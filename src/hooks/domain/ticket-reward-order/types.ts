@@ -36,6 +36,7 @@ export interface TicketRewardedOrderReq {
     customerTypeId: string;
     businessAgencyId: string | null;
     businessAgencyMemberId: string | null;
+    businessAgencyMemberName: string | null;
     customerName: string | null;
     citizenIdNumber: string | null;
     customerAddress: string | null;

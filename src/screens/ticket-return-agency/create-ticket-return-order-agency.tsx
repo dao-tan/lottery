@@ -45,7 +45,10 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         quantity: z.string().min(1, t("lottery.required"),),
         intoMoney: z.string(),
         payer: z.string().min(1, t("lottery.required")),
+        agency: z.string().min(1, t("lottery.required"),),
     });
+    const { useGetAllAgencyQuery } = useAgency();
+    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError, refetch: getAllAgency } = useGetAllAgencyQuery({ isUsed: true });
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -95,14 +98,18 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     const { mutateAsync: updateTicketReturnOrderAsync, isSuccess: isUpdateSuccess, } = useTickerReturnOrderAgencyUpdateMutation();
     const { mutateAsync: createTicketReturnOrderAsync } = useTickerReturnOrderAgencyCreateMutation();
     const [faceValue, setFaceValue] = useState<number>(0);
-    const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
-
+    // useEffect(() => {
+    //     if (isUserCurrentAgencyError && userAgencyError.message.includes('Người dùng không có trong đại lí')) {
+    //         setIsDialogOpenUserNotExistAgency(true);
+    //     }
+    // }, [isUserCurrentAgencyError]);
     useEffect(() => {
-        if (isUserCurrentAgencyError && userAgencyError.message.includes('Người dùng không có trong đại lí')) {
-            setIsDialogOpenUserNotExistAgency(true);
+        if (isGetAllAgencySuccess && isGetUserAgencySuccess) {
+            var agency = agencies.find((e) => e.businessAgencyId == userCurrentAgency?.businessAgencyId);
+            ticketReturnOrderCreateReq.businessAgencyId = agency?.businessAgencyId ?? '';
+            setValue('agency', agency?.name ?? '');
         }
-    }, [isUserCurrentAgencyError]);
-
+    }, [isGetAllAgencySuccess, isGetUserAgencySuccess]);
     const onSubmit = async () => {
         if (action == Actions.New) {
             if (!ticketReturnOrderCreateReq.businessAgencyMemberName || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
@@ -351,6 +358,24 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                 isReadOnly={true}
                                 validationSchema={customerCreateSchema}
 
+                            />
+                            <CmFormInput
+                                className="flex-1"
+                                name="agency"
+                                control={control}
+                                label={t("lottery.agency")}
+                                type="select"
+                                isReadOnly={isLoading}
+                                isRequired={true}
+                                onInputChange={(value: string) => {
+                                    ticketReturnOrderCreateReq.businessAgencyId = value;
+                                }}
+                                validationSchema={customerCreateSchema}
+                                options={agencies?.map((e) => ({
+                                    label: e.name ?? "",
+                                    value: e.businessAgencyId ?? "",
+                                }))}
+                                errors={errors}
                             />
                             <CmFormInput
                                 isReadOnly={isLoading}

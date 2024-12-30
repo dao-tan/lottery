@@ -11,6 +11,7 @@
       "@/*": [
         "./*"
       ],
+      "@common-ui": ["src/components/ui/index.ts"],
       "@/assets/*": [
         "../../packages/shared/assets/*",
         "./assets/*"

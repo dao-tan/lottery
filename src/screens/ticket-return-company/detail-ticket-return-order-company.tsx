@@ -176,7 +176,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             //     pixelWidth,
             // } = await SunmiPrinterLibrary.getPrinterInfo()
 
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã bảng kê:', res?.ticketReturnOrderId ?? '',],
                 widths,
@@ -208,12 +208,12 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                 ['left', 'left']
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng:', !res?.quantity ? '' : new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
+                ['Số lượng(vé):', !res?.quantity ? '' : new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
                 widths,
                 ['left', 'left']
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Thành tiền:', !res?.totalAmount ? '' : new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
+                ['Thành tiền(đồng):', !res?.totalAmount ? '' : new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
                 widths,
                 ['left', 'left']
             )

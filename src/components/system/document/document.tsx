@@ -64,28 +64,28 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
 
         });
         if (!result.canceled) {
-            const originalUri = result.assets[0];
-            console.log('Original Image URI:', originalUri);
-            const compressedUri = await compressImage(originalUri.uri, { maxWidth: 800, quality: 0.7 });
-            const file = {
-                uri: compressedUri, // URI từ file nén
-                name: originalUri.fileName || '', // Tên file
-                type: 'image/jpeg', // MIME type
-            };
-            var res = await uploadDocument({ body: file });
-            console.log('DATA', res);
-            setImage([res, ...image]);
-            let item = {
-                fileName: file.name,
-                fileSize: originalUri.fileSize,
-                fileTypeId: 'image/jpg',
-                remark: '',
-                pageFileId: uuid.v4(),
-                filePath: res,
-                pageId: pageId,
-                pageKey: pageKey,
-            };
-            setFileReq([item, ...fileReq])
+            // const originalUri = result.assets[0];
+            // console.log('Original Image URI:', originalUri);
+            // const compressedUri = await compressImage(originalUri.uri, { maxWidth: 800, quality: 0.7 });
+            // const file = {
+            //     uri: compressedUri, // URI từ file nén
+            //     name: originalUri.fileName || '', // Tên file
+            //     type: 'image/jpeg', // MIME type
+            // };
+            // var res = await uploadDocument({ body: file });
+            // console.log('DATA', res);
+            // setImage([res, ...image]);
+            // let item = {
+            //     fileName: file.name,
+            //     fileSize: originalUri.fileSize,
+            //     fileTypeId: 'image/jpg',
+            //     remark: '',
+            //     pageFileId: uuid.v4(),
+            //     filePath: res,
+            //     pageId: pageId,
+            //     pageKey: pageKey,
+            // };
+            // setFileReq([item, ...fileReq])
         }
     };
     const ImageLibrary = async () => {
@@ -99,28 +99,28 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
             base64: false,
         });
         if (!result.canceled && result.assets.length > 0) {
-            const originalUri = result.assets[0];
-            console.log('Original Image URI:', originalUri.uri);
-            const compressedUri = await compressImage(originalUri.uri, { maxWidth: 800, quality: 0.7 });
-            const file = {
-                uri: compressedUri, // URI từ file nén
-                name: originalUri.fileName || '', // Tên file
-                type: 'image/jpeg', // MIME type
-            };
-            var res = await uploadDocument({ body: file });
-            console.log('DATA', res);
-            setImage([res, ...image]);
-            let item = {
-                fileName: file.name,
-                fileSize: originalUri.fileSize,
-                fileTypeId: 'image/jpg',
-                remark: '',
-                pageFileId: uuid.v4(),
-                filePath: res,
-                pageId: pageId,
-                pageKey: pageKey,
-            };
-            setFileReq([item, ...fileReq])
+            // const originalUri = result.assets[0];
+            // console.log('Original Image URI:', originalUri.uri);
+            // const compressedUri = await compressImage(originalUri.uri, { maxWidth: 800, quality: 0.7 });
+            // const file = {
+            //     uri: compressedUri, // URI từ file nén
+            //     name: originalUri.fileName || '', // Tên file
+            //     type: 'image/jpeg', // MIME type
+            // };
+            // var res = await uploadDocument({ body: file });
+            // console.log('DATA', res);
+            // setImage([res, ...image]);
+            // let item = {
+            //     fileName: file.name,
+            //     fileSize: originalUri.fileSize,
+            //     fileTypeId: 'image/jpg',
+            //     remark: '',
+            //     pageFileId: uuid.v4(),
+            //     filePath: res,
+            //     pageId: pageId,
+            //     pageKey: pageKey,
+            // };
+            // setFileReq([item, ...fileReq])
         }
     };
 
