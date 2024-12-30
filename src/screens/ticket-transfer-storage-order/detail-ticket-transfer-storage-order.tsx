@@ -379,7 +379,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                         <Text
                                                             className="font-medium text-slate-500"
                                                         >
-                                                            {t('lottery.parValue')}
+                                                            {t('com.parValue')}
                                                         </Text>
                                                         <Text
                                                             numberOfLines={1} // Limit to 2 lines
@@ -515,6 +515,17 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
 
                             </VStack>
                         )}
+                    />
+
+                    <Tab.Screen
+                        name={t('lottery.handoverInformation')}
+                        children={() => {
+                            return (
+                                isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                                    res?.ticketTransferStorageOrderId ? <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_TRANSFER_STORAGE_ORDER' pageKey={res?.ticketTransferStorageOrderId ?? ''} /> : null
+                                )
+                            );
+                        }}
                     />
 
                     <Tab.Screen

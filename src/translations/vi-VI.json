@@ -166,10 +166,15 @@
       "search": "Tìm kiếm",
       "paymentOrderDate": "Ngày lập phiếu thanh toán",
       "ticketTransferStorageOrder": "Phiếu bàn giao vé trúng nhập kho lưu trữ",
-      "ticketTransferStorageOrderDetail": "Chi tiết phiếu bàn giao vé trúng nhập kho lưu trữ",
+      "ticketTransferStorageOrderDetail": "Chi tiết phiếu BGVT nhập kho lưu trữ",
+      "ticketTransferStorageOrderCreate": "Tạo phiếu BGVT nhập kho lưu trữ",
       "handoverDate": "Ngày bàn giao",
-      "appraisalDate": "Ngày thẩm định"
-    },
+      "appraisalDate": "Ngày thẩm định",
+      "appraisalStartDate": "Ngày bắt đầu thẩm định",
+      "appraisalEndDate": "Ngày kết thúc thẩm định",
+      "traditionalLottery": "Xổ số truyền thống",
+      "ticketTransferStorageOrderIdAlreadyInSystem": "Mã phiếu đã được khai báo trong hệ thống.",
+    }, 
     "com": {
       "returnProcess": "Trả duyệt",
       "approveProcess": "Duyệt",

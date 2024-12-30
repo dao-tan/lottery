@@ -32,6 +32,7 @@ import {
     ChevronLeftIcon,
     CheckIcon,
     Heading,
+    ActionsheetBackdrop,
 } from "../../components/ui";
 
 import { useForm } from "react-hook-form";
@@ -45,553 +46,222 @@ import MobileHeader from "../../components/ui/header/header";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
+import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
 import { useUser } from "../../hooks";
 import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
-import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
 import CalendarPicker from "../../components/system/calendar/calendar";
-import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import { QrCodeIcon, CircleMinus, CirclePlus } from "lucide-react-native";
-import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { mapPaymentOrderDetailResToUpdateReq, PaymentOrderCreateReq, PaymentOrderDetailRes, PaymentOrderDetailUpdateReq, PaymentOrderRes, PaymentOrderUpdateReq } from "../../hooks/domain/paymen-order/types";
-import { useIncomeExpenditure } from "../../hooks/domain/income-expenditure/use-income-expenditure";
-import { CmSelectType } from "../../hooks/domain/common-code/types";
-import { formatCurrency } from "../../common/util/currency-format";
-import CurrencyInput from "../../components/system/curency-input/curency-input";
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
+import { TicketTransferStorageOrderDetailReq, TicketTransferStorageOrderReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
 
-const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
+const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketTransferStorageOrderScreen> }) => {
     const action = route.params.action;
     const customerCreateSchema = z.object({
-        paymentOrderId: z.string(),//MA BANG KE
-        paymentOrderDate: z.string().min(1, t("lottery.required"),),//NGAY BANG KE
-        ticketRewardOrder: z.string(),
-        address: z.string(),
-        businessAgencyId: z.string(),
-        businessAgencyMemberId: z.string(),
-        customerType: z.string().min(1, t("lottery.required")),
-        authorizedOfficer: z.string(),
-    });
-    let [createReq, setCreateReq] = useState<PaymentOrderRes>({
-        paymentOrderId: '',
-        paymentOrderDate: new Date().toISOString(),
-        ticketRewardedOrderId: null,
-        statusId: 'PAYMENT_ORDER_STATUS_NEW',
-        statusName: null,
-        customerTypeId: 'AGENCY',
-        customerTypeName: null,
-        businessAgencyId: null,
-        businessAgencyName: null,
-        businessAgencyMemberId: null,
-        businessAgencyMemberName: null,
-        customerName: null,
-        citizenIdNumber: null,
-        customerAddress: null,
-        description: null,
-        isUsed: null,
-        requestId: null,
-        paymentOrderDetails: [],
-        ticketRewardedOrder: null,
-        agency: null,
-        agencyMember: null,
-        bankTransferRequestOrders: []
+        ticketTransferStorageOrderId: z.string(),//MA phiếu BGVT NKLT
+        ticketTransferStorageOrderDate: z.string().min(1, t("lottery.required"),),//Ngày bàn giao 
+        stubsExpertiseStartDate: z.string().min(1, t("lottery.required"),),//Ngày bắt đầu thẩm định
+        stubsExpertiseEndDate: z.string().min(1, t("lottery.required"),),//Ngày kết thúc thẩm định
+        statusId: z.string().min(1, t("lottery.required"),),//Trạng thái
+        ticketTypeId: z.string(),//Loại vé
+        ticketTypePriceId: z.string().min(1, t("lottery.required"),),//Mệnh giá vé
+        deliveryById: z.string().min(1, t("lottery.required"),),//Người giao
+        deliveryByDepartmentName: z.string(),//Đơn vị giao
+        receivedById: z.string().min(1, t("lottery.required"),),//Người nhận
+        receivedByDepartmentName: z.string(),//Đơn vị nhận
+        remark: z.string(),//Ghi chú
+        requestId: z.string(),//Yêu cầu
+        isUsed: z.boolean(),//Trạng thái sử dụng
     });
 
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [customerType, setCustomerType] = useState('AGENCY');
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const [isDialogOpenError, setIsDialogOpenError] = useState(false);
-    const { useUpdatePaymentMutation,
-        useCreatePaymentMutation, usePaymentOrderByIdQuery } = usePaymentOrder();
-    const { mutateAsync: create } = useCreatePaymentMutation();
-    const { mutateAsync: update } = useUpdatePaymentMutation();
-    const { data: res, isSuccess: isDetailSuccess } =
-        action === Actions.Edit ? usePaymentOrderByIdQuery(route.params?.id!) : { data: null, };
-    const incomeTotalIds = ['TOTAL_INCOME', 'RECEIVABLE', 'ACTUAL_CASH_RECEIVE', 'BANK_TRANSFERRED', 'REMAINING_DEBT'];
-    const expenditureTotalIds = ['BONUS_PAYMENT', 'TOTAL_EXPENDITURE', 'PAYABLE', 'ACTUAL_CASH_PAY', 'BANK_TRANSFER_REQUEST_ODER'];
-    const sortOrderIncome = [
-        'TOTAL_INCOME',
-        'RECEIVABLE',
-        'ACTUAL_CASH_RECEIVE',
-        'BANK_TRANSFERRED',
-        'REMAINING_DEBT'
+    
+    const { useGetAllUserQuery } = useUser();
+    const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: isUserError } = useGetAllUserQuery();
+
+    const { useTicketTypeByIdQuery } = useTicketType();
+    const { data: ticketTypes } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    
+    const tickets =  [
+        {
+            label: 'vé số truyền thống',
+            value: 'ITEM_TYPE_VTT',
+        },
     ];
 
-    const sortOrderExpenditures = [
-        'BONUS_PAYMENT',
-        'TOTAL_EXPENDITURE',
-        'PAYABLE',
-        'ACTUAL_CASH_PAY',
-        'BANK_TRANSFERRED',
-        'BANK_TRANSFER_REQUEST_ODER'
-    ];
-    const { useIncomeByTypeQuery, useExpenditureByTypeQuery, } = useIncomeExpenditure();
-    const shouldFetchData = action === Actions.New;
-    const { data: incomeRes, isLoading: isIncomeLoading, isSuccess: isIncomeSuccess } =
-        useIncomeByTypeQuery(
-            { textSearch: '', typeId: 'INCOME' },
-            { enabled: shouldFetchData } // Chỉ thực thi khi `shouldFetchData` là `true`
-        );
-    const { data: expenditureRes, isLoading: isExpenditureLoading, isSuccess: isExpenditureSuccess } =
-        useExpenditureByTypeQuery(
-            { textSearch: '', typeId: 'EXPENDITURE' },
-            { enabled: shouldFetchData }
-        );
-    const { useGetAllAgencyQuery } = useAgency();
-    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError } = useGetAllAgencyQuery({ isUsed: true });
-    const [expenditures, setExpenditures] = useState<PaymentOrderDetailRes[]>([
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: null,
-            totalIncomeExpenditureId: 'BONUS_PAYMENT',
-            incomeExpenditure: null,
-        },
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: null,
-            totalIncomeExpenditureId: 'TOTAL_EXPENDITURE',
-            incomeExpenditure: null,
-        },
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: null,
-            totalIncomeExpenditureId: 'PAYABLE',
-            incomeExpenditure: null,
-        },
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: 0,
-            totalIncomeExpenditureId: 'ACTUAL_CASH_PAY',
-            incomeExpenditure: null,
-        },
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: 0,
-            totalIncomeExpenditureId: 'BANK_TRANSFER_REQUEST_ODER',
-            incomeExpenditure: null,
-        }
-    ]);
-    const [incomes, setIncomes] = useState<PaymentOrderDetailRes[]>([
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: null,
-            totalIncomeExpenditureId: 'TOTAL_INCOME',
-            incomeExpenditure: null,
-        },
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: null,
-            totalIncomeExpenditureId: 'RECEIVABLE',
-            incomeExpenditure: null,
-        },
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: null,
-            totalIncomeExpenditureId: 'ACTUAL_CASH_RECEIVE',
-            incomeExpenditure: null,
-        },
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: null,
-            totalIncomeExpenditureId: 'BANK_TRANSFERRED',
-            incomeExpenditure: null,
-        },
-        {
-            paymentOrderDetailId: '',
-            paymentOrderId: '',
-            incomeExpenditureId: null,
-            amount: null,
-            totalIncomeExpenditureId: 'REMAINING_DEBT',
-            incomeExpenditure: null,
-        }
-    ]);
-    const customerTypes: CmSelectType[] = [
-        { id: 'AGENCY', name: 'Đại lý' },
-        { id: 'CUSTOMER', name: 'Khách hàng lẻ' }
-    ];
+    const { useUpdateTicketTransferStorageOrderMutation, useCreateTicketTransferStorageOrderMutation, useGetAllTicketTransferStorageOrderQuery, useTicketTransferStorageOrderByIdQuery } = useTicketTransferStorageOrder();
+    const { mutateAsync: updateTicketTransferStorageOrderAsync, isSuccess: isUpdateSuccess, } = useUpdateTicketTransferStorageOrderMutation();
+    const { mutateAsync: createTicketTransferStorageOrderAsync, isSuccess: isCreateSuccess, isError: isCreateError, error: createError } = useCreateTicketTransferStorageOrderMutation();
+    const { data: res,  isSuccess: isDetailSuccess, refetch: getTicketTransferStorageOrderById } = action === Actions.Edit ? useTicketTransferStorageOrderByIdQuery(route.params?.id!) : { data: null, };
+    
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isDialogOpenError, setIsDialogOpenError] = useState(false);
+
+    const [ticketTransferStorageOrderReq, setTicketTransferStorageOrderReq] = React.useState<TicketTransferStorageOrderReq>({
+        ticketTransferStorageOrderId: '',
+        ticketTransferStorageOrderDate: new Date().toISOString(),
+        statusId: 'TICKET_TRANSFER_STORAGE_ORDER_NEW',
+        ticketTypeId: 'ITEM_TYPE_VTT',
+        ticketTypePriceId: '',
+        deliveryById: '',
+        deliveryByDepartmentName: '',
+        receivedById: '',
+        receivedByDepartmentName: '',
+        stubsExpertiseStartDate: new Date().toISOString(),
+        stubsExpertiseEndDate: new Date().toISOString(),
+        remark: '',
+        requestId: '',
+        isUsed: true,
+        details: [],
+    });
+
     const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
         defaultValues: {
-            paymentOrderDate: new Date().toISOString(),
+            ticketTransferStorageOrderDate: new Date().toISOString(),
+            stubsExpertiseStartDate: new Date().toISOString(),
+            stubsExpertiseEndDate: new Date().toISOString(),
+            ticketTypeId: 'ITEM_TYPE_VTT',
         },
     });
     type LoginSchemaType = z.infer<typeof customerCreateSchema>;
-    const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
 
-    const { useGetAllTicketRewardOrderQuery } = useTicketRewardOrder();
-    const { data: ticketRewardOrders, error, isLoading: isTicketRewardOrderLoading, isError, refetch } = useGetAllTicketRewardOrderQuery({ isUsed: true, statusId: 'TICKET_REWARD_ORDER_STATUS_APPROVED' });
+    const [selectedTransferStorageOrders, setSelectedTransferStorageOrders] = useState<TicketTransferStorageOrderDetailReq[]>([]);
+
+    const handleDepartmentUserDelivery = (id: string) => {
+        if (!users) return;
+        var res = users!.find(d => d.id === id)?.departmentName?.toString();
+        setValue('deliveryByDepartmentName', res ?? '')
+    }
+    
+    const handleDepartmentUserReceive = (id: string) => {
+        if (!users) return;
+        var res = users!.find(d => d.id === id)?.departmentName?.toString();
+        setValue('receivedByDepartmentName', res ?? '')
+    }
+
+    const [isCalendarVisible, setCalendarVisible] = useState(false);
+    const showCalendar = () => {
+        setCalendarVisible(true);
+    };
+
+    const [isCalendarVisible2, setCalendarVisible2] = useState(false);
+    const showCalendar2 = () => {
+        setCalendarVisible2(true);
+    };
+
+    const [isCalendarVisible3, setCalendarVisible3] = useState(false);
+    const showCalendar3 = () => {
+        setCalendarVisible3(true);
+    };
+
+    useEffect(() => {
+        if (isDetailSuccess && res && action == Actions.Edit) 
+        {
+            // reset({
+            //     ticketRewardedOrderId: res.ticketRewardedOrderId || '',
+            //     ticketRewardedOrderDate: res.ticketRewardedOrderDate || new Date().toISOString(),
+            //     businessAgencyMemberId: res.businessAgencyMemberName || '',
+            //     businessAgencyId: res.businessAgencyName || '',
+            //     ticketTypePriceId: res.ticketTypePriceName || '',
+            //     customerTypeId: res.customerTypeName ?? '',
+            //     receivedById: res.receivedUserName || '',
+            // });
+            // ticketRewardedOrderReq.ticketRewardedOrderDate = res.ticketRewardedOrderDate;
+            // ticketRewardedOrderReq.isUsed = true;
+            // ticketRewardedOrderReq.businessAgencyMemberId = res.businessAgencyMemberId;
+            // ticketRewardedOrderReq.businessAgencyId = res?.businessAgencyId!;
+            // ticketRewardedOrderReq.ticketTypePriceId = res.ticketTypePriceId;
+            // ticketRewardedOrderReq.ticketRewardedOrderId = res.ticketRewardedOrderId;
+            // ticketRewardedOrderReq.customerTypeId = res.customerTypeId;
+            // ticketRewardedOrderReq.receivedById = res.receivedById;
+            // ticketRewardedOrderReq.customerName = res.customerName;
+            // ticketRewardedOrderReq.citizenIdNumber = res.citizenIdNumber;
+            // ticketRewardedOrderReq.customerAddress = res.customerAddress;
+            // ticketRewardedOrderReq.requestId = res.requestId;
+            // if (res.businessAgencyMemberId) {
+            //     setCustomer(res.businessAgencyMemberId!);
+            //     onChooseAgency();
+            // }
+            // setCustomerType(res.customerTypeId);
+            // if (Array.isArray(res.ticketRewardedOrderDetails)) {
+            //     const ids = res.ticketRewardedOrderDetails.map(t => t.prizeStructureDetailId ?? '');
+            //     setValues(ids);
+            //     setSelectedTransferStorageOrders(res.ticketRewardedOrderDetails);
+            // }
+        }
+
+    }, [ isDetailSuccess ]);
+
     const onSubmit = async () => {
-        if (!createReq.customerTypeId || !createReq.paymentOrderDate) {
+        // console.log(ticketRewardedOrderReq);
+
+        // calculateTotal();
+        // ticketRewardedOrderReq.ticketRewardedOrderDetails = [...selectedTransferStorageOrders]
+
+        setIsLoading(true);
+        console.log('Long');
+        if (!ticketTransferStorageOrderReq.ticketTransferStorageOrderDate || !ticketTransferStorageOrderReq.stubsExpertiseStartDate 
+            || !ticketTransferStorageOrderReq.stubsExpertiseEndDate || !ticketTransferStorageOrderReq.ticketTypePriceId
+            || !ticketTransferStorageOrderReq.deliveryById || !ticketTransferStorageOrderReq.receivedById) {
             alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
-        setIsLoading(true);
+        
         if (action == Actions.New) {
-            createReq.paymentOrderDetails = [...incomes, ...expenditures];
+            console.log(ticketTransferStorageOrderReq);
+            console.log('Long1');
             try {
-                var req = createReq as PaymentOrderCreateReq;
-                await create(req);
+                await createTicketTransferStorageOrderAsync(ticketTransferStorageOrderReq)
                 setIsLoading(false);
-                setIsDialogOpen(true);
             } catch (error) {
-                if (error == "message.paymentOrderIdExisted") {
+                if (error == "message.ticketTransferStorageOrderIdAlreadyInSystem") {
                     console.log(error);
                     setIsDialogOpenError(true);
-
+                    setIsLoading(false);
                 }
-                setIsLoading(false);
             }
         }
-        if (action == Actions.Edit && createReq.paymentOrderId != null) {
+
+        if (action == Actions.Edit && ticketTransferStorageOrderReq.ticketTransferStorageOrderId != null) {
+            console.log(ticketTransferStorageOrderReq);
+            console.log('Long2');
             try {
-                // var res = mapPaymentOrderDetailResToUpdateReq([...incomes, ...expenditures]);
-                createReq.paymentOrderDetails = [...incomes, ...expenditures]
-                console.log('daaaaa', createReq.paymentOrderDetails);
-
-                //     .map((detail) => ({
-                //     ...detail,
-                //     paymentOrderId: updateReq.paymentOrderId || createReq.paymentOrderId,
-                //     paymentOrderDetailId: detail.paymentOrderDetailId,
-                // }));
-
-
-                await update({ id: createReq.paymentOrderId, req: createReq });
+                await updateTicketTransferStorageOrderAsync({ id: ticketTransferStorageOrderReq.ticketTransferStorageOrderId!, req: ticketTransferStorageOrderReq })
                 setIsLoading(false);
-                setIsDialogOpen(true);
+
             } catch (error) {
                 console.error('Error updating order:', error);
                 setIsLoading(false);
             }
         }
-
     };
-    const [showActionSheet, setShowActionSheet] = React.useState(false)
-    const [showActionSheetExpense, setShowActionSheetExpense] = React.useState(false)
 
     const handleClose = () => {
-        setShowActionSheet(false);
-        setShowActionSheetExpense(false);
         setIsDialogOpenError(false);
     }
+    
     const Tab = createMaterialTopTabNavigator();
+    
     const handleKeyPress = () => {
         Keyboard.dismiss();
         handleSubmit(onSubmit)();
     };
+
     const handleCloseDialog = () => {
         setIsDialogOpen(false);
         navigation.goBack();
     }
-    useEffect(() => {
-        if (isIncomeSuccess && incomeRes && action == Actions.New) {
-            const newItems = incomeRes.map(item => ({
-                paymentOrderDetailId: '',
-                paymentOrderId: '',
-                paymentOrder: null,
-                incomeExpenditureId: item.incomeExpenditureId,
-                incomeExpenditure: item,
-                amount: null,
-                totalIncomeExpenditureId: null
-            }));
 
-            var data = [
-                ...newItems.sort((a, b) => Number(a.incomeExpenditure.displayOrder) - Number(b.incomeExpenditure.displayOrder)),
-                ...incomes
-            ];
-            console.log(data);
-
-            setIncomes(data);
-
-        }
-    }, [isIncomeSuccess, incomeRes]);
-    useEffect(() => {
-        if (isExpenditureSuccess && expenditureRes && action == Actions.New) {
-            const newItems = expenditureRes.map(item => ({
-                paymentOrderDetailId: '',
-                paymentOrderId: '',
-                paymentOrder: null,
-                incomeExpenditureId: item.incomeExpenditureId,
-                incomeExpenditure: item,
-                amount: null,
-                totalIncomeExpenditureId: null
-            }));
-
-            var data = [
-                ...newItems.sort((a, b) => Number(a.incomeExpenditure.displayOrder) - Number(b.incomeExpenditure.displayOrder)),
-                ...expenditures
-            ];
-            setExpenditures(data);
-
-        }
-    }, [isExpenditureSuccess, expenditureRes]);
-
-    useEffect(() => {
-        if (res && isDetailSuccess && action == Actions.Edit) {
-            setCreateReq(res);
-            reset({
-                paymentOrderId: res?.paymentOrderId || '',
-                paymentOrderDate: res?.paymentOrderDate || new Date().toISOString(),
-                ticketRewardOrder: res?.ticketRewardedOrderId || '',
-                address: res?.customerAddress || '',
-                businessAgencyId: res?.businessAgencyName || '',
-                businessAgencyMemberId: res?.businessAgencyMemberName ?? '',
-                customerType: res.customerTypeName || '',
-                authorizedOfficer: res.businessAgencyMemberName || ''
-
-            });
-            createReq.businessAgencyId = res.businessAgencyId;
-            setCustomerType(res.customerTypeId);
-            // Compute incomes
-            const computedIncomes = res.paymentOrderDetails
-                .filter(
-                    (item) =>
-                        incomeTotalIds.includes(item.totalIncomeExpenditureId ?? '') || // Match totalIncomeExpenditureId
-                        (item.incomeExpenditure?.typeId === 'INCOME' && !item.totalIncomeExpenditureId) // Match incomeExpenditure.typeId
-                )
-                .sort(
-                    (a, b) =>
-                        Number(a.incomeExpenditure?.displayOrder || 0) -
-                        Number(b.incomeExpenditure?.displayOrder || 0)
-                )
-                .sort(
-                    (a, b) =>
-                        sortOrderIncome.indexOf(a.totalIncomeExpenditureId ?? '') - sortOrderIncome.indexOf(b.totalIncomeExpenditureId ?? "")
-                );
-            //  console.log('haha', computedIncomes);
-
-            setIncomes(computedIncomes);
-            // Compute expenditures
-            const computedExpenditures = res.paymentOrderDetails
-                .filter(
-                    (item) =>
-                        expenditureTotalIds.includes(item.totalIncomeExpenditureId ?? '') || // Match totalIncomeExpenditureId
-                        (item.incomeExpenditure?.typeId === 'EXPENDITURE' && !item.totalIncomeExpenditureId) // Match incomeExpenditure.typeId
-                )
-                .sort(
-                    (a, b) =>
-                        Number(a.incomeExpenditure?.displayOrder || 0) -
-                        Number(b.incomeExpenditure?.displayOrder || 0)
-                )
-                .sort(
-                    (a, b) =>
-                        sortOrderExpenditures.indexOf(a.totalIncomeExpenditureId ?? '') - sortOrderExpenditures.indexOf(b.totalIncomeExpenditureId ?? '')
-                );
-            setExpenditures(computedExpenditures);
-            // console.log('hihi', computedExpenditures);
-        }
-    }, [isDetailSuccess]);
-    useEffect(() => {
-        onChooseAgency();
-
-    }, [isDetailSuccess, isGetAllAgencySuccess])
-    const onTicketRewardedOrderChange = (ticketRewardedOrderId: string) => {
-        const ticketRewardedOrder = ticketRewardOrders!.find(
-            e => e.ticketRewardedOrderId === ticketRewardedOrderId
-        );
-        const ticketRewardedOrderAmount = ticketRewardedOrder?.totalAmount;
-
-        setExpenditures(prevExpenditures =>
-            prevExpenditures.map(e => {
-                if (e.totalIncomeExpenditureId === 'BONUS_PAYMENT') {
-                    return {
-                        ...e,
-                        amount: ticketRewardedOrderAmount ?? null,
-                    };
-                }
-                return e;
-            })
-        );
-
-        if (ticketRewardedOrder) {
-            // setPaymentOrder(prev => ({
-            //     ...prev,
-            //     customerTypeId: ticketRewardedOrder.customerTypeId,
-            //     businessAgencyId: ticketRewardedOrder.businessAgencyId,
-            //     businessAgencyMemberId: ticketRewardedOrder.businessAgencyMemberId,
-            // }));
-            //  onSelectAgency();
-
-            createReq.customerTypeId = ticketRewardedOrder.customerTypeId;
-            createReq.businessAgencyId = ticketRewardedOrder.businessAgencyId;
-            createReq.businessAgencyMemberId = ticketRewardedOrder.businessAgencyMemberId;
-            onAmountChange();
-        } else {
-            createReq.customerTypeId = '';
-            createReq.businessAgencyId = null;
-            createReq.businessAgencyMemberId = null;
-            setExpenditures(prevExpenditures =>
-                prevExpenditures.map(e => ({
-                    ...e,
-                    amount: ['BONUS_PAYMENT', 'TOTAL_EXPENDITURE', 'BANK_TRANSFER_REQUEST_ODER', 'ACTUAL_CASH_PAY'].includes(
-                        e.totalIncomeExpenditureId ?? ''
-                    )
-                        ? null
-                        : e.amount,
-                }))
-            );
-        }
-    };
-    const handleSaveCheckBox = () => {
-        setShowActionSheet(false);
-    };
-
-    const [isCalendarVisible, setCalendarVisible] = useState(false);
-
-    const showCalendar = () => {
-        setCalendarVisible(true);
-    };
-
-    const onChooseAgency = () => {
-        if (!agencies || !createReq.businessAgencyId) return;
-        const selectedAgency = agencies!.find(agency => agency.businessAgencyId === createReq.businessAgencyId);
-        if (selectedAgency) {
-            console.log('daooooo');
-
-            setMemberAgency([...selectedAgency.members]);
-            setValue('address', selectedAgency?.address ?? '')
-        }
-    }
-
-    const onAmountChangeBank = () => {
-        const totalExpenditureAmount = expenditures
-            .filter(detail => detail.incomeExpenditureId !== null)
-            .reduce((sum, detail) => sum + (detail.amount ?? 0), 0) +
-            (expenditures.find(detail => detail.totalIncomeExpenditureId === 'BONUS_PAYMENT')?.amount || 0);
-
-        const actualCashPayDetail = expenditures.find(detail => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY');
-
-        const updatedExpenditures = expenditures.map(detail => {
-            if (detail.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
-                const newAmount =
-                    totalExpenditureAmount &&
-                        actualCashPayDetail?.amount &&
-                        totalExpenditureAmount - actualCashPayDetail.amount > -1
-                        ? totalExpenditureAmount - actualCashPayDetail.amount
-                        : 0;
-
-                return {
-                    ...detail,
-                    amount: newAmount, // Update the amount for BANK_TRANSFER_REQUEST_ODER
-                };
-            }
-            return detail; // Keep other details unchanged
-        });
-
-        setExpenditures(updatedExpenditures); // Update the state
-    };
-    const onAmountChange = () => {
-
-        const totalIncomeAmount = incomes
-            .filter(detail => detail.incomeExpenditureId !== null)
-            .reduce((sum, detail) => sum + (detail.amount ?? 0), 0);
-
-        setIncomes((prevIncomes) => {
-            const updatedIncomes = [...prevIncomes];
-
-            // Update TOTAL_INCOME amount
-            const totalIncomeDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'TOTAL_INCOME');
-            if (totalIncomeDetail) {
-                totalIncomeDetail.amount = totalIncomeAmount || 0;
-            }
-
-
-            const totalExpenditureAmount = expenditures
-                .filter(detail => detail.incomeExpenditureId !== null || detail.totalIncomeExpenditureId === 'BONUS_PAYMENT')
-                .reduce((sum, detail) => sum + (detail.amount ?? 0), 0);
-            // Update RECEIVABLE
-            if (totalIncomeAmount && totalExpenditureAmount && totalIncomeAmount - totalExpenditureAmount > 0) {
-
-
-                const receivable = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'RECEIVABLE');
-                if (receivable) {
-                    console.log(totalIncomeAmount, totalExpenditureAmount);
-
-                    receivable.amount = totalIncomeAmount - totalExpenditureAmount;
-                }
-            } else {
-                const receivable = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'RECEIVABLE');
-                if (receivable) {
-                    receivable.amount = null;
-                }
-            }
-            // Update REMAINING_DEBT
-            const receivableDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'RECEIVABLE');//PHAI THU
-            const actualCashReceiveDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE');//THUC NOP TM
-            const bankTransferredDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'BANK_TRANSFERRED');//DA CHUYEN KHOAN
-            const remainingDebtDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'REMAINING_DEBT');//CON NO
-            const number = (receivableDetail?.amount ?? 0) - ((actualCashReceiveDetail?.amount ?? 0) + (bankTransferredDetail?.amount ?? 0));
-            if (receivableDetail && actualCashReceiveDetail && bankTransferredDetail && number > 0) {
-                remainingDebtDetail!.amount = number;
-                console.log(remainingDebtDetail!.amount);
-
-            } else if (remainingDebtDetail) {
-                remainingDebtDetail.amount = null;
-            }
-            console.log(updatedIncomes);
-
-            return updatedIncomes;
-        });
-        setExpenditures((prevExpenditures) => {
-            const updatedExpenditures = [...prevExpenditures];
-
-            const totalExpenditureAmount = expenditures
-                .filter(detail => detail.incomeExpenditureId !== null)
-                .reduce((sum, detail) => sum + (detail.amount ?? 0), 0) + (expenditures.find(detail => detail.totalIncomeExpenditureId === 'BONUS_PAYMENT')?.amount || 0);
-
-            // Update TOTAL_EXPENDITURE
-            const totalExpenditureDetail = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE');
-            if (totalExpenditureDetail) {
-                totalExpenditureDetail.amount = totalExpenditureAmount || 0;
-            }
-
-            // Update PAYABLE
-            const payableDetail = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'PAYABLE');
-            if (payableDetail) {
-                payableDetail.amount = totalIncomeAmount && totalExpenditureAmount && totalIncomeAmount - totalExpenditureAmount < 0
-                    ? (totalIncomeAmount - totalExpenditureAmount) * -1
-                    : null;
-            }
-
-            // Update ACTUAL_CASH_PAY
-            const bankTransferredDetailExpenditure = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER');
-            const actualCashPayDetail = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY');
-            if (bankTransferredDetailExpenditure && actualCashPayDetail) {
-                actualCashPayDetail.amount = Math.max(0, totalExpenditureAmount - (bankTransferredDetailExpenditure.amount ?? 0));
-            }
-
-            return updatedExpenditures;
-        });
-    };
+    
 
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
                 <Box className="md:hidden">
-                    <MobileHeader title={t('lottery.paymentOrder')} />
+                    <MobileHeader title={t('lottery.ticketTransferStorageOrderCreate')} />
                 </Box>
 
                 <Tab.Navigator
@@ -606,7 +276,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                         name={t('lottery.detail')}
                         children={() => (
                             <VStack className="h-full w-full bg-background-0">
-                                {isAgencyLoading || isIncomeLoading || isExpenditureLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Error fetching todos</Heading> : (
+                                { isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Error fetching todos</Heading> : (
                                     <ScrollView showsVerticalScrollIndicator={false}
                                         contentContainerStyle={{
                                             paddingBottom: 160,
@@ -614,25 +284,26 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                         }}>
                                         <VStack className="gap-4 p-4 w-full">
                                             <CmFormInput
+                                                isRequired={true}
                                                 className="w-full"
-                                                name="paymentOrderId"
+                                                name="ticketRewardedOrderId"
                                                 control={control}
                                                 placeholder="lottery.autoGenerateCode"
-                                                label="lottery.ticketRewardOrderCode"
+                                                label="lottery.votes"
                                                 handleKeyPress={handleKeyPress}
                                                 errors={errors}
                                                 isReadOnly={isLoading || action == Actions.Edit}
                                                 validationSchema={customerCreateSchema}
                                                 onInputChange={function (value: string): void {
-                                                    createReq.paymentOrderId = value
+                                                    ticketTransferStorageOrderReq.ticketTransferStorageOrderId = value;
                                                 }}
                                             />
                                             <Pressable onPress={showCalendar}>
                                                 <CmFormInput
                                                     className="w-full"
-                                                    name="paymentOrderDate"
+                                                    name="ticketTransferStorageOrderDate"
                                                     control={control}
-                                                    label="lottery.dateFounded"
+                                                    label="lottery.handoverDate"
                                                     handleKeyPress={handleKeyPress}
                                                     errors={errors}
                                                     isReadOnly={true}
@@ -641,364 +312,216 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                     handleInPutPress={() => showCalendar()}
                                                     type="datepicker" />
                                             </Pressable>
-
+                                            <Pressable onPress={showCalendar2}>
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="stubsExpertiseStartDate"
+                                                    control={control}
+                                                    label="lottery.appraisalStartDate"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={true}
+                                                    validationSchema={customerCreateSchema}
+                                                    isRequired={true}
+                                                    handleInPutPress={() => showCalendar2()}
+                                                    type="datepicker" />
+                                            </Pressable>
+                                            <Pressable onPress={showCalendar}>
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="stubsExpertiseEndDate"
+                                                    control={control}
+                                                    label="lottery.appraisalEndDate"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={true}
+                                                    validationSchema={customerCreateSchema}
+                                                    isRequired={true}
+                                                    handleInPutPress={() => showCalendar3()}
+                                                    type="datepicker" />
+                                            </Pressable>
                                             <CmFormInput
+                                                isReadOnly={true}
                                                 className="w-full ios:pb-20 android:pb-10"
-                                                name="ticketRewardOrder"
+                                                name="ticketTypeId"
                                                 control={control}
-                                                label="lottery.ticketRewardOrder"
+                                                label="com.itemType"
                                                 type="select"
+                                                options={tickets?.map((e) => ({
+                                                    label: e.label.toString(),
+                                                    value: e.value ?? "",
+                                                }))}
+                                                validationSchema={customerCreateSchema}
+                                                errors={errors}
+                                            />
+                                            <CmFormInput
                                                 isReadOnly={isLoading}
+                                                className="w-full ios:pb-20 android:pb-10"
+                                                name="ticketTypePriceId"
+                                                control={control}
+                                                label="lottery.faceValue"
+                                                type="select"
+                                                isRequired={true}
                                                 onInputChange={function (value: string): void {
-                                                    createReq.ticketRewardedOrderId = value;
-                                                    onTicketRewardedOrderChange(value);
-
+                                                    ticketTransferStorageOrderReq.ticketTypePriceId = value;
                                                 }}
                                                 validationSchema={customerCreateSchema}
-                                                options={ticketRewardOrders?.map((e) => ({
-                                                    label: e.ticketRewardedOrderId ?? "",
-                                                    value: e.ticketRewardedOrderId ?? "",
+                                                options={ticketTypes?.map((e) => ({
+                                                    label: e.name.toString(),
+                                                    value: e.ticketTypePriceId ?? "",
                                                 }))}
                                                 errors={errors}
                                             />
                                             <CmFormInput
                                                 className="w-full ios:pb-20 android:pb-10"
-                                                name="customerType"
+                                                name="deliveryById"
                                                 control={control}
-                                                label="lottery.customerType"
+                                                isReadOnly={isLoading}
+                                                label="lottery.deliver"
                                                 type="select"
                                                 isRequired={true}
-                                                isReadOnly={isLoading}
                                                 onInputChange={function (value: string): void {
-                                                    createReq.customerTypeId = value;
-                                                    setCustomerType(value);
-                                                    if (value == 'CUSTOMER') {
-                                                        setValue('businessAgencyId', '');
-                                                        setValue('businessAgencyMemberId', '');
-                                                        setValue('authorizedOfficer', '');
-                                                        createReq.businessAgencyId = null;
-                                                        createReq.businessAgencyId = null;
-                                                        setValue('address', '');
-                                                    } else {
-                                                        createReq.customerAddress = null;
-                                                        createReq.customerName = null;
-                                                        createReq.citizenIdNumber = null;
-                                                        setValue('address', '');
-
-                                                    }
-
+                                                    ticketTransferStorageOrderReq.deliveryById = value;
+                                                    handleDepartmentUserDelivery(value);
                                                 }}
                                                 validationSchema={customerCreateSchema}
-                                                options={customerTypes?.map((e) => ({
-                                                    label: e.name ?? "",
+                                                options={users?.map((e) => ({
+                                                    label: e.fullName ?? "",
                                                     value: e.id ?? "",
                                                 }))}
                                                 errors={errors}
                                             />
-                                            {customerType === "AGENCY" && (
-                                                <>
-                                                    <CmFormInput
-                                                        className="w-full ios:pb-20 android:pb-10"
-                                                        name="businessAgencyId"
-                                                        control={control}
-                                                        label={t("lottery.customer")}
-                                                        type="select"
-                                                        isReadOnly={isLoading}
-                                                        onInputChange={(value: string) => {
-                                                            //  setCustomer(value);
-                                                            createReq.businessAgencyId = value;
-                                                            onChooseAgency();
-                                                        }}
-                                                        validationSchema={customerCreateSchema}
-                                                        options={agencies?.map((e) => ({
-                                                            label: e.name ?? "",
-                                                            value: e.businessAgencyId ?? "",
-                                                        }))}
-                                                        errors={errors}
-                                                    />
-                                                    {/* Business Agency Member Select */}
-                                                    <CmFormInput
-                                                        className="w-full ios:pb-20 android:pb-10"
-                                                        name="authorizedOfficer"
-                                                        control={control}
-                                                        label={t("lottery.authorizedOfficer")}
-                                                        type="select"
-                                                        isReadOnly={isLoading}
-                                                        onInputChange={(value: string) => {
-                                                            createReq.businessAgencyMemberId = value;
-                                                        }}
-                                                        validationSchema={customerCreateSchema}
-                                                        options={memberAgency?.map((e) => ({
-                                                            label: e.fullName ?? "",
-                                                            value: e.businessAgencyMemberId ?? "",
-                                                        }))}
-                                                        errors={errors}
-                                                    />
-                                                </>
-                                            )}
 
-                                            {customerType === "CUSTOMER" && (
-                                                <>
-                                                    <FormControl isReadOnly={isLoading} size="lg">
-                                                        <FormControlLabel>
-                                                            <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
-                                                        </FormControlLabel>
-                                                        <Input variant="outline" size="lg" >
-                                                            <InputField className='text-black text-xl'
-                                                                defaultValue={createReq.customerName ?? ''}
-                                                                onChangeText={(value) => {
-                                                                    createReq.customerName = value;
-                                                                }}
-                                                            />
-                                                        </Input>
-                                                    </FormControl>
-                                                    <FormControl isReadOnly={isLoading} size="lg">
-                                                        <FormControlLabel>
-                                                            <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
-                                                        </FormControlLabel>
-                                                        <Input variant="outline" size="lg" >
-                                                            <InputField className='text-black text-xl'
-                                                                defaultValue={createReq.citizenIdNumber ?? ''}
-                                                                onChangeText={(value) => {
-                                                                    createReq.citizenIdNumber = value;
-                                                                }}
-                                                            />
-                                                        </Input>
-                                                    </FormControl>
-
-                                                </>
-                                            )}
                                             <CmFormInput
-                                                className="w-full"
-                                                name="address"
+                                                isReadOnly={true}
+                                                className="flex-1"
+                                                name="deliveryByDepartmentName"
                                                 control={control}
-                                                label="lottery.address"
+                                                label="lottery.deliveryUnit"
                                                 handleKeyPress={handleKeyPress}
                                                 errors={errors}
                                                 validationSchema={customerCreateSchema}
                                                 onInputChange={function (value: string): void {
-                                                    createReq.customerAddress = value
+                                                }}
+                                            />
+                                            <CmFormInput
+                                                className="w-full ios:pb-20 android:pb-10"
+                                                name="receivedById"
+                                                control={control}
+                                                isReadOnly={isLoading}
+                                                label="lottery.receiveBy"
+                                                type="select"
+                                                isRequired={true}
+                                                onInputChange={function (value: string): void {
+                                                    ticketTransferStorageOrderReq.receivedById = value;
+                                                    handleDepartmentUserReceive(value);
+                                                }}
+                                                validationSchema={customerCreateSchema}
+                                                options={users?.map((e) => ({
+                                                    label: e.fullName ?? "",
+                                                    value: e.id ?? "",
+                                                }))}
+                                                errors={errors}
+                                            />
+                                            <CmFormInput
+                                                isReadOnly={true}
+                                                className="flex-1"
+                                                name="receivedByDepartmentName"
+                                                control={control}
+                                                label="lottery.unitReceiveBy"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                validationSchema={customerCreateSchema}
+                                                onInputChange={function (value: string): void {
                                                 }}
                                             />
                                             <Text className="text-lg text-black font-medium">
                                                 {t('lottery.note')}
                                             </Text>
                                             <Textarea size="lg" isReadOnly={isLoading}>
-                                                <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
+                                                <TextareaInput className='text-black text-xl' defaultValue={''}
                                                     onChangeText={(value) => {
-                                                        createReq.description = value;
-
+                                                        ticketTransferStorageOrderReq.remark = value;
                                                     }}
                                                 />
                                             </Textarea>
                                         </VStack>
-
                                     </ScrollView>
                                 )}
-
                             </VStack>
-
                         )}
                     />
+
                     <Tab.Screen
-                        name={t('lottery.incomeExpenditure')}
+                        name={t('lottery.winningPrize')}
                         children={() => (
-                            isAgencyLoading || isIncomeLoading || isExpenditureLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                                <ScrollView >
-                                    <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
-                                        <HStack className="flex justify-between items-center">
-                                            <Text
-                                                className="text-typography-900 font-bold flex-shrink"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {t('lottery.revenues')}
-                                            </Text>
+                             <ActivityIndicator className="items-center" size="small" /> 
+                                // <ScrollView >
+                                //     <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                //         <HStack className="flex justify-between items-center">
+                                //             <Text
+                                //                 className="text-typography-900 font-bold flex-shrink"
+                                //                 numberOfLines={2}
+                                //                 ellipsizeMode="tail"
+                                //             >
+                                //                 {t('lottery.winningPrize')}
+                                //             </Text>
+                                //             <HStack className="gap-2">
+                                //                 <Button
+                                //                     size="md"
+                                //                     variant="solid"
+                                //                 >
+                                //                     <ButtonText>{t('lottery.choosePrize')}</ButtonText>
+                                //                 </Button>
+                                //             </HStack>
 
-                                            <Button
-                                                size="md"
-                                                variant="solid"
-                                                onPress={() => setShowActionSheet(true)}
-                                            >
-                                                <ButtonText>{t('lottery.detail')}</ButtonText>
-                                            </Button>
-                                        </HStack>
-                                        <Divider />
-                                        {incomes.map((income, index) => {
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'TOTAL_INCOME') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.addRevenue')}
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
-                                                    </Box>
-                                                );
-                                            }
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'RECEIVABLE') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.receivable')}
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
 
-                                                    </Box>
-                                                );
-                                            }
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE') {
-                                                return (
-                                                    <HStack key={index} className="justify-between">
-                                                        <Text className="text-typography-900 font-bold">
-                                                            {t('lottery.actuallyPayTM')}:
-                                                        </Text>
-                                                        <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                            income.amount = value;
-                                                            onAmountChange();
-                                                        }} />
-                                                    </HStack>
-                                                );
-                                            }
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'BANK_TRANSFERRED') {
-                                                return (
-                                                    <HStack key={index} className="justify-between">
-                                                        <Text className="text-typography-900 font-bold">
-                                                            {t('lottery.transferred')}:
-                                                        </Text>
-                                                        <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                            income.amount = value;
-                                                            onAmountChange();
+                                //         </HStack>
+                                //         <Divider />
+                                //         {
+                                //             selectedTransferStorageOrders.map((e, index) => (
+                                //                 <VStack key={index} className="gap-5">
+                                //                     <HStack className="justify-between gap-4">
+                                //                         <HStack className="items-center gap-3">
+                                //                             <Pressable onPress={() => {
+                                //                                 setValues((prev) =>
+                                //                                     prev.filter((item) => item !== e.prizeStructureDetailId)
+                                //                                 );
+                                //                                 setSelectedTransferStorageOrders((prevState) =>
+                                //                                     prevState.filter(
+                                //                                         (item) => item.prizeStructureDetailId !== e.prizeStructureDetailId
+                                //                                     )
+                                //                                 );
 
-                                                        }} />
+                                //                             }}>
+                                //                                 <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
 
-                                                    </HStack>
-                                                );
-                                            }
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'REMAINING_DEBT') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.inDebt')}:
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
+                                //                             </Pressable>
+                                //                             <VStack className="gap-2">
+                                //                                 <Text className="text-md font-medium text-typography-900">
+                                //                                     {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
+                                //                                 </Text>
+                                //                                 <Text className="text-sm">
+                                //                                   {t("lottery.ticket")} X {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
+                                //                                 </Text>
+                                //                             </VStack>
+                                //                         </HStack>
 
-                                                    </Box>
-                                                );
-                                            }
-                                        })}
-                                    </VStack>
-                                    <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
-                                        <HStack className="flex justify-between items-center">
-                                            <Text
-                                                className="text-typography-900 font-bold flex-shrink"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {t('lottery.expenses')}
-                                            </Text>
+                                //                         <Text className="text-md font-medium text-typography-900">
 
-                                            <Button
-                                                size="md"
-                                                variant="solid"
-                                                onPress={() => setShowActionSheetExpense(true)}
-                                            >
-                                                <ButtonText>{t('lottery.detail')}</ButtonText>
-                                            </Button>
-                                        </HStack>
-                                        <Divider />
-                                        {expenditures.map((expenditure, index) => {
-                                            if (expenditure.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.plusExpenses')}
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
-                                                    </Box>
-                                                );
-                                            }
-                                            if (expenditure.totalIncomeExpenditureId === 'PAYABLE') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.payable')}
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
-
-                                                    </Box>
-                                                );
-                                            }
-                                            if (expenditure.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY') {
-                                                return (
-                                                    <HStack key={index} className="justify-between">
-                                                        <Text className="text-typography-900 font-bold">
-                                                            {t('lottery.actuallyExpenseTM')}:
-                                                        </Text>
-                                                        <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                            expenditure.amount = value;
-                                                            onAmountChangeBank();
-
-                                                        }} />
-                                                    </HStack>
-                                                );
-                                            }
-                                            if (expenditure.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
-                                                return (
-                                                    <HStack key={index} className="justify-between">
-                                                        <Text className="text-typography-900 font-bold">
-                                                            {t('lottery.makeTransferRequest')}:
-                                                        </Text>
-                                                        <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                            expenditure.amount = value;
-                                                            onAmountChange();
-
-                                                        }} />
-                                                    </HStack>
-                                                );
-                                            }
-                                            // if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'REMAINING_DEBT') {
-                                            //     return (
-                                            //         <Box key={index} className="bg-gray-100 p-5">
-                                            //             <HStack className="justify-between">
-                                            //                 <Text className="text-typography-900 font-bold">
-                                            //                     {t('lottery.inDebt')}:
-                                            //                 </Text>
-                                            //                 <Text className="text-md font-medium text-typography-900">
-                                            //                     {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                            //                 </Text>
-                                            //             </HStack>
-
-                                            //         </Box>
-                                            //     );
-                                            // }
-                                        })}
-                                    </VStack>
-                                </ScrollView>
+                                //                         </Text>
+                                //                     </HStack>
+                                //                     {index !== selectedTransferStorageOrders.length - 1 && <Divider />}
+                                //                 </VStack>
+                                //             ))
+                                //         }
+                                //     </VStack>
+                                // </ScrollView>
                         )}
                     />
                 </Tab.Navigator>
                 <Button
-                    className="m-3  bg-blue-600"
+                    className="m-3 bg-blue-600"
                     size="md"
                     variant="solid"
                     onPress={onSubmit}
@@ -1008,142 +531,29 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                 </Button>
 
             </VStack>
-            <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-                                        setShowActionSheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('lottery.incomeExpenditure')}</Text>
-                            </HStack>
-
-                        </HStack>
-                    </Box>
-                    <ScrollView className="w-full" scrollEnabled={true}>
-                        {
-                            incomes.map((income, index) => (
-                                <VStack key={index} className="py-5">
-                                    {
-                                        income.incomeExpenditure ? <HStack className="justify-between items-center">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{!income.incomeExpenditure?.displayOrder ? '' : income.incomeExpenditure?.displayOrder.toString()}.
-                                                </Text>
-                                                <Text>{income.incomeExpenditure?.content ?? ''}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                income.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> : null
-                                    }
-
-                                </VStack>
-
-                            ))
-                        }
-                    </ScrollView>
-
-                    <Button
-                        className="w-full mx-3 mt-4 bg-blue-600"
-                        size="md"
-                        variant="solid"
-                        onPress={handleSaveCheckBox}
-                    >
-                        <ButtonText>{t('lottery.done2')}</ButtonText>
-                    </Button>
-                </ActionsheetContent>
-            </Actionsheet>
-            <Actionsheet isOpen={showActionSheetExpense} onClose={handleClose}>
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-                                        setShowActionSheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('lottery.incomeExpenditure')}</Text>
-                            </HStack>
-
-                        </HStack>
-                    </Box>
-                    <ScrollView className="w-full" scrollEnabled={true}>
-                        {
-                            expenditures.map((expenditure, index) => (
-                                <VStack key={index} className="py-5">
-                                    {
-                                        expenditure.incomeExpenditure ? <HStack className="justify-between items-center">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{index + 1}.
-                                                </Text>
-                                                <Text>{expenditure.incomeExpenditure?.content ?? ''}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                expenditure.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> : null
-                                    }
-                                    {
-                                        expenditure.totalIncomeExpenditureId === 'BONUS_PAYMENT' ? <HStack className="justify-between items-center">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{index + 1}.
-                                                </Text>
-                                                <Text>{t('lottery.bonusPayment')}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                expenditure.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> : null
-                                    }
-                                </VStack>
-
-                            ))
-                        }
-                    </ScrollView>
-
-                    <Button
-                        className="w-full mx-3 mt-4 bg-blue-600"
-                        size="md"
-                        variant="solid"
-                        onPress={() => setShowActionSheetExpense(false)}
-                    >
-                        <ButtonText>{t('lottery.done2')}</ButtonText>
-                    </Button>
-                </ActionsheetContent>
-            </Actionsheet>
+           
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {
-                setValue('paymentOrderDate', date)
-                createReq.paymentOrderDate = date;
-                console.log(createReq.paymentOrderDate);
+                setValue('ticketTransferStorageOrderDate', date)
+                ticketTransferStorageOrderReq.ticketTransferStorageOrderDate = date;
                 setCalendarVisible(false)
+            }} />
+
+            <CalendarPicker visible={isCalendarVisible2} onClose={function (): void {
+                setCalendarVisible2(false)
+            }} onDateSelect={function (date: string): void {
+                setValue('stubsExpertiseStartDate', date)
+                ticketTransferStorageOrderReq.stubsExpertiseStartDate = date;
+                setCalendarVisible2(false)
+            }} />
+
+            <CalendarPicker visible={isCalendarVisible3} onClose={function (): void {
+                setCalendarVisible3(false)
+            }} onDateSelect={function (date: string): void {
+                setValue('stubsExpertiseEndDate', date)
+                ticketTransferStorageOrderReq.stubsExpertiseEndDate = date;
+                setCalendarVisible3(false)
             }} />
             <CustomAlertDialog
                 isOpen={isDialogOpen}
@@ -1164,4 +574,4 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         </View>
     );
 };
-export { CreateTicketTransferStorageOrderScreen };
+export { CreateTicketTransferStorageOrderScreen, };
