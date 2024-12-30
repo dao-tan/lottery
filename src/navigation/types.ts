@@ -12,14 +12,14 @@ export type RootStackParamList = {
   [Paths.TabLog]: { logs: ProcessLogRes[] };
   [Paths.CustomerCreateScreen]: undefined;
   [Paths.TicketRewardOrderScreen]: undefined;
-  [Paths.CreateTicketRewardOrderScreen]: {action:Actions, id?: string };
+  [Paths.CreateTicketRewardOrderScreen]: { action: Actions, id?: string };
   [Paths.DetailTicketRewardOrderScreen]: { id: string };
-    [Paths.TicketRewardOrderAgencyScreen]: undefined;
-  [Paths.CreateTicketRewardOrderAgencyScreen]: {action:Actions, id?: string };
+  [Paths.TicketRewardOrderAgencyScreen]: undefined;
+  [Paths.CreateTicketRewardOrderAgencyScreen]: { action: Actions, id?: string };
   [Paths.DetailTicketRewardOrderAgencyScreen]: { id: string }
   [Paths.TicketReturnOrderAgencyScreen]: undefined;
   [Paths.DetailTicketReturnOrderAgencyScreen]: { id: string }
-  [Paths.CreateTicketReturnOrderAgencyScreen]: {action:Actions, id?: string };
+  [Paths.CreateTicketReturnOrderAgencyScreen]: { action: Actions, id?: string };
   [Paths.TicketReturnOrderCompanyScreen]: undefined;
   [Paths.DetailTicketReturnOrderCompanyScreen]: { id: string }
   [Paths.CreateTicketReturnOrderCompanyScreen]: { action: Actions, id?: string };
@@ -29,9 +29,11 @@ export type RootStackParamList = {
   [Paths.PaymentOrderScreen]: undefined;
   [Paths.DetailPaymentOrderScreen]: { id: string };
   [Paths.CreatePaymentOrderScreen]: { action: Actions, id?: string };
-    [Paths.BankTransferRequestScreen]: undefined;
+  [Paths.BankTransferRequestScreen]: undefined;
   [Paths.BankTransferRequestDetailScreen]: { id: string };
-  [Paths.BankTransferRequestCreateScreen]: {action:Actions, id?: string };
+  [Paths.BankTransferRequestCreateScreen]: { action: Actions, id?: string };
+  [Paths.AgencyInfoScreen]: { id: string };//get by id
+  [Paths.CreateAgencyInfoScreen]: { action: Actions, id?: string, parentId?: string };//edit create
 };
 
 export type RootScreenProps<

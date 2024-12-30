@@ -164,7 +164,18 @@
       "bankName": "Ngân hàng",
       "votes": "Số phiếu",
       "search": "Tìm kiếm",
-      "paymentOrderDate": "Ngày lập phiếu thanh toán"
+      "paymentOrderDate": "Ngày lập phiếu thanh toán",
+      "agencyCode":"Mã đại lý",
+      "agencyName":"Tên đại lý",
+      "citizenNumber":"Số Căn Cước",
+      "legalDocument":"Hồ sơ pháp lý",
+      "agencyInfo":"Thông tin đại lý",
+      "district":"Quận/Huyện",
+      "wards":"Phường/Xã",
+      "province":"Tỉnh/Thành phố",
+      "street":"Số nhà/Đường phố",
+      "members":"Nhân viên",
+      "agencyChild":"Đại lý con"
     },
     "com": {
       "returnProcess": "Trả duyệt",

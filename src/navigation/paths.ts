@@ -4,7 +4,7 @@ export const enum Paths {
   OtpScreen = 'OtpScreen',
   ProfileDetailScreen = 'ProfileDetailScreen',
   DetailPrizeStructure = 'DetailPrizeStructure',
-  TabLog='TabLog',
+  TabLog = 'TabLog',
   CustomerCreateScreen = 'CustomerCreateScreen',
   TicketRewardOrderScreen = 'TicketRewardOrderScreen',
   CreateTicketRewardOrderScreen = 'CreateTicketRewardOrderScreen',
@@ -26,5 +26,7 @@ export const enum Paths {
   CreatePaymentOrderScreen = "CreatePaymentOrderScreen",
   BankTransferRequestScreen = "BankTransferRequestScreen",
   BankTransferRequestDetailScreen = "BankTransferRequestDetailScreen",
-BankTransferRequestCreateScreen = "BankTransferRequestCreateScreen",
+  BankTransferRequestCreateScreen = "BankTransferRequestCreateScreen",
+  AgencyInfoScreen = "AgencyInfoScreen",
+  CreateAgencyInfoScreen = "CreateAgencyInfo",
 }
