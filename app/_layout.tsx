@@ -41,6 +41,9 @@ import { BankTransferRequestCreateScreen } from "../src/screens/bank-transfer-re
 import TicketTransferStorageOrderScreen from "@/src/screens/ticket-transfer-storage-order/ticket-transfer-storage-order";
 import DetailTicketTransferStorageOrderScreen from "@/src/screens/ticket-transfer-storage-order/detail-ticket-transfer-storage-order";
 import { CreateTicketTransferStorageOrderScreen } from "@/src/screens/ticket-transfer-storage-order/create-ticket-transfer-storage-order";
+import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
+import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
+import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -125,6 +128,10 @@ export default function App() {
                                     <Stack.Screen component={TicketTransferStorageOrderScreen} name={Paths.TicketTransferStorageOrderScreen} />
                                     <Stack.Screen component={DetailTicketTransferStorageOrderScreen} name={Paths.DetailTicketTransferStorageOrderScreen} />
                                     <Stack.Screen component={CreateTicketTransferStorageOrderScreen} name={Paths.CreateTicketTransferStorageOrderScreen} />
+
+                                    <Stack.Screen component={TicketTransferExpertiseOrderScreen} name={Paths.TicketTransferExpertiseOrderScreen} />
+                                    <Stack.Screen component={TicketTransferExpertiseOrderDetailScreen} name={Paths.TicketTransferExpertiseOrderDetailScreen} />
+                                    <Stack.Screen component={TicketTransferExpertiseOrderCreateScreen} name={Paths.TicketTransferExpertiseOrderCreateScreen} />
                                 </Stack.Navigator>
                             </NavigationContainer>
                         </NavigationIndependentTree>

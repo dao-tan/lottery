@@ -37,6 +37,9 @@ export type RootStackParamList = {
   [Paths.TicketTransferStorageOrderScreen]: undefined;
   [Paths.DetailTicketTransferStorageOrderScreen]: { id: string };
   [Paths.CreateTicketTransferStorageOrderScreen]: {action:Actions, id?: string };
+  [Paths.TicketTransferExpertiseOrderScreen]: undefined;
+  [Paths.TicketTransferExpertiseOrderDetailScreen]: { id: string };
+  [Paths.TicketTransferExpertiseOrderCreateScreen]: {action:Actions, id?: string };
 };
 
 export type RootScreenProps<
