@@ -45,7 +45,7 @@ import { CmSelectType } from "../../hooks/domain/common-code/types";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
-import { TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderDetailCreateReq, TicketTransferExpertiseOrderDetailRes } from "@/src/hooks/domain/ticket-transfer-expertise-order/type";
+import { TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderDetailCreateReq, TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderDetailUpdateReq, TicketTransferExpertiseOrderUpdateReq } from "@/src/hooks/domain/ticket-transfer-expertise-order/type";
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import  moment from 'moment'
 import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
@@ -94,6 +94,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         ticketTransferExpertiseOrderDetails: []
     });
     const Tab = createMaterialTopTabNavigator();
+    const [isLoadingTicketCompare, setIsLoadingTicketCompare] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
@@ -159,13 +160,16 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     },
                 }); return;
             }
+            setIsLoadingTicketCompare(true);
             await getDetail();
+            setIsLoadingTicketCompare(false);
             if(details){
                 let dataToMap = details as TicketTransferExpertiseOrderDetailRes[];
                 mapDataToTable(dataToMap);
                 calculateDetail(dataToMap);
             }
         }catch (error) {
+            setIsLoadingTicketCompare(false);
             console.error("Error in handleActionSheet:", error);
         }
       
@@ -205,22 +209,6 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     type ticketTransferExpertiseSchemaType = z.infer<typeof ticketTransferExpertiseCreateSchema>;
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
     const onSubmit = async () => {
-        const ticketTransferExpertiseOrderCreateReq: TicketTransferExpertiseOrderCreateReq = cloneDeep(createReq) as TicketTransferExpertiseOrderCreateReq;
-        if(details)
-        {
-            const ticketTransferExpertiseOrderDetails :TicketTransferExpertiseOrderDetailCreateReq[]  = details.map(e => ({
-                ticketPeriodId: e.ticketPeriodId!,
-                rewardDate: e.rewardDate,
-                prizeStructureDetailId : e.prizeStructureDetailId!,
-                quantity : e.quantity,
-                prizePrice : e.prizePrice,
-                remark : null,
-                ticketTransferExpertiseOrderId : null
-            }));
-            ticketTransferExpertiseOrderCreateReq.ticketTransferExpertiseOrderDetails = ticketTransferExpertiseOrderDetails;
-        }
-        //
-
         if(isNullOrWhiteSpace(createReq.stubsComparedDateEndDate) 
             || isNullOrWhiteSpace(createReq.stubsComparedDateStartDate)
             || isNullOrWhiteSpace(createReq.ticketTypePriceId)
@@ -230,7 +218,6 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
             alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
-        setIsLoading(true);
         if (action == Actions.New) {
             try {
                 const ticketTransferExpertiseOrderCreateReq: TicketTransferExpertiseOrderCreateReq = cloneDeep(createReq) as TicketTransferExpertiseOrderCreateReq;
@@ -247,7 +234,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     }));
                     ticketTransferExpertiseOrderCreateReq.ticketTransferExpertiseOrderDetails = ticketTransferExpertiseOrderDetails;
                 }
-                console.log(ticketTransferExpertiseOrderCreateReq);
+                setIsLoading(true);
                 await create(ticketTransferExpertiseOrderCreateReq);
                 setIsLoading(false);
                 setIsDialogOpen(true);
@@ -259,23 +246,36 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 }
                 setIsLoading(false);
             }
+        }else if(action == Actions.Edit){
+            try{
+                const ticketTransferExpertiseOrderUpdateReq: TicketTransferExpertiseOrderUpdateReq = cloneDeep(createReq) as TicketTransferExpertiseOrderUpdateReq
+                if(details)
+                {
+                    const ticketTransferExpertiseOrderDetails :TicketTransferExpertiseOrderDetailUpdateReq[]  = details.map(e => ({
+                        ticketTransferExpertiseOrderDetailId: null,
+                        ticketPeriodId: e.ticketPeriodId!,
+                        rewardDate: e.rewardDate,
+                        prizeStructureDetailId : e.prizeStructureDetailId!,
+                        quantity : e.quantity,
+                        prizePrice : e.prizePrice,
+                        remark : null,
+                        ticketTransferExpertiseOrderId : null
+                    }));
+                    ticketTransferExpertiseOrderUpdateReq.ticketTransferExpertiseOrderDetails = ticketTransferExpertiseOrderDetails;
+                }
+                setIsLoading(true);
+                await update({id:ticketTransferExpertiseOrderUpdateReq.ticketTransferExpertiseOrderId!,req: ticketTransferExpertiseOrderUpdateReq});
+                setIsLoading(false);
+                setIsDialogOpen(true);
+            }catch (error){
+                if (error == "message.paymentProposalTicketUnusualExisted") {
+                    console.log(error);
+                    setIsDialogOpenError(true);
+                }
+                setIsLoading(false);
+            }
         }
-        // if (action == Actions.Edit && createReq.paymentOrderId != null) {
-        //     try {
-        //         console.log(createReq);
-
-        //         var reqUpdate = createReq as TicketTransferExpertiseOrderUpdateReq;
-        //         reqUpdate.businessAgencyMemberId = createReq.businessAgencyMemberId;
-        //         console.log(reqUpdate);
-
-        //         await update({ id: createReq.ticketTransferExpertiseOrderId!, req: reqUpdate });
-        //         setIsLoading(false);
-        //         setIsDialogOpen(true);
-        //     } catch (error) {
-        //         console.error('Error updating order:', error);
-        //         setIsLoading(false);
-        //     }
-        // }
+      
 
     };
     const handleClose = () => {
@@ -452,7 +452,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                                 handleInPutPress={() => showCalendar()}
                                                 type="datepicker" />
                                         </Pressable>
-                                        <Pressable onPress={showCalendar}>
+                                        <Pressable onPress={showCalendarStartDate}>
                                             <CmFormInput
                                                 className="w-full"
                                                 name="stubsComparedDateStartDate"
@@ -466,7 +466,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                                 handleInPutPress={() => showCalendarStartDate()}
                                                 type="datepicker" />
                                         </Pressable>
-                                        <Pressable onPress={showCalendar}>
+                                        <Pressable onPress={showCalendarEndDate}>
                                             <CmFormInput
                                                 className="w-full"
                                                 name="stubsComparedDateEndDate"
@@ -508,8 +508,8 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                             }))}
                                             onInputChange={function (value: string): void {
                                                 createReq.ticketTypePriceId = value;
-                                                // setParams((prev) => ({ ...prev, ticketTypePriceId: value }));    
-
+                                                createReq.ticketTransferExpertiseOrderDetails = [];
+                                                mapDataToTable([])
                                             }}
                                         />
                                         <CmFormInput
@@ -598,15 +598,6 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                             )}
                         </VStack>
                     </VStack>
-                    <Button
-                        className="m-3  bg-blue-600"
-                        size="md"
-                        variant="solid"
-                        onPress={onSubmit}
-                        disabled={isLoading}
-                    >
-                        {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                    </Button>
                     <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                         setCalendarVisible(false)
                     }} onDateSelect={function (date: string): void {
@@ -620,6 +611,8 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     }} onDateSelect={function (date: string): void {
                         setValue('stubsComparedDateStartDate', date)
                         createReq.stubsComparedDateStartDate = date;
+                        createReq.ticketTransferExpertiseOrderDetails = [];
+                        mapDataToTable([])
                         setCalendarStartDateVisible(false)
                         // setParams((prev) => ({ ...prev, startDate: date }));    
                     }} />
@@ -628,6 +621,8 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     }} onDateSelect={function (date: string): void {
                         setValue('stubsComparedDateEndDate', date)
                         createReq.stubsComparedDateEndDate = date;
+                        createReq.ticketTransferExpertiseOrderDetails = [];
+                        mapDataToTable([])
                         setCalendarEndDateVisible(false)
                         // setParams((prev) => ({ ...prev, startDate: date }));    
                     }} />
@@ -670,9 +665,8 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                         size="md"
                                         variant="solid"
                                     >
-                                        <ButtonText>{t('lottery.getComparedTicketData')}</ButtonText>
+                                        {!isLoadingTicketCompare ? <ButtonText>{t('lottery.getComparedTicketData')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
                                     </Button>
-                                    {/* <Icon as={QrCodeIcon} className="text-typography-500 w-10 h-10" /> */}
                                 </HStack>
                             </HStack>
                             <Divider />
@@ -798,8 +792,16 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     </View>
                 )}
             />
-
         </Tab.Navigator>
+        <Button
+            className="m-3  bg-blue-600"
+            size="md"
+            variant="solid"
+            onPress={onSubmit}
+            disabled={isLoading}
+        >
+            {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+        </Button>
         </View>
     );
 };

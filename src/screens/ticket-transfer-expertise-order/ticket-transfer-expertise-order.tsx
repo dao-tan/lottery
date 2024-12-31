@@ -56,9 +56,9 @@ import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { useTicketTransferExpertise } from "../../hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import { SearchParam } from "../../hooks/domain/ticket-transfer-expertise-order/type";
+import moment from "moment";
 
 const TicketTransferExpertiseOrderScreen = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => setShowActionsheet(false);
@@ -66,17 +66,15 @@ const TicketTransferExpertiseOrderScreen = () => {
     const { useGetAllTicketTransferExpertiseQuery } = useTicketTransferExpertise();
     const [localParams, setLocalParams] = useState<SearchParam>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: moment().weekday(1).startOf('day').toISOString(),
+        endDate: moment().weekday(7).endOf('day').toISOString(),
         statusId: null,
-        businessAgencyId: null,
     });
     const [params, setParams] = useState<SearchParam>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: moment().weekday(1).startOf('day').toISOString(),
+        endDate: moment().weekday(7).endOf('day').toISOString(),
         statusId: null,
-        businessAgencyId: null,
     });
     const { data: res, error, isLoading, isError, refetch } = useGetAllTicketTransferExpertiseQuery(
         params,
@@ -260,8 +258,8 @@ const TicketTransferExpertiseOrderScreen = () => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
                                     statusId: null,
-                                    startDate: startOfMonth,
-                                    endDate: endOfMonth,
+                                    startDate: moment().weekday(1).startOf('day').toISOString(),
+                                    endDate: moment().weekday(7).endOf('day').toISOString(),
                                 }));
                             }}>{t("lottery.reset")}</Text>
                         </HStack>
@@ -294,13 +292,11 @@ const TicketTransferExpertiseOrderScreen = () => {
                                 <HStack className="w-full justify-between gap-2">
                                     <Text>{t('lottery.status')}</Text>
                                     <HStack className="gap-3">
-                                        <Text>{localParams.statusId == "BANK_TRANSFER_REQUEST_ORDER_STATUS_NEW" ? t("lottery.new") : localParams.statusId == "BANK_TRANSFER_REQUEST_ORDER_STATUS_APPROVED" ? t("lottery.approval") : localParams.statusId == "BANK_TRANSFER_REQUEST_ORDER_STATUS_DONE" ? t("lottery.done") : t("lottery.all")}</Text>
+                                        <Text>{localParams.statusId == "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW" ? t("lottery.new") : localParams.statusId == "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE" ? t("lottery.done") : t("lottery.all")}</Text>
                                         <Icon as={ChevronRightIcon} className="text-slate-900" />
-
                                     </HStack>
                                 </HStack>
                             </Pressable>
-
                             <Divider />
                         </VStack>
                     </VStack>
@@ -356,26 +352,17 @@ const TicketTransferExpertiseOrderScreen = () => {
                         handleCloseStatus();
                         setLocalParams((prevParams) => ({
                             ...prevParams,
-                            statusId: 'BANK_TRANSFER_REQUEST_ORDER_STATUS_NEW',
+                            statusId: 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW',
                         }));
 
                     }}>
-                        <ActionsheetItemText className="text-base">{t('lottery.new')}</ActionsheetItemText>
-                    </ActionsheetItem>
-                    <ActionsheetItem onPress={() => {
-                        handleCloseStatus()
-                        setLocalParams((prevParams) => ({
-                            ...prevParams,
-                            statusId: 'BANK_TRANSFER_REQUEST_ORDER_STATUS_APPROVED',
-                        }));
-                    }}>
-                        <ActionsheetItemText className="text-base">{t('lottery.approval')}</ActionsheetItemText>
+                    <ActionsheetItemText className="text-base">{t('lottery.new')}</ActionsheetItemText>
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();
                         setLocalParams((prevParams) => ({
                             ...prevParams,
-                            statusId: 'BANK_TRANSFER_REQUEST_ORDER_STATUS_DONE',
+                            statusId: 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE',
                         }));
                     }}>
                         <ActionsheetItemText className="text-base">{t('lottery.done')}</ActionsheetItemText>

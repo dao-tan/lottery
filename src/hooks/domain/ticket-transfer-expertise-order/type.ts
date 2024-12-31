@@ -4,7 +4,6 @@ export interface SearchParam
     startDate?: string|null;
     endDate?: string|null;
     statusId?: string|null;
-    businessAgencyId?: string|null;
 }
 
 export interface TicketTransferExpertiseOrderRes {

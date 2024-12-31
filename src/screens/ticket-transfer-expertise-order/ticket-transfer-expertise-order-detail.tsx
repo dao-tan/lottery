@@ -123,11 +123,15 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
     const [isRecall, setIsRecall] = React.useState(false);
 
     useEffect(() => {
+        console.log(res);
+        
         if(res && res.ticketTransferExpertiseOrderDetails ){
             mapDataToTable(res.ticketTransferExpertiseOrderDetails);
             calculateDetail(res?.ticketTransferExpertiseOrderDetails ?? []);
+            console.log(res, groupedData, 'RES');
+            
         }
-    }, []);
+    }, [res]);
     const onPressDetail = (childDatas: TableChildrendData[]) => {
         calculateChild(childDatas);
         setChildrendData(childDatas)
@@ -307,7 +311,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                 <Box className="md:hidden">
                     {/* HEADER */}
                     <MobileHeader
-                        title={t('lottery.bankTransferRequestOrderDetail')}
+                        title={t('lottery.ticketTransferExpertiseOrderDetail')}
                         rightComponent={
                             res?.statusId === "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"
                                 ? null
@@ -744,7 +748,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                             return (
                                 isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                                     res?.ticketTransferExpertiseOrderId ?
-                                        <CmDocument pageId='PAGE_COLUMN_CONFIG_BANK_TRANSFER_REQUEST_ODER' pageKey={res?.ticketTransferExpertiseOrderId ?? ''} />
+                                        <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_TRANSFER_EXPERTISE_ORDER' pageKey={res?.ticketTransferExpertiseOrderId ?? ''} />
                                         : null
                                 )
                             );
@@ -756,7 +760,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                             return (
                                 isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                                     res?.ticketTransferExpertiseOrderId ?
-                                        <CmActivity pageId={"PAGE_COLUMN_CONFIG_BANK_TRANSFER_REQUEST_ODER"} pageKey={res?.ticketTransferExpertiseOrderId ?? ''} />
+                                        <CmActivity pageId={"PAGE_COLUMN_CONFIG_TICKET_TRANSFER_EXPERTISE_ORDER"} pageKey={res?.ticketTransferExpertiseOrderId ?? ''} />
                                         : null
                                 )
 
