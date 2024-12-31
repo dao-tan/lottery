@@ -76,7 +76,7 @@ export interface TicketTransferStorageOrderRes {
     stubsExpertiseStartDate?: string;
     stubsExpertiseEndDate?: string;
     remark: string;
-    requestId?: string;
+    requestId: string | null;
     isUsed?: boolean;
     createdUserId?: string;
     createDate?: string;

@@ -85,7 +85,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         receivedByName: z.string(),//Tên người nhận
         receivedByDepartmentName: z.string(),//Đơn vị nhận
         remark: z.string(),//Ghi chú
-        requestId: z.string(),//Yêu cầu
+        requestId: z.string().nullable(),//Yêu cầu
         isUsed: z.boolean(),//Trạng thái sử dụng
     });
 
