@@ -51,8 +51,8 @@ export interface TicketTransferStorageOrderReq {
     receivedById?: string;
     stubsExpertiseStartDate?: string;
     stubsExpertiseEndDate?: string;
-    remark?: string;
-    requestId?: string;
+    remark: string | null;
+    requestId: string | null;
     isUsed?: boolean;
     details?: TicketTransferStorageOrderDetailReq[];
 }
@@ -75,7 +75,7 @@ export interface TicketTransferStorageOrderRes {
     receivedByDepartmentName?: string;
     stubsExpertiseStartDate?: string;
     stubsExpertiseEndDate?: string;
-    remark?: string;
+    remark: string;
     requestId?: string;
     isUsed?: boolean;
     createdUserId?: string;
