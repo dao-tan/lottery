@@ -98,7 +98,7 @@ function LoginWithOTP() {
     const response = await refetchCheckPhone();
     setLoading(false);
     console.log(response.data?.data);
-    if (response.data?.data) {
+    if (response.data?.data.data == true) {
       setValidated({ phoneValid: true });
       setLoading(false);
       navigationToOtpScreen();

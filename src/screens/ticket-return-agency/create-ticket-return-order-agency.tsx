@@ -172,7 +172,8 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 rewardDate: res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate).toLocaleDateString('vi-VN') : '',
                 quantity: res.quantity.toString() || '',
                 intoMoney: res.totalAmount.toString() ?? '',
-                payer: res.businessAgencyMemberName
+                payer: res.businessAgencyMemberName,
+                agency: res.agencyName,
             });
             ticketReturnOrderCreateReq.ticketReturnOrderId = res.ticketReturnOrderId;
             ticketReturnOrderCreateReq.ticketReturnOrderDate = res.ticketReturnOrderDate;

@@ -222,6 +222,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             ticketRewardedOrderReq.citizenIdNumber = res.citizenIdNumber;
             ticketRewardedOrderReq.customerAddress = res.customerAddress;
             ticketRewardedOrderReq.requestId = res.requestId;
+            ticketRewardedOrderReq.businessAgencyMemberName = res.businessAgencyMemberName;
+
             // if (res.businessAgencyMemberId) {
             //     setCustomer(res.businessAgencyMemberId!);
             //     onChooseAgency();

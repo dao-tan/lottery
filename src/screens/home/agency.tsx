@@ -35,7 +35,7 @@ const AgencyScreen = () => {
         // {
         //     icon: ClipboardList,
         //     label: "Thông tin\nđại lý",
-        //     path: ""
+        //     path: Paths.AgencyInfoScreen
         // },
         {
             icon: ClipboardCheck,

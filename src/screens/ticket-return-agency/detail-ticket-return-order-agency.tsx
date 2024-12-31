@@ -186,17 +186,19 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 widths,
                 ['left', 'right']
             )
+            SunmiPrinterLibrary.setFontSize(23);
             SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng(vé):', !res?.quantity ? '' : new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
+                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
                 widths,
                 ['left', 'right']
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Thành tiền:', !res?.totalAmount ? '' : new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
+                ['Tổng tiền(đồng):', new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
                 widths,
                 ['left', 'right']
             )
+            SunmiPrinterLibrary.setFontSize(25);
             SunmiPrinterLibrary.setTextStyle('bold', false);
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.ticketReturnOrderId ?? '', 8, 'middle')

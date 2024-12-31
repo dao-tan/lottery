@@ -25,7 +25,8 @@ export interface TicketRewardedOrderRes {
     totalAmount?: number;
     hasBankTransferRequestOrder: boolean;
     paymentOrderId?: string;
-    bankTransferRequestOrderId? : string;
+    bankTransferRequestOrderId?: string;
+    createdUserName?:string
     ticketRewardedOrderDetails: TicketRewardedOrderDetailRes[];
 }
 export interface TicketRewardedOrderReq {
@@ -54,6 +55,7 @@ export interface TicketRewardedOrderDetailRes {
     prizeStructureDetailId: string | null;
     ticketQuantity: number | null;
     prizePrice: number;
+    prizeName?: string;
 }
 
 export interface TicketRewardedOrderDetailReq {
