@@ -158,20 +158,38 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         }
     }
 
+    // const handleRecall = async () => {
+    //     const req = res as TicketTransferStorageOrderReq;
+    //     req.statusId = 'TICKET_TRANSFER_STORAGE_ORDER_NEW';
+    //     if (!req.ticketTransferStorageOrderId) {
+    //         alert('Lỗi dữ liệu, vui lòng thử lại sau');
+    //     }
+    //     try {
+    //         await mutateAsync({ id: req.ticketTransferStorageOrderId!, req: req });
+    //         setIsDialogOpen(false);
+    //         if (isRecall) setIsRecall(false)
+    //     } catch (e) {
+    //         alert('Vui lòng thử lại sau');
+    //     }
+    // }
+
     const handleRecall = async () => {
-        const req = res as TicketTransferStorageOrderReq;
-        req.statusId = 'TICKET_TRANSFER_STORAGE_ORDER_NEW';
-        if (!req.ticketTransferStorageOrderId) {
-            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+            const req = {
+                requestId : null
+            } as TicketTransferStorageOrderUpdateWorkflowRequestReq;
+            if (!res?.ticketTransferStorageOrderId) {
+                alert('Mã phiếu chưa hợp lệ');
+                return;
+            };
+            try {
+                await updateProcess({ id: res?.ticketTransferStorageOrderId!, request: req });
+                // setIsDialogOpen(false);
+                setIsRecall(false)
+            } catch (e) {
+                alert('Quy trình duyệt chưa được cập nhật');
+                console.log(e);
+            }
         }
-        try {
-            await mutateAsync({ id: req.ticketTransferStorageOrderId!, req: req });
-            setIsDialogOpen(false);
-            if (isRecall) setIsRecall(false)
-        } catch (e) {
-            alert('Vui lòng thử lại sau');
-        }
-    }
 
     const handleUpdateStatus = async (status: string) => {
         const req = res as TicketTransferStorageOrderReq;

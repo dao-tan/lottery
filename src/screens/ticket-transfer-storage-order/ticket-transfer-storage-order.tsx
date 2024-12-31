@@ -72,7 +72,7 @@ const TicketTransferStorageOrderScreen = () => {
         customerTypeId: null,
         deliveryBys: null,
         receivedBys: null,
-        isUsed: null,
+        isUsed: true,
         isUseByTicketRewardedStockIn: null,
         isStorageDepartmentReturnStatusDone: null,
     });
@@ -84,7 +84,7 @@ const TicketTransferStorageOrderScreen = () => {
         customerTypeId: null,
         deliveryBys: null,
         receivedBys: null,
-        isUsed: null,
+        isUsed: true,
         isUseByTicketRewardedStockIn: null,
         isStorageDepartmentReturnStatusDone: null,
     });

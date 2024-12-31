@@ -2,35 +2,22 @@ import {
     Text,
     VStack,
     ScrollView,
-    Input,
-    InputField,
     Box,
     Button,
     ButtonText,
-    FormControl,
-    FormControlLabel,
-    FormControlLabelText,
     Textarea,
     TextareaInput,
     HStack,
     Pressable,
     View,
     Divider,
-    Icon,
     Actionsheet,
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
-    Checkbox,
-    CheckboxIcon,
-    CheckboxIndicator,
-    CheckboxLabel,
-    TrashIcon,
     useToast,
     Toast,
     ToastTitle,
-    ChevronLeftIcon,
-    CheckIcon,
     Heading,
     ActionsheetBackdrop,
 } from "../../components/ui";
@@ -58,7 +45,6 @@ import { TicketTransferStorageOrderDetailReq, TicketTransferStorageOrderDetailRe
 import { RefreshControl } from "react-native-gesture-handler";
 import { Footer } from "@expo/html-elements";
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
-import { Ticket } from "lucide-react-native";
 import moment from "moment";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
@@ -107,13 +93,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
     const [totalDetailQuantity, settotalDetailQuantity] = useState<number>(0);
     const [totalDetailValue, settotalDetailValue] = useState<number>(0);
     
-    const tickets =  [
-        {
-            label: 'vé số truyền thống',
-            value: 'ITEM_TYPE_VTT',
-        },
-    ];
-     const { useGetAllTicketTransferExpertiseQuery, useGetDetailsFromTicketRewardedWorkOrderDetailTickets } = useTicketTransferExpertise();
+    const { useGetAllTicketTransferExpertiseQuery, useGetDetailsFromTicketRewardedWorkOrderDetailTickets } = useTicketTransferExpertise();
     const { useUpdateTicketTransferStorageOrderMutation, useCreateTicketTransferStorageOrderMutation, useGetAllTicketTransferStorageOrderQuery, useTicketTransferStorageOrderByIdQuery } = useTicketTransferStorageOrder();
     const { mutateAsync: updateTicketTransferStorageOrderAsync, isSuccess: isUpdateSuccess, } = useUpdateTicketTransferStorageOrderMutation();
     const { mutateAsync: createTicketTransferStorageOrderAsync, isSuccess: isCreateSuccess, isError: isCreateError, error: createError } = useCreateTicketTransferStorageOrderMutation();
@@ -138,8 +118,8 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         details: [],
     });
 
-    // const { data: details , isSuccess:isGetDetailSucess, isLoading:isGetDetailLoading, refetch: getDetail} = useGetAllTicketTransferExpertiseQuery({startDate: ticketTransferStorageOrderReq.stubsExpertiseStartDate, endDate: ticketTransferStorageOrderReq.stubsExpertiseEndDate, statusId: "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"});
-    const { data: details , isSuccess:isGetDetailSucess, isLoading:isGetDetailLoading, refetch: getDetail} = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ticketTypePriceId: ticketTransferStorageOrderReq.ticketTypePriceId, startDate: ticketTransferStorageOrderReq.stubsExpertiseStartDate, endDate: ticketTransferStorageOrderReq.stubsExpertiseEndDate});
+    const { data: details , isSuccess:isGetDetailSucess, isLoading:isGetDetailLoading, refetch: getDetail} = useGetAllTicketTransferExpertiseQuery({startDate: ticketTransferStorageOrderReq.stubsExpertiseStartDate, endDate: ticketTransferStorageOrderReq.stubsExpertiseEndDate, statusId: "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"});
+    // const { data: details , isSuccess:isGetDetailSucess, isLoading:isGetDetailLoading, refetch: getDetail} = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ticketTypePriceId: ticketTransferStorageOrderReq.ticketTypePriceId, startDate: ticketTransferStorageOrderReq.stubsExpertiseStartDate, endDate: ticketTransferStorageOrderReq.stubsExpertiseEndDate});
     const mapDataToTable = (data: TicketTransferStorageOrderDetailRes[]) => {
         const groupedDataMap = data.reduce((acc, item) => {
             if (!acc[item.ticketPeriodId]) {
@@ -180,7 +160,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                     render: ({ id }) => {
                         return (
                             <Toast nativeID={id} action="success">
-                                <ToastTitle>{t('lottery.pleaseSelectTicketTypePriceAndstubsComparedDate')}</ToastTitle>
+                                <ToastTitle>{t('lottery.pleaseSelectTicketTypePriceAndstubsAppraisedDate')}</ToastTitle>
                             </Toast>
                         );
                     },
@@ -188,22 +168,18 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
             }
             await getDetail();
             if(details){
-                // let ticketTransferStorageOrderDetail = details.flatMap((item) => item.ticketTransferExpertiseOrderDetails || []);
-                // let dataToMap = ticketTransferStorageOrderDetail.map((item) => {
-                //     return {
-                //         ticketTransferStorageOrderDetailId: '',
-                //         ticketTransferStorageOrderId: '',
-                //         ticketPeriodId: item.ticketPeriodId,
-                //         rewardDate: item.rewardDate,
-                //         prizeStructureDetailId: item.prizeStructureDetailId,
-                //         prizePrice: item.prizePrice,
-                //         quantity: item.quantity,
-                //         remark: '',
-                //         totalPrice: item.prizePrice * (item.quantity ?? 0),
-                //         totalTicket: item.quantity ?? 0
-                //     }
-                // });
-                let dataToMap = details as TicketTransferStorageOrderDetailRes[]; 
+                let ticketTransferStorageOrderDetail = details.flatMap((item) => item.ticketTransferExpertiseOrderDetails || []);
+                let dataToMap: TicketTransferStorageOrderDetailRes[] = ticketTransferStorageOrderDetail.map((item) => ({
+                    ticketTransferStorageOrderDetailId: '',
+                    ticketTransferStorageOrderId: null,
+                    ticketPeriodId: item.ticketPeriodId,
+                    rewardDate: item.rewardDate,
+                    prizeStructureDetailId: item.prizeStructureDetailId,
+                    prizePrice: item.prizePrice,
+                    quantity: item.quantity ?? null,
+                    remark: null,
+                }));
+                // let dataToMap = details as TicketTransferStorageOrderDetailRes[]; 
                 mapDataToTable(dataToMap);
                 calculateDetail(dataToMap);
             }
@@ -311,10 +287,6 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
             ticketTransferStorageOrderReq.remark = res.remark
             ticketTransferStorageOrderReq.requestId = res.requestId
             ticketTransferStorageOrderReq.isUsed = res.isUsed
-            // ticketTransferStorageOrderReq.details = res.details?.map(detail => ({
-            //     ...detail,
-            //     quantity: detail.quantity ?? undefined,
-            // }))
             ticketTransferStorageOrderReq.details = res.details ?? [];
             
             setTicketTransferStorageOrderReq(ticketTransferStorageOrderReq);
@@ -335,42 +307,37 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
             return;
         }
 
-        // if (details){
-        //     console.log("Long");
-        //     const ticketTransferStorageOrderDetails: TicketTransferStorageOrderDetailReq[] = details.flatMap((item) => item.ticketTransferExpertiseOrderDetails || []).map((item) => ({
-        //         ticketTransferStorageOrderDetailId: '',
-        //         ticketTransferStorageOrderId: '',
-        //         ticketPeriodId: item.ticketPeriodId,
-        //         rewardDate: item.rewardDate,
-        //         prizeStructureDetailId: item.prizeStructureDetailId,
-        //         prizePrice: item.prizePrice,
-        //         quantity: item.quantity ?? undefined,
-        //         remark: '',
-        //         totalPrice: item.prizePrice * (item.quantity ?? 0),
-        //         totalTicket: item.quantity ?? 0,
-        //     }));
-        //     console.log(ticketTransferStorageOrderDetails);
-        //     ticketTransferStorageOrderReq.details = ticketTransferStorageOrderDetails;
-        // }
-
-        if(details)
-        {
-            const ticketTransferStorageOrderDetails :TicketTransferStorageOrderDetailReq[]  = details.map(e => ({
-                ticketPeriodId: e.ticketPeriodId!,
-                rewardDate: e.rewardDate,
-                prizeStructureDetailId : e.prizeStructureDetailId!,
-                quantity : e.quantity,
-                prizePrice : e.prizePrice,
-                remark : undefined,
-                ticketTransferStorageOrderId : undefined,
-                ticketTransferStorageOrderDetailId : undefined,
+        if (details){
+            const ticketTransferStorageOrderDetails: TicketTransferStorageOrderDetailReq[] = details.flatMap
+            ((item) => item.ticketTransferExpertiseOrderDetails || []).map((item) => ({
+                ticketTransferStorageOrderDetailId: null,
+                ticketTransferStorageOrderId: null,
+                ticketPeriodId: item.ticketPeriodId,
+                rewardDate: item.rewardDate,
+                prizeStructureDetailId: item.prizeStructureDetailId,
+                prizePrice: item.prizePrice,
+                quantity: item.quantity ?? null,
+                remark: null,
             }));
             ticketTransferStorageOrderReq.details = ticketTransferStorageOrderDetails;
         }
+
+        // if(details)
+        // {
+        //     const ticketTransferStorageOrderDetails :TicketTransferStorageOrderDetailReq[]  = details.map(e => ({
+        //         ticketPeriodId: e.ticketPeriodId!,
+        //         rewardDate: e.rewardDate,
+        //         prizeStructureDetailId : e.prizeStructureDetailId!,
+        //         quantity : e.quantity,
+        //         prizePrice : e.prizePrice,
+        //         remark : undefined,
+        //         ticketTransferStorageOrderId : undefined,
+        //         ticketTransferStorageOrderDetailId : undefined,
+        //     }));
+        //     ticketTransferStorageOrderReq.details = ticketTransferStorageOrderDetails;
+        // }
         
         if (action == Actions.New) {
-            console.log(ticketTransferStorageOrderReq);
-            console.log("Tao moi");
             try {
                 await createTicketTransferStorageOrderAsync(ticketTransferStorageOrderReq)
                 setIsDialogOpen(true);
@@ -385,8 +352,6 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         }
 
         if (action == Actions.Edit && ticketTransferStorageOrderReq.ticketTransferStorageOrderId != null) {
-            console.log(ticketTransferStorageOrderReq);
-            console.log("Sua");
             try {
                 await updateTicketTransferStorageOrderAsync({ id: ticketTransferStorageOrderReq.ticketTransferStorageOrderId!, req: ticketTransferStorageOrderReq })
                 setIsDialogOpen(true);
@@ -414,8 +379,6 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         setIsDialogOpen(false);
         navigation.goBack();
     }
-
-    
 
     return (
         <View className="h-full w-full bg-background-0">

@@ -182,7 +182,8 @@
       "getComparedTicketData": "Lấy dữ liệu vé đã so cùi",
       "getAppraisedTicketData": "Lấy dữ liệu vé đã thẩm định",
       "quantity(ticket)": "Số lượng (vé)",
-      "pleaseSelectTicketTypePriceAndstubsComparedDate": "Vui lòng chọn mệnh giá vé và ngày so cùi"
+      "pleaseSelectTicketTypePriceAndstubsComparedDate": "Vui lòng chọn mệnh giá vé và ngày so cùi",
+      "pleaseSelectTicketTypePriceAndstubsAppraisedDate": "Vui lòng chọn mệnh giá vé và ngày thẩm định"
     },
     "com": {
       "returnProcess": "Trả duyệt",

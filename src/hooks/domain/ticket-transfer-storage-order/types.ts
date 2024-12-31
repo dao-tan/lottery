@@ -12,13 +12,13 @@ export interface SearchParam{
 }
 
 export interface TicketTransferStorageOrderDetailReq {
-    ticketTransferStorageOrderDetailId?: string;
-    ticketTransferStorageOrderId?: string;
+    ticketTransferStorageOrderDetailId: string | null;
+    ticketTransferStorageOrderId: string | null;
     ticketPeriodId: string;
     rewardDate: string;
     prizeStructureDetailId: string;
     quantity: number | null;
-    remark?: string;
+    remark: string | null;
     prizePrice: number;
     totalPrice?: number;
     totalTicket?: number;
@@ -26,12 +26,12 @@ export interface TicketTransferStorageOrderDetailReq {
 
 export interface TicketTransferStorageOrderDetailRes {
     ticketTransferStorageOrderDetailId: string;
-    ticketTransferStorageOrderId?: string;
+    ticketTransferStorageOrderId: string | null;
     ticketPeriodId: string;
     rewardDate: string;
     prizeStructureDetailId: string;
     quantity: number | null;
-    remark?: string;
+    remark: string | null;
     prizePrice: number;
     totalPrice?: number;
     totalTicket?: number;
@@ -90,7 +90,7 @@ export interface TicketTransferStorageOrderStatusReq {
 }
 
 export interface TicketTransferStorageOrderUpdateWorkflowRequestReq {
-    requestId?: string;
+    requestId: string | null;
 }
 
 
