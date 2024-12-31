@@ -3,7 +3,6 @@ import {
     VStack,
     ScrollView,
     Box,
-    HStack,
     View,
     Divider,
     Heading,
@@ -22,7 +21,16 @@ import {
     CloseIcon,
     useToast,
     Toast,
-    ToastTitle
+    ToastTitle,
+    Modal,
+    ModalHeader,
+    ModalCloseButton,
+    ModalFooter,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetDragIndicator
 } from "../../components/ui";
 
 import React, { useCallback, useEffect, useState } from "react";
@@ -46,8 +54,17 @@ import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-ord
 import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
 import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
 import { BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
-import { TicketTransferStorageOrderReq, TicketTransferStorageOrderUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
+import { TicketTransferStorageOrderDetailRes, TicketTransferStorageOrderReq, TicketTransferStorageOrderUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
 import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
+import { HStack } from '@/src/components/ui/hstack';
+import { Footer } from "@expo/html-elements";
+import moment from "moment";
+
+interface TableChildrendData {
+    prizeStructureDetailId: string | null;
+    prizePrice: number;
+    quantity: number| null;
+}
 
 const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
@@ -55,14 +72,75 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTicketTransferStorageOrderByIdQuery, useUpdateTicketTransferStorageOrderMutation, useUpdateWorkflowRequestMutation } = useTicketTransferStorageOrder();
     const { data: res, isLoading, isError, refetch } = useTicketTransferStorageOrderByIdQuery(route.params.id);
+
+    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);    
+    const mapDataToTable = (data: TicketTransferStorageOrderDetailRes[]) => {
+        const groupedDataMap = data.reduce((acc, item) => {
+            if (!acc[item.ticketPeriodId]) {
+                acc[item.ticketPeriodId] = {
+                    ticketPeriodId: item.ticketPeriodId,
+                    rewardDate: item.rewardDate,
+                    details: []
+                };
+            }
+            acc[item.ticketPeriodId].details.push({
+                prizeStructureDetailId: item.prizeStructureDetailId,
+                prizePrice: item.prizePrice,
+                quantity: item.quantity
+            });
+            return acc;
+        }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] } });
+        setGroupedData(Object.values(groupedDataMap));
+
+        console.log('groupedData', groupedDataMap);
+    };
+    const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
+    const [totalChildQuantity, setTotalChildQuantity] = useState<number>(0);
+    const [totalChildValue, setTotalChildValue] = useState<number>(0);
+
+    const [totalDetailQuantity, settotalDetailQuantity] = useState<number>(0);
+    const [totalDetailValue, settotalDetailValue] = useState<number>(0);
+
+    const calculateChild = (data: TableChildrendData[]) => {
+        const totalQuantity = data.reduce((acc, item) => {
+            return acc + (item.quantity ?? 0);
+        }, 0);
+        const totalValue = data.reduce((acc, item) => {
+            return acc + (item.prizePrice * (item.quantity ?? 0));
+        }, 0);
+        setTotalChildQuantity(totalQuantity);
+        setTotalChildValue(totalValue);
+    }
+
+    const calculateDetail = (data: TicketTransferStorageOrderDetailRes[]) => {
+        const totalQuantity = data.reduce((acc, item) => {
+            return acc + (item.quantity ?? 0);
+        }, 0);
+        const totalValue = data.reduce((acc, item) => {
+            return acc + (item.prizePrice * (item.quantity ?? 0));
+        }, 0);
+        settotalDetailQuantity(totalQuantity);
+        settotalDetailValue(totalValue);
+    }
+
     const { mutateAsync } = useUpdateTicketTransferStorageOrderMutation();
     const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
     const toast = useToast()
     const [refreshing, setRefreshing] = React.useState(false);
     const [isDelete, setIsDelete] = React.useState(false);
     const [isRecall, setIsRecall] = React.useState(false);
-
-
+    
+    useEffect(() => {
+        if(res && res.details ){
+            mapDataToTable(res.details);
+            calculateDetail(res?.details ?? []);
+        }
+    }, []);
+    const onPressDetail = (childDatas: TableChildrendData[]) => {
+        calculateChild(childDatas);
+        setChildrendData(childDatas)
+        setModalVisible(true);
+    }
 
     const handleUpdateWorkflow = async (requestId?: string) => {
         const req = {
@@ -98,7 +176,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
     const handleUpdateStatus = async (status: string) => {
         const req = res as TicketTransferStorageOrderReq;
         req.statusId = status ?? 'TICKET_TRANSFER_STORAGE_ORDER_NEW';
-        console.log(req);
+        // console.log(req);
         if (!req.ticketTransferStorageOrderId) {
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
         }
@@ -121,6 +199,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         navigation.goBack();
     }
 
+    const [modalVisible, setModalVisible] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     // const onPressPrintTable = useCallback(async (res: BankTransferRequestOrderRes) => {
@@ -294,7 +373,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                                 handleUpdateStatus('TICKET_TRANSFER_STORAGE_ORDER_NEW');
                                                                 return;
                                                             }
-                                                            console.log(value, 'QUY TRINH');
+                                                            // console.log(value, 'QUY TRINH');
                                                         }} /> : null}
                                                 <HStack className="gap-3">
                                                     <VStack className="flex-1 gap-3">
@@ -522,7 +601,125 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                         children={() => {
                             return (
                                 isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                                    res?.ticketTransferStorageOrderId ? <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_TRANSFER_STORAGE_ORDER' pageKey={res?.ticketTransferStorageOrderId ?? ''} /> : null
+                                    res?.ticketTransferStorageOrderId ?
+                                        // Details
+                                        <View className="h-full pt-3">
+                                               <ScrollView className="h-full" refreshControl={
+                                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                        }>
+                                            <VStack className="my-4 gap-5 px-4">    
+                                                {Array.isArray(groupedData) && groupedData.length > 0 ? (
+                                                    groupedData.map((item, index) => {
+                                                        return (
+                                                            <Pressable key={index} onPress={() => onPressDetail(item.details)}>
+                                                                <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                                    <Text
+                                                                        className="text-typography-900 text-base font-medium"
+                                                                        numberOfLines={2} // Limit to 2 lines
+                                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                    >
+                                                                        {t('lottery.ticketPeriod')}:  #{item.ticketPeriodId}
+                                                                    </Text>
+                                                                    <HStack space="sm" reversed={false} >
+                                                                        <Text
+                                                                            className="text-typography-900 text-base font-medium"
+                                                                        >{t('lottery.rewardDate')}: </Text>
+                                                                        <Text> {item.rewardDate ? moment(item.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
+                                                                    </HStack>
+                                                                </VStack>
+                                                            </Pressable>
+                                                        );
+                                                    })
+                                                ) : null}
+                                            </VStack>
+                                           
+                                            <Actionsheet
+                                                isOpen={modalVisible}
+                                                onClose={() => setModalVisible(false)}
+                                                className="flex justify-end"
+                                            >
+                                                <ActionsheetBackdrop></ActionsheetBackdrop>
+                                                <ActionsheetContent >
+                                                <ActionsheetDragIndicatorWrapper>
+                                                    <ActionsheetDragIndicator />
+                                                </ActionsheetDragIndicatorWrapper>
+                                                    <View className="bg-white  p-5 rounded-lg w-full h-[80vh]">
+                                                    <ScrollView>
+                                                    <VStack className="my-4 gap-5 px-4">    
+                                                        {Array.isArray(childrendDatas) && childrendDatas.length > 0 ? (
+                                                            childrendDatas.map((item, index) => {
+                                                                return (
+                                                                    <Pressable key={index}>
+                                                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                                            <Text
+                                                                                className="text-typography-900 text-base font-medium"
+                                                                                numberOfLines={2} // Limit to 2 lines
+                                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                            >
+                                                                                {t('lottery.winningPrize')}:  {new Intl.NumberFormat('de-DE').format(item.prizePrice)}
+                                                                            </Text>
+                                                                            <HStack space="sm" reversed={false} >
+                                                                                <Text
+                                                                                    className="text-typography-900 text-base font-medium"
+                                                                                >{t('lottery.qtyByAgency')}: </Text>
+                                                                                <Text>{item.quantity}</Text>
+                                                                            </HStack>
+                                                                        </VStack>
+                                                                    </Pressable>
+                                                                );
+                                                            })
+                                                        ) : null}
+                                                    </VStack>
+                                                    </ScrollView>
+                                                        <HStack className="text-lg my-2 p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                                            <HStack className="gap-2">
+                                                                <Text className="text-slate-800 font-semibold">
+                                                                    {t('lottery.quantity(ticket)')}:
+                                                                </Text>
+                                                                <Text className="text-slate-800 text-base font-semibold">
+                                                                    {new Intl.NumberFormat('de-DE').format( totalChildQuantity ?? 0)}
+                                                                </Text>
+                                                            </HStack>
+                                                            <HStack className="gap-2">
+                                                                <Text className="text-slate-800 font-semibold">
+                                                                    {t('lottery.intoMoney')}:
+                                                                </Text>
+                                                                <Text className="text-slate-800 text-base font-semibold">
+                                                                    {new Intl.NumberFormat('de-DE').format( totalChildValue ?? 0)}
+                                                                </Text>
+                                                            </HStack>
+                                                        </HStack>
+                                                        <Button onPress={() => setModalVisible(false)}>
+                                                            <Text className="text-white">Close</Text>
+                                                        </Button>
+                                                    </View>
+                            
+                                                </ActionsheetContent>
+                                            </Actionsheet>
+                                        </ScrollView>
+                                        <Footer>
+                                            <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                                <HStack className="gap-2">
+                                                    <Text className="text-slate-800 font-semibold">
+                                                        {t('lottery.quantity(ticket)')}:
+                                                    </Text>
+                                                    <Text className="text-slate-800 text-base font-semibold">
+                                                        {new Intl.NumberFormat('de-DE').format( totalDetailQuantity ?? 0)}
+                                                    </Text>
+                                                </HStack>
+                                                <HStack className="gap-2">
+                                                    <Text className="text-slate-800 font-semibold">
+                                                        {t('lottery.intoMoney')}:
+                                                    </Text>
+                                                    <Text className="text-slate-800 text-base font-semibold">
+                                                        {new Intl.NumberFormat('de-DE').format( totalDetailValue ?? 0)}
+                                                    </Text>
+                                                </HStack>
+                                            </HStack>
+                                        </Footer>
+                                        </View>
+                                        : null
+                                        
                                 )
                             );
                         }}
@@ -563,7 +760,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                 description={t('lottery.pleaseTryAgainLater')}
                 cancelText={t('lottery.close')}
                 onRequestIdReceived={async (requestId: string) => {
-                    console.log("Received Request ID:", requestId);
+                    // console.log("Received Request ID:", requestId);
                     if (requestId) {
                         // await  getPrizeStructure();
                         await handleUpdateWorkflow(requestId);

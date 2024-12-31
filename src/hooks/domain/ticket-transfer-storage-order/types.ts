@@ -15,11 +15,11 @@ export interface TicketTransferStorageOrderDetailReq {
     ticketTransferStorageOrderDetailId?: string;
     ticketTransferStorageOrderId?: string;
     ticketPeriodId: string;
-    rewardDate?: string;
+    rewardDate: string;
     prizeStructureDetailId: string;
-    quantity?: number;
+    quantity: number | null;
     remark?: string;
-    prizePrice?: number;
+    prizePrice: number;
     totalPrice?: number;
     totalTicket?: number;
 }
@@ -28,11 +28,11 @@ export interface TicketTransferStorageOrderDetailRes {
     ticketTransferStorageOrderDetailId: string;
     ticketTransferStorageOrderId?: string;
     ticketPeriodId: string;
-    rewardDate?: string;
+    rewardDate: string;
     prizeStructureDetailId: string;
-    quantity?: number;
+    quantity: number | null;
     remark?: string;
-    prizePrice?: number;
+    prizePrice: number;
     totalPrice?: number;
     totalTicket?: number;
 }
