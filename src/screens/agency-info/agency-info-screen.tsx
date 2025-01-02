@@ -255,7 +255,7 @@ const AgencyInfoScreen = () => {
                             );
                         }}
                     />
-                    < Tab.Screen
+                    {/* < Tab.Screen
                         name={t('lottery.diary')}
                         children={() => {
                             return (
@@ -267,7 +267,7 @@ const AgencyInfoScreen = () => {
 
                             );
                         }}
-                    />
+                    /> */}
 
                 </Tab.Navigator >
             </VStack >
