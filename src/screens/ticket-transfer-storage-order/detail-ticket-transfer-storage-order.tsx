@@ -20,12 +20,6 @@ import {
     AlertDialogHeader,
     CloseIcon,
     useToast,
-    Toast,
-    ToastTitle,
-    Modal,
-    ModalHeader,
-    ModalCloseButton,
-    ModalFooter,
     Actionsheet,
     ActionsheetBackdrop,
     ActionsheetContent,
@@ -49,11 +43,6 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 
-import * as SunmiPrinterLibrary from '../../index'
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
-import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
-import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
-import { BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
 import { TicketTransferStorageOrderDetailRes, TicketTransferStorageOrderReq, TicketTransferStorageOrderUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
 import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
 import { HStack } from '@/src/components/ui/hstack';
@@ -158,21 +147,6 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         }
     }
 
-    // const handleRecall = async () => {
-    //     const req = res as TicketTransferStorageOrderReq;
-    //     req.statusId = 'TICKET_TRANSFER_STORAGE_ORDER_NEW';
-    //     if (!req.ticketTransferStorageOrderId) {
-    //         alert('Lỗi dữ liệu, vui lòng thử lại sau');
-    //     }
-    //     try {
-    //         await mutateAsync({ id: req.ticketTransferStorageOrderId!, req: req });
-    //         setIsDialogOpen(false);
-    //         if (isRecall) setIsRecall(false)
-    //     } catch (e) {
-    //         alert('Vui lòng thử lại sau');
-    //     }
-    // }
-
     const handleRecall = async () => {
             const req = {
                 requestId : null
@@ -194,7 +168,6 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
     const handleUpdateStatus = async (status: string) => {
         const req = res as TicketTransferStorageOrderReq;
         req.statusId = status ?? 'TICKET_TRANSFER_STORAGE_ORDER_NEW';
-        // console.log(req);
         if (!req.ticketTransferStorageOrderId) {
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
         }
@@ -219,101 +192,6 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
 
     const [modalVisible, setModalVisible] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-
-    // const onPressPrintTable = useCallback(async (res: BankTransferRequestOrderRes) => {
-    //     try {
-    //         setIsLoadingPrint(true);
-    //         await onPressPrepare();
-    //         SunmiPrinterLibrary.setTextStyle('bold', true);
-    //         SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
-    //         SunmiPrinterLibrary.lineWrap(1);
-    //         SunmiPrinterLibrary.setTextStyle('bold', true);
-    //         SunmiPrinterLibrary.printText('Phiếu thanh toán')
-    //         SunmiPrinterLibrary.lineWrap(1)
-    //         SunmiPrinterLibrary.setTextStyle('bold', false);
-          
-
-    //         const widths = [30, 25]
-    //         SunmiPrinterLibrary.printColumnsString(
-    //             ['Mã phiếu:', res?.bankTransferRequestOrderId ?? '',],
-    //             widths,
-    //             ['left', 'left'],
-
-    //         )
-    //         SunmiPrinterLibrary.printColumnsString(
-    //             ['Ngày lập:', !res?.bankTransferRequestOrderDate ? '' : new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN'),],
-    //             widths,
-    //             ['left', 'left'],
-
-    //         )
-
-    //         SunmiPrinterLibrary.printColumnsString(
-    //             ['Khách hàng:', res.businessAgencyName,],
-    //             widths,
-    //             ['left', 'left'],
-
-    //         )
-    //         SunmiPrinterLibrary.printColumnsString(
-    //             ['NV ủy quyền:', res?.businessAgencyMemberName ?? '',],
-    //             widths,
-    //             ['left', 'left'],
-
-    //         )
-    //         SunmiPrinterLibrary.lineWrap(1)
-    //         SunmiPrinterLibrary.printQRCode(res?.bankTransferRequestOrderId ?? '', 8, 'middle')
-    //         SunmiPrinterLibrary.lineWrap(3)
-    //         SunmiPrinterLibrary.cutPaper()
-    //         setIsLoadingPrint(false);
-    //     } catch (error) {
-    //         setIsLoadingPrint(false);
-    //         console.warn(error)
-    //     }
-    // }, [toast])
-
-
-    // const onPressPrepare = async () => {
-    //     const isPrepared: boolean = await SunmiPrinterLibrary.prepare()
-    //     toast.show({
-    //         placement: "top right",
-    //         render: ({ id }) => {
-    //             return (
-    //                 <Toast nativeID={id}>
-    //                     <ToastTitle>{`Vui lòng chờ!`}</ToastTitle>
-    //                 </Toast>
-    //             );
-    //         },
-    //     });
-    //     console.log(`isPrepared is ${isPrepared}`)
-    //     const {
-    //         serialNumber,
-    //         printerVersion,
-    //         serviceVersion,
-    //         printerModal,
-    //         paperWidth,
-    //         pixelWidth,
-    //     } = await SunmiPrinterLibrary.getPrinterInfo()
-    //     console.log(`serialNumber is ${serialNumber}`)
-    //     console.log(`printerVersion is ${printerVersion}`)
-    //     console.log(`serviceVersion is ${serviceVersion}`)
-    //     console.log(`printerModal is ${printerModal}`)
-    //     console.log(`paperWidth is ${paperWidth}`)
-    //     console.log(`pixelWidth is ${pixelWidth}`)
-
-    //     const printedLength = await SunmiPrinterLibrary.getPrintedLength()
-    //     console.log(`printedLength is ${printedLength}`)
-
-    //     const { value, description } = await SunmiPrinterLibrary.getPrinterState()
-    //     console.log(`getPrinterState is (${value}, ${description}).`)
-
-    // }
-
-    // const navigateToPaymentOrderDetail = (id: string) => {
-    //     navigation.navigate(Paths.DetailPaymentOrderScreen, { id: id });
-    // };
-
-    // const navigateToRewardOrderDetail = (id: string) => {
-    //     navigation.navigate(Paths.DetailTicketRewardOrderScreen, { id: id });
-    // };
 
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.CreateTicketTransferStorageOrderScreen, { action: Actions.Edit, id: id });
