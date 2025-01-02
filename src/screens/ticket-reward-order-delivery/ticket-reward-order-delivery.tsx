@@ -109,8 +109,7 @@ const TicketRewardOrderDeliverScreen = () => {
         navigation.navigate(Paths.CreateTicketRewardOrderDeliverScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
-        navigation.navigate(Paths.DetailTicketRewardOrderDeliveryScreen, { id });
-        //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.DetailTicketRewardOrderDeliveryScreen, { id: id });
     };
     const [refreshing, setRefreshing] = React.useState(false);
     const debouncedSearch = debounce((text: string) => {

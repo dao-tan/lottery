@@ -36,9 +36,10 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
-import { AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
+import { AgencyTicketReturnOrderRes, AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
 import * as SunmiPrinterLibrary from './../../../src/index'
 import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
+import { sampleImageBase64 } from "../../common/util/util";
 
 
 const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -142,67 +143,75 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             });
         }
     }, [toast])
-    const onPressPrintTable = useCallback(async () => {
+    const onPressPrintTable = useCallback(async (res: AgencyTicketReturnOrderRes) => {
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.setAlignment('center');
+            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
             SunmiPrinterLibrary.lineWrap(1);
-
             SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Bảng kê vé trúng')
-            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.printText('BẢNG KÊ VÉ Ế');
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.setFontSize(25);
             SunmiPrinterLibrary.setTextStyle('bold', false);
-
-            // const {
-            //     serialNumber,
-            //     printerVersion,
-            //     serviceVersion,
-            //     printerModal,
-            //     paperWidth,
-            //     pixelWidth,
-            // } = await SunmiPrinterLibrary.getPrinterInfo()
-
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã bảng kê:', res?.ticketReturnOrderId ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right']
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Khách hàng:', res?.agencyMemberName ?? '',],
+                ['Ngày bảng kê:', !res?.ticketReturnOrderDate ? '' : new Date(res?.ticketReturnOrderDate!).toLocaleDateString('vi-VN'),],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
+            )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Khách hàng:', res?.agencyName ?? '',],
+                widths,
+                ['left', 'right']
 
             )
             SunmiPrinterLibrary.printColumnsString(
                 ['Người trả:', res?.businessAgencyMemberName ?? '',],
                 widths,
-                ['left', 'left'],
-
+                ['left', 'right']
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Mệnh giá:', !res?.ticketPeriod.ticketTypePricePrice ? '' : new Intl.NumberFormat('vi-VN').format(res?.ticketPeriod.ticketTypePricePrice ?? 0)],
+                ['Mệnh giá:', res.ticketPeriod.ticketTypePriceName ?? '',],
                 widths,
-                ['left', 'left']
+                ['left', 'right']
+            )
+            SunmiPrinterLibrary.setFontSize(23);
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printColumnsString(
+                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
+                widths,
+                ['left', 'right']
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng:', !res?.quantity ? '' : new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
+                ['Tổng tiền(đồng):', new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
                 widths,
-                ['left', 'left']
+                ['left', 'right']
             )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Thành tiền:', !res?.totalAmount ? '' : new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
-                widths,
-                ['left', 'left']
-            )
-
+            SunmiPrinterLibrary.setFontSize(25);
+            SunmiPrinterLibrary.setTextStyle('bold', false);
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.ticketReturnOrderId ?? '', 8, 'middle')
-            SunmiPrinterLibrary.lineWrap(1)
-            //  SunmiPrinterLibrary.printHR('star')
+            await SunmiPrinterLibrary.printHR('line');
+            SunmiPrinterLibrary.printColumnsString(
+                [new Date(new Date().toISOString()).toLocaleDateString('vi-VN'), new Date(new Date().toISOString()).toLocaleTimeString('vi-VN', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                }),],
+                widths,
+                ['left', 'left',],
+
+            )
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
             setIsLoadingPrint(false);
@@ -272,13 +281,18 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                     >
                                                         {t('lottery.general')}
                                                     </Text>
-                                                    <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable()}>
-                                                        {isLoadingPrint ? (
-                                                            <ActivityIndicator className="items-center" size="small" />
-                                                        ) : (
-                                                            <Icon as={PrinterIcon} size="xl" />
-                                                        )}
-                                                    </Pressable>
+                                                    {
+                                                        res ? <Pressable disabled={isLoadingPrint}
+                                                            //   onPress={() => onPressPrintTable(res)}
+                                                            onPress={() => onPressPrintTable(res)}
+                                                        >
+                                                            {isLoadingPrint ? (
+                                                                <ActivityIndicator className="items-center" size="small" />
+                                                            ) : (
+                                                                <Icon as={PrinterIcon} size="xl" />
+                                                            )}
+                                                        </Pressable> : null
+                                                    }
                                                 </HStack>
                                                 <Divider />
                                                 {
@@ -417,19 +431,35 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                         </Text>
                                                     </VStack>
                                                 </HStack>
-                                                <VStack className="gap-3">
-                                                    <Text
-                                                        className="font-medium text-slate-500"
-                                                    >
-                                                        {t('lottery.payer')}
-                                                    </Text>
-                                                    <Text
-                                                        numberOfLines={1}
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        {res?.businessAgencyMemberName ?? '_'}
-                                                    </Text>
-                                                </VStack>
+                                                <HStack className="gap-3">
+                                                    <VStack className="flex-1 gap-3">
+                                                        <Text
+                                                            className="font-medium text-slate-500"
+                                                        >
+                                                            {t('lottery.customer')}
+                                                        </Text>
+                                                        <Text
+                                                            numberOfLines={1} // Limit to 2 lines
+                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                        >
+                                                            {res?.agencyName}
+                                                        </Text>
+                                                    </VStack>
+
+                                                    <VStack className="flex-1 gap-3">
+                                                        <Text
+                                                            className="font-medium text-slate-500"
+                                                        >
+                                                            {t('lottery.payer')}
+                                                        </Text>
+                                                        <Text
+                                                            numberOfLines={1} // Limit to 2 lines
+                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                        >
+                                                            {res?.businessAgencyMemberName ?? '_'}
+                                                        </Text>
+                                                    </VStack>
+                                                </HStack>
                                                 <VStack className="gap-3">
                                                     <Text
                                                         className="font-medium text-slate-500"

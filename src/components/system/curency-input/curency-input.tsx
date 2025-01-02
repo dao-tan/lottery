@@ -29,7 +29,7 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({ className, value, onChang
 
     return (
         <>
-            {label && <HStack className="pb-2">
+            {/* {label && <HStack className="pb-2">
                 <Text className="text-typography-900 font-medium text-lg" >
                     {label}
                 </Text>
@@ -37,16 +37,6 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({ className, value, onChang
                     *
                 </Text>}
             </HStack>}
-            {/* <TextInput
-                editable={isDisabled}
-                className={className}
-                value={inputValue}
-                onChangeText={handleChange}
-                placeholder={placeholder}
-                keyboardType="numeric"
-                style={{ fontSize: 18, padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 5, alignContent: 'center', alignItems: 'center' }}
-            /> */}
-
             <Input isDisabled={isDisabled} variant="outline" size="xl">
                 <InputField
                     keyboardType='numeric'
@@ -73,8 +63,16 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({ className, value, onChang
                         <TooltipText>Tooltip</TooltipText>
                     </TooltipContent>
                 </Tooltip>
-            </Input>
-
+            </Input> */}
+            <TextInput
+                editable={isDisabled}
+                className={className}
+                value={inputValue}
+                onChangeText={handleChange}
+                placeholder={placeholder}
+                keyboardType="numeric"
+                style={{ fontSize: 18, padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 5, alignContent: 'center', alignItems: 'center' }}
+            />
         </>
 
     );

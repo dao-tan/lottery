@@ -171,7 +171,8 @@
       "bankName": "Bank",
       "votes": "Number of votes",
       "search": "Search",
-      "paymentOrderDate": "Payment order date"
+      "paymentOrderDate": "Payment order date",
+      "print": "Print"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

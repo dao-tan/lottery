@@ -141,7 +141,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
             //     pixelWidth,
             // } = await SunmiPrinterLibrary.getPrinterInfo()
 
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã phiếu:', res?.bankTransferRequestOrderId ?? '',],
                 widths,

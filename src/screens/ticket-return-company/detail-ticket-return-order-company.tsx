@@ -23,7 +23,14 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
-    CloseIcon
+    CloseIcon,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetItem,
+    ActionsheetItemText
 } from "../../components/ui";
 
 import React, { useCallback, useEffect, useState } from "react";
@@ -49,6 +56,7 @@ import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderUpdateReq } from "
 import { useTicketReturnOrderCompany } from "../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company";
 import * as SunmiPrinterLibrary from './../../../src/index'
 import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
+import { sampleImageBase64 } from "../../common/util/util";
 
 
 const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -69,7 +77,8 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const [refreshing, setRefreshing] = React.useState(false);
     const toast = useToast()
-
+    const [showActionsheet, setShowActionsheet] = React.useState(false)
+    const handleClose = () => setShowActionsheet(false)
     const handleUpdateWorkflow = async (requestId?: string) => {
         const req = {
             requestId
@@ -119,27 +128,27 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                 },
             });
             const isPrepared: boolean = await SunmiPrinterLibrary.prepare()
-            console.log(`isPrepared is ${isPrepared}`)
-            const {
-                serialNumber,
-                printerVersion,
-                serviceVersion,
-                printerModal,
-                paperWidth,
-                pixelWidth,
-            } = await SunmiPrinterLibrary.getPrinterInfo()
-            console.log(`serialNumber is ${serialNumber}`)
-            console.log(`printerVersion is ${printerVersion}`)
-            console.log(`serviceVersion is ${serviceVersion}`)
-            console.log(`printerModal is ${printerModal}`)
-            console.log(`paperWidth is ${paperWidth}`)
-            console.log(`pixelWidth is ${pixelWidth}`)
+            // console.log(`isPrepared is ${isPrepared}`)
+            // const {
+            //     serialNumber,
+            //     printerVersion,
+            //     serviceVersion,
+            //     printerModal,
+            //     paperWidth,
+            //     pixelWidth,
+            // } = await SunmiPrinterLibrary.getPrinterInfo()
+            // console.log(`serialNumber is ${serialNumber}`)
+            // console.log(`printerVersion is ${printerVersion}`)
+            // console.log(`serviceVersion is ${serviceVersion}`)
+            // console.log(`printerModal is ${printerModal}`)
+            // console.log(`paperWidth is ${paperWidth}`)
+            // console.log(`pixelWidth is ${pixelWidth}`)
 
-            const printedLength = await SunmiPrinterLibrary.getPrintedLength()
-            console.log(`printedLength is ${printedLength}`)
+            // const printedLength = await SunmiPrinterLibrary.getPrintedLength()
+            // console.log(`printedLength is ${printedLength}`)
 
-            const { value, description } = await SunmiPrinterLibrary.getPrinterState()
-            console.log(`getPrinterState is (${value}, ${description}).`)
+            // const { value, description } = await SunmiPrinterLibrary.getPrinterState()
+            // console.log(`getPrinterState is (${value}, ${description}).`)
         } catch (error) {
             console.warn(error)
             toast.show({
@@ -158,15 +167,17 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.setAlignment('center');
+            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
             SunmiPrinterLibrary.lineWrap(1);
-
             SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Bảng kê vé trả lại')
-            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.printText('BẢNG KÊ VÉ Ế');
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.setFontSize(25);
             SunmiPrinterLibrary.setTextStyle('bold', false);
-
             // const {
             //     serialNumber,
             //     printerVersion,
@@ -176,52 +187,71 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             //     pixelWidth,
             // } = await SunmiPrinterLibrary.getPrinterInfo()
 
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã bảng kê:', res?.ticketReturnOrderId ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
                 ['Ngày bảng kê:', !res?.ticketReturnOrderDate ? '' : new Date(res?.ticketReturnOrderDate!).toLocaleDateString('vi-VN'),],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
+            SunmiPrinterLibrary.printColumnsString(
+                ['Ngày mở thưởng:', !res?.ticketPeriod.rewardDate ? '' : new Date(res?.ticketPeriod.rewardDate!).toLocaleDateString('vi-VN'),],
+                widths,
+                ['left', 'right'],
 
+            )
             SunmiPrinterLibrary.printColumnsString(
                 ['Khách hàng:', res?.agencyName ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
                 ['Người trả:', res?.businessAgencyMemberName ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Mệnh giá:', !res?.ticketPeriod.ticketTypePricePrice ? '' : new Intl.NumberFormat('vi-VN').format(res?.ticketPeriod.ticketTypePricePrice ?? 0)],
+                ['Mệnh giá:', res?.ticketPeriod.ticketTypePriceName ?? '_'],
                 widths,
-                ['left', 'left']
+                ['left', 'right']
+            )
+            SunmiPrinterLibrary.setFontSize(23);
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            SunmiPrinterLibrary.printColumnsString(
+                ['Số lượng(vé):', !res?.quantity ? '' : new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
+                widths,
+                ['left', 'right']
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng:', !res?.quantity ? '' : new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
+                ['Tổng tiền(đồng):', new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
                 widths,
-                ['left', 'left']
+                ['left', 'right']
             )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Thành tiền:', !res?.totalAmount ? '' : new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
-                widths,
-                ['left', 'left']
-            )
-
+            SunmiPrinterLibrary.setFontSize(25);
+            SunmiPrinterLibrary.setTextStyle('bold', false);
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.ticketReturnOrderId ?? '', 8, 'middle')
+            await SunmiPrinterLibrary.printHR('line');
+            SunmiPrinterLibrary.printColumnsString(
+                [new Date(new Date().toISOString()).toLocaleDateString('vi-VN'), new Date(new Date().toISOString()).toLocaleTimeString('vi-VN', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                }),],
+                widths,
+                ['left', 'left',],
+
+            )
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
+            setIsLoadingPrint(false);
             setIsLoadingPrint(false);
         } catch (error) {
             setIsLoadingPrint(false);
@@ -249,7 +279,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
-                <Box className="md:hidden">
+                {/* <Box className="md:hidden">
                     <MobileHeader
                         title={t('lottery.ticketReturnOrderDetail')}
                         rightComponent={
@@ -264,7 +294,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                         }
                     />
 
-                </Box>
+                </Box> */}
 
                 <Tab.Navigator
                     screenOptions={{
@@ -606,6 +636,20 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+            <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
+                <ActionsheetBackdrop />
+                <ActionsheetContent>
+                    <ActionsheetDragIndicatorWrapper>
+                        <ActionsheetDragIndicator />
+                    </ActionsheetDragIndicatorWrapper>
+                    <ActionsheetItem onPress={handleClose}>
+                        <ActionsheetItemText>Tải xuống</ActionsheetItemText>
+                    </ActionsheetItem>
+                    <ActionsheetItem onPress={handleClose}>
+                        <ActionsheetItemText>Chia sẻ</ActionsheetItemText>
+                    </ActionsheetItem>
+                </ActionsheetContent>
+            </Actionsheet>
         </View>
 
     );

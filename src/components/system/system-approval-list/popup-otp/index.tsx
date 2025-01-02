@@ -104,12 +104,13 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                         );
                     },
                 });
-                setIsOtpSent(true); // Đánh dấu là OTP chưa được gửi
-                resetTimer();
-                startTimer();
-                setSendOtpLoading(false);
-                return;
             }
+            setIsOtpSent(true); // Đánh dấu là OTP chưa được gửi
+            resetTimer();
+            startTimer();
+            setSendOtpLoading(false);
+            return;
+
         } catch (e) {
             console.log(isError);
             setIsOtpSent(false); // Đánh dấu là OTP chưa được gửi

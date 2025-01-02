@@ -10,11 +10,12 @@ export const AuthService = {
         userName: userName,
         password: password
       });
+      console.log(response.data); // Log the actual response data
 
       let token = response.data['data']['accessToken'];
       let userId = response.data['data']['user']['id'];
-
       if (token) {
+
         // Lưu token vào AsyncStorage
         await setItem('tokenUser', token);
         console.log('Token has been saved successfully');

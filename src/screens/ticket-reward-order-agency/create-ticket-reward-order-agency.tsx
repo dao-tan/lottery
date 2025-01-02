@@ -97,6 +97,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         requestId: null,
         totalAmount: 0,
         ticketRewardedOrderDetails: [],
+        businessAgencyMemberName: null,
     });
     const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
@@ -127,7 +128,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         )
         : prizeStructureByIdRes?.prizeStructureDetails;
     const onSubmit = async (data: LoginSchemaType) => {
-        if (!ticketRewardedOrderReq.businessAgencyMemberId || !ticketRewardedOrderReq.businessAgencyId) return;
+        if (!ticketRewardedOrderReq.businessAgencyMemberName || !ticketRewardedOrderReq.businessAgencyId) return;
         setIsLoading(true);
         calculateTotal();
         ticketRewardedOrderReq.ticketRewardedOrderDetails = [...selectedRewards]
@@ -195,6 +196,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             ticketRewardedOrderReq.receivedById = res.receivedById;
             ticketRewardedOrderReq.description = res.description;
             ticketRewardedOrderReq.requestId = res.requestId;
+            ticketRewardedOrderReq.businessAgencyMemberName = res.businessAgencyMemberName;
             if (res && Array.isArray(res.ticketRewardedOrderDetails)) {
                 const ids = res.ticketRewardedOrderDetails.map(t => t.prizeStructureDetailId ?? '');
                 setValues(ids);
@@ -366,14 +368,18 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                 />
 
                                                 <CmFormInput
-                                                    className="w-full"
+                                                    className="w-full ios:pb-20 android:pb-10"
                                                     name="businessAgencyMemberId"
                                                     control={control}
-                                                    label="lottery.shipper"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
+                                                    label={t("lottery.shipper")}
+                                                    isReadOnly={isLoading}
+                                                    isRequired={true}
+                                                    onInputChange={(value: string) => {
+                                                        ticketRewardedOrderReq.businessAgencyMemberName = value;
+                                                    }}
                                                     validationSchema={customerCreateSchema}
+
+                                                    errors={errors}
                                                 />
 
                                                 <CmFormInput

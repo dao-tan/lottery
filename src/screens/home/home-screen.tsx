@@ -96,18 +96,10 @@ interface CreatorData {
 
 const HomeScreen = () => {
     const [isUsed, setIsUsed] = useState(true);
-    const { useGetAllPrizeStructureQuery, usePrizeStructureUpdateMutation } = usePrizeStructure();
-    const { data: prizeStructureRes, error, isLoading, isError } = useGetAllPrizeStructureQuery('', isUsed);
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const { mutateAsync } = usePrizeStructureUpdateMutation();
-
     const { useGetCurrentUserQuery } = useUser();
-
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const handleOpenProcessPopup = (id: string) => {
-        navigation.navigate(Paths.DetailPrizeStructure, { id })
-    }
+
     type userSchemaDetails = z.infer<typeof userSchema>;
     const userSchema = z.object({
         process: z

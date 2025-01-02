@@ -49,6 +49,7 @@
       ],
       "expo-document-picker",
       "expo-image-picker"
+
     ],
     "experiments": {
       "typedRoutes": true

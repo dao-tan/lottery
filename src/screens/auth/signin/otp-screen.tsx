@@ -111,11 +111,12 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                         );
                     },
                 });
-                setIsOtpSent(true); // Đánh dấu là OTP chưa được gửi
-                resetTimer();
-                startTimer();
-                return;
             }
+            setIsOtpSent(true); // Đánh dấu là OTP chưa được gửi
+            resetTimer();
+            startTimer();
+            return;
+
         } catch (e) {
             setIsDialogOpen(true)
             console.log(isError);

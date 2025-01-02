@@ -32,6 +32,7 @@ import { CmActivity } from "../../components/system/activity/activity";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
 import { TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryItemDetailRes } from "../../hooks/domain/ticket-reward-order-delivery/types";
 import * as SunmiPrinterLibrary from './../../../src/index'
+import { sampleImageBase64 } from "../../common/util/util";
 
 
 const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -47,7 +48,6 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
     const [refreshing, setRefreshing] = useState(false);
     const toast = useToast()
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const [total, setTotal] = useState(0);
 
     const handleDelete = async (id: string) => {
 
@@ -73,7 +73,6 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
     }, []);
     const handleTotal = () => {
         let total = res?.details.reduce((sum, item) => sum + (item.totalAmount || 0), 0);
-        setTotal(total ?? 0);
         return total;
     };
     const onPressPrepare = useCallback(async () => {
@@ -128,24 +127,18 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.setAlignment('center');
+            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
             SunmiPrinterLibrary.lineWrap(1);
-
             SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Phiếu bàn giao BKVT')
-            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.printText('BẢNG KÊ VÉ TRÚNG');
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.setFontSize(25);
             SunmiPrinterLibrary.setTextStyle('bold', false);
-            // const {
-            //     serialNumber,
-            //     printerVersion,
-            //     serviceVersion,
-            //     printerModal,
-            //     paperWidth,
-            //     pixelWidth,
-            // } = await SunmiPrinterLibrary.getPrinterInfo()
-
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã bảng kê:', res?.ticketRewardedOrderDeliveryId ?? '',],
                 widths,
@@ -169,12 +162,22 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                 ['left', 'left']
             )
 
+            SunmiPrinterLibrary.setTextStyle('bold', false);
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.ticketRewardedOrderDeliveryId ?? '', 8, 'middle')
-            SunmiPrinterLibrary.lineWrap(1)
-            //  SunmiPrinterLibrary.printHR('star')
+            await SunmiPrinterLibrary.printHR('line');
+            SunmiPrinterLibrary.printColumnsString(
+                [new Date(new Date().toISOString()).toLocaleDateString('vi-VN'), new Date(new Date().toISOString()).toLocaleTimeString('vi-VN', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                }),],
+                widths,
+                ['left', 'left',],
+
+            )
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
+            setIsLoadingPrint(false);
             setIsLoadingPrint(false);
         } catch (error) {
             setIsLoadingPrint(false);

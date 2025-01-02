@@ -24,7 +24,7 @@ import {
     Toast,
     ToastTitle
 } from "../../components/ui";
-
+import moment from "moment/moment";
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
@@ -44,6 +44,7 @@ import { CmActivity } from "../../components/system/activity/activity";
 import * as SunmiPrinterLibrary from '../../index'
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateReq, PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
+import { sampleImageBase64 } from "../../common/util/util";
 
 const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
@@ -199,50 +200,52 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         try {
             setIsLoadingPrint(true);
             await onPressPrepare();
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
+            SunmiPrinterLibrary.setAlignment('center');
+            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
             SunmiPrinterLibrary.lineWrap(1);
             SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Phiếu thanh toán')
-            SunmiPrinterLibrary.lineWrap(1)
+            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');
+            SunmiPrinterLibrary.setTextStyle('bold', true);
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.printText('PHIẾU THANH TOÁN');
+            await SunmiPrinterLibrary.printHR('line')
+            SunmiPrinterLibrary.setFontSize(25);
             SunmiPrinterLibrary.setTextStyle('bold', false);
-            // const {
-            //     serialNumber,
-            //     printerVersion,
-            //     serviceVersion,
-            //     printerModal,
-            //     paperWidth,
-            //     pixelWidth,
-            // } = await SunmiPrinterLibrary.getPrinterInfo()
-
-            const widths = [30, 25]
+            const widths = [30, 27]
             SunmiPrinterLibrary.printColumnsString(
                 ['Mã phiếu:', res?.paymentOrderId ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
                 ['Ngày bảng kê:', !res?.paymentOrderDate ? '' : new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN'),],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
 
             SunmiPrinterLibrary.printColumnsString(
                 ['Khách hàng:', res.customerTypeId == 'AGENCY' ? res?.businessAgencyName ?? '' : res.customerName ?? '',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['NV ủy quyền:', res?.businessAgencyMemberName ?? '',],
+                ['NV ủy quyền:', res?.businessAgencyMemberName ?? '_',],
                 widths,
-                ['left', 'left'],
+                ['left', 'right'],
 
             )
             SunmiPrinterLibrary.lineWrap(1)
             SunmiPrinterLibrary.printQRCode(res?.paymentOrderId ?? '', 8, 'middle')
+            await SunmiPrinterLibrary.printHR('line');
+            SunmiPrinterLibrary.printColumnsString(
+                [moment().format('DD/MM/yyyy'), moment().format('HH:mm')],
+                widths,
+                ['left', 'left',],
+
+            )
             SunmiPrinterLibrary.lineWrap(3)
             SunmiPrinterLibrary.cutPaper()
             setIsLoadingPrint(false);

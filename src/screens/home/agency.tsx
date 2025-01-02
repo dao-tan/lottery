@@ -32,11 +32,11 @@ const AgencyScreen = () => {
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
-        {
-            icon: ClipboardList,
-            label: "Thông tin\nđại lý",
-            path: Paths.AgencyInfoScreen
-        },
+        // {
+        //     icon: ClipboardList,
+        //     label: "Thông tin\nđại lý",
+        //     path: Paths.AgencyInfoScreen
+        // },
         {
             icon: ClipboardCheck,
             label: "Bảng kê\nvé trúng",

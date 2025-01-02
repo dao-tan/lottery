@@ -31,6 +31,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { API_URL } from "../../services/instance";
+import TicketTransferExpertiseOrderScreen from '@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order';
 
 const RewardScreen = () => {
     const { useGetCurrentUserQuery } = useUser();
@@ -65,12 +66,19 @@ const RewardScreen = () => {
         //     label: "Bảng\nliệt kê",
         //     path: null
         // },
-        // {
-        //     icon: MonitorCheckIcon,
-        //     label: "Màn hình kiểm\nđếm vé trúng",
-        //     path: null
+        {
+            icon: MonitorCheckIcon,
+            label: "Phiếu bàn giao\nvé trúng thẩm định",
+            path: Paths.TicketTransferExpertiseOrderScreen
+        },
 
-        // },
+    ];
+    const options3 = [
+        {
+            icon: TruckIcon,
+            label: "BBGN VTT\nNK lưu trữ",
+            path: Paths.TicketTransferStorageOrderScreen
+        },
 
     ];
     const navigationToProfileDetail = () => {
@@ -102,6 +110,7 @@ const RewardScreen = () => {
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
                     <DashboardOptions options={options2} />
+                    <DashboardOptions options={options3} />
 
                 </VStack>
             </ScrollView>
