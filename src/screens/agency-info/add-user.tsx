@@ -279,7 +279,6 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                             {action != Actions.New &&
                                 <Button className="flex-1"
                                     disabled={isLoading}
-                                    onPress={ }
                                 >
                                     <ButtonText>{t('lottery.resetPassword')}</ButtonText>
                                 </Button>
