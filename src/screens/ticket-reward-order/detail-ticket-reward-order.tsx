@@ -32,7 +32,14 @@ import {
     ActionsheetDragIndicatorWrapper,
     ActionsheetVirtualizedList,
     ActionsheetItem,
-    ActionsheetItemText
+    ActionsheetItemText,
+    Menu,
+    MenuItem,
+    MenuItemLabel,
+    GlobeIcon,
+    AddIcon,
+    PlayIcon,
+    SettingsIcon
 } from "@common-ui";
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Dimensions, RefreshControl } from "react-native";
@@ -60,7 +67,7 @@ import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number
 import DownloadPdfComponent from "../../common/pdf/pdf";
 
 const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
-    const pdfUrl = 'https://uat.quantri.xosobinhphuoc.vn/Exports/Bảng_kê_vé_trúng_1735634921984.pdf'; // Replace with your PDF URL
+    const pdfUrl = 'https://testing.v2.kqxoso.online/Exports/Bảng_kê_vé_trúng_1735786416116.pdf'; // Replace with your PDF URL
 
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const { useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
@@ -439,9 +446,9 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     }
                                                 </HStack>
                                                 <Divider />
-                                                {/* <DownloadPdfComponent url={pdfUrl} /> */}
+                                                <DownloadPdfComponent url={pdfUrl} />
 
-                                                {
+                                                {/* {
                                                     res?.requestId != null ?
                                                         <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
                                                             if (value == 'DONE') {
@@ -454,7 +461,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                             }
                                                             console.log(value, 'QUY TRINH');
 
-                                                        }} /> : null}
+                                                        }} /> : null} */}
                                                 <HStack className="gap-3">
 
                                                     <VStack className="flex-1 gap-3">
@@ -506,7 +513,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         >
                                                             {t('lottery.status')}
                                                         </Text>
-                                                        <HStack space="md" reversed={false} >
+                                                        {/* <HStack space="md" reversed={false} >
                                                             <Box
                                                                 className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
                                                                     ? "bg-primary-500" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
@@ -517,7 +524,38 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                                     {res?.statusName ?? '_'}
                                                                 </Text>
                                                             </Box>
-                                                        </HStack>
+                                                        </HStack> */}
+
+                                                        <Menu
+                                                            placement="top"
+                                                            offset={5}
+                                                            disabledKeys={res?.statusId == 'TICKET_REWARD_ORDER_STATUS_DONE' ? ['TICKET_REWARD_ORDER_STATUS_DONE'] : []}
+                                                            trigger={({ ...triggerProps }) => {
+                                                                return (
+                                                                    <Button className={`border border-border-300 rounded-lg py-2 px-5 ${res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
+                                                                        ? 'bg-primary-500'
+                                                                        : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED'
+                                                                            ? 'bg-cyan-700'
+                                                                            : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE'
+                                                                                ? 'bg-green-600'
+                                                                                : ''
+                                                                        }`} {...triggerProps}>
+                                                                        <ButtonText className='text-typography-0'>{res?.statusName ?? '_'}</ButtonText>
+                                                                    </Button>
+                                                                );
+                                                            }}
+                                                        >
+                                                            <MenuItem onPress={() => handleUpdateStatus("TICKET_REWARD_ORDER_STATUS_NEW")} key="TICKET_REWARD_ORDER_STATUS_NEW" textValue="TICKET_REWARD_ORDER_STATUS_NEW">
+                                                                <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
+                                                            </MenuItem>
+                                                            <MenuItem onPress={() => handleUpdateStatus("TICKET_REWARD_ORDER_STATUS_APPROVED")} key="TICKET_REWARD_ORDER_STATUS_APPROVED" textValue="TICKET_REWARD_ORDER_STATUS_APPROVED">
+                                                                <MenuItemLabel size="xl">{t('com.approval')}</MenuItemLabel>
+                                                            </MenuItem>
+                                                            <MenuItem onPress={() => handleUpdateStatus("TICKET_REWARD_ORDER_STATUS_DONE")} key="TICKET_REWARD_ORDER_STATUS_DONE" textValue="TICKET_REWARD_ORDER_STATUS_DONE">
+                                                                <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
+                                                            </MenuItem>
+                                                        </Menu>
+
                                                     </VStack>
                                                 </HStack>
                                                 <HStack className="gap-3">
@@ -668,9 +706,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                                     </VStack>
                                                                 )
                                                         }
-
-                                                        {/* Nút Send for Approval hoặc Recall Request */}
-                                                        {
+                                                        {/* {
                                                             !res?.requestId
                                                                 ? (
                                                                     <Pressable onPress={() => setIsDialogOpen(true)}>
@@ -696,7 +732,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                                     // : null
 
                                                                 )
-                                                        }
+                                                        } */}
                                                     </HStack>
 
 
