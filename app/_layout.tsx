@@ -40,6 +40,9 @@ import BankTransferRequestDetailScreen from "../src/screens/bank-transfer-reques
 import { BankTransferRequestCreateScreen } from "../src/screens/bank-transfer-request/create-bank-transfer-request";
 import AgencyInfoScreen from "@/src/screens/agency-info/agency-info-screen";
 import { CreateAgencyInfoScreen } from "@/src/screens/agency-info/create-agency-info";
+import TicketTransferStorageOrderScreen from "@/src/screens/ticket-transfer-storage-order/ticket-transfer-storage-order";
+import DetailTicketTransferStorageOrderScreen from "@/src/screens/ticket-transfer-storage-order/detail-ticket-transfer-storage-order";
+import { CreateTicketTransferStorageOrderScreen } from "@/src/screens/ticket-transfer-storage-order/create-ticket-transfer-storage-order";
 import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
 import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
 import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
@@ -123,6 +126,10 @@ export default function App() {
                                     <Stack.Screen component={BankTransferRequestScreen} name={Paths.BankTransferRequestScreen} />
                                     <Stack.Screen component={BankTransferRequestDetailScreen} name={Paths.BankTransferRequestDetailScreen} />
                                     <Stack.Screen component={BankTransferRequestCreateScreen} name={Paths.BankTransferRequestCreateScreen} />
+                                    {/*PHIẾU BÀN GIAO VÉ TRÚNG NHẬP KHO LƯU TRỮ */}
+                                    <Stack.Screen component={TicketTransferStorageOrderScreen} name={Paths.TicketTransferStorageOrderScreen} />
+                                    <Stack.Screen component={DetailTicketTransferStorageOrderScreen} name={Paths.DetailTicketTransferStorageOrderScreen} />
+                                    <Stack.Screen component={CreateTicketTransferStorageOrderScreen} name={Paths.CreateTicketTransferStorageOrderScreen} />
 
                                     <Stack.Screen component={AgencyInfoScreen} name={Paths.AgencyInfoScreen} />
                                     <Stack.Screen component={CreateAgencyInfoScreen} name={Paths.CreateAgencyInfoScreen} />

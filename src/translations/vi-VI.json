@@ -177,16 +177,26 @@
       "members": "Nhân viên",
       "agencyChild": "Đại lý con",
       "print": "In",
+      "ticketTransferStorageOrder": "Phiếu bàn giao vé trúng nhập kho lưu trữ",
+      "ticketTransferStorageOrderDetail": "Chi tiết phiếu BGVT nhập kho lưu trữ",
+      "ticketTransferStorageOrderCreate": "Tạo phiếu BGVT nhập kho lưu trữ",
       "handoverDate": "Ngày bàn giao",
+      "appraisalDate": "Ngày thẩm định",
+      "appraisalStartDate": "Ngày bắt đầu thẩm định",
+      "appraisalEndDate": "Ngày kết thúc thẩm định",
+      "traditionalLottery": "Xổ số truyền thống",
+      "ticketTransferStorageOrderIdAlreadyInSystem": "Mã phiếu đã được khai báo trong hệ thống.",
       "applicationNumber": "Số phiếu",
       "ticketTransferExpertiseOrder": "Phiếu bàn giao vé trúng thẩm định",
       "comparisonDate": "Ngày so cùi",
       "ticketType": "Loại vé",
       "winningTicketHasUnusualElement": "ĐNTT vé trúng có YTBT",
       "getComparedTicketData": "Lấy dữ liệu vé đã so cùi",
+      "getAppraisedTicketData": "Lấy dữ liệu vé đã thẩm định",
       "quantity(ticket)": "Số lượng (vé)",
       "pleaseSelectTicketTypePriceAndstubsComparedDate": "Vui lòng chọn mệnh giá vé và ngày so cùi",
-      "ticketTransferExpertiseOrderDetail": "Chi tiết phiếu bàn giao VTTD"
+      "ticketTransferExpertiseOrderDetail": "Chi tiết phiếu bàn giao VTTD",
+      "pleaseSelectTicketTypePriceAndstubsAppraisedDate": "Vui lòng chọn mệnh giá vé và ngày thẩm định"
     },
     "com": {
       "returnProcess": "Trả duyệt",
@@ -200,7 +210,9 @@
       "new": "Tạo mới",
       "approval": "Đã xác nhận",
       "done": "Hoàn thành",
-      "takeCareDone": "Hoàn thành"
+      "takeCareDone": "Hoàn thành",
+      "itemType": "Loại vé",
+      "parValue": "Mệnh giá (đồng)"
     }
   }
 }
