@@ -14,8 +14,8 @@ const useGetCurrentUserQuery = () =>
   useQuery({
     queryKey: [UserQueryKey.getUser],
     queryFn: UserServices.getUserCurrent,
-   // staleTime: 1000 * 60, // 1 phút
-   // refetchInterval: 1000 * 60 * 5, // Cache giữ trong 5 phút
+    // staleTime: 1000 * 60, // 1 phút
+    // refetchInterval: 1000 * 60 * 5, // Cache giữ trong 5 phút
   });
 
 const useUserEditMutation = () => {
@@ -25,12 +25,17 @@ const useUserEditMutation = () => {
   });
 };
 
-const useGetAllUserQuery = (filter?: { activeFlag?: string, searchNameOrId?: string}) => {
+const useGetAllUserQuery = (filter?: { activeFlag?: string, searchNameOrId?: string }) => {
   return useQuery({
     queryKey: [UserQueryKey.getAll, filter],
     queryFn: () => UserServices.get(filter),
   });
 };
+const useUserCreateMutation = () => {
+  return useMutation({
+    mutationFn: (userReq: UserReq) => UserServices.create(userReq),
+  });
+}
 export const useUser = () => {
   // const client = useQueryClient();
   // const invalidateQuery = (queryKeys: UserQueryKey[]) =>
@@ -41,7 +46,8 @@ export const useUser = () => {
   return {
     useGetCurrentUserQuery,
     useGetAllUserQuery,
-   // invalidateQuery,
-    useUserEditMutation
+    // invalidateQuery,
+    useUserEditMutation,
+    useUserCreateMutation
   };
 };

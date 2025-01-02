@@ -47,6 +47,7 @@
           "recordAudioAndroid": true
         }
       ],
+      "expo-document-picker",
       "expo-image-picker"
 
     ],

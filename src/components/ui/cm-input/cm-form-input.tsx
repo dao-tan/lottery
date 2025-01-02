@@ -85,6 +85,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                     <>
                         {type === "select" ? (
                             <Select
+                                className={isReadOnly ? 'opacity-70' : ''}
                                 isDisabled={isReadOnly}
                                 onValueChange={(val) => {
                                     onChange(val);
@@ -93,7 +94,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                     }
                                     setSearchTerm('');
                                 }}
-                                selectedValue={value}
+                                selectedValue={value ? paginatedOptions.find((option) => option.value === value)?.label : ""}
                             >
                                 <SelectTrigger className="w-full justify-between" variant="outline" size="lg">
                                     <SelectInput placeholder={t(placeholder)} />
@@ -148,7 +149,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 {
                                     type === 'datepicker' && (
                                         <InputField
-                                            className="text-typography-900 text-xl"
+                                            className={`text-typography-900 text-xl ${isReadOnly ? 'opacity-70' : ''}`}
                                             value={new Date(value).toLocaleDateString('vi-VN')}
                                             placeholder={t(placeholder)}
                                             onChangeText={onChange}
@@ -165,7 +166,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                     </InputSlot>
                                 )}
                                 {type == 'text' && (<InputField
-                                    className='text-typography-900 text-xl'
+                                    className={`text-typography-900 text-xl ${isReadOnly ? 'opacity-70' : ''}`}
                                     value={value}
                                     defaultValue={'defaultValue'}
                                     keyboardType={keyboardType}
