@@ -177,7 +177,13 @@
       "members":"Nhân viên",
       "agencyChild":"Đại lý con",
       "addAgency":"Thêm đại lý",
-      "image":"Hình ảnh"
+      "image":"Hình ảnh",
+      "fileSizeIsTooLarge":"Kích thước file quá lớn",
+      "addUser":"Thêm người dùng",
+      "errorCreateUser":"Lỗi tạo người dùng",
+      "errorUpdateUser":"Lỗi cập nhật người dùng",
+      "error":"Lỗi",
+      "resetPassword":"Đặt lại mật khẩu"
     },
     "com": {
       "returnProcess": "Trả duyệt",
@@ -191,7 +197,8 @@
       "new": "Tạo mới",
       "approval": "Đã xác nhận",
       "done": "Hoàn thành",
-      "takeCareDone": "Hoàn thành"
+      "takeCareDone": "Hoàn thành",
+      "role":"Quyền"
     }
   }
 }

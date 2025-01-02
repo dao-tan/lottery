@@ -31,13 +31,15 @@ import Refresh from "../../components/ui/error/error";
 import MobileHeader from "../../components/ui/header/header";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
+import AgencyCreateEditMemberPopup from "./add-user";
+import { set } from "lodash";
 
 const AgencyInfoScreen = () => {
     const [agencyId, setAgencyId] = useState('');
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const navigateToEdit = (id: string, parentId:string) => {
-        navigation.navigate(Paths.CreateAgencyInfoScreen, { action: Actions.Edit, id: id,parentId: parentId });
+    const navigateToEdit = (id: string, parentId: string) => {
+        navigation.navigate(Paths.CreateAgencyInfoScreen, { action: Actions.Edit, id: id, parentId: parentId });
     };
     const navigateToCreateNewAgency = (parentId: string) => {
         navigation.navigate(Paths.CreateAgencyInfoScreen, { action: Actions.New, parentId: parentId });
@@ -45,7 +47,7 @@ const AgencyInfoScreen = () => {
     const navigateToAgencyChildDetail = (id: string) => {
         setAgencyId(id);
     }
-    const { useGetCurrentUserAgencyQuery, useGetAgencyChildrenQuery,useGetAgencyByIdQuery } = useAgency();
+    const { useGetCurrentUserAgencyQuery, useGetAgencyChildrenQuery, useGetAgencyByIdQuery } = useAgency();
     const {
         data: userCurrentAgency,
         isLoading: isUserCurrentAgencyLoading,
@@ -54,7 +56,7 @@ const AgencyInfoScreen = () => {
         isSuccess: isGetUserAgencySuccess,
         error: userAgencyError
     } = agencyId != '' || undefined ? useGetAgencyByIdQuery(agencyId) : useGetCurrentUserAgencyQuery();
-    
+
     const {
         data: agencyChildren,
         isLoading: isAgencyChildrenLoading,
@@ -63,21 +65,21 @@ const AgencyInfoScreen = () => {
         isSuccess: isGetAgencyChildrenSuccess,
         error: agencyChildrenError
     } = useGetAgencyChildrenQuery(userCurrentAgency?.businessAgencyId ?? '', '', true);
-    useEffect(() =>{
+    useEffect(() => {
         getUserAgencyCurrent();
         getAgencyChildren();
-    },[agencyId])
-    const [refreshing, setRefreshing] = React.useState(false);
+    }, [agencyId])
+    const [refreshing, setRefreshing] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const [isDialogOpenError, setIsDialogOpenError] = useState(false);
-    const [showActionSheet, setShowActionSheet] = React.useState(false)
+    const [isShowCreateEditMemberPopup, setIsShowCreateEditMemberPopup] = useState(false);
+
     const handleCloseDialog = () => {
         setIsDialogOpen(false);
         navigation.goBack();
     }
     const handleClose = () => {
-        setShowActionSheet(false);
-        setIsDialogOpenError(false);
+        setIsDialogOpen(false);
+        setIsShowCreateEditMemberPopup(false);
     }
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -91,7 +93,8 @@ const AgencyInfoScreen = () => {
             setFileList(JSON.parse(userCurrentAgency?.criminalRecords ?? '[]'));
         }
 
-    }, [isGetUserAgencySuccess]);
+    }, [userCurrentAgency?.criminalRecords]);
+
 
     return (
         <View className="h-full w-full bg-background-0">
@@ -108,7 +111,7 @@ const AgencyInfoScreen = () => {
                 </Box>
 
                 <Tab.Navigator
-                    
+
                     screenOptions={{
                         tabBarActiveTintColor: '#2563eb',
                         tabBarInactiveTintColor: 'gray',
@@ -151,7 +154,26 @@ const AgencyInfoScreen = () => {
                                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                             }
                                         >
-                                            <Member members={userCurrentAgency?.members ?? []} />
+                                            <HStack className="flex flex-1  justify-end gap-3 items-center py-4">
+                                                <Button
+                                                    onPress={() => (setIsShowCreateEditMemberPopup(true))}
+                                                >
+                                                    <Text className="text-white font-medium">{t('lottery.add')}</Text>
+                                                </Button>
+                                            </HStack>
+                                            <VStack className="gap-3">
+                                                <Member members={userCurrentAgency?.members ?? []} />
+                                            </VStack>
+                                            {
+                                                isShowCreateEditMemberPopup &&
+                                                <AgencyCreateEditMemberPopup
+                                                    action={Actions.New}
+                                                    agencyId={userCurrentAgency?.businessAgencyId ?? ''}
+                                                    isShowActionSheet={isShowCreateEditMemberPopup}
+                                                    onClose={handleClose}
+
+                                                ></AgencyCreateEditMemberPopup>
+                                            }
                                         </ScrollView >
                                     </VStack>
                                 )}
@@ -285,7 +307,7 @@ const General = ({ userCurrentAgency, fileList }: { userCurrentAgency: AgencyDet
             />
         </HStack>
         <HStack className="gap-3">
-        <CmTextView
+            <CmTextView
                 className="flex-1 gap-3"
                 title={t('lottery.phoneNumber')}
                 value={userCurrentAgency?.phoneNumber ?? '_'}
@@ -314,13 +336,13 @@ const General = ({ userCurrentAgency, fileList }: { userCurrentAgency: AgencyDet
             </Text>
 
             <VStack>
-            {Array.isArray(fileList) && fileList.length > 0 ? (
-                fileList.map((element, index) => (
-                    <Link key={index} href={`${API_URL}${element.url}`}>
-                        <LinkText>{element.name}</LinkText>
-                    </Link>
-                ))
-            ) : null}
+                {Array.isArray(fileList) && fileList.length > 0 ? (
+                    fileList.map((element, index) => (
+                        <Link key={index} href={`${API_URL}${element.url}`}>
+                            <LinkText>{element.name}</LinkText>
+                        </Link>
+                    ))
+                ) : null}
             </VStack>
         </VStack>
     </VStack>
@@ -375,6 +397,14 @@ const Address = ({ userCurrentAgency }: { userCurrentAgency: AgencyDetailRes | u
     </VStack>
 }
 const Member = ({ members }: { members: AgencyMemberRes[] }) => {
+    const [isShowActionSheet, setIsShowActionSheet] = useState(false);
+    const [isMemberEditing, setIsMemberEditing] = useState('');
+    const handleClose = () => {
+        setIsShowActionSheet(false);
+        setIsMemberEditing('');
+        console.log(1);
+
+    }
     return (
         members.map((member, index) => (
             <VStack key={index} className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
@@ -386,7 +416,7 @@ const Member = ({ members }: { members: AgencyMemberRes[] }) => {
                         <Text className="font-bold">{member.fullName}</Text>
                     </HStack >
                     <HStack className="flex flex-1  justify-end gap-3 items-center">
-                        <Pressable onPress={() => { }}>
+                        <Pressable onPress={() => { setIsShowActionSheet(true), setIsMemberEditing(member.businessAgencyMemberId) }}>
                             <Icon as={Edit} className="text-blue-500" size='xl' />
                         </Pressable>
 
@@ -406,17 +436,26 @@ const Member = ({ members }: { members: AgencyMemberRes[] }) => {
                         <Text>{member.email}</Text>
                     </HStack>
                 </VStack>
-
+                {
+                    isMemberEditing == member.businessAgencyMemberId &&
+                    <AgencyCreateEditMemberPopup
+                        action={Actions.Edit}
+                        agencyId={member.businessAgencyId}
+                        isShowActionSheet={isShowActionSheet}
+                        userId={member.userId}
+                        onClose={handleClose}
+                    ></AgencyCreateEditMemberPopup>
+                }
             </VStack >
 
         ))
     );
 }
-const AgencyChild = ({ childAgencies,navigateToAgencyChildDetail }: { childAgencies: AgencyDetailRes[],navigateToAgencyChildDetail(id:string):void }) => {
+const AgencyChild = ({ childAgencies, navigateToAgencyChildDetail }: { childAgencies: AgencyDetailRes[], navigateToAgencyChildDetail(id: string): void }) => {
     return (
         childAgencies.map((childAgency, index) => (
             <VStack key={index} className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 " space="md"
-                onTouchStart={()=>navigateToAgencyChildDetail(childAgency.businessAgencyId)}
+                onTouchEnd={() => navigateToAgencyChildDetail(childAgency.businessAgencyId)}
             >
                 <HStack
                     className="flex justify-between flex-1 gap-3"

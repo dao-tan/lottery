@@ -45,3 +45,6 @@
 //     return replaceCurrencySymbol(formatCurrency(val));
 
 // }
+export const isUndefinedOrWhiteSpace = (val: string) => {
+    return val === undefined || val === null || val.trim() === '';
+}
