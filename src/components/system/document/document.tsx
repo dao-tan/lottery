@@ -9,7 +9,7 @@ import { format } from "date-fns";
 import * as ImagePicker from 'expo-image-picker';
 import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
 import CmInput from "../../ui/cm-input/cm-input";
-import { compressImage } from "./compress-file";
+//import { compressImage } from "./compress-file";
 import { API_URL } from "../../../services/instance";
 import { DocumentReq, FileReq } from "../../../hooks/domain/document/types";
 import uuid from 'react-native-uuid';

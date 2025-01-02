@@ -34,6 +34,10 @@ export type RootStackParamList = {
   [Paths.BankTransferRequestCreateScreen]: { action: Actions, id?: string };
   [Paths.AgencyInfoScreen]: { id: string };//get by id
   [Paths.CreateAgencyInfoScreen]: { action: Actions, id?: string, parentId?: string };//edit create
+  [Paths.BankTransferRequestCreateScreen]: {action:Actions, id?: string };
+  [Paths.TicketTransferExpertiseOrderScreen]: undefined;
+  [Paths.TicketTransferExpertiseOrderDetailScreen]: { id: string };
+  [Paths.TicketTransferExpertiseOrderCreateScreen]: {action:Actions, id?: string };
 };
 
 export type RootScreenProps<

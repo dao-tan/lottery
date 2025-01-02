@@ -40,6 +40,9 @@ import BankTransferRequestDetailScreen from "../src/screens/bank-transfer-reques
 import { BankTransferRequestCreateScreen } from "../src/screens/bank-transfer-request/create-bank-transfer-request";
 import AgencyInfoScreen from "@/src/screens/agency-info/agency-info-screen";
 import { CreateAgencyInfoScreen } from "@/src/screens/agency-info/create-agency-info";
+import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
+import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
+import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -123,12 +126,15 @@ export default function App() {
 
                                     <Stack.Screen component={AgencyInfoScreen} name={Paths.AgencyInfoScreen} />
                                     <Stack.Screen component={CreateAgencyInfoScreen} name={Paths.CreateAgencyInfoScreen} />
-                                </Stack.Navigator>
-                            </NavigationContainer>
-                        </NavigationIndependentTree>
-                    </SafeAreaView>
-                </GluestackUIProvider>
-            </ThemeContext.Provider>
-        </QueryClientProvider>
+                                    <Stack.Screen component={TicketTransferExpertiseOrderScreen} name={Paths.TicketTransferExpertiseOrderScreen} />
+                                    <Stack.Screen component={TicketTransferExpertiseOrderDetailScreen} name={Paths.TicketTransferExpertiseOrderDetailScreen} />
+                                    <Stack.Screen component={TicketTransferExpertiseOrderCreateScreen} name={Paths.TicketTransferExpertiseOrderCreateScreen} />
+                                </Stack.Navigator >
+                            </NavigationContainer >
+                        </NavigationIndependentTree >
+                    </SafeAreaView >
+                </GluestackUIProvider >
+            </ThemeContext.Provider >
+        </QueryClientProvider >
     );
 }
