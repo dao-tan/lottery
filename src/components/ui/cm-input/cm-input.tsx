@@ -10,7 +10,7 @@ import CalendarPicker from '../../system/calendar/calendar';
 
 interface CmInputProps {
     className: string;
-    label: string;
+    label?: string;
     defaultValue?: string;
     handleKeyPress?: () => void;
     handleInPutPress?: () => void;
@@ -71,10 +71,12 @@ const CmInput: React.FC<CmInputProps> = ({
 
     return (
         <FormControl className={className}>
-            <FormControlLabel>
-                <FormControlLabelText>{label}</FormControlLabelText>
-                {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
-            </FormControlLabel>
+            {label &&
+                <FormControlLabel>
+                    <FormControlLabelText>{label}</FormControlLabelText>
+                    {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
+                </FormControlLabel> }
+            
 
             {type === "select" ? (
                 <Select

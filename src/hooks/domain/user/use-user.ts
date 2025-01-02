@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { UserServices } from './user.service';
 import { UserReq, UserRes } from './types';
+import { AgencyKey } from '../agency/use-agency';
 
 const enum UserQueryKey {
   getUser = 'getUser',
@@ -19,9 +20,16 @@ const useGetCurrentUserQuery = () =>
   });
 
 const useUserEditMutation = () => {
+  const client = useQueryClient();
   return useMutation({
     mutationFn: ({ id, userReq }: { id: string; userReq: UserReq }) =>
       UserServices.userEdit(id, userReq),
+    onSuccess: (_) => {
+      client.invalidateQueries({
+        queryKey: [UserQueryKey.getAll],
+        exact: false,
+      });
+    },
   });
 };
 
@@ -32,9 +40,35 @@ const useGetAllUserQuery = (filter?: { activeFlag?: string, searchNameOrId?: str
   });
 };
 const useUserCreateMutation = () => {
+  const client = useQueryClient();
   return useMutation({
     mutationFn: (userReq: UserReq) => UserServices.create(userReq),
+    onSuccess: (_) => {
+      client.invalidateQueries({
+        queryKey: [UserQueryKey.getAll],
+        exact: false,
+      });
+    },
   });
+}
+const useResetPasswordMutation= ()=>{
+  const client = useQueryClient();
+  return useMutation({
+      mutationFn: ({ id, userReq }: { id: string; userReq: UserReq }) => UserServices.resetPassword(id,userReq),
+      onSuccess: (_) => {
+        client.invalidateQueries({
+          queryKey: [UserQueryKey.getAll],
+          exact: false,
+        });
+        client.invalidateQueries({
+          queryKey: [AgencyKey.getAgencyById],
+          exact: false,
+        });
+        client.invalidateQueries({
+          queryKey: [AgencyKey.getCurrentUserAgency],
+        });
+      },
+  })
 }
 export const useUser = () => {
   // const client = useQueryClient();
@@ -48,6 +82,7 @@ export const useUser = () => {
     useGetAllUserQuery,
     // invalidateQuery,
     useUserEditMutation,
-    useUserCreateMutation
+    useUserCreateMutation,
+    useResetPasswordMutation
   };
 };

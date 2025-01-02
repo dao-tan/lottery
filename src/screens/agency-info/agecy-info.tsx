@@ -106,7 +106,6 @@ const TicketReturnOrderAgencyScreen = () => {
     // );
     useEffect(() => {
         if (isUserCurrentAgencySuccess && userCurrentAgency?.businessAgencyId) {
-            console.log(isUserCurrentAgencySuccess);
 
             setParams((prevParams) => ({
                 ...prevParams,

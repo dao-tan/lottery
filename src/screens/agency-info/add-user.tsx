@@ -30,13 +30,18 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
     const [isActionSheetOpen, setIsActionSheetOpen] = useState(isShowActionSheet);
     const [isCalendarVisible, setCalendarVisible] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isResetPasswordErrorDiaLogOpen, setIsResetPasswordErrorDiaLogOpen] = useState(false);
+    const [isResetPasswordDiaLogOpen, setIsResetPasswordDiaLogOpen] = useState(false);
+    const [messageResetPassword, setMessageResetPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+
     const { useAddMemberToAgencyMutation } = useAgency();
-    const { useGetAllUserQuery, useUserEditMutation, useUserCreateMutation } = useUser();
+    const { useGetAllUserQuery, useUserEditMutation, useUserCreateMutation,useResetPasswordMutation } = useUser();
     const { data: userDetail, isSuccess: isGetUserSuccess } = useGetAllUserQuery({ activeFlag: "Y", searchNameOrId: userId });
 
     const { mutateAsync: addMemberToAgency, isSuccess: isAddMemberToAgencySuccess } = useAddMemberToAgencyMutation();
     const { mutateAsync: editUser, isSuccess: isEditUserSuccess } = useUserEditMutation();
+    const {mutateAsync: resetUserPassword, isSuccess: isResetPasswordSuccess, isError:isResetPasswordError} = useResetPasswordMutation()
     const [userReq, setUserReq] = useState<UserReq>({
         id: '',
         userName: '',
@@ -88,8 +93,6 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 return;
             }
             try {
-                console.log(1);
-
                 await addMemberToAgency({ agencyId: agencyId, body: userReq });
                 setIsDialogOpen(true)
                 // setIsActionSheetOpen(false);
@@ -111,7 +114,6 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 setIsDialogOpen(true)
 
             } catch (error: any) {
-                console.log(error);
 
                 setIsUpdateDialogOpenError(true);
             }
@@ -145,8 +147,6 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 phoneNumber: user.phoneNumber,
                 roleId: user.roleId,
             });
-            console.log(user.birthdayValue);
-
             setValue('fullName', user.fullName);
             setValue('phoneNumber', user.phoneNumber);
             setValue('email', user.email);
@@ -160,6 +160,20 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
 
     }, [isGetUserSuccess])
 
+    const resetPassword = () => {
+        let payload = userReq;
+        let msgTxt = `${t('com.passwordWillResetAndSendToEmail')} ${payload?.email ?? '_'}`;
+        setIsResetPasswordDiaLogOpen(true);
+        setMessageResetPassword(msgTxt);
+    }
+    const onConfirmResetPassword = async () =>{
+        try{
+            await resetUserPassword({id:userReq.id, userReq:userReq})
+            setIsDialogOpen(true)
+        }catch(error){
+            setIsResetPasswordErrorDiaLogOpen(true)
+        }
+    }
     return (
         <Actionsheet isOpen={isActionSheetOpen} onClose={() => (setIsActionSheetOpen(false), handleClose())}>
             <ActionsheetBackdrop />
@@ -279,7 +293,7 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                             {action != Actions.New &&
                                 <Button className="flex-1"
                                     disabled={isLoading}
-                                    onPress={ }
+                                    onPress={resetPassword}
                                 >
                                     <ButtonText>{t('lottery.resetPassword')}</ButtonText>
                                 </Button>
@@ -313,6 +327,14 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
+             <CustomAlertDialog
+                isOpen={isResetPasswordErrorDiaLogOpen}
+                onClose={handleClose}
+                title={t('lottery.error')}
+                description={t('lottery.errorResetPassword')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
             <CustomAlertDialog
                 isOpen={isDialogOpen}
                 onClose={handleClose}
@@ -320,6 +342,15 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 description={t('lottery.dataSuccessfully')}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
+            />
+            <CustomAlertDialog
+                isOpen={isResetPasswordDiaLogOpen}
+                onClose={handleClose}
+                title={t('com.areYouSureYouWantToResetPassword')}
+                description={messageResetPassword}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+                onConfirm={() =>onConfirmResetPassword}
             />
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)

@@ -168,7 +168,6 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 {type == 'text' && (<InputField
                                     className={`text-typography-900 text-xl ${isReadOnly ? 'opacity-70' : ''}`}
                                     value={value}
-                                    defaultValue={'defaultValue'}
                                     keyboardType={keyboardType}
                                     placeholder={t(placeholder)}
                                     onBlur={onBlur}

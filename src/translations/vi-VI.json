@@ -183,7 +183,10 @@
       "errorCreateUser":"Lỗi tạo người dùng",
       "errorUpdateUser":"Lỗi cập nhật người dùng",
       "error":"Lỗi",
-      "resetPassword":"Đặt lại mật khẩu"
+      "resetPassword":"Đặt lại mật khẩu",
+      "errorResetPassword":"Lỗi đặt lại mật khẩu",
+      "agencyIdExisted":"Mã đại lý đã tồn tại",
+      "findByCodeTaxCodePhoneNumberEmail":"Tìm theo mã, tên, mã số thuế, sđt, email"
     },
     "com": {
       "returnProcess": "Trả duyệt",
@@ -198,7 +201,10 @@
       "approval": "Đã xác nhận",
       "done": "Hoàn thành",
       "takeCareDone": "Hoàn thành",
-      "role":"Quyền"
+      "role":"Quyền",
+      "areYouSureYouWantToResetPassword":"Bạn có chắc chắn muốn đặt lại mật khẩu không?",
+      "passwordWillResetAndSendToEmail":"Mật khẩu sẽ được đặt lại và gửi vào email của người dùng",
+      "confirm":"Xác nhận"
     }
   }
 }

@@ -164,11 +164,8 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
             if (isUndefinedOrWhiteSpace(agencyReq.businessAgencyId) || isUndefinedOrWhiteSpace(agencyReq.name) || isUndefinedOrWhiteSpace(agencyReq.idCardNumber) || isUndefinedOrWhiteSpace(agencyReq.provinceCityId)) { alert(t('lottery.pleaseEnterFullRequired')); return; }
             setIsLoading(true);
             try {
-                await createAgencyAsync({ body: agencyReq }).finally(() => {
-                    setIsLoading(false);
-                    setIsDialogOpen(true);
-                    reset();
-                })
+                await createAgencyAsync({ body: agencyReq })
+                setIsDialogOpen(true);
             } catch (error) {
                 setIsDialogOpenError(true);
                 setIsLoading(false);
@@ -272,7 +269,6 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
     const pickImage = async () => {
         const hasPermission = await requestCameraPermissions();
         if (!hasPermission) return;
-        console.log('aaa');
         let result = await ImagePicker.launchCameraAsync({
             mediaTypes: ['images', 'videos'],
             allowsEditing: true,
@@ -687,7 +683,7 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
                 isOpen={isDialogOpenError}
                 onClose={handleClose}
                 title={t('lottery.idExit')}
-                description={t('lottery.ticketRewardedOrderIdAlreadyInSystem')}
+                description={t('lottery.agencyIdExisted')}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
