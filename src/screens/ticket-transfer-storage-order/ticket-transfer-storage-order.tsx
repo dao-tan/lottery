@@ -1,13 +1,10 @@
 import {
     HStack,
     Text,
-    Heading,
     VStack,
     ScrollView,
     Input,
     InputField,
-    InputIcon,
-    InputSlot,
     Box,
     AddIcon,
     Fab,
@@ -46,14 +43,11 @@ import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types";
 import { debounce } from 'lodash';
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
 import { getDefaultDates } from "../../common/time/time";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
 import { SearchParam } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
 
@@ -135,11 +129,11 @@ const TicketTransferStorageOrderScreen = () => {
     };
 
     const onRefresh = React.useCallback(() => {
-        // setRefreshing(true);
-        // setTimeout(async () => {
-        //     setRefreshing(false);
-        //     await refetch();
-        // }, 2000);
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
     }, []);
 
     if (isScannerOpen) {
@@ -201,13 +195,6 @@ const TicketTransferStorageOrderScreen = () => {
                                                 >
                                                     {t('lottery.rewardedOrder')}  #{item.ticketTransferStorageOrderId}
                                                 </Text>
-                                                {/* <Text
-                                                    className="text-md"
-                                                    numberOfLines={1} // Single line with ellipses
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {item.businessAgencyMemberName ?? item.customerName}
-                                                </Text> */}
                                                 <HStack className="justify-between" space="md" reversed={false} >
                                                     <Box
                                                         className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_TRANSFER_STORAGE_ORDER_NEW'

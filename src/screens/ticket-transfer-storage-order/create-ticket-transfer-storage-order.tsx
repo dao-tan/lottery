@@ -25,9 +25,9 @@ import {
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import React from "react";
-import { ActivityIndicator, Keyboard, TextInput } from "react-native";
+import { ActivityIndicator, Keyboard } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
@@ -119,7 +119,6 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
     });
 
     const { data: details , isSuccess:isGetDetailSucess, isLoading:isGetDetailLoading, refetch: getDetail} = useGetAllTicketTransferExpertiseQuery({startDate: ticketTransferStorageOrderReq.stubsExpertiseStartDate, endDate: ticketTransferStorageOrderReq.stubsExpertiseEndDate, statusId: "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"});
-    // const { data: details , isSuccess:isGetDetailSucess, isLoading:isGetDetailLoading, refetch: getDetail} = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ticketTypePriceId: ticketTransferStorageOrderReq.ticketTypePriceId, startDate: ticketTransferStorageOrderReq.stubsExpertiseStartDate, endDate: ticketTransferStorageOrderReq.stubsExpertiseEndDate});
     const mapDataToTable = (data: TicketTransferStorageOrderDetailRes[]) => {
         const groupedDataMap = data.reduce((acc, item) => {
             if (!acc[item.ticketPeriodId]) {
@@ -179,7 +178,6 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                     quantity: item.quantity ?? null,
                     remark: null,
                 }));
-                // let dataToMap = details as TicketTransferStorageOrderDetailRes[]; 
                 mapDataToTable(dataToMap);
                 calculateDetail(dataToMap);
             }
@@ -322,21 +320,6 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
             ticketTransferStorageOrderReq.details = ticketTransferStorageOrderDetails;
         }
 
-        // if(details)
-        // {
-        //     const ticketTransferStorageOrderDetails :TicketTransferStorageOrderDetailReq[]  = details.map(e => ({
-        //         ticketPeriodId: e.ticketPeriodId!,
-        //         rewardDate: e.rewardDate,
-        //         prizeStructureDetailId : e.prizeStructureDetailId!,
-        //         quantity : e.quantity,
-        //         prizePrice : e.prizePrice,
-        //         remark : undefined,
-        //         ticketTransferStorageOrderId : undefined,
-        //         ticketTransferStorageOrderDetailId : undefined,
-        //     }));
-        //     ticketTransferStorageOrderReq.details = ticketTransferStorageOrderDetails;
-        // }
-        
         if (action == Actions.New) {
             try {
                 await createTicketTransferStorageOrderAsync(ticketTransferStorageOrderReq)
