@@ -39,7 +39,7 @@ import CmInput from "@/src/components/ui/cm-input/cm-input";
 
 const AgencyInfoScreen = () => {
     const [agencyId, setAgencyId] = useState('');
-    const [agencyChildrenTextSearch,setAgencyChildrenTextSearch] = useState('');
+    const [agencyChildrenTextSearch, setAgencyChildrenTextSearch] = useState('');
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigateToEdit = (id: string, parentId: string) => {
@@ -68,7 +68,7 @@ const AgencyInfoScreen = () => {
         isSuccess: isGetAgencyChildrenSuccess,
         error: agencyChildrenError
     } = useGetAgencyChildrenQuery(userCurrentAgency?.businessAgencyId ?? '', agencyChildrenTextSearch, true);
-   
+
     useEffect(() => {
         getUserAgencyCurrent();
         getAgencyChildren();
@@ -95,6 +95,7 @@ const AgencyInfoScreen = () => {
         getAgencyChildren();
         setIsDialogOpen(false);
         setIsShowCreateEditMemberPopup(false);
+        setIsDialogOpenUserNotExistAgency(false);
     }
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -111,10 +112,10 @@ const AgencyInfoScreen = () => {
     }, [userCurrentAgency?.criminalRecords]);
     const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
     useEffect(() => {
-           if (isUserCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
-               setIsDialogOpenUserNotExistAgency(true);
-           }
-       }, [isUserCurrentAgencyError]);
+        if (isUserCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
+            setIsDialogOpenUserNotExistAgency(true);
+        }
+    }, [isUserCurrentAgencyError]);
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -181,9 +182,9 @@ const AgencyInfoScreen = () => {
                                                 </Button>
                                             </HStack>
                                             <VStack className="gap-3">
-                                                <Member 
-                                                members={userCurrentAgency?.members ?? []} 
-                                                handleClosePopup={handleClose} />
+                                                <Member
+                                                    members={userCurrentAgency?.members ?? []}
+                                                    handleClosePopup={handleClose} />
                                             </VStack>
                                             {
                                                 isShowCreateEditMemberPopup &&
@@ -435,7 +436,7 @@ const Address = ({ userCurrentAgency }: { userCurrentAgency: AgencyDetailRes | u
         </HStack>
     </VStack>
 }
-const Member = ({ members, handleClosePopup }: { members: AgencyMemberRes[],handleClosePopup:()=>void }) => {
+const Member = ({ members, handleClosePopup }: { members: AgencyMemberRes[], handleClosePopup: () => void }) => {
     const [isShowActionSheet, setIsShowActionSheet] = useState(false);
     const [isMemberEditing, setIsMemberEditing] = useState('');
     const handleClose = () => {

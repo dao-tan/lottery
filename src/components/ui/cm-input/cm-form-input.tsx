@@ -94,7 +94,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                     }
                                     setSearchTerm('');
                                 }}
-                                selectedValue={value ? paginatedOptions.find((option) => option.value === value)?.label : ""}
+                                selectedValue={options?.find((option) => option.value === value)?.label ?? value}
                             >
                                 <SelectTrigger className="w-full justify-between" variant="outline" size="lg">
                                     <SelectInput placeholder={t(placeholder)} />
