@@ -64,7 +64,7 @@ import { getItem } from "../../common/local_storage";
 import { sampleImageBase64 } from "../../common/util/util";
 import { useUser } from "../../hooks";
 import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
-import DownloadPdfComponent from "../../common/pdf/pdf";
+// import DownloadPdfComponent from "../../common/pdf/pdf";
 
 const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const pdfUrl = 'https://testing.v2.kqxoso.online/Exports/Bảng_kê_vé_trúng_1735786416116.pdf'; // Replace with your PDF URL
@@ -446,7 +446,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     }
                                                 </HStack>
                                                 <Divider />
-                                                <DownloadPdfComponent url={pdfUrl} />
+                                                {/* <DownloadPdfComponent url={pdfUrl} /> */}
 
                                                 {/* {
                                                     res?.requestId != null ?
