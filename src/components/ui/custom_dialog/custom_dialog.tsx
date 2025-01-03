@@ -10,6 +10,7 @@ import {
     AlertDialogHeader,
     AlertDialogBody,
     AlertDialogFooter, } from '../../ui';
+import { t } from 'i18next';
 
 interface CustomAlertDialogProps {
     isOpen: boolean;
@@ -27,7 +28,7 @@ const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
     onClose,
     title,
     description,
-    confirmText = 'Confirm',
+    confirmText = t('com.confirm'),
     cancelText = 'Cancel',
     onConfirm,
     onCancel,
@@ -58,7 +59,7 @@ const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
                     <Button variant="outline" action="secondary" onPress={handleCancel} size="sm">
                         <ButtonText>{cancelText}</ButtonText>
                     </Button>
-                    {onConfirm != null ? <Button size="lg" onPress={handleConfirm}>
+                    {onConfirm != null ? <Button size="sm" onPress={handleConfirm}>
                         <ButtonText>{confirmText}</ButtonText>
                     </Button>:null }
 

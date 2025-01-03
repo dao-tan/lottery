@@ -5,7 +5,7 @@ import { UserReq } from '../user/types';
 
 
 
-const enum AgencyKey {
+export const enum AgencyKey {
   getAllAgency = 'getAllAgency',
   getCurrentUserAgency = 'getCurrentUserAgency',
   getAgencyChildren = 'getAgencyChildren',
@@ -69,8 +69,6 @@ const useGetAgencyByIdQuery = (id: string) => {
         return AgencyService.getById(id)
       }
       catch (error: any) {
-        console.log(error);
-
         if (error.response?.data?.errors) {
           const errorMessage = error.response.data.errors[0].key;
           throw new Error(errorMessage);
@@ -86,12 +84,9 @@ const useCreateAgencyMutation = () => {
     mutationFn: ({ body }: { body: AgencyReq }) => {
 
       try {
-        console.log(body)
         return AgencyService.add(body)
       }
       catch (error: any) {
-        console.log(error);
-
         if (error.response?.data?.errors) {
           const errorMessage = error.response.data.errors[0].key;
           throw new Error(errorMessage);
@@ -102,7 +97,11 @@ const useCreateAgencyMutation = () => {
 
     onSuccess: (_) => {
       client.invalidateQueries({
-        queryKey: [AgencyKey.getAgencyById, _.businessAgencyId],
+        queryKey: [AgencyKey.getAgencyById],
+        exact:false
+      });
+      client.invalidateQueries({
+        queryKey: [AgencyKey.getCurrentUserAgency],
       });
     },
   });
@@ -111,12 +110,10 @@ const useUpdateAgencyMutation = () => {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, body }: { id: string, body: AgencyReq }) => {
-      console.log(id);
       return await AgencyService.update(id, body);
     },
 
     onSuccess: (_, { id }) => {
-      console.log(id);
       client.invalidateQueries({
         queryKey: [AgencyKey.getAgencyById, id],
       });
@@ -136,6 +133,9 @@ const useAddMemberToAgencyMutation = () => {
     onSuccess: (_, { agencyId: id }) => {
       client.invalidateQueries({
         queryKey: [AgencyKey.getAgencyById, id],
+      });
+      client.invalidateQueries({
+        queryKey: [AgencyKey.getCurrentUserAgency],
       });
     }
   });
