@@ -96,6 +96,7 @@ const AgencyInfoScreen = () => {
         setIsDialogOpen(false);
         setIsShowCreateEditMemberPopup(false);
         setIsDialogOpenUserNotExistAgency(false);
+        navigation.goBack();
     }
     const onRefresh = useCallback(() => {
         setRefreshing(true);
