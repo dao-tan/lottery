@@ -7,7 +7,7 @@ import { CustomerTypeRes, RewardOrderParams, TicketRewardedOrderReq, TicketRewar
 export const TicketRewardOrderService = {
     async getAll(params?: RewardOrderParams) {
         console.log('GET ALL');
-        
+
         return (await apiClient.get<Response<TicketRewardedOrderRes[]>>('/api/ticket-reward-orders', {
             params: { ...params }
         })).data.data;
@@ -31,5 +31,11 @@ export const TicketRewardOrderService = {
 
     async getCustomerTypes() {
         return (await apiClient.get<Response<CustomerTypeRes[]>>(`/api/ticket-reward-orders/customer-types`)).data.data
-    }
+    },
+    async exportHtmlForm(ids: string[]) {
+         console.log({...ids});
+
+        return (await apiClient.post<Response<string[]>>('api/ticket-reward-orders/export-html-forms', ids)).data.data
+    },
+
 };

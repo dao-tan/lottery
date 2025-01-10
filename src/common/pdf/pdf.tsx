@@ -4,25 +4,20 @@ import * as Print from 'expo-print';
 import { shareAsync } from 'expo-sharing';
 import React from 'react';
 import { printToFileAsync } from 'expo-print';
+import { HtmlOptions } from '../../hooks/domain/print-template/types';
 
 
-const DownloadPdfComponent = ({ url }: { url: string }) => {
+const DownloadPdfComponent = ({ data }: { data: string[] }) => {
     let [name, setName] = useState("");
+    const HtmlOptions = { css: "@media print{.printable,.printable > *{display: block;visibility: visible}@page{size: a5;margin: 0px}}", cssType: "text/css" }
 
-    const html = `
-    <html>
-      <body>
-        <h1>Hi ${name}</h1>
-        <p style="color: red;">Hello. Bonjour. Hola.</p>
-      </body>
-    </html>
-  `;
     const generatePdf = async () => {
         try {
-            console.log(url);
+            const htmlContent = data.join("")
+            const document = `<html><head><style style="${HtmlOptions.cssType}">${HtmlOptions.css}</style></head><body>${htmlContent}</body></html>`;
 
             const { uri } = await Print.printToFileAsync({
-                html: `<html><body><iframe src="${'https://uat.quantri.xosobinhphuoc.vn/Exports/B%E1%BA%A3ng_k%C3%AA_v%C3%A9_tr%C3%BAng_1735636764343.pdf'}" width="100%" height="100%"></iframe></body></html>`,
+                html: document,
                 base64: false,
             });
             await shareAsync(uri);

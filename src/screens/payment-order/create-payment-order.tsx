@@ -141,7 +141,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         'ACTUAL_CASH_PAY',
         'BANK_TRANSFER_REQUEST_ODER'
     ];
-    const { useIncomeByTypeQuery, useExpenditureByTypeQuery, } = useIncomeExpenditure();
     const shouldFetchData = action === Actions.New;
     // const { data: incomeRes, isLoading: isIncomeLoading, isSuccess: isIncomeSuccess } =
     //     useIncomeByTypeQuery(
@@ -460,6 +459,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
             });
             createReq.businessAgencyId = res.businessAgencyId;
+            setCustomerId(res.businessAgencyId)
             setCustomerType(res.customerTypeId);
             // Compute incomes
             const computedIncomes = res.paymentOrderDetails
@@ -519,37 +519,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             },
             0
         );
-        // if (ticketRewardedOrderAmount) {
-        //     console.log('hahahah', ticketRewardedOrderAmount, tax);
-        //     setExpenditures(prevExpenditures =>
-        //         prevExpenditures.map(e => ({
-        //             ...e,
-        //             amount: e.totalIncomeExpenditureId === 'BONUS_PAYMENT' ? ticketRewardedOrderAmount
-        //                 : e.amount,
-        //         }))
-        //     );
-        //     setIncomes(preIncomes =>
-        //         preIncomes.map(e => ({
-        //             ...e,
-        //             amount: e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX'
-        //                 ? tax
-        //                 : e.amount,
-        //         }))
-        //     );
-        // } else {
-        //     setExpenditures(prevExpenditures =>
-        //         prevExpenditures.map(e => ({
-        //             ...e,
-        //             amount: e.totalIncomeExpenditureId === 'BONUS_PAYMENT' ? null : e.amount,
-        //         }))
-        //     );
-        //     setIncomes(preIncomes =>
-        //         preIncomes.map(e => ({
-        //             ...e,
-        //             amount: e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX' ? null : e.amount,
-        //         }))
-        //     );
-        // }
         const updatedIncomes = [...incomes];
         const updatedExpenditures = [...expenditures];
 
@@ -635,7 +604,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         var updateExpenditures = [...expenditures]
         const payable = updateExpenditures.find(
             (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
-        )!.amount;
+        )?.amount;
         const actualCashPayDetail = updateExpenditures.find(
             (detail) => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY'
         );
@@ -659,7 +628,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             )!.amount = 0;
         }
         console.log('updateExpenditures', updateExpenditures);
-
         setExpenditures(updateExpenditures)
     }
     const onAmountChange = () => {

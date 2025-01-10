@@ -29,7 +29,6 @@ const useTicketRewardOrderByIdQuery = (id: string) => {
   return useQuery({
     queryKey: [TicketRewardOrderQueryKey.getByIdTicketRewardOrder,id],
     queryFn: () => TicketRewardOrderService.getById(id),
-     staleTime:0
   });
 };
 const useTickerRewardOrderUpdateMutation = () => {
@@ -72,7 +71,22 @@ const useTickerRewardOrderCreateMutation = () => {
     },
   });
 };
-
+const useExportHtmlForm = () => {
+  return useMutation({
+    mutationFn: async ({ ids }: { ids: string[] }) => {
+      try {
+        const response = await TicketRewardOrderService.exportHtmlForm(ids);
+        return response;
+      } catch (error: any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+  });
+};
 export const useTicketRewardOrder = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketRewardOrderQueryKey[]) =>
@@ -86,6 +100,7 @@ export const useTicketRewardOrder = () => {
     useTicketRewardOrderByIdQuery,
     useTickerRewardOrderUpdateMutation,
     useTickerRewardOrderCreateMutation,
-   useGetAllCustomerTypeQuery
+    useGetAllCustomerTypeQuery,
+   useExportHtmlForm
   };
 };

@@ -39,7 +39,8 @@ import {
     GlobeIcon,
     AddIcon,
     PlayIcon,
-    SettingsIcon
+    SettingsIcon,
+    ShareIcon
 } from "@common-ui";
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Dimensions, RefreshControl } from "react-native";
@@ -65,13 +66,16 @@ import { sampleImageBase64 } from "../../common/util/util";
 import { useUser } from "../../hooks";
 import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
-// import DownloadPdfComponent from "../../common/pdf/pdf";
-
+import DownloadPdfComponent from "../../common/pdf/pdf";
+import { Footer } from "@expo/html-elements";
+import * as Print from 'expo-print';
+import { shareAsync } from 'expo-sharing';
 const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const { useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
+    const { useTicketRewardOrderByIdQuery, useExportHtmlForm } = useTicketRewardOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useTicketRewardOrderByIdQuery(route.params.id);
+    const { mutateAsync: exportHtmlFormAsync } = useExportHtmlForm();
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTickerRewardOrderUpdateMutation } = useTicketRewardOrder();
@@ -246,7 +250,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 },
             });
             const isPrepared: boolean = await SunmiPrinterLibrary.prepare()
-            console.log(`isPrepared is ${isPrepared}`)
+            console.log(`isPrepared is ${isPrepared} `)
             // const {
             //     serialNumber,
             //     printerVersion,
@@ -255,18 +259,18 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             //     paperWidth,
             //     pixelWidth,
             // } = await SunmiPrinterLibrary.getPrinterInfo()
-            // console.log(`serialNumber is ${serialNumber}`)
-            // console.log(`printerVersion is ${printerVersion}`)
-            // console.log(`serviceVersion is ${serviceVersion}`)
-            // console.log(`printerModal is ${printerModal}`)
-            // console.log(`paperWidth is ${paperWidth}`)
-            // console.log(`pixelWidth is ${pixelWidth}`)
+            // console.log(`serialNumber is ${ serialNumber } `)
+            // console.log(`printerVersion is ${ printerVersion } `)
+            // console.log(`serviceVersion is ${ serviceVersion } `)
+            // console.log(`printerModal is ${ printerModal } `)
+            // console.log(`paperWidth is ${ paperWidth } `)
+            // console.log(`pixelWidth is ${ pixelWidth } `)
 
             // const printedLength = await SunmiPrinterLibrary.getPrintedLength()
-            // console.log(`printedLength is ${printedLength}`)
+            // console.log(`printedLength is ${ printedLength } `)
 
             // const { value, description } = await SunmiPrinterLibrary.getPrinterState()
-            // console.log(`getPrinterState is (${value}, ${description}).`)
+            // console.log(`getPrinterState is(${ value }, ${ description }).`)
         } catch (error) {
             console.warn(error)
             toast.show({
@@ -388,6 +392,18 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             console.warn(error)
         }
     }, [toast])
+    const exportHtmlForm = async (id: string) => {
+        const HtmlOptions = { css: "@media print{.printable,.printable > *{display: block;visibility: visible}@page{size: a5;margin: 0px}}", cssType: "text/css" }
+        var res = await exportHtmlFormAsync({ ids: [id] });
+        const htmlContent = res.join("")
+        const document = `<html><head><style style="${HtmlOptions.cssType}">${HtmlOptions.css}</style></head><body>${htmlContent}</body></html>`;
+        const { uri } = await Print.printToFileAsync({
+            html: document,
+            base64: false,
+        });
+        await shareAsync(uri);
+
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -444,7 +460,6 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                             }
                                         </HStack>
                                         <Divider />
-                                        {/* <DownloadPdfComponent url={pdfUrl} /> */}
 
                                         {/* {
                                                     res?.requestId != null ?
@@ -513,10 +528,11 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 </Text>
                                                 {/* <HStack space="md" reversed={false} >
                                                             <Box
-                                                                className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                                    ? "bg-primary-500" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
-                                                                        : ""
-                                                                    }`}
+                                                                className={`border border - border - 300 rounded - lg  py - 2 px - 5 ${
+        res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
+        ? "bg-primary-500" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
+            : ""
+    } `}
                                                             >
                                                                 <Text className='text-typography-0'>
                                                                     {res?.statusName ?? '_'}
@@ -530,14 +546,14 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     disabledKeys={res?.statusId == 'TICKET_REWARD_ORDER_STATUS_DONE' ? ['TICKET_REWARD_ORDER_STATUS_DONE'] : []}
                                                     trigger={({ ...triggerProps }) => {
                                                         return (
-                                                            <Button className={`border border-border-300 rounded-lg py-2 px-5 ${res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
+                                                            <Button className={`border - 300 rounded - lg py - 2 px - 5 ${res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
                                                                 ? 'bg-primary-500'
                                                                 : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED'
                                                                     ? 'bg-cyan-700'
                                                                     : res?.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE'
                                                                         ? 'bg-green-600'
                                                                         : ''
-                                                                }`} {...triggerProps}>
+                                                                } `} {...triggerProps}>
                                                                 <ButtonText className='text-typography-0'>{res?.statusName ?? '_'}</ButtonText>
                                                             </Button>
                                                         );
@@ -659,84 +675,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                     </VStack>
 
                                 </ScrollView>
-                                {
-                                    <View className="pt-4  bg-white border-t border-border-300">
-                                        {
-                                            <HStack className="justify-evenly items-center">
-                                                {/* <Pressable onPress={() => setShowActionsheet(true)}>
-                                                            <VStack className="gap-2 items-center">
-                                                                <Icon as={ViewIcon} className="text-gray-600" size='xl' />
-                                                                <Text>
-                                                                    {t('Pdf')}
-                                                                </Text>
-                                                            </VStack>
-                                                        </Pressable> */}
-                                                {
-                                                    res ? <Pressable disabled={isLoadingPrint}
-                                                        onPress={() => printTable(res)}
-                                                    >
-                                                        {isLoadingPrint ? (
-                                                            <ActivityIndicator className="items-center" size="small" />
-                                                        ) : (
-                                                            <Pressable onPress={() => printTable(res)}>
-                                                                <VStack className="gap-2 items-center">
-                                                                    <Icon as={PrinterIcon} className="text-gray-600" size='xl' />
-                                                                    <Text>
-                                                                        {t('lottery.print')}
-                                                                    </Text>
-                                                                </VStack>
-                                                            </Pressable>
-                                                        )}
-                                                    </Pressable> : null
-                                                }
-                                                {/* Nút Delete */}
-                                                {
-                                                    res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
-                                                        ? null
-                                                        : (
-                                                            <VStack className="gap-2 items-center">
-                                                                <Pressable onPress={() => setIsDelete(true)}>
-                                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                                </Pressable>
-                                                                <Text className="text-sm text-red-600">
-                                                                    {t('lottery.delete')}
-                                                                </Text>
-                                                            </VStack>
-                                                        )
-                                                }
-                                                {/* {
-                                                            !res?.requestId
-                                                                ? (
-                                                                    <Pressable onPress={() => setIsDialogOpen(true)}>
-                                                                        <VStack className="gap-2 items-center">
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                            <Text>
-                                                                                {t('lottery.sendForApproval')}
-                                                                            </Text>
-                                                                        </VStack>
-                                                                    </Pressable>
 
-                                                                )
-                                                                : (
-                                                                    // res.statusId != "TICKET_REWARD_ORDER_STATUS_DONE" ?
-                                                                    <Pressable onPress={() => setIsRecall(true)}>
-                                                                        <VStack className="gap-2 items-center">
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                            <Text>
-                                                                                {t('lottery.recallRequest')}
-                                                                            </Text>
-                                                                        </VStack>
-                                                                    </Pressable>
-                                                                    // : null
-
-                                                                )
-                                                        } */}
-                                            </HStack>
-
-
-                                        }
-                                    </View>
-                                }
 
                             </VStack>
                         )}
@@ -794,8 +733,94 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
                 )
                 }
-            </VStack>
 
+            </VStack>
+            <Footer>
+                <View className="pt-4  bg-white border-t border-border-300">
+                    {
+                        <HStack className="justify-evenly items-center">
+                            {/* <Pressable onPress={() => setShowActionsheet(true)}>
+                                                            <VStack className="gap-2 items-center">
+                                                                <Icon as={ViewIcon} className="text-gray-600" size='xl' />
+                                                                <Text>
+                                                                    {t('Pdf')}
+                                                                </Text>
+                                                            </VStack>
+                                                        </Pressable> */}
+                            {
+                                res ? <Pressable disabled={isLoadingPrint}
+                                    onPress={() => printTable(res)}
+                                >
+                                    {isLoadingPrint ? (
+                                        <ActivityIndicator className="items-center" size="small" />
+                                    ) : (
+                                        <Pressable onPress={() => printTable(res)}>
+                                            <VStack className="gap-2 items-center">
+                                                <Icon as={PrinterIcon} className="text-gray-600" size='xl' />
+                                                <Text>
+                                                    {t('lottery.print')}
+                                                </Text>
+                                            </VStack>
+                                        </Pressable>
+                                    )}
+                                </Pressable> : null
+                            }
+                            {/* Nút Delete */}
+                            {
+                                res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
+                                    ? null
+                                    : (
+                                        <VStack className="gap-2 items-center">
+                                            <Pressable onPress={() => setIsDelete(true)}>
+                                                <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                            </Pressable>
+                                            <Text className="text-sm text-red-600">
+                                                {t('lottery.delete')}
+                                            </Text>
+                                        </VStack>
+                                    )
+                            }
+                            {/* {
+                                                            !res?.requestId
+                                                                ? (
+                                                                    <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                                        <VStack className="gap-2 items-center">
+                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                            <Text>
+                                                                                {t('lottery.sendForApproval')}
+                                                                            </Text>
+                                                                        </VStack>
+                                                                    </Pressable>
+
+                                                                )
+                                                                : (
+                                                                    // res.statusId != "TICKET_REWARD_ORDER_STATUS_DONE" ?
+                                                                    <Pressable onPress={() => setIsRecall(true)}>
+                                                                        <VStack className="gap-2 items-center">
+                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                            <Text>
+                                                                                {t('lottery.recallRequest')}
+                                                                            </Text>
+                                                                        </VStack>
+                                                                    </Pressable>
+                                                                    // : null
+
+                                                                )
+                                                        } */}
+                            {res?.ticketRewardedOrderId != null ? <Pressable onPress={() => exportHtmlForm(res.ticketRewardedOrderId)}>
+                                <VStack className="gap-2 items-center">
+                                    <Icon as={ShareIcon} size='md' />
+                                    <Text className="text-sm">
+                                        {t('lottery.share')}
+                                    </Text>
+                                </VStack>
+                            </Pressable> : null}
+                        </HStack>
+
+
+                    }
+                </View>
+            </Footer>
             < SystemApprovalListPopup
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}

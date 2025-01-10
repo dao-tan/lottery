@@ -230,7 +230,8 @@
       "collectTicketMoney": "Thu tiền vé + thuế TNĐL",
       "expenseUQTT": "Chi UQTT",
       "outflowOther1": "Chi khác (1)",
-      "outflowOther2": "Chi khác (2)"
+      "outflowOther2": "Chi khác (2)",
+      "share": "Chia sẻ"
     },
     "com": {
       "returnProcess": "Trả duyệt",

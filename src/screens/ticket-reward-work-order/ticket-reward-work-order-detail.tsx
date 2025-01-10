@@ -395,7 +395,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                     trigger={({ ...triggerProps }) => {
                                                         return (
                                                             <Button className={`border border-border-300 rounded-lg py-2 px-5 ${res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_NEW'
-                                                                ? 'bg-grey-500'
+                                                                ? 'bg-slate-500'
                                                                 : res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED'
                                                                     ? 'bg-cyan-700'
                                                                     : res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING'

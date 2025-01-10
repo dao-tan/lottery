@@ -22,7 +22,10 @@ import {
     CloseIcon,
     useToast,
     Toast,
-    ToastTitle
+    ToastTitle,
+    MenuItem,
+    MenuItemLabel,
+    Menu
 } from "../../components/ui";
 import moment from "moment/moment";
 import React, { useCallback, useEffect, useState } from "react";
@@ -54,7 +57,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { usePaymentOrderByIdQuery, useUpdatePaymentMutation, useUpdateWorkflowRequestMutation } = usePaymentOrder();
-    const { data: res, error, isLoading, isError, refetch } = usePaymentOrderByIdQuery(route.params.id);
+    const { data: res, isSuccess, isLoading, isError, refetch } = usePaymentOrderByIdQuery(route.params.id);
     const { mutateAsync } = useUpdatePaymentMutation();
     const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
 
@@ -65,11 +68,15 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const [refreshing, setRefreshing] = React.useState(false);
     const [isDelete, setIsDelete] = React.useState(false);
     const [isRecall, setIsRecall] = React.useState(false);
-
-    const incomeTotalIds = ['TOTAL_INCOME', 'RECEIVABLE', 'ACTUAL_CASH_RECEIVE', 'BANK_TRANSFERRED', 'REMAINING_DEBT'];
-    const expenditureTotalIds = ['BONUS_PAYMENT', 'TOTAL_EXPENDITURE', 'PAYABLE', 'ACTUAL_CASH_PAY', 'BANK_TRANSFER_REQUEST_ODER'];
-
+    const incomeTotalIds = ['INFLOW_LOTTERY_PRICE', 'INFLOW_AUTHORITY_PAY_TAX', 'INFLOW_IRREGULAR_TAX', 'INFLOW_UNUSUAL_PRICE', 'INFLOW_OTHER_DEBT', 'INFLOW_OTHER', 'TOTAL_INCOME', 'RECEIVABLE', 'ACTUAL_CASH_RECEIVE', 'BANK_TRANSFERRED', 'REMAINING_DEBT'];
+    const expenditureTotalIds = ['BONUS_PAYMENT', 'OUTFLOW_AUTHORITY_PAY', 'OUTFLOW_OTHER_1', 'OUTFLOW_OTHER_2', 'TOTAL_EXPENDITURE', 'PAYABLE', 'ACTUAL_CASH_PAY', 'BANK_TRANSFER_REQUEST_ODER'];
     const sortOrderIncome = [
+        "INFLOW_LOTTERY_PRICE",
+        "INFLOW_AUTHORITY_PAY_TAX",
+        "INFLOW_IRREGULAR_TAX",
+        "INFLOW_UNUSUAL_PRICE",
+        "INFLOW_OTHER_DEBT",
+        "INFLOW_OTHER",
         'TOTAL_INCOME',
         'RECEIVABLE',
         'ACTUAL_CASH_RECEIVE',
@@ -79,10 +86,12 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
     const sortOrderExpenditures = [
         'BONUS_PAYMENT',
+        "OUTFLOW_AUTHORITY_PAY",
+        "OUTFLOW_OTHER_1",
+        "OUTFLOW_OTHER_2",
         'TOTAL_EXPENDITURE',
         'PAYABLE',
         'ACTUAL_CASH_PAY',
-        'BANK_TRANSFERRED',
         'BANK_TRANSFER_REQUEST_ODER'
     ];
     const handleUpdateWorkflow = async (requestId?: string) => {
@@ -156,9 +165,8 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const [incomes, setIncomes] = useState<PaymentOrderDetailRes[]>([]);
     const [expenditures, setExpenditures] = useState<PaymentOrderDetailRes[]>([]);
     useEffect(() => {
-        console.log('kkk');
 
-        if (res && res.paymentOrderDetails) {
+        if (isSuccess && res && res.paymentOrderDetails) {
             // Compute incomes
             const computedIncomes = res.paymentOrderDetails
                 .filter(
@@ -176,7 +184,9 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                         sortOrderIncome.indexOf(a.totalIncomeExpenditureId ?? '') - sortOrderIncome.indexOf(b.totalIncomeExpenditureId ?? "")
                 );
 
-            setIncomes(computedIncomes);
+            setIncomes((prev) =>
+                JSON.stringify(prev) !== JSON.stringify(computedIncomes) ? computedIncomes : prev
+            );
 
             // Compute expenditures
             const computedExpenditures = res.paymentOrderDetails
@@ -195,9 +205,11 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                         sortOrderExpenditures.indexOf(a.totalIncomeExpenditureId ?? '') - sortOrderExpenditures.indexOf(b.totalIncomeExpenditureId ?? '')
                 );
 
-            setExpenditures(computedExpenditures);
+            setExpenditures((prev) =>
+                JSON.stringify(prev) !== JSON.stringify(computedExpenditures) ? computedExpenditures : prev
+            );
         }
-    }, [res]);
+    }, [res, isSuccess]);
 
     const onPressPrintTable = useCallback(async (res: PaymentOrderRes) => {
         try {
@@ -342,7 +354,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                             </Pressable> : null}
                                         </HStack>
                                         <Divider />
-                                        {
+                                        {/* {
                                             res?.requestId != null ?
                                                 <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
                                                     if (value == 'DONE') {
@@ -355,7 +367,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     }
                                                     console.log(value, 'QUY TRINH');
 
-                                                }} /> : null}
+                                                }} /> : null} */}
                                         <HStack className="gap-3">
 
                                             <VStack className="flex-1 gap-3">
@@ -515,6 +527,32 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                         </Text>
                                                     </Box>
                                                 </HStack>
+                                                {/* <Menu key={res?.paymentOrderId}
+                                                    placement="top"
+                                                    offset={5}
+                                                    disabledKeys={[...res?.statusId ?? '']}
+                                                    trigger={({ ...triggerProps }) => {
+                                                        return (
+                                                            <Button className={`border border-border-300 rounded-lg py-2 px-5 ${res?.statusId === 'PAYMENT_ORDER_STATUS_NEW'
+                                                                ? 'bg-primary-500'
+                                                                : res?.statusId === 'PAYMENT_ORDER_STATUS_APPROVED'
+                                                                    ? 'bg-cyan-700'
+                                                                    : res?.statusId === 'PAYMENT_ORDER_STATUS_DONE'
+                                                                        ? 'bg-green-600'
+                                                                        : ''
+                                                                }`} {...triggerProps}>
+                                                                <ButtonText className='text-typography-0'>{t(res?.statusName)}</ButtonText>
+                                                            </Button>
+                                                        );
+                                                    }}
+                                                >
+                                                    <MenuItem onPress={() => handleUpdateStatus("PAYMENT_ORDER_STATUS_NEW")} key="PAYMENT_ORDER_STATUS_NEW" textValue="PAYMENT_ORDER_STATUS_NEW">
+                                                        <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
+                                                    </MenuItem>
+                                                    <MenuItem onPress={() => handleUpdateStatus("PAYMENT_ORDER_STATUS_DONE")} key="PAYMENT_ORDER_STATUS_DONE" textValue="PAYMENT_ORDER_STATUS_DONE">
+                                                        <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
+                                                    </MenuItem>
+                                                </Menu> */}
                                             </VStack>
                                         </HStack>
                                         <VStack className="gap-3">
