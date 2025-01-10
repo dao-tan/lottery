@@ -44,6 +44,12 @@ const TicketReturnScreen = () => {
             path: Paths.TicketReturnOrderCompanyScreen
         },
 
+        {
+            icon: ClipboardCheck,
+            label: t('lottery.returnTicketCountingScreenAccounting'),
+            path: Paths.ReturnTicketCountingScreenAccounting
+        },
+
     ];
 
     const navigationToProfileDetail = () => {

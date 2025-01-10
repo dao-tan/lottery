@@ -53,6 +53,8 @@ import { S } from "@expo/html-elements";
 import TicketRewardWordOrderScreen from "../src/screens/ticket-reward-work-order/ticket-reward-work-order";
 import DetailTicketRewardWordOrderScreen from "../src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
 import { CreateTicketRewardWordOrderScreen } from "../src/screens/ticket-reward-work-order/create-ticket-reward-work-order";
+import ReturnTicketCountingScreenAccounting
+    from "@/src/screens/return-ticket-counting-screen-accounting/return-ticket-counting-screen-accounting";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -159,6 +161,9 @@ function MainAppComponent() {
                                         <Stack.Screen component={TicketRewardWordOrderScreen} name={Paths.TicketRewardWordOrderScreen} />
                                         <Stack.Screen component={DetailTicketRewardWordOrderScreen} name={Paths.DetailTicketRewardWordOrderScreen} />
                                         <Stack.Screen component={CreateTicketRewardWordOrderScreen} name={Paths.CreateTicketRewardWordOrderScreen} />
+
+                                        {/* VE E */}
+                                        <Stack.Screen name={Paths.ReturnTicketCountingScreenAccounting} component={ReturnTicketCountingScreenAccounting} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
