@@ -31,7 +31,7 @@ interface CmFormInputProps {
 
 const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, defaultValue = "", handleKeyPress, handleInPutPress, errors, validationSchema, className, children, placeholder, isReadOnly, inputText, type = 'text', isRequired, onInputChange, options = [], keyboardType, maxLength }) => {
     const { t } = useTranslation();
-    const itemsPerPage = 10; // Số item mỗi trang
+    const itemsPerPage = 15; // Số item mỗi trang
     const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
     // Phân trang option
@@ -102,7 +102,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 </SelectTrigger>
                                 <SelectPortal preventScroll={true}>
                                     <SelectBackdrop />
-                                    <SelectContent className="max-h-[90%] min-h-[50%] overflow-y-auto text-black text-xl">
+                                    <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
                                         <Input className='my-3 mx-3' variant="outline" size="xl">
                                             <InputField onChangeText={(text) => {
                                                 setSearchTerm(text);
@@ -149,8 +149,11 @@ const CmFormInput: React.FC<CmFormInputProps> = ({ name, control, label, default
                                 {
                                     type === 'datepicker' && (
                                         <InputField
-                                            className={`text-typography-900 text-xl ${isReadOnly ? 'opacity-70' : ''}`}
-                                            value={new Date(value).toLocaleDateString('vi-VN')}
+                                            className={`text-typography-900 text-xl
+
+                                                `}
+                                            //   ${isReadOnly ? 'opacity-70' : ''}
+                                            value={value ? new Date(value).toLocaleDateString('vi-VN') : ''}
                                             placeholder={t(placeholder)}
                                             onChangeText={onChange}
                                             onBlur={onBlur}

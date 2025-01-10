@@ -42,7 +42,11 @@ export type RootStackParamList = {
   [Paths.CreateTicketTransferStorageOrderScreen]: {action:Actions, id?: string };
   [Paths.TicketTransferExpertiseOrderScreen]: undefined;
   [Paths.TicketTransferExpertiseOrderDetailScreen]: { id: string };
-  [Paths.TicketTransferExpertiseOrderCreateScreen]: {action:Actions, id?: string };
+  [Paths.TicketTransferExpertiseOrderCreateScreen]: { action: Actions, id?: string };
+  //BANG LIET KE
+  [Paths.TicketRewardWordOrderScreen]: undefined;
+  [Paths.DetailTicketRewardWordOrderScreen]: { id: string };
+  [Paths.CreateTicketRewardWordOrderScreen]: { action: Actions, id?: string };
 };
 
 export type RootScreenProps<

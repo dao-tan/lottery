@@ -54,3 +54,6 @@ export const sampleImageBase64 = 'data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgA
 export const isUndefinedOrWhiteSpace = (val: string) => {
     return val === undefined || val === null || val.trim() === '';
 }
+export const isNullOrWhiteSpace = (str: string| null) => {
+        return !str || /^\s*$/.test(str);
+    }

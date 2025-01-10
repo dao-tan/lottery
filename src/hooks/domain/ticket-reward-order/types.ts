@@ -16,6 +16,7 @@ export interface TicketRewardedOrderRes {
     customerName: string | null;
     citizenIdNumber: string | null;
     customerAddress: string | null;
+    businessAgencyAddress: string | null;
     receivedById: string | null;
     receivedUserName: string | null;
     receivedUserDepartmentName: string | null;
@@ -76,6 +77,7 @@ export interface RewardOrderParams
     statusId?: string | null;
     customerTypeId?: string | null;
     isUsed?: boolean
+    customerId?: string | null;
 }
 
 export interface CustomerTypeRes {

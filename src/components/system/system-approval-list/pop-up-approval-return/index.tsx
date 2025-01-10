@@ -53,7 +53,7 @@ const SystemApprovalReturnPopup: React.FC<CustomPopupApprovalReturnProps> = ({
                             {t('com.rejectProcess')}
                         </Heading>
                         <ModalCloseButton onPress={onClose}>
-                            <Icon as={CloseIcon}  className="stroke-background-500" />
+                            <Icon as={CloseIcon} className="stroke-background-500" />
                         </ModalCloseButton>
                     </ModalHeader>
                     <ModalBody>

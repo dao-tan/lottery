@@ -9,99 +9,13 @@ import {
 import { Calendar } from 'react-native-calendars';
 import { Button, ButtonText, HStack, VStack } from '../../ui';
 import { t } from 'i18next';
-
-// interface CalendarPickerProps {
-//     visible: boolean;
-//     onClose: () => void;
-//     onDateSelect: (date: string) => void;
-// }
-
-// const CalendarPicker: React.FC<CalendarPickerProps> = ({
-//     visible,
-//     onClose,
-//     onDateSelect,
-// }) => {
-//     const [selected, setSelected] = useState('');
-
-//     return (
-//         <Modal
-//             transparent={true}
-//             visible={visible}
-//             animationType="slide"
-//             onRequestClose={onClose}
-//         >
-//             <View style={styles.modalBackground}>
-//                 <View style={styles.calendarContainer}>
-//                     <Calendar
-
-//                         onDayPress={(date: any) => {
-//                             const convert = new Date(date.timestamp);
-//                             const utcDateString = convert.toISOString();
-//                             onDateSelect(utcDateString)
-//                             setSelected(utcDateString)
-//                         }}
-//                         markedDates={{
-//                             [selected]: { selected: true, disableTouchEvent: true, selectedDotColor: '#00adf5', }
-//                         }}
-//                         theme={{
-//                             selectedDayBackgroundColor: '#00adf5', // Nền bên trong vòng tròn
-//                             selectedDayTextColor: '#ffffff', // Màu chữ khi được chọn
-//                             todayTextColor: '#00adf5', // Màu chữ của ngày hiện tại
-//                             arrowColor: '#00adf5', // Màu mũi tên tháng
-//                             monthTextColor: '#333', // Màu tiêu đề tháng
-//                             textMonthFontWeight: 'bold', // Đậm chữ tháng
-//                             textDayFontSize: 16, // Kích thước chữ ngày
-//                             textMonthFontSize: 18, // Kích thước chữ tháng
-//                             textDayHeaderFontSize: 14, // Kích thước chữ tiêu đề ngày (T2, T3...)
-//                         }}
-//                     />
-//                     <HStack className="flex-row justify-start">
-//                         <Button
-//                             onPress={onClose}
-//                             className="bg-primary-500 rounded-md"
-//                         >
-//                             <ButtonText className="font-medium">{t('lottery.close')}</ButtonText>
-//                         </Button>
-//                     </HStack>
-//                 </View>
-//             </View>
-//         </Modal>
-//     );
-// };
-
-// export default CalendarPicker;
-
-// const styles = StyleSheet.create({
-//     modalBackground: {
-//         flex: 1,
-//         justifyContent: 'center',
-//         alignItems: 'center',
-//         backgroundColor: 'rgba(0, 0, 0, 0.5)',
-//     },
-//     calendarContainer: {
-//         width: '90%',
-//         backgroundColor: 'white',
-//         borderRadius: 5,
-//         padding: 10,
-//         alignItems: 'center',
-//     },
-//     closeButton: {
-//         marginTop: 20,
-//         backgroundColor: '#00adf5',
-//         padding: 10,
-//         borderRadius: 5,
-//     },
-//     closeText: {
-//         color: 'white',
-//         fontWeight: 'bold',
-//         textAlign: 'center',
-//     },
-// });
 interface CalendarPickerProps {
     visible: boolean;
     onClose: () => void;
     onDateSelect: (date: string) => void;
     selectedDate?: string;
+    viewMode?: 'day' | 'week' | 'month'; // Prop để quyết định chế độ xem
+
 }
 
 const CalendarPicker: React.FC<CalendarPickerProps> = ({
@@ -109,6 +23,8 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
     onClose,
     onDateSelect,
     selectedDate,
+    viewMode = 'day', // Mặc định là chế độ xem theo ngày
+
 }) => {
     const [selected, setSelected] = useState('');
 
@@ -135,7 +51,7 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
                             selectedDayBackgroundColor: '#2563eb', // Nền bên trong vòng tròn
                             selectedDayTextColor: '#ffffff', // Màu chữ khi được chọn
                             todayTextColor: '#2563eb', // Màu chữ của ngày hiện tại
-                            arrowColor: '#2563eb', // Màu mũi tên tháng
+                            arrowColor: '#2563eb', // Màu mũi tên tháng.
                             monthTextColor: '#333', // Màu tiêu đề tháng
                             textMonthFontWeight: 'bold', // Đậm chữ tháng
                             textDayFontSize: 16, // Kích thước chữ ngày
@@ -185,3 +101,126 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
 });
+// import React, { useState } from 'react';
+// import {
+//     Modal,
+//     View,
+//     StyleSheet,
+// } from 'react-native';
+// import { Calendar } from 'react-native-calendars';
+
+// interface CalendarPickerProps {
+//     visible: boolean;
+//     onClose: () => void;
+//     onDateSelect: (startDate: string, endDate: string) => void;
+//     selectedDate?: string;
+//     viewMode: 'day' | 'week'; // Chỉ cần hỗ trợ 2 chế độ: ngày và tuần
+// }
+
+// const CalendarPicker: React.FC<CalendarPickerProps> = ({
+//     visible,
+//     onClose,
+//     onDateSelect,
+//     selectedDate,
+//     viewMode = 'day', // Mặc định là chế độ ngày
+// }) => {
+//     const [markedDates, setMarkedDates] = useState({});
+
+//     // Hàm tính ngày bắt đầu (chủ nhật) và ngày kết thúc (thứ bảy) của tuần
+//     const getWeekRange = (dateString: string) => {
+//         const selectedDate = new Date(dateString);
+//         const dayOfWeek = selectedDate.getDay(); // 0: Chủ nhật, 6: Thứ bảy
+//         const startDate = new Date(selectedDate); // Ngày bắt đầu tuần
+//         const endDate = new Date(selectedDate); // Ngày kết thúc tuần
+
+//         // Tính ngày bắt đầu và ngày kết thúc tuần
+//         startDate.setDate(selectedDate.getDate() - dayOfWeek); // Về Chủ nhật
+//         endDate.setDate(selectedDate.getDate() + (6 - dayOfWeek)); // Tới Thứ bảy
+
+//         return {
+//             start: startDate.toISOString().split('T')[0], // YYYY-MM-DD
+//             end: endDate.toISOString().split('T')[0], // YYYY-MM-DD
+//         };
+//     };
+
+//     const handleDayPress = (date: any) => {
+//         if (viewMode === 'day') {
+//             // Chọn theo ngày
+//             const selectedDate = date.dateString;
+//             setMarkedDates({
+//                 [selectedDate]: { selected: true, selectedDotColor: '#2563eb' },
+//             });
+//             onDateSelect(selectedDate, selectedDate); // Trả về cùng 1 ngày
+//         } else if (viewMode === 'week') {
+//             // Chọn theo tuần
+//             const { start, end } = getWeekRange(date.dateString);
+
+//             // Đánh dấu ngày từ start đến end trong tuần
+//             let newMarkedDates: { [key: string]: { selected: boolean; selectedDotColor: string; selectedTextColor: string } } = {};
+//             let currentDate = new Date(start);
+
+//             while (currentDate <= new Date(end)) {
+//                 const dateString = currentDate.toISOString().split('T')[0];
+//                 newMarkedDates[dateString] = {
+//                     selected: true,
+//                     selectedDotColor: '#2563eb',
+//                     selectedTextColor: '#ffffff',
+//                 };
+//                 currentDate.setDate(currentDate.getDate() + 1); // Tiến 1 ngày
+//             }
+
+//             setMarkedDates(newMarkedDates);
+//             onDateSelect(start, end); // Trả về khoảng thời gian (start, end)
+//         }
+
+//         onClose(); // Đóng modal sau khi chọn
+//     };
+
+//     return (
+//         <Modal
+//             transparent={true}
+//             visible={visible}
+//             animationType="slide"
+//             onRequestClose={onClose}
+//         >
+//             <View style={styles.modalBackground}>
+//                 <View style={styles.calendarContainer}>
+//                     <Calendar
+//                         onDayPress={handleDayPress}
+//                         markedDates={markedDates}
+//                         theme={{
+//                             selectedDayBackgroundColor: '#2563eb',
+//                             selectedDayTextColor: '#ffffff',
+//                             todayTextColor: '#2563eb',
+//                             arrowColor: '#2563eb',
+//                             monthTextColor: '#333',
+//                             textMonthFontWeight: 'bold',
+//                             textDayFontSize: 16,
+//                             textMonthFontSize: 18,
+//                             textDayHeaderFontSize: 14,
+//                         }}
+//                         enableSwipeMonths={true}
+//                     />
+//                 </View>
+//             </View>
+//         </Modal>
+//     );
+// };
+
+// export default CalendarPicker;
+
+// const styles = StyleSheet.create({
+//     modalBackground: {
+//         flex: 1,
+//         justifyContent: 'center',
+//         alignItems: 'center',
+//         backgroundColor: 'rgba(0, 0, 0, 0.5)',
+//     },
+//     calendarContainer: {
+//         width: '90%',
+//         backgroundColor: 'white',
+//         borderRadius: 5,
+//         padding: 10,
+//         alignItems: 'center',
+//     },
+// });

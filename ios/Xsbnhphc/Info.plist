@@ -45,6 +45,8 @@
       <key>NSAllowsLocalNetworking</key>
       <true/>
     </dict>
+    <key>CodePushDeploymentKey</key>
+    <string>9Av07dXrIYNu_v5VxFp9aAUb3qKJdYABRvEBd2</string>
     <key>NSCameraUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your camera</string>
     <key>NSMicrophoneUsageDescription</key>

@@ -52,22 +52,24 @@ import { CmActivity } from "../../components/system/activity/activity";
 import * as SunmiPrinterLibrary from '../../index'
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
-import { TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderRes,TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
+import { TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
 import { HStack } from '@/src/components/ui/hstack';
 import { Footer } from "@expo/html-elements";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
-    quantity: number| null;
+    quantity: number | null;
 }
 
 const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
+    const [tabIndex, setTabIndex] = React.useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTicketTransferExpertiseByIdQuery, useUpdateTicketTransferExpertiseMutation, useUpdateWorkflowRequestMutation } = useTicketTransferExpertise();
     const { data: res, isLoading, isError, refetch } = useTicketTransferExpertiseByIdQuery(route.params.id);
-    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);    
+    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);
     const mapDataToTable = (data: TicketTransferExpertiseOrderDetailRes[]) => {
         const groupedDataMap = data.reduce((acc, item) => {
             if (!acc[item.ticketPeriodId]) {
@@ -124,12 +126,12 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
 
     useEffect(() => {
         console.log(res);
-        
-        if(res && res.ticketTransferExpertiseOrderDetails ){
+
+        if (res && res.ticketTransferExpertiseOrderDetails) {
             mapDataToTable(res.ticketTransferExpertiseOrderDetails);
             calculateDetail(res?.ticketTransferExpertiseOrderDetails ?? []);
             console.log(res, groupedData, 'RES');
-            
+
         }
     }, [res]);
     const onPressDetail = (childDatas: TableChildrendData[]) => {
@@ -155,7 +157,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
     }
     const handleRecall = async () => {
         const req = {
-            requestId : null
+            requestId: null
         } as TicketTransferExpertiseOrderUpdateWorkflowRequestReq;
         if (!res?.ticketTransferExpertiseOrderId) {
             alert('Mã phiếu chưa hợp lệ');
@@ -292,7 +294,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
     // }
 
     const navigateToPaymentProposalTicketUnusualDetail = (id: string) => {
-        
+
     };
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.TicketTransferExpertiseOrderCreateScreen, { action: Actions.Edit, id: id });
@@ -325,345 +327,336 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                     />
 
                 </Box>
-
-                <Tab.Navigator
-                    screenOptions={{
-                        tabBarActiveTintColor: '#2563eb',
-                        tabBarInactiveTintColor: 'gray',
-                        tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
-                        tabBarLabelStyle: { fontSize: 14 },
-                        tabBarStyle: { backgroundColor: '#f8f8f8' },
+                <SegmentedControl
+                    values={[t('lottery.detail'), t('lottery.handoverInformation'), t('lottery.document'), t('lottery.diary')]}
+                    selectedIndex={tabIndex}
+                    onChange={(event) => {
+                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
                     }}
-                >
-                    <Tab.Screen
-                        name={t('lottery.detail')}
-                        children={() => (
-                            <VStack>
-                                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                                    <VStack className="h-full">
-                                        <ScrollView className="flex-1" refreshControl={
-                                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                        }>
-                                            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                                                <HStack className="justify-between">
-                                                    <Text className="text-slate-800 font-semibold text-lg"
-                                                    >
-                                                        {t('lottery.general')}
-                                                    </Text>
-                                                    {/* onPress={() => onPressPrintTable(res!)} */}
-                                                    {res ? <Pressable disabled={isLoadingPrint} > 
-                                                        {isLoadingPrint ? (
-                                                            <ActivityIndicator className="items-center" size="small" />
-                                                        ) : (
-                                                            <Icon as={PrinterIcon} size="xl" />
-                                                        )}
-                                                    </Pressable> : null}
-                                                </HStack>
-                                                <Divider />
-                                                {
-                                                    res?.requestId != null ?
-                                                        <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
-                                                            if (value == 'DONE') {
-                                                                handleUpdateStatus('TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE');
-                                                                return;
-                                                            }
-                                                            if (value == 'RETURN') {
-                                                                handleUpdateStatus('TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW');
-                                                                return;
-                                                            }
-                                                            console.log(value, 'QUY TRINH');
+                />
+                {tabIndex == 0 && (
+                    <VStack>
+                        {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                            <VStack className="h-full">
+                                <ScrollView className="flex-1" refreshControl={
+                                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                }>
+                                    <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                                        <HStack className="justify-between">
+                                            <Text className="text-slate-800 font-semibold text-lg"
+                                            >
+                                                {t('lottery.general')}
+                                            </Text>
+                                            {/* onPress={() => onPressPrintTable(res!)} */}
+                                            {res ? <Pressable disabled={isLoadingPrint} >
+                                                {isLoadingPrint ? (
+                                                    <ActivityIndicator className="items-center" size="small" />
+                                                ) : (
+                                                    <Icon as={PrinterIcon} size="xl" />
+                                                )}
+                                            </Pressable> : null}
+                                        </HStack>
+                                        <Divider />
+                                        {
+                                            res?.requestId != null ?
+                                                <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
+                                                    if (value == 'DONE') {
+                                                        handleUpdateStatus('TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE');
+                                                        return;
+                                                    }
+                                                    if (value == 'RETURN') {
+                                                        handleUpdateStatus('TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW');
+                                                        return;
+                                                    }
+                                                    console.log(value, 'QUY TRINH');
 
-                                                        }} /> : null}
-                                                <HStack className="gap-3">
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.applicationNumber')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1} // Limit to 2 lines
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                        >
-                                                            {res?.ticketTransferExpertiseOrderId}
-                                                        </Text>
-                                                    </VStack>
-
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.handoverDate')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1} // Limit to 2 lines
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                        >
-                                                            {new Date(res?.ticketTransferExpertiseOrderDate!).toLocaleDateString('vi-VN')}
-                                                        </Text>
-                                                    </VStack>
-                                                </HStack>
-                                                <HStack className="gap-3">
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.comparisonDate')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1} // Limit to 2 lines
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                        >
-                                                            {`${new Date(res?.stubsComparedDateStartDate!).toLocaleDateString('vi-VN')} - ${new Date(res?.stubsComparedDateEndDate!).toLocaleDateString('vi-VN')}`}
-                                                        </Text>
-                                                    </VStack>
-
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.status')}
-                                                        </Text>
-                                                        <HStack space="md" reversed={false} >
-                                                            <Box
-                                                                // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                                className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW'
-                                                            ? "bg-primary-500" : res?.statusId === 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
-                                                                    }`}
-                                                            >
-                                                                <Text className='text-typography-0'>
-                                                                    {res?.statusName ?? '_'}
-                                                                </Text>
-                                                            </Box>
-                                                        </HStack>
-                                                    </VStack>
-                                                </HStack>
-                                                <HStack className="gap-3">
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.ticketType')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1}
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            {res?.ticketTypeName}
-                                                        </Text>
-                                                    </VStack>
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.faceValue')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1} 
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            {res?.ticketTypePriceName}
-                                                        </Text>
-                                                    </VStack>
-                                                </HStack>
-                                                <HStack className="gap-3">
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.winningTicketHasUnusualElement')}
-                                                        </Text>
-                                                        <Text underline={true} onPress={res?.paymentProposalTicketUnusualId ? () => navigateToPaymentProposalTicketUnusualDetail(res?.paymentProposalTicketUnusualId!) : undefined}
-                                                            numberOfLines={1} // Limit to 2 lines
-                                                            ellipsizeMode="tail" className="text-blue-600 text-base"
-                                                        >
-                                                            {res?.paymentProposalTicketUnusualId ?? '_' }
-                                                        </Text>
-                                                    </VStack>
-                                                </HStack>
-                                                <HStack className="gap-3">
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.deliver')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1}
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            {res?.deliveryByName}
-                                                        </Text>
-                                                    </VStack>
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.deliveryUnit')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1} // Limit to 2 lines
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                        >
-                                                            {
-                                                                res?.deliveryByDepartmentName ?? '_'}
-                                                        </Text>
-                                                    </VStack>
-                                                </HStack>
-                                                <HStack className="gap-3">
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.receiveBy')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1} // Limit to 2 lines
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                        >
-                                                            {res?.receivedByName}
-                                                        </Text>
-                                                    </VStack>
-                                                    <VStack className="flex-1 gap-3">
-                                                        <Text
-                                                            className="font-medium text-slate-500"
-                                                        >
-                                                            {t('lottery.receivedByUnit')}
-                                                        </Text>
-                                                        <Text
-                                                            numberOfLines={1} // Limit to 2 lines
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                        >
-                                                            {res?.receivedByDepartmentName ?? '_'}
-                                                        </Text>
-                                                    </VStack>
-                                                </HStack>
-                                                <VStack className="gap-3">
-                                                    <Text
-                                                        className="font-medium text-slate-500"
-                                                    >
-                                                        {t('lottery.description')}
-                                                    </Text>
-                                                    <Text
-                                                        numberOfLines={1} // Limit to 2 lines
-                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                    >
-                                                        {res?.remark ?? '_'}
-                                                    </Text>
-                                                </VStack>
-
+                                                }} /> : null}
+                                        <HStack className="gap-3">
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.applicationNumber')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {res?.ticketTransferExpertiseOrderId}
+                                                </Text>
                                             </VStack>
 
-                                        {/* FOOTER */}
-                                        </ScrollView>
-                                        {
-                                            <View className="pt-4  bg-white border-t border-border-300">
-                                                {
-                                                    <HStack className="justify-evenly items-center">
-                                                        {/* Nút Delete */}
-                                                        {
-                                                            res?.statusId === "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"
-                                                                ? null
-                                                                : (
-                                                                    <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => setIsDelete(true)}>
-                                                                            <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                                        </Pressable>
-                                                                        <Text className="text-sm text-red-600">
-                                                                            {t('lottery.delete')}
-                                                                        </Text>
-                                                                    </VStack>
-                                                                )
-                                                        }
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.handoverDate')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {new Date(res?.ticketTransferExpertiseOrderDate!).toLocaleDateString('vi-VN')}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <HStack className="gap-3">
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.comparisonDate')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {`${new Date(res?.stubsComparedDateStartDate!).toLocaleDateString('vi-VN')} - ${new Date(res?.stubsComparedDateEndDate!).toLocaleDateString('vi-VN')}`}
+                                                </Text>
+                                            </VStack>
 
-                                                        {/* Nút Send for Approval hoặc Recall Request */}
-                                                        {
-                                                            !res?.requestId
-                                                                ? (
-                                                                    <Pressable onPress={() => setIsDialogOpen(true)}>
-                                                                        <VStack className="gap-2 items-center">
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                            <Text>
-                                                                                {t('lottery.sendForApproval')}
-                                                                            </Text>
-                                                                        </VStack>
-                                                                    </Pressable>
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.status')}
+                                                </Text>
+                                                <HStack space="md" reversed={false} >
+                                                    <Box
+                                                        // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
+                                                        className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW'
+                                                            ? "bg-primary-500" : res?.statusId === 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
+                                                            }`}
+                                                    >
+                                                        <Text className='text-typography-0'>
+                                                            {res?.statusName ?? '_'}
+                                                        </Text>
+                                                    </Box>
+                                                </HStack>
+                                            </VStack>
+                                        </HStack>
+                                        <HStack className="gap-3">
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.ticketType')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {res?.ticketTypeName}
+                                                </Text>
+                                            </VStack>
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.faceValue')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {res?.ticketTypePriceName}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <HStack className="gap-3">
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.winningTicketHasUnusualElement')}
+                                                </Text>
+                                                <Text underline={true} onPress={res?.paymentProposalTicketUnusualId ? () => navigateToPaymentProposalTicketUnusualDetail(res?.paymentProposalTicketUnusualId!) : undefined}
+                                                    numberOfLines={1} // Limit to 2 lines
+                                                    ellipsizeMode="tail" className="text-blue-600 text-base"
+                                                >
+                                                    {res?.paymentProposalTicketUnusualId ?? '_'}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <HStack className="gap-3">
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.deliver')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {res?.deliveryByName}
+                                                </Text>
+                                            </VStack>
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.deliveryUnit')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {
+                                                        res?.deliveryByDepartmentName ?? '_'}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <HStack className="gap-3">
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.receiveBy')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {res?.receivedByName}
+                                                </Text>
+                                            </VStack>
+                                            <VStack className="flex-1 gap-3">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.receivedByUnit')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {res?.receivedByDepartmentName ?? '_'}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <VStack className="gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.description')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.remark ?? '_'}
+                                            </Text>
+                                        </VStack>
 
-                                                                )
-                                                                : (
-                                                                    res.statusId != "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
-                                                                        <VStack className="gap-2 items-center">
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                            <Text>
-                                                                                {t('lottery.recallRequest')}
-                                                                            </Text>
-                                                                        </VStack>
-                                                                    </Pressable> : null
-                                                                )
-                                                        }
-                                                    </HStack>
-
-
-                                                }
-                                            </View>
-                                        }
                                     </VStack>
-                                )}
 
-                            </VStack>
-                        )}
-                    />
+                                    {/* FOOTER */}
+                                </ScrollView>
+                                {
+                                    <View className="pt-4  bg-white border-t border-border-300">
+                                        {
+                                            <HStack className="justify-evenly items-center">
+                                                {/* Nút Delete */}
+                                                {
+                                                    res?.statusId === "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"
+                                                        ? null
+                                                        : (
+                                                            <VStack className="gap-2 items-center">
+                                                                <Pressable onPress={() => setIsDelete(true)}>
+                                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                                                </Pressable>
+                                                                <Text className="text-sm text-red-600">
+                                                                    {t('lottery.delete')}
+                                                                </Text>
+                                                            </VStack>
+                                                        )
+                                                }
 
-                    <Tab.Screen
-                        name={t('lottery.handoverInformation')}
-                        children={() => {
-                            return (
-                                isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                                    res?.ticketTransferExpertiseOrderId ?
-                                        // Details
-                                        <View className="h-full pt-3">
-                                               <ScrollView className="h-full" refreshControl={
-                                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                        }>
-                                            <VStack className="my-4 gap-5 px-4">    
-                                                {Array.isArray(groupedData) && groupedData.length > 0 ? (
-                                                    groupedData.map((item, index) => {
-                                                        return (
-                                                            <Pressable key={index} onPress={() => onPressDetail(item.details)}>
-                                                                <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                                                    <Text
-                                                                        className="text-typography-900 text-base font-medium"
-                                                                        numberOfLines={2} // Limit to 2 lines
-                                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                                    >
-                                                                        {t('lottery.ticketPeriod')}:  #{item.ticketPeriodId}
+                                                {/* Nút Send for Approval hoặc Recall Request */}
+                                                {
+                                                    !res?.requestId
+                                                        ? (
+                                                            <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                                <VStack className="gap-2 items-center">
+                                                                    <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                    <Text>
+                                                                        {t('lottery.sendForApproval')}
                                                                     </Text>
-                                                                    <HStack space="sm" reversed={false} >
-                                                                        <Text
-                                                                            className="text-typography-900 text-base font-medium"
-                                                                        >{t('lottery.rewardDate')}: </Text>
-                                                                        <Text>{new Date(item.rewardDate).toLocaleDateString('vi-VN')}</Text>
-                                                                    </HStack>
                                                                 </VStack>
                                                             </Pressable>
-                                                        );
-                                                    })
-                                                ) : null}
-                                            </VStack>
-                                           
-                                            <Actionsheet
-                                                isOpen={modalVisible}
-                                                onClose={() => setModalVisible(false)}
-                                                className="flex justify-end"
-                                            >
-                                                <ActionsheetBackdrop></ActionsheetBackdrop>
-                                                <ActionsheetContent >
-                                                <ActionsheetDragIndicatorWrapper>
-                                                    <ActionsheetDragIndicator />
-                                                </ActionsheetDragIndicatorWrapper>
-                                                    <View className="bg-white  p-5 rounded-lg w-full h-[80vh]">
-                                                    <ScrollView>
-                                                    <VStack className="my-4 gap-5 px-4">    
+
+                                                        )
+                                                        : (
+                                                            res.statusId != "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
+                                                                <VStack className="gap-2 items-center">
+                                                                    <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                    <Text>
+                                                                        {t('lottery.recallRequest')}
+                                                                    </Text>
+                                                                </VStack>
+                                                            </Pressable> : null
+                                                        )
+                                                }
+                                            </HStack>
+
+
+                                        }
+                                    </View>
+                                }
+                            </VStack>
+                        )}
+
+                    </VStack>
+                )}
+
+                {tabIndex == 1 && (
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                        res?.ticketTransferExpertiseOrderId ?
+                            // Details
+                            <View className="h-full pt-3">
+                                <ScrollView className="h-full" refreshControl={
+                                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                }>
+                                    <VStack className="my-4 gap-5 px-4">
+                                        {Array.isArray(groupedData) && groupedData.length > 0 ? (
+                                            groupedData.map((item, index) => {
+                                                return (
+                                                    <Pressable key={index} onPress={() => onPressDetail(item.details)}>
+                                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                            <Text
+                                                                className="text-typography-900 text-base font-medium"
+                                                                numberOfLines={2} // Limit to 2 lines
+                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                            >
+                                                                {t('lottery.ticketPeriod')}:  #{item.ticketPeriodId}
+                                                            </Text>
+                                                            <HStack space="sm" reversed={false} >
+                                                                <Text
+                                                                    className="text-typography-900 text-base font-medium"
+                                                                >{t('lottery.rewardDate')}: </Text>
+                                                                <Text>{new Date(item.rewardDate).toLocaleDateString('vi-VN')}</Text>
+                                                            </HStack>
+                                                        </VStack>
+                                                    </Pressable>
+                                                );
+                                            })
+                                        ) : null}
+                                    </VStack>
+
+                                    <Actionsheet
+                                        isOpen={modalVisible}
+                                        onClose={() => setModalVisible(false)}
+                                        className="flex justify-end"
+                                    >
+                                        <ActionsheetBackdrop></ActionsheetBackdrop>
+                                        <ActionsheetContent >
+                                            <ActionsheetDragIndicatorWrapper>
+                                                <ActionsheetDragIndicator />
+                                            </ActionsheetDragIndicatorWrapper>
+                                            <View className="bg-white  p-5 rounded-lg w-full h-[80vh]">
+                                                <ScrollView>
+                                                    <VStack className="my-4 gap-5 px-4">
                                                         {Array.isArray(childrendDatas) && childrendDatas.length > 0 ? (
                                                             childrendDatas.map((item, index) => {
                                                                 return (
@@ -688,86 +681,74 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                                                             })
                                                         ) : null}
                                                     </VStack>
-                                                    </ScrollView>
-                                                        <HStack className="text-lg my-2 p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
-                                                            <HStack className="gap-2">
-                                                                <Text className="text-slate-800 font-semibold">
-                                                                    {t('lottery.quantity(ticket)')}:
-                                                                </Text>
-                                                                <Text className="text-slate-800 text-base font-semibold">
-                                                                    {new Intl.NumberFormat('de-DE').format( totalChildQuantity ?? 0)}
-                                                                </Text>
-                                                            </HStack>
-                                                            <HStack className="gap-2">
-                                                                <Text className="text-slate-800 font-semibold">
-                                                                    {t('lottery.intoMoney')}:
-                                                                </Text>
-                                                                <Text className="text-slate-800 text-base font-semibold">
-                                                                    {new Intl.NumberFormat('de-DE').format( totalChildValue ?? 0)}
-                                                                </Text>
-                                                            </HStack>
-                                                        </HStack>
-                                                        <Button onPress={() => setModalVisible(false)}>
-                                                            <Text className="text-white">Close</Text>
-                                                        </Button>
-                                                    </View>
-                            
-                                                </ActionsheetContent>
-                                            </Actionsheet>
-                                        </ScrollView>
-                                        <Footer>
-                                            <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
-                                                <HStack className="gap-2">
-                                                    <Text className="text-slate-800 font-semibold">
-                                                        {t('lottery.quantity(ticket)')}:
-                                                    </Text>
-                                                    <Text className="text-slate-800 text-base font-semibold">
-                                                        {new Intl.NumberFormat('de-DE').format( totalDetailQuantity ?? 0)}
-                                                    </Text>
+                                                </ScrollView>
+                                                <HStack className="text-lg my-2 p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                                    <HStack className="gap-2">
+                                                        <Text className="text-slate-800 font-semibold">
+                                                            {t('lottery.quantity(ticket)')}:
+                                                        </Text>
+                                                        <Text className="text-slate-800 text-base font-semibold">
+                                                            {new Intl.NumberFormat('de-DE').format(totalChildQuantity ?? 0)}
+                                                        </Text>
+                                                    </HStack>
+                                                    <HStack className="gap-2">
+                                                        <Text className="text-slate-800 font-semibold">
+                                                            {t('lottery.intoMoney')}:
+                                                        </Text>
+                                                        <Text className="text-slate-800 text-base font-semibold">
+                                                            {new Intl.NumberFormat('de-DE').format(totalChildValue ?? 0)}
+                                                        </Text>
+                                                    </HStack>
                                                 </HStack>
-                                                <HStack className="gap-2">
-                                                    <Text className="text-slate-800 font-semibold">
-                                                        {t('lottery.intoMoney')}:
-                                                    </Text>
-                                                    <Text className="text-slate-800 text-base font-semibold">
-                                                        {new Intl.NumberFormat('de-DE').format( totalDetailValue ?? 0)}
-                                                    </Text>
-                                                </HStack>
-                                            </HStack>
-                                        </Footer>
-                                        </View>
-                                        : null
-                                        
-                                )
-                            );
-                        }}
-                    />
-                    <Tab.Screen
-                        name={t('lottery.document')}
-                        children={() => {
-                            return (
-                                isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                                    res?.ticketTransferExpertiseOrderId ?
-                                        <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_TRANSFER_EXPERTISE_ORDER' pageKey={res?.ticketTransferExpertiseOrderId ?? ''} />
-                                        : null
-                                )
-                            );
-                        }}
-                    />
-                    <Tab.Screen
-                        name={t('lottery.diary')}
-                        children={() => {
-                            return (
-                                isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                                    res?.ticketTransferExpertiseOrderId ?
-                                        <CmActivity pageId={"PAGE_COLUMN_CONFIG_TICKET_TRANSFER_EXPERTISE_ORDER"} pageKey={res?.ticketTransferExpertiseOrderId ?? ''} />
-                                        : null
-                                )
+                                                <Button onPress={() => setModalVisible(false)}>
+                                                    <Text className="text-white">Close</Text>
+                                                </Button>
+                                            </View>
 
-                            );
-                        }}
-                    />
-                </Tab.Navigator>
+                                        </ActionsheetContent>
+                                    </Actionsheet>
+                                </ScrollView>
+                                <Footer>
+                                    <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                        <HStack className="gap-2">
+                                            <Text className="text-slate-800 font-semibold">
+                                                {t('lottery.quantity(ticket)')}:
+                                            </Text>
+                                            <Text className="text-slate-800 text-base font-semibold">
+                                                {new Intl.NumberFormat('de-DE').format(totalDetailQuantity ?? 0)}
+                                            </Text>
+                                        </HStack>
+                                        <HStack className="gap-2">
+                                            <Text className="text-slate-800 font-semibold">
+                                                {t('lottery.intoMoney')}:
+                                            </Text>
+                                            <Text className="text-slate-800 text-base font-semibold">
+                                                {new Intl.NumberFormat('de-DE').format(totalDetailValue ?? 0)}
+                                            </Text>
+                                        </HStack>
+                                    </HStack>
+                                </Footer>
+                            </View>
+                            : null
+                    )
+                )
+                }
+                {tabIndex == 2 && (
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                        res?.ticketTransferExpertiseOrderId ?
+                            <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_TRANSFER_EXPERTISE_ORDER' pageKey={res?.ticketTransferExpertiseOrderId ?? ''} />
+                            : null
+                    )
+                )
+                }
+                {tabIndex == 3 && (
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                        res?.ticketTransferExpertiseOrderId ?
+                            <CmActivity pageId={"PAGE_COLUMN_CONFIG_TICKET_TRANSFER_EXPERTISE_ORDER"} pageKey={res?.ticketTransferExpertiseOrderId ?? ''} />
+                            : null
+                    )
+                )
+                }
             </VStack >
 
             < SystemApprovalListPopup

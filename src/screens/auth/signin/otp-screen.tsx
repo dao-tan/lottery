@@ -62,8 +62,6 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
 
     const toast = useToast();
     const handleLoginOtp = async () => {
-        console.log(otp.length);
-
         if (otp.length < 6) {
             setIsInvalid(true)
             return;
@@ -99,14 +97,14 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
         if (!phoneNumber) return;
         try {
             const otpRes = await mutateAsync({ phoneNumber });
-            console.log('OTP' + otpRes.data.data);
-            if (otpRes.data.data) {
+            console.log('OTP' + otpRes);
+            if (otpRes) {
                 toast.show({
                     placement: "top right",
                     render: ({ id }) => {
                         return (
                             <Toast nativeID={id} action="success">
-                                <ToastTitle>{otpRes.data.data}</ToastTitle>
+                                <ToastTitle>{otpRes}</ToastTitle>
                             </Toast>
                         );
                     },

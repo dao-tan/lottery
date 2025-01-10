@@ -80,7 +80,8 @@ export interface PaymentOrderDetailRes {
     incomeExpenditureId: string | null;
     amount?: number | null;
     totalIncomeExpenditureId: string | null;
-    incomeExpenditure?: IncomeExpenditureRes| null;
+    incomeExpenditure?: IncomeExpenditureRes | null;
+    content?: string | null;
 }
 
 export interface PaymentOrderDetailCreateReq {

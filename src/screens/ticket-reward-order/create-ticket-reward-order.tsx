@@ -60,8 +60,12 @@ import { QrCodeIcon, CircleMinus, CirclePlus } from "lucide-react-native";
 import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
+import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-reward";
+import CmScannerQrCode from "../../components/system/scanner/scaner";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
 
 const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
+    const [tabIndex, setTabIndex] = React.useState(0);
     const action = route.params.action;
     const customerCreateSchema = z.object({
         ticketRewardedOrderId: z.string(),//MA BANG KE
@@ -74,6 +78,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         customerTypeId: z.string().min(1, t("lottery.required")),
         receivedById: z.string().min(1, t("lottery.required")),//NGUOI NHAN
     });
+    const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [customer, setCustomer] = useState('');
@@ -112,24 +117,26 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             ticketRewardedOrderDate: new Date().toISOString(),
         },
     });
+    const [ticketId, setTicketId] = useState<string | null>(null);
+    const [url, setUrl] = useState<string | null>(null);
     type LoginSchemaType = z.infer<typeof customerCreateSchema>;
     const [selectedRewards, setSelectedRewards] = useState<TicketRewardedOrderDetailReq[]>([]);
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
-
+    const { useCheckAdvancedRewardByTicketIdQuery } = useTicketReward();
+    const { data: ticketReward, refetch: checkTicketAdvanceReward, isLoading: isCheckTicketAdvanceRewardLoading, isSuccess: isCheckTicketAdvanceRewardSuccess } = useCheckAdvancedRewardByTicketIdQuery(
+        { id: ticketId ?? '' }
+    );
     const { useGetAllCustomerTypeQuery, useTickerRewardOrderUpdateMutation, useTickerRewardOrderCreateMutation, useGetAllTicketRewardOrderQuery, useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
-    // const { refetch } = useGetAllTicketRewardOrderQuery({
-    //     isUsed: true,
-    // });
     const { data: customerTypes, isLoading: isCustomerTypeLoading, isError: isCustomerTypeError, isSuccess: isCustomerTypeSuccess } = useGetAllCustomerTypeQuery();
     const { data: res, isSuccess: isDetailSuccess, refetch: getTicketRewardOrderById } =
         action === Actions.Edit ? useTicketRewardOrderByIdQuery(route.params?.id!) : { data: null, };
-
     const { mutateAsync: updateTicketRewardOrderAsync, isSuccess: isUpdateSuccess, } = useTickerRewardOrderUpdateMutation();
     const { mutateAsync: createTicketRewardOrderAsync, isSuccess: isCreateSuccess, isError: isCreateError, error: createError } = useTickerRewardOrderCreateMutation();
     const { getByTicketTypePriceIdQuery } = usePrizeStructure();
     const [ticketTypePriceId, setTicketTypePrizeId] = useState<string>('');
     const { data: prizeStructureByIdRes, error: prizeStructureByIdIsError, isLoading: prizeStructureIsLoading, isSuccess: typePrizeSuccess, refetch: getPrizeStructure } = getByTicketTypePriceIdQuery(ticketTypePriceId);
     const [values, setValues] = React.useState<string[]>([])
+    const [listOfScannedTickets, setListOfScannedTickets] = React.useState<string[]>([])
     const toast = useToast();
     const [showSelected, setShowSelected] = useState(false);
     const prizeStructureDetails = showSelected
@@ -198,6 +205,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         setIsDialogOpen(false);
         navigation.goBack();
     }
+
     useEffect(() => {
 
         if (isDetailSuccess && res && action == Actions.Edit && !isUpdateSuccess) {
@@ -258,6 +266,144 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             setIsDialogOpen(true);
         }
     }, [isUpdateSuccess]);
+    useEffect(() => {
+        if (isCheckTicketAdvanceRewardSuccess && ticketReward && ticketId) {
+            console.log(ticketReward);
+
+            // Vé không tồn tại trong hệ thống
+            if (!ticketReward.isRealTicket) {
+                toast.show({
+                    placement: "top right",
+                    render: ({ id }) => {
+                        return (
+                            <Toast nativeID={id} action="warning">
+                                <ToastTitle>{t('lottery.ticketNotFoundInSystem')}</ToastTitle>
+                            </Toast>
+                        );
+                    },
+                });
+                setTicketId(null);
+                return;
+            }
+            if (!ticketReward.isOpenPrize) {
+                //    this.message.create('warning', this._translocoService.translate('message.ticketNotApproachToRewardDateYet'));
+                toast.show({
+                    placement: "top right",
+                    render: ({ id }) => {
+                        return (
+                            <Toast nativeID={id} action="warning">
+                                <ToastTitle>{t('lottery.ticketNotApproachToRewardDateYet')}</ToastTitle>
+                            </Toast>
+                        );
+                    },
+                });
+                setTicketId(null);
+                return;
+            }
+
+            // case: Vé đã quá thời hạn lĩnh thưởng. Vui lòng liên hệ công ty để được hỗ trợ.
+            if (ticketReward.isOverdue) {
+                //  this.message.create('warning', this._translocoService.translate('message.overduePrizeTicket'));
+                toast.show({
+                    placement: "top right",
+                    render: ({ id }) => {
+                        return (
+                            <Toast nativeID={id} action="warning">
+                                <ToastTitle>{t('lottery.overduePrizeTicket')}</ToastTitle>
+                            </Toast>
+                        );
+                    },
+                });
+                setTicketId(null);
+                return;
+            }
+
+            // case: Vé đã được trả thưởng. Vui lòng liên hệ công ty để được hỗ trợ.
+            if (ticketReward.isRewarded) {
+                //  this.message.create('warning', this._translocoService.translate('message.ticketHasRewardedAlready'));
+                toast.show({
+                    placement: "top right",
+                    render: ({ id }) => {
+                        return (
+                            <Toast nativeID={id} action="success">
+                                <ToastTitle>{t('lottery.ticketHasRewardedAlready')}</ToastTitle>
+                            </Toast>
+                        );
+                    },
+                });
+                setTicketId(null);
+                return;
+            }
+            if (ticketReward.rewardDetails.length) {
+                ticketReward.rewardDetails.forEach((e) => {
+                    // Check if the reward detail already exists
+                    let index = ticketRewardedOrderReq.ticketRewardedOrderDetails.findIndex(
+                        (b) => b.prizeStructureDetailId === e.prizeStructureDetailId
+                    );
+
+                    if (index !== -1) {
+                        ticketRewardedOrderReq.ticketRewardedOrderDetails[index].ticketQuantity = (ticketRewardedOrderReq.ticketRewardedOrderDetails[index].ticketQuantity ?? 0) + 1;
+                    } else {
+                        ticketRewardedOrderReq.ticketRewardedOrderDetails.push({
+                            prizeStructureDetailId: e.prizeStructureDetailId ?? '',
+                            ticketQuantity: 1,
+                            prizePrice: e.prizePrice ?? 0
+                        });
+                        ticketRewardedOrderReq.ticketRewardedOrderDetails = [...ticketRewardedOrderReq.ticketRewardedOrderDetails]
+                        setSelectedRewards([...ticketRewardedOrderReq.ticketRewardedOrderDetails]);
+                        if (!values.includes(ticketId!)) {
+                            const ids = ticketRewardedOrderReq.ticketRewardedOrderDetails
+                                .map((e) => e.prizeStructureDetailId)
+                                .filter((id) => id !== null) as string[]; // Filters out null and ensures the type is string[]
+                            setValues((prev) => [...new Set([...prev, ...ids])]); // Ensures uniqueness and updates the state
+                        } else {
+                            setValues((prev) => prev.filter((item) => item !== ticketId!)); // Removes ticketId if it exists
+                        }
+
+                    }
+                    calculateTotal();
+                });
+                console.log(url, ticketId);
+
+                setListOfScannedTickets([...listOfScannedTickets, url!]);
+                setTicketId(null);
+
+                //setValues([...ticketRewardedOrderReq.ticketRewardedOrderDetails.map(e)=> e.]);
+
+                console.log(ticketRewardedOrderReq);
+
+                toast.show({
+                    placement: "top right",
+                    render: ({ id }) => {
+                        return (
+                            <Toast nativeID={id} action="success">
+                                <ToastTitle>{t('Thêm giải trúng thành công')}</ToastTitle>
+                            </Toast>
+                        );
+                    },
+                });
+                // this.message.create(
+                //     'success',
+                //     this._translocoService.translate('Thêm giải trúng thành công')
+                // );
+
+            } else {
+                setTicketId(null);
+                // this.message.create('warning', this._translocoService.translate('Giải trúng không có trong cơ cấu giải thưởng')
+                // );
+                toast.show({
+                    placement: "top right",
+                    render: ({ id }) => {
+                        return (
+                            <Toast nativeID={id} action="success">
+                                <ToastTitle>{t('Giải trúng không có trong cơ cấu giải thưởng')}</ToastTitle>
+                            </Toast>
+                        );
+                    },
+                });
+            }
+        }
+    }, [isCheckTicketAdvanceRewardSuccess]);
     const handleActionSheet = async () => {
         try {
             const ticketTypePriceId = ticketRewardedOrderReq.ticketTypePriceId;
@@ -271,7 +417,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                             </Toast>
                         );
                     },
-                }); return;
+                });
+                return;
             }
             setTicketTypePrizeId(ticketTypePriceId);
             setShowActionSheet(true);
@@ -330,325 +477,370 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             setMemberAgency([...selectedAgency.members]);
         }
     }
+    const onScanTicket = (urlScan: string) => {
+        let result = '';
+        const url = urlScan;
+        const pathSegments = new URL(url!).pathname.split('/');
+        if (pathSegments.length > 1) {
+            result = pathSegments[pathSegments.length - 1];
+        } else {
+            result = pathSegments[0];
+        }
+        if (urlScan) {
+            if (result) {
+                if (listOfScannedTickets.includes(urlScan)) {
+                    setTicketId(null);
+                    toast.show({
+                        placement: "top right",
+                        render: ({ id }) => {
+                            return (
+                                <Toast nativeID={id}>
+                                    <ToastTitle>{`Vé đã quét`}</ToastTitle>
+                                </Toast>
+                            );
+                        },
+                    });
+                    // message.create('error', this._translocoService.translate('Vé đã quét')
+                    // );
+                } else {
+                    console.log('result', result);
 
+                    setTicketId(result)
+
+                }
+            }
+        } else {
+            toast.show({
+                placement: "top right",
+                render: ({ id }) => {
+                    return (
+                        <Toast nativeID={id}>
+                            <ToastTitle>{`Chuỗi nhập không hợp lệ`}</ToastTitle>
+                        </Toast>
+                    );
+                },
+            });
+            // this.message.create('warning', 'Chuỗi nhập không hợp lệ');
+        }
+    };
+    if (isScannerOpen) {
+        return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
+            console.log(e);
+            setUrl(e);
+            onScanTicket(e);
+        }} onClose={() => setScannerOpen(false)} />)
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.createTicketRewardOrder')} />
                 </Box>
+                <SegmentedControl
+                    values={[t('lottery.detail'), t('lottery.winningPrize')]}
+                    selectedIndex={tabIndex}
+                    onChange={(event) => {
+                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }}
+                />
+                {tabIndex == 0 && (
+                    <VStack className="h-full w-full bg-background-0">
+                        {isCustomerTypeLoading || isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCustomerTypeError) ? <Heading>Error fetching todos</Heading> : (
+                            <ScrollView showsVerticalScrollIndicator={false}
+                                contentContainerStyle={{
+                                    paddingBottom: 160,
+                                    flexGrow: 1,
+                                }}>
+                                <VStack className="gap-4 p-4 w-full">
+                                    <CmFormInput
+                                        className="w-full"
+                                        name="ticketRewardedOrderId"
+                                        control={control}
+                                        placeholder="lottery.autoGenerateCode"
+                                        label="lottery.ticketRewardOrderCode"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={isLoading || action == Actions.Edit}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                            ticketRewardedOrderReq.ticketRewardedOrderId = value
+                                        }}
+                                    />
+                                    <Pressable onPress={showCalendar}>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketRewardedOrderDate"
+                                            control={control}
+                                            label="lottery.ticketRewardOrderDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar()}
+                                            type="datepicker" />
+                                    </Pressable>
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="customerTypeId"
+                                        control={control}
+                                        label="lottery.customerType"
+                                        type="select"
+                                        isRequired={true}
+                                        isReadOnly={isLoading}
+                                        onInputChange={function (value: string): void {
+                                            ticketRewardedOrderReq.customerTypeId = value;
+                                            setCustomerType(value);
+                                            if (value == 'CUSTOMER') {
+                                                setValue('businessAgencyId', '');
+                                                setValue('businessAgencyMemberId', '');
+                                                ticketRewardedOrderReq.businessAgencyId = null;
+                                                ticketRewardedOrderReq.businessAgencyId = null;
 
-                <Tab.Navigator
-                    screenOptions={{
-                        tabBarActiveTintColor: '#2563eb',
-                        tabBarInactiveTintColor: 'gray',
-                        tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
-                        tabBarLabelStyle: { fontSize: 14 },
-                        tabBarStyle: { backgroundColor: '#f8f8f8' },
-                    }}>
-                    <Tab.Screen
-                        name={t('lottery.detail')}
-                        children={() => (
-                            <VStack className="h-full w-full bg-background-0">
-                                {isCustomerTypeLoading || isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCustomerTypeError) ? <Heading>Error fetching todos</Heading> : (
-                                    <ScrollView showsVerticalScrollIndicator={false}
-                                        contentContainerStyle={{
-                                            paddingBottom: 160,
-                                            flexGrow: 1,
-                                        }}>
-                                        <VStack className="gap-4 p-4 w-full">
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="ticketRewardedOrderId"
-                                                control={control}
-                                                placeholder="lottery.autoGenerateCode"
-                                                label="lottery.ticketRewardOrderCode"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={isLoading || action == Actions.Edit}
-                                                validationSchema={customerCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                    ticketRewardedOrderReq.ticketRewardedOrderId = value
-                                                }}
-                                            />
-                                            <Pressable onPress={showCalendar}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="ticketRewardedOrderDate"
-                                                    control={control}
-                                                    label="lottery.ticketRewardOrderDate"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
-                                                    validationSchema={customerCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendar()}
-                                                    type="datepicker" />
-                                            </Pressable>
+                                            }
+
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={customerTypes?.map((e) => ({
+                                            label: e.name ?? "",
+                                            value: e.id ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+                                    {customerType === "AGENCY" && (
+                                        <>
                                             <CmFormInput
                                                 className="w-full ios:pb-20 android:pb-10"
-                                                name="customerTypeId"
+                                                name="businessAgencyId"
                                                 control={control}
-                                                label="lottery.customerType"
+                                                label={t("lottery.customer")}
                                                 type="select"
-                                                isRequired={true}
                                                 isReadOnly={isLoading}
-                                                onInputChange={function (value: string): void {
-                                                    ticketRewardedOrderReq.customerTypeId = value;
-                                                    setCustomerType(value);
-                                                    if (value == 'CUSTOMER') {
-                                                        setValue('businessAgencyId', '');
-                                                        setValue('businessAgencyMemberId', '');
-                                                        ticketRewardedOrderReq.businessAgencyId = null;
-                                                        ticketRewardedOrderReq.businessAgencyId = null;
-
-                                                    }
-
+                                                isRequired={true}
+                                                onInputChange={(value: string) => {
+                                                    setCustomer(value);
+                                                    ticketRewardedOrderReq.businessAgencyId = value;
+                                                    onChooseAgency();
                                                 }}
                                                 validationSchema={customerCreateSchema}
-                                                options={customerTypes?.map((e) => ({
+                                                options={agencies?.map((e) => ({
                                                     label: e.name ?? "",
-                                                    value: e.id ?? "",
+                                                    value: e.businessAgencyId ?? "",
                                                 }))}
                                                 errors={errors}
                                             />
-                                            {customerType === "AGENCY" && (
-                                                <>
-                                                    <CmFormInput
-                                                        className="w-full ios:pb-20 android:pb-10"
-                                                        name="businessAgencyId"
-                                                        control={control}
-                                                        label={t("lottery.customer")}
-                                                        type="select"
-                                                        isReadOnly={isLoading}
-                                                        isRequired={true}
-                                                        onInputChange={(value: string) => {
-                                                            setCustomer(value);
-                                                            ticketRewardedOrderReq.businessAgencyId = value;
-                                                            onChooseAgency();
-                                                        }}
-                                                        validationSchema={customerCreateSchema}
-                                                        options={agencies?.map((e) => ({
-                                                            label: e.name ?? "",
-                                                            value: e.businessAgencyId ?? "",
-                                                        }))}
-                                                        errors={errors}
-                                                    />
-                                                    {/* Business Agency Member Select */}
-                                                    <CmFormInput
-                                                        className="w-full ios:pb-20 android:pb-10"
-                                                        name="businessAgencyMemberId"
-                                                        control={control}
-                                                        label={t("lottery.shipper")}
-                                                        isReadOnly={isLoading}
-                                                        isRequired={true}
-                                                        onInputChange={(value: string) => {
-                                                            ticketRewardedOrderReq.businessAgencyMemberName = value;
-                                                        }}
-                                                        validationSchema={customerCreateSchema}
-
-                                                        errors={errors}
-                                                    />
-                                                </>
-                                            )}
-
-                                            {customerType === "CUSTOMER" && (
-                                                <>
-                                                    <FormControl isReadOnly={isLoading} size="lg">
-                                                        <FormControlLabel>
-                                                            <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
-                                                            <FormControlLabelText className="text-red-600">*</FormControlLabelText>
-                                                        </FormControlLabel>
-                                                        <Input variant="outline" size="lg" >
-                                                            <InputField className='text-black text-xl'
-                                                                defaultValue={ticketRewardedOrderReq.customerName ?? ''}
-                                                                onChangeText={(value) => {
-                                                                    ticketRewardedOrderReq.customerName = value;
-                                                                }}
-                                                            />
-                                                        </Input>
-                                                    </FormControl>
-                                                    <FormControl isReadOnly={isLoading} size="lg">
-                                                        <FormControlLabel>
-                                                            <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
-                                                            <FormControlLabelText className="text-red-600">*</FormControlLabelText>
-                                                        </FormControlLabel>
-                                                        <Input variant="outline" size="lg" >
-                                                            <InputField className='text-black text-xl'
-                                                                defaultValue={ticketRewardedOrderReq.citizenIdNumber ?? ''}
-                                                                onChangeText={(value) => {
-                                                                    ticketRewardedOrderReq.citizenIdNumber = value;
-                                                                }}
-                                                            />
-                                                        </Input>
-                                                    </FormControl>
-                                                    <FormControl isReadOnly={isLoading} size="lg">
-                                                        <FormControlLabel>
-                                                            <FormControlLabelText>{t('lottery.address')}</FormControlLabelText>
-                                                            <FormControlLabelText className="text-red-600">*</FormControlLabelText>
-                                                        </FormControlLabel>
-                                                        <Input variant="outline" size="lg" >
-                                                            <InputField className='text-black text-xl'
-                                                                defaultValue={ticketRewardedOrderReq.customerAddress ?? ''}
-                                                                onChangeText={(value) => {
-                                                                    ticketRewardedOrderReq.customerAddress = value;
-                                                                }}
-                                                            />
-                                                        </Input>
-                                                    </FormControl>
-
-                                                </>
-                                            )}
+                                            {/* Business Agency Member Select */}
                                             <CmFormInput
                                                 className="w-full ios:pb-20 android:pb-10"
-                                                name="receivedById"
+                                                name="businessAgencyMemberId"
                                                 control={control}
+                                                label={t("lottery.shipper")}
                                                 isReadOnly={isLoading}
-                                                label="lottery.receiveBy"
-                                                type="select"
                                                 isRequired={true}
-                                                onInputChange={function (value: string): void {
-                                                    ticketRewardedOrderReq.receivedById = value;
-                                                    initializeReceivedDepartment()
+                                                onInputChange={(value: string) => {
+                                                    ticketRewardedOrderReq.businessAgencyMemberName = value;
                                                 }}
                                                 validationSchema={customerCreateSchema}
-                                                options={users?.map((e) => ({
-                                                    label: e.fullName ?? "",
-                                                    value: e.id ?? "",
-                                                }))}
+
                                                 errors={errors}
                                             />
-                                            <FormControl isReadOnly={isLoading} size="lg" >
+                                        </>
+                                    )}
+
+                                    {customerType === "CUSTOMER" && (
+                                        <>
+                                            <FormControl isReadOnly={isLoading} size="lg">
                                                 <FormControlLabel>
-                                                    <FormControlLabelText>{t('lottery.receivedByUnit')}</FormControlLabelText>
+                                                    <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
+                                                    <FormControlLabelText className="text-red-600">*</FormControlLabelText>
                                                 </FormControlLabel>
-                                                <Input variant="outline" size="md" isReadOnly={true} >
-                                                    <InputField className='text-typography-900 text-xl'
-                                                        value={receivedDepartmentName}
+                                                <Input variant="outline" size="lg" >
+                                                    <InputField className='text-black text-xl'
+                                                        defaultValue={ticketRewardedOrderReq.customerName ?? ''}
+                                                        onChangeText={(value) => {
+                                                            ticketRewardedOrderReq.customerName = value;
+                                                        }}
+                                                    />
+                                                </Input>
+                                            </FormControl>
+                                            <FormControl isReadOnly={isLoading} size="lg">
+                                                <FormControlLabel>
+                                                    <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
+                                                    <FormControlLabelText className="text-red-600">*</FormControlLabelText>
+                                                </FormControlLabel>
+                                                <Input variant="outline" size="lg" >
+                                                    <InputField className='text-black text-xl'
+                                                        defaultValue={ticketRewardedOrderReq.citizenIdNumber ?? ''}
+                                                        onChangeText={(value) => {
+                                                            ticketRewardedOrderReq.citizenIdNumber = value;
+                                                        }}
+                                                    />
+                                                </Input>
+                                            </FormControl>
+                                            <FormControl isReadOnly={isLoading} size="lg">
+                                                <FormControlLabel>
+                                                    <FormControlLabelText>{t('lottery.address')}</FormControlLabelText>
+                                                    <FormControlLabelText className="text-red-600">*</FormControlLabelText>
+                                                </FormControlLabel>
+                                                <Input variant="outline" size="lg" >
+                                                    <InputField className='text-black text-xl'
+                                                        defaultValue={ticketRewardedOrderReq.customerAddress ?? ''}
+                                                        onChangeText={(value) => {
+                                                            ticketRewardedOrderReq.customerAddress = value;
+                                                        }}
                                                     />
                                                 </Input>
                                             </FormControl>
 
-                                            <CmFormInput
-                                                isReadOnly={isLoading}
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="ticketTypePriceId"
-                                                control={control}
-                                                label="lottery.faceValue"
-                                                type="select"
-                                                isRequired={true}
-                                                onInputChange={function (value: string): void {
-                                                    ticketRewardedOrderReq.ticketTypePriceId = value;
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={ticketTypes?.map((e) => ({
-                                                    label: e.name.toString(),
-                                                    value: e.ticketTypePriceId ?? "",
-                                                }))}
-                                                errors={errors}
+                                        </>
+                                    )}
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="receivedById"
+                                        control={control}
+                                        isReadOnly={isLoading}
+                                        label="lottery.receiveBy"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            ticketRewardedOrderReq.receivedById = value;
+                                            initializeReceivedDepartment()
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={users?.map((e) => ({
+                                            label: e.fullName ?? "",
+                                            value: e.id ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+                                    <FormControl isReadOnly={isLoading} size="lg" >
+                                        <FormControlLabel>
+                                            <FormControlLabelText>{t('lottery.receivedByUnit')}</FormControlLabelText>
+                                        </FormControlLabel>
+                                        <Input variant="outline" size="md" isReadOnly={true} >
+                                            <InputField className='text-typography-900 text-xl'
+                                                value={receivedDepartmentName}
                                             />
-                                            <Text className="text-lg text-black font-medium">
-                                                {t('lottery.note')}
-                                            </Text>
-                                            <Textarea size="lg" isReadOnly={isLoading}>
-                                                <TextareaInput className='text-black text-xl' defaultValue={ticketRewardedOrderReq.description ?? ''}
-                                                    onChangeText={(value) => {
-                                                        ticketRewardedOrderReq.description = value;
+                                        </Input>
+                                    </FormControl>
 
-                                                    }}
-                                                />
-                                            </Textarea>
-                                        </VStack>
+                                    <CmFormInput
+                                        isReadOnly={isLoading}
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="ticketTypePriceId"
+                                        control={control}
+                                        label="lottery.faceValue"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            ticketRewardedOrderReq.ticketTypePriceId = value;
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={ticketTypes?.map((e) => ({
+                                            label: e.name.toString(),
+                                            value: e.ticketTypePriceId ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+                                    <Text className="text-lg text-black font-medium">
+                                        {t('lottery.note')}
+                                    </Text>
+                                    <Textarea size="lg" isReadOnly={isLoading}>
+                                        <TextareaInput className='text-black text-xl' defaultValue={ticketRewardedOrderReq.description ?? ''}
+                                            onChangeText={(value) => {
+                                                ticketRewardedOrderReq.description = value;
 
-                                    </ScrollView>
-                                )}
+                                            }}
+                                        />
+                                    </Textarea>
+                                </VStack>
 
-                            </VStack>
-
+                            </ScrollView>
                         )}
-                    />
-                    <Tab.Screen
-                        name={t('lottery.winningPrize')}
-                        children={() => (
-                            prizeStructureIsLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                                <ScrollView >
-                                    <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
-                                        <HStack className="flex justify-between items-center">
-                                            <Text
-                                                className="text-typography-900 font-bold flex-shrink"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {t('lottery.winningPrize')}
-                                            </Text>
-                                            <HStack className="gap-2">
-                                                <Button
-                                                    size="md"
-                                                    variant="solid"
-                                                    onPress={handleActionSheet}
-                                                >
-                                                    <ButtonText>{t('lottery.choosePrize')}</ButtonText>
-                                                </Button>
-                                                {/* <Icon as={QrCodeIcon} className="text-typography-500 w-10 h-10" /> */}
-                                            </HStack>
+
+                    </VStack>
+
+                )}
+
+                {tabIndex == 1 && (
+                    prizeStructureIsLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                        <ScrollView >
+                            <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                <HStack className="flex justify-between items-center">
+                                    <Text
+                                        className="text-typography-900 font-bold flex-shrink"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.winningPrize')}
+                                    </Text>
+                                    <HStack className="gap-2">
+                                        <Button
+                                            size="md"
+                                            variant="solid"
+                                            onPress={handleActionSheet}
+                                        >
+                                            <ButtonText>{t('lottery.choosePrize')}</ButtonText>
+                                        </Button>
+                                        <Pressable onPress={() => setScannerOpen(true)}>
+                                            <Icon as={QrCodeIcon} className="text-typography-500 w-10 h-10" />
+                                        </Pressable>
+                                    </HStack>
 
 
-                                        </HStack>
-                                        <Divider />
-                                        {
-                                            selectedRewards.map((e, index) => (
-                                                <VStack key={index} className="gap-5">
-                                                    <HStack className="justify-between gap-4">
-                                                        <HStack className="items-center gap-3">
-                                                            <Pressable onPress={() => {
-                                                                setValues((prev) =>
-                                                                    prev.filter((item) => item !== e.prizeStructureDetailId)
-                                                                );
-                                                                setSelectedRewards((prevState) =>
-                                                                    prevState.filter(
-                                                                        (item) => item.prizeStructureDetailId !== e.prizeStructureDetailId
-                                                                    )
-                                                                );
+                                </HStack>
+                                <Divider />
+                                {
+                                    selectedRewards.map((e, index) => (
+                                        <VStack key={index} className="gap-5">
+                                            <HStack className="justify-between gap-4">
+                                                <HStack className="items-center gap-3">
+                                                    <Pressable onPress={() => {
+                                                        setValues((prev) =>
+                                                            prev.filter((item) => item !== e.prizeStructureDetailId)
+                                                        );
+                                                        setSelectedRewards((prevState) =>
+                                                            prevState.filter(
+                                                                (item) => item.prizeStructureDetailId !== e.prizeStructureDetailId
+                                                            )
+                                                        );
 
-                                                            }}>
-                                                                <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
+                                                    }}>
+                                                        <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
 
-                                                            </Pressable>
-                                                            <VStack className="gap-2">
-                                                                <Text className="text-md font-medium text-typography-900">
-                                                                    {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
-                                                                </Text>
-                                                                <Text className="text-sm">
-                                                                    {e.ticketQuantity} {t("lottery.ticket")} X {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
-                                                                </Text>
-                                                            </VStack>
-                                                        </HStack>
-
+                                                    </Pressable>
+                                                    <VStack className="gap-2">
                                                         <Text className="text-md font-medium text-typography-900">
-                                                            {new Intl.NumberFormat('de-DE').format((e.ticketQuantity ?? 0) * e.prizePrice)}
-
+                                                            {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
                                                         </Text>
-                                                    </HStack>
-                                                    {index !== selectedRewards.length - 1 && <Divider />}
-                                                </VStack>
-                                            ))
-                                        }
-                                    </VStack>
-                                </ScrollView>
-                        )}
-                    />
-                </Tab.Navigator>
-                <Button
-                    className="m-3  bg-blue-600"
-                    size="md"
-                    variant="solid"
-                    onPress={handleSubmit(onSubmit)}
-                    disabled={isLoading}
-                >
-                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                </Button>
+                                                        <Text className="text-sm">
+                                                            {e.ticketQuantity} {t("lottery.ticket")} X {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
+                                                        </Text>
+                                                    </VStack>
+                                                </HStack>
 
+                                                <Text className="text-md font-medium text-typography-900">
+                                                    {new Intl.NumberFormat('de-DE').format((e.ticketQuantity ?? 0) * e.prizePrice)}
+
+                                                </Text>
+                                            </HStack>
+                                            {index !== selectedRewards.length - 1 && <Divider />}
+                                        </VStack>
+                                    ))
+                                }
+                            </VStack>
+                        </ScrollView>
+                )}
             </VStack>
+            <Button
+                className="m-3  bg-blue-600"
+                size="md"
+                variant="solid"
+                onPress={handleSubmit(onSubmit)}
+                disabled={isLoading}
+            >
+                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+            </Button>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>

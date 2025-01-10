@@ -47,7 +47,7 @@ import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-ord
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderDetailCreateReq, TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderDetailUpdateReq, TicketTransferExpertiseOrderUpdateReq } from "@/src/hooks/domain/ticket-transfer-expertise-order/type";
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
-import  moment from 'moment'
+import moment from 'moment'
 import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
 import { useUser } from "@/src/hooks";
 import Refresh from '../../components/ui/error/error';
@@ -55,10 +55,11 @@ import { TicketRewardedWorkOrderDetailTicketRes } from '../../hooks/domain/ticke
 import { cloneDeep } from "lodash";
 import { RefreshControl } from "react-native-gesture-handler";
 import { Footer } from "@expo/html-elements";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
-    quantity: number| null;
+    quantity: number | null;
 }
 
 const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
@@ -101,52 +102,48 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
 
-    const { useTicketTypeByIdQuery } = useTicketType(); 
+    const { useTicketTypeByIdQuery } = useTicketType();
     const { data: ticketTypes } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
 
     const { useGetAllUserQuery } = useUser();
-    const { data: users } = useGetAllUserQuery({activeFlag: 'Y'});
-    const { useCreateTicketTransferExpertiseMutation, 
-        useGetDetailsFromTicketRewardedWorkOrderDetailTickets,useUpdateTicketTransferExpertiseMutation, useTicketTransferExpertiseByIdQuery } = useTicketTransferExpertise();
-        // const [params, setParams] = useState<{ticketTypePriceId?: string| null, startDate?: string| null, endDate?:string| null}>({
-        //     ticketTypePriceId: null,
-        //         startDate: moment().weekday(1).startOf('day').toISOString(),
-        //         endDate: moment().weekday(7).endOf('day').toISOString(),
-        //     });
-    const { data: details , isSuccess:isGetDetailSucess, isLoading:isGetDetailLoading, refetch: getDetail} = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ticketTypePriceId: createReq.ticketTypePriceId, startDate: createReq.stubsComparedDateStartDate, endDate: createReq.stubsComparedDateEndDate});
+    const { data: users } = useGetAllUserQuery({ activeFlag: 'Y' });
+    const { useCreateTicketTransferExpertiseMutation,
+        useGetDetailsFromTicketRewardedWorkOrderDetailTickets, useUpdateTicketTransferExpertiseMutation, useTicketTransferExpertiseByIdQuery } = useTicketTransferExpertise();
+    const [tabIndex, setTabIndex] = React.useState(0);
+    const { data: details, isSuccess: isGetDetailSucess, isLoading: isGetDetailLoading, refetch: getDetail } = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ ticketTypePriceId: createReq.ticketTypePriceId, startDate: createReq.stubsComparedDateStartDate, endDate: createReq.stubsComparedDateEndDate });
     const mapDataToTable = (data: TicketTransferExpertiseOrderDetailRes[]) => {
-            const groupedDataMap = data.reduce((acc, item) => {
-                if (!acc[item.ticketPeriodId]) {
-                    acc[item.ticketPeriodId] = {
-                        ticketPeriodId: item.ticketPeriodId,
-                        rewardDate: item.rewardDate,
-                        details: []
-                    };
-                }
-                acc[item.ticketPeriodId].details.push({
-                    prizeStructureDetailId: item.prizeStructureDetailId,
-                    prizePrice: item.prizePrice,
-                    quantity: item.quantity
-                });
-                return acc;
-            }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] } });
-            setGroupedData(Object.values(groupedDataMap));
-        };
+        const groupedDataMap = data.reduce((acc, item) => {
+            if (!acc[item.ticketPeriodId]) {
+                acc[item.ticketPeriodId] = {
+                    ticketPeriodId: item.ticketPeriodId,
+                    rewardDate: item.rewardDate,
+                    details: []
+                };
+            }
+            acc[item.ticketPeriodId].details.push({
+                prizeStructureDetailId: item.prizeStructureDetailId,
+                prizePrice: item.prizePrice,
+                quantity: item.quantity
+            });
+            return acc;
+        }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] } });
+        setGroupedData(Object.values(groupedDataMap));
+    };
     const calculateDetail = (data: TicketTransferExpertiseOrderDetailRes[]) => {
-            const totalQuantity = data.reduce((acc, item) => {
-                return acc + (item.quantity ?? 0);
-            }, 0);
-            const totalValue = data.reduce((acc, item) => {
-                return acc + (item.prizePrice * (item.quantity ?? 0));
-            }, 0);
-            settotalDetailQuantity(totalQuantity);
-            settotalDetailValue(totalValue);
-        }
+        const totalQuantity = data.reduce((acc, item) => {
+            return acc + (item.quantity ?? 0);
+        }, 0);
+        const totalValue = data.reduce((acc, item) => {
+            return acc + (item.prizePrice * (item.quantity ?? 0));
+        }, 0);
+        settotalDetailQuantity(totalQuantity);
+        settotalDetailValue(totalValue);
+    }
     const toast = useToast();
-        
-    const getComparedTicketData =  async ()=>{
+
+    const getComparedTicketData = async () => {
         try {
-            if (isNullOrWhiteSpace(createReq.stubsComparedDateEndDate) 
+            if (isNullOrWhiteSpace(createReq.stubsComparedDateEndDate)
                 || isNullOrWhiteSpace(createReq.stubsComparedDateStartDate)
                 || isNullOrWhiteSpace(createReq.ticketTypePriceId)) {
                 toast.show({
@@ -163,20 +160,20 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
             setIsLoadingTicketCompare(true);
             await getDetail();
             setIsLoadingTicketCompare(false);
-            if(details){
+            if (details) {
                 let dataToMap = details as TicketTransferExpertiseOrderDetailRes[];
                 mapDataToTable(dataToMap);
                 calculateDetail(dataToMap);
             }
-        }catch (error) {
+        } catch (error) {
             setIsLoadingTicketCompare(false);
             console.error("Error in handleActionSheet:", error);
         }
-      
+
     }
     const [refreshing, setRefreshing] = React.useState(false);
-    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);    
-        
+    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);
+
     const { mutateAsync: create } = useCreateTicketTransferExpertiseMutation();
     const { mutateAsync: update } = useUpdateTicketTransferExpertiseMutation();
     const { data: res, isSuccess: isDetailSuccess, refetch: getById } =
@@ -202,35 +199,33 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
             ticketTypeName: 'Vé số truyền thống'
         },
     });
-    const isNullOrWhiteSpace = (str: string| null) => {
+    const isNullOrWhiteSpace = (str: string | null) => {
         return !str || /^\s*$/.test(str);
     }
 
     type ticketTransferExpertiseSchemaType = z.infer<typeof ticketTransferExpertiseCreateSchema>;
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
     const onSubmit = async () => {
-        if(isNullOrWhiteSpace(createReq.stubsComparedDateEndDate) 
+        if (isNullOrWhiteSpace(createReq.stubsComparedDateEndDate)
             || isNullOrWhiteSpace(createReq.stubsComparedDateStartDate)
             || isNullOrWhiteSpace(createReq.ticketTypePriceId)
             || isNullOrWhiteSpace(createReq.ticketTransferExpertiseOrderDate)
-            || isNullOrWhiteSpace(createReq.deliveryById) )
-        {
+            || isNullOrWhiteSpace(createReq.deliveryById)) {
             alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
         if (action == Actions.New) {
             try {
                 const ticketTransferExpertiseOrderCreateReq: TicketTransferExpertiseOrderCreateReq = cloneDeep(createReq) as TicketTransferExpertiseOrderCreateReq;
-                if(details)
-                {
-                    const ticketTransferExpertiseOrderDetails :TicketTransferExpertiseOrderDetailCreateReq[]  = details.map(e => ({
+                if (details) {
+                    const ticketTransferExpertiseOrderDetails: TicketTransferExpertiseOrderDetailCreateReq[] = details.map(e => ({
                         ticketPeriodId: e.ticketPeriodId!,
                         rewardDate: e.rewardDate,
-                        prizeStructureDetailId : e.prizeStructureDetailId!,
-                        quantity : e.quantity,
-                        prizePrice : e.prizePrice,
-                        remark : null,
-                        ticketTransferExpertiseOrderId : null
+                        prizeStructureDetailId: e.prizeStructureDetailId!,
+                        quantity: e.quantity,
+                        prizePrice: e.prizePrice,
+                        remark: null,
+                        ticketTransferExpertiseOrderId: null
                     }));
                     ticketTransferExpertiseOrderCreateReq.ticketTransferExpertiseOrderDetails = ticketTransferExpertiseOrderDetails;
                 }
@@ -246,28 +241,27 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 }
                 setIsLoading(false);
             }
-        }else if(action == Actions.Edit){
-            try{
+        } else if (action == Actions.Edit) {
+            try {
                 const ticketTransferExpertiseOrderUpdateReq: TicketTransferExpertiseOrderUpdateReq = cloneDeep(createReq) as TicketTransferExpertiseOrderUpdateReq
-                if(details)
-                {
-                    const ticketTransferExpertiseOrderDetails :TicketTransferExpertiseOrderDetailUpdateReq[]  = details.map(e => ({
+                if (details) {
+                    const ticketTransferExpertiseOrderDetails: TicketTransferExpertiseOrderDetailUpdateReq[] = details.map(e => ({
                         ticketTransferExpertiseOrderDetailId: null,
                         ticketPeriodId: e.ticketPeriodId!,
                         rewardDate: e.rewardDate,
-                        prizeStructureDetailId : e.prizeStructureDetailId!,
-                        quantity : e.quantity,
-                        prizePrice : e.prizePrice,
-                        remark : null,
-                        ticketTransferExpertiseOrderId : null
+                        prizeStructureDetailId: e.prizeStructureDetailId!,
+                        quantity: e.quantity,
+                        prizePrice: e.prizePrice,
+                        remark: null,
+                        ticketTransferExpertiseOrderId: null
                     }));
                     ticketTransferExpertiseOrderUpdateReq.ticketTransferExpertiseOrderDetails = ticketTransferExpertiseOrderDetails;
                 }
                 setIsLoading(true);
-                await update({id:ticketTransferExpertiseOrderUpdateReq.ticketTransferExpertiseOrderId!,req: ticketTransferExpertiseOrderUpdateReq});
+                await update({ id: ticketTransferExpertiseOrderUpdateReq.ticketTransferExpertiseOrderId!, req: ticketTransferExpertiseOrderUpdateReq });
                 setIsLoading(false);
                 setIsDialogOpen(true);
-            }catch (error){
+            } catch (error) {
                 if (error == "message.paymentProposalTicketUnusualExisted") {
                     console.log(error);
                     setIsDialogOpenError(true);
@@ -275,7 +269,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 setIsLoading(false);
             }
         }
-      
+
 
     };
     const handleClose = () => {
@@ -312,14 +306,14 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 ticketTransferExpertiseOrderDate: res.ticketTransferExpertiseOrderDate,
                 stubsComparedDateStartDate: res.stubsComparedDateStartDate!,
                 stubsComparedDateEndDate: res.stubsComparedDateEndDate!,
-                ticketTypeName: res.ticketTypeName?? '',
-                ticketTypePriceName: res.ticketTypePriceName?? '',
-                paymentProposalTicketUnusualId: res.paymentProposalTicketUnusualId?? '',
-                deliveryByName: res.deliveryByName?? '',
-                deliveryUnit: res.deliveryByDepartmentName?? '',
-                receivedByName: res.receivedByName?? '',
-                receivedUnit: res.receivedByDepartmentName?? '',
-                remark: res.remark?? '',
+                ticketTypeName: res.ticketTypeName ?? '',
+                ticketTypePriceName: res.ticketTypePriceName ?? '',
+                paymentProposalTicketUnusualId: res.paymentProposalTicketUnusualId ?? '',
+                deliveryByName: res.deliveryByName ?? '',
+                deliveryUnit: res.deliveryByDepartmentName ?? '',
+                receivedByName: res.receivedByName ?? '',
+                receivedUnit: res.receivedByDepartmentName ?? '',
+                remark: res.remark ?? '',
             });
             createReq.ticketTransferExpertiseOrderId = res.ticketTransferExpertiseOrderId
             createReq.ticketTransferExpertiseOrderDate = res.ticketTransferExpertiseOrderDate
@@ -356,14 +350,14 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     };
 
     const onRefresh = React.useCallback(() => {
-            setRefreshing(true);
-            setTimeout(async () => {
-                setRefreshing(false);
-                if (getById) {
-                    await getById();
-                }
-            }, 2000);
-        }, []);
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            if (getById) {
+                await getById();
+            }
+        }, 2000);
+    }, []);
     const onChooseAgency = () => {
         // if (!agencies || !createReq.businessAgencyId) return;
         // const selectedAgency = agencies!.find(agency => agency.businessAgencyId === createReq.businessAgencyId);
@@ -402,19 +396,15 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
             <Box className="md:hidden">
                 <MobileHeader title={t('lottery.ticketTransferExpertiseOrder')} />
             </Box>
-        <Tab.Navigator
-            screenOptions={{
-                tabBarActiveTintColor: '#2563eb',
-                tabBarInactiveTintColor: 'gray',
-                tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
-                tabBarLabelStyle: { fontSize: 14 },
-                tabBarStyle: { backgroundColor: '#f8f8f8' },
-            }}
-        >
-            <Tab.Screen
-                name={t('lottery.general')}
-                children={() => (
-                    <View className="h-full w-full bg-background-0">
+            <SegmentedControl
+                values={[t('lottery.general'), t('lottery.handoverInformation')]}
+                selectedIndex={tabIndex}
+                onChange={(event) => {
+                    setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                }}
+            />
+            {tabIndex == 0 && (
+                <View className="h-full w-full bg-background-0">
                     <VStack className="flex-1">
                         <VStack className="h-full w-full bg-background-0">
                             {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Error fetching todos</Heading> : (
@@ -480,7 +470,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                                 handleInPutPress={() => showCalendarEndDate()}
                                                 type="datepicker" />
                                         </Pressable>
-                                        
+
                                         <CmFormInput
                                             className="w-full ios:pb-20 android:pb-10"
                                             name="ticketTypeName"
@@ -501,7 +491,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                             errors={errors}
                                             validationSchema={ticketTransferExpertiseCreateSchema}
                                             type="select"
-                                            isRequired= {true}
+                                            isRequired={true}
                                             options={ticketTypes?.map((e) => ({
                                                 label: e.name ?? '',
                                                 value: e.ticketTypePriceId ?? "",
@@ -522,9 +512,9 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                             isReadOnly={true}
                                             validationSchema={ticketTransferExpertiseCreateSchema}
                                             type="select"
-                                            // onInputChange={function (value: string): void {
-                                            //     createReq.zoneId = value;
-                                            // }}
+                                        // onInputChange={function (value: string): void {
+                                        //     createReq.zoneId = value;
+                                        // }}
                                         />
                                         <CmFormInput
                                             className="w-full"
@@ -598,57 +588,11 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                             )}
                         </VStack>
                     </VStack>
-                    <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
-                        setCalendarVisible(false)
-                    }} onDateSelect={function (date: string): void {
-                        setValue('ticketTransferExpertiseOrderDate', date)
-                        createReq.ticketTransferExpertiseOrderDate = date;
-                        setCalendarVisible(false)
-                        // setParams((prev) => ({ ...prev, startDate: date }));    
-                    }} />
-                    <CalendarPicker visible={isCalendarStartDateVisible} onClose={function (): void {
-                        setCalendarStartDateVisible(false)
-                    }} onDateSelect={function (date: string): void {
-                        setValue('stubsComparedDateStartDate', date)
-                        createReq.stubsComparedDateStartDate = date;
-                        createReq.ticketTransferExpertiseOrderDetails = [];
-                        mapDataToTable([])
-                        setCalendarStartDateVisible(false)
-                        // setParams((prev) => ({ ...prev, startDate: date }));    
-                    }} />
-                    <CalendarPicker visible={isCalendarEndDateVisible} onClose={function (): void {
-                        setCalendarEndDateVisible(false)
-                    }} onDateSelect={function (date: string): void {
-                        setValue('stubsComparedDateEndDate', date)
-                        createReq.stubsComparedDateEndDate = date;
-                        createReq.ticketTransferExpertiseOrderDetails = [];
-                        mapDataToTable([])
-                        setCalendarEndDateVisible(false)
-                        // setParams((prev) => ({ ...prev, startDate: date }));    
-                    }} />
-                    <CustomAlertDialog
-                        isOpen={isDialogOpen}
-                        onClose={handleCloseDialog}
-                        title={t('lottery.savedSuccessfully')}
-                        description={t('lottery.dataSuccessfully')}
-                        cancelText={t('lottery.close')}
-                        onCancel={() => handleClose}
-                    />
-                    <CustomAlertDialog
-                        isOpen={isDialogOpenError}
-                        onClose={handleClose}
-                        title={t('lottery.idExit')}
-                        description={t('lottery.ticketRewardedOrderIdAlreadyInSystem')}
-                        cancelText={t('lottery.close')}
-                        onCancel={() => handleClose}
-                    />
+
                 </View>
-                )}
-            />
-            <Tab.Screen
-                name={t('lottery.handoverInformation')}
-                children={() => (
-                    isLoading ? <ActivityIndicator className="items-center" size="small" /> :
+            )}
+            {tabIndex == 1 && (
+                isLoading ? <ActivityIndicator className="items-center" size="small" /> :
                     <View className="h-[71vh] w-full bg-background-0">
                         <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
                             <HStack className="flex justify-between items-center">
@@ -672,11 +616,11 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                             <Divider />
                             {
                                 <View className="h-full pt-3">
-                                    <ScrollView className="h-full" 
-                                    refreshControl={
-                                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                    }>
-                                        <VStack className="my-4 gap-5 px-4">    
+                                    <ScrollView className="h-full"
+                                        refreshControl={
+                                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                        }>
+                                        <VStack className="my-4 gap-5 px-4">
                                             {Array.isArray(groupedData) && groupedData.length > 0 ? (
                                                 groupedData.map((item, index) => {
                                                     return (
@@ -701,7 +645,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                                 })
                                             ) : null}
                                         </VStack>
-                                        
+
                                         <Actionsheet
                                             isOpen={modalVisible}
                                             onClose={() => setModalVisible(false)}
@@ -709,44 +653,44 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                         >
                                             <ActionsheetBackdrop></ActionsheetBackdrop>
                                             <ActionsheetContent >
-                                            <ActionsheetDragIndicatorWrapper>
-                                                <ActionsheetDragIndicator />
-                                            </ActionsheetDragIndicatorWrapper>
+                                                <ActionsheetDragIndicatorWrapper>
+                                                    <ActionsheetDragIndicator />
+                                                </ActionsheetDragIndicatorWrapper>
                                                 <View className="bg-white  p-5 rounded-lg w-full h-[80vh]">
-                                                <ScrollView>
-                                                <VStack className="my-4 gap-5 px-4">    
-                                                    {Array.isArray(childrendDatas) && childrendDatas.length > 0 ? (
-                                                        childrendDatas.map((item, index) => {
-                                                            return (
-                                                                <Pressable key={index}>
-                                                                    <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                                                        <Text
-                                                                            className="text-typography-900 text-base font-medium"
-                                                                            numberOfLines={2} // Limit to 2 lines
-                                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                                        >
-                                                                            {t('lottery.winningPrize')}:  {new Intl.NumberFormat('de-DE').format(item.prizePrice)}
-                                                                        </Text>
-                                                                        <HStack space="sm" reversed={false} >
-                                                                            <Text
-                                                                                className="text-typography-900 text-base font-medium"
-                                                                            >{t('lottery.qtyByAgency')}: </Text>
-                                                                            <Text>{item.quantity}</Text>
-                                                                        </HStack>
-                                                                    </VStack>
-                                                                </Pressable>
-                                                            );
-                                                        })
-                                                    ) : null}
-                                                </VStack>
-                                                </ScrollView>
+                                                    <ScrollView>
+                                                        <VStack className="my-4 gap-5 px-4">
+                                                            {Array.isArray(childrendDatas) && childrendDatas.length > 0 ? (
+                                                                childrendDatas.map((item, index) => {
+                                                                    return (
+                                                                        <Pressable key={index}>
+                                                                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                                                <Text
+                                                                                    className="text-typography-900 text-base font-medium"
+                                                                                    numberOfLines={2} // Limit to 2 lines
+                                                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                                >
+                                                                                    {t('lottery.winningPrize')}:  {new Intl.NumberFormat('de-DE').format(item.prizePrice)}
+                                                                                </Text>
+                                                                                <HStack space="sm" reversed={false} >
+                                                                                    <Text
+                                                                                        className="text-typography-900 text-base font-medium"
+                                                                                    >{t('lottery.qtyByAgency')}: </Text>
+                                                                                    <Text>{item.quantity}</Text>
+                                                                                </HStack>
+                                                                            </VStack>
+                                                                        </Pressable>
+                                                                    );
+                                                                })
+                                                            ) : null}
+                                                        </VStack>
+                                                    </ScrollView>
                                                     <HStack className="text-lg my-2 p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
                                                         <HStack className="gap-2">
                                                             <Text className="text-slate-800 font-semibold">
                                                                 {t('lottery.quantity(ticket)')}:
                                                             </Text>
                                                             <Text className="text-slate-800 text-base font-semibold">
-                                                                {new Intl.NumberFormat('de-DE').format( totalChildQuantity ?? 0)}
+                                                                {new Intl.NumberFormat('de-DE').format(totalChildQuantity ?? 0)}
                                                             </Text>
                                                         </HStack>
                                                         <HStack className="gap-2">
@@ -754,7 +698,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                                                 {t('lottery.intoMoney')}:
                                                             </Text>
                                                             <Text className="text-slate-800 text-base font-semibold">
-                                                                {new Intl.NumberFormat('de-DE').format( totalChildValue ?? 0)}
+                                                                {new Intl.NumberFormat('de-DE').format(totalChildValue ?? 0)}
                                                             </Text>
                                                         </HStack>
                                                     </HStack>
@@ -762,11 +706,11 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                                         <Text className="text-white">Close</Text>
                                                     </Button>
                                                 </View>
-                        
+
                                             </ActionsheetContent>
                                         </Actionsheet>
                                     </ScrollView>
-                                    </View>
+                                </View>
                             }
                         </VStack>
                         <Footer>
@@ -776,7 +720,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                         {t('lottery.quantity(ticket)')}:
                                     </Text>
                                     <Text className="text-slate-800 text-base font-semibold">
-                                        {new Intl.NumberFormat('de-DE').format( totalDetailQuantity ?? 0)}
+                                        {new Intl.NumberFormat('de-DE').format(totalDetailQuantity ?? 0)}
                                     </Text>
                                 </HStack>
                                 <HStack className="gap-2">
@@ -784,24 +728,66 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                                         {t('lottery.intoMoney')}:
                                     </Text>
                                     <Text className="text-slate-800 text-base font-semibold">
-                                        {new Intl.NumberFormat('de-DE').format( totalDetailValue ?? 0)}
+                                        {new Intl.NumberFormat('de-DE').format(totalDetailValue ?? 0)}
                                     </Text>
                                 </HStack>
                             </HStack>
                         </Footer>
                     </View>
-                )}
+            )}
+            <Button
+                className="m-3  bg-blue-600"
+                size="md"
+                variant="solid"
+                onPress={onSubmit}
+                disabled={isLoading}
+            >
+                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+            </Button>
+            <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
+                setCalendarVisible(false)
+            }} onDateSelect={function (date: string): void {
+                setValue('ticketTransferExpertiseOrderDate', date)
+                createReq.ticketTransferExpertiseOrderDate = date;
+                setCalendarVisible(false)
+                // setParams((prev) => ({ ...prev, startDate: date }));
+            }} />
+            <CalendarPicker visible={isCalendarStartDateVisible} onClose={function (): void {
+                setCalendarStartDateVisible(false)
+            }} onDateSelect={function (date: string): void {
+                setValue('stubsComparedDateStartDate', date)
+                createReq.stubsComparedDateStartDate = date;
+                createReq.ticketTransferExpertiseOrderDetails = [];
+                mapDataToTable([])
+                setCalendarStartDateVisible(false)
+                // setParams((prev) => ({ ...prev, startDate: date }));
+            }} />
+            <CalendarPicker visible={isCalendarEndDateVisible} onClose={function (): void {
+                setCalendarEndDateVisible(false)
+            }} onDateSelect={function (date: string): void {
+                setValue('stubsComparedDateEndDate', date)
+                createReq.stubsComparedDateEndDate = date;
+                createReq.ticketTransferExpertiseOrderDetails = [];
+                mapDataToTable([])
+                setCalendarEndDateVisible(false)
+                // setParams((prev) => ({ ...prev, startDate: date }));
+            }} />
+            <CustomAlertDialog
+                isOpen={isDialogOpen}
+                onClose={handleCloseDialog}
+                title={t('lottery.savedSuccessfully')}
+                description={t('lottery.dataSuccessfully')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
             />
-        </Tab.Navigator>
-        <Button
-            className="m-3  bg-blue-600"
-            size="md"
-            variant="solid"
-            onPress={onSubmit}
-            disabled={isLoading}
-        >
-            {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-        </Button>
+            <CustomAlertDialog
+                isOpen={isDialogOpenError}
+                onClose={handleClose}
+                title={t('lottery.idExit')}
+                description={t('lottery.ticketRewardedOrderIdAlreadyInSystem')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
         </View>
     );
 };

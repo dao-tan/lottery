@@ -38,4 +38,7 @@ export const enum Paths {
   TicketTransferExpertiseOrderScreen = "TicketTransferExpertiseScreen",
   TicketTransferExpertiseOrderDetailScreen = "TicketTransferExpertiseDetailScreen",
   TicketTransferExpertiseOrderCreateScreen = "TicketTransferExpertiseCreateScreen",
+  TicketRewardWordOrderScreen = "TicketRewardWordOrderScreen",
+  DetailTicketRewardWordOrderScreen = "DetailTicketRewardWordOrderScreen",
+  CreateTicketRewardWordOrderScreen = "CreateTicketRewardWordOrderScreen",
 }

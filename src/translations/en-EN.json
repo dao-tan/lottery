@@ -172,7 +172,33 @@
       "votes": "Number of votes",
       "search": "Search",
       "paymentOrderDate": "Payment order date",
-      "print": "Print"
+      "print": "Print",
+      "startDate": "Start date",
+      "dueDate": "Due date",
+      "ticketRewardedOrderDelivery": "Ticket rewarded order delivery",
+      "numberOfStatements": "Number of statements",
+      "amountReceived": "Amount received",
+      "ticketRewardedWorkOrderCode": "Ticket rewarded work order code",
+      "amountHasChecked": "Amount has checked",
+      "amountHasDone": "Amount has done",
+      "redundant": "Redundant",
+      "lack": "Lack",
+      "failQuantity": "Fail quantity",
+      "handoverInformation*": "Handover information",
+      "ticketRewardedWorkOrder": "Ticket rewarded work order",
+      "searchByNameEmployeeEmail": "Search by name employee name",
+      "ticketNotFoundInSystem": "Thông tin vé chưa được khai báo trên hệ thống.",
+      "ticketNotApproachToRewardDateYet": "Vé chưa đến kỳ mở thưởng.",
+      "overduePrizeTicket": "Vé đã quá thời hạn lĩnh thưởng. Vui lòng liên hệ công ty để được hỗ trợ.",
+      "inflowOTher": "Inflow oTher",
+      "inflowOTherDept": "Inflow oTher dept",
+      "inflowUnusualPrice": "inflow Unusual Price",
+      "taxTNKTX": "Thuế TN KTX",
+      "taxUQTT": "Thuế UQTT",
+      "collectTicketMoney": "Thu tiền vé + thuế TNĐL",
+      "expenseUQTT": "Chi UQTT",
+      "outflowOther1": "Chi khác (1)",
+      "outflowOther2": "Chi khác (2)"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",
@@ -189,7 +215,9 @@
       "new": "New",
       "approval": "Approval",
       "done": "Done",
-      "takeCareDone": "Done"
+      "takeCareDone": "Done",
+      "completed": "Complete",
+      "processing": "Processing"
     }
   }
 }

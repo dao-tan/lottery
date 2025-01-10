@@ -79,27 +79,20 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
     const [otp, setOtp] = useState<string>('');
     const { mutateAsync: invokeMutationAsync, } = useInvokeActionMutation();
     const [isOpenPopupApprovalReturn, setOpenPopupApprovalReturn] = useState(false);
-
-    const handleClosePopup = (data?: { description: string }) => {
-        setOpenPopupApprovalReturn(false);
-        if (data) {
-            console.log('Lý do được nhập:', data.description);
-        }
-    };
     const handleResendOtp = async () => {
         var phoneNumber = userRes?.phoneNumber;
         if (!phoneNumber) return;
         try {
             setSendOtpLoading(true);
             const otpRes = await mutateAsync({ phoneNumber });
-            console.log('OTP' + otpRes.data.data);
-            if (otpRes.data.data) {
+            console.log('OTP' + otpRes);
+            if (otpRes) {
                 toast.show({
                     placement: "top right",
                     render: ({ id }) => {
                         return (
                             <Toast nativeID={id} action="success">
-                                <ToastTitle>{otpRes.data.data}</ToastTitle>
+                                <ToastTitle>{otpRes}</ToastTitle>
                             </Toast>
                         );
                     },
@@ -222,7 +215,6 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                 isOpen={isOpen}
                 onClose={onClose}
                 size="full"
-
             >
                 <ModalBackdrop />
                 <ModalContent >
@@ -314,9 +306,9 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                     </ModalBody>
                 </ModalContent>
             </Modal>
-            <SystemApprovalReturnPopup isOpen={isOpenPopupApprovalReturn} onClose={() => handleClosePopup} onSave={function (data?: { description: string; }): void {
+            <SystemApprovalReturnPopup isOpen={isOpenPopupApprovalReturn} onClose={() => setOpenPopupApprovalReturn(false)} onSave={function (data?: { description: string; }): void {
                 if (data?.description) {
-                    handleClosePopup();
+                    setOpenPopupApprovalReturn(false);
                     handleReturn(data.description);
                 }
 

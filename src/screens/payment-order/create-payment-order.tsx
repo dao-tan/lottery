@@ -64,8 +64,10 @@ import { CmSelectType } from "../../hooks/domain/common-code/types";
 import { formatCurrency } from "../../common/util/currency-format";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
 
 const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
+    const [tabIndex, setTabIndex] = React.useState(0);
     const action = route.params.action;
     const customerCreateSchema = z.object({
         paymentOrderId: z.string(),//MA BANG KE
@@ -84,7 +86,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         statusId: 'PAYMENT_ORDER_STATUS_NEW',
         statusName: null,
         customerTypeId: 'AGENCY',
-        customerTypeName: null,
+        customerTypeName: 'Đại lý',
         businessAgencyId: null,
         businessAgencyName: null,
         businessAgencyMemberId: null,
@@ -116,6 +118,12 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const incomeTotalIds = ['TOTAL_INCOME', 'RECEIVABLE', 'ACTUAL_CASH_RECEIVE', 'BANK_TRANSFERRED', 'REMAINING_DEBT'];
     const expenditureTotalIds = ['BONUS_PAYMENT', 'TOTAL_EXPENDITURE', 'PAYABLE', 'ACTUAL_CASH_PAY', 'BANK_TRANSFER_REQUEST_ODER'];
     const sortOrderIncome = [
+        "INFLOW_LOTTERY_PRICE",
+        "INFLOW_AUTHORITY_PAY_TAX",
+        "INFLOW_IRREGULAR_TAX",
+        "INFLOW_UNUSUAL_PRICE",
+        "INFLOW_OTHER_DEBT",
+        "INFLOW_OTHER",
         'TOTAL_INCOME',
         'RECEIVABLE',
         'ACTUAL_CASH_RECEIVE',
@@ -125,24 +133,26 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
     const sortOrderExpenditures = [
         'BONUS_PAYMENT',
+        "OUTFLOW_AUTHORITY_PAY",
+        "OUTFLOW_OTHER_1",
+        "OUTFLOW_OTHER_2",
         'TOTAL_EXPENDITURE',
         'PAYABLE',
         'ACTUAL_CASH_PAY',
-        'BANK_TRANSFERRED',
         'BANK_TRANSFER_REQUEST_ODER'
     ];
     const { useIncomeByTypeQuery, useExpenditureByTypeQuery, } = useIncomeExpenditure();
     const shouldFetchData = action === Actions.New;
-    const { data: incomeRes, isLoading: isIncomeLoading, isSuccess: isIncomeSuccess } =
-        useIncomeByTypeQuery(
-            { textSearch: '', typeId: 'INCOME' },
-            { enabled: shouldFetchData } // Chỉ thực thi khi `shouldFetchData` là `true`
-        );
-    const { data: expenditureRes, isLoading: isExpenditureLoading, isSuccess: isExpenditureSuccess } =
-        useExpenditureByTypeQuery(
-            { textSearch: '', typeId: 'EXPENDITURE' },
-            { enabled: shouldFetchData }
-        );
+    // const { data: incomeRes, isLoading: isIncomeLoading, isSuccess: isIncomeSuccess } =
+    //     useIncomeByTypeQuery(
+    //         { textSearch: '', typeId: 'INCOME' },
+    //         { enabled: shouldFetchData } // Chỉ thực thi khi `shouldFetchData` là `true`
+    //     );
+    // const { data: expenditureRes, isLoading: isExpenditureLoading, isSuccess: isExpenditureSuccess } =
+    //     useExpenditureByTypeQuery(
+    //         { textSearch: '', typeId: 'EXPENDITURE' },
+    //         { enabled: shouldFetchData }
+    //     );
     const { useGetAllAgencyQuery } = useAgency();
     const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError } = useGetAllAgencyQuery({ isUsed: true });
     const [expenditures, setExpenditures] = useState<PaymentOrderDetailRes[]>([
@@ -153,6 +163,33 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             amount: null,
             totalIncomeExpenditureId: 'BONUS_PAYMENT',
             incomeExpenditure: null,
+        },
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'OUTFLOW_AUTHORITY_PAY',
+            incomeExpenditure: null,
+            content: null
+        },
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'OUTFLOW_OTHER_1',
+            incomeExpenditure: null,
+            content: null
+        },
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'OUTFLOW_OTHER_2',
+            incomeExpenditure: null,
+            content: null
         },
         {
             paymentOrderDetailId: '',
@@ -188,6 +225,61 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }
     ]);
     const [incomes, setIncomes] = useState<PaymentOrderDetailRes[]>([
+        //
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'INFLOW_LOTTERY_PRICE',
+            incomeExpenditure: null,
+            content: null
+        },
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'INFLOW_AUTHORITY_PAY_TAX',
+            incomeExpenditure: null,
+            content: null
+        },
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'INFLOW_IRREGULAR_TAX',
+            incomeExpenditure: null,
+            content: null
+        },
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'INFLOW_UNUSUAL_PRICE',
+            incomeExpenditure: null,
+            content: null
+        },
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'INFLOW_OTHER_DEBT',
+            incomeExpenditure: null,
+            content: null
+        },
+        {
+            paymentOrderDetailId: '',
+            paymentOrderId: '',
+            incomeExpenditureId: null,
+            amount: null,
+            totalIncomeExpenditureId: 'INFLOW_OTHER',
+            incomeExpenditure: null,
+            content: ''
+        },
         {
             paymentOrderDetailId: '',
             paymentOrderId: '',
@@ -237,13 +329,18 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         resolver: zodResolver(customerCreateSchema),
         defaultValues: {
             paymentOrderDate: new Date().toISOString(),
+            customerType: 'Đại lý'
         },
     });
     type LoginSchemaType = z.infer<typeof customerCreateSchema>;
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
-
+    const [customerId, setCustomerId] = useState<string | null>(null);
     const { useGetAllTicketRewardOrderQuery } = useTicketRewardOrder();
-    const { data: ticketRewardOrders, error, isLoading: isTicketRewardOrderLoading, isError, refetch } = useGetAllTicketRewardOrderQuery({ isUsed: true, statusId: 'TICKET_REWARD_ORDER_STATUS_APPROVED' });
+    const { data: ticketRewardOrders, error, isLoading: isTicketRewardOrderLoading, isError, refetch } = useGetAllTicketRewardOrderQuery({
+        isUsed: true,
+        statusId: 'TICKET_REWARD_ORDER_STATUS_APPROVED',
+        customerId: customerId
+    });
     const onSubmit = async () => {
         if (!createReq.customerTypeId || !createReq.paymentOrderDate) {
             alert(t('lottery.pleaseEnterFullRequired'));
@@ -259,7 +356,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 setIsDialogOpen(true);
             } catch (error) {
                 if (error == "message.paymentOrderIdExisted") {
-                    console.log(error);
                     setIsDialogOpenError(true);
 
                 }
@@ -270,7 +366,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             try {
                 // var res = mapPaymentOrderDetailResToUpdateReq([...incomes, ...expenditures]);
                 createReq.paymentOrderDetails = [...incomes, ...expenditures]
-                console.log('daaaaa', createReq.paymentOrderDetails);
+
 
                 //     .map((detail) => ({
                 //     ...detail,
@@ -306,48 +402,48 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         setIsDialogOpen(false);
         navigation.goBack();
     }
-    useEffect(() => {
-        if (isIncomeSuccess && incomeRes && action == Actions.New) {
-            const newItems = incomeRes.map(item => ({
-                paymentOrderDetailId: '',
-                paymentOrderId: '',
-                paymentOrder: null,
-                incomeExpenditureId: item.incomeExpenditureId,
-                incomeExpenditure: item,
-                amount: null,
-                totalIncomeExpenditureId: null
-            }));
+    // useEffect(() => {
+    //     if (isIncomeSuccess && incomeRes && action == Actions.New) {
+    //         const newItems = incomeRes.map(item => ({
+    //             paymentOrderDetailId: '',
+    //             paymentOrderId: '',
+    //             paymentOrder: null,
+    //             incomeExpenditureId: item.incomeExpenditureId,
+    //             incomeExpenditure: item,
+    //             amount: null,
+    //             totalIncomeExpenditureId: null
+    //         }));
 
-            var data = [
-                ...newItems.sort((a, b) => Number(a.incomeExpenditure.displayOrder) - Number(b.incomeExpenditure.displayOrder)),
-                ...incomes
-            ];
-            console.log(data);
+    //         var data = [
+    //             ...newItems.sort((a, b) => Number(a.incomeExpenditure.displayOrder) - Number(b.incomeExpenditure.displayOrder)),
+    //             ...incomes
+    //         ];
+    //         console.log(data);
 
-            setIncomes(data);
+    //         setIncomes(data);
 
-        }
-    }, [isIncomeSuccess, incomeRes]);
-    useEffect(() => {
-        if (isExpenditureSuccess && expenditureRes && action == Actions.New) {
-            const newItems = expenditureRes.map(item => ({
-                paymentOrderDetailId: '',
-                paymentOrderId: '',
-                paymentOrder: null,
-                incomeExpenditureId: item.incomeExpenditureId,
-                incomeExpenditure: item,
-                amount: null,
-                totalIncomeExpenditureId: null
-            }));
+    //     }
+    // }, [isIncomeSuccess, incomeRes]);
+    // useEffect(() => {
+    //     if (isExpenditureSuccess && expenditureRes && action == Actions.New) {
+    //         const newItems = expenditureRes.map(item => ({
+    //             paymentOrderDetailId: '',
+    //             paymentOrderId: '',
+    //             paymentOrder: null,
+    //             incomeExpenditureId: item.incomeExpenditureId,
+    //             incomeExpenditure: item,
+    //             amount: null,
+    //             totalIncomeExpenditureId: null
+    //         }));
 
-            var data = [
-                ...newItems.sort((a, b) => Number(a.incomeExpenditure.displayOrder) - Number(b.incomeExpenditure.displayOrder)),
-                ...expenditures
-            ];
-            setExpenditures(data);
+    //         var data = [
+    //             ...newItems.sort((a, b) => Number(a.incomeExpenditure.displayOrder) - Number(b.incomeExpenditure.displayOrder)),
+    //             ...expenditures
+    //         ];
+    //         setExpenditures(data);
 
-        }
-    }, [isExpenditureSuccess, expenditureRes]);
+    //     }
+    // }, [isExpenditureSuccess, expenditureRes]);
 
     useEffect(() => {
         if (res && isDetailSuccess && action == Actions.Edit) {
@@ -413,46 +509,80 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             e => e.ticketRewardedOrderId === ticketRewardedOrderId
         );
         const ticketRewardedOrderAmount = ticketRewardedOrder?.totalAmount;
-
-        setExpenditures(prevExpenditures =>
-            prevExpenditures.map(e => {
-                if (e.totalIncomeExpenditureId === 'BONUS_PAYMENT') {
-                    return {
-                        ...e,
-                        amount: ticketRewardedOrderAmount ?? null,
-                    };
+        const tax = ticketRewardedOrder?.ticketRewardedOrderDetails.reduce(
+            (tax, value) => {
+                if (value.prizePrice > 10000000) {
+                    const amount = (value.ticketQuantity || 0) * (value.prizePrice - 10000000 || 0);
+                    tax += amount * 0.1; // 10% of the amount above 10M
                 }
-                return e;
-            })
+                return tax;
+            },
+            0
         );
+        // if (ticketRewardedOrderAmount) {
+        //     console.log('hahahah', ticketRewardedOrderAmount, tax);
+        //     setExpenditures(prevExpenditures =>
+        //         prevExpenditures.map(e => ({
+        //             ...e,
+        //             amount: e.totalIncomeExpenditureId === 'BONUS_PAYMENT' ? ticketRewardedOrderAmount
+        //                 : e.amount,
+        //         }))
+        //     );
+        //     setIncomes(preIncomes =>
+        //         preIncomes.map(e => ({
+        //             ...e,
+        //             amount: e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX'
+        //                 ? tax
+        //                 : e.amount,
+        //         }))
+        //     );
+        // } else {
+        //     setExpenditures(prevExpenditures =>
+        //         prevExpenditures.map(e => ({
+        //             ...e,
+        //             amount: e.totalIncomeExpenditureId === 'BONUS_PAYMENT' ? null : e.amount,
+        //         }))
+        //     );
+        //     setIncomes(preIncomes =>
+        //         preIncomes.map(e => ({
+        //             ...e,
+        //             amount: e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX' ? null : e.amount,
+        //         }))
+        //     );
+        // }
+        const updatedIncomes = [...incomes];
+        const updatedExpenditures = [...expenditures];
 
+        if (ticketRewardedOrderAmount) {
+            updatedExpenditures.find(
+                (e) => e.totalIncomeExpenditureId === 'BONUS_PAYMENT'
+            )!.amount = ticketRewardedOrderAmount;
+            updatedIncomes.find(
+                (e) => e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX'
+            )!.amount = tax;
+        } else {
+            updatedExpenditures.find(
+                (e) => e.totalIncomeExpenditureId === 'BONUS_PAYMENT'
+            )!.amount = null;
+            updatedIncomes.find(
+                (e) => e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX'
+            )!.amount = null;
+        }
+        setIncomes(updatedIncomes);
+        setExpenditures(updatedExpenditures);
         if (ticketRewardedOrder) {
-            // setPaymentOrder(prev => ({
-            //     ...prev,
-            //     customerTypeId: ticketRewardedOrder.customerTypeId,
-            //     businessAgencyId: ticketRewardedOrder.businessAgencyId,
-            //     businessAgencyMemberId: ticketRewardedOrder.businessAgencyMemberId,
-            // }));
-            //  onSelectAgency();
-
             createReq.customerTypeId = ticketRewardedOrder.customerTypeId;
             createReq.businessAgencyId = ticketRewardedOrder.businessAgencyId;
             createReq.businessAgencyMemberId = ticketRewardedOrder.businessAgencyMemberId;
+            setValue('businessAgencyId', ticketRewardedOrder.businessAgencyName ?? '');
+            setValue('address', ticketRewardedOrder.businessAgencyAddress ?? '');
+
             onAmountChange();
         } else {
             createReq.customerTypeId = '';
             createReq.businessAgencyId = null;
             createReq.businessAgencyMemberId = null;
-            setExpenditures(prevExpenditures =>
-                prevExpenditures.map(e => ({
-                    ...e,
-                    amount: ['BONUS_PAYMENT', 'TOTAL_EXPENDITURE', 'BANK_TRANSFER_REQUEST_ODER', 'ACTUAL_CASH_PAY'].includes(
-                        e.totalIncomeExpenditureId ?? ''
-                    )
-                        ? null
-                        : e.amount,
-                }))
-            );
+
         }
     };
     const handleSaveCheckBox = () => {
@@ -469,119 +599,225 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         if (!agencies || !createReq.businessAgencyId) return;
         const selectedAgency = agencies!.find(agency => agency.businessAgencyId === createReq.businessAgencyId);
         if (selectedAgency) {
-            console.log('daooooo');
-
             setMemberAgency([...selectedAgency.members]);
             setValue('address', selectedAgency?.address ?? '')
         }
     }
 
+    // const onAmountChangeBank = () => {
+    //     const totalExpenditureAmount = expenditures
+    //         .filter(detail => detail.incomeExpenditureId !== null)
+    //         .reduce((sum, detail) => sum + (detail.amount ?? 0), 0) +
+    //         (expenditures.find(detail => detail.totalIncomeExpenditureId === 'BONUS_PAYMENT')?.amount || 0);
+
+    //     const actualCashPayDetail = expenditures.find(detail => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY');
+
+    //     const updatedExpenditures = expenditures.map(detail => {
+    //         if (detail.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
+    //             const newAmount =
+    //                 totalExpenditureAmount &&
+    //                     actualCashPayDetail?.amount &&
+    //                     totalExpenditureAmount - actualCashPayDetail.amount > -1
+    //                     ? totalExpenditureAmount - actualCashPayDetail.amount
+    //                     : 0;
+
+    //             return {
+    //                 ...detail,
+    //                 amount: newAmount, // Update the amount for BANK_TRANSFER_REQUEST_ODER
+    //             };
+    //         }
+    //         return detail; // Keep other details unchanged
+    //     });
+
+    //     setExpenditures(updatedExpenditures); // Update the state
+    // };
     const onAmountChangeBank = () => {
-        const totalExpenditureAmount = expenditures
-            .filter(detail => detail.incomeExpenditureId !== null)
-            .reduce((sum, detail) => sum + (detail.amount ?? 0), 0) +
-            (expenditures.find(detail => detail.totalIncomeExpenditureId === 'BONUS_PAYMENT')?.amount || 0);
+        var updateExpenditures = [...expenditures]
+        const payable = updateExpenditures.find(
+            (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
+        )!.amount;
+        const actualCashPayDetail = updateExpenditures.find(
+            (detail) => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY'
+        );
+        // Find the necessary items for the BANK_TRANSFER_REQUEST_ODER calculation
 
-        const actualCashPayDetail = expenditures.find(detail => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY');
+        if (
+            payable &&
+            actualCashPayDetail?.amount &&
+            payable - actualCashPayDetail.amount > -1
+        ) {
+            updateExpenditures.find(
+                (detail) =>
+                    detail.totalIncomeExpenditureId ===
+                    'BANK_TRANSFER_REQUEST_ODER'
+            )!.amount = payable - actualCashPayDetail.amount;
+        } else {
+            updateExpenditures.find(
+                (detail) =>
+                    detail.totalIncomeExpenditureId ===
+                    'BANK_TRANSFER_REQUEST_ODER'
+            )!.amount = 0;
+        }
+        console.log('updateExpenditures', updateExpenditures);
 
-        const updatedExpenditures = expenditures.map(detail => {
-            if (detail.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
-                const newAmount =
-                    totalExpenditureAmount &&
-                        actualCashPayDetail?.amount &&
-                        totalExpenditureAmount - actualCashPayDetail.amount > -1
-                        ? totalExpenditureAmount - actualCashPayDetail.amount
-                        : 0;
-
-                return {
-                    ...detail,
-                    amount: newAmount, // Update the amount for BANK_TRANSFER_REQUEST_ODER
-                };
-            }
-            return detail; // Keep other details unchanged
-        });
-
-        setExpenditures(updatedExpenditures); // Update the state
-    };
+        setExpenditures(updateExpenditures)
+    }
     const onAmountChange = () => {
-
         const totalIncomeAmount = incomes
-            .filter(detail => detail.incomeExpenditureId !== null)
+            .filter(detail =>
+                detail.totalIncomeExpenditureId === 'INFLOW_LOTTERY_PRICE' ||
+                detail.totalIncomeExpenditureId === 'INFLOW_AUTHORITY_PAY_TAX' ||
+                detail.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX' ||
+                detail.totalIncomeExpenditureId === 'INFLOW_UNUSUAL_PRICE' ||
+                detail.totalIncomeExpenditureId === 'INFLOW_OTHER_DEBT' ||
+                detail.totalIncomeExpenditureId === 'INFLOW_OTHER'
+            )
             .reduce((sum, detail) => sum + (detail.amount ?? 0), 0);
 
-        setIncomes((prevIncomes) => {
-            const updatedIncomes = [...prevIncomes];
+        const updatedIncomes = [...incomes];
 
-            // Update TOTAL_INCOME amount
-            const totalIncomeDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'TOTAL_INCOME');
-            if (totalIncomeDetail) {
-                totalIncomeDetail.amount = totalIncomeAmount || 0;
-            }
+        // Update TOTAL_INCOME
+        const totalIncomeDetail = updatedIncomes.find(
+            (detail) => detail.totalIncomeExpenditureId === 'TOTAL_INCOME'
+        );
+        if (totalIncomeDetail) {
+            totalIncomeDetail.amount = totalIncomeAmount || null;
+        }
 
+        // Update RECEIVABLE and REMAINING_DEBT
+        const receivableDetail = updatedIncomes.find(
+            (detail) => detail.totalIncomeExpenditureId === 'RECEIVABLE'
+        );
+        const actualCashReceiveDetail = updatedIncomes.find(
+            (detail) => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE'
+        );
+        const bankTransferredDetail = updatedIncomes.find(
+            (detail) => detail.totalIncomeExpenditureId === 'BANK_TRANSFERRED'
+        );
+        const remainingDebtDetail = updatedIncomes.find(
+            (detail) => detail.totalIncomeExpenditureId === 'REMAINING_DEBT'
+        );
 
-            const totalExpenditureAmount = expenditures
-                .filter(detail => detail.incomeExpenditureId !== null || detail.totalIncomeExpenditureId === 'BONUS_PAYMENT')
-                .reduce((sum, detail) => sum + (detail.amount ?? 0), 0);
-            // Update RECEIVABLE
-            if (totalIncomeAmount && totalExpenditureAmount && totalIncomeAmount - totalExpenditureAmount > 0) {
-
-
-                const receivable = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'RECEIVABLE');
-                if (receivable) {
-                    console.log(totalIncomeAmount, totalExpenditureAmount);
-
-                    receivable.amount = totalIncomeAmount - totalExpenditureAmount;
-                }
+        if (receivableDetail) {
+            if (totalIncomeAmount > 0) {
+                receivableDetail.amount = totalIncomeAmount;
             } else {
-                const receivable = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'RECEIVABLE');
-                if (receivable) {
-                    receivable.amount = null;
-                }
+                receivableDetail.amount = null;
             }
-            // Update REMAINING_DEBT
-            const receivableDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'RECEIVABLE');//PHAI THU
-            const actualCashReceiveDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE');//THUC NOP TM
-            const bankTransferredDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'BANK_TRANSFERRED');//DA CHUYEN KHOAN
-            const remainingDebtDetail = updatedIncomes.find(detail => detail.totalIncomeExpenditureId === 'REMAINING_DEBT');//CON NO
-            const number = (receivableDetail?.amount ?? 0) - ((actualCashReceiveDetail?.amount ?? 0) + (bankTransferredDetail?.amount ?? 0));
-            if (receivableDetail && actualCashReceiveDetail && bankTransferredDetail && number > 0) {
-                remainingDebtDetail!.amount = number;
-                console.log(remainingDebtDetail!.amount);
 
-            } else if (remainingDebtDetail) {
-                remainingDebtDetail.amount = null;
+            const remainingDebtAmount =
+                (receivableDetail.amount ?? 0) -
+                ((actualCashReceiveDetail?.amount ?? 0) + (bankTransferredDetail?.amount ?? 0));
+
+            if (remainingDebtDetail) {
+                remainingDebtDetail.amount = remainingDebtAmount > 0 ? remainingDebtAmount : null;
             }
-            console.log(updatedIncomes);
+        }
 
-            return updatedIncomes;
-        });
+        // Update incomes state
+        setIncomes(updatedIncomes);
+        console.log('updatedIncomes', updatedIncomes);
+
         setExpenditures((prevExpenditures) => {
             const updatedExpenditures = [...prevExpenditures];
 
-            const totalExpenditureAmount = expenditures
-                .filter(detail => detail.incomeExpenditureId !== null)
-                .reduce((sum, detail) => sum + (detail.amount ?? 0), 0) + (expenditures.find(detail => detail.totalIncomeExpenditureId === 'BONUS_PAYMENT')?.amount || 0);
+            const totalExpenditureAmount = updatedExpenditures
+                .filter(detail => detail.totalIncomeExpenditureId === 'BONUS_PAYMENT' ||
+                    detail.totalIncomeExpenditureId === 'OUTFLOW_AUTHORITY_PAY' ||
+                    detail.totalIncomeExpenditureId === 'OUTFLOW_OTHER_1' ||
+                    detail.totalIncomeExpenditureId === 'OUTFLOW_OTHER_2'
+                )
+                .reduce((sum, detail) => sum + (detail.amount ?? 0), 0);
 
-            // Update TOTAL_EXPENDITURE
-            const totalExpenditureDetail = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE');
-            if (totalExpenditureDetail) {
-                totalExpenditureDetail.amount = totalExpenditureAmount || 0;
+
+            // Find the necessary items for the RECEIVABLE calculation
+            if (
+                totalIncomeAmount &&
+                totalExpenditureAmount &&
+                totalIncomeAmount - totalExpenditureAmount > 0
+            ) {
+                setIncomes(preIncomes =>
+                    preIncomes.map(e => ({
+                        ...e,
+                        amount: e.totalIncomeExpenditureId === 'RECEIVABLE'
+                            ? totalIncomeAmount - totalExpenditureAmount
+                            : e.amount,
+                    }))
+                );
+
+            } else {
+                setIncomes(preIncomes =>
+                    preIncomes.map(e => ({
+                        ...e,
+                        amount: e.totalIncomeExpenditureId === 'RECEIVABLE'
+                            ? null
+                            : e.amount,
+                    }))
+                );
             }
-
-            // Update PAYABLE
-            const payableDetail = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'PAYABLE');
-            if (payableDetail) {
-                payableDetail.amount = totalIncomeAmount && totalExpenditureAmount && totalIncomeAmount - totalExpenditureAmount < 0
-                    ? (totalIncomeAmount - totalExpenditureAmount) * -1
-                    : null;
+            if (totalExpenditureAmount == null) {
+                updatedExpenditures.find(
+                    (detail) =>
+                        detail.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE'
+                )!.amount = 0;
+            } else {
+                updatedExpenditures.find(
+                    (detail) =>
+                        detail.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE'
+                )!.amount = totalExpenditureAmount;
             }
-
-            // Update ACTUAL_CASH_PAY
+            if (
+                totalIncomeAmount &&
+                totalExpenditureAmount &&
+                totalIncomeAmount - totalExpenditureAmount < 0
+            ) {
+                updatedExpenditures.find(
+                    (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
+                )!.amount = (totalIncomeAmount - totalExpenditureAmount) * -1;
+            } else {
+                updatedExpenditures.find(
+                    (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
+                )!.amount = null;
+            }
             const bankTransferredDetailExpenditure = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER');
-            const actualCashPayDetail = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY');
-            if (bankTransferredDetailExpenditure && actualCashPayDetail) {
-                actualCashPayDetail.amount = Math.max(0, totalExpenditureAmount - (bankTransferredDetailExpenditure.amount ?? 0));
+            const payable = updatedExpenditures.find(
+                (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
+            )!.amount;
+            if (
+                payable &&
+                bankTransferredDetailExpenditure?.amount &&
+                payable - bankTransferredDetailExpenditure.amount > -1
+            ) {
+                updatedExpenditures.find(
+                    (detail) =>
+                        detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY'
+                )!.amount = payable - bankTransferredDetailExpenditure.amount;
+            } else {
+                updatedExpenditures.find(
+                    (detail) =>
+                        detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY'
+                )!.amount = 0;
             }
+
+            const actualCashPayDetail = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY');
+            if (
+                payable &&
+                actualCashPayDetail?.amount &&
+                payable - actualCashPayDetail.amount > -1
+            ) {
+                updatedExpenditures.find(
+                    (detail) =>
+                        detail.totalIncomeExpenditureId ===
+                        'BANK_TRANSFER_REQUEST_ODER'
+                )!.amount = payable - actualCashPayDetail.amount;
+            } else {
+                updatedExpenditures.find(
+                    (detail) =>
+                        detail.totalIncomeExpenditureId ===
+                        'BANK_TRANSFER_REQUEST_ODER'
+                )!.amount = 0;
+            }
+            console.log('updatedExpenditures', updatedExpenditures);
 
             return updatedExpenditures;
         });
@@ -593,421 +829,403 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.paymentOrder')} />
                 </Box>
+                <SegmentedControl
+                    values={[t('lottery.detail'), t('lottery.incomeExpenditure')]}
+                    selectedIndex={tabIndex}
+                    onChange={(event) => {
+                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }}
+                />
+                {tabIndex == 0 && (
+                    <VStack className="h-full w-full bg-background-0">
+                        {isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Error fetching todos</Heading> : (
+                            <ScrollView showsVerticalScrollIndicator={false}
+                                contentContainerStyle={{
+                                    paddingBottom: 160,
+                                    flexGrow: 1,
+                                }}>
+                                <VStack className="gap-4 p-4 w-full">
+                                    <CmFormInput
+                                        className="w-full"
+                                        name="paymentOrderId"
+                                        control={control}
+                                        placeholder="lottery.autoGenerateCode"
+                                        label="lottery.ticketRewardOrderCode"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={isLoading || action == Actions.Edit}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                            createReq.paymentOrderId = value
+                                        }}
+                                    />
+                                    <Pressable onPress={showCalendar}>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="paymentOrderDate"
+                                            control={control}
+                                            label="lottery.dateFounded"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar()}
+                                            type="datepicker" />
+                                    </Pressable>
 
-                <Tab.Navigator
-                    screenOptions={{
-                        tabBarActiveTintColor: '#2563eb',
-                        tabBarInactiveTintColor: 'gray',
-                        tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
-                        tabBarLabelStyle: { fontSize: 14 },
-                        tabBarStyle: { backgroundColor: '#f8f8f8' },
-                    }}>
-                    <Tab.Screen
-                        name={t('lottery.detail')}
-                        children={() => (
-                            <VStack className="h-full w-full bg-background-0">
-                                {isAgencyLoading || isIncomeLoading || isExpenditureLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Error fetching todos</Heading> : (
-                                    <ScrollView showsVerticalScrollIndicator={false}
-                                        contentContainerStyle={{
-                                            paddingBottom: 160,
-                                            flexGrow: 1,
-                                        }}>
-                                        <VStack className="gap-4 p-4 w-full">
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="paymentOrderId"
-                                                control={control}
-                                                placeholder="lottery.autoGenerateCode"
-                                                label="lottery.ticketRewardOrderCode"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={isLoading || action == Actions.Edit}
-                                                validationSchema={customerCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.paymentOrderId = value
-                                                }}
-                                            />
-                                            <Pressable onPress={showCalendar}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="paymentOrderDate"
-                                                    control={control}
-                                                    label="lottery.dateFounded"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
-                                                    validationSchema={customerCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendar()}
-                                                    type="datepicker" />
-                                            </Pressable>
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="ticketRewardOrder"
+                                        control={control}
+                                        label="lottery.ticketRewardOrder"
+                                        type="select"
+                                        isReadOnly={isLoading}
+                                        onInputChange={function (value: string): void {
+                                            createReq.ticketRewardedOrderId = value;
+                                            onTicketRewardedOrderChange(value);
 
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={ticketRewardOrders?.map((e) => ({
+                                            label: e.ticketRewardedOrderId ?? "",
+                                            value: e.ticketRewardedOrderId ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="customerType"
+                                        control={control}
+                                        label="lottery.customerType"
+                                        type="select"
+                                        isRequired={true}
+                                        isReadOnly={isLoading}
+                                        onInputChange={function (value: string): void {
+                                            createReq.customerTypeId = value;
+                                            setCustomerType(value);
+                                            if (value == 'CUSTOMER') {
+                                                setValue('businessAgencyId', '');
+                                                setValue('businessAgencyMemberId', '');
+                                                setValue('authorizedOfficer', '');
+                                                createReq.businessAgencyId = null;
+                                                createReq.businessAgencyId = null;
+                                                setValue('address', '');
+                                            } else {
+                                                createReq.customerAddress = null;
+                                                createReq.customerName = null;
+                                                createReq.citizenIdNumber = null;
+                                                setValue('address', '');
+
+                                            }
+
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={customerTypes?.map((e) => ({
+                                            label: e.name ?? "",
+                                            value: e.id ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+                                    {customerType === "AGENCY" && (
+                                        <>
                                             <CmFormInput
                                                 className="w-full ios:pb-20 android:pb-10"
-                                                name="ticketRewardOrder"
+                                                name="businessAgencyId"
                                                 control={control}
-                                                label="lottery.ticketRewardOrder"
+                                                label={t("lottery.customer")}
                                                 type="select"
                                                 isReadOnly={isLoading}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.ticketRewardedOrderId = value;
-                                                    onTicketRewardedOrderChange(value);
-
+                                                onInputChange={(value: string) => {
+                                                    //  setCustomer(value);
+                                                    createReq.businessAgencyId = value;
+                                                    setCustomerId(value);
+                                                    setValue('ticketRewardOrder', '');
+                                                    onChooseAgency();
                                                 }}
                                                 validationSchema={customerCreateSchema}
-                                                options={ticketRewardOrders?.map((e) => ({
-                                                    label: e.ticketRewardedOrderId ?? "",
-                                                    value: e.ticketRewardedOrderId ?? "",
-                                                }))}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="customerType"
-                                                control={control}
-                                                label="lottery.customerType"
-                                                type="select"
-                                                isRequired={true}
-                                                isReadOnly={isLoading}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.customerTypeId = value;
-                                                    setCustomerType(value);
-                                                    if (value == 'CUSTOMER') {
-                                                        setValue('businessAgencyId', '');
-                                                        setValue('businessAgencyMemberId', '');
-                                                        setValue('authorizedOfficer', '');
-                                                        createReq.businessAgencyId = null;
-                                                        createReq.businessAgencyId = null;
-                                                        setValue('address', '');
-                                                    } else {
-                                                        createReq.customerAddress = null;
-                                                        createReq.customerName = null;
-                                                        createReq.citizenIdNumber = null;
-                                                        setValue('address', '');
-
-                                                    }
-
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={customerTypes?.map((e) => ({
+                                                options={agencies?.map((e) => ({
                                                     label: e.name ?? "",
-                                                    value: e.id ?? "",
+                                                    value: e.businessAgencyId ?? "",
                                                 }))}
                                                 errors={errors}
                                             />
-                                            {customerType === "AGENCY" && (
-                                                <>
-                                                    <CmFormInput
-                                                        className="w-full ios:pb-20 android:pb-10"
-                                                        name="businessAgencyId"
-                                                        control={control}
-                                                        label={t("lottery.customer")}
-                                                        type="select"
-                                                        isReadOnly={isLoading}
-                                                        onInputChange={(value: string) => {
-                                                            //  setCustomer(value);
-                                                            createReq.businessAgencyId = value;
-                                                            onChooseAgency();
-                                                        }}
-                                                        validationSchema={customerCreateSchema}
-                                                        options={agencies?.map((e) => ({
-                                                            label: e.name ?? "",
-                                                            value: e.businessAgencyId ?? "",
-                                                        }))}
-                                                        errors={errors}
-                                                    />
-                                                    {/* Business Agency Member Select */}
-                                                    <CmFormInput
-                                                        className="w-full ios:pb-20 android:pb-10"
-                                                        name="authorizedOfficer"
-                                                        control={control}
-                                                        label={t("lottery.authorizedOfficer")}
-                                                        type="select"
-                                                        isReadOnly={isLoading}
-                                                        onInputChange={(value: string) => {
-                                                            createReq.businessAgencyMemberId = value;
-                                                        }}
-                                                        validationSchema={customerCreateSchema}
-                                                        options={memberAgency?.map((e) => ({
-                                                            label: e.fullName ?? "",
-                                                            value: e.businessAgencyMemberId ?? "",
-                                                        }))}
-                                                        errors={errors}
-                                                    />
-                                                </>
-                                            )}
-
-                                            {customerType === "CUSTOMER" && (
-                                                <>
-                                                    <FormControl isReadOnly={isLoading} size="lg">
-                                                        <FormControlLabel>
-                                                            <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
-                                                        </FormControlLabel>
-                                                        <Input variant="outline" size="lg" >
-                                                            <InputField className='text-black text-xl'
-                                                                defaultValue={createReq.customerName ?? ''}
-                                                                onChangeText={(value) => {
-                                                                    createReq.customerName = value;
-                                                                }}
-                                                            />
-                                                        </Input>
-                                                    </FormControl>
-                                                    <FormControl isReadOnly={isLoading} size="lg">
-                                                        <FormControlLabel>
-                                                            <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
-                                                        </FormControlLabel>
-                                                        <Input variant="outline" size="lg" >
-                                                            <InputField className='text-black text-xl'
-                                                                defaultValue={createReq.citizenIdNumber ?? ''}
-                                                                onChangeText={(value) => {
-                                                                    createReq.citizenIdNumber = value;
-                                                                }}
-                                                            />
-                                                        </Input>
-                                                    </FormControl>
-
-                                                </>
-                                            )}
+                                            {/* Business Agency Member Select */}
                                             <CmFormInput
-                                                className="w-full"
-                                                name="address"
+                                                className="w-full ios:pb-20 android:pb-10"
+                                                name="authorizedOfficer"
                                                 control={control}
-                                                label="lottery.address"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={customerCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.customerAddress = value
+                                                label={t("lottery.authorizedOfficer")}
+                                                type="select"
+                                                isReadOnly={isLoading}
+                                                onInputChange={(value: string) => {
+                                                    createReq.businessAgencyMemberId = value;
                                                 }}
+                                                validationSchema={customerCreateSchema}
+                                                options={memberAgency?.map((e) => ({
+                                                    label: e.fullName ?? "",
+                                                    value: e.businessAgencyMemberId ?? "",
+                                                }))}
+                                                errors={errors}
                                             />
-                                            <Text className="text-lg text-black font-medium">
-                                                {t('lottery.note')}
-                                            </Text>
-                                            <Textarea size="lg" isReadOnly={isLoading}>
-                                                <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
-                                                    onChangeText={(value) => {
-                                                        createReq.description = value;
+                                        </>
+                                    )}
 
-                                                    }}
-                                                />
-                                            </Textarea>
-                                        </VStack>
+                                    {customerType === "CUSTOMER" && (
+                                        <>
+                                            <FormControl isReadOnly={isLoading} size="lg">
+                                                <FormControlLabel>
+                                                    <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
+                                                </FormControlLabel>
+                                                <Input variant="outline" size="lg" >
+                                                    <InputField className='text-black text-xl'
+                                                        defaultValue={createReq.customerName ?? ''}
+                                                        onChangeText={(value) => {
+                                                            createReq.customerName = value;
+                                                        }}
+                                                    />
+                                                </Input>
+                                            </FormControl>
+                                            <FormControl isReadOnly={isLoading} size="lg">
+                                                <FormControlLabel>
+                                                    <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
+                                                </FormControlLabel>
+                                                <Input variant="outline" size="lg" >
+                                                    <InputField className='text-black text-xl'
+                                                        defaultValue={createReq.citizenIdNumber ?? ''}
+                                                        onChangeText={(value) => {
+                                                            createReq.citizenIdNumber = value;
+                                                        }}
+                                                    />
+                                                </Input>
+                                            </FormControl>
 
-                                    </ScrollView>
-                                )}
+                                        </>
+                                    )}
+                                    <CmFormInput
+                                        className="w-full"
+                                        name="address"
+                                        control={control}
+                                        label="lottery.address"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                            createReq.customerAddress = value
+                                        }}
+                                    />
+                                    <Text className="text-lg text-black font-medium">
+                                        {t('lottery.note')}
+                                    </Text>
+                                    <Textarea size="lg" isReadOnly={isLoading}>
+                                        <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
+                                            onChangeText={(value) => {
+                                                createReq.description = value;
 
+                                            }}
+                                        />
+                                    </Textarea>
+                                </VStack>
+
+                            </ScrollView>
+                        )}
+
+                    </VStack>
+
+                )}
+                {tabIndex == 1 && (
+                    isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                        <ScrollView >
+                            <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
+                                <HStack className="flex justify-between items-center">
+                                    <Text
+                                        className="text-typography-900 font-bold flex-shrink"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.revenues')}
+                                    </Text>
+
+                                    <Button
+                                        size="md"
+                                        variant="solid"
+                                        onPress={() => setShowActionSheet(true)}
+                                    >
+                                        <ButtonText>{t('lottery.detail')}</ButtonText>
+                                    </Button>
+                                </HStack>
+                                <Divider />
+                                {incomes.map((income, index) => {
+                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'TOTAL_INCOME') {
+                                        return (
+                                            <Box key={index} className="bg-gray-100 p-5">
+                                                <HStack className="justify-between">
+                                                    <Text className="text-typography-900 font-bold">
+                                                        {t('lottery.addRevenue')}
+                                                    </Text>
+                                                    <Text className="text-md font-medium text-typography-900">
+                                                        {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                    </Text>
+                                                </HStack>
+                                            </Box>
+                                        );
+                                    }
+                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'RECEIVABLE') {
+                                        return (
+                                            <Box key={index} className="bg-gray-100 p-5">
+                                                <HStack className="justify-between">
+                                                    <Text className="text-typography-900 font-bold">
+                                                        {t('lottery.receivable')}
+                                                    </Text>
+                                                    <Text className="text-md font-medium text-typography-900">
+                                                        {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                    </Text>
+                                                </HStack>
+
+                                            </Box>
+                                        );
+                                    }
+                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE') {
+                                        return (
+                                            <HStack key={index} className="justify-between">
+                                                <Text className="text-typography-900 font-bold">
+                                                    {t('lottery.actuallyPayTM')}:
+                                                </Text>
+                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                    income.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack>
+                                        );
+                                    }
+                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'BANK_TRANSFERRED') {
+                                        return (
+                                            <HStack key={index} className="justify-between">
+                                                <Text className="text-typography-900 font-bold">
+                                                    {t('lottery.transferred')}:
+                                                </Text>
+                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                    income.amount = value;
+                                                    onAmountChange();
+
+                                                }} />
+
+                                            </HStack>
+                                        );
+                                    }
+                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'REMAINING_DEBT') {
+                                        return (
+                                            <Box key={index} className="bg-gray-100 p-5">
+                                                <HStack className="justify-between">
+                                                    <Text className="text-typography-900 font-bold">
+                                                        {t('lottery.inDebt')}:
+                                                    </Text>
+                                                    <Text className="text-md font-medium text-typography-900">
+                                                        {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                    </Text>
+                                                </HStack>
+
+                                            </Box>
+                                        );
+                                    }
+                                })}
                             </VStack>
+                            <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
+                                <HStack className="flex justify-between items-center">
+                                    <Text
+                                        className="text-typography-900 font-bold flex-shrink"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.expenses')}
+                                    </Text>
 
-                        )}
-                    />
-                    <Tab.Screen
-                        name={t('lottery.incomeExpenditure')}
-                        children={() => (
-                            isAgencyLoading || isIncomeLoading || isExpenditureLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                                <ScrollView >
-                                    <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
-                                        <HStack className="flex justify-between items-center">
-                                            <Text
-                                                className="text-typography-900 font-bold flex-shrink"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {t('lottery.revenues')}
-                                            </Text>
+                                    <Button
+                                        size="md"
+                                        variant="solid"
+                                        onPress={() => setShowActionSheetExpense(true)}
+                                    >
+                                        <ButtonText>{t('lottery.detail')}</ButtonText>
+                                    </Button>
+                                </HStack>
+                                <Divider />
+                                {expenditures.map((expenditure, index) => {
+                                    if (expenditure.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE') {
+                                        return (
+                                            <Box key={index} className="bg-gray-100 p-5">
+                                                <HStack className="justify-between">
+                                                    <Text className="text-typography-900 font-bold">
+                                                        {t('lottery.plusExpenses')}
+                                                    </Text>
+                                                    <Text className="text-md font-medium text-typography-900">
+                                                        {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
+                                                    </Text>
 
-                                            <Button
-                                                size="md"
-                                                variant="solid"
-                                                onPress={() => setShowActionSheet(true)}
-                                            >
-                                                <ButtonText>{t('lottery.detail')}</ButtonText>
-                                            </Button>
-                                        </HStack>
-                                        <Divider />
-                                        {incomes.map((income, index) => {
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'TOTAL_INCOME') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.addRevenue')}
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
-                                                    </Box>
-                                                );
-                                            }
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'RECEIVABLE') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.receivable')}
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
+                                                </HStack>
+                                            </Box>
+                                        );
+                                    }
+                                    if (expenditure.totalIncomeExpenditureId === 'PAYABLE') {
+                                        return (
+                                            <Box key={index} className="bg-gray-100 p-5">
+                                                <HStack className="justify-between">
+                                                    <Text className="text-typography-900 font-bold">
+                                                        {t('lottery.payable')}
+                                                    </Text>
+                                                    <Text className="text-md font-medium text-typography-900">
+                                                        {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
+                                                    </Text>
+                                                </HStack>
 
-                                                    </Box>
-                                                );
-                                            }
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE') {
-                                                return (
-                                                    <HStack key={index} className="justify-between">
-                                                        <Text className="text-typography-900 font-bold">
-                                                            {t('lottery.actuallyPayTM')}:
-                                                        </Text>
-                                                        <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                            income.amount = value;
-                                                            onAmountChange();
-                                                        }} />
-                                                    </HStack>
-                                                );
-                                            }
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'BANK_TRANSFERRED') {
-                                                return (
-                                                    <HStack key={index} className="justify-between">
-                                                        <Text className="text-typography-900 font-bold">
-                                                            {t('lottery.transferred')}:
-                                                        </Text>
-                                                        <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                            income.amount = value;
-                                                            onAmountChange();
+                                            </Box>
+                                        );
+                                    }
+                                    if (expenditure.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY') {
+                                        return (
+                                            <HStack key={index} className="justify-between">
+                                                <Text className="text-typography-900 font-bold">
+                                                    {t('lottery.actuallyExpenseTM')}:
+                                                </Text>
+                                                <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                    expenditure.amount = value;
+                                                    onAmountChangeBank();
+                                                }} />
+                                            </HStack>
+                                        );
+                                    }
+                                    if (expenditure.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
+                                        console.log('amount', expenditure.amount);
 
-                                                        }} />
+                                        return (
+                                            <HStack key={index} className="justify-between">
+                                                <Text className="text-typography-900 font-bold">
+                                                    {t('lottery.makeTransferRequest')}:
+                                                </Text>
+                                                <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 10} onChange={(value) => {
+                                                    expenditure.amount = value;
+                                                    onAmountChange();
 
-                                                    </HStack>
-                                                );
-                                            }
-                                            if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'REMAINING_DEBT') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.inDebt')}:
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
+                                                }} />
+                                            </HStack>
+                                        );
+                                    }
+                                })}
+                            </VStack>
+                        </ScrollView>
+                )}
 
-                                                    </Box>
-                                                );
-                                            }
-                                        })}
-                                    </VStack>
-                                    <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
-                                        <HStack className="flex justify-between items-center">
-                                            <Text
-                                                className="text-typography-900 font-bold flex-shrink"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {t('lottery.expenses')}
-                                            </Text>
-
-                                            <Button
-                                                size="md"
-                                                variant="solid"
-                                                onPress={() => setShowActionSheetExpense(true)}
-                                            >
-                                                <ButtonText>{t('lottery.detail')}</ButtonText>
-                                            </Button>
-                                        </HStack>
-                                        <Divider />
-                                        {expenditures.map((expenditure, index) => {
-                                            if (expenditure.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.plusExpenses')}
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
-                                                    </Box>
-                                                );
-                                            }
-                                            if (expenditure.totalIncomeExpenditureId === 'PAYABLE') {
-                                                return (
-                                                    <Box key={index} className="bg-gray-100 p-5">
-                                                        <HStack className="justify-between">
-                                                            <Text className="text-typography-900 font-bold">
-                                                                {t('lottery.payable')}
-                                                            </Text>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
-                                                            </Text>
-                                                        </HStack>
-
-                                                    </Box>
-                                                );
-                                            }
-                                            if (expenditure.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY') {
-                                                return (
-                                                    <HStack key={index} className="justify-between">
-                                                        <Text className="text-typography-900 font-bold">
-                                                            {t('lottery.actuallyExpenseTM')}:
-                                                        </Text>
-                                                        <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                            expenditure.amount = value;
-                                                            onAmountChangeBank();
-
-                                                        }} />
-                                                    </HStack>
-                                                );
-                                            }
-                                            if (expenditure.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
-                                                return (
-                                                    <HStack key={index} className="justify-between">
-                                                        <Text className="text-typography-900 font-bold">
-                                                            {t('lottery.makeTransferRequest')}:
-                                                        </Text>
-                                                        <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                            expenditure.amount = value;
-                                                            onAmountChange();
-
-                                                        }} />
-                                                    </HStack>
-                                                );
-                                            }
-                                            // if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'REMAINING_DEBT') {
-                                            //     return (
-                                            //         <Box key={index} className="bg-gray-100 p-5">
-                                            //             <HStack className="justify-between">
-                                            //                 <Text className="text-typography-900 font-bold">
-                                            //                     {t('lottery.inDebt')}:
-                                            //                 </Text>
-                                            //                 <Text className="text-md font-medium text-typography-900">
-                                            //                     {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                            //                 </Text>
-                                            //             </HStack>
-
-                                            //         </Box>
-                                            //     );
-                                            // }
-                                        })}
-                                    </VStack>
-                                </ScrollView>
-                        )}
-                    />
-                </Tab.Navigator>
-                <Button
-                    className="m-3  bg-blue-600"
-                    size="md"
-                    variant="solid"
-                    onPress={onSubmit}
-                    disabled={isLoading}
-                >
-                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                </Button>
 
             </VStack>
+            <Button
+                className="m-3  bg-blue-600"
+                size="md"
+                variant="solid"
+                onPress={onSubmit}
+                disabled={isLoading}
+            >
+                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+            </Button>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
                     <ActionsheetDragIndicatorWrapper>
@@ -1034,20 +1252,76 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     <ScrollView className="w-full" scrollEnabled={true}>
                         {
                             incomes.map((income, index) => (
-                                <VStack key={index} className="py-5">
+                                <VStack key={index}>
                                     {
-                                        income.incomeExpenditure ? <HStack className="justify-between items-center">
+                                        income.totalIncomeExpenditureId === 'INFLOW_LOTTERY_PRICE' ? <HStack className="justify-between items-center py-5">
                                             <HStack className="flex-1 gap-2">
-                                                <Text>{!income.incomeExpenditure?.displayOrder ? '' : income.incomeExpenditure?.displayOrder.toString()}.
+                                                <Text>{t('lottery.collectTicketMoney')}
                                                 </Text>
-                                                <Text>{income.incomeExpenditure?.content ?? ''}
+                                                <Text>{income.content}
                                                 </Text>
                                             </HStack>
                                             <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
                                                 income.amount = value;
                                                 onAmountChange();
                                             }} />
-                                        </HStack> : null
+                                        </HStack> :
+                                            income.totalIncomeExpenditureId === 'INFLOW_AUTHORITY_PAY_TAX' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{t('lottery.taxUQTT')}
+                                                    </Text>
+                                                    <Text>{income.content}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                    income.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : income.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{t('lottery.taxTNKTX')}
+                                                    </Text>
+                                                    <Text>{income.content}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                    income.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : income.totalIncomeExpenditureId === 'INFLOW_UNUSUAL_PRICE' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{t('lottery.inflowUnusualPrice')}
+                                                    </Text>
+                                                    <Text>{income.content}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                    income.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : income.totalIncomeExpenditureId === 'INFLOW_OTHER_DEBT' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{t('lottery.inflowOTherDept')}
+                                                    </Text>
+                                                    <Text>{income.content}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                    income.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : income.totalIncomeExpenditureId === 'INFLOW_OTHER' ? <HStack className="justify-between items-center">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{t('lottery.inflowOTher')}
+                                                    </Text>
+                                                    <Text>{income.content}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                    income.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : null
                                     }
 
                                 </VStack>
@@ -1092,23 +1366,9 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     <ScrollView className="w-full" scrollEnabled={true}>
                         {
                             expenditures.map((expenditure, index) => (
-                                <VStack key={index} className="py-5">
+                                <VStack key={index} >
                                     {
-                                        expenditure.incomeExpenditure ? <HStack className="justify-between items-center">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{index + 1}.
-                                                </Text>
-                                                <Text>{expenditure.incomeExpenditure?.content ?? ''}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                expenditure.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> : null
-                                    }
-                                    {
-                                        expenditure.totalIncomeExpenditureId === 'BONUS_PAYMENT' ? <HStack className="justify-between items-center">
+                                        expenditure.totalIncomeExpenditureId == 'BONUS_PAYMENT' ? <HStack className="justify-between items-center py-5">
                                             <HStack className="flex-1 gap-2">
                                                 <Text>{index + 1}.
                                                 </Text>
@@ -1119,8 +1379,42 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 expenditure.amount = value;
                                                 onAmountChange();
                                             }} />
+                                        </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_AUTHORITY_PAY' ? <HStack className="justify-between items-center py-5">
+                                            <HStack className="flex-1 gap-2">
+                                                <Text>{index + 1}.
+                                                </Text>
+                                                <Text>{t('lottery.expenseUQTT')}
+                                                </Text>
+                                            </HStack>
+                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                expenditure.amount = value;
+                                                onAmountChange();
+                                            }} />
+                                        </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_OTHER_1' ? <HStack className="justify-between items-center py-5">
+                                            <HStack className="flex-1 gap-2">
+                                                <Text>{index + 1}.
+                                                </Text>
+                                                <Text>{t('lottery.outflowOther1')}
+                                                </Text>
+                                            </HStack>
+                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                expenditure.amount = value;
+                                                onAmountChange();
+                                            }} />
+                                        </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_OTHER_2' ? <HStack className="justify-between items-center py-5">
+                                            <HStack className="flex-1 gap-2">
+                                                <Text>{index + 1}.
+                                                </Text>
+                                                <Text>{t('lottery.outflowOther2')}
+                                                </Text>
+                                            </HStack>
+                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                expenditure.amount = value;
+                                                onAmountChange();
+                                            }} />
                                         </HStack> : null
                                     }
+
                                 </VStack>
 
                             ))
@@ -1142,7 +1436,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             }} onDateSelect={function (date: string): void {
                 setValue('paymentOrderDate', date)
                 createReq.paymentOrderDate = date;
-                console.log(createReq.paymentOrderDate);
                 setCalendarVisible(false)
             }} />
             <CustomAlertDialog

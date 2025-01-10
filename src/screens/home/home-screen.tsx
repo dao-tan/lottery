@@ -144,76 +144,25 @@ const HomeScreen = () => {
         },
 
     ];
-    const options2 = [
-        {
-            icon: Truck,
-            label: "Phiếu bàn giao BKVT",
-            path: Paths.CustomerCreateScreen
-        },
-        {
-            icon: LayoutTemplate,
-            label: "Bảng liệt kê",
-            path: Paths.CustomerCreateScreen
-        },
-        {
-            icon: MonitorCheck,
-            label: "Màn hình kiểm đếm vé trúng",
-            path: Paths.CustomerCreateScreen
-        },
-    ];
-    const options3 = [
-        {
-            icon: ClipboardCheck,
-            label: "BBGN VTT giao thẩm định",
-            path: Paths.CustomerCreateScreen
-
-        },
-        {
-            icon: Tag,
-            label: "BBGN VTT NK lưu trữ",
-            path: Paths.CustomerCreateScreen
-
-        },
-        {
-            icon: PieChart,
-            label: "Báo cáo trả thưởng",
-            path: Paths.CustomerCreateScreen
-
-        },
-    ];
-    const navigationToProfileDetail = () => {
-
-    }
-    // const printTestPage = async () => {
-    //     try {
-    //         // Initialize the printer
-    //         await SunmiPrinterLibrary.prepare();
-    //         console.log("Printed successfully!");
-    //     } catch (error) {
-    //         console.error("Failed to print:", error);
-    //     }
-    // };
     return (
         <VStack className="p-4 h-full gap-4">
-            <Pressable onPress={navigationToProfileDetail}>
-                <HStack className="justify-between items-center" >
-                    <HStack space="md">
-                        <Avatar size="md" >
-                            <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
-                            <AvatarImage
-                                source={{
-                                    uri: API_URL! + userRes?.imageUrl,
-                                }}
-                            />
-                        </Avatar>
+            <HStack className="justify-between items-center" >
+                <HStack space="md">
+                    <Avatar size="md" >
+                        <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
+                        <AvatarImage
+                            source={{
+                                uri: API_URL! + userRes?.imageUrl,
+                            }}
+                        />
+                    </Avatar>
 
-                        <VStack>
-                            <Text>{userRes?.fullName}</Text>
-                            <Text>{userRes?.email}</Text>
-                        </VStack>
-                    </HStack>
+                    <VStack>
+                        <Text>{userRes?.fullName}</Text>
+                        <Text>{userRes?.email}</Text>
+                    </VStack>
                 </HStack>
-            </Pressable>
+            </HStack>
             {/* {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Error fetching todos</Heading> : ( */}
             {/* <ScrollView >
                 {prizeStructureRes?.map((e, index) => {
@@ -238,36 +187,7 @@ const HomeScreen = () => {
 
     );
 };
-const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: string; path: keyof RootStackParamList }[] }) => {
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const navigate = (path: keyof RootStackParamList) => {
-        if (path == null) return;
-        navigation.navigate(path);
-    };
 
-    return (
-        <Box className="rounded-xl border border-border-300 p-5 bg-gray-50">
-            <HStack className="flex-wrap gap-5 justify-evenly">
-                {options.map((e, index) => (
-                    <Pressable key={index} onPress={() => navigate(e.path)}>
-                        <VStack className="items-center max-w-[100px] gap-2">
-                            <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
-                                <Icon
-                                    as={e.icon}
-                                    size="xl"
-                                    className="text-typography-400 items-center text-blue-600"
-                                />
-                            </Box>
-                            <Text className="text-center text-black">
-                                {e.label}
-                            </Text>
-                        </VStack>
-                    </Pressable>
-                ))}
-            </HStack>
-        </Box>
-    );
-};
 
 
 

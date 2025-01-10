@@ -46,6 +46,14 @@ import { CreateTicketTransferStorageOrderScreen } from "@/src/screens/ticket-tra
 import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
 import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
 import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
+import codePush from 'react-native-code-push'
+import useCodePush from "../src/components/system/code-push/UseCodePush";
+import CodePushLoading from "../src/components/system/code-push/CodePushLoading";
+import { S } from "@expo/html-elements";
+import TicketRewardWordOrderScreen from "../src/screens/ticket-reward-work-order/ticket-reward-work-order";
+import DetailTicketRewardWordOrderScreen from "../src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
+import { CreateTicketRewardWordOrderScreen } from "../src/screens/ticket-reward-work-order/create-ticket-reward-work-order";
+
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -68,11 +76,18 @@ export const ThemeContext = React.createContext<ThemeContextType>({
     colorMode: "light",
     toggleColorMode: () => { },
 });
-
-export default function App() {
+// const App = codePush({
+//     checkFrequency: codePush.CheckFrequency.ON_APP_RESUME,
+//     installMode: codePush.InstallMode.ON_NEXT_SUSPEND,
+//     mandatoryInstallMode: codePush.InstallMode.IMMEDIATE,
+//     minimumBackgroundDuration: 600,
+// })(MainAppComponent)
+export default MainAppComponent;
+function MainAppComponent() {
     const [colorMode, setColorMode] = React.useState<"dark" | "light">(
         defaultTheme
     );
+    const { progress, syncMessage } = useCodePush(true);
 
     const toggleColorMode = async () => {
         setColorMode((prev) => (prev === "light" ? "dark" : "light"));
@@ -95,53 +110,111 @@ export default function App() {
                             backgroundColor: colorMode === "light" ? "#FFFFFF" : "#171717",
                         }}
                     >
-                        <NavigationIndependentTree>
-                            <NavigationContainer theme={MyTheme} i18nIsDynamicList={true}>
-                                <Stack.Navigator screenOptions={{ headerShown: false }}>
-                                    <Stack.Screen component={SignIn} name={Paths.SignIn} />
-                                    <Stack.Screen component={BottomTab} name={Paths.Home} />
-                                    <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />
-                                    <Stack.Screen component={ProfileDetailScreen} name={Paths.ProfileDetailScreen} />
-                                    <Stack.Screen component={DetailPrizeStructure} name={Paths.DetailPrizeStructure} />
-                                    <Stack.Screen component={TicketRewardOrderScreen} name={Paths.TicketRewardOrderScreen} />
-                                    <Stack.Screen component={CreateTicketRewardOrderScreen} name={Paths.CreateTicketRewardOrderScreen} />
-                                    <Stack.Screen component={CreateTicketRewardOrderAgencyScreen} name={Paths.CreateTicketRewardOrderAgencyScreen} />
-                                    <Stack.Screen component={CustomerCreateScreen} name={Paths.CustomerCreateScreen} />
-                                    <Stack.Screen component={DetailTicketRewardOrderScreen} name={Paths.DetailTicketRewardOrderScreen} />
-                                    <Stack.Screen component={TicketRewardOrderAgencyScreen} name={Paths.TicketRewardOrderAgencyScreen} />
-                                    <Stack.Screen component={DetailTicketRewardOrderAgencyScreen} name={Paths.DetailTicketRewardOrderAgencyScreen} />
-                                    <Stack.Screen component={TicketReturnOrderAgencyScreen} name={Paths.TicketReturnOrderAgencyScreen} />
-                                    <Stack.Screen component={DetailTicketReturnOrderAgencyScreen} name={Paths.DetailTicketReturnOrderAgencyScreen} />
-                                    <Stack.Screen component={CreateTicketReturnOrderAgencyScreen} name={Paths.CreateTicketReturnOrderAgencyScreen} />
-                                    <Stack.Screen component={TicketReturnOrderCompanyScreen} name={Paths.TicketReturnOrderCompanyScreen} />
-                                    <Stack.Screen component={DetailTicketReturnOrderCompanyScreen} name={Paths.DetailTicketReturnOrderCompanyScreen} />
-                                    <Stack.Screen component={CreateTicketReturnOrderCompanyScreen} name={Paths.CreateTicketReturnOrderCompanyScreen} />
-                                    <Stack.Screen component={TicketRewardOrderDeliverScreen} name={Paths.TicketRewardOrderDeliverScreen} />
-                                    <Stack.Screen component={DetailTicketRewardOrderDeliveryScreen} name={Paths.DetailTicketRewardOrderDeliveryScreen} />
-                                    <Stack.Screen component={CreateTicketRewardOrderDeliverScreen} name={Paths.CreateTicketRewardOrderDeliverScreen} />
-                                    <Stack.Screen component={PaymentOrderScreen} name={Paths.PaymentOrderScreen} />
-                                    <Stack.Screen component={DetailPaymentOrderScreen} name={Paths.DetailPaymentOrderScreen} />
-                                    <Stack.Screen component={CreatePaymentOrderScreen} name={Paths.CreatePaymentOrderScreen} />
-                                    {/*PHIEU DE NGHI CK */}
-                                    <Stack.Screen component={BankTransferRequestScreen} name={Paths.BankTransferRequestScreen} />
-                                    <Stack.Screen component={BankTransferRequestDetailScreen} name={Paths.BankTransferRequestDetailScreen} />
-                                    <Stack.Screen component={BankTransferRequestCreateScreen} name={Paths.BankTransferRequestCreateScreen} />
-                                    {/*PHIẾU BÀN GIAO VÉ TRÚNG NHẬP KHO LƯU TRỮ */}
-                                    <Stack.Screen component={TicketTransferStorageOrderScreen} name={Paths.TicketTransferStorageOrderScreen} />
-                                    <Stack.Screen component={DetailTicketTransferStorageOrderScreen} name={Paths.DetailTicketTransferStorageOrderScreen} />
-                                    <Stack.Screen component={CreateTicketTransferStorageOrderScreen} name={Paths.CreateTicketTransferStorageOrderScreen} />
+                        {
+                            // progress || syncMessage ? (
+                            //     <CodePushLoading progress={progress} subHeader={syncMessage} />
+                            // ) :
+                            <NavigationIndependentTree>
+                                <NavigationContainer theme={MyTheme} i18nIsDynamicList={true}>
+                                    <Stack.Navigator screenOptions={{ headerShown: false }}>
+                                        <Stack.Screen component={SignIn} name={Paths.SignIn} />
+                                        <Stack.Screen component={BottomTab} name={Paths.Home} />
+                                        <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />
+                                        <Stack.Screen component={ProfileDetailScreen} name={Paths.ProfileDetailScreen} />
+                                        <Stack.Screen component={DetailPrizeStructure} name={Paths.DetailPrizeStructure} />
+                                        <Stack.Screen component={TicketRewardOrderScreen} name={Paths.TicketRewardOrderScreen} />
+                                        <Stack.Screen component={CreateTicketRewardOrderScreen} name={Paths.CreateTicketRewardOrderScreen} />
+                                        <Stack.Screen component={CreateTicketRewardOrderAgencyScreen} name={Paths.CreateTicketRewardOrderAgencyScreen} />
+                                        <Stack.Screen component={CustomerCreateScreen} name={Paths.CustomerCreateScreen} />
+                                        <Stack.Screen component={DetailTicketRewardOrderScreen} name={Paths.DetailTicketRewardOrderScreen} />
+                                        <Stack.Screen component={TicketRewardOrderAgencyScreen} name={Paths.TicketRewardOrderAgencyScreen} />
+                                        <Stack.Screen component={DetailTicketRewardOrderAgencyScreen} name={Paths.DetailTicketRewardOrderAgencyScreen} />
+                                        <Stack.Screen component={TicketReturnOrderAgencyScreen} name={Paths.TicketReturnOrderAgencyScreen} />
+                                        <Stack.Screen component={DetailTicketReturnOrderAgencyScreen} name={Paths.DetailTicketReturnOrderAgencyScreen} />
+                                        <Stack.Screen component={CreateTicketReturnOrderAgencyScreen} name={Paths.CreateTicketReturnOrderAgencyScreen} />
+                                        <Stack.Screen component={TicketReturnOrderCompanyScreen} name={Paths.TicketReturnOrderCompanyScreen} />
+                                        <Stack.Screen component={DetailTicketReturnOrderCompanyScreen} name={Paths.DetailTicketReturnOrderCompanyScreen} />
+                                        <Stack.Screen component={CreateTicketReturnOrderCompanyScreen} name={Paths.CreateTicketReturnOrderCompanyScreen} />
+                                        <Stack.Screen component={TicketRewardOrderDeliverScreen} name={Paths.TicketRewardOrderDeliverScreen} />
+                                        <Stack.Screen component={DetailTicketRewardOrderDeliveryScreen} name={Paths.DetailTicketRewardOrderDeliveryScreen} />
+                                        <Stack.Screen component={CreateTicketRewardOrderDeliverScreen} name={Paths.CreateTicketRewardOrderDeliverScreen} />
+                                        <Stack.Screen component={PaymentOrderScreen} name={Paths.PaymentOrderScreen} />
+                                        <Stack.Screen component={DetailPaymentOrderScreen} name={Paths.DetailPaymentOrderScreen} />
+                                        <Stack.Screen component={CreatePaymentOrderScreen} name={Paths.CreatePaymentOrderScreen} />
+                                        {/*PHIEU DE NGHI CK */}
+                                        <Stack.Screen component={BankTransferRequestScreen} name={Paths.BankTransferRequestScreen} />
+                                        <Stack.Screen component={BankTransferRequestDetailScreen} name={Paths.BankTransferRequestDetailScreen} />
+                                        <Stack.Screen component={BankTransferRequestCreateScreen} name={Paths.BankTransferRequestCreateScreen} />
+                                        {/*PHIẾU BÀN GIAO VÉ TRÚNG NHẬP KHO LƯU TRỮ */}
+                                        <Stack.Screen component={TicketTransferStorageOrderScreen} name={Paths.TicketTransferStorageOrderScreen} />
+                                        <Stack.Screen component={DetailTicketTransferStorageOrderScreen} name={Paths.DetailTicketTransferStorageOrderScreen} />
+                                        <Stack.Screen component={CreateTicketTransferStorageOrderScreen} name={Paths.CreateTicketTransferStorageOrderScreen} />
 
-                                    <Stack.Screen component={AgencyInfoScreen} name={Paths.AgencyInfoScreen} />
-                                    <Stack.Screen component={CreateAgencyInfoScreen} name={Paths.CreateAgencyInfoScreen} />
-                                    <Stack.Screen component={TicketTransferExpertiseOrderScreen} name={Paths.TicketTransferExpertiseOrderScreen} />
-                                    <Stack.Screen component={TicketTransferExpertiseOrderDetailScreen} name={Paths.TicketTransferExpertiseOrderDetailScreen} />
-                                    <Stack.Screen component={TicketTransferExpertiseOrderCreateScreen} name={Paths.TicketTransferExpertiseOrderCreateScreen} />
-                                </Stack.Navigator >
-                            </NavigationContainer >
-                        </NavigationIndependentTree >
+                                        <Stack.Screen component={AgencyInfoScreen} name={Paths.AgencyInfoScreen} />
+                                        <Stack.Screen component={CreateAgencyInfoScreen} name={Paths.CreateAgencyInfoScreen} />
+                                        <Stack.Screen component={TicketTransferExpertiseOrderScreen} name={Paths.TicketTransferExpertiseOrderScreen} />
+                                        <Stack.Screen component={TicketTransferExpertiseOrderDetailScreen} name={Paths.TicketTransferExpertiseOrderDetailScreen} />
+                                        <Stack.Screen component={TicketTransferExpertiseOrderCreateScreen} name={Paths.TicketTransferExpertiseOrderCreateScreen} />
+                                        {/*BANG LIET KE */}
+                                        <Stack.Screen component={TicketRewardWordOrderScreen} name={Paths.TicketRewardWordOrderScreen} />
+                                        <Stack.Screen component={DetailTicketRewardWordOrderScreen} name={Paths.DetailTicketRewardWordOrderScreen} />
+                                        <Stack.Screen component={CreateTicketRewardWordOrderScreen} name={Paths.CreateTicketRewardWordOrderScreen} />
+                                    </Stack.Navigator >
+                                </NavigationContainer >
+                            </NavigationIndependentTree >
+                        }
+
                     </SafeAreaView >
                 </GluestackUIProvider >
             </ThemeContext.Provider >
         </QueryClientProvider >
     );
 }
+// import * as React from 'react';
+// import { Text, View } from 'react-native';
+// import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
+// import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+// import { SafeAreaView } from 'react-native-safe-area-context';
+
+// function HomeScreen() {
+//     return (
+//         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+//             <Text>Homssssse!</Text>
+//         </View>
+//     );
+// }
+
+// function SettingsScreen() {
+//     return (
+//         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+//             <Text>Settings!</Text>
+//         </View>
+//     );
+// }
+
+// const Tab = createMaterialTopTabNavigator();
+
+// export default function App() {
+//     return (
+//         <SafeAreaView
+//             style={{
+//                 flex: 1,
+//             }}>
+//             <NavigationIndependentTree>
+//                 <NavigationContainer>
+//                     <Tab.Navigator
+//                         screenOptions={{
+//                             tabBarLabelStyle: { fontSize: 12 },
+//                             tabBarItemStyle: { width: 100 },
+//                             tabBarStyle: { backgroundColor: 'powderblue' },
+//                         }}
+//                     >
+//                         <Tab.Screen name="Home" component={HomeScreen} />
+//                         <Tab.Screen name="Settings" component={SettingsScreen} />
+//                     </Tab.Navigator>
+//                 </NavigationContainer>
+//             </NavigationIndependentTree>
+//         </SafeAreaView>
+
+//     );
+// }

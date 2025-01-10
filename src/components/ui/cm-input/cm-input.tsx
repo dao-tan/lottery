@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, ChevronDownIcon } from 'lucide-react-native';
+import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
 import { FormControl, FormControlError, FormControlErrorIcon, FormControlErrorText, FormControlLabel, FormControlLabelText } from '../form-control';
-import { Input, InputField } from '../input';
+import { Input, InputField, InputSlot } from '../input';
 import { ActivityIndicator } from 'react-native';
 import { Select, SelectTrigger, SelectInput, SelectIcon, SelectPortal, SelectBackdrop, SelectContent, SelectDragIndicatorWrapper, SelectDragIndicator, SelectItem } from '../select';
 import CalendarPicker from '../../system/calendar/calendar';
+import { Button, ButtonText, ChevronDownIcon, HStack, Icon, View } from '../../ui'
 
 interface CmInputProps {
     className: string;
@@ -75,8 +76,8 @@ const CmInput: React.FC<CmInputProps> = ({
                 <FormControlLabel>
                     <FormControlLabelText>{label}</FormControlLabelText>
                     {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
-                </FormControlLabel> }
-            
+                </FormControlLabel>}
+
 
             {type === "select" ? (
                 <Select
@@ -123,6 +124,12 @@ const CmInput: React.FC<CmInputProps> = ({
                             )}
                         </>
                     )}
+                    {type === 'datepicker' && (
+                        <InputSlot onPress={handleInPutPress}>
+                            <Icon className="mr-3" as={CalendarIcon} size="md" />
+                        </InputSlot>
+                    )}
+
                     {type === "text" && (
                         <InputField
                             value={value}

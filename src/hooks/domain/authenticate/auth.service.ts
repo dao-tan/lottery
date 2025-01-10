@@ -31,12 +31,12 @@ export const AuthService = {
       throw new Error('Login failed'); // Rethrow the error to be caught in the query
     }
   },
-  isCheckPhoneUser(phoneNumber: string) {
-    return apiClient.get<Response<boolean>>(`/api/login-otp/${phoneNumber}`);
+ async isCheckPhoneUser(phoneNumber: string) {
+    return await apiClient.get<Response<boolean>>(`/api/login-otp/${phoneNumber}`);
   },
 
-  sendOTP(phoneNumber: string) {
-    return apiClient.post<Response<string>>(`api/login-otp/send-otp/${phoneNumber}`, {});
+ async sendOTP(phoneNumber: string) {
+    return (await apiClient.post<Response<string>>(`api/login-otp/send-otp/${phoneNumber}`, {})).data.data;
   },
 
   // loginOtp(req: { phoneNumber: string, otp: string }) {

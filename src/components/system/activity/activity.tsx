@@ -7,6 +7,7 @@ import { useActivity } from "../../../hooks/domain/activity/use-activity";
 import Refresh from "../../ui/error/error";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { format } from "date-fns";
+import { API_URL } from "../../../services/instance";
 
 interface CustomCmActivityProps {
     pageId: string,
@@ -17,15 +18,15 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
     const { useActivityByIdQuery } = useActivity();
     const { data: activities, refetch, isLoading, isError, isSuccess } = useActivityByIdQuery(pageId, pageKey);
     const [isRefreshing, setIsRefreshing] = React.useState(false);
-    useEffect(() => {
-        if (pageId && pageKey) {
-            refetch();
-        }
-        if (isSuccess) {
-            console.log(activities);
+    // useEffect(() => {
+    //     if (pageId && pageKey) {
+    //         refetch();
+    //     }
+    //     if (isSuccess) {
+    //         console.log(activities);
 
-        }
-    }, [pageId, pageKey]);
+    //     }
+    // }, [pageId, pageKey]);
     const onRefresh = React.useCallback(() => {
         setIsRefreshing(true);
         setTimeout(async () => {
@@ -43,10 +44,10 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
                         <HStack className="items-center gap-3 flex-wrap">
                             {/* Avatar */}
                             <Avatar size="sm">
-                                <AvatarFallbackText>Jane Doe</AvatarFallbackText>
+                                <AvatarFallbackText>{item.createdUserName}</AvatarFallbackText>
                                 <AvatarImage
                                     source={{
-                                        uri: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80",
+                                        uri: API_URL! + item.createdUserImage,
                                     }}
                                 />
                                 <AvatarBadge />
@@ -60,18 +61,14 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
                                 <Text className="text-md text-typography-700">
                                     {item.content}
                                 </Text>
-                                <Text className="text-md text-gray-500">
+                                {/* <Text className="text-md text-gray-500">
                                     {item?.createDate
                                         ? format(
-                                            new Date(
-                                                item.createDate
-                                                    .replace(" ", "T")
-                                                    .replace("+07", "+07:00")
-                                            ),
+                                            item?.createDate,
                                             "dd/MM/yyyy HH:mm"
                                         )
                                         : null}
-                                </Text>
+                                </Text> */}
                             </HStack>
                         </HStack>
                     </VStack>

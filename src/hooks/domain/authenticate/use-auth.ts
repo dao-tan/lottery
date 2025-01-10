@@ -59,6 +59,6 @@ export const useAuth = () => {
     useLoginMutation,
     useGetEmailUserQuery,
     useSendOtpUserMutation,
-    useLoginOtpMutation
+    useLoginOtpMutation,
   };
 };

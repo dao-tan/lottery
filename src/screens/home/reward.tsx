@@ -61,25 +61,25 @@ const RewardScreen = () => {
             label: "Phiếu bàn\ngiao BKVT",
             path: Paths.TicketRewardOrderDeliverScreen
         },
-        // {
-        //     icon: LayoutDashboardIcon,
-        //     label: "Bảng\nliệt kê",
-        //     path: null
-        // },
         {
-            icon: MonitorCheckIcon,
-            label: "Phiếu bàn giao\nvé trúng thẩm định",
-            path: Paths.TicketTransferExpertiseOrderScreen
+            icon: LayoutDashboardIcon,
+            label: "Bảng\nliệt kê",
+            path: Paths.TicketRewardWordOrderScreen
         },
+
 
     ];
     const options3 = [
         {
             icon: TruckIcon,
-            label: "BBGN VTT\nNK lưu trữ",
+            label: "BBGN VT\nNK lưu trữ",
             path: Paths.TicketTransferStorageOrderScreen
         },
-
+        {
+            icon: MonitorCheckIcon,
+            label: "Phiếu bàn giao\nvé trúng thẩm định",
+            path: Paths.TicketTransferExpertiseOrderScreen
+        },
     ];
     const navigationToProfileDetail = () => {
 
