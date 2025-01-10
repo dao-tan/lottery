@@ -231,9 +231,18 @@
       "expenseUQTT": "Chi UQTT",
       "outflowOther1": "Chi khác (1)",
       "outflowOther2": "Chi khác (2)",
-      "share": "Chia sẻ"
+      "share": "Chia sẻ",
+      "returnTicketCountingScreenAccounting": "Báo cáo kiểm đếm vé trả lại - Kế toán",
+      "codeNumber": "Phiếu mã hoá",
+      "quantityForRewardOrder": "SL vé theo bảng kê",
+      "actualQuantity*": "SL thực tế"
     },
     "com": {
+      "redundant": "Thừa",
+      "lack": "Thiếu",
+      "countingTime": "Lần đếm",
+      "performer": "Người thực hiện",
+      "performDate": "Ngày thực hiện",
       "returnProcess": "Trả duyệt",
       "approveProcess": "Duyệt",
       "reject": "Từ chối",
@@ -254,6 +263,9 @@
       "role": "Quyền",
       "completed": "Hoàn thành",
       "processing": "Đang thực hiện"
+    },
+    "placeholder": {
+      "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm."
     }
   }
 }

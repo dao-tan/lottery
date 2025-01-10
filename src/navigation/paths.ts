@@ -41,4 +41,7 @@ export const enum Paths {
   TicketRewardWordOrderScreen = "TicketRewardWordOrderScreen",
   DetailTicketRewardWordOrderScreen = "DetailTicketRewardWordOrderScreen",
   CreateTicketRewardWordOrderScreen = "CreateTicketRewardWordOrderScreen",
+
+  // Vé ế
+  ReturnTicketCountingScreenAccounting = "ReturnTicketCountingScreenAccounting"
 }

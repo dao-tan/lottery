@@ -47,6 +47,10 @@ export type RootStackParamList = {
   [Paths.TicketRewardWordOrderScreen]: undefined;
   [Paths.DetailTicketRewardWordOrderScreen]: { id: string };
   [Paths.CreateTicketRewardWordOrderScreen]: { action: Actions, id?: string };
+
+
+  // VE E
+  [Paths.ReturnTicketCountingScreenAccounting]: undefined;
 };
 
 export type RootScreenProps<

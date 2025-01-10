@@ -57,3 +57,14 @@ export const isUndefinedOrWhiteSpace = (val: string) => {
 export const isNullOrWhiteSpace = (str: string| null) => {
         return !str || /^\s*$/.test(str);
     }
+
+
+export const toDotNumberUnit = (value: number) => {
+    if (!value)
+    {
+        return value;
+    }
+
+    let nbr = Number((value + '').replace(/,|-/g, ""));
+    return (nbr + '').replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+}
