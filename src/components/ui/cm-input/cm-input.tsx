@@ -91,12 +91,10 @@ const CmInput: React.FC<CmInputProps> = ({
                     <SelectPortal>
                         <SelectBackdrop />
                         <SelectContent className="h-full">
-                            {options.length > 0 ? (
+                            {options.length > 0 && (
                                 options.map((option, index) => (
                                     <SelectItem key={index} label={option.label} value={option.value} />
                                 ))
-                            ) : (
-                                <ActivityIndicator className="items-center" size="small" />
                             )}
                         </SelectContent>
                     </SelectPortal>

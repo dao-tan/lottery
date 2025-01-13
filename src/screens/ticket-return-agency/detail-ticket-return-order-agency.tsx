@@ -258,6 +258,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 </Box>
 
                 <Tab.Navigator
+                    id={undefined}
                     screenOptions={{
                         tabBarActiveTintColor: '#2563eb',
                         tabBarInactiveTintColor: 'gray',

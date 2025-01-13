@@ -232,10 +232,14 @@
       "outflowOther1": "Chi khác (1)",
       "outflowOther2": "Chi khác (2)",
       "share": "Chia sẻ",
-      "returnTicketCountingScreenAccounting": "Báo cáo kiểm đếm vé trả lại - Kế toán",
+      "returnTicketCountingScreenAccounting": "BC kiểm đếm VTL - Kế toán",
       "codeNumber": "Phiếu mã hoá",
       "quantityForRewardOrder": "SL vé theo bảng kê",
-      "actualQuantity*": "SL thực tế"
+      "actualQuantity*": "SL thực tế",
+      "traditionalTicketNonConsumedResultReport": "BC kết quả kiểm đếm vé xs truyền thống không tiêu thụ hết",
+      "realCheck": "Thực kiểm",
+      "releasePlanManagementSubsystem": "Kế hoạch in",
+      "ticketPrintingPlan": "Kế hoạch in vé xổ số truyền thống"
     },
     "com": {
       "redundant": "Thừa",

@@ -1,4 +1,5 @@
-﻿import { HStack,
+﻿import {
+    HStack,
     Text,
     Heading,
     VStack,
@@ -25,21 +26,26 @@
     ButtonText,
     ActionsheetItem,
     ActionsheetItemText,
-    ChevronRightIcon, } from '@common-ui';
-import React, {useState} from 'react';
+    ChevronRightIcon,
+    Center,
+} from '@common-ui';
+import React, { useCallback, useState } from 'react';
 import {
     useTicketReturnCountingScreen
 } from "@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {ActivityIndicator, Pressable} from "react-native";
-import {FilterIcon, QrCodeIcon} from "lucide-react-native";
+import { t } from "i18next";
+import { ActivityIndicator, Pressable } from "react-native";
+import { FilterIcon, QrCodeIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import moment from "moment";
-import {toDotNumberUnit} from "@/src/common/util/util";
+import { toDotNumberUnit } from "@/src/common/util/util";
+import { debounce } from 'lodash';
+import CmScannerQrCode from '../../components/system/scanner/scaner';
 
 const ReturnTicketCountingScreenAccounting = () => {
+    const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
 
     // --------- USE STATES --------- //
     const [textSearch, setTextSearch] = useState<string | null>(null);
@@ -50,7 +56,7 @@ const ReturnTicketCountingScreenAccounting = () => {
     // --------- USE QUERIES, MUTATIONS --------- //
     const { useGetReportDetails } = useTicketReturnCountingScreen();
     const { data: listOfData, error, isLoading, isError, refetch } = useGetReportDetails(
-        {codeNumber: textSearch},
+        { codeNumber: textSearch },
     );
     // --------- USE QUERIES, MUTATIONS --------- //
 
@@ -65,37 +71,43 @@ const ReturnTicketCountingScreenAccounting = () => {
         }, 2000);
     }, []);
     // --------- USE CALLBACK --------- //
-
-
+    const debouncedSetTextSearch = useCallback(
+        debounce((value) => {
+            setTextSearch(value);
+        }, 300), // 300ms debounce
+        []
+    );
+    if (isScannerOpen) {
+        return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
+            setTextSearch(e);
+        }} onClose={() => setScannerOpen(false)} />)
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
-                    space="xl">
+                space="xl">
                 <Box className="md:hidden">
-                    <MobileHeader title={t('lottery.returnTicketCountingScreenAccounting')} rightComponent={
-                        <Pressable onPress={null}>
-                            <Icon as={FilterIcon} className="text-blue-500" size='xl' />
-                        </Pressable>
-                    } />
+                    <MobileHeader title={t('lottery.returnTicketCountingScreenAccounting')} />
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input className="text-center md:hidden border-border-100 flex-1">
                         <InputField size="xl"
-                                    placeholder={t("placeholder.enterEncodedBallotCountForCounting")}
-                                    defaultValue={''}
-                                    onChangeText={(e) => {
-                                    }}
+                            placeholder={t("placeholder.enterEncodedBallotCountForCounting")}
+                            defaultValue={textSearch}
+                            onChangeText={(e) => {
+                                debouncedSetTextSearch(e);
+                            }}
                         />
                         <InputSlot className="pr-3">
-                            <Pressable onPress={null}>
+                            <Pressable onPress={() => setScannerOpen(true)}>
                                 <Icon as={QrCodeIcon} size="md" className="text-gray-500" />
                             </Pressable>
                         </InputSlot>
                     </Input>
                 </HStack>
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !listOfData.length) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
@@ -104,23 +116,7 @@ const ReturnTicketCountingScreenAccounting = () => {
                                 return (
                                     <Pressable key={index} onPress={null}>
                                         <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                            <HStack className="justify-between" space="md" reversed={true}>
-                                                <Box
-                                                    // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                    className={`border border-border-300 rounded-lg py-2 px-5 ${item.statusId === 'CODE_NUMBER_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? "bg-green-500" : item.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? "bg-red-600"
-                                                            : ""
-                                                    }`}
-                                                >
-                                                    <Text
-                                                        className="text-md text-white"
-                                                        numberOfLines={1} // Single line with ellipses
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        { t(item.statusName) }
-                                                    </Text>
-                                                </Box>
-                                            </HStack>
+
 
                                             <HStack className="justify-between" space="md" reversed={false}>
                                                 <Text
@@ -192,14 +188,21 @@ const ReturnTicketCountingScreenAccounting = () => {
 
                                                 <Box></Box>
                                             </HStack>
+                                            <HStack className="justify-between" space="md">
+                                                <Center className={`border border-border-300 rounded-lg py-2 px-5 ${item.statusId === 'CODE_NUMBER_STATUS_NEW'
+                                                    ? "bg-primary-500" : item.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? "bg-green-600" : item.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? "bg-red-600"
+                                                        : ""
+                                                    }`}>
+                                                    <Text
+                                                        className="text-md text-white"
+                                                        numberOfLines={1} // Single line with ellipses
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {t(item.statusName)}
+                                                    </Text>
+                                                </Center>
 
-                                            <HStack className="justify-between" space="md" reversed={true}>
-
-
-                                                <Box
-                                                    // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                    className={`border border-border-300 rounded-lg py-2 px-5`}
-                                                >
+                                                <Center className={`border border-border-300 rounded-lg py-2 px-5`}>
                                                     <Text
                                                         className="text-typography-900 text-lg font-semibold"
                                                         numberOfLines={2} // Limit to 2 lines
@@ -207,7 +210,7 @@ const ReturnTicketCountingScreenAccounting = () => {
                                                     >
                                                         {t('com.countingTime')}: {item.currentTime == -1 ? '3' : item.currentTime}
                                                     </Text>
-                                                </Box>
+                                                </Center>
                                             </HStack>
 
                                         </VStack>

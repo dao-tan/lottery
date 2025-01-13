@@ -6,6 +6,8 @@ import {
   MessageCircle,
   User,
   SlidersHorizontal,
+  PlaneIcon,
+  PrinterIcon,
 } from "lucide-react-native";
 import { Box, Text } from "../../components/ui";
 import MobileModeChangeButton from "./mobile-mode-change-button";
@@ -19,6 +21,7 @@ import TicketReturnScreen from "./ticket-return";
 import AgencyScreen from "./agency";
 import RewardScreen from "./reward";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
+import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
 
 
 const bottomTabs = [
@@ -46,12 +49,20 @@ const bottomTabs = [
     screen: <AgencyScreen />,
     permission: 'nav.agency', // Requires `nav.agency` permission
   },
+
+  {
+    icon: PrinterIcon,
+    label: t('lottery.releasePlanManagementSubsystem'),
+    screen: <ReleasePlanManagementSubsystem />,
+    permission: 'nav.releasePlanManagementSubsystem', // Always visible
+  },
   {
     icon: User,
     label: t('lottery.another'),
     screen: <MobileProfilePage />,
     permission: null, // Always visible
   },
+
 ];
 
 const BottomTab = () => {

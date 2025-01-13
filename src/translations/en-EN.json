@@ -199,7 +199,11 @@
       "expenseUQTT": "Chi UQTT",
       "outflowOther1": "Chi khác (1)",
       "outflowOther2": "Chi khác (2)",
-      "share": "Share"
+      "share": "Share",
+      "traditionalTicketNonConsumedResultReport": "Report on the results of counting unsold traditional lottery tickets",
+      "realCheck": "Real check",
+      "releasePlanManagementSubsystem": "Release plan management sub system",
+      "ticketPrintingPlan": "Kế hoạch in vé xổ số truyền thống"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

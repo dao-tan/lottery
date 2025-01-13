@@ -76,11 +76,9 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const { useTicketRewardOrderByIdQuery, useExportHtmlForm } = useTicketRewardOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useTicketRewardOrderByIdQuery(route.params.id);
     const { mutateAsync: exportHtmlFormAsync } = useExportHtmlForm();
-    const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTickerRewardOrderUpdateMutation } = useTicketRewardOrder();
     const { mutateAsync } = useTickerRewardOrderUpdateMutation();
-    const [showPdf, setShowPdf] = useState(false);
     const navigateToEdit = (id: string) => {
         if (res?.customerTypeId == "AGENCY") {
             navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
@@ -435,7 +433,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 />
                 {tabIndex == 0 && (
                     <VStack>
-                        {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                        {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : !isSuccess ? null : (
                             <VStack className="h-full">
                                 <ScrollView className="flex-1" refreshControl={
                                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -543,7 +541,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 <Menu
                                                     placement="top"
                                                     offset={5}
-                                                    disabledKeys={res?.statusId == 'TICKET_REWARD_ORDER_STATUS_DONE' ? ['TICKET_REWARD_ORDER_STATUS_DONE'] : []}
+                                                    disabledKeys={[res.statusId]}
                                                     trigger={({ ...triggerProps }) => {
                                                         return (
                                                             <Button className={`border - 300 rounded - lg py - 2 px - 5 ${res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
@@ -559,14 +557,11 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         );
                                                     }}
                                                 >
-                                                    <MenuItem onPress={() => handleUpdateStatus("TICKET_REWARD_ORDER_STATUS_NEW")} key="TICKET_REWARD_ORDER_STATUS_NEW" textValue="TICKET_REWARD_ORDER_STATUS_NEW">
+                                                    <MenuItem onPress={() => res?.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW' ? null : handleUpdateStatus("TICKET_REWARD_ORDER_STATUS_NEW")} key="TICKET_REWARD_ORDER_STATUS_NEW" textValue="TICKET_REWARD_ORDER_STATUS_NEW">
                                                         <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
                                                     </MenuItem>
-                                                    <MenuItem onPress={() => handleUpdateStatus("TICKET_REWARD_ORDER_STATUS_APPROVED")} key="TICKET_REWARD_ORDER_STATUS_APPROVED" textValue="TICKET_REWARD_ORDER_STATUS_APPROVED">
+                                                    <MenuItem onPress={() => res?.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? null : handleUpdateStatus("TICKET_REWARD_ORDER_STATUS_APPROVED")} key="TICKET_REWARD_ORDER_STATUS_APPROVED" textValue="TICKET_REWARD_ORDER_STATUS_APPROVED">
                                                         <MenuItemLabel size="xl">{t('com.approval')}</MenuItemLabel>
-                                                    </MenuItem>
-                                                    <MenuItem onPress={() => handleUpdateStatus("TICKET_REWARD_ORDER_STATUS_DONE")} key="TICKET_REWARD_ORDER_STATUS_DONE" textValue="TICKET_REWARD_ORDER_STATUS_DONE">
-                                                        <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
                                                     </MenuItem>
                                                 </Menu>
 
@@ -917,17 +912,4 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: TicketRewardedOrderDetai
         </VStack>
     );
 };
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'flex-start',
-        alignItems: 'center',
-        marginTop: 25,
-    },
-    pdf: {
-        flex: 1,
-        width: Dimensions.get('window').width,
-        height: Dimensions.get('window').height,
-    }
-});
 export default DetailTicketRewardOrderScreen;

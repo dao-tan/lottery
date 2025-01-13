@@ -50,6 +50,7 @@ import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateReq, PaymentO
 import { sampleImageBase64 } from "../../common/util/util";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { Footer } from "@expo/html-elements";
+import { cloneDeep } from "lodash";
 
 const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -130,21 +131,21 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }
     }
     const handleUpdateStatus = async (status: string) => {
-        const req = res as PaymentOrderUpdateReq;
-        req.statusId = status ?? 'PAYMENT_ORDER_STATUS_NEW';
-        console.log(req);
-        if (!req.paymentOrderId) {
-            alert('Lỗi dữ liệu, vui lòng thử lại sau');
-        }
         try {
-            await mutateAsync({ id: req.paymentOrderId!, req: req });
+            const req = { ...res, statusId: status ?? 'PAYMENT_ORDER_STATUS_NEW' };
+            if (!req.paymentOrderId) {
+                alert('Lỗi dữ liệu, vui lòng thử lại sau');
+                return;
+            }
+            await mutateAsync({ id: req.paymentOrderId, req });
             setIsDialogOpen(false);
-            if (isRecall) setIsRecall(false)
+            if (isRecall) setIsRecall(false);
         } catch (e) {
             alert('Vui lòng thử lại sau');
-            console.log(e);
+            console.error(e);
         }
-    }
+    };
+
     const handleDelete = async () => {
         const req = res as PaymentOrderUpdateReq;
         req.isUsed = false;
@@ -514,45 +515,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 >
                                                     {t('lottery.status')}
                                                 </Text>
-                                                <HStack space="md" reversed={false} >
-                                                    <Box
-                                                        // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                        className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'PAYMENT_ORDER_STATUS_NEW'
-                                                            ? "bg-primary-500" : res?.statusId === 'PAYMENT_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'PAYMENT_ORDER_STATUS_DONE' ? "bg-green-600"
-                                                                : ""
-                                                            }`}
-                                                    >
-                                                        <Text className='text-typography-0'>
-                                                            {res?.statusName ?? '_'}
-                                                        </Text>
-                                                    </Box>
-                                                </HStack>
-                                                {/* <Menu key={res?.paymentOrderId}
-                                                    placement="top"
-                                                    offset={5}
-                                                    disabledKeys={[...res?.statusId ?? '']}
-                                                    trigger={({ ...triggerProps }) => {
-                                                        return (
-                                                            <Button className={`border border-border-300 rounded-lg py-2 px-5 ${res?.statusId === 'PAYMENT_ORDER_STATUS_NEW'
-                                                                ? 'bg-primary-500'
-                                                                : res?.statusId === 'PAYMENT_ORDER_STATUS_APPROVED'
-                                                                    ? 'bg-cyan-700'
-                                                                    : res?.statusId === 'PAYMENT_ORDER_STATUS_DONE'
-                                                                        ? 'bg-green-600'
-                                                                        : ''
-                                                                }`} {...triggerProps}>
-                                                                <ButtonText className='text-typography-0'>{t(res?.statusName)}</ButtonText>
-                                                            </Button>
-                                                        );
-                                                    }}
-                                                >
-                                                    <MenuItem onPress={() => handleUpdateStatus("PAYMENT_ORDER_STATUS_NEW")} key="PAYMENT_ORDER_STATUS_NEW" textValue="PAYMENT_ORDER_STATUS_NEW">
-                                                        <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
-                                                    </MenuItem>
-                                                    <MenuItem onPress={() => handleUpdateStatus("PAYMENT_ORDER_STATUS_DONE")} key="PAYMENT_ORDER_STATUS_DONE" textValue="PAYMENT_ORDER_STATUS_DONE">
-                                                        <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
-                                                    </MenuItem>
-                                                </Menu> */}
+                                                <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />
                                             </VStack>
                                         </HStack>
                                         <VStack className="gap-3">
@@ -830,7 +793,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                 }
 
                                 {/* Nút Send for Approval hoặc Recall Request */}
-                                {
+                                {/* {
                                     !res?.requestId
                                         ? (
                                             <Pressable onPress={() => setIsDialogOpen(true)}>
@@ -853,7 +816,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 </VStack>
                                             </Pressable> : null
                                         )
-                                }
+                                } */}
                             </HStack>
 
 
@@ -923,6 +886,44 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
     );
 
+};
+const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
+    return (
+        <Menu
+            key={statusId}
+            placement="top"
+            offset={5}
+            disabledKeys={[statusId]}
+            trigger={({ ...triggerProps }) => (
+                <Button
+                    className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'PAYMENT_ORDER_STATUS_NEW'
+                        ? 'bg-primary-500'
+                        : statusId === 'PAYMENT_ORDER_STATUS_APPROVED'
+                            ? 'bg-cyan-700'
+                            : statusId === 'PAYMENT_ORDER_STATUS_DONE'
+                                ? 'bg-green-600'
+                                : ''
+                        }`}
+                    {...triggerProps}
+                >
+                    <ButtonText className="text-typography-0">{t(statusName)}</ButtonText>
+                </Button>
+            )}
+        >
+            <MenuItem
+                onPress={() => onStatusChange('PAYMENT_ORDER_STATUS_NEW')}
+                key="PAYMENT_ORDER_STATUS_NEW"
+            >
+                <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
+            </MenuItem>
+            <MenuItem
+                onPress={() => onStatusChange('PAYMENT_ORDER_STATUS_DONE')}
+                key="PAYMENT_ORDER_STATUS_DONE"
+            >
+                <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
+            </MenuItem>
+        </Menu>
+    );
 };
 
 export default DetailPaymentOrderScreen;

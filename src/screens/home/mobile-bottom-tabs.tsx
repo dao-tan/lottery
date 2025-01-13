@@ -36,6 +36,7 @@ const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
                 />
                 <Text
                   size="xs"
+                  numberOfLines={2}
                   className={`${activeTab === tab.label
                     ? "text-typography-900"
                     : "text-typography-400"

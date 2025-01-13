@@ -14,6 +14,8 @@ import {
 import {
     ClipboardCheck,
     LucideIcon,
+    TicketIcon,
+    TicketPercentIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -45,11 +47,15 @@ const TicketReturnScreen = () => {
         },
 
         {
-            icon: ClipboardCheck,
+            icon: TicketIcon,
             label: t('lottery.returnTicketCountingScreenAccounting'),
             path: Paths.ReturnTicketCountingScreenAccounting
         },
-
+        {
+            icon: TicketPercentIcon,
+            label: t('lottery.traditionalTicketNonConsumedResultReport'),
+            path: Paths.TicketNonConsumedResultReport
+        },
     ];
 
     const navigationToProfileDetail = () => {

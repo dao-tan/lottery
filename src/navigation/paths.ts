@@ -43,5 +43,7 @@ export const enum Paths {
   CreateTicketRewardWordOrderScreen = "CreateTicketRewardWordOrderScreen",
 
   // Vé ế
-  ReturnTicketCountingScreenAccounting = "ReturnTicketCountingScreenAccounting"
+  ReturnTicketCountingScreenAccounting = "ReturnTicketCountingScreenAccounting",
+  //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
+  TicketNonConsumedResultReport = 'TicketNonConsumedResultReport',
 }

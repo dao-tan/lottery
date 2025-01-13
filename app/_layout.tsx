@@ -8,36 +8,36 @@ import {
 import { createStackNavigator } from "@react-navigation/stack";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
-import "../global.css";
-import { SafeAreaView } from "../src/components/ui/safe-area-view";
-import { Paths } from "../src/navigation/paths";
-import OtpScreen from "../src/screens/auth/signin/otp-screen";
-import { SignIn } from "../src/screens/auth/signin/sign-in";
-import CustomerCreateScreen from "../src/screens/customer/create-customer";
-import BottomTab from "../src/screens/home/bottom-tab";
-import ProfileDetailScreen from "../src/screens/home/profile-detail-screen";
-import DetailPrizeStructure from "../src/screens/prize-structure/detail-prize-structure";
-import { CreateTicketRewardOrderScreen, } from "../src/screens/ticket-reward-order/create-ticket-reward-order";
-import DetailTicketRewardOrderScreen from "../src/screens/ticket-reward-order/detail-ticket-reward-order";
-import TicketRewardOrderScreen from "../src/screens/ticket-reward-order/ticket-reward-order";
-import TicketRewardOrderAgencyScreen from "../src/screens/ticket-reward-order-agency/ticket-reward-order-agency";
-import DetailTicketRewardOrderAgencyScreen from "../src/screens/ticket-reward-order-agency/detail-ticket-reward-order-agency";
-import { CreateTicketRewardOrderAgencyScreen } from "../src/screens/ticket-reward-order-agency/create-ticket-reward-order-agency";
-import TicketReturnOrderAgencyScreen from "../src/screens/ticket-return-agency/ticket-return-agency";
-import DetailTicketReturnOrderAgencyScreen from "../src/screens/ticket-return-agency/detail-ticket-return-order-agency";
-import { CreateTicketReturnOrderAgencyScreen } from "../src/screens/ticket-return-agency/create-ticket-return-order-agency";
-import TicketReturnOrderCompanyScreen from "../src/screens/ticket-return-company/ticket-return-company";
-import { CreateTicketReturnOrderCompanyScreen } from "../src/screens/ticket-return-company/create-ticket-return-order-company";
-import DetailTicketReturnOrderCompanyScreen from "../src/screens/ticket-return-company/detail-ticket-return-order-company";
-import TicketRewardOrderDeliverScreen from "../src/screens/ticket-reward-order-delivery/ticket-reward-order-delivery";
-import DetailTicketRewardOrderDeliveryScreen from "../src/screens/ticket-reward-order-delivery/detail-ticket-reward-order-delivery";
-import { CreateTicketRewardOrderDeliverScreen } from "../src/screens/ticket-reward-order-delivery/create-ticket-reward-order-delivery";
-import PaymentOrderScreen from "../src/screens/payment-order/payment-order";
-import DetailPaymentOrderScreen from "../src/screens/payment-order/payment-order-detail";
-import { CreatePaymentOrderScreen } from "../src/screens/payment-order/create-payment-order";
-import BankTransferRequestScreen from "../src/screens/bank-transfer-request/bank-transfer-request";
-import BankTransferRequestDetailScreen from "../src/screens/bank-transfer-request/bank-transfer-request-detail";
-import { BankTransferRequestCreateScreen } from "../src/screens/bank-transfer-request/create-bank-transfer-request";
+import "@/global.css";
+import { SafeAreaView } from "@/src/components/ui/safe-area-view";
+import { Paths } from "@/src/navigation/paths";
+import OtpScreen from "@/src/screens/auth/signin/otp-screen";
+import { SignIn } from "@/src/screens/auth/signin/sign-in";
+import CustomerCreateScreen from "@/src/screens/customer/create-customer";
+import BottomTab from "@/src/screens/home/bottom-tab";
+import ProfileDetailScreen from "@/src/screens/home/profile-detail-screen";
+import DetailPrizeStructure from "@/src/screens/prize-structure/detail-prize-structure";
+import { CreateTicketRewardOrderScreen, } from "@/src/screens/ticket-reward-order/create-ticket-reward-order";
+import DetailTicketRewardOrderScreen from "@/src/screens/ticket-reward-order/detail-ticket-reward-order";
+import TicketRewardOrderScreen from "@/src/screens/ticket-reward-order/ticket-reward-order";
+import TicketRewardOrderAgencyScreen from "@/src/screens/ticket-reward-order-agency/ticket-reward-order-agency";
+import DetailTicketRewardOrderAgencyScreen from "@/src/screens/ticket-reward-order-agency/detail-ticket-reward-order-agency";
+import { CreateTicketRewardOrderAgencyScreen } from "@/src/screens/ticket-reward-order-agency/create-ticket-reward-order-agency";
+import TicketReturnOrderAgencyScreen from "@/src/screens/ticket-return-agency/ticket-return-agency";
+import DetailTicketReturnOrderAgencyScreen from "@/src/screens/ticket-return-agency/detail-ticket-return-order-agency";
+import { CreateTicketReturnOrderAgencyScreen } from "@/src/screens/ticket-return-agency/create-ticket-return-order-agency";
+import TicketReturnOrderCompanyScreen from "@/src/screens/ticket-return-company/ticket-return-company";
+import { CreateTicketReturnOrderCompanyScreen } from "@/src/screens/ticket-return-company/create-ticket-return-order-company";
+import DetailTicketReturnOrderCompanyScreen from "@/src/screens/ticket-return-company/detail-ticket-return-order-company";
+import TicketRewardOrderDeliverScreen from "@/src/screens/ticket-reward-order-delivery/ticket-reward-order-delivery";
+import DetailTicketRewardOrderDeliveryScreen from "@/src/screens/ticket-reward-order-delivery/detail-ticket-reward-order-delivery";
+import { CreateTicketRewardOrderDeliverScreen } from "@/src/screens/ticket-reward-order-delivery/create-ticket-reward-order-delivery";
+import PaymentOrderScreen from "@/src/screens/payment-order/payment-order";
+import DetailPaymentOrderScreen from "@/src/screens/payment-order/payment-order-detail";
+import { CreatePaymentOrderScreen } from "@/src/screens/payment-order/create-payment-order";
+import BankTransferRequestScreen from "@/src/screens/bank-transfer-request/bank-transfer-request";
+import BankTransferRequestDetailScreen from "@/src/screens/bank-transfer-request/bank-transfer-request-detail";
+import { BankTransferRequestCreateScreen } from "@/src/screens/bank-transfer-request/create-bank-transfer-request";
 import AgencyInfoScreen from "@/src/screens/agency-info/agency-info-screen";
 import { CreateAgencyInfoScreen } from "@/src/screens/agency-info/create-agency-info";
 import TicketTransferStorageOrderScreen from "@/src/screens/ticket-transfer-storage-order/ticket-transfer-storage-order";
@@ -47,14 +47,15 @@ import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-ex
 import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
 import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
 import codePush from 'react-native-code-push'
-import useCodePush from "../src/components/system/code-push/UseCodePush";
-import CodePushLoading from "../src/components/system/code-push/CodePushLoading";
+import useCodePush from "@/src/components/system/code-push/UseCodePush";
+import CodePushLoading from "@/src/components/system/code-push/CodePushLoading";
 import { S } from "@expo/html-elements";
-import TicketRewardWordOrderScreen from "../src/screens/ticket-reward-work-order/ticket-reward-work-order";
-import DetailTicketRewardWordOrderScreen from "../src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
-import { CreateTicketRewardWordOrderScreen } from "../src/screens/ticket-reward-work-order/create-ticket-reward-work-order";
+import TicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order";
+import DetailTicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
+import { CreateTicketRewardWordOrderScreen } from "@/src/screens/ticket-reward-work-order/create-ticket-reward-work-order";
 import ReturnTicketCountingScreenAccounting
     from "@/src/screens/return-ticket-counting-screen-accounting/return-ticket-counting-screen-accounting";
+import TicketNonConsumedResultReport from "@/src/screens/ticket-non-consumed-result-report/ticket-non-consumed-result-report";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -164,6 +165,9 @@ function MainAppComponent() {
 
                                         {/* VE E */}
                                         <Stack.Screen name={Paths.ReturnTicketCountingScreenAccounting} component={ReturnTicketCountingScreenAccounting} />
+                                        {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
+                                        <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
