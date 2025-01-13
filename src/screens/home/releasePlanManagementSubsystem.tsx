@@ -44,7 +44,7 @@ const ReleasePlanManagementSubsystem = () => {
         {
             icon: PrinterIcon,
             label: t('lottery.ticketPrintingPlan'),
-            path: null
+            path: Paths.TicketPrintingPlanScreen
         },
     ];
 

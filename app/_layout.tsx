@@ -56,6 +56,9 @@ import { CreateTicketRewardWordOrderScreen } from "@/src/screens/ticket-reward-w
 import ReturnTicketCountingScreenAccounting
     from "@/src/screens/return-ticket-counting-screen-accounting/return-ticket-counting-screen-accounting";
 import TicketNonConsumedResultReport from "@/src/screens/ticket-non-consumed-result-report/ticket-non-consumed-result-report";
+import TicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/ticket-printing-plan";
+import CreateTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/create-ticket-printing-plan";
+import DetailTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/detail-ticket-printing-plan";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -168,6 +171,10 @@ function MainAppComponent() {
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />
 
+                                        {/* Kế hoạch in vé xổ số truyền thống */}
+                                        <Stack.Screen component={TicketPrintingPlanScreen} name={Paths.TicketPrintingPlanScreen} />
+                                        <Stack.Screen component={DetailTicketPrintingPlanScreen} name={Paths.DetailTicketPrintingPlanScreen} />
+                                        <Stack.Screen component={CreateTicketPrintingPlanScreen} name={Paths.CreateTicketPrintingPlanScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
