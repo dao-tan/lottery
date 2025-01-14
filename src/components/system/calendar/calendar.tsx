@@ -1,8 +1,8 @@
-import React, {useState} from 'react';
-import {Modal, StyleSheet, View,} from 'react-native';
-import {Calendar} from 'react-native-calendars';
-import {Button, ButtonText, HStack} from '../../ui';
-import {t} from 'i18next';
+import React, { useState } from 'react';
+import { Modal, StyleSheet, View, } from 'react-native';
+import { Calendar, LocaleConfig } from 'react-native-calendars';
+import { Button, ButtonText, HStack } from '../../ui';
+import { t } from 'i18next';
 import moment from "moment";
 
 interface CalendarPickerProps {
@@ -13,6 +13,56 @@ interface CalendarPickerProps {
     viewMode?: 'day' | 'week' | 'month'; // Prop để quyết định chế độ xem
 
 }
+LocaleConfig.locales['vi'] = {
+    monthNames: [
+        'Tháng Một',
+        'Tháng Hai',
+        'Tháng Ba',
+        'Tháng Tư',
+        'Tháng Năm',
+        'Tháng Sáu',
+        'Tháng Bảy',
+        'Tháng Tám',
+        'Tháng Chín',
+        'Tháng Mười',
+        'Tháng Mười Một',
+        'Tháng Mười Hai'
+    ],
+    monthNamesShort: [
+        'Thg 1',
+        'Thg 2',
+        'Thg 3',
+        'Thg 4',
+        'Thg 5',
+        'Thg 6',
+        'Thg 7',
+        'Thg 8',
+        'Thg 9',
+        'Thg 10',
+        'Thg 11',
+        'Thg 12'
+    ],
+    dayNames: [
+        'Chủ Nhật',
+        'Thứ Hai',
+        'Thứ Ba',
+        'Thứ Tư',
+        'Thứ Năm',
+        'Thứ Sáu',
+        'Thứ Bảy'
+    ],
+    dayNamesShort: [
+        'CN',
+        'T2',
+        'T3',
+        'T4',
+        'T5',
+        'T6',
+        'T7'
+    ],
+    today: 'Hôm nay'
+};
+LocaleConfig.defaultLocale = 'vi';
 
 const CalendarPicker: React.FC<CalendarPickerProps> = ({
     visible,
@@ -48,7 +98,7 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
                             setSelected(date.dateString)
                         }}
                         markedDates={{
-                            [selected]: { selected: true, disableTouchEvent: true, selectedDotColor: '#2563eb', }
+                            [selected]: { selected: true, disableTouchEvent: true, selectedColor: '#2563eb', }
                         }}
                         theme={{
                             selectedDayBackgroundColor: '#2563eb', // Nền bên trong vòng tròn

@@ -81,7 +81,7 @@ function LoginWithOTP() {
     resolver: zodResolver(loginOTPSchema),
   });
   useEffect(() => {
-    // setItem('domain', 'https://uat.quantri.xosobinhphuoc.vn')
+    setItem('domain', 'https://uat.quantri.xosobinhphuoc.vn')
     getApiUrl();
   }, [])
 

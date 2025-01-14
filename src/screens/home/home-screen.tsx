@@ -189,7 +189,7 @@ const HomeScreen = () => {
     };
 
     useEffect(() => {
-        checkForUpdates(); // Gọi hàm ngay khi component được render
+        checkForUpdates();
     }, []);
     return (
         <VStack className="p-4 h-full gap-4">
