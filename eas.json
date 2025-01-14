@@ -13,6 +13,7 @@
       "channel": "preview"
     },
     "production": {
+      "autoIncrement": true,
       "channel": "production"
     }
   },
@@ -23,7 +24,6 @@
         "ascAppId": "6739576063",
         "appleTeamId": "C3Z548UUSR"
       }
-
     }
   }
 }

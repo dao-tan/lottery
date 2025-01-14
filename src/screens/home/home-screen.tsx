@@ -176,7 +176,6 @@ const HomeScreen = () => {
                 //         },
                 //     ]
                 // );
-
                 setIsDialogOpen(true);
 
             } else {
@@ -189,9 +188,9 @@ const HomeScreen = () => {
         }
     };
 
-    // useEffect(() => {
-    //     checkForUpdates(); // Gọi hàm ngay khi component được render
-    // }, []);
+    useEffect(() => {
+        checkForUpdates(); // Gọi hàm ngay khi component được render
+    }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <HStack className="justify-between items-center" >

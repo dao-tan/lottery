@@ -13,7 +13,10 @@ import {
 } from "../../components/ui";
 import {
     ClipboardCheck,
+    ImportIcon,
+    KanbanIcon,
     LucideIcon,
+    PlaneTakeoffIcon,
     TagIcon,
     TicketIcon,
     TicketPercentIcon,
@@ -47,7 +50,7 @@ const TicketReturnScreen = () => {
             path: Paths.TicketReturnOrderCompanyScreen
         },
         {
-            icon: ClipboardCheck,
+            icon: ImportIcon,
             label: t('lottery.ticketReturnCounting1stOrder'),
             path: Paths.TicketReturnCounting1stOrder
         },

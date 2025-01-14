@@ -1,6 +1,6 @@
-import React, {useState} from 'react';
-import {Controller} from 'react-hook-form';
-import {useTranslation} from 'react-i18next';
+import React, { useState } from 'react';
+import { Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import {
     FormControl,
     FormControlError,
@@ -9,11 +9,11 @@ import {
     FormControlLabel,
     FormControlLabelText
 } from '../form-control';
-import {Input, InputField, InputSlot} from '../input';
-import {KeyboardTypeOptions} from 'react-native';
-import {Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger} from '../select';
-import {Button, ButtonText, ChevronDownIcon, HStack, Icon, Textarea, TextareaInput} from '../../ui'
-import {AlertTriangle, CalendarIcon} from 'lucide-react-native';
+import { Input, InputField, InputSlot } from '../input';
+import { KeyboardTypeOptions } from 'react-native';
+import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
+import { Button, ButtonText, ChevronDownIcon, HStack, Icon, Textarea, TextareaInput } from '../../ui'
+import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
 
 interface CmFormInputProps {
     name: string;
@@ -38,27 +38,27 @@ interface CmFormInputProps {
 }
 
 const CmFormInput: React.FC<CmFormInputProps> = ({
-                                                     name,
-                                                     control,
-                                                     label,
-                                                     defaultValue = "",
-                                                     handleKeyPress,
-                                                     handleInPutPress,
-                                                     errors,
-                                                     validationSchema,
-                                                     className,
-                                                     children,
-                                                     placeholder,
-                                                     isReadOnly,
-                                                     inputText,
-                                                     type = 'text',
-                                                     isRequired,
-                                                     onInputChange,
-                                                     options = [],
-                                                     keyboardType,
-                                                     maxLength
-                                                 }) => {
-    const {t} = useTranslation();
+    name,
+    control,
+    label,
+    defaultValue = "",
+    handleKeyPress,
+    handleInPutPress,
+    errors,
+    validationSchema,
+    className,
+    children,
+    placeholder,
+    isReadOnly,
+    inputText,
+    type = 'text',
+    isRequired,
+    onInputChange,
+    options = [],
+    keyboardType,
+    maxLength
+}) => {
+    const { t } = useTranslation();
     const itemsPerPage = 15; // Số item mỗi trang
     const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
@@ -90,64 +90,66 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     function renderComponentsByType(onChange: (...event: any[]) => void, onBlur: any, value: any, ...props: any) {
         switch (type) {
             case "select":
-                return (<Select
-                    className={isReadOnly ? 'opacity-70' : ''}
-                    isDisabled={isReadOnly}
-                    onValueChange={(val) => {
-                        onChange(val);
-                        if (onInputChange) {
-                            onInputChange(val);
-                        }
-                        setSearchTerm('');
-                    }}
-                    selectedValue={options?.find((option) => option.value === value)?.label ?? value}
-                >
-                    <SelectTrigger className="w-full justify-between" variant="outline" size="lg">
-                        <SelectInput placeholder={t(placeholder)}/>
-                        <Icon className="mr-3" as={ChevronDownIcon} size="md"/>
-                    </SelectTrigger>
-                    <SelectPortal preventScroll={true}>
-                        <SelectBackdrop/>
-                        <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
-                            <Input className='my-3 mx-3' variant="outline" size="xl">
-                                <InputField onChangeText={(text) => {
-                                    setSearchTerm(text);
-                                    setCurrentPage(1); // Reset về trang đầu
-                                }}
-                                />
-                            </Input>
-                            {paginatedOptions.length > 0 ? (
-                                <>
-                                    {paginatedOptions.map((option, index) => (
-                                        <SelectItem key={index} label={option.label} value={option.value}/>
-                                    ))}
-                                    {
-                                        options.length > 10 ? <HStack className='py-5 items-end gap-3'>
-                                            <Button
-                                                disabled={currentPage === 1}
-                                                onPress={() => handlePageChange("prev")}
-                                                className="flex-1 px-3 py-1 text-sm border rounded"
-                                            >
-                                                <ButtonText> {t("lottery.previous")}</ButtonText>
+                return (
+                    <Select
+                        className={isReadOnly ? 'opacity-70' : ''}
+                        isDisabled={isReadOnly}
+                        onValueChange={(val) => {
+                            onChange(val);
+                            if (onInputChange) {
+                                onInputChange(val);
+                            }
+                            setSearchTerm('');
+                        }}
+                        selectedValue={options?.find((option) => option.value === value)?.label ?? value}
+                    >
+                        <SelectTrigger className="w-full justify-between" variant="outline" size="lg">
+                            <SelectInput placeholder={t(placeholder)} />
+                            <Icon className="mr-3" as={ChevronDownIcon} size="md" />
+                        </SelectTrigger>
+                        <SelectPortal preventScroll={true}>
 
-                                            </Button>
-                                            <Button
-                                                disabled={currentPage === totalPages}
-                                                onPress={() => handlePageChange("next")}
-                                                className="flex-1 px-3 py-1 text-sm border rounded"
-                                            >
-                                                <ButtonText> {t("lottery.next")}</ButtonText>
-                                            </Button>
-                                        </HStack> : null
-                                    }
+                            <SelectBackdrop />
+                            <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
+                                <Input className='my-3 mx-3' variant="outline" size="xl">
+                                    <InputField onChangeText={(text) => {
+                                        setSearchTerm(text);
+                                        setCurrentPage(1); // Reset về trang đầu
+                                    }}
+                                    />
+                                </Input>
+                                {paginatedOptions.length > 0 ? (
+                                    <>
+                                        {paginatedOptions.map((option, index) => (
+                                            <SelectItem key={index} label={option.label} value={option.value} />
+                                        ))}
+                                        {
+                                            options.length > 10 ? <HStack className='py-5 items-end gap-3'>
+                                                <Button
+                                                    disabled={currentPage === 1}
+                                                    onPress={() => handlePageChange("prev")}
+                                                    className="flex-1 px-3 py-1 text-sm border rounded"
+                                                >
+                                                    <ButtonText> {t("lottery.previous")}</ButtonText>
 
-                                </>
-                            ) : (
-                                <></>
-                            )}
-                        </SelectContent>
-                    </SelectPortal>
-                </Select>)
+                                                </Button>
+                                                <Button
+                                                    disabled={currentPage === totalPages}
+                                                    onPress={() => handlePageChange("next")}
+                                                    className="flex-1 px-3 py-1 text-sm border rounded"
+                                                >
+                                                    <ButtonText> {t("lottery.next")}</ButtonText>
+                                                </Button>
+                                            </HStack> : null
+                                        }
+
+                                    </>
+                                ) : (
+                                    <></>
+                                )}
+                            </SelectContent>
+                        </SelectPortal>
+                    </Select>)
 
             case "datepicker":
                 return (
@@ -166,7 +168,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                             readOnly={true}
                         />
                         <InputSlot onPress={handleInPutPress}>
-                            <Icon className="mr-3" as={CalendarIcon} size="md"/>
+                            <Icon className="mr-3" as={CalendarIcon} size="md" />
                         </InputSlot>
                     </Input>)
 
@@ -216,7 +218,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                 }
                             }}
                         />
-                </Textarea>
+                    </Textarea>
                 )
         }
     }
@@ -236,18 +238,18 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                 rules={{
                     validate: async (value) => {
                         try {
-                            await validationSchema.parseAsync({[name]: value});
+                            await validationSchema.parseAsync({ [name]: value });
                             return true;
                         } catch (error: any) {
                             return error.message;
                         }
                     },
                 }}
-                render={({field: {onChange, onBlur, value, ...props}}) => renderComponentsByType(onChange, onBlur, value, props)}
+                render={({ field: { onChange, onBlur, value, ...props } }) => renderComponentsByType(onChange, onBlur, value, props)}
             />
             {children}
             <FormControlError>
-                <FormControlErrorIcon as={AlertTriangle}/>
+                <FormControlErrorIcon as={AlertTriangle} />
                 <FormControlErrorText>
                     {errors?.[name]?.message}
                 </FormControlErrorText>

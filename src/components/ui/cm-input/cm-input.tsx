@@ -8,6 +8,7 @@ import { ActivityIndicator } from 'react-native';
 import { Select, SelectTrigger, SelectInput, SelectIcon, SelectPortal, SelectBackdrop, SelectContent, SelectDragIndicatorWrapper, SelectDragIndicator, SelectItem } from '../select';
 import CalendarPicker from '../../system/calendar/calendar';
 import { Button, ButtonText, ChevronDownIcon, HStack, Icon, View } from '../../ui'
+import { t } from 'i18next';
 
 interface CmInputProps {
     className: string;
@@ -69,7 +70,33 @@ const CmInput: React.FC<CmInputProps> = ({
     const handleBlur = () => {
         // Xử lý logic khi ô input mất focus (nếu cần)
     };
+    const itemsPerPage = 15; // Số item mỗi trang
+    const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
+    const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
+    // Phân trang option
 
+    const filteredOptions = React.useMemo(() => {
+        if (!searchTerm.trim()) return options;
+        return options.filter((option) =>
+            option.label.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }, [searchTerm, options]);
+    const paginatedOptions = React.useMemo(() => {
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        return filteredOptions.slice(startIndex, endIndex);
+    }, [currentPage, filteredOptions]);
+
+    const totalPages = Math.ceil(filteredOptions.length / itemsPerPage);
+
+    const handlePageChange = (direction: "next" | "prev") => {
+        if (direction === "next" && currentPage < totalPages) {
+            setCurrentPage((prev) => prev + 1);
+        }
+        if (direction === "prev" && currentPage > 1) {
+            setCurrentPage((prev) => prev - 1);
+        }
+    };
     return (
         <FormControl className={className}>
             {label &&
@@ -90,11 +117,42 @@ const CmInput: React.FC<CmInputProps> = ({
                     </SelectTrigger>
                     <SelectPortal>
                         <SelectBackdrop />
-                        <SelectContent className="h-full">
-                            {options.length > 0 && (
-                                options.map((option, index) => (
-                                    <SelectItem key={index} label={option.label} value={option.value} />
-                                ))
+                        <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
+                            <Input className='my-3 mx-3' variant="outline" size="xl">
+                                <InputField onChangeText={(text) => {
+                                    setSearchTerm(text);
+                                    setCurrentPage(1); // Reset về trang đầu
+                                }}
+                                />
+                            </Input>
+                            {paginatedOptions.length > 0 ? (
+                                <>
+                                    {paginatedOptions.map((option, index) => (
+                                        <SelectItem key={index} label={option.label} value={option.value} />
+                                    ))}
+                                    {
+                                        options.length > 10 ? <HStack className='py-5 items-end gap-3'>
+                                            <Button
+                                                disabled={currentPage === 1}
+                                                onPress={() => handlePageChange("prev")}
+                                                className="flex-1 px-3 py-1 text-sm border rounded"
+                                            >
+                                                <ButtonText> {t("lottery.previous")}</ButtonText>
+
+                                            </Button>
+                                            <Button
+                                                disabled={currentPage === totalPages}
+                                                onPress={() => handlePageChange("next")}
+                                                className="flex-1 px-3 py-1 text-sm border rounded"
+                                            >
+                                                <ButtonText> {t("lottery.next")}</ButtonText>
+                                            </Button>
+                                        </HStack> : null
+                                    }
+
+                                </>
+                            ) : (
+                                <></>
                             )}
                         </SelectContent>
                     </SelectPortal>

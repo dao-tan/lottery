@@ -27,30 +27,30 @@
     View,
     VStack
 } from '@common-ui';
-import React, {useState} from 'react';
-import {getDefaultDates} from "@/src/common/time/time";
-import {useNavigation} from "@react-navigation/native";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {RootStackParamList} from "@/src/navigation/types";
-import {z} from "zod";
-import {useForm} from "react-hook-form";
-import {zodResolver} from "@hookform/resolvers/zod";
-import {debounce} from "lodash";
+import React, { useState } from 'react';
+import { getDefaultDates } from "@/src/common/time/time";
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "@/src/navigation/types";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { debounce } from "lodash";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {ActivityIndicator, Pressable} from "react-native";
-import {FilterIcon, QrCodeIcon} from "lucide-react-native";
+import { t } from "i18next";
+import { ActivityIndicator, Pressable } from "react-native";
+import { FilterIcon, QrCodeIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import {
     useTicketReturnCounting1StOrder
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
 import moment from "moment";
-import {TicketReturnCounting1stOrderParams} from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
-import {useCommonCode} from "@/src/hooks/domain/common-code/use-common-code";
-import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import {useAgency} from "@/src/hooks/domain/agency/use-agency";
-import {Paths} from '@/src/navigation/paths';
+import { TicketReturnCounting1stOrderParams } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
+import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { useAgency } from "@/src/hooks/domain/agency/use-agency";
+import { Paths } from '@/src/navigation/paths';
 
 const TicketReturnCounting1StOrder = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -81,10 +81,10 @@ const TicketReturnCounting1StOrder = () => {
     const { data: zones, refetch: getZone } = useCommonCodeById('ZONE');
 
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods } = userGetAllTicketPeriod({ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED"})
+    const { data: ticketPeriods } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" })
 
     const { useGetAllAgencyQuery } = useAgency();
-    const {data: agencies} = useGetAllAgencyQuery({isUsed: true})
+    const { data: agencies } = useGetAllAgencyQuery({ isUsed: true })
 
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     type userSchemaDetails = z.infer<typeof userSchema>;
@@ -137,7 +137,7 @@ const TicketReturnCounting1StOrder = () => {
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
-                    space="xl">
+                space="xl">
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketReturnCounting1stOrder')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
@@ -148,8 +148,8 @@ const TicketReturnCounting1StOrder = () => {
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input size="xl"
-                           className="text-center md:hidden border-border-100"
-                           style={{ flex: 3 }}
+                        className="text-center md:hidden border-border-100"
+                        style={{ flex: 3 }}
                     >
                         <InputField
                             placeholder={t("lottery.searchDescription")}
@@ -232,7 +232,7 @@ const TicketReturnCounting1StOrder = () => {
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_RETURN_COUNTING_1ST_STATUS_NEW'
                                                         ? "bg-primary-500" : item.statusId === 'TICKET_RETURN_COUNTING_1ST_STATUS_DONE' ? "bg-green-600"
                                                             : ""
-                                                    }`}
+                                                        }`}
                                                 >
                                                     <Text className='text-typography-0'>
                                                         {
@@ -253,14 +253,14 @@ const TicketReturnCounting1StOrder = () => {
                 )
                 }
             </VStack>
-            <Fab
+            {/* <Fab
                 size="lg"
                 className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab>
+            </Fab> */}
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
@@ -281,10 +281,7 @@ const TicketReturnCounting1StOrder = () => {
                                 >
                                     <Icon as={ChevronLeftIcon} className="text-slate-900" />
                                 </Pressable>
-                                <Text onPress={() => {
-                                    console.log(params);
 
-                                }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
                             </HStack>
                             <Text className="text-blue-500 text-md" onPress={() => {
                                 setLocalParams((prevParams) => ({
@@ -292,6 +289,9 @@ const TicketReturnCounting1StOrder = () => {
                                     statusId: null,
                                     startDate: startOfMonth,
                                     endDate: endOfMonth,
+                                    agencyId: null,
+                                    zoneId: null,
+                                    ticketPeriodId: null
                                 }));
                             }}>{t("lottery.reset")}</Text>
                         </HStack>
@@ -326,23 +326,23 @@ const TicketReturnCounting1StOrder = () => {
                                 value: t(val.id)
                             }))} label={t("lottery.region")} onInputChange={function (value: string): void {
                                 localParams.zoneId = value;
-                            }}/>
+                            }} />
 
                             <CmInput className="flex-1" type="select" inputText={localParams.ticketPeriodId ?? ''} options={ticketPeriods.map(val => ({
                                 label: val.ticketPeriodId,
                                 value: val.ticketPeriodId
                             }))} label={t("lottery.ticketPeriod")} onInputChange={function (value: string): void {
                                 localParams.ticketPeriodId = value;
-                            }}/>
+                            }} />
                         </HStack>
 
                         <HStack className="w-full justify-between gap-5 pb-3">
-                            <CmInput className="flex-1" type="select" inputText={localParams.zoneId ?? ''} options={agencies.map(val => ({
+                            <CmInput className="flex-1" type="select" inputText={localParams.agencyId ?? ''} options={agencies.map(val => ({
                                 label: t(val.name),
                                 value: t(val.businessAgencyId)
                             }))} label={t("lottery.customer")} onInputChange={function (value: string): void {
                                 localParams.agencyId = value;
-                            }}/>
+                            }} />
                         </HStack>
                         <VStack className="gap-5">
                             <Divider />
@@ -387,7 +387,6 @@ const TicketReturnCounting1StOrder = () => {
                             <HStack className="items-center" space="xl">
                                 <Pressable
                                     onPress={() => {
-
                                         setShowActionsheetStatus(false)
                                     }}
                                 >

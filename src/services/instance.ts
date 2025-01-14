@@ -1,9 +1,5 @@
 import axios, { AxiosError } from 'axios';
 import { getItem } from '../common/local_storage';
-import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
-import { RootStackParamList } from '../navigation/types';
-import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
-import { Paths } from '../navigation/paths';
 
 export let API_URL = process.env.EXPO_PUBLIC_API_URL;
 export const getApiUrl = async (): Promise<string> => {
