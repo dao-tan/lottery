@@ -102,6 +102,7 @@
       "ticketReturnOrder": "Bảng kê vé ế",
       "ticketPeriod": "Kỳ vé",
       "rewardDate": "Ngày mở thưởng",
+      "rewardDateShort": "Ngày mở",
       "qtyByAgency": "Số lượng",
       "intoMoney": "Thành tiền",
       "payer": "Người trả",
@@ -250,6 +251,7 @@
       "contractAddendumNumber": "Số phụ lục hợp đồng",
       "vendorCode": "Mã nhà cung cấp",
       "vendorName": "Tên nhà cung cấp",
+      "vendor": "Nhà cung cấp",
       "ticketPeriodNumber": "Số kỳ vé",
       "totalNumberOfPrintedTicket": "Tổng số vé in",
       "period": "kỳ",
@@ -258,7 +260,11 @@
       "ticketDeliveryDate": "Ngày giao vé",
       "ticketForm": "Mẫu vé",
       "setOfPrintedNumber": "Bộ số",
-      "numberOfPrintingOrders": "Số lượng đặt in"
+      "numberOfPrintingOrders": "Số lượng đặt in",
+      "addTicketPeriod": "Thêm kỳ vé",
+      "serialRelease": "Seri phát hành",
+      "prizeOpeningDateAsPlannedDetail": "Ngày mở thưởng theo kế hoạch chi tiết",
+      "addTicketPrintingPlan": "Tạo kế hoạch in vé xổ số truyền thống"
     },
     "com": {
       "redundant": "Thừa",

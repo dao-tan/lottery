@@ -8,6 +8,7 @@ import {
     Divider,
     Heading,
     Icon,
+    Image,
     ArrowRightIcon,
     Pressable,
     Button,
@@ -54,6 +55,7 @@ import { TicketPrintingPlanUpdateReq, TicketPrintingPlanUpdateWorkflowRequestReq
 import * as SunmiPrinterLibrary from './../../../src/index'
 import { Footer } from "@expo/html-elements";
 import moment from "moment";
+import { API_URL } from "@/src/services/instance";
 
 const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingPlanScreen> }) => {
     const { useTicketPrintingPlanByIdQuery, useTicketPrintingPlanUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketPrintingPlan();
@@ -271,7 +273,7 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
 
                 </Box>
                 <SegmentedControl
-                    values={[t('lottery.detail'), t('lottery.rewardDate'), t('lottery.document'), t('lottery.diary')]}
+                    values={[t('lottery.detail'), t('lottery.rewardDateShort'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
                     onChange={(event) => {
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
@@ -478,7 +480,7 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {res?.ticketPeriodQuantity ?? '_'} {t('lottery.period')}
+                                                    {res?.ticketPeriodQuantity ? `${res.ticketPeriodQuantity} ${t('lottery.period')}` : '_'}
                                                 </Text>
                                             </VStack>
 
@@ -564,7 +566,14 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                             numberOfLines={1} // Single line with ellipses
                                                             ellipsizeMode="tail"
                                                         >
-                                                            {/* {t('lottery.ticketForm')}: {item.businessVendorName} */}
+                                                            <Image
+                                                                className="w-40 h-40 object-contain"
+                                                                size="xl"
+                                                                source={{
+                                                                    uri: API_URL! + item?.sampleTicketImage,
+                                                                }}
+                                                                alt="image"
+                                                            />
                                                         </Text>
                                                         <Text
                                                             className="text-md"
