@@ -56,6 +56,11 @@ import { CreateTicketRewardWordOrderScreen } from "@/src/screens/ticket-reward-w
 import ReturnTicketCountingScreenAccounting
     from "@/src/screens/return-ticket-counting-screen-accounting/return-ticket-counting-screen-accounting";
 import TicketNonConsumedResultReport from "@/src/screens/ticket-non-consumed-result-report/ticket-non-consumed-result-report";
+import TicketReturnCounting1StOrder from "@/src/screens/ticket-return-counting-1st-order/ticketReturnCounting1StOrder";
+import DetailTicketReturnCounting1StOrder
+    from "@/src/screens/ticket-return-counting-1st-order/detailTicketReturnCounting1StOrder";
+import CreateTicketReturnCounting1StOrder
+    from "@/src/screens/ticket-return-counting-1st-order/createTicketReturnCounting1StOrder";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -167,6 +172,9 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.ReturnTicketCountingScreenAccounting} component={ReturnTicketCountingScreenAccounting} />
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />
+                                        <Stack.Screen name={Paths.TicketReturnCounting1stOrder} component={TicketReturnCounting1StOrder} />
+                                        <Stack.Screen name={Paths.DetailTicketReturnCounting1stOrder} component={DetailTicketReturnCounting1StOrder} />
+                                        <Stack.Screen name={Paths.CreateTicketReturnCounting1stOrder} component={CreateTicketReturnCounting1StOrder} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >
