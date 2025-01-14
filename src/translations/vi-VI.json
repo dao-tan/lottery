@@ -239,7 +239,11 @@
       "traditionalTicketNonConsumedResultReport": "BC kết quả kiểm đếm vé xs truyền thống không tiêu thụ hết",
       "realCheck": "Thực kiểm",
       "releasePlanManagementSubsystem": "Kế hoạch in",
-      "ticketPrintingPlan": "Kế hoạch in vé xổ số truyền thống"
+      "ticketPrintingPlan": "Kế hoạch in vé xổ số truyền thống",
+      "ticketReturnCountingOrderReport": "BCTH kiểm đếm vé không tiêu thụ hết",
+      "chooseTicketPeriod": "Chọn kỳ vé",
+      "ticketCounter": "Người KĐ",
+      "ticketActualCountedAmount": "SL kiểm đếm thực tế"
     },
     "com": {
       "redundant": "Thừa",

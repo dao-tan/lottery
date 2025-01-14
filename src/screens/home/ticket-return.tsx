@@ -13,6 +13,7 @@ import {
 } from "../../components/ui";
 import {
     ClipboardCheck,
+    FileText,
     LucideIcon,
     TicketIcon,
     TicketPercentIcon,
@@ -45,6 +46,11 @@ const TicketReturnScreen = () => {
             label: t('lottery.ticketReturnOrder'),
             path: Paths.TicketReturnOrderCompanyScreen
         },
+        {
+            icon: FileText,
+            label: t('lottery.ticketReturnCountingOrderReport'),
+            path: Paths.TicketReturnCounting2ndOrderScreen
+        }
 
         {
             icon: TicketIcon,

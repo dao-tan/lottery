@@ -46,4 +46,6 @@ export const enum Paths {
   ReturnTicketCountingScreenAccounting = "ReturnTicketCountingScreenAccounting",
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   TicketNonConsumedResultReport = 'TicketNonConsumedResultReport',
+  //Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết
+  TicketReturnCounting2ndOrderScreen = "TicketReturnCounting2ndOrderScreen",
 }

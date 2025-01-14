@@ -56,6 +56,7 @@ import { CreateTicketRewardWordOrderScreen } from "@/src/screens/ticket-reward-w
 import ReturnTicketCountingScreenAccounting
     from "@/src/screens/return-ticket-counting-screen-accounting/return-ticket-counting-screen-accounting";
 import TicketNonConsumedResultReport from "@/src/screens/ticket-non-consumed-result-report/ticket-non-consumed-result-report";
+import TicketReturnCounting2ndOrderScreen from "@/src/screens/ticket-return-counting-order-report/ticket-return-counting-order-report";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -167,6 +168,9 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.ReturnTicketCountingScreenAccounting} component={ReturnTicketCountingScreenAccounting} />
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />
+                                        
+                                        {/* Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết */}
+                                        <Stack.Screen component={TicketReturnCounting2ndOrderScreen} name={Paths.TicketReturnCounting2ndOrderScreen} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >
