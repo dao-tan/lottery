@@ -50,7 +50,7 @@ const TicketReturnScreen = () => {
             icon: FileText,
             label: t('lottery.ticketReturnCountingOrderReport'),
             path: Paths.TicketReturnCounting2ndOrderScreen
-        }
+        },
 
         {
             icon: TicketIcon,

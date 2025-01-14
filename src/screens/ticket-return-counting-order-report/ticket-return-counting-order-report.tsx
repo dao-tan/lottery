@@ -143,36 +143,24 @@ const TicketReturnCounting2ndOrderScreen = () => {
                                     <Pressable key={index}>
                                         <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                             <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
+                                                className="text-typography-900 text-base font-medium"
+                                                numberOfLines={2} 
                                                 ellipsizeMode="tail"
                                             >
-                                                {item.agencyName}
+                                                {t('lottery.agency')}: {item.agencyName}
                                             </Text>
                                             <HStack className="items-center">
-                                                <Text className="text-md">
-                                                    {t('lottery.ticketCounter')}:
-                                                </Text>
                                                 <Text
-                                                    className="text-typography-900 text-base font-medium text-wrap"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    className="text-typography-900 text-base font-medium text-md"
+                                                    numberOfLines={2} 
+                                                    ellipsizeMode="tail" 
                                                 >
-                                                    {item.performName}
+                                                    {t('lottery.ticketCounter')}: {item.performName}
                                                 </Text>
                                             </HStack>
                                             
                                             <HStack className="justify-between" space="md" reversed={false} >
-                                                {/* <Box className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
-                                                            : ""
-                                                        }`}
-                                                >
-                                                    <Text className='text-typography-0'>
-                                                        {item.statusName ?? '_'}
-                                                    </Text>
-                                                </Box> */}
-                                                <Text className="text-md text-black font-medium">
+                                                <Text className="text-md text-black font-semibold">
                                                 {t('lottery.ticketActualCountedAmount')}:  {new Intl.NumberFormat('de-DE').format(item.countedQuantity ?? 0)}
                                                 </Text>
                                             </HStack>
@@ -188,8 +176,8 @@ const TicketReturnCounting2ndOrderScreen = () => {
                 )
                 }
             <HStack className="justify-between items-center px-4" space="md" reversed={false} >
-                <Text className="text-md text-black font-medium">
-                {t('lottery.ticketActualCountedAmount')}:  {new Intl.NumberFormat('de-DE').format(totalCounted ?? 0)}
+                <Text className="text-md text-black font-semibold">
+                {t('lottery.total')}:  {new Intl.NumberFormat('de-DE').format(totalCounted ?? 0)}
                 </Text>
             </HStack>
             </VStack>
