@@ -49,5 +49,9 @@ export const enum Paths {
 
   TicketReturnCounting1stOrder = "TicketReturnCounting1stOrder",
   DetailTicketReturnCounting1stOrder = "DetailTicketReturnCounting1stOrder",
-  CreateTicketReturnCounting1stOrder = "CreateTicketReturnCounting1stOrder"
+  CreateTicketReturnCounting1stOrder = "CreateTicketReturnCounting1stOrder",
+  // Kế hoạch in vé xổ số truyền thống
+  TicketPrintingPlanScreen = 'TicketPrintingPlanScreen',
+  DetailTicketPrintingPlanScreen = 'DetailTicketPrintingPlanScreen',
+  CreateTicketPrintingPlanScreen = 'CreateTicketPrintingPlanScreen',
 }

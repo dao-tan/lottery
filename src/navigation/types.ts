@@ -57,6 +57,10 @@ export type RootStackParamList = {
   [Paths.TicketReturnCounting1stOrder]: undefined;
   [Paths.DetailTicketReturnCounting1stOrder]: { id: string };
   [Paths.CreateTicketReturnCounting1stOrder]: { action: Actions, id?: string };
+  // Kế hoạch in vé xổ số truyền thống
+  [Paths.TicketPrintingPlanScreen]: undefined;
+  [Paths.DetailTicketPrintingPlanScreen]: { id: string };
+  [Paths.CreateTicketPrintingPlanScreen]: { action: Actions, id?: string };
 };
 
 export type RootScreenProps<

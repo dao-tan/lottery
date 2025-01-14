@@ -180,11 +180,13 @@ const HomeScreen = () => {
 
             } else {
                 console.log('Ứng dụng chưa có gì mới');
-                setIsDialogOpen(false);
+                setIsDialogOpen(true);
 
             }
         } catch (e) {
-            console.log('Error checking for updates:', e);
+            console.error('Error checking for updates:', e);
+            // alert(JSON.stringify(e))
+            // setIsDialogOpen(true);
         }
     };
 

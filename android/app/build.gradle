@@ -89,7 +89,7 @@ android {
 
     namespace 'com.techpro.lottery'
     defaultConfig {
-        applicationId 'com.techpro.app.lottery'
+        applicationId 'com.techpro.xosobinhphuoc'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

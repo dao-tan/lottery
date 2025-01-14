@@ -8,7 +8,7 @@ const enum TicketPeriodKey {
   getAllTicketPeriod = 'getAllTicketPeriod',
   getTicketPeriodById = 'getTicketPeriodById',
 }
-const userGetAllTicketPeriod = (params?: { ticketPeriodId?: string, startDate?: string, endDate?: string, ticketPeriodStatusId?: string }) => {
+const userGetAllTicketPeriod = (params?: { ticketPeriodId?: string, startDate?: string, endDate?: string, ticketPeriodStatusId?: string, hasPrintingStockIn?: boolean,  ticketTypePriceId?: string }) => {
   return useQuery({
     queryKey: [TicketPeriodKey.getAllTicketPeriod,params],
     queryFn: () => TicketPeriodService.get(params),
