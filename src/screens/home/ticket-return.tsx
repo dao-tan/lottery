@@ -15,6 +15,7 @@ import {
     ClipboardCheck,
     ImportIcon,
     KanbanIcon,
+    FileText,
     LucideIcon,
     PlaneTakeoffIcon,
     TagIcon,
@@ -54,6 +55,12 @@ const TicketReturnScreen = () => {
             label: t('lottery.ticketReturnCounting1stOrder'),
             path: Paths.TicketReturnCounting1stOrder
         },
+        {
+            icon: FileText,
+            label: t('lottery.ticketReturnCountingOrderReport'),
+            path: Paths.TicketReturnCounting2ndOrderScreen
+        },
+
         {
             icon: TicketIcon,
             label: t('lottery.returnTicketCountingScreenAccounting'),

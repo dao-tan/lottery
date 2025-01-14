@@ -277,7 +277,10 @@
       "addTicketPeriod": "Thêm kỳ vé",
       "serialRelease": "Seri phát hành",
       "prizeOpeningDateAsPlannedDetail": "Ngày mở thưởng theo kế hoạch chi tiết",
-      "addTicketPrintingPlan": "Tạo kế hoạch in vé xổ số truyền thống"
+      "addTicketPrintingPlan": "Tạo kế hoạch in vé xổ số truyền thống",
+      "chooseTicketPeriod": "Chọn kỳ vé",
+      "ticketCounter": "Người kiểm đếm",
+      "ticketActualCountedAmount": "SL kiểm đếm thực tế"
     },
     "com": {
       "redundant": "Thừa",

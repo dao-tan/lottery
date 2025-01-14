@@ -64,6 +64,7 @@ import CreateTicketReturnCounting1StOrder
 import TicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/ticket-printing-plan";
 import CreateTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/create-ticket-printing-plan";
 import DetailTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/detail-ticket-printing-plan";
+import TicketReturnCounting2ndOrderScreen from "@/src/screens/ticket-return-counting-order-report/ticket-return-counting-order-report";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -178,6 +179,9 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnCounting1stOrder} component={TicketReturnCounting1StOrder} />
                                         <Stack.Screen name={Paths.DetailTicketReturnCounting1stOrder} component={DetailTicketReturnCounting1StOrder} />
                                         <Stack.Screen name={Paths.CreateTicketReturnCounting1stOrder} component={CreateTicketReturnCounting1StOrder} />
+
+                                        {/* Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết */}
+                                        <Stack.Screen component={TicketReturnCounting2ndOrderScreen} name={Paths.TicketReturnCounting2ndOrderScreen} />
 
                                         {/* Kế hoạch in vé xổ số truyền thống */}
                                         <Stack.Screen component={TicketPrintingPlanScreen} name={Paths.TicketPrintingPlanScreen} />
