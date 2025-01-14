@@ -1,14 +1,10 @@
-import React, { useState } from 'react';
-import {
-    Modal,
-    View,
-    TouchableOpacity,
-    Text,
-    StyleSheet,
-} from 'react-native';
-import { Calendar } from 'react-native-calendars';
-import { Button, ButtonText, HStack, VStack } from '../../ui';
-import { t } from 'i18next';
+import React, {useState} from 'react';
+import {Modal, StyleSheet, View,} from 'react-native';
+import {Calendar} from 'react-native-calendars';
+import {Button, ButtonText, HStack} from '../../ui';
+import {t} from 'i18next';
+import moment from "moment";
+
 interface CalendarPickerProps {
     visible: boolean;
     onClose: () => void;
@@ -39,7 +35,13 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
                 <View style={styles.calendarContainer}>
                     <Calendar
                         onDayPress={(date: any) => {
-                            const selectedDate = new Date(date.dateString);
+                            const selectedDate = moment(date.dateString).utc(); // convert UTC
+
+                            // Converse from GMT + 7 to UTC:
+                            // With UTC 00:00 we need to convert to GMT+7 = 07:00
+                            // 00:00 (GMT+7) -> 17:00 (UTC) vice versa
+                            // more example:
+                            // 14/1/2025 00:00 (GMT+7) -> 13/1/2025 17:00 (UTC)
                             const utcDateString = selectedDate.toISOString();
                             onDateSelect(utcDateString)
                             setSelected(date.dateString)
