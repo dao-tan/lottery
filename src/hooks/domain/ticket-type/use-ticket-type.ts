@@ -15,10 +15,10 @@ const useGetAllTicketTypeQuery = () => {
     staleTime: 1000 * 60 * 10,
   });
 };
-const useTicketTypeByIdQuery = (id: string) => {
+const useTicketTypeByIdQuery = (id: string, params?: { isUsed?: boolean, isApproved?: boolean }) => {
   return useQuery({
     queryKey: [TicketTypeQueryKey.getByIdTicketType,id],
-    queryFn: () => TicketTypeService.getById(id),
+    queryFn: () => TicketTypeService.getById(id, params),
     staleTime: 1000 * 60 * 10,
   });
 };

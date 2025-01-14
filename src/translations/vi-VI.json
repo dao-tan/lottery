@@ -23,6 +23,8 @@
       "enterTheConfirmationCode": "Nhập mã xác nhận",
       "cancel": "Hủy",
       "fullName": "Họ và tên",
+      "position": "Chức vụ",
+      "confirmedInto": "Đã xác nhận vào",
       "birthday": "Ngày sinh",
       "email": "Email",
       "address": "Địa chỉ",
@@ -245,7 +247,12 @@
       "citizenCardIssuedPlace": "Nơi cấp",
       "citizenCardIssuedDate": "Ngày cấp",
       "changeDomain": "Thay đổi domain?",
-      "domain": "Domain"
+      "domain": "Domain",
+      "ticketReturnCounting1stOrder": "Biên bản thu hồi vé trả lại từ đại lý",
+      "recordCode": "Mã biên bản",
+      "recordDate": "Ngày biên bản",
+      "supervisorCouncil": "Hội đồng giám sát",
+      "companyRepresentative": "Đại diện công ty"
     },
     "com": {
       "redundant": "Thừa",
@@ -262,6 +269,8 @@
       "at": "lúc",
       "processWaiting": "Chờ duyệt",
       "new": "Tạo mới",
+      "createAction": "Tạo mới",
+      "updateAction": "Cập nhật",
       "approval": "Đã xác nhận",
       "done": "Hoàn thành",
       "takeCareDone": "Hoàn thành",

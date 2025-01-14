@@ -46,7 +46,11 @@ const TicketReturnScreen = () => {
             label: t('lottery.ticketReturnOrder'),
             path: Paths.TicketReturnOrderCompanyScreen
         },
-
+        {
+            icon: ClipboardCheck,
+            label: t('lottery.ticketReturnCounting1stOrder'),
+            path: Paths.TicketReturnCounting1stOrder
+        },
         {
             icon: TicketIcon,
             label: t('lottery.returnTicketCountingScreenAccounting'),

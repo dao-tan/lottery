@@ -53,6 +53,10 @@ export type RootStackParamList = {
   [Paths.ReturnTicketCountingScreenAccounting]: undefined;
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   [Paths.TicketNonConsumedResultReport]: undefined;
+
+  [Paths.TicketReturnCounting1stOrder]: undefined;
+  [Paths.DetailTicketReturnCounting1stOrder]: { id: string };
+  [Paths.CreateTicketReturnCounting1stOrder]: { action: Actions, id?: string };
 };
 
 export type RootScreenProps<

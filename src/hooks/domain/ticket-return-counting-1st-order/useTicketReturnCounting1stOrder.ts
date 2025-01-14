@@ -1,0 +1,92 @@
+﻿import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {
+    TicketReturnCounting1stOrderRepo
+} from "@/src/hooks/domain/ticket-return-counting-1st-order/ticketReturnCounting1stOrderRepo";
+import {
+    TicketReturnCounting1stOrderUpdateReq,
+    TicketReturnCounting1stOrderUpdateWorkflowRequestReq
+} from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
+
+const enum TicketReturnCounting1stOrderQueryKeys {
+    getAll = "getAll",
+    getById = "getById",
+    getDetailByZone = "getDetailByZone",
+    getByIdOrQuantity = "getByIdOrQuantity"
+}
+
+const useGetAllTicketReturnCounting1StOrderQuery = (params?: {
+    codeNumber?: string, status?: string, ticketPeriodId?: string,
+    hasTransferOrder?: boolean, startDate?: string, endDate?: string, exceptTransferOrderId?:string
+}) => {
+    return useQuery({
+        queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll, params],
+        queryFn: () => TicketReturnCounting1stOrderRepo.getAll(params),
+    });
+};
+
+
+const useGetByIdTicketReturnCounting1StOrderQuery = (id: string) => {
+    return useQuery({
+        queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+        queryFn: () => TicketReturnCounting1stOrderRepo.getById(id),
+    });
+};
+
+const useUpdateTicketReturnCounting1StOrderMutation = () => {
+        const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, body }: { id: string, body: TicketReturnCounting1stOrderUpdateReq }) =>
+            TicketReturnCounting1stOrderRepo.update(id, body),
+        onSuccess: (_, { id }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+            });
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
+            });
+        },
+    });
+}
+
+const useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, body }: { id: string, body: TicketReturnCounting1stOrderUpdateWorkflowRequestReq }) =>
+            TicketReturnCounting1stOrderRepo.updateWorkflowRequest(id, body),
+        onSuccess: (_, { id }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+            });
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
+            });
+        },
+    });
+}
+
+
+const useConfirmTicketReturnCounting1StOrderMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, body }: { id: string, body: { ticketReturnCounting1stOrderMemberId: string } }) =>
+            TicketReturnCounting1stOrderRepo.confirm(id, body),
+        onSuccess: (_, { id }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+            });
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
+            });
+        },
+    });
+}
+
+export const useTicketReturnCounting1StOrder = () => {
+    return {
+        useGetAllTicketReturnCounting1StOrderQuery,
+        useGetByIdTicketReturnCounting1StOrderQuery,
+        useUpdateTicketReturnCounting1StOrderMutation,
+        useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation,
+        useConfirmTicketReturnCounting1StOrderMutation
+    }
+}
