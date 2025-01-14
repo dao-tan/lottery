@@ -21,7 +21,7 @@ extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
   }
 }
 
-rootProject.name = 'XSKT Bình Phước'
+rootProject.name = 'Xổ số Bình Phước'
 
 dependencyResolutionManagement {
   versionCatalogs {

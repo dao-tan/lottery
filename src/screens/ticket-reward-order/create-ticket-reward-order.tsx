@@ -63,6 +63,7 @@ import CurrencyInput from "../../components/system/curency-input/curency-input";
 import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-reward";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import Refresh from "../../components/ui/error/error";
 
 const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -77,6 +78,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         ticketTypePriceId: z.string().min(1, t("lottery.required")),
         customerTypeId: z.string().min(1, t("lottery.required")),
         receivedById: z.string().min(1, t("lottery.required")),//NGUOI NHAN
+        citizenCardIssuedDate: z.string(),
     });
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const [isLoading, setIsLoading] = useState(false);
@@ -87,17 +89,17 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
     const { useGetAllAgencyQuery } = useAgency();
-    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading } = useGetAllAgencyQuery({ isUsed: true });
+    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, refetch: getAllAgency } = useGetAllAgencyQuery({ isUsed: true });
     const { useTicketTypeByIdQuery } = useTicketType();
     const { useGetAllUserQuery } = useUser();
-    const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading } = useGetAllUserQuery();
-    const { data: ticketTypes } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, refetch: getAllUser } = useGetAllUserQuery();
+    const { data: ticketTypes, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const [ticketRewardedOrderReq, setTicketRewardedOrderReq] = React.useState<TicketRewardedOrderReq>({
         ticketRewardedOrderId: null,
         ticketRewardedOrderDate: new Date().toISOString(),
         statusId: 'TICKET_REWARD_ORDER_STATUS_NEW',
         ticketTypePriceId: '',
-        customerTypeId: 'AGENCY',
+        customerTypeId: 'CUSTOMER',
         businessAgencyId: null,
         businessAgencyMemberId: null,
         customerName: null,
@@ -109,7 +111,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         requestId: null,
         totalAmount: 0,
         ticketRewardedOrderDetails: [],
-        businessAgencyMemberName: ''
+        businessAgencyMemberName: '',
+        citizenCardIssuedPlace: "Bộ công an"
     });
     const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
@@ -127,7 +130,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         { id: ticketId ?? '' }
     );
     const { useGetAllCustomerTypeQuery, useTickerRewardOrderUpdateMutation, useTickerRewardOrderCreateMutation, useGetAllTicketRewardOrderQuery, useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
-    const { data: customerTypes, isLoading: isCustomerTypeLoading, isError: isCustomerTypeError, isSuccess: isCustomerTypeSuccess } = useGetAllCustomerTypeQuery();
+    const { data: customerTypes, isLoading: isCustomerTypeLoading, isError: isCustomerTypeError, isSuccess: isCustomerTypeSuccess, refetch: getAllCustomerType } = useGetAllCustomerTypeQuery();
     const { data: res, isSuccess: isDetailSuccess, refetch: getTicketRewardOrderById } =
         action === Actions.Edit ? useTicketRewardOrderByIdQuery(route.params?.id!) : { data: null, };
     const { mutateAsync: updateTicketRewardOrderAsync, isSuccess: isUpdateSuccess, } = useTickerRewardOrderUpdateMutation();
@@ -155,7 +158,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         }
 
         if (ticketRewardedOrderReq.customerTypeId === "CUSTOMER") {
-            if (!ticketRewardedOrderReq.customerName || !ticketRewardedOrderReq.citizenIdNumber || !ticketRewardedOrderReq.customerAddress) {
+            if (!ticketRewardedOrderReq.customerName || !ticketRewardedOrderReq.citizenIdNumber || !ticketRewardedOrderReq.customerAddress || !ticketRewardedOrderReq.customerAddress) {
                 alert(t('lottery.pleaseEnterFullRequired'));
                 return;
             }
@@ -196,7 +199,6 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         setShowActionSheet(false);
         setIsDialogOpenError(false);
     }
-    const Tab = createMaterialTopTabNavigator();
     const handleKeyPress = () => {
         Keyboard.dismiss();
         handleSubmit(onSubmit)();
@@ -217,6 +219,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 ticketTypePriceId: res.ticketTypePriceName || '',
                 customerTypeId: res.customerTypeName ?? '',
                 receivedById: res.receivedUserName || '',
+                citizenCardIssuedDate: res.citizenCardIssuedDate,
+
             });
             ticketRewardedOrderReq.ticketRewardedOrderDate = res.ticketRewardedOrderDate;
             ticketRewardedOrderReq.isUsed = true;
@@ -231,6 +235,10 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             ticketRewardedOrderReq.customerAddress = res.customerAddress;
             ticketRewardedOrderReq.requestId = res.requestId;
             ticketRewardedOrderReq.businessAgencyMemberName = res.businessAgencyMemberName;
+            ticketRewardedOrderReq.citizenCardIssuedDate = res.citizenCardIssuedDate;
+            ticketRewardedOrderReq.citizenCardIssuedPlace = res.citizenCardIssuedPlace;
+            ticketRewardedOrderReq.customerAddress = res.customerAddress;
+            ticketRewardedOrderReq.customerPhoneNumber = res.customerPhoneNumber;
 
             // if (res.businessAgencyMemberId) {
             //     setCustomer(res.businessAgencyMemberId!);
@@ -248,7 +256,15 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     }, [isDetailSuccess, isGetAllAgencySuccess, isCustomerTypeSuccess]);
     useEffect(() => {
         if (customerTypes && customerTypes.length > 0 && action == Actions.New && isCustomerTypeSuccess) {
-            setValue('customerTypeId', customerTypes[0].name ?? 'AGENCY');
+            if (customerTypes[0].id === 'AGENCY') {
+                setValue('customerTypeId', customerTypes[0].name ?? 'Đại lý');
+            }
+            if (customerTypes.length > 1) {
+                if (customerTypes[1].id === 'CUSTOMER') {
+                    setValue('customerTypeId', customerTypes[1].name);
+                    setCustomerType('CUSTOMER')
+                }
+            }
         }
     }, [isGetAllAgencySuccess]);
     useEffect(() => {
@@ -453,6 +469,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         }
     }
     const [isCalendarVisible, setCalendarVisible] = useState(false);
+    const [calendarCitizenCardIssuedDate, setCalendarCitizenCardIssuedDate] = useState(false);
 
     const showCalendar = () => {
         setCalendarVisible(true);
@@ -462,8 +479,19 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         var totalPrice = {
             //  quantity: selectedRewards.reduce((total, value) => total + (value.ticketQuantity || 0), 0),
             total: selectedRewards.reduce((total, value) => total + (value.ticketQuantity || 0) * (value.prizePrice || 0), 0),
+            personalIncomeTax: ticketRewardedOrderReq.ticketRewardedOrderDetails ? ticketRewardedOrderReq.ticketRewardedOrderDetails.reduce(
+                (tax, value) => {
+                    if (value.prizePrice > 10000000) {
+                        const amount = (value.ticketQuantity || 0) * (value.prizePrice - 10000000 || 0);
+                        tax += amount * 0.1; // 10% of the amount above 10M
+                    }
+                    return tax;
+                }, 0
+            ) : 0,
         };
         ticketRewardedOrderReq.totalAmount = totalPrice.total;
+        ticketRewardedOrderReq.tax = totalPrice.personalIncomeTax;
+
     }
 
     const filterQuantity = (prizeStructureDetailId: string) => {
@@ -530,6 +558,13 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             onScanTicket(e);
         }} onClose={() => setScannerOpen(false)} />)
     }
+    const onRefresh = React.useCallback(() => {
+        getAllAgency();
+        getAllCustomerType();
+        getAllUser();
+        getTicketType();
+    }, []);
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
@@ -541,11 +576,14 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                     selectedIndex={tabIndex}
                     onChange={(event) => {
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }} style={{
+                        height: 40,
+                        margin: 10,
                     }}
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
-                        {isCustomerTypeLoading || isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCustomerTypeError) ? <Heading>Error fetching todos</Heading> : (
+                        {isCustomerTypeLoading || isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCustomerTypeError) ? <Refresh onPress={onRefresh} /> : (
                             <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
@@ -624,7 +662,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 }}
                                                 validationSchema={customerCreateSchema}
                                                 options={agencies?.map((e) => ({
-                                                    label: e.name ?? "",
+                                                    label: `[${e.businessAgencyId}] ${e.name}`,
                                                     value: e.businessAgencyId ?? "",
                                                 }))}
                                                 errors={errors}
@@ -651,7 +689,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                         <>
                                             <FormControl isReadOnly={isLoading} size="lg">
                                                 <FormControlLabel>
-                                                    <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
+                                                    <FormControlLabelText>{t('lottery.customer')}</FormControlLabelText>
                                                     <FormControlLabelText className="text-red-600">*</FormControlLabelText>
                                                 </FormControlLabel>
                                                 <Input variant="outline" size="lg" >
@@ -659,6 +697,33 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                         defaultValue={ticketRewardedOrderReq.customerName ?? ''}
                                                         onChangeText={(value) => {
                                                             ticketRewardedOrderReq.customerName = value;
+                                                        }}
+                                                    />
+                                                </Input>
+                                            </FormControl>
+                                            <FormControl isReadOnly={isLoading} size="lg">
+                                                <FormControlLabel>
+                                                    <FormControlLabelText>{t('lottery.address')}</FormControlLabelText>
+                                                    <FormControlLabelText className="text-red-600">*</FormControlLabelText>
+                                                </FormControlLabel>
+                                                <Input variant="outline" size="lg" >
+                                                    <InputField className='text-black text-xl'
+                                                        defaultValue={ticketRewardedOrderReq.customerAddress ?? ''}
+                                                        onChangeText={(value) => {
+                                                            ticketRewardedOrderReq.customerAddress = value;
+                                                        }}
+                                                    />
+                                                </Input>
+                                            </FormControl>
+                                            <FormControl isReadOnly={isLoading} size="lg">
+                                                <FormControlLabel>
+                                                    <FormControlLabelText>{t('lottery.phoneNumber')}</FormControlLabelText>
+                                                </FormControlLabel>
+                                                <Input variant="outline" size="lg" >
+                                                    <InputField className='text-black text-xl'
+                                                        defaultValue={ticketRewardedOrderReq.customerPhoneNumber ?? ''}
+                                                        onChangeText={(value) => {
+                                                            ticketRewardedOrderReq.customerPhoneNumber = value;
                                                         }}
                                                     />
                                                 </Input>
@@ -679,18 +744,43 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                             </FormControl>
                                             <FormControl isReadOnly={isLoading} size="lg">
                                                 <FormControlLabel>
-                                                    <FormControlLabelText>{t('lottery.address')}</FormControlLabelText>
-                                                    <FormControlLabelText className="text-red-600">*</FormControlLabelText>
+                                                    <FormControlLabelText>{t('lottery.citizenCardIssuedPlace')}</FormControlLabelText>
                                                 </FormControlLabel>
                                                 <Input variant="outline" size="lg" >
                                                     <InputField className='text-black text-xl'
-                                                        defaultValue={ticketRewardedOrderReq.customerAddress ?? ''}
+                                                        defaultValue={ticketRewardedOrderReq.citizenCardIssuedPlace ?? ''}
                                                         onChangeText={(value) => {
-                                                            ticketRewardedOrderReq.customerAddress = value;
+                                                            ticketRewardedOrderReq.citizenCardIssuedPlace = value;
                                                         }}
                                                     />
                                                 </Input>
                                             </FormControl>
+                                            <Pressable onPress={() => setCalendarCitizenCardIssuedDate(true)}>
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="citizenCardIssuedDate"
+                                                    control={control}
+                                                    label="lottery.citizenCardIssuedDate"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={true}
+                                                    validationSchema={customerCreateSchema}
+                                                    handleInPutPress={() => showCalendar()}
+                                                    type="datepicker" />
+                                            </Pressable>
+                                            {/* <FormControl isReadOnly={isLoading} size="lg">
+                                                <FormControlLabel>
+                                                    <FormControlLabelText>{t('lottery.citizenCardIssuedDate')}</FormControlLabelText>
+                                                </FormControlLabel>
+                                                <Input variant="outline" size="lg" >
+                                                    <InputField className='text-black text-xl'
+                                                        defaultValue={ticketRewardedOrderReq.citizenCardIssuedDate ?? ''}
+                                                        onChangeText={(value) => {
+                                                            ticketRewardedOrderReq.citizenCardIssuedDate = value;
+                                                        }}
+                                                    />
+                                                </Input>
+                                            </FormControl> */}
 
                                         </>
                                     )}
@@ -1112,8 +1202,14 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             }} onDateSelect={function (date: string): void {
                 setValue('ticketRewardedOrderDate', date)
                 ticketRewardedOrderReq.ticketRewardedOrderDate = date;
-                console.log(ticketRewardedOrderReq.ticketRewardedOrderDate);
                 setCalendarVisible(false)
+            }} />
+            <CalendarPicker visible={calendarCitizenCardIssuedDate} onClose={function (): void {
+                setCalendarCitizenCardIssuedDate(false)
+            }} onDateSelect={function (date: string): void {
+                setValue('citizenCardIssuedDate', date)
+                ticketRewardedOrderReq.citizenCardIssuedDate = date;
+                setCalendarCitizenCardIssuedDate(false)
             }} />
             <CustomAlertDialog
                 isOpen={isDialogOpen}

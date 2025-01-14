@@ -301,6 +301,9 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                     selectedIndex={tabIndex}
                     onChange={(event) => {
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }} style={{
+                        height: 40,
+                        margin: 10,
                     }}
                 />
                 {tabIndex == 0 && (
@@ -533,7 +536,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                                     }
 
                                                     {/* Nút Send for Approval hoặc Recall Request */}
-                                                    {
+                                                    {/* {
                                                         !res?.requestId
                                                             ? (
                                                                 <VStack className="gap-2 items-center">
@@ -555,7 +558,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                                                     </Text>
                                                                 </VStack>
                                                             )
-                                                    }
+                                                    } */}
                                                 </HStack>
 
 

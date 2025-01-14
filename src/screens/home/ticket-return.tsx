@@ -14,6 +14,7 @@ import {
 import {
     ClipboardCheck,
     LucideIcon,
+    TagIcon,
     TicketIcon,
     TicketPercentIcon,
 } from "lucide-react-native";
@@ -54,6 +55,11 @@ const TicketReturnScreen = () => {
         {
             icon: TicketPercentIcon,
             label: t('lottery.traditionalTicketNonConsumedResultReport'),
+            path: Paths.TicketNonConsumedResultReport
+        },
+        {
+            icon: TagIcon,
+            label: t('lottery.ticketReturnCountingOrderReport'),
             path: Paths.TicketNonConsumedResultReport
         },
     ];

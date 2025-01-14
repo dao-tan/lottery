@@ -498,7 +498,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                                 )
                                                             }
                                                             {/* Nút Send for Approval hoặc Recall Request */}
-                                                            {
+                                                            {/* {
                                                                 !res?.requestId
                                                                     ? (
                                                                         <VStack className="gap-2 items-center">
@@ -520,7 +520,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                                             </VStack>
                                                                         </Pressable> : null
                                                                     )
-                                                            }
+                                                            } */}
                                                         </HStack>
 
 

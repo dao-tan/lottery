@@ -8,6 +8,7 @@ import Refresh from "../../ui/error/error";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { format } from "date-fns";
 import { API_URL } from "../../../services/instance";
+import moment from "moment";
 
 interface CustomCmActivityProps {
     pageId: string,
@@ -47,7 +48,7 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
                                 <AvatarFallbackText>{item.createdUserName}</AvatarFallbackText>
                                 <AvatarImage
                                     source={{
-                                        uri: API_URL! + item.createdUserImage,
+                                        uri: API_URL ?? '' + item.createdUserImage,
                                     }}
                                 />
                                 <AvatarBadge />
@@ -61,14 +62,9 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
                                 <Text className="text-md text-typography-700">
                                     {item.content}
                                 </Text>
-                                {/* <Text className="text-md text-gray-500">
-                                    {item?.createDate
-                                        ? format(
-                                            item?.createDate,
-                                            "dd/MM/yyyy HH:mm"
-                                        )
-                                        : null}
-                                </Text> */}
+                                <Text className="text-md text-gray-500">
+                                    {item.createDate ? moment(item.createDate).format('DD/MM/YYYY HH:mm') : '_'}
+                                </Text>
                             </HStack>
                         </HStack>
                     </VStack>

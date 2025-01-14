@@ -32,11 +32,24 @@ export const AuthService = {
     }
   },
  async isCheckPhoneUser(phoneNumber: string) {
-    return await apiClient.get<Response<boolean>>(`/api/login-otp/${phoneNumber}`);
+    return (await apiClient.get<Response<boolean>>(`/api/login-otp/${phoneNumber}`)).data.data;
   },
+async isCheckDomain(domain: string) {
+    const formattedDomain = domain.startsWith('http')
+      ? domain.trim()
+      : `https://${domain.trim()}`;
 
- async sendOTP(phoneNumber: string) {
-    return (await apiClient.post<Response<string>>(`api/login-otp/send-otp/${phoneNumber}`, {})).data.data;
+    await apiClient.head(formattedDomain);
+    return formattedDomain; // Domain hợp lệ
+},
+
+
+
+  async sendOTP(phoneNumber: string) {
+    var res = (await apiClient.post<Response<string>>(`api/login-otp/send-otp/${phoneNumber}`, {})).data;
+    console.log(res);
+
+    return res.data;
   },
 
   // loginOtp(req: { phoneNumber: string, otp: string }) {
@@ -47,8 +60,10 @@ async  loginOtp(req: { phoneNumber: string; otp: string }): Promise<{
   refreshToken: string;
   isTfaEnabled: boolean;
 }> {
-    const res = (await apiClient.post<Response<any>>(`/api/login-otp/login`, req)).data;
-    const { accessToken, refreshToken, isTfaEnabled } = res.data;
+  console.log(req);
+
+    const res = (await apiClient.post<Response<any>>(`/api/login-otp/login`, req)).data.data;
+    const { accessToken, refreshToken, isTfaEnabled } = res;
     return {
       accessToken,
       refreshToken,

@@ -67,7 +67,7 @@ const TicketRewardOrderAgencyScreen = () => {
         setIsDialogOpenUserNotExistAgency(false);
     };
     const handleCloseStatus = () => setShowActionsheetStatus(false);
-    const { useGetAllTicketRewardOrderQuery } = useTicketRewardOrder();
+    const { useGetAllTicketRewardOrderAgencyQuery } = useTicketRewardOrder();
     const { useGetCurrentUserAgencyQuery } = useAgency();
     const { data: userCurrentAgency, isLoading: isUserCurrentAgencyLoading, isError: isUserCurrentAgencyError, refetch: getUserAgencyCurrent, isSuccess: isGetUserAgencySuccess, error: userAgencyError } = useGetCurrentUserAgencyQuery();
     const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
@@ -79,6 +79,7 @@ const TicketRewardOrderAgencyScreen = () => {
         statusId: null,
         customerTypeId: null,
         isUsed: true,
+        agencyId: null
     });
     const [params, setParams] = useState<RewardOrderParams>({
         textSearch: null,
@@ -87,8 +88,10 @@ const TicketRewardOrderAgencyScreen = () => {
         statusId: null,
         customerTypeId: null,
         isUsed: true,
+        agencyId: null
+
     });
-    const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderQuery(
+    const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderAgencyQuery(
         params,
     );
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -137,8 +140,19 @@ const TicketRewardOrderAgencyScreen = () => {
     useEffect(() => {
         if (isUserCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
             setIsDialogOpenUserNotExistAgency(true);
+
         }
+
     }, [isUserCurrentAgencyError]);
+    useEffect(() => {
+
+        if (userCurrentAgency && isGetUserAgencySuccess) {
+            setParams((prevParams) => ({
+                ...prevParams,
+                agencyId: userCurrentAgency.businessAgencyId,
+            }));
+        }
+    }, [isGetUserAgencySuccess]);
 
     return (
         <View className="h-full w-full bg-background-0">

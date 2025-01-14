@@ -13,6 +13,11 @@ export const TicketRewardOrderService = {
         })).data.data;
     },
 
+   async getAllByUserAgency(params?: RewardOrderParams) {
+        return (await apiClient.get<Response<TicketRewardedOrderRes[]>>('api/ticket-reward-orders/user-agency', {
+            params: { ...params }
+        })).data.data;
+    },
     async getById(id: string) {
         return (await apiClient.get<Response<TicketRewardedOrderRes>>(`/api/ticket-reward-orders/${id}`)).data.data
     },

@@ -373,7 +373,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                     }}
                                     validationSchema={bankTransferRequestCreateSchema}
                                     options={agencies?.map((e) => ({
-                                        label: e.name ?? "",
+                                        label: `[${e.businessAgencyId}] ${e.name}`,
                                         value: e.businessAgencyId ?? "",
                                     }))}
                                     errors={errors}

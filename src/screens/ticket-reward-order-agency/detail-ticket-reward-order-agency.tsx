@@ -32,10 +32,11 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 import * as SunmiPrinterLibrary from './../../../src/index'
-import { sampleImageBase64 } from "../../common/util/util";
+import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
 import { doReadNumber, ReadingConfig } from "../../common/read-vietnamese-number";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { Footer } from "@expo/html-elements";
 
 
 const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -353,6 +354,24 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             console.warn(error)
         }
     }, [toast])
+    const getPersonalIncomeTax = () => {
+        if (!res.ticketRewardedOrderDetails) return 0;
+        return res.ticketRewardedOrderDetails.reduce(
+            (tax, value) => {
+                if (value.prizePrice > 10000000) {
+                    const amount = (value.ticketQuantity || 0) * (value.prizePrice - 10000000 || 0);
+                    tax += amount * 0.1; // 10% of the amount above 10M
+                }
+                return tax;
+            },
+            0
+        );
+    }
+    const handleMoney = (totalAmount: number) => {
+        const config = new ReadingConfig()
+        config.unit = ['đồng']
+        return doReadNumber(config, totalAmount?.toString() ?? '0')
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -378,12 +397,15 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                     onChange={(event) => {
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
                     }}
-
+                    style={{
+                        height: 40,
+                        margin: 10,
+                    }}
                 />
                 {tabIndex == 0 && (
                     <VStack>
                         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                            <VStack className="h-full">
+                            <VStack className="h-full w-full bg-background-0">
                                 <ScrollView className="flex-1" refreshControl={
                                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                 }>
@@ -582,79 +604,25 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                 {res?.description ?? '_'}
                                             </Text>
                                         </VStack>
+                                        <VStack>
+                                            <Text
+                                                className="text-typography-900 text-lg font-semibold"
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {t('lottery.personalIncomeTax')}: {toDotNumberUnit(getPersonalIncomeTax())}
+                                            </Text>
+                                            <Text
+                                                className="text-typography-900 text-lg"
+                                            >
+                                                {t('lottery.intoMoney')}: {getPersonalIncomeTax() ? handleMoney(getPersonalIncomeTax()).charAt(0).toUpperCase() + handleMoney(getPersonalIncomeTax()).slice(1) : '_'}
+                                            </Text>
+                                        </VStack>
+
                                     </VStack>
 
                                 </ScrollView >
-                                {
-                                    <View className="pt-4  bg-white border-t border-border-300">
-                                        {
-                                            <HStack className="justify-evenly items-center">
-                                                {/* Nút Delete */}
-                                                {
-                                                    res ? <Pressable disabled={isLoadingPrint}
-                                                        onPress={() => printTable(res)}
-                                                    >
-                                                        {isLoadingPrint ? (
-                                                            <ActivityIndicator className="items-center" size="small" />
-                                                        ) : (
-                                                            <Pressable onPress={() => printTable(res)}>
-                                                                <VStack className="gap-2 items-center">
-                                                                    <Icon as={PrinterIcon} className="text-gray-600" size='xl' />
-                                                                    <Text>
-                                                                        {t('lottery.print')}
-                                                                    </Text>
-                                                                </VStack>
-                                                            </Pressable>
-                                                        )}
-                                                    </Pressable> : null
-                                                }
-                                                {
-                                                    res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
-                                                        ? null
-                                                        : (
-                                                            <VStack className="gap-2 items-center">
-                                                                <Pressable onPress={() => handleDelete()}>
-                                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                                </Pressable>
-                                                                <Text className="text-sm text-red-600">
-                                                                    {t('lottery.delete')}
-                                                                </Text>
-                                                            </VStack>
-                                                        )
-                                                }
 
-                                                {/* Nút Send for Approval hoặc Recall Request */}
-                                                {/* {
-                                                            !res?.requestId
-                                                                ? (
-                                                                    <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => setIsDialogOpen(true)}>
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                        </Pressable>
-                                                                        <Text>
-                                                                            {t('lottery.sendForApproval')}
-                                                                        </Text>
-                                                                    </VStack>
-                                                                )
-                                                                : (
-                                                                    res.statusId != "TICKET_REWARD_ORDER_STATUS_DONE" ?
-                                                                        <VStack className="gap-2 items-center">
-                                                                            <Pressable onPress={() => handleUpdate()}>
-                                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                            </Pressable>
-                                                                            <Text>
-                                                                                {t('lottery.recallRequest')}
-                                                                            </Text>
-                                                                        </VStack> : null
-
-                                                                )
-                                                        } */}
-                                            </HStack>
-
-
-                                        }
-                                    </View>
-                                }
                             </VStack>
                         )}
 
@@ -709,8 +677,80 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
                 )
                 }
-            </VStack >
 
+            </VStack >
+            <Footer>
+                {
+                    <View className="pt-4  bg-white border-t border-border-300">
+                        {
+                            <HStack className="justify-evenly items-center">
+                                {/* Nút Delete */}
+                                {
+                                    res ? <Pressable disabled={isLoadingPrint}
+                                        onPress={() => printTable(res)}
+                                    >
+                                        {isLoadingPrint ? (
+                                            <ActivityIndicator className="items-center" size="small" />
+                                        ) : (
+                                            <Pressable onPress={() => printTable(res)}>
+                                                <VStack className="gap-2 items-center">
+                                                    <Icon as={PrinterIcon} className="text-gray-600" size='xl' />
+                                                    <Text>
+                                                        {t('lottery.print')}
+                                                    </Text>
+                                                </VStack>
+                                            </Pressable>
+                                        )}
+                                    </Pressable> : null
+                                }
+                                {
+                                    res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
+                                        ? null
+                                        : (
+                                            <VStack className="gap-2 items-center">
+                                                <Pressable onPress={() => handleDelete()}>
+                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                                </Pressable>
+                                                <Text className="text-sm text-red-600">
+                                                    {t('lottery.delete')}
+                                                </Text>
+                                            </VStack>
+                                        )
+                                }
+
+                                {/* Nút Send for Approval hoặc Recall Request */}
+                                {/* {
+                                                            !res?.requestId
+                                                                ? (
+                                                                    <VStack className="gap-2 items-center">
+                                                                        <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                        </Pressable>
+                                                                        <Text>
+                                                                            {t('lottery.sendForApproval')}
+                                                                        </Text>
+                                                                    </VStack>
+                                                                )
+                                                                : (
+                                                                    res.statusId != "TICKET_REWARD_ORDER_STATUS_DONE" ?
+                                                                        <VStack className="gap-2 items-center">
+                                                                            <Pressable onPress={() => handleUpdate()}>
+                                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                            </Pressable>
+                                                                            <Text>
+                                                                                {t('lottery.recallRequest')}
+                                                                            </Text>
+                                                                        </VStack> : null
+
+                                                                )
+                                                        } */}
+                            </HStack>
+
+
+                        }
+                    </View>
+                }
+            </Footer>
             < SystemApprovalListPopup
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}

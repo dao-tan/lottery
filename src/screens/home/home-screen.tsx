@@ -47,6 +47,15 @@ import {
     GridItem,
     CheckIcon,
     Box,
+    Alert,
+    AlertIcon,
+    AlertText,
+    AlertDialog,
+    AlertDialogBackdrop,
+    AlertDialogBody,
+    AlertDialogContent,
+    AlertDialogFooter,
+    AlertDialogHeader,
 } from "../../components/ui";
 import {
     Blinds,
@@ -71,6 +80,7 @@ import {
     MonitorCheck,
     Tag,
     PieChart,
+    InfoIcon,
 } from "lucide-react-native";
 import LogoutAlertDialog from "./logout-alert-dialog";
 import { useUser } from "../../hooks/domain/user/use-user";
@@ -87,6 +97,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { API_URL } from "../../services/instance";
+import * as Updates from 'expo-updates';
 
 interface CreatorData {
     icon: string;
@@ -95,7 +106,7 @@ interface CreatorData {
 }
 
 const HomeScreen = () => {
-    const [isUsed, setIsUsed] = useState(true);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -144,6 +155,43 @@ const HomeScreen = () => {
         },
 
     ];
+    const checkForUpdates = async () => {
+        try {
+            const update = await Updates.checkForUpdateAsync();
+            if (update.isAvailable) {
+                // Alert(
+                //     'Update Available',
+                //     'A new update is available. Do you want to update now?',
+                //     [
+                //         {
+                //             text: 'No',
+                //             style: 'cancel',
+                //         },
+                //         {
+                //             text: 'Yes',
+                //             onPress: async () => {
+                //                 await Updates.fetchUpdateAsync();
+                //                 await Updates.reloadAsync(); // App will restart
+                //             },
+                //         },
+                //     ]
+                // );
+
+                setIsDialogOpen(true);
+
+            } else {
+                console.log('Ứng dụng chưa có gì mới');
+                setIsDialogOpen(false);
+
+            }
+        } catch (e) {
+            console.log('Error checking for updates:', e);
+        }
+    };
+
+    // useEffect(() => {
+    //     checkForUpdates(); // Gọi hàm ngay khi component được render
+    // }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <HStack className="justify-between items-center" >
@@ -163,6 +211,9 @@ const HomeScreen = () => {
                     </VStack>
                 </HStack>
             </HStack>
+            {/* <Pressable onPress={() => onButtonPress()}>
+                <Text>Check for updates</Text>
+            </Pressable> */}
             {/* {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Error fetching todos</Heading> : ( */}
             {/* <ScrollView >
                 {prizeStructureRes?.map((e, index) => {
@@ -182,11 +233,42 @@ const HomeScreen = () => {
 
 
             </ScrollView> */}
+
+            <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} size="md">
+                <AlertDialogBackdrop />
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <Heading className="text-typography-950 font-semibold" size="md">
+                            Cập nhật ứng dụng?
+                        </Heading>
+                    </AlertDialogHeader>
+                    <AlertDialogBody className="mt-3 mb-4">
+                        <Text size="sm">
+                            Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?
+                        </Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter className="">
+                        <Button
+                            variant="outline"
+                            action="secondary"
+                            onPress={() => setIsDialogOpen(false)}
+                            size="sm"
+                        >
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button size="sm" onPress={async () => {
+                            await Updates.fetchUpdateAsync();
+                            await Updates.reloadAsync();
+                            setIsDialogOpen(false);
+                        }}>
+                            <ButtonText>{t('lottery.update')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </VStack>
-
-
-    );
-};
+    )
+}
 
 
 

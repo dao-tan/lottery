@@ -236,10 +236,16 @@
       "codeNumber": "Phiếu mã hoá",
       "quantityForRewardOrder": "SL vé theo bảng kê",
       "actualQuantity*": "SL thực tế",
-      "traditionalTicketNonConsumedResultReport": "BC kết quả kiểm đếm vé xs truyền thống không tiêu thụ hết",
+      "traditionalTicketNonConsumedResultReport": "BCKQ kiểm đếm vé XSTT không tiêu thụ hết",
       "realCheck": "Thực kiểm",
       "releasePlanManagementSubsystem": "Kế hoạch in",
-      "ticketPrintingPlan": "Kế hoạch in vé xổ số truyền thống"
+      "ticketPrintingPlan": "Kế hoạch in vé xổ số truyền thống",
+      "ticketReturnCountingOrderReport": "BCTH kiểm đếm vé không tiêu thụ hết",
+      "personalIncomeTax": "Thuế thu nhập cá nhân",
+      "citizenCardIssuedPlace": "Nơi cấp",
+      "citizenCardIssuedDate": "Ngày cấp",
+      "changeDomain": "Thay đổi domain?",
+      "domain": "Domain"
     },
     "com": {
       "redundant": "Thừa",

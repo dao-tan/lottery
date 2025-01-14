@@ -50,12 +50,12 @@ const bottomTabs = [
     permission: 'nav.agency', // Requires `nav.agency` permission
   },
 
-  {
-    icon: PrinterIcon,
-    label: t('lottery.releasePlanManagementSubsystem'),
-    screen: <ReleasePlanManagementSubsystem />,
-    permission: 'nav.releasePlanManagementSubsystem', // Always visible
-  },
+  // {
+  //   icon: PrinterIcon,
+  //   label: t('lottery.releasePlanManagementSubsystem'),
+  //   screen: <ReleasePlanManagementSubsystem />,
+  //   permission: 'nav.releasePlanManagementSubsystem', // Always visible
+  // },
   {
     icon: User,
     label: t('lottery.another'),

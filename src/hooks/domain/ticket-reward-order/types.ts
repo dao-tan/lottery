@@ -29,6 +29,10 @@ export interface TicketRewardedOrderRes {
     bankTransferRequestOrderId?: string;
     createdUserName?:string
     ticketRewardedOrderDetails: TicketRewardedOrderDetailRes[];
+    tax?: number;
+       citizenCardIssuedPlace?: string | null;
+    citizenCardIssuedDate?: string | null;
+    customerPhoneNumber?: string | null;
 }
 export interface TicketRewardedOrderReq {
     ticketRewardedOrderId: string | null;
@@ -47,6 +51,10 @@ export interface TicketRewardedOrderReq {
     isUsed: boolean | null;
     requestId?: string | null;
     totalAmount?: number;
+    citizenCardIssuedPlace?: string | null;
+    citizenCardIssuedDate?: string | null;
+    customerPhoneNumber?: string | null;
+    tax?: number;
     ticketRewardedOrderDetails: TicketRewardedOrderDetailReq[];
 }
 
@@ -78,6 +86,7 @@ export interface RewardOrderParams
     customerTypeId?: string | null;
     isUsed?: boolean
     customerId?: string | null;
+    agencyId?:string | null;
 }
 
 export interface CustomerTypeRes {

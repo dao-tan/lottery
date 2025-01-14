@@ -283,6 +283,10 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
                     }}
+                    style={{
+                        height: 40,
+                        margin: 10,
+                    }}
                 />
 
                 {/* <Tab.Screen

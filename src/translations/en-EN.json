@@ -203,7 +203,13 @@
       "traditionalTicketNonConsumedResultReport": "Report on the results of counting unsold traditional lottery tickets",
       "realCheck": "Real check",
       "releasePlanManagementSubsystem": "Release plan management sub system",
-      "ticketPrintingPlan": "Kế hoạch in vé xổ số truyền thống"
+      "ticketPrintingPlan": "Ticket printing plan",
+      "ticketReturnCountingOrderReport": "Ticket return counting order report",
+      "personalIncomeTax": "Personal income tax",
+      "citizenCardIssuedPlace": "Citizen card issued place",
+      "citizenCardIssuedDate": "citizen card issued date",
+      "changeDomain": "Change domain?",
+      "domain": "Domain"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

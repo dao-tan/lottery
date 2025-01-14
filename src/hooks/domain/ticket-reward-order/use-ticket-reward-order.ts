@@ -7,6 +7,7 @@ import { RewardOrderParams, TicketRewardedOrderReq } from './types';
 
 const enum TicketRewardOrderQueryKey {
   getAllTicketRewardOrder = 'getAllTicketRewardOrder',
+    getAllTicketRewardOrderAgency = 'getAllTicketRewardOrderAgency',
   getByIdTicketRewardOrder = 'getByIdTicketRewardOrder',
     getCustomerTypesTicketRewardOrder = 'getCustomerTypesTicketRewardOrder',
 }
@@ -14,9 +15,18 @@ export { TicketRewardOrderQueryKey };
 
 const useGetAllTicketRewardOrderQuery = (params?: RewardOrderParams) => {
   return useQuery({
+   // enabled: !!params.agencyId,
     queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrder,params],
     queryFn: () => TicketRewardOrderService.getAll(params),
     staleTime:0
+  });
+};
+
+const useGetAllTicketRewardOrderAgencyQuery = (params?: RewardOrderParams) => {
+  return useQuery({
+   enabled: !!params.agencyId,
+    queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrderAgency,params],
+    queryFn: () => TicketRewardOrderService.getAllByUserAgency(params),
   });
 };
 const useGetAllCustomerTypeQuery = () => {
@@ -43,6 +53,9 @@ const useTickerRewardOrderUpdateMutation = () => {
       client.invalidateQueries({
         queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrder],
       });
+         client.invalidateQueries({
+        queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrderAgency],
+      });
     },
   });
 };
@@ -64,6 +77,12 @@ const useTickerRewardOrderCreateMutation = () => {
      onSuccess: () => {
       client.invalidateQueries({
         queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrder],
+      });
+        client.invalidateQueries({
+        queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrder],
+        });
+          client.invalidateQueries({
+        queryKey: [TicketRewardOrderQueryKey.getAllTicketRewardOrderAgency],
       });
     },
     onError: (error: any) => {
@@ -96,6 +115,7 @@ export const useTicketRewardOrder = () => {
 
   return {
     invalidateQuery,
+    useGetAllTicketRewardOrderAgencyQuery,
     useGetAllTicketRewardOrderQuery,
     useTicketRewardOrderByIdQuery,
     useTickerRewardOrderUpdateMutation,

@@ -33,6 +33,7 @@ import { AgencyTicketReturnOrderCreateReq, AgencyTicketReturnOrderUpdateReq } fr
 import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
 import { useTicketPeriod } from "../../hooks/domain/ticket-period/use-ticket-period";
 import Refresh from "../../components/ui/error/error";
+import CurrencyInput from "../../components/system/curency-input/curency-input";
 
 const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -112,7 +113,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     }, [isGetAllAgencySuccess, isGetUserAgencySuccess]);
     const onSubmit = async () => {
         if (action == Actions.New) {
-            if (!ticketReturnOrderCreateReq.businessAgencyMemberName || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
+            if (!ticketReturnOrderCreateReq.businessAgencyMemberName || !ticketReturnOrderCreateReq.businessAgencyId || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
             setIsLoading(true);
             try {
                 await createTicketReturnOrderAsync({ body: ticketReturnOrderCreateReq })
@@ -131,7 +132,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             setIsLoading(true);
             ticketReturnOrderUpdateReq = ticketReturnOrderCreateReq as AgencyTicketReturnOrderUpdateReq;
             console.log(ticketReturnOrderUpdateReq);
-            if (!ticketReturnOrderUpdateReq.businessAgencyMemberName || !ticketReturnOrderUpdateReq.ticketPeriodId || !ticketReturnOrderUpdateReq.ticketReturnOrderDate || !ticketReturnOrderUpdateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
+            if (!ticketReturnOrderUpdateReq.businessAgencyMemberName || !ticketReturnOrderCreateReq.businessAgencyId || !ticketReturnOrderUpdateReq.ticketPeriodId || !ticketReturnOrderUpdateReq.ticketReturnOrderDate || !ticketReturnOrderUpdateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
             if (!ticketReturnOrderUpdateReq.ticketReturnOrderId) { alert(t('Mã không tồn tại')); return; }
             try {
                 //   console.log('update', update);
@@ -171,7 +172,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 faceValue: res.ticketPeriod.ticketTypePricePrice.toString() || '',
                 rewardDate: res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate).toLocaleDateString('vi-VN') : '',
                 quantity: res.quantity.toString() || '',
-                intoMoney: res.totalAmount.toString() ?? '',
+                intoMoney: new Intl.NumberFormat('de-DE').format(res.totalAmount),
                 payer: res.businessAgencyMemberName,
                 agency: res.agencyName,
             });
@@ -190,11 +191,11 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     }, [isDetailSuccess]);
     useEffect(() => {
         if (isGetUserAgencySuccess) {
-            if (!userCurrentAgency || !userCurrentAgency.members) return;
+            if (!userCurrentAgency) return;
             ticketReturnOrderCreateReq.businessAgencyId = userCurrentAgency.businessAgencyId;
-
+            setValue('agency', userCurrentAgency.name)
         }
-    }, [isGetUserAgencySuccess]);
+    }, [isGetUserAgencySuccess, isDetailSuccess]);
 
     const [isCalendarVisible, setCalendarVisible] = useState(false);
 
@@ -349,6 +350,10 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                     }}
                                 />
                             </HStack>
+                            {/* <CurrencyInput isDisabled={true} className="w-[50%]" value={ticketReturnOrderCreateReq.totalAmount ?? 0} onChange={(value) => {
+
+
+                            }} /> */}
                             <CmFormInput
                                 className="flex-1"
                                 name="intoMoney"
@@ -373,7 +378,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                 }}
                                 validationSchema={customerCreateSchema}
                                 options={agencies?.map((e) => ({
-                                    label: e.name ?? "",
+                                    label: `[${e.businessAgencyId}] ${e.name}`,
                                     value: e.businessAgencyId ?? "",
                                 }))}
                                 errors={errors}

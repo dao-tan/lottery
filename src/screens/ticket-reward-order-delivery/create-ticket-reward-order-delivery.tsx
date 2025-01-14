@@ -259,6 +259,10 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                 onChange={(event) => {
                     setTabIndex(event.nativeEvent.selectedSegmentIndex)
                 }}
+                style={{
+                    height: 40,
+                    margin: 10,
+                }}
             />
             {tabIndex == 0 && (
                 <VStack className="bg-background-0 flex-1">

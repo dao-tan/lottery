@@ -802,6 +802,9 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     selectedIndex={tabIndex}
                     onChange={(event) => {
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }} style={{
+                        height: 40,
+                        margin: 10,
                     }}
                 />
                 {tabIndex == 0 && (
@@ -913,7 +916,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 }}
                                                 validationSchema={customerCreateSchema}
                                                 options={agencies?.map((e) => ({
-                                                    label: e.name ?? "",
+                                                    label: `[${e.businessAgencyId}] ${e.name}`,
                                                     value: e.businessAgencyId ?? "",
                                                 }))}
                                                 errors={errors}

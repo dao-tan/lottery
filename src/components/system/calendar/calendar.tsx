@@ -38,6 +38,7 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
             <View style={styles.modalBackground}>
                 <View style={styles.calendarContainer}>
                     <Calendar
+
                         onDayPress={(date: any) => {
                             const selectedDate = new Date(date.dateString);
                             const utcDateString = selectedDate.toISOString();

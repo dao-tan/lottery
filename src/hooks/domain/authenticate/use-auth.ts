@@ -7,7 +7,8 @@ import { AxiosError } from 'axios';
 const enum AuthQueryKey {
   login = 'loginUser',
   checkPhone = 'checkPhoneUser',
-  getEmail = 'getEmail'
+  getEmail = 'getEmail',
+  checkDomain = 'checkDomain'
 }
 const useSendOtpUserMutation = () => {
   return useMutation({
@@ -51,7 +52,13 @@ const useLoginOtpMutation = () => {
       AuthService.loginOtp(req),
   });
 };
-
+const useCheckDomain = (domain: string) => {
+  return useQuery({
+    queryKey: ['checkDomain',domain],
+    queryFn: () => AuthService.isCheckDomain(domain),
+    enabled: !!domain,
+  });
+};
 // Auth hook to group related functionalities
 export const useAuth = () => {
   return {
@@ -60,5 +67,6 @@ export const useAuth = () => {
     useGetEmailUserQuery,
     useSendOtpUserMutation,
     useLoginOtpMutation,
+    useCheckDomain
   };
 };

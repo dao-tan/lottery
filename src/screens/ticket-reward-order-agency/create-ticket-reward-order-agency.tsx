@@ -77,7 +77,6 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
     const { useGetCurrentUserQuery } = useUser();
-    const { data: userRes, isLoading: isUserCurrentLoading, } = useGetCurrentUserQuery();
     const { useGetCurrentUserAgencyQuery } = useAgency();
     const { data: userCurrentAgency, isLoading: isUserCurrentAgencyLoading, isError: isUserCurrentAgencyError, isSuccess: isUserCurrentAgencySuccess } = useGetCurrentUserAgencyQuery();
     const { useTicketTypeByIdQuery } = useTicketType();
@@ -88,7 +87,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         statusId: 'TICKET_REWARD_ORDER_STATUS_NEW',
         ticketTypePriceId: '',
         customerTypeId: 'AGENCY',
-        businessAgencyId: userRes?.id!,
+        businessAgencyId: null,
         businessAgencyMemberId: null,
         customerName: null,
         citizenIdNumber: null,
@@ -111,7 +110,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     });
     type LoginSchemaType = z.infer<typeof customerCreateSchema>;
     const [selectedRewards, setSelectedRewards] = useState<TicketRewardedOrderDetailReq[]>([]);
-    const { invalidateQuery, useTickerRewardOrderUpdateMutation, useTickerRewardOrderCreateMutation, useGetAllTicketRewardOrderQuery, useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
+    const { invalidateQuery, useTickerRewardOrderUpdateMutation, useTickerRewardOrderCreateMutation, useTicketRewardOrderByIdQuery } = useTicketRewardOrder();
     const { data: res, isSuccess: isDetailSuccess, refetch: getTicketRewardOrderById } =
         action === Actions.Edit ? useTicketRewardOrderByIdQuery(route.params?.id!) : { data: null, };
 
@@ -130,6 +129,8 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
         )
         : prizeStructureByIdRes?.prizeStructureDetails;
     const onSubmit = async (data: LoginSchemaType) => {
+        console.log(ticketRewardedOrderReq);
+
         if (!ticketRewardedOrderReq.businessAgencyMemberName || !ticketRewardedOrderReq.businessAgencyId) return;
         setIsLoading(true);
         calculateTotal();
@@ -215,14 +216,18 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
             // Check if userCurrentAgency.members is defined before calling find
             if (userCurrentAgency?.members) {
-                var agencyMember = userCurrentAgency.members.find((e) => e.userId === userRes?.id);
+                var agencyMember = userCurrentAgency.members.find((e) => e.businessAgencyId === userCurrentAgency?.businessAgencyId);
                 setValue('businessAgencyMemberId', agencyMember?.fullName ?? '');
+                console.log(userCurrentAgency?.members, agencyMember);
+
                 ticketRewardedOrderReq.businessAgencyMemberId = agencyMember?.businessAgencyMemberId ?? '';
+                ticketRewardedOrderReq.businessAgencyMemberName = agencyMember?.fullName ?? '';
+
             } else {
                 console.warn("Members not found in userCurrentAgency");
             }
         }
-    }, [isUserCurrentAgencySuccess, userCurrentAgency, userRes, action]);
+    }, [isUserCurrentAgencySuccess, userCurrentAgency, action]);
 
     useEffect(() => {
         if (action == Actions.Edit && isUpdateSuccess) {
@@ -315,11 +320,14 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                     selectedIndex={tabIndex}
                     onChange={(event) => {
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }} style={{
+                        height: 40,
+                        margin: 10,
                     }}
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
-                        {isUserCurrentAgencyLoading || isUserCurrentLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" />
+                        {isUserCurrentAgencyLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" />
                             //: (isUserCurrentAgencyError) ? <Heading>Error fetching todos</Heading>
                             : (
                                 <ScrollView>
@@ -489,17 +497,18 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                         </VStack>
                     </ScrollView>
                 )}
-                <Button
-                    className="m-3 bg-blue-600"
-                    size="md"
-                    variant="solid"
-                    onPress={handleSubmit(onSubmit)}
-                    disabled={isLoading}
-                >
-                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                </Button>
+
 
             </VStack>
+            <Button
+                className="m-3 bg-blue-600"
+                size="md"
+                variant="solid"
+                onPress={handleSubmit(onSubmit)}
+                disabled={isLoading}
+            >
+                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+            </Button>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>

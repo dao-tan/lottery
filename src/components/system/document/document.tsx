@@ -13,6 +13,7 @@ import CmInput from "../../ui/cm-input/cm-input";
 import { API_URL } from "../../../services/instance";
 import { DocumentReq, FileReq } from "../../../hooks/domain/document/types";
 import uuid from 'react-native-uuid';
+import moment from "moment";
 
 interface CustomCmProcessProps {
     pageId: string,
@@ -181,16 +182,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                                             {item.fileName}
                                         </Text>
                                         <Text className="text-md text-gray-500">
-                                            {item?.createDate
-                                                ? format(
-                                                    new Date(
-                                                        item.createDate
-                                                            .replace(" ", "T")
-                                                            .replace("+07", "+07:00")
-                                                    ),
-                                                    "dd/MM/yyyy HH:mm"
-                                                )
-                                                : null}
+                                            {item.createDate ? moment(item.createDate).format('DD/MM/YYYY HH:mm') : '_'}
                                         </Text>
                                     </VStack>
                                 </HStack>

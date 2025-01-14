@@ -5,10 +5,14 @@ import { RootStackParamList } from '../navigation/types';
 import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
 import { Paths } from '../navigation/paths';
 
-export const  API_URL = process.env.EXPO_PUBLIC_API_URL;
-
+export let API_URL = process.env.EXPO_PUBLIC_API_URL;
+export const getApiUrl = async (): Promise<string> => {
+  API_URL = await getItem('domain') ?? API_URL; // Key lưu domain trong local storage.
+  apiClient.defaults.baseURL = API_URL;
+  return API_URL;
+};
 export const apiClient = axios.create({
-  baseURL:   API_URL,
+  baseURL:  API_URL,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
@@ -16,7 +20,7 @@ export const apiClient = axios.create({
 });// Set up an interceptor to add the access token to the request headers
 apiClient.interceptors.request.use(
   async (config) => {
- let accessToken=   await getItem('tokenUser');
+    let accessToken = await getItem('tokenUser');
     if (accessToken) {
       config.headers.Authorization = `Bearer ${accessToken}`; // Set it in the request header
     }

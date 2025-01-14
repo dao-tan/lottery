@@ -407,7 +407,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                 }}
                                 validationSchema={customerCreateSchema}
                                 options={agencies?.map((e) => ({
-                                    label: e.name ?? "",
+                                    label: `[${e.businessAgencyId}] ${e.name}`,
                                     value: e.businessAgencyId ?? "",
                                 }))}
                                 errors={errors}

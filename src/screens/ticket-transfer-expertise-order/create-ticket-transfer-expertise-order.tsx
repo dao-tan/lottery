@@ -402,6 +402,10 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 onChange={(event) => {
                     setTabIndex(event.nativeEvent.selectedSegmentIndex)
                 }}
+                style={{
+                    height: 40,
+                    margin: 10,
+                }}
             />
             {tabIndex == 0 && (
                 <View className="h-full w-full bg-background-0">
