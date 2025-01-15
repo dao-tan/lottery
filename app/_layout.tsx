@@ -1,10 +1,6 @@
 import { GluestackUIProvider } from "@/src/components/ui/gluestack-ui-provider";
 import '@/src/translations';
-import {
-    DefaultTheme,
-    NavigationContainer,
-    NavigationIndependentTree
-} from "@react-navigation/native";
+import { DefaultTheme, NavigationContainer, NavigationIndependentTree } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
@@ -21,17 +17,28 @@ import { CreateTicketRewardOrderScreen, } from "@/src/screens/ticket-reward-orde
 import DetailTicketRewardOrderScreen from "@/src/screens/ticket-reward-order/detail-ticket-reward-order";
 import TicketRewardOrderScreen from "@/src/screens/ticket-reward-order/ticket-reward-order";
 import TicketRewardOrderAgencyScreen from "@/src/screens/ticket-reward-order-agency/ticket-reward-order-agency";
-import DetailTicketRewardOrderAgencyScreen from "@/src/screens/ticket-reward-order-agency/detail-ticket-reward-order-agency";
-import { CreateTicketRewardOrderAgencyScreen } from "@/src/screens/ticket-reward-order-agency/create-ticket-reward-order-agency";
+import DetailTicketRewardOrderAgencyScreen
+    from "@/src/screens/ticket-reward-order-agency/detail-ticket-reward-order-agency";
+import {
+    CreateTicketRewardOrderAgencyScreen
+} from "@/src/screens/ticket-reward-order-agency/create-ticket-reward-order-agency";
 import TicketReturnOrderAgencyScreen from "@/src/screens/ticket-return-agency/ticket-return-agency";
 import DetailTicketReturnOrderAgencyScreen from "@/src/screens/ticket-return-agency/detail-ticket-return-order-agency";
-import { CreateTicketReturnOrderAgencyScreen } from "@/src/screens/ticket-return-agency/create-ticket-return-order-agency";
+import {
+    CreateTicketReturnOrderAgencyScreen
+} from "@/src/screens/ticket-return-agency/create-ticket-return-order-agency";
 import TicketReturnOrderCompanyScreen from "@/src/screens/ticket-return-company/ticket-return-company";
-import { CreateTicketReturnOrderCompanyScreen } from "@/src/screens/ticket-return-company/create-ticket-return-order-company";
-import DetailTicketReturnOrderCompanyScreen from "@/src/screens/ticket-return-company/detail-ticket-return-order-company";
+import {
+    CreateTicketReturnOrderCompanyScreen
+} from "@/src/screens/ticket-return-company/create-ticket-return-order-company";
+import DetailTicketReturnOrderCompanyScreen
+    from "@/src/screens/ticket-return-company/detail-ticket-return-order-company";
 import TicketRewardOrderDeliverScreen from "@/src/screens/ticket-reward-order-delivery/ticket-reward-order-delivery";
-import DetailTicketRewardOrderDeliveryScreen from "@/src/screens/ticket-reward-order-delivery/detail-ticket-reward-order-delivery";
-import { CreateTicketRewardOrderDeliverScreen } from "@/src/screens/ticket-reward-order-delivery/create-ticket-reward-order-delivery";
+import DetailTicketRewardOrderDeliveryScreen
+    from "@/src/screens/ticket-reward-order-delivery/detail-ticket-reward-order-delivery";
+import {
+    CreateTicketRewardOrderDeliverScreen
+} from "@/src/screens/ticket-reward-order-delivery/create-ticket-reward-order-delivery";
 import PaymentOrderScreen from "@/src/screens/payment-order/payment-order";
 import DetailPaymentOrderScreen from "@/src/screens/payment-order/payment-order-detail";
 import { CreatePaymentOrderScreen } from "@/src/screens/payment-order/create-payment-order";
@@ -50,10 +57,13 @@ import codePush from 'react-native-code-push'
 import { S } from "@expo/html-elements";
 import TicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order";
 import DetailTicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
-import { CreateTicketRewardWordOrderScreen } from "@/src/screens/ticket-reward-work-order/create-ticket-reward-work-order";
+import {
+    CreateTicketRewardWordOrderScreen
+} from "@/src/screens/ticket-reward-work-order/create-ticket-reward-work-order";
 import ReturnTicketCountingScreenAccounting
     from "@/src/screens/return-ticket-counting-screen-accounting/return-ticket-counting-screen-accounting";
-import TicketNonConsumedResultReport from "@/src/screens/ticket-non-consumed-result-report/ticket-non-consumed-result-report";
+import TicketNonConsumedResultReport
+    from "@/src/screens/ticket-non-consumed-result-report/ticket-non-consumed-result-report";
 import TicketReturnCounting1StOrder from "@/src/screens/ticket-return-counting-1st-order/ticketReturnCounting1StOrder";
 import DetailTicketReturnCounting1StOrder
     from "@/src/screens/ticket-return-counting-1st-order/detailTicketReturnCounting1StOrder";
@@ -62,9 +72,13 @@ import CreateTicketReturnCounting1StOrder
 import TicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/ticket-printing-plan";
 import CreateTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/create-ticket-printing-plan";
 import DetailTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/detail-ticket-printing-plan";
-import TicketReturnCounting2ndOrderScreen from "@/src/screens/ticket-return-counting-order-report/ticket-return-counting-order-report";
 import PaymentProposalTicketUnusualScreen from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusual";
 import PaymentProposalTicketUnusualDetailScreen from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusualDetail";
+import TicketReturnCounting2ndOrderScreen
+    from "@/src/screens/ticket-return-counting-order-report/ticket-return-counting-order-report";
+import TicketPrintingStockOutScreen from "@/src/screens/ticket-printing-stock-out/ticketPrintingStockOutScreen";
+import DetailTicketPrintingStockOutScreen
+    from "@/src/screens/ticket-printing-stock-out/detailTicketPrintingStockOutScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -188,6 +202,10 @@ function MainAppComponent() {
                                         {/*Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường*/}
                                         <Stack.Screen component={PaymentProposalTicketUnusualScreen} name={Paths.PaymentProposalTicketUnusualScreen} />
                                         <Stack.Screen component={PaymentProposalTicketUnusualDetailScreen} name={Paths.PaymentProposalTicketUnusualDetailScreen} />
+
+                                        {/* Phiếu giao nhận */}
+                                        <Stack.Screen component={TicketPrintingStockOutScreen} name={Paths.TicketPrintingStockOut} />
+                                        <Stack.Screen component={DetailTicketPrintingStockOutScreen} name={Paths.DetailTicketPrintingStockOut} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

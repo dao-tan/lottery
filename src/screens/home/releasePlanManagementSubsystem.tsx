@@ -1,30 +1,24 @@
-import React, { } from "react";
+import React from "react";
 import {
-    HStack,
-    Text,
     Avatar,
-    VStack,
-    Icon,
-    Pressable,
     AvatarFallbackText,
     AvatarImage,
-    ScrollView,
     Box,
+    HStack,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    VStack,
 } from "../../components/ui";
-import {
-    ClipboardCheck,
-    LucideIcon,
-    PrinterIcon,
-    TicketIcon,
-    TicketPercentIcon,
-} from "lucide-react-native";
-import { useUser } from "../../hooks/domain/user/use-user";
-import { t } from "i18next";
-import { RootStackParamList } from "../../navigation/types";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
-import { Paths } from "../../navigation/paths";
-import { API_URL } from "../../services/instance";
+import {ClipboardCheck, LucideIcon, PrinterIcon,} from "lucide-react-native";
+import {useUser} from "../../hooks/domain/user/use-user";
+import {t} from "i18next";
+import {RootStackParamList} from "../../navigation/types";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {useNavigation} from "@react-navigation/native";
+import {Paths} from "../../navigation/paths";
+import {API_URL} from "../../services/instance";
 
 const ReleasePlanManagementSubsystem = () => {
     const { useGetCurrentUserQuery } = useUser();
@@ -45,6 +39,12 @@ const ReleasePlanManagementSubsystem = () => {
             icon: PrinterIcon,
             label: t('lottery.ticketPrintingPlan'),
             path: Paths.TicketPrintingPlanScreen
+        },
+
+        {
+            icon: ClipboardCheck,
+            label: t('lottery.ticketPrintingStockOut'),
+            path: Paths.TicketPrintingStockOut
         },
     ];
 

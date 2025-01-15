@@ -1,14 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { Controller } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
-import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
-import { FormControl, FormControlError, FormControlErrorIcon, FormControlErrorText, FormControlLabel, FormControlLabelText } from '../form-control';
+import { CalendarIcon } from 'lucide-react-native';
+import { FormControl, FormControlLabel, FormControlLabelText } from '../form-control';
 import { Input, InputField, InputSlot } from '../input';
-import { ActivityIndicator, KeyboardTypeOptions } from 'react-native';
-import { Select, SelectTrigger, SelectInput, SelectIcon, SelectPortal, SelectBackdrop, SelectContent, SelectDragIndicatorWrapper, SelectDragIndicator, SelectItem } from '../select';
+import {
+    Select,
+    SelectBackdrop,
+    SelectContent,
+    SelectIcon,
+    SelectInput,
+    SelectItem,
+    SelectPortal,
+    SelectTrigger
+} from '../select';
 import CalendarPicker from '../../system/calendar/calendar';
-import { Button, ButtonText, ChevronDownIcon, HStack, Icon, View } from '../../ui'
+import { Button, ButtonText, ChevronDownIcon, HStack, Icon } from '../../ui'
 import { t } from 'i18next';
+import { isNullOrWhiteSpace } from "@/src/common/util/util";
+import { KeyboardTypeOptions } from 'react-native';
 
 interface CmInputProps {
     className: string;
@@ -51,7 +59,10 @@ const CmInput: React.FC<CmInputProps> = ({
 
     // Đồng bộ giá trị inputText vào state value
     useEffect(() => {
-        if (inputText !== undefined && inputText !== null) {
+        if (isNullOrWhiteSpace(inputText)) {
+            setValue(null);
+        }
+        else if (inputText !== undefined && inputText !== null) {
             setValue(inputText);
         }
     }, [inputText]);
