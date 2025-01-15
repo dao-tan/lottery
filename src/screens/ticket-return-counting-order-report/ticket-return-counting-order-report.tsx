@@ -6,7 +6,7 @@ import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { ReturnOrderReportParams, TicketReturnCounting2stOrderReportRes } from "@/src/hooks/domain/ticket-return-counting-2nd-order/types";
-import { useTicketReturnCounting2ndOrderAgency } from "@/src/hooks/domain/ticket-return-counting-2nd-order/use-ticket-return-counting-2nd-order";
+import { useTicketReturnCounting2ndOrder } from "@/src/hooks/domain/ticket-return-counting-2nd-order/use-ticket-return-counting-2nd-order";
 import { RootStackParamList } from "@/src/navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
@@ -22,7 +22,7 @@ const TicketReturnCounting2ndOrderScreen = () => {
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => setShowActionsheet(false);
     const handleCloseStatus = () => setShowActionsheetStatus(false);
-    const { useGetReportDetailQuery } = useTicketReturnCounting2ndOrderAgency();
+    const { useGetReportDetailQuery } = useTicketReturnCounting2ndOrder();
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" });
     const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({

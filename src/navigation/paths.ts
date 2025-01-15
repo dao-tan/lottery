@@ -44,6 +44,9 @@ export const enum Paths {
 
   // Vé ế
   ReturnTicketCountingScreenAccounting = "ReturnTicketCountingScreenAccounting",
+  TicketReturnCounting2stOrderScreen = "TicketReturnCounting2stOrderScreen", //Biên bản mã hoá vé trả lại thu hồi
+  CreateTicketReturnCounting2stOrderScreen = "CreateTicketReturnCounting2stOrderScreen",
+  DetailTicketReturnCounting2stOrderScreen = "DetailTicketReturnCounting2stOrderScreen",
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   TicketNonConsumedResultReport = 'TicketNonConsumedResultReport',
 
@@ -59,13 +62,13 @@ export const enum Paths {
   DetailTicketPrintingStockOut = "DetailTicketPrintingStockOut",
 
   //Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết
-  TicketReturnCounting2ndOrderScreen = "TicketReturnCounting2ndOrderScreen",
+  TicketReturnCounting2ndOrderReportScreen = "TicketReturnCounting2ndOrderReportScreen",
   PaymentProposalTicketUnusualScreen = "PaymentProposalTicketUnusualScreen",
-  PaymentProposalTicketUnusualDetailScreen="PaymentProposalTicketUnusualDetailScreen",
   // Kế hoạch phân phối vé xổ số truyền thống
   TicketDistributionPlanScreen = 'TicketDistributionPlanScreen',
   DetailTicketDistributionPlanScreen = 'DetailTicketDistributionPlanScreen',
   // Phiếu nhập kho vé
   TicketPrintingStockInScreen = 'TicketPrintingStockInScreen',
   DetailTicketPrintingStockInScreen ='DetailTicketPrintingStockInScreen',
+  PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen"
 }

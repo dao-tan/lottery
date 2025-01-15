@@ -1,4 +1,4 @@
-﻿import {ReturnTicketCountingScreenRes} from "../return-ticket-counting-screen/types";
+﻿import { ReturnTicketCountingScreenRes } from "../return-ticket-counting-screen/types";
 
 export interface TicketReturnCounting2stOrderReq {
     ticketReturnCounting2stOrderId?: string;

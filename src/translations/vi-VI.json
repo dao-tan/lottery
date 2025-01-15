@@ -333,7 +333,14 @@
       "increaseDecrease": "Tăng, giảm (Cây)",
       "notDelivered": "Chưa giao",
       "delivered": "Đã giao",
-      "agencyDetail": "Chi tiết đại lý"
+      "agencyDetail": "Chi tiết đại lý",
+      "ticketReturnCounting2stOrder": "Biên bản mã hóa thu hồi vé trả lại từ đại lý",
+      "ticketReturnCounting1stOrder*": "BB THVEKĐ Lần 1",
+      "searchByRecordCodeOrCodeNumber": "Tìm theo số phiếu, phiếu mã hóa",
+      "encodeTicketOrder": "Phiếu mã hóa",
+      "pile": "Cọc",
+      "tep": "Tép",
+      "odd": "Lẻ"
     },
     "com": {
       "redundant": "Thừa",

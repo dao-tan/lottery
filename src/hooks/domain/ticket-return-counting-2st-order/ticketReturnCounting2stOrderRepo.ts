@@ -1,5 +1,5 @@
-﻿import {apiClient} from "@/src/services/instance";
-import {Response} from "@/src/hooks/response.types";
+﻿import { apiClient } from "@/src/services/instance";
+import { Response } from "@/src/hooks/response.types";
 import {
     TicketReturnCounting2stOrderDetailPerformReturnCountingScreenReq,
     TicketReturnCounting2stOrderDetailReturnCountingScreenRes,
@@ -12,6 +12,8 @@ import { tap } from "lodash";
 
 export const TicketReturnCounting2stOrderRepo = {
     async get(params?: { starDate?: string, endDate?: string, status?: string, textSearch?: string, zone?: string, isUsed?: boolean }) {
+        console.log('params', params);
+
         return (await apiClient.get<Response<TicketReturnCounting2stOrderRes[]>>(`api/ticket-return-counting-2st-orders`, { params })).data.data;
     },
 
@@ -21,7 +23,7 @@ export const TicketReturnCounting2stOrderRepo = {
 
     async getDetail(params?: {
         codeNumber?: string, status?: string, ticketPeriodId?: string,
-        hasTransferOrder?: boolean, startDate?: string, endDate?: string, exceptTransferOrderId?:string
+        hasTransferOrder?: boolean, startDate?: string, endDate?: string, exceptTransferOrderId?: string
     }) {
         return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailRes[]>>(`api/ticket-return-counting-2nd-order-details`, { params })).data.data;
     },
