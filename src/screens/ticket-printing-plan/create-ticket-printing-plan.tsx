@@ -179,9 +179,9 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 });
                 return;
             }
-            for (let i = 0; i < ticketPrintingPlanRes.details.length; i++) {
-                setValues([...values, ticketPrintingPlanRes.details[i].ticketPeriodId]);
-            }
+            // for (let i = 0; i < ticketPrintingPlanRes.details.length; i++) {
+            setValues([...ticketPrintingPlanRes.details.map(e => e.ticketPeriodId)]);
+            // }
             setTicketTypePrizeId(ticketTypePriceId);
             setShowActionSheet(true);
             await getTicketPeriod();
@@ -374,6 +374,9 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
             ticketPrintingPlanRes.requestId = res.requestId
             ticketPrintingPlanRes.isUsed = res.isUsed
             ticketPrintingPlanRes.details = res.details ?? [];
+            ticketPrintingPlanRes.details.forEach((e) => {
+                setImage([e.sampleTicketImage]);
+            })
         }
 
     }, [isDetailSuccess]);

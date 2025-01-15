@@ -79,6 +79,10 @@ import TicketPrintingStockOutScreen from "@/src/screens/ticket-printing-stock-ou
 import DetailTicketPrintingStockOutScreen
     from "@/src/screens/ticket-printing-stock-out/detailTicketPrintingStockOutScreen";
 import * as Sentry from '@sentry/react-native';
+import TicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/ticket-distribution-plan";
+import DetailTicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/detail-ticket-distribution-plan";
+import TicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/ticket-printing-stock-in";
+import DetailTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/detail-ticket-printing-stock-in";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -210,6 +214,14 @@ function MainAppComponent() {
                                         <Stack.Screen component={TicketPrintingStockOutScreen} name={Paths.TicketPrintingStockOut} />
                                         <Stack.Screen component={DetailTicketPrintingStockOutScreen} name={Paths.DetailTicketPrintingStockOut} />
 
+
+                                        {/* Kế hoạch phân phối vé xổ số truyền thống */}
+                                        <Stack.Screen component={TicketDistributionPlanScreen} name={Paths.TicketDistributionPlanScreen} />
+                                        <Stack.Screen component={DetailTicketDistributionPlanScreen} name={Paths.DetailTicketDistributionPlanScreen} />
+
+                                        {/* Kế hoạch nhập kho vé */}
+                                        <Stack.Screen component={TicketPrintingStockInScreen} name={Paths.TicketPrintingStockInScreen} />
+                                        <Stack.Screen component={DetailTicketPrintingStockInScreen} name={Paths.DetailTicketPrintingStockInScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

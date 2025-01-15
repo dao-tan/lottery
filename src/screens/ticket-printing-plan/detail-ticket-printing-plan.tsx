@@ -88,7 +88,7 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
 
         try {
             await updateProcess({ id: res?.ticketPrintingPlanId!, request: req });
-            if (!requestId) handleUpdateStatus('TICKET_PRINTING_PLAN_STATUS_NEW');
+            // if (!requestId) handleUpdateStatus('TICKET_PRINTING_PLAN_STATUS_NEW');
             setIsDialogOpen(false);
             setIsRecall(false);
         } catch (e) {
@@ -522,94 +522,92 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                     </VStack>
                 )}
                 {tabIndex == 1 && (
-                    <VStack>
+                    <VStack className="flex-1">
                         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                            <VStack className="h-full">
-                                <ScrollView className="flex-1" refreshControl={
-                                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                }>
-                                    <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
-                                        <HStack className="justify-between">
-                                            <Text className="text-slate-800 font-semibold text-lg"
-                                            >
-                                                {t('lottery.prizeOpeningDateAsPlanned')}
-                                            </Text>
-                                        </HStack>
-                                        <Divider />
-                                        <VStack className="gap-5">
-                                            {res?.details.map((item, index) => {
-                                                return (
-                                                    <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                                        <Text
-                                                            className="text-md"
-                                                            numberOfLines={1} // Single line with ellipses
-                                                            ellipsizeMode="tail"
+                            <ScrollView className="flex-1" refreshControl={
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            }>
+                                <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
+                                    <HStack className="justify-between">
+                                        <Text className="text-slate-800 font-semibold text-lg"
+                                        >
+                                            {t('lottery.prizeOpeningDateAsPlanned')}
+                                        </Text>
+                                    </HStack>
+                                    <Divider />
+                                    <VStack className="gap-5">
+                                        {res?.details.map((item, index) => {
+                                            return (
+                                                <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                    <Text
+                                                        className="text-md"
+                                                        numberOfLines={1} // Single line with ellipses
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {t('lottery.rewardDate')}: {new Date(item?.rewardDate!).toLocaleDateString('vi-VN')}
+                                                    </Text>
+                                                    <Text
+                                                        className="text-md"
+                                                        numberOfLines={1} // Single line with ellipses
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {t('lottery.ticketPeriodId')}: {item.ticketPeriodId}
+                                                    </Text>
+                                                    <Text
+                                                        className="text-md"
+                                                        numberOfLines={1} // Single line with ellipses
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {t('lottery.ticketDeliveryDate')}: {new Date(item?.deliveryDate!).toLocaleDateString('vi-VN')}
+                                                    </Text>
+                                                   {item?.sampleTicketImage&& <Text
+                                                        className="text-md"
+                                                        numberOfLines={1} // Single line with ellipses
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        <Image
+                                                            className="w-40 h-40 object-contain"
+                                                            size="xl"
+                                                            source={{
+                                                                uri: API_URL! + item?.sampleTicketImage,
+                                                            }}
+                                                            alt="image"
+                                                        />
+                                                    </Text>}
+                                                    <Text
+                                                        className="text-md"
+                                                        numberOfLines={1} // Single line with ellipses
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {t('lottery.setOfPrintedNumber')}: {item.setOfPrintedNumberName}
+                                                    </Text>
+                                                    <Text
+                                                        className="text-md"
+                                                        numberOfLines={1} // Single line with ellipses
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(item.ticketQuantity ?? 0)}
+                                                    </Text>
+                                                    <HStack className="justify-between" space="md" reversed={false} >
+                                                        <Box
+                                                            className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW'
+                                                                ? "bg-primary-500" : item.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_DONE' ? "bg-green-600"
+                                                                    : ""
+                                                                }`}
                                                         >
-                                                            {t('lottery.rewardDate')}: {new Date(item?.rewardDate!).toLocaleDateString('vi-VN')}
-                                                        </Text>
-                                                        <Text
-                                                            className="text-md"
-                                                            numberOfLines={1} // Single line with ellipses
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            {t('lottery.ticketPeriodId')}: {item.ticketPeriodId}
-                                                        </Text>
-                                                        <Text
-                                                            className="text-md"
-                                                            numberOfLines={1} // Single line with ellipses
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            {t('lottery.ticketDeliveryDate')}: {new Date(item?.deliveryDate!).toLocaleDateString('vi-VN')}
-                                                        </Text>
-                                                        <Text
-                                                            className="text-md"
-                                                            numberOfLines={1} // Single line with ellipses
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            <Image
-                                                                className="w-40 h-40 object-contain"
-                                                                size="xl"
-                                                                source={{
-                                                                    uri: API_URL! + item?.sampleTicketImage,
-                                                                }}
-                                                                alt="image"
-                                                            />
-                                                        </Text>
-                                                        <Text
-                                                            className="text-md"
-                                                            numberOfLines={1} // Single line with ellipses
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            {t('lottery.setOfPrintedNumber')}: {item.setOfPrintedNumberName}
-                                                        </Text>
-                                                        <Text
-                                                            className="text-md"
-                                                            numberOfLines={1} // Single line with ellipses
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(item.ticketQuantity ?? 0)}
-                                                        </Text>
-                                                        <HStack className="justify-between" space="md" reversed={false} >
-                                                            <Box
-                                                                className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW'
-                                                                    ? "bg-cyan-700" : item.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_DONE' ? "bg-green-600"
-                                                                        : ""
-                                                                    }`}
-                                                            >
-                                                                <Text className='text-typography-0'>
-                                                                    {
-                                                                        item?.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW' ? t('lottery.new') : item?.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_DONE' ? t('lottery.done') : ''
-                                                                    }
-                                                                </Text>
-                                                            </Box>
-                                                        </HStack>
-                                                    </VStack>
-                                                );
-                                            })}
-                                        </VStack>
+                                                            <Text className='text-typography-0'>
+                                                                {
+                                                                    item?.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW' ? t('lottery.new') : item?.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_DONE' ? t('lottery.done') : ''
+                                                                }
+                                                            </Text>
+                                                        </Box>
+                                                    </HStack>
+                                                </VStack>
+                                            );
+                                        })}
                                     </VStack>
-                                </ScrollView >
-                            </VStack>
+                                </VStack>
+                            </ScrollView >
                         )}
 
                     </VStack>

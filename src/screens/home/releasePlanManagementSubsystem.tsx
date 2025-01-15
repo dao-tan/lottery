@@ -11,14 +11,22 @@ import {
     Text,
     VStack,
 } from "../../components/ui";
-import {ClipboardCheck, LucideIcon, PrinterIcon,} from "lucide-react-native";
-import {useUser} from "../../hooks/domain/user/use-user";
-import {t} from "i18next";
-import {RootStackParamList} from "../../navigation/types";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {useNavigation} from "@react-navigation/native";
-import {Paths} from "../../navigation/paths";
-import {API_URL} from "../../services/instance";
+import {
+    ClipboardCheck,
+    FileDownIcon,
+    LucideIcon,
+    PrinterIcon,
+    TicketIcon,
+    TicketPercentIcon,
+    TruckIcon,
+} from "lucide-react-native";
+import { useUser } from "../../hooks/domain/user/use-user";
+import { t } from "i18next";
+import { RootStackParamList } from "../../navigation/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useNavigation } from "@react-navigation/native";
+import { Paths } from "../../navigation/paths";
+import { API_URL } from "../../services/instance";
 
 const ReleasePlanManagementSubsystem = () => {
     const { useGetCurrentUserQuery } = useUser();
@@ -45,6 +53,16 @@ const ReleasePlanManagementSubsystem = () => {
             icon: ClipboardCheck,
             label: t('lottery.ticketPrintingStockOut'),
             path: Paths.TicketPrintingStockOut
+        },
+        {
+            icon: TruckIcon,
+            label: t('lottery.ticketDistributionPlan'),
+            path: Paths.TicketDistributionPlanScreen
+        },
+        {
+            icon: FileDownIcon,
+            label: t('lottery.ticketPrintingStockIn'),
+            path: Paths.TicketPrintingStockInScreen
         },
     ];
 
