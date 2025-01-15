@@ -367,7 +367,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${res.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW'
-                                                        ? "bg-cyan-700" : res.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
+                                                        ? "bg-primary-500" : res.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                     }`}
                                                 >

@@ -182,13 +182,6 @@ const TicketPrintingStockOutScreen = () => {
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.remark')}: {item?.description ? item.description : '_'}
-                                            </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
                                                 {t('lottery.distributionPlan')}: {item?.ticketDistributionPlanId ? item.ticketDistributionPlanId : '_'}
                                             </Text>
                                             <Text
@@ -205,87 +198,11 @@ const TicketPrintingStockOutScreen = () => {
                                             >
                                                 {t('lottery.rewardDate')}: {item?.rewardDate ? moment(item.rewardDate).format('DD/MM/yyyy') : '_'}
                                             </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.deliveredBy')}: {item?.deliveryByName ? item?.deliveryByName : '_'}
-                                            </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('com.department')}: {item?.deliveryByDepartmentName ? item?.deliveryByDepartmentName : '_'}
-                                            </Text>
-
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.warehouse')}: {item?.stockZoneName ? item?.stockZoneName : '_'}
-                                            </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.agency')}: {item?.businessAgencyName ? item?.businessAgencyName : '_'}
-                                            </Text>
-
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.receiveBy')}: {item?.receiveByName ? item?.receiveByName : '_'}
-                                            </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.phoneNumber')}: {item?.receiveByPhoneNumber ? item?.receiveByPhoneNumber : '_'}
-                                            </Text>
-
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.address')}: {item?.receiveByAddress ? item?.receiveByAddress : '_'}
-                                            </Text>
-
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.note')}: {item?.remark ? item?.remark : '_'}
-                                            </Text>
-
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.createdBy')}: {item?.createdUserName ? item?.createdUserName : '_'}
-                                            </Text>
-
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.createdDate')}: {item?.createDate ? moment(item?.createDate).format('DD/MM/yyyy HH:mm') : '_'}
-                                            </Text>
 
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW'
-                                                        ? "bg-cyan-700" : item.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                     }`}
                                                 >
