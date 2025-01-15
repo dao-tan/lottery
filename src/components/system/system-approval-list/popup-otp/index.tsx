@@ -80,11 +80,10 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
     const { mutateAsync: invokeMutationAsync, } = useInvokeActionMutation();
     const [isOpenPopupApprovalReturn, setOpenPopupApprovalReturn] = useState(false);
     const handleResendOtp = async () => {
-        var phoneNumber = userRes?.phoneNumber;
-        if (!phoneNumber) return;
+
         try {
             setSendOtpLoading(true);
-            const otpRes = await mutateAsync({ phoneNumber });
+            const otpRes = await mutateAsync();
             console.log('OTP' + otpRes);
             if (otpRes) {
                 toast.show({

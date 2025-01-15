@@ -106,7 +106,7 @@ const BankTransferRequestScreen = () => {
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.BankTransferRequestDetailScreen, { id });
     };
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const debouncedSearch = debounce((text: string) => {
         params.textSearch = text;
         refetch();
@@ -121,12 +121,12 @@ const BankTransferRequestScreen = () => {
         setShowActionsheet(false);
     };
 
-    const onRefresh = React.useCallback(() => {
-        // setRefreshing(true);
-        // setTimeout(async () => {
-        //     setRefreshing(false);
-        //     await refetch();
-        // }, 2000);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
     }, []);
 
     if (isScannerOpen) {

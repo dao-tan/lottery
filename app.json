@@ -2,7 +2,7 @@
   "expo": {
     "name": "Xổ số Bình Phước",
     "slug": "binhphuoc-lottery",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/app-icon.jpg",
     "scheme": "lottery",
@@ -19,13 +19,14 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.techpro.xosobinhphuoc",
-      "buildNumber": "6"
+      "buildNumber": "7"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/app-icon.jpg",
         "backgroundColor": "#ffffff"
       },
+      "versionCode": 2,
       "package": "com.techpro.xosobinhphuoc",
       "permissions": [
         "android.permission.CAMERA",
@@ -49,7 +50,15 @@
         }
       ],
       "expo-document-picker",
-      "expo-image-picker"
+      "expo-image-picker",
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "project": "react-native",
+          "organization": "dao-dt"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

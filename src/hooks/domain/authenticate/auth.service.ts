@@ -45,7 +45,13 @@ async isCheckDomain(domain: string) {
 
 
 
-  async sendOTP(phoneNumber: string) {
+  async sendOTP() {
+    var res = (await apiClient.post<Response<string>>(`api/requests/send-otp`, {})).data;
+    console.log(res);
+
+    return res.data;
+  },
+ async sendOTPLogin(phoneNumber: string) {
     var res = (await apiClient.post<Response<string>>(`api/login-otp/send-otp/${phoneNumber}`, {})).data;
     console.log(res);
 

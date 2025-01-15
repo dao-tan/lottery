@@ -227,7 +227,6 @@ function LoginWithOTP() {
               await setItem('domain', domainValid);
               await removeItem('tokenUser');
               await removeItem('userId');
-
               getApiUrl();
               setIsInputDomain(false);
             }} isDisabled={loading} >
@@ -238,7 +237,7 @@ function LoginWithOTP() {
         {
           (!isInputDomain) && (
             <HStack className='justify-end'>
-              <Text onPress={() => setIsInputDomain(true)} className="text-blue-600">{t('lottery.changeDomain')}
+              <Text onPress={() => setIsInputDomain(true)} className="font-medium">{t('lottery.changeDomain')}
               </Text>
             </HStack>
           )

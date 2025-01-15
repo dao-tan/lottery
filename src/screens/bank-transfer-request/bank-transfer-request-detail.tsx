@@ -263,7 +263,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                     }}
                 />
                 {tabIndex == 0 && (
-                    <VStack>
+                    <VStack className="flex-1">
                         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                             <VStack className="h-full">
                                 <ScrollView className="flex-1" refreshControl={
@@ -288,7 +288,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                             res?.requestId != null ?
                                                 <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
                                                     if (value == 'DONE') {
-                                                        handleUpdateStatus('BANK_TRANSFER_REQUEST_ORDER_STATUS_APPROVED');
+                                                        handleUpdateStatus('BANK_TRANSFER_REQUEST_ORDER_STATUS_DONE');
                                                         return;
                                                     }
                                                     if (value == 'RETURN') {

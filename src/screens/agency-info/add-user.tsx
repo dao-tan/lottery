@@ -36,12 +36,12 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
     const [isLoading, setIsLoading] = useState(false);
 
     const { useAddMemberToAgencyMutation } = useAgency();
-    const { useGetAllUserQuery, useUserEditMutation, useUserCreateMutation,useResetPasswordMutation } = useUser();
+    const { useGetAllUserQuery, useUserEditMutation, useUserCreateMutation, useResetPasswordMutation } = useUser();
     const { data: userDetail, isSuccess: isGetUserSuccess } = useGetAllUserQuery({ activeFlag: "Y", searchNameOrId: userId });
 
     const { mutateAsync: addMemberToAgency, isSuccess: isAddMemberToAgencySuccess } = useAddMemberToAgencyMutation();
     const { mutateAsync: editUser, isSuccess: isEditUserSuccess } = useUserEditMutation();
-    const {mutateAsync: resetUserPassword, isSuccess: isResetPasswordSuccess, isError:isResetPasswordError} = useResetPasswordMutation()
+    const { mutateAsync: resetUserPassword, isSuccess: isResetPasswordSuccess, isError: isResetPasswordError } = useResetPasswordMutation()
     const [userReq, setUserReq] = useState<UserReq>({
         id: '',
         userName: '',
@@ -166,11 +166,11 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
         setIsResetPasswordDiaLogOpen(true);
         setMessageResetPassword(msgTxt);
     }
-    const onConfirmResetPassword = async () =>{
-        try{
-            await resetUserPassword({id:userReq.id, userReq:userReq})
+    const onConfirmResetPassword = async () => {
+        try {
+            await resetUserPassword({ id: userReq.id, userReq: userReq })
             setIsDialogOpen(true)
-        }catch(error){
+        } catch (error) {
             setIsResetPasswordErrorDiaLogOpen(true)
         }
     }
@@ -327,7 +327,7 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
-             <CustomAlertDialog
+            <CustomAlertDialog
                 isOpen={isResetPasswordErrorDiaLogOpen}
                 onClose={handleClose}
                 title={t('lottery.error')}
@@ -350,7 +350,7 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 description={messageResetPassword}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
-                onConfirm={() =>onConfirmResetPassword}
+                onConfirm={() => onConfirmResetPassword}
             />
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)

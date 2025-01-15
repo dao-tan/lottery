@@ -52,12 +52,12 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
     } = useForm<LoginOTPSchemaType>({
         resolver: zodResolver(loginOTPSchema),
     });
-    const { useGetEmailUserQuery, useLoginOtpMutation, useSendOtpUserMutation, } = useAuth();
+    const { useGetEmailUserQuery, useLoginOtpMutation, useSendOtpUserLoginMutation, } = useAuth();
     const { data: emailData, refetch: refetchEmail } = useGetEmailUserQuery(phoneNumber);
     const { mutateAsync: mutateLoginOtpAsync } = useLoginOtpMutation();
     const [isOtpSent, setIsOtpSent] = useState(false);
     const { minutes, seconds, timeLeft, startTimer, resetTimer } = useCountdownTimer(0.5);
-    const { mutateAsync, isSuccess, isPending, isError, error } = useSendOtpUserMutation();
+    const { mutateAsync, isSuccess, isPending, isError, error } = useSendOtpUserLoginMutation();
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     const toast = useToast();

@@ -25,12 +25,12 @@ import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
 
 
 const bottomTabs = [
-  {
-    icon: Home,
-    label: t('lottery.home'),
-    screen: <HomeScreen />,
-    permission: null, // Always visible
-  },
+  // {
+  //   icon: Home,
+  //   label: t('lottery.home'),
+  //   screen: <HomeScreen />,
+  //   permission: null, // Always visible
+  // },
   {
     icon: SlidersHorizontal,
     label: t('lottery.reward'),
@@ -66,7 +66,7 @@ const bottomTabs = [
 ];
 
 const BottomTab = () => {
-  const [activeTab, setActiveTab] = React.useState(t('lottery.home'));
+  const [activeTab, setActiveTab] = React.useState(t('lottery.reward'));
   const { useGetMenuPage } = useMenuPage();
   const { data: menuPermissions, isLoading } = useGetMenuPage();
 

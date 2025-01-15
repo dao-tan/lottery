@@ -13,15 +13,36 @@ const enum AuthQueryKey {
 const useSendOtpUserMutation = () => {
   return useMutation({
     mutationKey: ['sendOtpUser'], // Optional, helps with debugging
-    mutationFn: ({ phoneNumber }: { phoneNumber: string }) =>
-      AuthService.sendOTP(phoneNumber),
+    // mutationFn: () =>
+    //   AuthService.sendOTP(),
+     mutationFn: async () => {
+                try {
+                    return await  AuthService.sendOTP();
+                } catch (error: any) {
+                  if (error.response?.data?.errors) {
+                      console.log(error.response.data.errors);
+                        throw error.response.data.errors;
+                    }
+                    throw new Error("An unexpected error occurred");
+                }
+            },
      onError: (error: AxiosError) => {
       console.error("Error sending OTP:", error.status);
       // You can display a toast or set error state here
     },
   });
 };
-
+const useSendOtpUserLoginMutation = () => {
+  return useMutation({
+    mutationKey: ['sendOtpUserLogin'], // Optional, helps with debugging
+    mutationFn: ({ phoneNumber }: { phoneNumber: string }) =>
+      AuthService.sendOTPLogin(phoneNumber),
+     onError: (error: AxiosError) => {
+      console.error("Error sending OTP:", error.status);
+      // You can display a toast or set error state here
+    },
+  });
+};
 const useGetEmailUserQuery = (phoneNumber: string) => {
   return useQuery({
     queryKey: [AuthQueryKey.getEmail,phoneNumber],
@@ -66,6 +87,7 @@ export const useAuth = () => {
     useLoginMutation,
     useGetEmailUserQuery,
     useSendOtpUserMutation,
+    useSendOtpUserLoginMutation,
     useLoginOtpMutation,
     useCheckDomain
   };

@@ -53,7 +53,6 @@ import { CreateTicketTransferStorageOrderScreen } from "@/src/screens/ticket-tra
 import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
 import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
 import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
-import codePush from 'react-native-code-push'
 import { S } from "@expo/html-elements";
 import TicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order";
 import DetailTicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
@@ -79,6 +78,7 @@ import TicketReturnCounting2ndOrderScreen
 import TicketPrintingStockOutScreen from "@/src/screens/ticket-printing-stock-out/ticketPrintingStockOutScreen";
 import DetailTicketPrintingStockOutScreen
     from "@/src/screens/ticket-printing-stock-out/detailTicketPrintingStockOutScreen";
+import * as Sentry from '@sentry/react-native';
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -102,14 +102,16 @@ export const ThemeContext = React.createContext<ThemeContextType>({
     colorMode: "light",
     toggleColorMode: () => { },
 });
-// const App = codePush({
-//     checkFrequency: codePush.CheckFrequency.ON_APP_RESUME,
-//     installMode: codePush.InstallMode.ON_NEXT_SUSPEND,
-//     mandatoryInstallMode: codePush.InstallMode.IMMEDIATE,
-//     minimumBackgroundDuration: 600,
-// })(MainAppComponent)
-export default MainAppComponent;
+// export default MainAppComponent;
+Sentry.init({
+    dsn: "https://288ee0afb1a0bbcbe260d9ac91824952@o4507099450572800.ingest.us.sentry.io/4508646962888704",
+    tracesSampleRate: 1.0,
+    profilesSampleRate: 1.0,
+});
+export default Sentry.wrap(MainAppComponent);
 function MainAppComponent() {
+    //throw new Error("My first Sentry error!");
+
     const [colorMode, setColorMode] = React.useState<"dark" | "light">(
         defaultTheme
     );
@@ -124,6 +126,7 @@ function MainAppComponent() {
             primary: '#FFFFFF',
         },
     };
+
     return (
         <QueryClientProvider client={queryClient}>
             <ThemeContext.Provider value={{ colorMode, toggleColorMode }}>
@@ -223,6 +226,7 @@ function MainAppComponent() {
 // import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
 // import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 // import { SafeAreaView } from 'react-native-safe-area-context';
+
 
 // function HomeScreen() {
 //     return (

@@ -1,12 +1,12 @@
-﻿import React, {Fragment, useState} from 'react';
-import {RouteProp, useNavigation} from "@react-navigation/native";
-import {Actions, RootStackParamList} from "@/src/navigation/types";
-import {Paths} from "@/src/navigation/paths";
-import {undefined, z} from "zod";
-import {t} from "i18next";
-import {useUser} from "@/src/hooks";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
+﻿import React, { Fragment, useState } from 'react';
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
+import { Paths } from "@/src/navigation/paths";
+import { undefined, z } from "zod";
+import { t } from "i18next";
+import { useUser } from "@/src/hooks";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import {
     TicketReturnCounting1stOrderCreateReq,
     TicketReturnCounting1stOrderUpdateReq
@@ -29,19 +29,19 @@ import {
     VStack
 } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import {ActivityIndicator, Keyboard, RefreshControl} from "react-native";
+import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import {useAgency} from "@/src/hooks/domain/agency/use-agency";
-import {useFieldArray, useForm} from "react-hook-form";
-import {zodResolver} from "@hookform/resolvers/zod";
-import {useCommonCode} from "@/src/hooks/domain/common-code/use-common-code";
-import {usePrizeStructure} from "@/src/hooks/domain/prize-structure/use-prize-structure";
-import {useTicketType} from "@/src/hooks/domain/ticket-type/use-ticket-type";
+import { useAgency } from "@/src/hooks/domain/agency/use-agency";
+import { useFieldArray, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
+import { usePrizeStructure } from "@/src/hooks/domain/prize-structure/use-prize-structure";
+import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
 import moment from "moment";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
-import {CirclePlus, PrinterIcon} from "lucide-react-native";
+import { CirclePlus, PrinterIcon } from "lucide-react-native";
 
 const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnCounting1stOrder> }) => {
 
@@ -161,8 +161,8 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     const { data: zones, refetch: getZone } = useCommonCodeById('ZONE');
 
     const { useTicketTypeByIdQuery, useGetAllTicketTypeQuery } = useTicketType()
-    const {data: listOfItemTypeVtt} = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
-    const {data: ticketTypes} = useGetAllTicketTypeQuery();
+    const { data: listOfItemTypeVtt } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    const { data: ticketTypes } = useGetAllTicketTypeQuery();
 
     // @ ------------------ Queries & Mutations ------------------ @ //
 
@@ -245,8 +245,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     const onRemoveSuperiorMember = (id: string) => {
         const indexOf = supervisorMembersFields.findIndex(t => t.id === id);
 
-        if (indexOf !== -1)
-        {
+        if (indexOf !== -1) {
             removeSupervisorMember(indexOf);
         }
     }
@@ -266,8 +265,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     const onRemoveMember = (id: string) => {
         const indexOf = membersFields.findIndex(t => t.id === id);
 
-        if (indexOf !== -1)
-        {
+        if (indexOf !== -1) {
             removeMember(indexOf);
         }
     }
@@ -285,159 +283,159 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                 <VStack className="bg-background-0 flex-1">
                     {isUserLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketPeriodError || userError) ? <Refresh onPress={refetch} /> : (
                         <ScrollView showsVerticalScrollIndicator={false}
-                                    refreshControl={
-                                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                    }
-                                    contentContainerStyle={{
-                                        paddingBottom: 160,
-                                        flexGrow: 1,
-                                    }}>
+                            refreshControl={
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            }
+                            contentContainerStyle={{
+                                paddingBottom: 160,
+                                flexGrow: 1,
+                            }}>
 
                             <VStack
                                 className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3"
                                 space="sm">
-                                    <HStack className="justify-between">
-                                        <Text className="text-slate-800 font-semibold text-lg"
-                                        >
-                                            {t('lottery.general')}
-                                        </Text>
-                                    </HStack>
+                                <HStack className="justify-between">
+                                    <Text className="text-slate-800 font-semibold text-lg"
+                                    >
+                                        {t('lottery.general')}
+                                    </Text>
+                                </HStack>
 
+                                <CmFormInput
+                                    className="w-full"
+                                    name="ticketReturnCounting1stOrderId"
+                                    control={control}
+                                    placeholder="lottery.autoGenerateCode"
+                                    label="lottery.recordCode"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading || action == Actions.Edit}
+                                    validationSchema={schema}
+                                    onInputChange={function (value: string): void {
+                                        // ticketReturnOrderCreateReq.ticketReturnOrderId = value.trim();
+                                    }}
+                                />
+                                <Pressable onPress={showCalendar}>
                                     <CmFormInput
                                         className="w-full"
-                                        name="ticketReturnCounting1stOrderId"
+                                        name="ticketReturnCounting1stOrderDate"
                                         control={control}
-                                        placeholder="lottery.autoGenerateCode"
-                                        label="lottery.recordCode"
+                                        label="lottery.recordDate"
                                         handleKeyPress={handleKeyPress}
                                         errors={errors}
-                                        isReadOnly={isLoading || action == Actions.Edit}
+                                        isReadOnly={true}
                                         validationSchema={schema}
-                                        onInputChange={function (value: string): void {
-                                            // ticketReturnOrderCreateReq.ticketReturnOrderId = value.trim();
-                                        }}
-                                    />
-                                    <Pressable onPress={showCalendar}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="ticketReturnCounting1stOrderDate"
-                                            control={control}
-                                            label="lottery.recordDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={schema}
-                                            isRequired={true}
-                                            handleInPutPress={() => {}}
-                                            type="datepicker" />
-                                    </Pressable>
+                                        isRequired={true}
+                                        handleInPutPress={() => { }}
+                                        type="datepicker" />
+                                </Pressable>
 
-                                    <HStack className="gap-5">
-                                        <CmFormInput
-                                            name="zoneId"
-                                            isReadOnly={isLoading}
-                                            className="flex-1 ios:pb-20 android:pb-10"
-                                            control={control}
-                                            label="lottery.region"
-                                            type="select"
-                                            isRequired={true}
-                                            onInputChange={function (value: string): void {
-                                            }}
-                                            validationSchema={schema}
-                                            options={zones?.map((e) => ({
-                                                label: t(e.name) ?? "",
-                                                value: e.id ?? "",
-                                            }))}
-                                            errors={errors}
-                                        />
-                                    </HStack>
-                                    <HStack className="gap-5">
-                                        <CmFormInput
-                                            name="ticketTypeId"
-                                            className="flex-1"
-                                            control={control}
-                                            label="lottery.ticketType"
-                                            type="select"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={schema}
-                                            onInputChange={function (value: string): void {
-                                            }}
-                                        />
-
-                                        <CmFormInput
-                                            name="ticketTypePriceId"
-                                            className="flex-1"
-                                            isRequired={true}
-                                            control={control}
-                                            label="lottery.faceValue"
-                                            type="select"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            options={listOfItemTypeVtt?.map(val => ({
-                                                value: val.ticketTypePriceId,
-                                                label: t(val.name)
-                                            }))}
-                                            validationSchema={schema}
-                                            onInputChange={function (value: string): void {
-                                            }}
-                                        />
-                                    </HStack>
-
-                                    <HStack className="gap-5">
-                                        <CmFormInput
-                                            name="ticketPeriodId"
-                                            isReadOnly={isLoading}
-                                            className="flex-1 ios:pb-20 android:pb-10"
-                                            control={control}
-
-                                            label="lottery.ticketPeriod"
-                                            type="select"
-                                            isRequired={true}
-                                            onInputChange={function (value: string): void {
-                                                const ticketPeriod = ticketPeriods?.find(t => t.ticketPeriodId === value);
-                                                const rewardDate = !!ticketPeriod ? moment(ticketPeriod.rewardDate).format('DD/MM/yyyy') : null
-                                                setValue('rewardDate', rewardDate);
-                                            }}
-                                            validationSchema={schema}
-                                            options={ticketPeriods?.map((e) => ({
-                                                label: e.ticketPeriodId ?? '',
-                                                value: e.ticketPeriodId ?? "",
-                                            }))}
-                                            errors={errors}
-                                        />
-                                        <CmFormInput
-                                            name="rewardDate"
-                                            className="flex-1"
-                                            control={control}
-                                            label="lottery.rewardDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={schema}
-                                            onInputChange={function (value: string): void {
-                                            }}
-                                        />
-                                    </HStack>
-
+                                <HStack className="gap-5">
                                     <CmFormInput
-                                        className="flex-1"
-                                        name="remark"
-                                        control={control}
+                                        name="zoneId"
                                         isReadOnly={isLoading}
-                                        label="lottery.note"
-                                        type="textarea"
+                                        className="flex-1 ios:pb-20 android:pb-10"
+                                        control={control}
+                                        label="lottery.region"
+                                        type="select"
+                                        isRequired={true}
                                         onInputChange={function (value: string): void {
                                         }}
                                         validationSchema={schema}
-                                        options={users?.map((e) => ({
-                                            label: e.fullName ?? "",
+                                        options={zones?.map((e) => ({
+                                            label: t(e.name) ?? "",
                                             value: e.id ?? "",
                                         }))}
                                         errors={errors}
                                     />
-                                </VStack>
+                                </HStack>
+                                <HStack className="gap-5">
+                                    <CmFormInput
+                                        name="ticketTypeId"
+                                        className="flex-1"
+                                        control={control}
+                                        label="lottery.ticketType"
+                                        type="select"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={schema}
+                                        onInputChange={function (value: string): void {
+                                        }}
+                                    />
+
+                                    <CmFormInput
+                                        name="ticketTypePriceId"
+                                        className="flex-1"
+                                        isRequired={true}
+                                        control={control}
+                                        label="lottery.faceValue"
+                                        type="select"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        options={listOfItemTypeVtt?.map(val => ({
+                                            value: val.ticketTypePriceId,
+                                            label: t(val.name)
+                                        }))}
+                                        validationSchema={schema}
+                                        onInputChange={function (value: string): void {
+                                        }}
+                                    />
+                                </HStack>
+
+                                <HStack className="gap-5">
+                                    <CmFormInput
+                                        name="ticketPeriodId"
+                                        isReadOnly={isLoading}
+                                        className="flex-1 ios:pb-20 android:pb-10"
+                                        control={control}
+
+                                        label="lottery.ticketPeriod"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            const ticketPeriod = ticketPeriods?.find(t => t.ticketPeriodId === value);
+                                            const rewardDate = !!ticketPeriod ? moment(ticketPeriod.rewardDate).format('DD/MM/yyyy') : null
+                                            setValue('rewardDate', rewardDate);
+                                        }}
+                                        validationSchema={schema}
+                                        options={ticketPeriods?.map((e) => ({
+                                            label: e.ticketPeriodId ?? '',
+                                            value: e.ticketPeriodId ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        name="rewardDate"
+                                        className="flex-1"
+                                        control={control}
+                                        label="lottery.rewardDate"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={schema}
+                                        onInputChange={function (value: string): void {
+                                        }}
+                                    />
+                                </HStack>
+
+                                <CmFormInput
+                                    className="flex-1"
+                                    name="remark"
+                                    control={control}
+                                    isReadOnly={isLoading}
+                                    label="lottery.note"
+                                    type="textarea"
+                                    onInputChange={function (value: string): void {
+                                    }}
+                                    validationSchema={schema}
+                                    options={users?.map((e) => ({
+                                        label: e.fullName ?? "",
+                                        value: e.id ?? "",
+                                    }))}
+                                    errors={errors}
+                                />
+                            </VStack>
 
 
                             <VStack
@@ -452,9 +450,9 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                     <Pressable disabled={isLoading} onPress={() => onAddSuperiorMember()}>
                                         {isLoading ? (
                                             <ActivityIndicator className="items-center"
-                                                               size="small"/>
+                                                size="small" />
                                         ) : (
-                                            <Icon as={CirclePlus} size="xl"/>
+                                            <Icon as={CirclePlus} size="xl" />
                                         )}
                                     </Pressable>
                                 </HStack>
@@ -505,7 +503,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                                 )}
                                             </HStack>
                                         </Fragment>
-                                        <Divider/>
+                                        <Divider />
                                     </Fragment>
                                 ))}
                             </VStack>
@@ -523,9 +521,9 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                     <Pressable disabled={isLoading} onPress={() => onAddMember()}>
                                         {isLoading ? (
                                             <ActivityIndicator className="items-center"
-                                                               size="small"/>
+                                                size="small" />
                                         ) : (
-                                            <Icon as={CirclePlus} size="xl"/>
+                                            <Icon as={CirclePlus} size="xl" />
                                         )}
                                     </Pressable>
                                 </HStack>
@@ -577,7 +575,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
 
                                             </HStack>
                                         </Fragment>
-                                        <Divider/>
+                                        <Divider />
                                     </Fragment>
                                 ))}
                             </VStack>

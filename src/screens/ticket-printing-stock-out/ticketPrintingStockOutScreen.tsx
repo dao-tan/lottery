@@ -1,10 +1,10 @@
-﻿import React, {useState} from 'react';
-import {getDefaultDates} from "@/src/common/time/time";
-import {useNavigation} from "expo-router";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {Actions, RootStackParamList} from "@/src/navigation/types";
-import {Paths} from "@/src/navigation/paths";
-import {debounce} from "lodash";
+﻿import React, { useState } from 'react';
+import { getDefaultDates } from "@/src/common/time/time";
+import { useNavigation } from "expo-router";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
+import { Paths } from "@/src/navigation/paths";
+import { debounce } from "lodash";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -32,14 +32,14 @@ import {
     VStack
 } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {ActivityIndicator, Pressable} from "react-native";
-import {FilterIcon, QrCodeIcon} from "lucide-react-native";
+import { t } from "i18next";
+import { ActivityIndicator, Pressable } from "react-native";
+import { FilterIcon, QrCodeIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
 import moment from "moment/moment";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import {useTicketPrintingStockOut} from "@/src/hooks/domain/ticket-printing-stock-out/useTicketPrintingStockOut";
-import {useAgency} from "@/src/hooks/domain/agency/use-agency";
+import { useTicketPrintingStockOut } from "@/src/hooks/domain/ticket-printing-stock-out/useTicketPrintingStockOut";
+import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 
 const TicketPrintingStockOutScreen = () => {
     // @ ------------------ States ------------------ @ //
@@ -77,7 +77,7 @@ const TicketPrintingStockOutScreen = () => {
     const { data: res, error, isLoading, isError, refetch } = useGetAllTicketPrintingStockOutQuery(params);
 
     const { useGetAllAgencyQuery } = useAgency()
-    const {data: agencies} = useGetAllAgencyQuery({isUsed: true})
+    const { data: agencies } = useGetAllAgencyQuery({ isUsed: true })
     // @ ------------------ Queries & Mutations ------------------ @ //
 
     // @ ------------------ Hooks ------------------ @ //
@@ -131,7 +131,7 @@ const TicketPrintingStockOutScreen = () => {
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
-                    space="xl">
+                space="xl">
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketPrintingStockOut')} rightComponent={
                         <Pressable onPress={() => setShowActionSheet(true)
@@ -142,8 +142,8 @@ const TicketPrintingStockOutScreen = () => {
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input size="xl"
-                           className="text-center md:hidden border-border-100"
-                           style={{ flex: 3 }}
+                        className="text-center md:hidden border-border-100"
+                        style={{ flex: 3 }}
                     >
                         <InputField
                             placeholder={t("placeholder.searchByDeliveryNoteNumberPlanNumberExplanation")}
@@ -204,7 +204,7 @@ const TicketPrintingStockOutScreen = () => {
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW'
                                                         ? "bg-primary-500" : item.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
                                                             : ""
-                                                    }`}
+                                                        }`}
                                                 >
                                                     <Text className='text-typography-0'>
                                                         {
@@ -255,7 +255,7 @@ const TicketPrintingStockOutScreen = () => {
                                 }} className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
                             </HStack>
                             <Text className="text-blue-500 text-md" onPress={() => {
-                                console.log({currentState: localParams})
+                                console.log({ currentState: localParams })
 
                                 setLocalParams((prevParams) => ({
                                     textSearch: null,

@@ -1,4 +1,4 @@
-import React, { } from "react";
+import React, { useEffect, useState } from "react";
 import {
     HStack,
     Text,
@@ -10,6 +10,15 @@ import {
     AvatarImage,
     ScrollView,
     Box,
+    AlertDialog,
+    AlertDialogBackdrop,
+    AlertDialogContent,
+    AlertDialogHeader,
+    Heading,
+    AlertDialogBody,
+    AlertDialogFooter,
+    Button,
+    ButtonText,
 } from "../../components/ui";
 import {
     BanknoteIcon,
@@ -35,6 +44,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { API_URL } from "../../services/instance";
 import TicketTransferExpertiseOrderScreen from '@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order';
+import * as Updates from 'expo-updates';
 
 const RewardScreen = () => {
     const { useGetCurrentUserQuery } = useUser();
@@ -92,7 +102,46 @@ const RewardScreen = () => {
     const navigationToProfileDetail = () => {
 
     }
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+    const checkForUpdates = async () => {
+        try {
+            const update = await Updates.checkForUpdateAsync();
+            if (update.isAvailable) {
+                // Alert(
+                //     'Update Available',
+                //     'A new update is available. Do you want to update now?',
+                //     [
+                //         {
+                //             text: 'No',
+                //             style: 'cancel',
+                //         },
+                //         {
+                //             text: 'Yes',
+                //             onPress: async () => {
+                //                 await Updates.fetchUpdateAsync();
+                //                 await Updates.reloadAsync(); // App will restart
+                //             },
+                //         },
+                //     ]
+                // );
+                setIsDialogOpen(true);
+
+            } else {
+                console.log('Ứng dụng chưa có gì mới');
+                setIsDialogOpen(true);
+                // alert('Ứng dụng chưa có gì mới');
+            }
+        } catch (e) {
+            console.error('Error checking for updates:', e);
+            // alert(JSON.stringify(e))
+            // setIsDialogOpen(true);
+        }
+    };
+
+    useEffect(() => {
+        checkForUpdates();
+    }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <Pressable onPress={navigationToProfileDetail}>
@@ -122,6 +171,38 @@ const RewardScreen = () => {
 
                 </VStack>
             </ScrollView>
+            <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} size="md">
+                <AlertDialogBackdrop />
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <Heading className="text-typography-950 font-semibold" size="md">
+                            Cập nhật ứng dụng?
+                        </Heading>
+                    </AlertDialogHeader>
+                    <AlertDialogBody className="mt-3 mb-4">
+                        <Text size="sm">
+                            Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?
+                        </Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter className="">
+                        <Button
+                            variant="outline"
+                            action="secondary"
+                            onPress={() => setIsDialogOpen(false)}
+                            size="sm"
+                        >
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button size="sm" onPress={async () => {
+                            await Updates.fetchUpdateAsync();
+                            await Updates.reloadAsync();
+                            setIsDialogOpen(false);
+                        }}>
+                            <ButtonText>{t('lottery.update')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </VStack>
 
 
