@@ -64,7 +64,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketPrintingPlanScreen> })  => {
+const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketPrintingPlanScreen> }) => {
     const action = route.params.action;
     const customerCreateSchema = z.object({
         ticketPrintingPlanId: z.string(),//Mã kế hoạch
@@ -92,15 +92,15 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
 
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const isNullOrWhiteSpace = (str: string| undefined| null) => {
+    const isNullOrWhiteSpace = (str: string | undefined | null) => {
         return !str || /^\s*$/.test(str);
     }
     const { useGetAllVendor } = useVendor();
-    const { data: vendors, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: isUserError } = useGetAllVendor({isUsed: true});
+    const { data: vendors, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: isUserError } = useGetAllVendor({ isUsed: true });
 
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const [ticketTypePriceId, setTicketTypePrizeId] = useState<string>('');
-    const { data: ticketPeriodRes, error: ticketPeriodByIdIsError, isLoading: ticketPeriodIsLoading, isSuccess: ticketPeriodSuccess, refetch: getTicketPeriod } = userGetAllTicketPeriod({ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED", ticketTypePriceId: ticketTypePriceId, hasPrintingStockIn: false});
+    const { data: ticketPeriodRes, error: ticketPeriodByIdIsError, isLoading: ticketPeriodIsLoading, isSuccess: ticketPeriodSuccess, refetch: getTicketPeriod } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED", ticketTypePriceId: ticketTypePriceId, hasPrintingStockIn: false });
 
     const { userGetAllSetOfPrintedNumber } = useSetOfPrintedNumber();
     const { data: setOfPrintedNumbers } = userGetAllSetOfPrintedNumber();
@@ -119,8 +119,8 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
     const { mutateAsync: updateTicketPrintingPlanAsync, isSuccess: isUpdateSuccess, } = useTicketPrintingPlanUpdateMutation();
     const { mutateAsync: createTicketPrintingPlanAsync, isSuccess: isCreateSuccess, isError: isCreateError, error: createError } = useTicketPrintingPlanCreateMutation();
     const { mutateAsync: uploadDocument, isSuccess: isUploadSuccess, } = useUploadFileCreateMutation();
-    const { data: res,  isSuccess: isDetailSuccess, refetch: getById } = action === Actions.Edit ? useTicketPrintingPlanByIdQuery(route.params?.id!) : { data: null, };
-    
+    const { data: res, isSuccess: isDetailSuccess, refetch: getById } = action === Actions.Edit ? useTicketPrintingPlanByIdQuery(route.params?.id!) : { data: null, };
+
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
 
@@ -158,10 +158,10 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
     const [selectedTicketPeriods, setSelectedTicketPeriods] = useState<TicketPrintingPlanDetailRes[]>([]);
     let [selectedTicketPeriodEdit, setSelectedTicketPeriodEdit] = useState<TicketPrintingPlanDetailRes>();
     const ticketPeriods = showSelected
-    ? ticketPeriodRes?.filter((e) =>
-        values.includes(e.ticketPeriodId)
-    )
-    : ticketPeriodRes;
+        ? ticketPeriodRes?.filter((e) =>
+            values.includes(e.ticketPeriodId)
+        )
+        : ticketPeriodRes;
 
     const handleActionSheet = async () => {
         try {
@@ -179,8 +179,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 });
                 return;
             }
-            for (let i = 0; i < ticketPrintingPlanRes.details.length; i++)
-            {
+            for (let i = 0; i < ticketPrintingPlanRes.details.length; i++) {
                 setValues([...values, ticketPrintingPlanRes.details[i].ticketPeriodId]);
             }
             setTicketTypePrizeId(ticketTypePriceId);
@@ -207,7 +206,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 deliveryDate: null,
                 sampleTicketImage: null,
                 setOfPrintedNumberId: null,
-                ticketQuantity: item.serialNumber.length* 1000000 ?? 0,
+                ticketQuantity: item.serialNumber.length * 1000000 ?? 0,
                 statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                 setOfPrintedNumberName: null,
                 statusName: null,
@@ -338,8 +337,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
     }, []);
 
     useEffect(() => {
-        if (isDetailSuccess && res && action == Actions.Edit) 
-        {
+        if (isDetailSuccess && res && action == Actions.Edit) {
             reset({
                 ticketPrintingPlanId: res.ticketPrintingPlanId,
                 ticketPrintingPlanDate: res.ticketPrintingPlanDate,
@@ -378,16 +376,16 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
             ticketPrintingPlanRes.details = res.details ?? [];
         }
 
-    }, [ isDetailSuccess ]);
+    }, [isDetailSuccess]);
 
     const onSubmit = async () => {
-        if (!ticketPrintingPlanRes.ticketPrintingPlanDate || !ticketPrintingPlanRes.month 
+        if (!ticketPrintingPlanRes.ticketPrintingPlanDate || !ticketPrintingPlanRes.month
             || !ticketPrintingPlanRes.contractNumber || !ticketPrintingPlanRes.ticketTypePriceId
-            || !ticketPrintingPlanRes.businessVendorId ) {
-                alert(t('lottery.pleaseEnterFullRequired'));
+            || !ticketPrintingPlanRes.businessVendorId) {
+            alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
-           
+
         setIsLoading(true);
         if (action == Actions.New) {
             const ticketPrintingPlanCreateReq: TicketPrintingPlanCreateReq = cloneDeep(ticketPrintingPlanRes);
@@ -432,13 +430,13 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
     const calculateTotalTicketQuantity = () => {
         ticketPrintingPlanRes.totalTicketQuantity = ticketPrintingPlanRes.details.reduce((a, b) => a + b.ticketQuantity, 0);
     }
-    
+
     const Tab = createMaterialTopTabNavigator();
 
     const removeCurrentImage = () => {
         setImage([]);
     }
-    
+
     const handleKeyPress = () => {
         Keyboard.dismiss();
         handleSubmit(onSubmit)();
@@ -467,7 +465,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                         name={t('lottery.detail')}
                         children={() => (
                             <VStack className="h-full w-full bg-background-0">
-                                { isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Error fetching todos</Heading> : (
+                                {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                                     <ScrollView showsVerticalScrollIndicator={false}
                                         contentContainerStyle={{
                                             paddingBottom: 160,
@@ -632,104 +630,104 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                         name={t('lottery.rewardDate')}
                         children={() => (
                             isLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                            <View className="h-[71vh] w-full bg-background-0">
-                                <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
-                                    <HStack className="flex justify-between items-center">
-                                        <Text
-                                            className="text-typography-900 font-bold flex-shrink"
-                                            numberOfLines={2} // Limit to 2 lines
-                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                        >
-                                            {t('lottery.prizeOpeningDateAsPlanned')}
-                                        </Text>
-                                        <HStack className="gap-2">
-                                            <Button
-                                                onPress={handleActionSheet}
-                                                size="md"
-                                                variant="solid"
+                                <View className="h-[71vh] w-full bg-background-0">
+                                    <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                        <HStack className="flex justify-between items-center">
+                                            <Text
+                                                className="text-typography-900 font-bold flex-shrink"
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                <ButtonText>{t('lottery.addTicketPeriod')}</ButtonText>
-                                            </Button>
+                                                {t('lottery.prizeOpeningDateAsPlanned')}
+                                            </Text>
+                                            <HStack className="gap-2">
+                                                <Button
+                                                    onPress={handleActionSheet}
+                                                    size="md"
+                                                    variant="solid"
+                                                >
+                                                    <ButtonText>{t('lottery.addTicketPeriod')}</ButtonText>
+                                                </Button>
+                                            </HStack>
                                         </HStack>
-                                    </HStack>
-                                    <Divider />
-                                </VStack>
-                                <ScrollView>
-                                    {
-                                        ticketPrintingPlanRes.details.map((e, index) => (
-                                            <VStack key={index} className="gap-5">
-                                                <HStack className="gap-3  p-3 justify-between">
-                                                    <HStack className="flex-1 items-center">
-                                                        <Pressable
-                                                            onPress={() => {
-                                                                setValues((prev) =>
-                                                                    prev.filter((item) => item !== e.ticketPeriodId)
-                                                                );
-                                                                setSelectedTicketPeriods((prevState) =>
-                                                                    prevState.filter(
-                                                                        (item) => item.ticketPeriodId !== e.ticketPeriodId
-                                                                    )
-                                                                );
-                                                            }}
-                                                        >
-                                                            <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
-                                                        </Pressable>
+                                        <Divider />
+                                    </VStack>
+                                    <ScrollView>
+                                        {
+                                            ticketPrintingPlanRes.details.map((e, index) => (
+                                                <VStack key={index} className="gap-5">
+                                                    <HStack className="gap-3  p-3 justify-between">
+                                                        <HStack className="flex-1 items-center">
+                                                            <Pressable
+                                                                onPress={() => {
+                                                                    setValues((prev) =>
+                                                                        prev.filter((item) => item !== e.ticketPeriodId)
+                                                                    );
+                                                                    setSelectedTicketPeriods((prevState) =>
+                                                                        prevState.filter(
+                                                                            (item) => item.ticketPeriodId !== e.ticketPeriodId
+                                                                        )
+                                                                    );
+                                                                }}
+                                                            >
+                                                                <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
+                                                            </Pressable>
+                                                            <Pressable onPress={() => {
+                                                                setShowActionSheet(false);
+                                                                setSelectedTicketPeriodEdit(e);
+                                                                setShowActionSheetQuantity(true);
+                                                                console.log(e);
+
+                                                            }}>
+                                                                <VStack className="gap-2">
+                                                                    <HStack space="sm" reversed={false} >
+                                                                        <Text>{t('lottery.rewardDate')}: </Text>
+                                                                        <Text>{e.rewardDate ? moment(e.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
+                                                                    </HStack>
+                                                                    <Text
+                                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                    >
+                                                                        {t('lottery.ticketPeriod')}:  {e.ticketPeriodId}
+                                                                    </Text>
+                                                                    <Text
+                                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                    >
+                                                                        {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(e.ticketQuantity ?? 0)}
+                                                                    </Text>
+                                                                </VStack>
+                                                            </Pressable>
+                                                        </HStack>
                                                         <Pressable onPress={() => {
                                                             setShowActionSheet(false);
                                                             setSelectedTicketPeriodEdit(e);
                                                             setShowActionSheetQuantity(true);
                                                             console.log(e);
-            
                                                         }}>
-                                                            <VStack className="gap-2">
-                                                                <HStack space="sm" reversed={false} >
-                                                                    <Text>{t('lottery.rewardDate')}: </Text>
-                                                                    <Text>{e.rewardDate ? moment(e.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
-                                                                </HStack>
-                                                                <Text
-                                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                                >
-                                                                    {t('lottery.ticketPeriod')}:  {e.ticketPeriodId}
-                                                                </Text>
-                                                                <Text
-                                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                                >
-                                                                    {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(e.ticketQuantity ?? 0)}
-                                                                </Text>
-                                                            </VStack>
+                                                            <HStack className="flex-1">
+                                                                <Icon as={ArrowRightIcon} className="m-2 w-6 h-6" />
+                                                            </HStack>
                                                         </Pressable>
                                                     </HStack>
-                                                    <Pressable onPress={() => {
-                                                        setShowActionSheet(false);
-                                                        setSelectedTicketPeriodEdit(e);
-                                                        setShowActionSheetQuantity(true);
-                                                        console.log(e);
-                                                    }}>
-                                                        <HStack className="flex-1">
-                                                            <Icon as={ArrowRightIcon} className="m-2 w-6 h-6" />
-                                                        </HStack>
-                                                    </Pressable>
-                                                </HStack>
-                                                {index !== selectedTicketPeriods.length - 1 || selectedTicketPeriods.length == 1 && <Divider />}
-                                            </VStack>
-                                        ))
-                                    }
-                                </ScrollView>
-                                <Footer>
-                                    <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
-                                        <HStack className="gap-2">
+                                                    {index !== selectedTicketPeriods.length - 1 || selectedTicketPeriods.length == 1 && <Divider />}
+                                                </VStack>
+                                            ))
+                                        }
+                                    </ScrollView>
+                                    <Footer>
+                                        <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                            <HStack className="gap-2">
+                                            </HStack>
+                                            <HStack className="gap-2">
+                                                <Text className="text-slate-800 font-semibold">
+                                                    {t('lottery.total')}:
+                                                </Text>
+                                                <Text className="text-slate-800 text-base font-semibold">
+                                                    {new Intl.NumberFormat('de-DE').format(ticketPrintingPlanRes.totalTicketQuantity ?? 0)}
+                                                </Text>
+                                            </HStack>
                                         </HStack>
-                                        <HStack className="gap-2">
-                                            <Text className="text-slate-800 font-semibold">
-                                                {t('lottery.total')}:
-                                            </Text>
-                                            <Text className="text-slate-800 text-base font-semibold">
-                                                {new Intl.NumberFormat('de-DE').format( ticketPrintingPlanRes.totalTicketQuantity ?? 0)}
-                                            </Text>
-                                        </HStack>
-                                    </HStack>
-                                </Footer>
-                            </View>
+                                    </Footer>
+                                </View>
                         )}
                     />
                 </Tab.Navigator>
@@ -743,7 +741,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                     {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
                 </Button>
                 <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
-                <ActionsheetBackdrop />
+                    <ActionsheetBackdrop />
                     <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
                         <ActionsheetDragIndicatorWrapper>
                             <ActionsheetDragIndicator />
@@ -791,7 +789,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                             deliveryDate: null,
                                                             sampleTicketImage: null,
                                                             setOfPrintedNumberId: null,
-                                                            ticketQuantity: e.serialNumber.length* 1000000 ?? 0,
+                                                            ticketQuantity: e.serialNumber.length * 1000000 ?? 0,
                                                             statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                                                             setOfPrintedNumberName: null,
                                                             statusName: null,
@@ -829,7 +827,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                                         deliveryDate: null,
                                                                         sampleTicketImage: null,
                                                                         setOfPrintedNumberId: null,
-                                                                        ticketQuantity: e.serialNumber.length* 1000000 ?? 0,
+                                                                        ticketQuantity: e.serialNumber.length * 1000000 ?? 0,
                                                                         statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                                                                         setOfPrintedNumberName: null,
                                                                         statusName: null,
@@ -920,7 +918,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                 type="datepicker" />
                                         </Pressable>
                                     </HStack>
-                                 
+
                                 </HStack>
 
                                 <VStack className="gap-3 w-full">
@@ -1000,9 +998,9 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
 
 
                     </ActionsheetContent>
-                </Actionsheet>            
+                </Actionsheet>
             </VStack>
-           
+
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {
@@ -1019,7 +1017,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 setCalendarVisible2(false)
             }} />
             {
-                isCalendarVisible3&&(
+                isCalendarVisible3 && (
                     <CalendarPicker visible={isCalendarVisible3} onClose={function (): void {
                         setCalendarVisible3(false)
                     }} onDateSelect={function (date: string): void {

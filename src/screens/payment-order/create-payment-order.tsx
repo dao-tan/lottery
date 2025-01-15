@@ -809,7 +809,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
-                        {isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Error fetching todos</Heading> : (
+                        {isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                             <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,

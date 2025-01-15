@@ -14,7 +14,7 @@ const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
     const [isPressed, setIsPressed] = useState(false);
     return (
         <HStack
-            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between flex-wrap"
             space="md"
         >
             {/* Phần bên trái */}

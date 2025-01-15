@@ -209,7 +209,8 @@
       "citizenCardIssuedPlace": "Citizen card issued place",
       "citizenCardIssuedDate": "citizen card issued date",
       "changeDomain": "Change domain?",
-      "domain": "Domain"
+      "domain": "Domain",
+      "loading": "Loading"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

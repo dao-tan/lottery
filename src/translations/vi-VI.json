@@ -280,7 +280,8 @@
       "addTicketPrintingPlan": "Tạo kế hoạch in vé xổ số truyền thống",
       "chooseTicketPeriod": "Chọn kỳ vé",
       "ticketCounter": "Người kiểm đếm",
-      "ticketActualCountedAmount": "SL kiểm đếm thực tế"
+      "ticketActualCountedAmount": "SL kiểm đếm thực tế",
+      "loading": "Đang tải"
     },
     "com": {
       "redundant": "Thừa",

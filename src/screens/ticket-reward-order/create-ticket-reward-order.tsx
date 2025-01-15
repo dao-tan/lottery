@@ -926,7 +926,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 className="m-3  bg-blue-600"
                 size="md"
                 variant="solid"
-                onPress={handleSubmit(onSubmit)}
+                onPress={onSubmit}
                 disabled={isLoading}
             >
                 {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}

@@ -125,7 +125,7 @@ const DetailPrizeStructure = ({ route }: { route: RouteProp<RootStackParamList, 
                 <MobileHeader title={t('lottery.prizeStructureDetail')} />
             </Box>
             <ScrollView>
-                {prizeStructureIsLoading ? <Heading>Loading...</Heading> : prizeStructureByIdIsError ? <Heading>Error fetching todos</Heading> : (
+                {prizeStructureIsLoading ? <Heading>Loading...</Heading> : prizeStructureByIdIsError ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                     <View className="m-5 gap-2">
                         {prizeStructureByIdRes?.requestId != null ? <CmProcess requestId={prizeStructureByIdRes?.requestId!} modelChange={function (value: string): void {
                             throw new Error("Function not implemented.");

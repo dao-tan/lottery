@@ -73,9 +73,10 @@ import { shareAsync } from 'expo-sharing';
 const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
+    const [isShare, setIsShare] = useState(false);
     const { useTicketRewardOrderByIdQuery, useExportHtmlForm } = useTicketRewardOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useTicketRewardOrderByIdQuery(route.params.id);
-    const { mutateAsync: exportHtmlFormAsync } = useExportHtmlForm();
+    const { mutateAsync: exportHtmlFormAsync, } = useExportHtmlForm();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTickerRewardOrderUpdateMutation } = useTicketRewardOrder();
     const { mutateAsync } = useTickerRewardOrderUpdateMutation();
@@ -393,16 +394,21 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         }
     }, [toast])
     const exportHtmlForm = async (id: string) => {
-        const HtmlOptions = { css: "@media print{.printable,.printable > *{display: block;visibility: visible}@page{size: a5;margin: 0px}}", cssType: "text/css" }
-        var res = await exportHtmlFormAsync({ ids: [id] });
-        const htmlContent = res.join("")
-        const document = `<html><head><style style="${HtmlOptions.cssType}">${HtmlOptions.css}</style></head><body>${htmlContent}</body></html>`;
-        const { uri } = await Print.printToFileAsync({
-            html: document,
-            base64: false,
-        });
-        await shareAsync(uri);
-
+        setIsShare(true);
+        try {
+            const HtmlOptions = { css: "@media print{.printable,.printable > *{display: block;visibility: visible}@page{size: a5;margin: 0px}}", cssType: "text/css" }
+            var res = await exportHtmlFormAsync({ ids: [id] });
+            const htmlContent = res.join("")
+            const document = `<html><head><style style="${HtmlOptions.cssType}">${HtmlOptions.css}</style></head><body>${htmlContent}</body></html>`;
+            const { uri } = await Print.printToFileAsync({
+                html: document,
+                base64: false,
+            });
+            await shareAsync(uri);
+            setIsShare(false);
+        } catch (e) {
+            setIsShare(false);
+        }
     }
     const getPersonalIncomeTax = () => {
         if (!res.ticketRewardedOrderDetails) return 0;
@@ -883,12 +889,17 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                                 )
                                                         } */}
                             {res?.ticketRewardedOrderId != null ? <Pressable onPress={() => exportHtmlForm(res.ticketRewardedOrderId)}>
-                                <VStack className="gap-2 items-center">
+                                {!isShare ? <VStack className="gap-2 items-center">
                                     <Icon as={ShareIcon} size='md' />
                                     <Text className="text-sm">
                                         {t('lottery.share')}
                                     </Text>
-                                </VStack>
+                                </VStack> : <VStack className="gap-2 items-center">
+                                    <ActivityIndicator className="items-center" size="small" />
+                                    <Text className="text-sm">
+                                        {t('lottery.loading')}
+                                    </Text>
+                                </VStack>}
                             </Pressable> : null}
                         </HStack>
 

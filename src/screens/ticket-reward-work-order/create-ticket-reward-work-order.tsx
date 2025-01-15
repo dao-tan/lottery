@@ -328,7 +328,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                         name={t('lottery.detail')}
                         children={() => (
                             <VStack className="h-full w-full bg-background-0">
-                                {isTicketRewardOrderDeliveriesLoading || isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketRewardOrderDeliveriesError || userError) ? <Heading>Error fetching todos</Heading> : (
+                                {isTicketRewardOrderDeliveriesLoading || isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketRewardOrderDeliveriesError || userError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                                     <ScrollView showsVerticalScrollIndicator={false}
                                         contentContainerStyle={{
                                             paddingBottom: 160,

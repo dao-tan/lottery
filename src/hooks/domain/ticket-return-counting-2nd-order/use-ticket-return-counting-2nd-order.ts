@@ -5,10 +5,10 @@ import { ReturnOrderReportParams } from "./types";
 const enum TicketReturnCounting2ndOrderQueryKey {
     getReportDetail = 'getReportDetail',
 }
-  
+
 const useGetReportDetailQuery = (params?: ReturnOrderReportParams) => {
 return useQuery({
-    enabled: !!params?.ticketPeriodId,
+   // enabled: !!params?.ticketPeriodId,
     queryKey: [TicketReturnCounting2ndOrderQueryKey.getReportDetail, params],
     queryFn: () => TicketReturnCounting2ndOrderService.getReportDetail(params),
 });
@@ -20,7 +20,7 @@ export const useTicketReturnCounting2ndOrderAgency = () => {
       client.invalidateQueries({
         queryKey: queryKeys,
       });
-  
+
     return {
       invalidateQuery,
       useGetReportDetailQuery

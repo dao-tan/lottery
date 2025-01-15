@@ -14,6 +14,7 @@ import { API_URL } from "../../../services/instance";
 import { DocumentReq, FileReq } from "../../../hooks/domain/document/types";
 import uuid from 'react-native-uuid';
 import moment from "moment";
+//import { compressImage } from "./compress-file";
 
 interface CustomCmProcessProps {
     pageId: string,
@@ -151,7 +152,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                         >
                             {t('lottery.document')}
                         </Text>
-                        <HStack className="gap-2">
+                        {/* <HStack className="gap-2">
                             <Button
                                 size="md"
                                 variant="solid"
@@ -159,7 +160,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                             >
                                 <ButtonText>{t('lottery.add')}</ButtonText>
                             </Button>
-                        </HStack>
+                        </HStack> */}
                     </HStack>
                     <Divider />
                     {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
@@ -170,11 +171,13 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                                     <Center className="bg-slate-100 h-[50px] w-[50px] border-border-100 rounded-md">
                                         {item.fileType === "image/png" ? (
                                             <Icon as={ImageIcon} className="text-slate-500" size="xl" />
-                                        ) : item.fileType === "link" ? (
-                                            <Icon as={LinkIcon} className="text-slate-500" size="xl" />
-                                        ) : (
-                                            <Icon as={FileArchive} className="text-slate-500" size="xl" />
-                                        )}
+                                        )
+                                            : item.fileType === "link" ? (
+                                                <Icon as={LinkIcon} className="text-slate-500" size="xl" />
+                                            )
+                                                : (
+                                                    <Icon as={FileArchive} className="text-slate-500" size="xl" />
+                                                )}
                                     </Center>
                                     <VStack className="flex-wrap items-start gap-2 flex-1">
                                         <Text className="text-md font-medium text-typography-900" numberOfLines={1} // Limit to 2 lines
@@ -246,13 +249,13 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                                 <Icon as={CameraIcon} className="text-slate-500" />
                             </Box>
                         </Pressable>
-                        <Pressable onPress={() => setShowAddLink(true)}>
+                        {/* <Pressable onPress={() => setShowAddLink(true)}>
                             <Box
                                 className="bg-slate-100 p-3"
                             >
                                 <Icon as={LinkIcon} className="text-slate-500" />
                             </Box>
-                        </Pressable>
+                        </Pressable> */}
 
                         <Pressable onPress={ImageLibrary}>
                             <Box

@@ -328,7 +328,7 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
                         {isUserCurrentAgencyLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" />
-                            //: (isUserCurrentAgencyError) ? <Heading>Error fetching todos</Heading>
+                            //: (isUserCurrentAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading>
                             : (
                                 <ScrollView>
                                     <VStack className="gap-3 p-4 w-full">

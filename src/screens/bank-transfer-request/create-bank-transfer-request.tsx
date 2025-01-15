@@ -240,7 +240,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                 </Box>
 
                 <VStack className="h-full w-full bg-background-0">
-                    {isAgencyLoading || isPaymentLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Error fetching todos</Heading> : (
+                    {isAgencyLoading || isPaymentLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                         <ScrollView showsVerticalScrollIndicator={false}
                             contentContainerStyle={{
                                 paddingBottom: 160,

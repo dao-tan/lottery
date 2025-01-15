@@ -411,7 +411,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 <View className="h-full w-full bg-background-0">
                     <VStack className="flex-1">
                         <VStack className="h-full w-full bg-background-0">
-                            {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Error fetching todos</Heading> : (
+                            {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                                 <ScrollView showsVerticalScrollIndicator={false}
                                     contentContainerStyle={{
                                         paddingBottom: 160,

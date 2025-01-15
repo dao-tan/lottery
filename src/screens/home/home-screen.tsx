@@ -215,7 +215,7 @@ const HomeScreen = () => {
             {/* <Pressable onPress={() => onButtonPress()}>
                 <Text>Check for updates</Text>
             </Pressable> */}
-            {/* {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Error fetching todos</Heading> : ( */}
+            {/* {isLoading ? <Heading>Loading...</Heading> : isError ? <Heading>Vui lòng kiểm tra kết nối</Heading> : ( */}
             {/* <ScrollView >
                 {prizeStructureRes?.map((e, index) => {
                     return (

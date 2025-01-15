@@ -157,6 +157,8 @@ const TicketNonConsumedResultReport = () => {
             totalLack: 0,
         })
     }
+    const [showActionsheet, setShowActionsheet] = useState(false)
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -166,23 +168,8 @@ const TicketNonConsumedResultReport = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    {/* <Input className="text-center md:hidden border-border-100 flex-1">
-                        <InputField size="xl"
-                            placeholder={t("placeholder.enterEncodedBallotCountForCounting")}
-                            defaultValue={textSearch}
-                            onChangeText={(e) => {
-                                debouncedSetTextSearch(e);
-                            }}
-                        />
-                        <InputSlot className="pr-3">
-                            <Pressable onPress={() => setScannerOpen(true)}>
-                                <Icon as={QrCodeIcon} size="md" className="text-gray-500" />
-                            </Pressable>
-                        </InputSlot>
-                    </Input> */}
                     <CmInput
                         className="flex-1"
-                        //inputText={localParams.endDate ?? ''}
                         label={t("lottery.ticketPeriod")}
                         type="select"
                         options={ticketPeriods?.map((e) => ({
@@ -191,7 +178,6 @@ const TicketNonConsumedResultReport = () => {
                         }))}
                         onInputChange={function (value: string): void {
                             setTicketPeriod(value);
-                            //  localParams.endDate = value;
                         }}
                     />
                 </HStack>
@@ -216,17 +202,6 @@ const TicketNonConsumedResultReport = () => {
                                                     {t('lottery.agency')}: {item.businessAgencyName}
                                                 </Text>
                                             </HStack>
-
-
-                                            {/* <HStack className="justify-between" space="md" reversed={false}>
-                                                <Text
-                                                    className="text-typography-900 text-md font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {t('com.performDate')}: {item.performDate ? moment(item.performDate).format('DD/MM/YYYY HH:mm') : '_'}
-                                                </Text>
-                                            </HStack> */}
 
                                             <HStack className="justify-between" space="md" reversed={false}>
                                                 <Text
@@ -268,20 +243,6 @@ const TicketNonConsumedResultReport = () => {
 
                                                 <Box></Box>
                                             </HStack>
-                                            {/* <HStack className="justify-between" space="md">
-                                                <Center className={`border border-border-300 rounded-lg py-2 px-5 ${item.statusId === 'CODE_NUMBER_STATUS_NEW'
-                                                    ? "bg-primary-500" : item.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? "bg-green-600" : item.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? "bg-red-600"
-                                                        : ""
-                                                    }`}>
-                                                    <Text
-                                                        className="text-md text-white"
-                                                        numberOfLines={1} // Single line with ellipses
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        {t(item.statusName)}
-                                                    </Text>
-                                                </Center>
-                                            </HStack> */}
 
                                         </VStack>
                                     </Pressable>
@@ -364,15 +325,116 @@ const TicketNonConsumedResultReport = () => {
                         }</View>
                 </Footer>
             </VStack>
-            {/* <Fab
-                size="lg"
-                className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
-                placement="bottom right"
-                onPress={null}
-            >
-                <FabIcon onPress={null} as={AddIcon} className="h-4 w-4" />
-            </Fab> */}
         </View>
+        // <View className="h-full w-full bg-background-0">
+        //     <VStack className="pb-2 self-center mb-2 md:mb-2"
+        //         space="xl">
+        //         <Box className="md:hidden">
+        //             <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
+        //                 <Pressable onPress={() => setShowActionsheet(true)
+        //                 }>
+        //                     <Icon as={FilterIcon} className="text-blue-500" size='xl' />
+        //                 </Pressable>
+        //             } />
+
+        //         </Box>
+
+
+        //         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+        //             <ScrollView refreshControl={
+        //                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        //             }>
+        //                 <VStack className="gap-5 px-4">
+        //                     {listOfData.map((item, index) => {
+        //                         return (
+        //                             <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+        //                                 <Text
+        //                                     className="text-typography-900 text-base font-medium"
+        //                                     numberOfLines={2} // Limit to 2 lines
+        //                                     ellipsizeMode="tail" // Add "..." at the end if truncated
+        //                                 >
+        //                                     {t('lottery.agency')}: {item.businessAgencyName}
+        //                                 </Text>
+        //                                 <Text
+        //                                     className="text-md"
+        //                                     numberOfLines={1} // Single line with ellipses
+        //                                     ellipsizeMode="tail"
+        //                                 >
+        //                                     {t('lottery.quantityForRewardOrder')}: {toDotNumberUnit(item.ticketReturnQuantity)}
+        //                                 </Text>
+        //                                 <Text
+        //                                     className="text-md"
+        //                                     numberOfLines={1} // Single line with ellipses
+        //                                     ellipsizeMode="tail"
+        //                                 >
+        //                                     {t('lottery.realCheck')}: {toDotNumberUnit(item.countedQuantity)}
+        //                                 </Text>
+        //                                 <Text
+        //                                     className="text-md"
+        //                                     numberOfLines={1} // Single line with ellipses
+        //                                     ellipsizeMode="tail"
+        //                                 >
+        //                                     {t('com.redundant')}: {item.surplusQuantity ? toDotNumberUnit(item.surplusQuantity) : '_'}
+        //                                 </Text>
+        //                                 <Text
+        //                                     className="text-md"
+        //                                     numberOfLines={1} // Single line with ellipses
+        //                                     ellipsizeMode="tail"
+        //                                 >
+        //                                     {t('lottery.lack')}: {item.missingQuantity ? toDotNumberUnit(item.missingQuantity) : '_'}
+        //                                 </Text>
+        //                             </VStack>
+        //                         );
+        //                     })}
+        //                 </VStack>
+
+        //             </ScrollView>
+        //         )
+        //         }
+        //     </VStack>
+        //     {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={() => setShowActionsheet(false)}>
+        //         <ActionsheetBackdrop />
+        //         <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+        //             <ActionsheetDragIndicatorWrapper>
+        //                 <ActionsheetDragIndicator />
+        //             </ActionsheetDragIndicatorWrapper>
+        //             <Box className="md:hidden w-full">
+        //                 <HStack
+        //                     className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+        //                     space="md"
+        //                 >
+        //                     <HStack className="items-center" space="xl">
+        //                         <Pressable
+        //                             onPress={() => {
+
+        //                                 setShowActionsheet(false)
+        //                             }}
+        //                         >
+        //                             <Icon as={ChevronLeftIcon} className="text-slate-900" />
+        //                         </Pressable>
+        //                         <Text onPress={() => {
+
+        //                         }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
+        //                     </HStack>
+        //                     <Text onPress={() => {
+
+        //                     }}>{t("lottery.reset")}</Text>
+        //                 </HStack>
+        //             </Box>
+
+
+        //             <Button
+        //                 className="w-full mx-10 mt-10  bg-blue-600"
+        //                 size="md"
+        //                 variant="solid"
+        //             >
+        //                 <ButtonText>{t('lottery.choose')}</ButtonText>
+        //             </Button>
+        //         </ActionsheetContent>
+        //     </Actionsheet>}
+
+
+        // </View>
     );
 };
 

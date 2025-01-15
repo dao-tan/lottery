@@ -51,7 +51,7 @@ const TicketReturnCounting2ndOrderScreen = () => {
     // const debouncedSearch = debounce((text: string) => {
     //     params.textSearch = text;
     //     refetch();
-    // }, 300); 
+    // }, 300);
 
     const handleSearch = async () => {
         await refetch();
@@ -70,16 +70,16 @@ const TicketReturnCounting2ndOrderScreen = () => {
         }, 2000);
     }, []);
 
-    
+
 
     const calculateTotalCounted = (res: TicketReturnCounting2stOrderReportRes[] | undefined) => {
         if (!res || res.length === 0) {
-          return 0;
+            return 0;
         }
         return res.reduce((total, item) => total + (item.countedQuantity || 0), 0);
     };
 
-    const totalCounted= calculateTotalCounted(res);
+    const totalCounted = calculateTotalCounted(res);
 
 
     return (
@@ -106,7 +106,7 @@ const TicketReturnCounting2ndOrderScreen = () => {
                         }))}
                     />
                 </VStack>
-                
+
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
@@ -131,20 +131,20 @@ const TicketReturnCounting2ndOrderScreen = () => {
                         }}
                     />
                 </HStack>
-                
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
+
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5 px-4">
-                            {res.map((item, index) => {
+                            {res ? res.map((item, index) => {
                                 return (
                                     <Pressable key={index}>
                                         <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} 
+                                                numberOfLines={2}
                                                 ellipsizeMode="tail"
                                             >
                                                 {t('lottery.agency')}: {item.agencyName}
@@ -152,34 +152,34 @@ const TicketReturnCounting2ndOrderScreen = () => {
                                             <HStack className="items-center">
                                                 <Text
                                                     className="text-typography-900 text-base font-medium text-md"
-                                                    numberOfLines={2} 
-                                                    ellipsizeMode="tail" 
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
                                                     {t('lottery.ticketCounter')}: {item.performName}
                                                 </Text>
                                             </HStack>
-                                            
+
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Text className="text-md text-black font-semibold">
-                                                {t('lottery.ticketActualCountedAmount')}:  {new Intl.NumberFormat('de-DE').format(item.countedQuantity ?? 0)}
+                                                    {t('lottery.ticketActualCountedAmount')}:  {new Intl.NumberFormat('de-DE').format(item.countedQuantity ?? 0)}
                                                 </Text>
                                             </HStack>
 
                                         </VStack>
                                     </Pressable>
                                 );
-                            })}
+                            }) : null}
                         </VStack>
 
 
                     </ScrollView>
                 )
                 }
-            <HStack className="justify-between items-center px-4" space="md" reversed={false} >
-                <Text className="text-md text-black font-semibold">
-                {t('lottery.total')}:  {new Intl.NumberFormat('de-DE').format(totalCounted ?? 0)}
-                </Text>
-            </HStack>
+                <HStack className="justify-between items-center px-4" space="md" reversed={false} >
+                    <Text className="text-md text-black font-semibold">
+                        {t('lottery.total')}:  {new Intl.NumberFormat('de-DE').format(totalCounted ?? 0)}
+                    </Text>
+                </HStack>
             </VStack>
             {/* <Fab
                 size="lg"
