@@ -174,7 +174,7 @@ const BankTransferRequestScreen = () => {
                 </HStack>
 
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
-                    <ScrollView refreshControl={
+                    res && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5 px-4">
@@ -206,7 +206,7 @@ const BankTransferRequestScreen = () => {
                                                             }`}
                                                     >
                                                         <Text className='text-typography-0'>
-                                                            {item.statusName ?? '_'}
+                                                            {t(item.statusName ?? '_')}
                                                         </Text>
                                                     </Box>
                                                     {/* <Text className="text-md text-black font-medium">
@@ -271,7 +271,6 @@ const BankTransferRequestScreen = () => {
                         <HStack className="w-full justify-between gap-5 pb-3">
                             <CmInput
                                 className="flex-1"
-                                placeholder={t("lottery.fromDate")}
                                 label={t("lottery.fromDate")}
                                 type="datepicker"
                                 inputText={localParams.startDate ?? ''}

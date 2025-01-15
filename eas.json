@@ -1,16 +1,32 @@
 {
   "cli": {
-    "version": ">= 7.0.0"
+    "version": ">= 7.0.0",
+    appVersionSource: "local"
   },
   "build": {
-    "development": {
-      "developmentClient": true,
+     "development": {
+      "extends": "production",
       "distribution": "internal",
+      "android": {
+        "gradleCommand": ":app:assembleDebug"
+      },
+      "ios": {
+        "buildConfiguration": "Debug",
+        "simulator": true
+      },
       "channel": "development"
     },
     "preview": {
+      "extends": "production",
       "distribution": "internal",
-      "channel": "preview"
+      "ios": {
+        "simulator": true
+      },
+      "android": {
+        "buildType": "apk",
+        "withoutCredentials": true
+      },
+      "channel": "main"
     },
     "production": {
       "autoIncrement": true,
@@ -19,11 +35,11 @@
   },
   "submit": {
     "production": {
-      "ios": {
-        "appleId": "daovotan3@gmail.com",
-        "ascAppId": "6739576063",
-        "appleTeamId": "C3Z548UUSR"
-      }
+      // "ios": {
+      //   "appleId": "daovotan3@gmail.com",
+      //   "ascAppId": "6739576063",
+      //   "appleTeamId": "C3Z548UUSR"
+      // }
     }
   }
 }

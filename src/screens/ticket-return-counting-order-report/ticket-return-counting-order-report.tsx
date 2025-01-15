@@ -110,7 +110,6 @@ const TicketReturnCounting2ndOrderScreen = () => {
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
-                        placeholder={t("lottery.fromDate")}
                         type="datepicker"
                         inputText={localParams.startDate ?? ''}
                         onInputChange={function (value: string): void {
@@ -134,11 +133,11 @@ const TicketReturnCounting2ndOrderScreen = () => {
 
 
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    <ScrollView refreshControl={
+                    res && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5 px-4">
-                            {res ? res.map((item, index) => {
+                            {res.map((item, index) => {
                                 return (
                                     <Pressable key={index}>
                                         <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
@@ -168,10 +167,8 @@ const TicketReturnCounting2ndOrderScreen = () => {
                                         </VStack>
                                     </Pressable>
                                 );
-                            }) : null}
+                            })}
                         </VStack>
-
-
                     </ScrollView>
                 )
                 }

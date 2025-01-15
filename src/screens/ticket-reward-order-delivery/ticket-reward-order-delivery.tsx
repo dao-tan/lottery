@@ -178,7 +178,7 @@ const TicketRewardOrderDeliverScreen = () => {
                     </Input>
                 </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    <ScrollView className="px-4" refreshControl={
+                    res ? <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5">
@@ -216,9 +216,7 @@ const TicketRewardOrderDeliverScreen = () => {
                                 );
                             })}
                         </VStack>
-
-
-                    </ScrollView>
+                    </ScrollView> : null
                 )
                 }
             </VStack>
@@ -269,7 +267,7 @@ const TicketRewardOrderDeliverScreen = () => {
                         <HStack className="w-full justify-between gap-5 pb-3">
                             <CmInput
                                 className="flex-1"
-                                placeholder={t("lottery.fromDate")}
+
                                 label={t("lottery.fromDate")}
                                 type="datepicker"
                                 inputText={localParams.startDate ?? ''}

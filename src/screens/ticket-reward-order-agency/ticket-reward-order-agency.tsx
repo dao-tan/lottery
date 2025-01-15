@@ -185,8 +185,8 @@ const TicketRewardOrderAgencyScreen = () => {
                 </HStack>
 
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
-                    !isUserCurrentAgencyError && <ScrollView className="px-4" refreshControl={
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                    (!isUserCurrentAgencyError && res) && <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5">
@@ -217,7 +217,7 @@ const TicketRewardOrderAgencyScreen = () => {
                                                         }`}
                                                 >
                                                     <Text className='text-typography-0'>
-                                                        {item.statusName ?? '_'}
+                                                        {t(item.statusName ?? '_')}
                                                     </Text>
                                                 </Box>
                                                 <Text className="text-md text-black font-medium">
@@ -283,7 +283,7 @@ const TicketRewardOrderAgencyScreen = () => {
                         <HStack className="w-full justify-between gap-5 pb-3">
                             <CmInput
                                 className="flex-1"
-                                placeholder={t("lottery.fromDate")}
+
                                 label={t("lottery.fromDate")}
                                 type="datepicker"
                                 inputText={localParams.startDate ?? ''}

@@ -20,7 +20,6 @@ interface CurrencyInputProps {
 const CurrencyInput: React.FC<CurrencyInputProps> = ({ className, value, onChange, placeholder = "", isDisabled, label, isRequired = false }) => {
     const [showTooltip, setShowTooltip] = useState(false);
     const [inputValue, setInputValue] = useState<string>(formatCurrency(value));
-    console.log('value', value ?? 'null', inputValue ?? 'null');
     const handleChange = (text: string) => {
         const rawValue = text.replace(/[^0-9]/g, ''); // Remove non-numeric characters
         const numberValue = parseInt(rawValue, 10) || 0;

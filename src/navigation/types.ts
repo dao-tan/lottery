@@ -61,6 +61,10 @@ export type RootStackParamList = {
   [Paths.TicketPrintingPlanScreen]: undefined;
   [Paths.DetailTicketPrintingPlanScreen]: { id: string };
   [Paths.CreateTicketPrintingPlanScreen]: { action: Actions, id?: string };
+  //Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường
+  [Paths.PaymentProposalTicketUnusualScreen]: undefined;
+  [Paths.PaymentProposalTicketUnusualDetailScreen]: { id: string };
+
 };
 
 export type RootScreenProps<

@@ -1,5 +1,8 @@
 {
   "boilerplate": {
+    "new": "Tạo mới",
+    "done": "Hoàn thành",
+    "approval": "Đã xác nhận",
     "common_appName": {
       "full": "React Native Boilerplate",
       "initials": "RNB"
@@ -210,7 +213,14 @@
       "citizenCardIssuedDate": "citizen card issued date",
       "changeDomain": "Change domain?",
       "domain": "Domain",
-      "loading": "Loading"
+      "loading": "Loading",
+      "paymentProposalTicketUnusual": "Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
+      "general*": "General",
+      "prize(d)": "Prize(VND)",
+      "symbol": "Symbol",
+      "ticketNumber": "Ticket number",
+      "ticketCurrentStatus": "Ticket current status",
+      "emailExisted": "Email existed"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

@@ -12,6 +12,7 @@ import {
     Box,
 } from "../../components/ui";
 import {
+    BookCheckIcon,
     ClipboardCheck,
     ClipboardList,
     ItalicIcon,
@@ -33,7 +34,7 @@ const AgencyScreen = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
         {
-            icon: ClipboardList,
+            icon: BookCheckIcon,
             label: "Thông tin\nđại lý",
             path: Paths.AgencyInfoScreen
         },

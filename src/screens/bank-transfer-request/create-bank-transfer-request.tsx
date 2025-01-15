@@ -10,6 +10,7 @@ import {
     Pressable,
     View,
     Heading,
+    HStack,
 } from "../../components/ui";
 
 import { useForm } from "react-hook-form";
@@ -37,6 +38,7 @@ import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-ord
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
 import { BankTransferRequestOrderCreateReq, BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
+import { Pre } from "@expo/html-elements";
 
 const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const action = route.params.action;
@@ -282,6 +284,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                     control={control}
                                     label="lottery.paymentOrder"
                                     type="select"
+                                    isRequired={true}
                                     isReadOnly={isLoading}
                                     onInputChange={function (value: string): void {
                                         createReq.paymentOrderId = value;
@@ -322,13 +325,39 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                     }))}
                                     errors={errors}
                                 />
-                                <VStack>
-                                    <CurrencyInput label={t('lottery.paymentAmount')} value={res?.totalAmount ? res.totalAmount! : 0} isRequired={true} className="" onChange={(value) => {
-                                        createReq.totalAmount = value;
-                                        console.log(createReq);
 
+                                <VStack className="gap-2">
+                                    <HStack>
+                                        <Text className="font-medium text-black text-lg">
+                                            {t('lottery.paymentAmount')}
+                                        </Text>
+                                        <Text className="font-medium text-red-600 text-lg">
+                                            *
+                                        </Text>
+                                    </HStack>
+                                    <CurrencyInput label={t('lottery.paymentAmount')} value={createReq.totalAmount} isRequired={true} className="" onChange={(value) => {
+                                        setCreateReq((prev) => ({
+                                            ...prev,
+                                            totalAmount: value,
+                                        }))
                                     }} />
                                 </VStack>
+                                {/* <CmFormInput
+                                    className="w-full"
+                                    name="paymentAmount"
+                                    control={control}
+                                    label="lottery.paymentAmount"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading || action == Actions.Edit}
+                                    validationSchema={bankTransferRequestCreateSchema}
+                                    onInputChange={(value: string): void => {
+                                        const parsedValue = parseFloat(value); // Use parseFloat to convert to a number
+                                        createReq.totalAmount = isNaN(parsedValue) ? 0 : parsedValue; // Set to 0 if the input is invalid
+                                    }}
+
+                                    keyboardType="numeric"
+                                /> */}
                                 <CmFormInput
                                     className="w-full ios:pb-20 android:pb-10"
                                     name="requestByType"

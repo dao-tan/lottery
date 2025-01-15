@@ -178,8 +178,8 @@ const TicketTransferStorageOrderScreen = () => {
                     </Input>
                 </HStack>
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
-                    <ScrollView refreshControl={
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                    res ? <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5 px-4">
@@ -203,7 +203,7 @@ const TicketTransferStorageOrderScreen = () => {
                                                             }`}
                                                     >
                                                         <Text className='text-typography-0'>
-                                                            {item.statusName ?? '_'}
+                                                            {t(item.statusName ?? '_')}
                                                         </Text>
                                                     </Box>
                                                 </HStack>
@@ -213,7 +213,7 @@ const TicketTransferStorageOrderScreen = () => {
                                 })
                             ) : null}
                         </VStack>
-                    </ScrollView>
+                    </ScrollView> : null
                 )
                 }
             </VStack>
@@ -263,7 +263,7 @@ const TicketTransferStorageOrderScreen = () => {
                         <HStack className="w-full justify-between gap-5 pb-3">
                             <CmInput
                                 className="flex-1"
-                                placeholder={t("lottery.fromDate")}
+
                                 label={t("lottery.fromDate")}
                                 type="datepicker"
                                 inputText={localParams.startDate ?? ''}

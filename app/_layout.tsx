@@ -47,8 +47,6 @@ import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-ex
 import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
 import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
 import codePush from 'react-native-code-push'
-import useCodePush from "@/src/components/system/code-push/UseCodePush";
-import CodePushLoading from "@/src/components/system/code-push/CodePushLoading";
 import { S } from "@expo/html-elements";
 import TicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order";
 import DetailTicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
@@ -65,6 +63,8 @@ import TicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/ticket-
 import CreateTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/create-ticket-printing-plan";
 import DetailTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/detail-ticket-printing-plan";
 import TicketReturnCounting2ndOrderScreen from "@/src/screens/ticket-return-counting-order-report/ticket-return-counting-order-report";
+import PaymentProposalTicketUnusualScreen from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusual";
+import PaymentProposalTicketUnusualDetailScreen from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusualDetail";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -99,8 +99,6 @@ function MainAppComponent() {
     const [colorMode, setColorMode] = React.useState<"dark" | "light">(
         defaultTheme
     );
-    const { progress, syncMessage } = useCodePush(true);
-
     const toggleColorMode = async () => {
         setColorMode((prev) => (prev === "light" ? "dark" : "light"));
     };
@@ -187,6 +185,10 @@ function MainAppComponent() {
                                         <Stack.Screen component={TicketPrintingPlanScreen} name={Paths.TicketPrintingPlanScreen} />
                                         <Stack.Screen component={DetailTicketPrintingPlanScreen} name={Paths.DetailTicketPrintingPlanScreen} />
                                         <Stack.Screen component={CreateTicketPrintingPlanScreen} name={Paths.CreateTicketPrintingPlanScreen} />
+                                        {/*Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường*/}
+                                        <Stack.Screen component={PaymentProposalTicketUnusualScreen} name={Paths.PaymentProposalTicketUnusualScreen} />
+                                        <Stack.Screen component={PaymentProposalTicketUnusualDetailScreen} name={Paths.PaymentProposalTicketUnusualDetailScreen} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

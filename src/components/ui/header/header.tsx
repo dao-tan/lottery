@@ -12,13 +12,14 @@ type MobileHeaderProps = {
 const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [isPressed, setIsPressed] = useState(false);
+
     return (
         <HStack
             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between flex-wrap"
             space="md"
         >
-            {/* Phần bên trái */}
-            <HStack className="items-center" space="md">
+            {/* Left Section */}
+            <HStack className="items-center" space="md" style={{ flex: 1 }}>
                 <Pressable
                     onPress={() => {
                         navigation.goBack();
@@ -29,10 +30,18 @@ const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
                 >
                     <Icon as={ChevronLeftIcon} className="text-slate-900" />
                 </Pressable>
-                <Text className="text-slate-900 bold" size="xl">{title}</Text>
+                <Text
+                    className="text-slate-900 bold"
+                    size="xl"
+                    numberOfLines={1} // Limit text to 1 line
+                    ellipsizeMode="tail" // Show ellipsis when text overflows
+                    style={{ flexShrink: 1 }} // Ensure text shrinks properly
+                >
+                    {title}
+                </Text>
             </HStack>
 
-            {/* Phần bên phải */}
+            {/* Right Section */}
             {rightComponent && (
                 <HStack className="items-center">
                     {rightComponent}
@@ -41,4 +50,5 @@ const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
         </HStack>
     );
 };
+
 export default MobileHeader;

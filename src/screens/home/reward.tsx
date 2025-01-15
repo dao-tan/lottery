@@ -13,6 +13,9 @@ import {
 } from "../../components/ui";
 import {
     BanknoteIcon,
+    BookCheckIcon,
+    BookOpenIcon,
+    BookTextIcon,
     ClipboardCheck,
     ClipboardList,
     CreditCardIcon,
@@ -39,7 +42,7 @@ const RewardScreen = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
         {
-            icon: ClipboardCheck,
+            icon: BookCheckIcon,
             label: "Bảng kê\nvé trúng",
             path: Paths.TicketRewardOrderScreen
         },
@@ -66,12 +69,17 @@ const RewardScreen = () => {
             label: "Bảng\nliệt kê",
             path: Paths.TicketRewardWordOrderScreen
         },
+        {
+            icon: BookTextIcon,
+            label: t('lottery.paymentProposalTicketUnusual'),
+            path: Paths.PaymentProposalTicketUnusualScreen
+        },
 
 
     ];
     const options3 = [
         {
-            icon: TruckIcon,
+            icon: BookOpenIcon,
             label: "BBGN VT\nNK lưu trữ",
             path: Paths.TicketTransferStorageOrderScreen
         },

@@ -22,12 +22,24 @@ const useGetCurrentUserQuery = () =>
 const useUserEditMutation = () => {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, userReq }: { id: string; userReq: UserReq }) =>
-      UserServices.userEdit(id, userReq),
+    // mutationFn: ({ id, userReq }: { id: string; userReq: UserReq }) =>
+    //   UserServices.userEdit(id, userReq),
+    mutationFn: async ({ id, userReq }: { id: string; userReq: UserReq }) => {
+          try {
+            const response = await UserServices.userEdit(id, userReq);
+            return response;
+          } catch (error: any) {
+            console.log(error);
+            if (error.response?.data?.errors) {
+              const errorMessage = error.response.data.errors[0].key;
+              throw errorMessage;
+            }
+            throw new Error("An unexpected error occurred");
+          }
+        },
     onSuccess: (_) => {
       client.invalidateQueries({
-        queryKey: [UserQueryKey.getAll],
-        exact: false,
+        queryKey: [UserQueryKey.getUser],
       });
     },
   });

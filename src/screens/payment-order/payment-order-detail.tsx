@@ -893,6 +893,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
     return (
         <Menu
+            isOpen={statusId == 'PAYMENT_ORDER_STATUS_DONE' ? false : true}
             key={statusId}
             placement="top"
             offset={5}
@@ -914,13 +915,13 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
             )}
         >
             <MenuItem
-                onPress={() => onStatusChange('PAYMENT_ORDER_STATUS_NEW')}
+                onPress={() => statusId == 'PAYMENT_ORDER_STATUS_NEW' ? null : onStatusChange('PAYMENT_ORDER_STATUS_NEW')}
                 key="PAYMENT_ORDER_STATUS_NEW"
             >
                 <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
             </MenuItem>
             <MenuItem
-                onPress={() => onStatusChange('PAYMENT_ORDER_STATUS_DONE')}
+                onPress={() => statusId == 'PAYMENT_ORDER_STATUS_DONE' ? null : onStatusChange('PAYMENT_ORDER_STATUS_DONE')}
                 key="PAYMENT_ORDER_STATUS_DONE"
             >
                 <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>

@@ -1,5 +1,8 @@
 {
   "boilerplate": {
+    "new": "Tạo mới",
+    "done": "Hoàn thành",
+    "approval": "Đã xác nhận",
     "common_appName": {
       "full": "Boilerplate React Native",
       "initials": "RNB"
@@ -156,7 +159,7 @@
       "findByTicketDeliveryCode": "Tìm theo số phiếu",
       "bankTransferRequestOrder": "Phiếu đề nghị chuyển khoản",
       "bankTransferRequestOrderIdExisted": "Mã phiếu đề nghị chuyển khoản đã tồn tại",
-      "bankTransferRequestOrderDetail": "Chi tiết phiếu đề nghị CK",
+      "bankTransferRequestOrderDetail": "Chi tiết phiếu đề nghị chuyển khoản",
       "numberProposedVotes": "Số phiếu đề nghị",
       "findByNumberOfVotesOrPaymentOrderId": "Tìm theo số phiếu đề nghị, số phiếu thanh toán",
       "recommendedDate": "Ngày đề nghị",
@@ -281,7 +284,15 @@
       "chooseTicketPeriod": "Chọn kỳ vé",
       "ticketCounter": "Người kiểm đếm",
       "ticketActualCountedAmount": "SL kiểm đếm thực tế",
-      "loading": "Đang tải"
+      "loading": "Đang tải",
+      "paymentProposalTicketUnusual": "Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
+      "general*": "Chung",
+      "prize(d)": "Giải thưởng (đồng)",
+      "symbol": "Ký hiệu",
+      "ticketNumber": "Số dự thưởng",
+      "serial": "Số seri",
+      "ticketCurrentStatus": "Hiện trạng tờ vé",
+      "emailExisted": "Email đã tồn tại"
     },
     "com": {
       "redundant": "Thừa",

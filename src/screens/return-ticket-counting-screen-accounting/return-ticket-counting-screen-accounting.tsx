@@ -93,7 +93,7 @@ const ReturnTicketCountingScreenAccounting = () => {
                 </HStack>
 
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    <ScrollView refreshControl={
+                    listOfData && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5 px-4">

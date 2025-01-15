@@ -22,6 +22,8 @@ import { API_URL } from "../../services/instance";
 import { t } from "i18next";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import React, { useEffect, useState } from "react";
+import CmInput from "../../components/ui/cm-input/cm-input";
+import moment from "moment";
 
 
 
@@ -47,37 +49,30 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
     const [loading, setLoading] = useState(false);
     const { mutateAsync: userEdit } = useUserEditMutation();
     const { data: currentUserData, refetch: refetchCurrentUser } = useGetCurrentUserQuery();
-    const handleInputChange = (key: keyof UserReq, value: string | Date) => {
-        setUserReq((prev) => ({
-            ...prev,
-            [key]: value,
-        }));
-    };
-
+    const [isDialogOpenError, setIsDialogOpenError] = useState(false);
     const handleSave = async () => {
         setLoading(true);
         try {
-            var data = await userEdit(
+            console.log(userReq);
+
+            await userEdit(
                 { id: userDetailRes.id, userReq: userReq }
             );
-            if (data) {
-                refetchCurrentUser();
-                setLoading(false);
-                setIsDialogOpen(true);
 
-            }
             // Thông báo thành công
         } catch (error) {
             setLoading(false);
             setIsDialogOpen(false)
             console.error(error);
+            if (error == "error.emailExisted") {
+                console.log(error);
+                setIsDialogOpenError(true);
+
+            }
         }
     };
     const handleClose = () => setIsDialogOpen(false)
-    useEffect(() => {
-        console.log(userReq);
 
-    }, []);
     return (
         <VStack className="h-full w-full bg-background-0">
             <Box className="md:hidden">
@@ -99,7 +94,6 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                                     uri: API_URL! + userDetailRes.imageUrl,
                                 }}
                             />
-                            <AvatarBadge />
                         </Avatar>
                         <VStack className="gap-1 w-full items-center">
                             <Text size="2xl" className="font-roboto text-dark">
@@ -111,15 +105,15 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                         </VStack>
                     </VStack>
                     <VStack className="gap-3">
-                        <Text className="text-md text-dark" size="xl">{t('lottery.fullName')}</Text>
-                        <Input variant="outline" size="md" isDisabled={false} isInvalid={false} isReadOnly={false} >
-                            <InputField
-                                value={userReq.fullName ?? ''}
-                                placeholder='Enter Text here...'
-                                onChangeText={(text: string) => handleInputChange('fullName', text)}
-                            />
-                        </Input>
-                        <Text className="text-md text-dark" size="xl">{t('lottery.birthday')}</Text>
+                        <CmInput
+                            className="flex-1"
+                            label={t("lottery.fullName")}
+                            inputText={userReq.fullName ?? ''}
+                            onInputChange={function (value: string): void {
+                                userReq.fullName = value;
+                            }}
+                        />
+                        {/* <Text className="text-md text-dark" size="xl">{t('lottery.birthday')}</Text>
                         <Input variant="outline" size="md" isDisabled={false} isInvalid={false} isReadOnly={false} >
                             <InputField
                                 value={new Date(userDetailRes.birthdayValue).toLocaleDateString('vi-VN')}
@@ -127,8 +121,17 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                                 onChangeText={(text: string) => handleInputChange('birthdayValue', text)}
 
                             />
-                        </Input>
-                        <Text className="text-md text-dark" size="xl">{t('lottery.phoneNumber')}</Text>
+                        </Input> */}
+                        <CmInput
+                            className="flex-1"
+                            label={t("lottery.birthday")}
+                            type="datepicker"
+                            inputText={userReq.birthdayValue}
+                            onInputChange={function (value: string): void {
+                                userReq.birthdayValue = value;
+                            }}
+                        />
+                        {/* <Text className="text-md text-dark" size="xl">{t('lottery.phoneNumber')}</Text>
                         <Input variant="outline" size="md" isDisabled={false} isInvalid={false} isReadOnly={false} >
                             <InputField
                                 value={userDetailRes.phoneNumber ?? ''}
@@ -136,8 +139,17 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                                 onChangeText={(text: string) => handleInputChange('phoneNumber', text)}
 
                             />
-                        </Input>
-                        <Text className="text-md text-dark" size="xl">{t('lottery.email')}</Text>
+                        </Input> */}
+                        <CmInput
+                            className="flex-1"
+                            label={t("lottery.phoneNumber")}
+                            inputText={userReq.phoneNumber ?? ''}
+                            onInputChange={function (value: string): void {
+                                userReq.phoneNumber = value;
+                            }}
+                            keyboardType="numeric"
+                        />
+                        {/* <Text className="text-md text-dark" size="xl">{t('lottery.email')}</Text>
                         <Input variant="outline" size="md" isDisabled={false} isInvalid={false} isReadOnly={false} >
                             <InputField
                                 value={userDetailRes.email ?? ''}
@@ -145,19 +157,36 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                                 onChangeText={(text: string) => handleInputChange('email', text)}
 
                             />
-                        </Input>
-                        <Text className="text-md text-dark" size="xl">{t('lottery.address')}</Text>
+                        </Input> */}
+                        <CmInput
+                            className="flex-1"
+                            label={t("lottery.email")}
+                            inputText={userReq.email ?? ''}
+                            onInputChange={function (value: string): void {
+                                userReq.email = value;
+                            }}
+                        />
+
+                        {/* <Text className="text-md text-dark" size="xl">{t('lottery.address')}</Text>
                         <Input variant="outline" size="md" isDisabled={false} isInvalid={false} isReadOnly={false} >
                             <InputField
                                 value={userDetailRes.address ?? ''}
                                 placeholder='Enter Text here...'
                                 onChangeText={(text: string) => handleInputChange('address', text)}
                             />
-                        </Input>
+                        </Input> */}
+                        <CmInput
+                            className="flex-1"
+                            label={t("lottery.address")}
+                            inputText={userReq.address ?? ''}
+                            onInputChange={function (value: string): void {
+                                userReq.address = value;
+                            }}
+                        />
                     </VStack>
                 </VStack>
             </ScrollView>
-            <Button className="mx-3" size="md" variant="solid" action="primary" onPress={handleSave} disabled={loading}>
+            <Button className="m-3" size="md" variant="solid" action="primary" onPress={handleSave} disabled={loading}>
                 <ButtonText>{t('lottery.save')}</ButtonText>
             </Button>
             <CustomAlertDialog
@@ -165,6 +194,14 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                 onClose={() => setIsDialogOpen(false)}
                 title={t('lottery.savedSuccessfully')}
                 description={t('lottery.dataSuccessfully')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
+            <CustomAlertDialog
+                isOpen={isDialogOpenError}
+                onClose={() => setIsDialogOpenError(false)}
+                title={t('lottery.emailExisted')}
+                description={t('lottery.emailExisted')}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />

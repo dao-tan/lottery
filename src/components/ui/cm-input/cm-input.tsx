@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
 import { FormControl, FormControlError, FormControlErrorIcon, FormControlErrorText, FormControlLabel, FormControlLabelText } from '../form-control';
 import { Input, InputField, InputSlot } from '../input';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, KeyboardTypeOptions } from 'react-native';
 import { Select, SelectTrigger, SelectInput, SelectIcon, SelectPortal, SelectBackdrop, SelectContent, SelectDragIndicatorWrapper, SelectDragIndicator, SelectItem } from '../select';
 import CalendarPicker from '../../system/calendar/calendar';
 import { Button, ButtonText, ChevronDownIcon, HStack, Icon, View } from '../../ui'
@@ -26,6 +26,7 @@ interface CmInputProps {
     isRequired?: boolean;
     options?: { label: string; value: string }[];
     onInputChange?: (value: string) => void;
+    keyboardType?: KeyboardTypeOptions
 }
 const CmInput: React.FC<CmInputProps> = ({
     label,
@@ -43,6 +44,7 @@ const CmInput: React.FC<CmInputProps> = ({
     isRequired,
     onInputChange,
     options = [],
+    keyboardType
 }) => {
     const [value, setValue] = useState(defaultValue);
     const [isCalendarVisible, setCalendarVisible] = useState(false);
@@ -163,6 +165,7 @@ const CmInput: React.FC<CmInputProps> = ({
                         <>
                             <InputField
                                 value={value ? new Date(value).toLocaleDateString("vi-VN") : ""}
+
                                 placeholder={placeholder}
                                 onChangeText={handleChange}
                                 onBlur={handleBlur}
@@ -188,6 +191,7 @@ const CmInput: React.FC<CmInputProps> = ({
 
                     {type === "text" && (
                         <InputField
+                            keyboardType={keyboardType}
                             value={value}
                             placeholder={placeholder}
                             onBlur={handleBlur}
