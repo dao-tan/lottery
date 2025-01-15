@@ -34,12 +34,12 @@ export type RootStackParamList = {
   [Paths.BankTransferRequestCreateScreen]: { action: Actions, id?: string };
   [Paths.AgencyInfoScreen]: { id: string };//get by id
   [Paths.CreateAgencyInfoScreen]: { action: Actions, id?: string, parentId?: string };//edit create
-  [Paths.BankTransferRequestCreateScreen]: {action:Actions, id?: string };
+  [Paths.BankTransferRequestCreateScreen]: { action: Actions, id?: string };
 
   // Phiếu bàn giao vé trúng nhập kho lưu trữ
   [Paths.TicketTransferStorageOrderScreen]: undefined;
   [Paths.DetailTicketTransferStorageOrderScreen]: { id: string };
-  [Paths.CreateTicketTransferStorageOrderScreen]: {action:Actions, id?: string };
+  [Paths.CreateTicketTransferStorageOrderScreen]: { action: Actions, id?: string };
   [Paths.TicketTransferExpertiseOrderScreen]: undefined;
   [Paths.TicketTransferExpertiseOrderDetailScreen]: { id: string };
   [Paths.TicketTransferExpertiseOrderCreateScreen]: { action: Actions, id?: string };
@@ -51,6 +51,10 @@ export type RootStackParamList = {
 
   // VE E
   [Paths.ReturnTicketCountingScreenAccounting]: undefined;
+  [Paths.TicketReturnCounting2stOrderScreen]: undefined;
+  [Paths.CreateTicketReturnCounting2stOrderScreen]: { action: Actions, id?: string };
+  [Paths.DetailTicketReturnCounting2stOrderScreen]: { id: string };
+
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   [Paths.TicketNonConsumedResultReport]: undefined;
 

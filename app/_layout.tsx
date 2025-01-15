@@ -47,7 +47,6 @@ import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-ex
 import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
 import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
 import codePush from 'react-native-code-push'
-import { S } from "@expo/html-elements";
 import TicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order";
 import DetailTicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
 import { CreateTicketRewardWordOrderScreen } from "@/src/screens/ticket-reward-work-order/create-ticket-reward-work-order";
@@ -65,6 +64,8 @@ import DetailTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/d
 import TicketReturnCounting2ndOrderScreen from "@/src/screens/ticket-return-counting-order-report/ticket-return-counting-order-report";
 import PaymentProposalTicketUnusualScreen from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusual";
 import PaymentProposalTicketUnusualDetailScreen from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusualDetail";
+import TicketReturnCounting2stOrderScreen from "@/src/screens/ticket-return-counting-2st-order/ticketReturnCounting2stOrder";
+import DetailTicketReturnCounting2StOrder from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -172,6 +173,8 @@ function MainAppComponent() {
 
                                         {/* VE E */}
                                         <Stack.Screen name={Paths.ReturnTicketCountingScreenAccounting} component={ReturnTicketCountingScreenAccounting} />
+                                        <Stack.Screen name={Paths.TicketReturnCounting2stOrderScreen} component={TicketReturnCounting2stOrderScreen} />
+                                        <Stack.Screen name={Paths.DetailTicketReturnCounting2stOrderScreen} component={DetailTicketReturnCounting2StOrder} />
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />
                                         <Stack.Screen name={Paths.TicketReturnCounting1stOrder} component={TicketReturnCounting1StOrder} />
@@ -179,7 +182,7 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.CreateTicketReturnCounting1stOrder} component={CreateTicketReturnCounting1StOrder} />
 
                                         {/* Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết */}
-                                        <Stack.Screen component={TicketReturnCounting2ndOrderScreen} name={Paths.TicketReturnCounting2ndOrderScreen} />
+                                        <Stack.Screen component={TicketReturnCounting2ndOrderScreen} name={Paths.TicketReturnCounting2ndOrderReportScreen} />
 
                                         {/* Kế hoạch in vé xổ số truyền thống */}
                                         <Stack.Screen component={TicketPrintingPlanScreen} name={Paths.TicketPrintingPlanScreen} />

@@ -292,7 +292,14 @@
       "ticketNumber": "Số dự thưởng",
       "serial": "Số seri",
       "ticketCurrentStatus": "Hiện trạng tờ vé",
-      "emailExisted": "Email đã tồn tại"
+      "emailExisted": "Email đã tồn tại",
+      "ticketReturnCounting2stOrder":"Biên bản mã hóa thu hồi vé trả lại từ đại lý",
+      "ticketReturnCounting1stOrder*":"BB THVEKĐ Lần 1",
+      "searchByRecordCodeOrCodeNumber":"Tìm theo số phiếu, phiếu mã hóa",
+      "encodeTicketOrder":"Phiếu mã hóa",
+      "pile":"Cọc",
+      "tep":"Tép",
+      "odd":"Lẻ"
     },
     "com": {
       "redundant": "Thừa",
