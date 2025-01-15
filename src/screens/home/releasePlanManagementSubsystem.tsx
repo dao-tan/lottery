@@ -13,10 +13,12 @@ import {
 } from "../../components/ui";
 import {
     ClipboardCheck,
+    FileDownIcon,
     LucideIcon,
     PrinterIcon,
     TicketIcon,
     TicketPercentIcon,
+    TruckIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -45,6 +47,16 @@ const ReleasePlanManagementSubsystem = () => {
             icon: PrinterIcon,
             label: t('lottery.ticketPrintingPlan'),
             path: Paths.TicketPrintingPlanScreen
+        },
+        {
+            icon: TruckIcon,
+            label: t('lottery.ticketDistributionPlan'),
+            path: Paths.TicketDistributionPlanScreen
+        },
+        {
+            icon: FileDownIcon,
+            label: t('lottery.ticketPrintingStockIn'),
+            path: Paths.TicketPrintingStockInScreen
         },
     ];
 

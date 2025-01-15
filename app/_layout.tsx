@@ -65,6 +65,10 @@ import TicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/ticket-
 import CreateTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/create-ticket-printing-plan";
 import DetailTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/detail-ticket-printing-plan";
 import TicketReturnCounting2ndOrderScreen from "@/src/screens/ticket-return-counting-order-report/ticket-return-counting-order-report";
+import TicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/ticket-distribution-plan";
+import DetailTicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/detail-ticket-distribution-plan";
+import TicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/ticket-printing-stock-in";
+import DetailTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/detail-ticket-printing-stock-in";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -187,6 +191,14 @@ function MainAppComponent() {
                                         <Stack.Screen component={TicketPrintingPlanScreen} name={Paths.TicketPrintingPlanScreen} />
                                         <Stack.Screen component={DetailTicketPrintingPlanScreen} name={Paths.DetailTicketPrintingPlanScreen} />
                                         <Stack.Screen component={CreateTicketPrintingPlanScreen} name={Paths.CreateTicketPrintingPlanScreen} />
+
+                                        {/* Kế hoạch phân phối vé xổ số truyền thống */}
+                                        <Stack.Screen component={TicketDistributionPlanScreen} name={Paths.TicketDistributionPlanScreen} />
+                                        <Stack.Screen component={DetailTicketDistributionPlanScreen} name={Paths.DetailTicketDistributionPlanScreen} />
+
+                                        {/* Kế hoạch nhập kho vé */}
+                                        <Stack.Screen component={TicketPrintingStockInScreen} name={Paths.TicketPrintingStockInScreen} />
+                                        <Stack.Screen component={DetailTicketPrintingStockInScreen} name={Paths.DetailTicketPrintingStockInScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

@@ -153,7 +153,7 @@ const TicketPrintingPlanScreen = () => {
                     </Input>
                 </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    <ScrollView className="px-4" refreshControl={
+                    res&& <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5">
@@ -199,7 +199,7 @@ const TicketPrintingPlanScreen = () => {
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_PRINTING_PLAN_STATUS_NEW'
-                                                        ? "bg-cyan-700" : item.statusId === 'TICKET_PRINTING_PLAN_STATUS_DONE' ? "bg-green-600"
+                                                        ? "bg-primary-500" : item.statusId === 'TICKET_PRINTING_PLAN_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >
