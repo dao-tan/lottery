@@ -1,0 +1,82 @@
+﻿import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {TicketPrintingStockOutRepo} from "@/src/hooks/domain/ticket-printing-stock-out/ticketPrintingStockOutRepo";
+import {TicketPrintingPlanUpdateWorkflowRequestReq} from "@/src/hooks/domain/ticket-printing-plan/types";
+import {TicketPrintingStockOutUpdateReq} from "@/src/hooks/domain/ticket-printing-stock-out/types";
+
+const enum TicketPrintingStockOutQueryKey {
+    getAll = "getAll",
+    getById = "getById",
+}
+
+const useGetAllTicketPrintingStockOutQuery = (params?: { textSearch?: string, startDate?: string, endDate?: string, statusId?: string, isUsed?: boolean, agencyId?: string }) => {
+    return useQuery({
+        queryKey: [TicketPrintingStockOutQueryKey.getAll, params],
+        queryFn: () => TicketPrintingStockOutRepo.getAll(params),
+    });
+};
+
+const useGetByIdTicketPrintingStockOutQuery = (id: string) => {
+    return useQuery({
+        enabled: !!id,
+        queryKey: [TicketPrintingStockOutQueryKey.getById, id],
+        queryFn: () => TicketPrintingStockOutRepo.getById(id),
+    });
+};
+
+const useUpdateWorkflowRequestMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: async ({ id, request }: { id: string, request: TicketPrintingPlanUpdateWorkflowRequestReq }) => {
+            try {
+                return await TicketPrintingStockOutRepo.updateWorkflow(id, request);
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    throw error.response.data.errors[0].key;
+                }
+                throw new Error("An unexpected error occurred");
+            }
+        },
+        onSuccess: (_, { id }) => {
+            client.invalidateQueries({
+                queryKey: [TicketPrintingStockOutQueryKey.getById, id],
+            });
+            client.invalidateQueries({
+                queryKey: [TicketPrintingStockOutQueryKey.getAll],
+            });
+        },
+    });
+}
+
+const useTicketPrintingStockOutUpdateMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: async ({ id, body }: { id: string, body: TicketPrintingStockOutUpdateReq }) => {
+            try {
+                return await TicketPrintingStockOutRepo.update(id, body);
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    throw error.response.data.errors[0].key;
+                }
+                throw new Error("An unexpected error occurred");
+            }
+        },
+        onSuccess: (_, { id }) => {
+            client.invalidateQueries({
+                queryKey: [TicketPrintingStockOutQueryKey.getById, id],
+            });
+            client.invalidateQueries({
+                queryKey: [TicketPrintingStockOutQueryKey.getAll],
+            });
+        },
+    });
+}
+
+
+export const useTicketPrintingStockOut = () => {
+    return {
+        useGetAllTicketPrintingStockOutQuery,
+        useGetByIdTicketPrintingStockOutQuery,
+        useUpdateWorkflowRequestMutation,
+        useTicketPrintingStockOutUpdateMutation
+    }
+}

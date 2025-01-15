@@ -56,6 +56,8 @@
       "PersonnelSize": "Quy mô nhân sự",
       "fax": "Fax",
       "note": "Ghi chú",
+      "createdBy": "Người tạo",
+      "createdDate": "Ngày tạo",
       "customerCreate": "Tạo khách hàng",
       "autoGenerateCode": "Mã tự sinh",
       "ticketRewardOrder": "Bảng kê vé trúng",
@@ -103,6 +105,7 @@
       "doYouWantToSaveChange": "Bạn có muốn lưu thay đổi không?",
       "ticketReturnOrder": "Bảng kê vé ế",
       "ticketPeriod": "Kỳ vé",
+      "deliveredBy": "Người giao",
       "rewardDate": "Ngày mở thưởng",
       "rewardDateShort": "Ngày mở",
       "qtyByAgency": "Số lượng",
@@ -186,6 +189,7 @@
       "ticketTransferStorageOrder": "Phiếu bàn giao vé trúng nhập kho lưu trữ",
       "ticketTransferStorageOrderDetail": "Chi tiết phiếu BGVT nhập kho lưu trữ",
       "ticketTransferStorageOrderCreate": "Tạo phiếu BGVT nhập kho lưu trữ",
+      "warehouse": "Kho",
       "handoverDate": "Ngày bàn giao",
       "appraisalDate": "Ngày thẩm định",
       "appraisalStartDate": "Ngày bắt đầu thẩm định",
@@ -255,10 +259,13 @@
       "supervisorCouncil": "Hội đồng giám sát",
       "companyRepresentative": "Đại diện công ty",
       "searchPlanCodeContractNumber": "Tìm theo mã kế hoạch, số hợp đồng, diễn giải",
+      "remark": "Diễn giải",
       "printingPlan": "Kế hoạch in vé",
+      "distributionPlan": "Kế hoạch phân phối",
       "ticketPrintingPlanDetail": "Chi tiết kế hoạch in vé xổ số truyền thống",
       "planCode": "Mã kế hoạch",
       "planDate": "Ngày kế hoạch",
+      "deliveryDate": "Ngày giao nhận",
       "monthPrinting": "Tháng in",
       "contractNumber": "Số hợp đồng",
       "contractAddendumNumber": "Số phụ lục hợp đồng",
@@ -281,7 +288,15 @@
       "chooseTicketPeriod": "Chọn kỳ vé",
       "ticketCounter": "Người kiểm đếm",
       "ticketActualCountedAmount": "SL kiểm đếm thực tế",
-      "loading": "Đang tải"
+      "loading": "Đang tải",
+      "ticketPrintingStockOut": "Phiếu giao nhận",
+      "numberOfTicketsDistributed": "Tổng hợp số lượng vé phân phối",
+      "ticketBranch": "Số cây vé nhận",
+      "qtyTicketEachBranch": "Số lượng vé/cây",
+      "qtyTicketReceive": "Số lượng vé nhận",
+      "detailBranchTicket": "Chi tiết đầu số cây vé theo định danh",
+      "numberTreeTicket": "STT cây vé",
+      "prefixNumber": "Đầu số thứ {{number}}"
     },
     "com": {
       "redundant": "Thừa",
@@ -310,10 +325,13 @@
       "parValue": "Mệnh giá (đồng)",
       "role": "Quyền",
       "completed": "Hoàn thành",
-      "processing": "Đang thực hiện"
+      "processing": "Đang thực hiện",
+      "department": "Phòng ban",
+      "filterKit": "Bộ lọc"
     },
     "placeholder": {
-      "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm."
+      "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
+      "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải."
     }
   }
 }

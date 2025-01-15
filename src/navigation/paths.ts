@@ -54,6 +54,10 @@ export const enum Paths {
   TicketPrintingPlanScreen = 'TicketPrintingPlanScreen',
   DetailTicketPrintingPlanScreen = 'DetailTicketPrintingPlanScreen',
   CreateTicketPrintingPlanScreen = 'CreateTicketPrintingPlanScreen',
+  // Phiếu giao nhận
+  TicketPrintingStockOut = "TicketPrintingStockOut",
+  DetailTicketPrintingStockOut = "DetailTicketPrintingStockOut",
+
   //Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết
   TicketReturnCounting2ndOrderScreen = "TicketReturnCounting2ndOrderScreen",
 }
