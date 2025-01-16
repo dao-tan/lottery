@@ -480,7 +480,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             <Footer className="pt-2  bg-white border-t border-border-300">
                 {
                     !isUserLoading || !isTicketPeriodLoading ? <Button
-                        className="m-3 bg-blue-600"
+                        className="m-3 bg-primary"
                         size="md"
                         variant="solid"
                         onPress={onSubmit}

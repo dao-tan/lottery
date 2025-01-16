@@ -175,7 +175,7 @@ const ReturnTicketCountingScreenAccounting = () => {
                                             </HStack>
                                             <HStack className="justify-between" space="md">
                                                 <Center className={`border border-border-300 rounded-lg py-2 px-5 ${item.statusId === 'CODE_NUMBER_STATUS_NEW'
-                                                    ? "bg-primary-500" : item.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? "bg-green-600" : item.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? "bg-red-600"
+                                                    ? "bg-gray-700" : item.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? "bg-green-600" : item.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? "bg-red-600"
                                                         : ""
                                                     }`}>
                                                     <Text

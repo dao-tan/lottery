@@ -265,7 +265,7 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                 :
                                 res?.ticketPrintingPlanId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res.ticketPrintingPlanId)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }
@@ -591,7 +591,7 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                     <HStack className="justify-between" space="md" reversed={false} >
                                                         <Box
                                                             className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW'
-                                                                ? "bg-primary-500" : item.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_DONE' ? "bg-green-600"
+                                                                ? "bg-gray-700" : item.statusId === 'TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_DONE' ? "bg-green-600"
                                                                     : ""
                                                                 }`}
                                                         >

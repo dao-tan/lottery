@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#16A34A', // Green
     },
     approveButton: {
-        backgroundColor: '#2563EB', // Blue
+        backgroundColor: '#0093D8', // Blue
     },
     rejectButton: {
         backgroundColor: '#DC2626', // Red

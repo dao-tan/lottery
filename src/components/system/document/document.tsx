@@ -267,7 +267,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                         </Pressable>
                     </HStack>
                     <Button
-                        className="m-3 w-full bg-blue-600"
+                        className="m-3 w-full"
                         size="md"
                         variant="solid"
                         onPress={onSubmit}
@@ -319,7 +319,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                             />
                         </Textarea>
                         <Button
-                            className="mx-3 bg-blue-600"
+                            className="mx-3 "
                             size="md"
                             variant="solid"
                         >

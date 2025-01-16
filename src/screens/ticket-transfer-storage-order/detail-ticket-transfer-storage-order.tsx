@@ -218,7 +218,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                 :
                                 res?.ticketTransferStorageOrderId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res?.ticketTransferStorageOrderId!)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }

@@ -188,7 +188,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                             //     :
                             //     res?.ticketPrintingStockOutId != null ? (
                             //         <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockOutId)}>
-                            //             <Icon as={Edit} className="text-blue-500" size='xl' />
+                            //             <Icon as={Edit} className="text-primary" size='xl' />
                             //         </Pressable>
                             //     ) : null
                         }

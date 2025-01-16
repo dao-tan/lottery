@@ -104,18 +104,20 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                         }}
                         selectedValue={options?.find((option) => option.value === value)?.label ?? value}
                     >
-                        <SelectTrigger className="w-full justify-between" variant="outline" size="lg">
+                        <SelectTrigger className="w-full justify-between" variant="outline" size="md">
                             <SelectInput placeholder={t(placeholder)} />
                             <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                         </SelectTrigger>
                         <SelectPortal preventScroll={true}>
                             <SelectBackdrop />
                             <SelectContent className="max-h-[80%] min-h-[80%] overflow-y-auto text-black text-xl">
-                                <Input className='my-3 mx-3' variant="outline" size="xl">
-                                    <InputField onChangeText={(text) => {
-                                        setSearchTerm(text);
-                                        setCurrentPage(1); // Reset về trang đầu
-                                    }}
+                                <Input className='my-3 mx-3' variant="outline" size="md">
+                                    <InputField
+                                        size='md'
+                                        onChangeText={(text) => {
+                                            setSearchTerm(text);
+                                            setCurrentPage(1); // Reset về trang đầu
+                                        }}
                                     />
                                 </Input>
                                 {paginatedOptions.length > 0 ? (
@@ -153,8 +155,8 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
 
             case "datepicker":
                 return (
-                    <Pressable onPress={handleInPutPress}>
-                        <Input isReadOnly={isReadOnly} size='xl'>
+                    <Pressable>
+                        <Input isReadOnly={isReadOnly} size='md'>
                             <InputField
                                 className={`text-typography-900 text-xl
 
@@ -174,12 +176,13 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                 <Icon className="mr-3" as={CalendarIcon} size="md" />
                             </InputSlot>
                         </Input>
-                    </Pressable>)
+                    </Pressable >)
 
             case "text":
                 return (
-                    <Input isReadOnly={isReadOnly} size='xl'>
+                    <Input isReadOnly={isReadOnly} size='md'>
                         <InputField
+                            size='md'
                             className={`text-typography-900 text-xl ${isReadOnly ? 'opacity-70' : ''}`}
                             value={value}
                             keyboardType={keyboardType}

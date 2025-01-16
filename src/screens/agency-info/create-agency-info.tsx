@@ -680,7 +680,7 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
             <Footer>
                 {
                     !isDetailLoading ? <Button
-                        className="m-3 bg-blue-600"
+                        className="m-3 bg-primary"
                         size="md"
                         variant="solid"
                         onPress={onSubmit}

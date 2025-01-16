@@ -214,8 +214,8 @@ function LoginWithOTP() {
         }
         {
           !isInputDomain && (
-            <Button className="w-full" onPress={onSubmit} isDisabled={loading} >
-              <ButtonText className="font-medium">{t('lottery.login')}</ButtonText>
+            <Button className="w-full bg-primary " onPress={onSubmit} isDisabled={loading} >
+              <ButtonText className="font-medium ">{t('lottery.login')}</ButtonText>
             </Button>
           )
 
@@ -236,7 +236,7 @@ function LoginWithOTP() {
         {
           (!isInputDomain) && (
             <HStack className='justify-end'>
-              <Text onPress={() => setIsInputDomain(true)} className="font-medium">{t('lottery.changeDomain')}
+              <Text onPress={() => setIsInputDomain(true)} className="font-medium text-primary">{t('lottery.changeDomain')}
               </Text>
             </HStack>
           )
@@ -244,7 +244,7 @@ function LoginWithOTP() {
         {
           isInputDomain && (
             <HStack className='justify-end'>
-              <Text onPress={() => setIsInputDomain(false)} className="font-medium">{t('lottery.login')}
+              <Text onPress={() => setIsInputDomain(false)} className="text-primary">{t('lottery.login')}
               </Text>
             </HStack>
           )

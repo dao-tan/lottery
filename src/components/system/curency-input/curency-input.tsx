@@ -36,7 +36,7 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({ className, value, onChang
                 onChangeText={handleChange}
                 placeholder={placeholder}
                 keyboardType="numeric"
-                style={{ fontSize: 18, padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 5, alignContent: 'center', alignItems: 'center' }}
+                style={{ fontSize: 18, padding: 8, borderWidth: 1, borderColor: '#ccc', borderRadius: 4, alignContent: 'center', alignItems: 'center' }}
             />
         </>
 

@@ -132,7 +132,7 @@ const TicketDistributionPlanScreen = () => {
                     <MobileHeader title={t('lottery.ticketDistributionPlan')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
-                            <Icon as={FilterIcon} className="text-blue-500" size='sm' />
+                            <Icon as={FilterIcon} className="text-primary" size='sm' />
                         </Pressable>
                     } />
                 </Box>
@@ -151,7 +151,7 @@ const TicketDistributionPlanScreen = () => {
                     </Input>
                 </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    res&& <ScrollView className="px-4" refreshControl={
+                    res && <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5">
@@ -190,7 +190,7 @@ const TicketDistributionPlanScreen = () => {
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_DISTRIBUTION_PLAN_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_DISTRIBUTION_PLAN_STATUS_DONE' ? "bg-green-600"
+                                                        ? "bg-gray-700" : item.statusId === 'TICKET_DISTRIBUTION_PLAN_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >
@@ -243,7 +243,7 @@ const TicketDistributionPlanScreen = () => {
 
                                 }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
                             </HStack>
-                            <Text className="text-blue-500 text-md" onPress={() => {
+                            <Text className="text-primary text-md" onPress={() => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
                                     statusId: null,
@@ -292,20 +292,20 @@ const TicketDistributionPlanScreen = () => {
                         </VStack>
                         <VStack className="gap-5">
                             <Divider />
-                                <HStack className="w-full justify-between gap-2">
-                                    <CmInput className="flex-1" type="select" inputText={localParams.ticketPeriodId ?? ''} options={ticketPeriodRes.map(val => ({
-                                        label: t(val.ticketPeriodId),
-                                        value: t(val.ticketPeriodId)
-                                        }))} label={t("lottery.ticketPeriod")} onInputChange={function (value: string): void {
-                                            localParams.ticketPeriodId = value;
-                                        }} />
-                                </HStack>
+                            <HStack className="w-full justify-between gap-2">
+                                <CmInput className="flex-1" type="select" inputText={localParams.ticketPeriodId ?? ''} options={ticketPeriodRes.map(val => ({
+                                    label: t(val.ticketPeriodId),
+                                    value: t(val.ticketPeriodId)
+                                }))} label={t("lottery.ticketPeriod")} onInputChange={function (value: string): void {
+                                    localParams.ticketPeriodId = value;
+                                }} />
+                            </HStack>
                             <Divider />
                         </VStack>
                     </VStack>
 
                     <Button
-                        className="w-full mx-10 mt-10  bg-blue-600"
+                        className="w-full mx-10 mt-10  "
                         size="md"
                         variant="solid"
                         onPress={handleFilter}
@@ -349,7 +349,7 @@ const TicketDistributionPlanScreen = () => {
                         }));
 
                     }}>
-                        <ActionsheetItemText className="text-base text-indigo-600">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
+                        <ActionsheetItemText className="text-base text-primary">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();

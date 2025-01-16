@@ -237,7 +237,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                                 <Icon
                                     as={e.icon}
                                     size="xl"
-                                    className="text-typography-400 items-center text-blue-600"
+                                    className="text-typography-400 items-center text-primary"
                                 />
                             </Box>
                             <Text

@@ -43,7 +43,7 @@ import {
 import * as SunmiPrinterLibrary from "@/src";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
-import { Edit, PrinterIcon } from "lucide-react-native";
+import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
@@ -62,6 +62,7 @@ import { useUser } from "@/src/hooks";
 import { CondPairNullary } from 'lodash';
 import { useTicketReturnCounting2ndOrder } from '@/src/hooks/domain/ticket-return-counting-2nd-order/use-ticket-return-counting-2nd-order';
 import { API_URL } from '@/src/services/instance';
+import SystemApprovalListPopup from '@/src/components/system/system-approval-list/popup-approval-list';
 
 const DetailTicketReturnCounting2StOrder = ({ route }: {
     route: RouteProp<RootStackParamList, Paths.DetailTicketReturnCounting2stOrderScreen>
@@ -71,6 +72,7 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
         useGetByIdQuery,
         useUpdateWorkFlow,
         useUpdateStatus,
+        useDelete
     } = useTicketReturnCounting2stOrder();
 
     const {
@@ -83,9 +85,11 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const { mutateAsync } = useUpdateStatus();
     const [isRecall, setIsRecall] = React.useState(false);
+    const [isDelete, setIsDelete] = React.useState(false);
+    const { mutateAsync: updateStatus } = useUpdateStatus();
     const { mutateAsync: updateProcessAsync } = useUpdateWorkFlow();
+    const { mutateAsync: deleteById } = useDelete();
     // const { mutateAsync: confirmAsync } = useConfirmTicketReturnCounting2stOrderMutation();
     const [tabIndex, setTabIndex] = React.useState(0);
     const navigateToEdit = (id: string) => {
@@ -123,7 +127,8 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
         if (!req.ticketReturnCounting2stOrderId) {
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
         }
-        await mutateAsync({ ticketReturnCounting2stOrderDetailId: req.ticketReturnCounting2stOrderId!, body: req });
+
+        await deleteById({ ticketReturnCounting2stOrderDetailId: req.ticketReturnCounting2stOrderId! });
         navigation.goBack();
     }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -192,14 +197,14 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
             alert('Mã bảng kê chưa có');
         }
         try {
-            console.log(req);
 
-            await mutateAsync({ ticketReturnCounting2stOrderDetailId: req.ticketReturnCounting2stOrderId!, body: req });
+            await updateStatus({ ticketReturnCounting2stOrderDetailId: req.ticketReturnCounting2stOrderId!, body: req });
             setIsDialogOpen(false);
             if (isRecall) setIsRecall(false)
         } catch (e) {
             alert('Vui lòng thử lại sau');
-            console.log(e);
+            refetch();
+
         }
     }
 
@@ -218,7 +223,7 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                                 : null
                             // res?.ticketReturnCounting2stOrderId != null ? (
                             //     <Pressable onPress={() => navigateToEdit(res.ticketReturnCounting2stOrderId)}>
-                            //         <Icon as={Edit} className="text-blue-500" size='xl'/>
+                            //         <Icon as={Edit} className="text-primary" size='xl'/>
                             //     </Pressable>
                             // ) : null
                         }
@@ -459,26 +464,27 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                                                 >
                                                     <HStack className="flex-1 gap-3 flex-wrap">
                                                         {res.members.map(r => (
-                                                            <>
-                                                                <HStack
-                                                                    className="bg-slate-100 rounded-md p-2 gap-2 items-center "
-                                                                    nativeEvent// Add "..." at the end if truncated
-                                                                >
-                                                                    <Avatar size="xs" >
-                                                                        <AvatarFallbackText>{r.receivedByName}</AvatarFallbackText>
-                                                                        <AvatarImage
-                                                                            source={{
-                                                                                uri: API_URL! + r?.receiveByAvatar,
-                                                                            }}
-                                                                        />
-                                                                    </Avatar>
-                                                                    <Text
-                                                                        umberOfLines={1} // Limit to 2 lines
-                                                                        ellipsizeMode="tail" >
-                                                                        {r.receivedByName}
-                                                                    </Text>
-                                                                </HStack>
-                                                            </>
+
+                                                            (<HStack
+                                                                key={r.receivedById}
+                                                                className="bg-slate-100 rounded-md p-2 gap-2 items-center "
+                                                                nativeEvent// Add "..." at the end if truncated
+                                                            >
+                                                                <Avatar size="xs" >
+                                                                    <AvatarFallbackText>{r.receivedByName}</AvatarFallbackText>
+                                                                    <AvatarImage
+                                                                        source={{
+                                                                            uri: API_URL! + r?.receiveByAvatar,
+                                                                        }}
+                                                                    />
+                                                                </Avatar>
+                                                                <Text
+                                                                    numberOfLines={1} // Limit to 2 lines
+                                                                    ellipsizeMode="tail" >
+                                                                    {r.receivedByName}
+                                                                </Text>
+                                                            </HStack>)
+
                                                         ))}
                                                     </HStack>
                                                 </Text>
@@ -500,30 +506,55 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                                         </VStack>
                                     </ScrollView>
                                     {
-                                        // res?.statusId === "TICKET_RETURN_COUNTING_2ST_STATUS_DONE"
-                                        //     ? null
-                                        //     : <View className="pt-4  bg-white border-t border-border-300">
-                                        //         {
-                                        //             <HStack className="justify-evenly items-center">
-                                        //                 {/* Nút Delete */}
-                                        //                 {
-                                        //                     (
-                                        //                         <VStack className="gap-2 items-center">
-                                        //                             <Pressable onPress={() => handleDelete()}>
-                                        //                                 <Icon as={TrashIcon} className="text-red-600"
-                                        //                                     size='md' />
-                                        //                             </Pressable>
-                                        //                             <Text className="text-sm text-red-600">
-                                        //                                 {t('lottery.delete')}
-                                        //                             </Text>
-                                        //                         </VStack>
-                                        //                     )
-                                        //                 }
-                                        //             </HStack>
+                                        res?.statusId === "TICKET_RETURN_COUNTING_2ST_STATUS_DONE"
+                                            ? null
+                                            : <View className="pt-4  bg-white border-t border-border-300">
 
+                                                <HStack className="justify-evenly items-center flex">
+                                                    {/* Nút Delete */}
+                                                    {
+                                                        (
+                                                            <Pressable onPress={() => setIsDelete(true)} className='flex-1'>
+                                                                <VStack className="gap-2 items-center" >
 
-                                        //         }
-                                        //     </View>
+                                                                    <Pressable >
+                                                                        <Icon as={TrashIcon} className="text-red-600"
+                                                                            size='md' />
+                                                                    </Pressable>
+                                                                    <Text onPress={() => setIsDelete(true)} className="text-sm text-red-600">
+                                                                        {t('lottery.delete')}
+                                                                    </Text>
+
+                                                                </VStack>
+                                                            </Pressable>
+                                                        )
+                                                    }
+                                                    {
+                                                        !res?.requestId
+                                                            ? (
+                                                                <Pressable onPress={() => setIsDialogOpen(true)} className='flex-1'>
+                                                                    <VStack className="gap-2 items-center">
+                                                                        <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                        <Text onPress={() => setIsDialogOpen(true)}>
+                                                                            {t('lottery.sendForApproval')}
+                                                                        </Text>
+                                                                    </VStack>
+                                                                </Pressable>
+                                                            )
+                                                            : (
+                                                                <Pressable onPress={() => setIsRecall(true)} className='flex-1'>
+                                                                    <VStack className="gap-2 items-center">
+                                                                        <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                        <Text onPress={() => setIsRecall(true)}>
+                                                                            {t('lottery.recallRequest')}
+                                                                        </Text>
+                                                                    </VStack>
+                                                                </Pressable>
+                                                            )
+                                                    }
+                                                </HStack>
+
+                                            </View>
                                     }
                                 </VStack>
                             )}
@@ -608,6 +639,19 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                     )
                 }
             </VStack >
+            <SystemApprovalListPopup
+                isOpen={isDialogOpen}
+                onClose={() => setIsDialogOpen(false)}
+                title={t('lottery.resend')}
+                description={t('lottery.pleaseTryAgainLater')}
+                cancelText={t('lottery.close')}
+                onRequestIdReceived={async (requestId: string) => {
+                    console.log("Received Request ID:", requestId);
+                    if (requestId) {
+                        await handleUpdateWorkflow(requestId);
+                    }
+                }}
+                processTypeId={'PAGE_COLUMN_CONFIG_TICKET_RETURN_COUNTING_2ST'} />
             <AlertDialog isOpen={isRecall} onClose={() => setIsRecall(false)}>
                 <AlertDialogBackdrop />
                 <AlertDialogContent className="p-4">
@@ -625,6 +669,28 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                             <ButtonText>{t('lottery.cancel')}</ButtonText>
                         </Button>
                         <Button action="negative" onPress={() => handleUpdateWorkflow()}>
+                            <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+            <AlertDialog isOpen={isDelete} onClose={() => setIsDelete(false)}>
+                <AlertDialogBackdrop />
+                <AlertDialogContent className="p-4">
+                    <AlertDialogHeader>
+                        <Heading>{t('lottery.deleteRecord')}</Heading>
+                        <AlertDialogCloseButton>
+                            <Icon as={CloseIcon} />
+                        </AlertDialogCloseButton>
+                    </AlertDialogHeader>
+                    <AlertDialogBody className="" contentContainerClassName="">
+                        <Text className="mb-6">{t('lottery.doYouWantToSaveChange')}</Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                        <Button variant="outline" action="secondary" onPress={() => setIsDelete(false)}>
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button action="negative" onPress={() => handleDelete()}>
                             <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
                         </Button>
                     </AlertDialogFooter>

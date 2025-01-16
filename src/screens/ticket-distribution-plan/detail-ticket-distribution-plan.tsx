@@ -59,7 +59,6 @@ import { z } from "zod";
 import * as SunmiPrinterLibrary from './../../../src/index'
 import { useTicketDistributionPlan } from "@/src/hooks/domain/ticket-distribution-plan/use-ticket-distribution-plan";
 import { RouteProp } from "@react-navigation/native";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { TicketDistributionPlanDetailRes, TicketDistributionPlanUpdateReq, TicketDistributionPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-distribution-plan/types";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import CmProcess from "@/src/components/system/system-approval-list/cm-process";
@@ -656,7 +655,7 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                                 })}
                             </VStack>
                             <Button
-                                className="w-full mx-3 mt-4 bg-blue-600"
+                                className="w-full mx-3 mt-4 bg-primary"
                                 size="md"
                                 variant="solid"
                                 onPress={() => setShowActionSheet(false)}

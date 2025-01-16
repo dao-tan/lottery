@@ -342,7 +342,9 @@
       "tep": "Tép",
       "odd": "Lẻ",
       "personalInformation": "Thông tin cá nhân",
-      "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng"
+      "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng",
+      "deleteRecord": "Xóa dữ liệu",
+      "dataCannotRevert": "Dữ liệu không thể hoàn tác"
     },
     "com": {
       "redundant": "Thừa",

@@ -588,7 +588,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                 </VStack>
                 {
                     !isUserLoading || !isTicketPeriodLoading ? <Button
-                        className="m-3 bg-blue-600"
+                        className="m-3 "
                         size="md"
                         variant="solid"
                         onPress={onSubmit}

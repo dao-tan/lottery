@@ -486,7 +486,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
             </VStack>
             <Footer className="pt-2 bg-white border-t border-border-300">
                 <Button
-                    className="m-3 bg-blue-600"
+                    className="m-3 bg-primary"
                     size="md"
                     variant="solid"
                     onPress={onSubmit}

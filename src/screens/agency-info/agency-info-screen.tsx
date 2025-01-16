@@ -126,7 +126,7 @@ const AgencyInfoScreen = () => {
                         title={userCurrentAgency?.name ?? t('lottery.agencyInfo')}
                         rightComponent={
                             <Pressable onPress={() => userCurrentAgency?.businessAgencyId && navigateToEdit(userCurrentAgency.businessAgencyId, userCurrentAgency.parentId ?? '')}>
-                                <Icon as={Edit} className="text-blue-500" size='xl' />
+                                <Icon as={Edit} className="text-primary" size='xl' />
                             </Pressable>
                         }
                     />
@@ -431,7 +431,7 @@ const Member = ({ members, handleClosePopup }: { members: AgencyMemberRes[], han
                     </HStack >
                     <HStack className="flex flex-1  justify-end gap-3 items-center">
                         <Pressable onPress={() => { setIsShowActionSheet(true), setIsMemberEditing(member.businessAgencyMemberId) }}>
-                            <Icon as={Edit} className="text-blue-500" size='xl' />
+                            <Icon as={Edit} className="text-primary" size='xl' />
                         </Pressable>
 
                         <Pressable onPress={() => { }}>

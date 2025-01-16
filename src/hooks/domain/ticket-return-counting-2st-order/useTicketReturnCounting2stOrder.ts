@@ -96,7 +96,8 @@ const useUpdateStatus = () => {
             TicketReturnCounting2stOrderRepo.updateStatus(body, ticketReturnCounting2stOrderDetailId),
         onSuccess: (_) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getTicketReturnCounting2stById],
+                exact: false
             });
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails],
@@ -111,7 +112,24 @@ const useUpdateWorkFlow = () => {
             TicketReturnCounting2stOrderRepo.updateWorkflowRequest(ticketReturnCounting2stOrderDetailId, body),
         onSuccess: (_) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getTicketReturnCounting2stById],
+                exact: false
+            });
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails],
+            });
+        },
+    });
+};
+const useDelete = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ ticketReturnCounting2stOrderDetailId }: { ticketReturnCounting2stOrderDetailId: string }) =>
+            TicketReturnCounting2stOrderRepo.updateIsUseFalse(ticketReturnCounting2stOrderDetailId),
+        onSuccess: (_) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllTicketReturnCounting2stOrder],
+                exact: false
             });
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails],
@@ -150,7 +168,8 @@ export const useTicketReturnCounting2stOrder = () => ({
     useUpdateWorkFlow,
     useUpdateStatus,
     useGetReportDetailQuery,
-    useGetNonConsumedResultReport
+    useGetNonConsumedResultReport,
+    useDelete
     // useGetReportDetails,
     // useGetByAgencyReport,
     // usePerform,

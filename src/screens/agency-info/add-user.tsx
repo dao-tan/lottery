@@ -299,7 +299,7 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                                 </Button>
                             }
                             <Button
-                                className="flex-1 bg-blue-600"
+                                className="flex-1 "
                                 size="md"
                                 variant="solid"
                                 onPress={onSubmit}

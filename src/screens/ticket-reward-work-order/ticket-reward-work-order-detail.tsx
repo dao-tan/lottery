@@ -263,12 +263,12 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                     <MobileHeader
                         title={t('lottery.ticketRewardedWorkOrder')}
                         rightComponent={
-                            res?.statusId === "TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARDED_WORK_ORDER_STATUS_DONE"
+                            res?.statusId === "TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARDED_WORK_ORDER_STATUS_DONE" || res?.statusId === "TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING"
                                 ? null
                                 :
                                 res?.ticketRewardedWorkOrderId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res?.ticketRewardedWorkOrderId!)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }
@@ -364,7 +364,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                 <Text
                                                     className="font-medium text-slate-500"
                                                 >
-                                                    {t('lottery.zone')}
+                                                    {t('lottery.region')}
                                                 </Text>
                                                 <Text
                                                     numberOfLines={1}
@@ -799,7 +799,7 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
             disabledKeys={statusId == 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED' ? ['TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED', 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING'] : [statusId]}
             trigger={({ ...triggerProps }) => (
                 <Button className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_NEW'
-                    ? 'bg-slate-500'
+                    ? 'bg-gray-700'
                     : statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED'
                         ? 'bg-cyan-700'
                         : statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING'

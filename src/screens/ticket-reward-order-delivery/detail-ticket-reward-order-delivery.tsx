@@ -225,7 +225,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                 :
                                 res?.ticketRewardedOrderDeliveryId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res.ticketRewardedOrderDeliveryId)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }

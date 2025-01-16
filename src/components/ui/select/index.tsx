@@ -54,9 +54,9 @@ const selectTriggerStyle = tva({
   base: 'border border-background-300 rounded flex-row items-center overflow-hidden data-[hover=true]:border-outline-400 data-[focus=true]:border-primary-700 data-[disabled=true]:opacity-40 data-[disabled=true]:data-[hover=true]:border-background-300',
   variants: {
     size: {
-      xl: 'h-12',
-      lg: 'h-11',
-      md: 'h-10',
+      xl: 'h-13',
+      lg: 'h-12',
+      md: 'h-12',
       sm: 'h-9',
     },
     variant: {
@@ -71,12 +71,12 @@ const selectTriggerStyle = tva({
 });
 
 const selectInputStyle = tva({
-  base: 'py-auto px-3 placeholder:text-typography-900 web:w-full h-full text-typography-900 pointer-events-none web:outline-none ios:leading-[0px]',
+  base: `py-auto px-3 placeholder:text-typography-900 web:w-full h-full text-typography-900 pointer-events-none web:outline-none ios:leading-[0px] ${Platform.OS === 'ios' ? 'mb-2.5 ' : ''}`,
   parentVariants: {
     size: {
       xl: 'text-xl',
       lg: 'text-lg',
-      md: 'text-base',
+      md: 'text-lg',
       sm: 'text-sm',
     },
     variant: {

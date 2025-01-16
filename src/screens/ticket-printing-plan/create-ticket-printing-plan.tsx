@@ -983,7 +983,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                 </HStack>
                             </VStack>
                             <Button
-                                className="w-full mx-3 mt-4 bg-blue-600"
+                                className="w-full mx-3 mt-4 "
                                 size="md"
                                 variant="solid"
                                 onPress={() => setShowActionSheetQuantity(false)}
