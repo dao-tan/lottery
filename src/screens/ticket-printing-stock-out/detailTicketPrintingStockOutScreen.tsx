@@ -1,9 +1,9 @@
-﻿import React, {useState} from 'react';
-import {createMaterialTopTabNavigator} from "@react-navigation/material-top-tabs";
-import {RouteProp, useNavigation} from "@react-navigation/native";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {RootStackParamList} from "@/src/navigation/types";
-import {Paths} from "@/src/navigation/paths";
+﻿import React, { useState } from 'react';
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "@/src/navigation/types";
+import { Paths } from "@/src/navigation/paths";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -33,26 +33,26 @@ import {
     View,
     VStack
 } from "@common-ui";
-import {TicketPrintingPlanUpdateWorkflowRequestReq} from "@/src/hooks/domain/ticket-printing-plan/types";
+import { TicketPrintingPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-printing-plan/types";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {SendIcon, TrashIcon} from "lucide-react-native";
+import { t } from "i18next";
+import { SendIcon, TrashIcon } from "lucide-react-native";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import {ActivityIndicator, RefreshControl} from "react-native";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmProcess from "@/src/components/system/system-approval-list/cm-process";
-import {CmDocument} from "@/src/components/system/document/document";
-import {CmActivity} from "@/src/components/system/activity/activity";
-import {Footer} from "@expo/html-elements";
+import { CmDocument } from "@/src/components/system/document/document";
+import { CmActivity } from "@/src/components/system/activity/activity";
+import { Footer } from "@expo/html-elements";
 import SystemApprovalListPopup from "@/src/components/system/system-approval-list/popup-approval-list";
-import {useTicketPrintingStockOut} from "@/src/hooks/domain/ticket-printing-stock-out/useTicketPrintingStockOut";
+import { useTicketPrintingStockOut } from "@/src/hooks/domain/ticket-printing-stock-out/useTicketPrintingStockOut";
 import {
     TicketPrintingStockOutDetailRes,
     TicketPrintingStockOutRes,
     TicketPrintingStockOutUpdateReq
 } from "@/src/hooks/domain/ticket-printing-stock-out/types";
 import moment from "moment";
-import {uniq} from "lodash";
+import { uniq } from "lodash";
 
 const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingStockOut> }) => {
     // @ ------------------ States ------------------ @ //
@@ -84,13 +84,11 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
 
 
     const calculateTicketEachBranch = (res: TicketPrintingStockOutRes) => {
-        if (!res)
-        {
+        if (!res) {
             return 0;
         }
 
-        if (!res.totalTicket || !res.totalTicketTree)
-        {
+        if (!res.totalTicket || !res.totalTicketTree) {
             return 0;
         }
 
@@ -98,8 +96,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
     }
 
     const visibleRowNumbers = (details: TicketPrintingStockOutDetailRes[]) => {
-        if (!details || !details.length)
-        {
+        if (!details || !details.length) {
             return [];
         }
 
@@ -191,7 +188,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                             //     :
                             //     res?.ticketPrintingStockOutId != null ? (
                             //         <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockOutId)}>
-                            //             <Icon as={Edit} className="text-blue-500" size='xl' />
+                            //             <Icon as={Edit} className="text-primary" size='xl' />
                             //         </Pressable>
                             //     ) : null
                         }
@@ -369,7 +366,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${res.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW'
                                                         ? "bg-primary-500" : res.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
                                                             : ""
-                                                    }`}
+                                                        }`}
                                                 >
                                                     <Text className='text-typography-0'>
                                                         {
@@ -420,7 +417,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 numberOfLines={2} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {t('lottery.qtyTicketEachBranch')}: { calculateTicketEachBranch(res) }
+                                                {t('lottery.qtyTicketEachBranch')}: {calculateTicketEachBranch(res)}
                                             </Text>
 
                                             <Text
@@ -451,7 +448,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.numberTreeTicket')}: { rowNumber }
+                                                    {t('lottery.numberTreeTicket')}: {rowNumber}
                                                 </Text>
 
                                                 <Text
@@ -459,7 +456,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '01'})}: { joinPrefixNumber(rowNumber ,1, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '01' })}: {joinPrefixNumber(rowNumber, 1, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -467,7 +464,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '02'})}: { joinPrefixNumber(rowNumber,2, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '02' })}: {joinPrefixNumber(rowNumber, 2, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -475,7 +472,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '03'})}: { joinPrefixNumber(rowNumber,3, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '03' })}: {joinPrefixNumber(rowNumber, 3, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -483,7 +480,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '04'})}: { joinPrefixNumber(rowNumber,4, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '04' })}: {joinPrefixNumber(rowNumber, 4, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -491,7 +488,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '05'})}: { joinPrefixNumber(rowNumber,5, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '05' })}: {joinPrefixNumber(rowNumber, 5, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -499,7 +496,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '06'})}: { joinPrefixNumber(rowNumber,6, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '06' })}: {joinPrefixNumber(rowNumber, 6, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -507,7 +504,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '07'})}: { joinPrefixNumber(rowNumber,7, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '07' })}: {joinPrefixNumber(rowNumber, 7, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -515,7 +512,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '08'})}: { joinPrefixNumber(rowNumber,8, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '08' })}: {joinPrefixNumber(rowNumber, 8, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -523,7 +520,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '09'})}: { joinPrefixNumber(rowNumber,9, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '09' })}: {joinPrefixNumber(rowNumber, 9, res.details)}
                                                 </Text>
 
                                                 <Text
@@ -531,7 +528,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.prefixNumber', {number: '10'})}: { joinPrefixNumber(rowNumber,10, res.details) }
+                                                    {t('lottery.prefixNumber', { number: '10' })}: {joinPrefixNumber(rowNumber, 10, res.details)}
                                                 </Text>
 
                                             </VStack>

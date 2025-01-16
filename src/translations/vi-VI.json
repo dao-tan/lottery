@@ -340,7 +340,9 @@
       "encodeTicketOrder": "Phiếu mã hóa",
       "pile": "Cọc",
       "tep": "Tép",
-      "odd": "Lẻ"
+      "odd": "Lẻ",
+      "deleteRecord":"Xóa dữ liệu",
+      "dataCannotRevert": "Dữ liệu không thể hoàn tác"
     },
     "com": {
       "redundant": "Thừa",

@@ -333,7 +333,7 @@ const TicketNonConsumedResultReport = () => {
         //             <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
         //                 <Pressable onPress={() => setShowActionsheet(true)
         //                 }>
-        //                     <Icon as={FilterIcon} className="text-blue-500" size='xl' />
+        //                     <Icon as={FilterIcon} className="text-primary" size='xl' />
         //                 </Pressable>
         //             } />
 
@@ -424,7 +424,7 @@ const TicketNonConsumedResultReport = () => {
 
 
         //             <Button
-        //                 className="w-full mx-10 mt-10  bg-blue-600"
+        //                 className="w-full mx-10 mt-10  "
         //                 size="md"
         //                 variant="solid"
         //             >

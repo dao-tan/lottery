@@ -319,7 +319,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                 :
                                 res?.paymentOrderId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res?.paymentOrderId!)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }

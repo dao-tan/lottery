@@ -923,7 +923,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 )}
             </VStack>
             <Button
-                className="m-3  bg-blue-600"
+                className="m-3  "
                 size="md"
                 variant="solid"
                 onPress={onSubmit}

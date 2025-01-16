@@ -944,11 +944,11 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
                                     {customerType === "CUSTOMER" && (
                                         <>
-                                            <FormControl isReadOnly={isLoading} size="lg">
+                                            <FormControl isReadOnly={isLoading} size="md">
                                                 <FormControlLabel>
                                                     <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
                                                 </FormControlLabel>
-                                                <Input variant="outline" size="lg" >
+                                                <Input variant="outline" size="md" >
                                                     <InputField className='text-black text-xl'
                                                         defaultValue={createReq.customerName ?? ''}
                                                         onChangeText={(value) => {
@@ -957,11 +957,11 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     />
                                                 </Input>
                                             </FormControl>
-                                            <FormControl isReadOnly={isLoading} size="lg">
+                                            <FormControl isReadOnly={isLoading} size="md">
                                                 <FormControlLabel>
                                                     <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
                                                 </FormControlLabel>
-                                                <Input variant="outline" size="lg" >
+                                                <Input variant="outline" size="md" >
                                                     <InputField className='text-black text-xl'
                                                         defaultValue={createReq.citizenIdNumber ?? ''}
                                                         onChangeText={(value) => {
@@ -1030,7 +1030,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                 {incomes.map((income, index) => {
                                     if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'TOTAL_INCOME') {
                                         return (
-                                            <Box key={index} className="bg-gray-100 p-5">
+                                            <Box key={index} className="bg-gray-100 p-3">
                                                 <HStack className="justify-between">
                                                     <Text className="text-typography-900 font-bold">
                                                         {t('lottery.addRevenue')}
@@ -1044,7 +1044,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                     }
                                     if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'RECEIVABLE') {
                                         return (
-                                            <Box key={index} className="bg-gray-100 p-5">
+                                            <Box key={index} className="bg-gray-100 p-3">
                                                 <HStack className="justify-between">
                                                     <Text className="text-typography-900 font-bold">
                                                         {t('lottery.receivable')}
@@ -1087,7 +1087,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                     }
                                     if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'REMAINING_DEBT') {
                                         return (
-                                            <Box key={index} className="bg-gray-100 p-5">
+                                            <Box key={index} className="bg-gray-100 p-3">
                                                 <HStack className="justify-between">
                                                     <Text className="text-typography-900 font-bold">
                                                         {t('lottery.inDebt')}:
@@ -1124,7 +1124,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                 {expenditures.map((expenditure, index) => {
                                     if (expenditure.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE') {
                                         return (
-                                            <Box key={index} className="bg-gray-100 p-5">
+                                            <Box key={index} className="bg-gray-100 p-3">
                                                 <HStack className="justify-between">
                                                     <Text className="text-typography-900 font-bold">
                                                         {t('lottery.plusExpenses')}
@@ -1139,7 +1139,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                     }
                                     if (expenditure.totalIncomeExpenditureId === 'PAYABLE') {
                                         return (
-                                            <Box key={index} className="bg-gray-100 p-5">
+                                            <Box key={index} className="bg-gray-100 p-3">
                                                 <HStack className="justify-between">
                                                     <Text className="text-typography-900 font-bold">
                                                         {t('lottery.payable')}
@@ -1189,7 +1189,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
             </VStack>
             <Button
-                className="m-3  bg-blue-600"
+                className="m-3  "
                 size="md"
                 variant="solid"
                 onPress={onSubmit}
@@ -1302,7 +1302,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     </ScrollView>
 
                     <Button
-                        className="w-full mx-3 mt-4 bg-blue-600"
+                        className="w-full mx-3 mt-4 "
                         size="md"
                         variant="solid"
                         onPress={handleSaveCheckBox}
@@ -1393,7 +1393,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     </ScrollView>
 
                     <Button
-                        className="w-full mx-3 mt-4 bg-blue-600"
+                        className="w-full mx-3 mt-4 "
                         size="md"
                         variant="solid"
                         onPress={() => setShowActionSheetExpense(false)}

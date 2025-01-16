@@ -77,13 +77,14 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
     const [isRecall, setIsRecall] = React.useState(false);
     const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
     const [tabIndex, setTabIndex] = React.useState(0);
-    const [groupedData, setGroupedData] = useState<{ 
+    const [groupedData, setGroupedData] = useState<{
         businessAgencyProvince: string,
         ticketTreeQuantityTotal: number,
         ticketTreeQuantityTotalPrevious: number,
         ticketQuantityTotal: number,
         ticketQuantityTotalPrevious: number,
-        details: TicketDistributionPlanDetailRes[] }[]>([]);    
+        details: TicketDistributionPlanDetailRes[]
+    }[]>([]);
     // const navigateToEdit = (id: string) => {
 
     //     navigation.navigate(Paths.CreateTicketPrintingPlanScreen, { action: Actions.Edit, id: id });
@@ -92,14 +93,14 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
     // };
     const [ticketPeriodIdPrevious, setTicketPeriodIdPrevious] = useState<string>(null);
     const mapTicketDistributionPlan = (data: TicketDistributionPlanDetailRes[]) => {
-        const groupedDataMap =  data.reduce((acc, curr) => {
+        const groupedDataMap = data.reduce((acc, curr) => {
             const ticketPeriodIdPrevious = curr.ticketPeriodIdPrevious;
-            setTicketPeriodIdPrevious(ticketPeriodIdPrevious)    
+            setTicketPeriodIdPrevious(ticketPeriodIdPrevious)
             const province = curr.businessAgencyProvince || "Unknown Province";
-    
+
             // Tìm nhóm đã tồn tại dựa trên businessAgencyProvince
             let existingGroup = acc.find(group => group.businessAgencyProvince === province);
-    
+
             if (!existingGroup) {
                 // Tạo nhóm mới nếu chưa tồn tại
                 existingGroup = {
@@ -112,16 +113,16 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                 };
                 acc.push(existingGroup);
             }
-    
+
             // Cập nhật tổng số trong nhóm
             existingGroup.ticketTreeQuantityTotal += curr.ticketTreeQuantity || 0;
             existingGroup.ticketTreeQuantityTotalPrevious += curr.ticketTreeQuantityPrevious || 0;
             existingGroup.ticketQuantityTotal += curr.ticketQuantity || 0;
             existingGroup.ticketQuantityTotalPrevious += curr.ticketQuantityPrevious || 0;
-    
+
             // Thêm đối tượng hiện tại vào danh sách childrens
             existingGroup.details.push(curr);
-    
+
             return acc;
         }, [] as {
             businessAgencyProvince: string;
@@ -150,7 +151,7 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
         };
 
         try {
-            await updateProcess({ id: res?.ticketDistributionPlanId!, request: req });          
+            await updateProcess({ id: res?.ticketDistributionPlanId!, request: req });
             // if (!requestId) handleUpdateStatus('TICKET_DISTRIBUTION_PLAN_STATUS_NEW');
             setIsDialogOpen(false);
             setIsRecall(false);
@@ -171,8 +172,8 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     useEffect(() => {
-        if(res && res.ticketDistributionPlanDetails){
-            mapTicketDistributionPlan(res.ticketDistributionPlanDetails);       
+        if (res && res.ticketDistributionPlanDetails) {
+            mapTicketDistributionPlan(res.ticketDistributionPlanDetails);
         }
     }, []);
 
@@ -235,16 +236,16 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                 <Box className="md:hidden">
                     <MobileHeader
                         title={t('lottery.ticketDistributionPlanDetail')}
-                        // rightComponent={
-                        //     res?.statusId === "TICKET_PRINTING_PLAN_STATUS_DONE"
-                        //         ? null
-                        //         :
-                        //         res?.ticketDistributionPlanId != null ? (
-                        //             <Pressable onPress={() => navigateToEdit(res.ticketDistributionPlanId)}>
-                        //                 <Icon as={Edit} className="text-blue-500" size='xl' />
-                        //             </Pressable>
-                        //         ) : null
-                        // }
+                    // rightComponent={
+                    //     res?.statusId === "TICKET_PRINTING_PLAN_STATUS_DONE"
+                    //         ? null
+                    //         :
+                    //         res?.ticketDistributionPlanId != null ? (
+                    //             <Pressable onPress={() => navigateToEdit(res.ticketDistributionPlanId)}>
+                    //                 <Icon as={Edit} className="text-primary" size='xl' />
+                    //             </Pressable>
+                    //         ) : null
+                    // }
                     />
 
                 </Box>
@@ -419,7 +420,7 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                                     </VStack>
 
                                 </ScrollView >
-                               
+
                             </VStack>
                         )}
 
@@ -534,141 +535,141 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
 
                 )
                 }
-            <Actionsheet isOpen={showActionSheet} onClose={() => setShowActionSheet(false)}>
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-                                        setShowActionSheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('lottery.agencyDetail')}</Text>
+                <Actionsheet isOpen={showActionSheet} onClose={() => setShowActionSheet(false)}>
+                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
+                        <ActionsheetDragIndicatorWrapper>
+                            <ActionsheetDragIndicator />
+                        </ActionsheetDragIndicatorWrapper>
+                        <Box className="md:hidden w-full">
+                            <HStack
+                                className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+                                space="md"
+                            >
+                                <HStack className="items-center" space="xl">
+                                    <Pressable
+                                        onPress={() => {
+                                            setShowActionSheet(false)
+                                        }}
+                                    >
+                                        <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                                    </Pressable>
+                                    <Text className="text-slate-900 bold" size="xl">{t('lottery.agencyDetail')}</Text>
+                                </HStack>
+
                             </HStack>
-
-                        </HStack>
-                    </Box>
-                    <ScrollView className="w-full max-h-[90%] min-h-[90%]" scrollEnabled={true}>
-                        <VStack className="gap-5 pt-5">
-                            {selectedDetail?.map((child, index) => {
-                                return (
-                                    <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                        <Text
-                                            className="text-md"
-                                            numberOfLines={1} // Single line with ellipses
-                                            ellipsizeMode="tail"
-                                        >
-                                            {t('lottery.agencyName')}: {child.businessAgencyName}
-                                        </Text>
-                                        <Text
-                                            className="text-md"
-                                            numberOfLines={1} // Single line with ellipses
-                                            ellipsizeMode="tail"
-                                        >
-                                            {t('lottery.agencyCode')}: {child.businessAgencyId}
-                                        </Text>
-                                        <HStack className="gap-3">
+                        </Box>
+                        <ScrollView className="w-full max-h-[90%] min-h-[90%]" scrollEnabled={true}>
+                            <VStack className="gap-5 pt-5">
+                                {selectedDetail?.map((child, index) => {
+                                    return (
+                                        <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.prevPeriod')}: {ticketPeriodIdPrevious}
+                                                {t('lottery.agencyName')}: {child.businessAgencyName}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.batchAmount')}: {new Intl.NumberFormat('de-DE').format(child.ticketTreeQuantityPrevious ?? 0)}
+                                                {t('lottery.agencyCode')}: {child.businessAgencyId}
                                             </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.ticketAmount')}: {new Intl.NumberFormat('de-DE').format(child.ticketQuantityPrevious ?? 0)}
-                                            </Text>
-                                        </HStack>
-                                        <HStack className="gap-3">
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.thisPeriod')}: {res?.ticketPeriodId}
-                                            </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.batchAmount')}: {new Intl.NumberFormat('de-DE').format(child.ticketTreeQuantity ?? 0)}
-                                            </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.ticketAmount')}: {new Intl.NumberFormat('de-DE').format(child.ticketQuantity ?? 0)}
-                                            </Text>
-                                        </HStack>
-                                        <Text
-                                            className="text-md"
-                                            numberOfLines={1} // Single line with ellipses
-                                            ellipsizeMode="tail"
-                                        >
-                                            {t('lottery.increaseDecrease')}: {child.differenceQuantity}
-                                        </Text>
-                                        <Text
-                                            className="text-md"
-                                            numberOfLines={1} // Single line with ellipses
-                                            ellipsizeMode="tail"
-                                        >
-                                            {t('lottery.note')}: {child.remark}
-                                        </Text>
-                                        <HStack className="justify-between" space="md" reversed={false} >
-                                            <Box
-                                                className={`border border-border-300 rounded-lg  py-2 px-5 ${child.statusId === 'TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_NEW'
-                                                    ? "bg-primary-500" : child.statusId === 'TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_DONE' ? "bg-green-600"
-                                                        : ""
-                                                    }`}
-                                            >
-                                                <Text className='text-typography-0'>
-                                                    {
-                                                        child?.statusId === 'TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_NEW' ? t('lottery.notDelivered') : child?.statusId === 'TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_DONE' ? t('lottery.delivered') : ''
-                                                    }
+                                            <HStack className="gap-3">
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.prevPeriod')}: {ticketPeriodIdPrevious}
                                                 </Text>
-                                            </Box>
-                                        </HStack>
-                                    </VStack>
-                                );
-                            })}
-                        </VStack>
-                        <Button
-                            className="w-full mx-3 mt-4 bg-blue-600"
-                            size="md"
-                            variant="solid"
-                            onPress={() => setShowActionSheet(false)}
-                        >
-                            <ButtonText>{t('lottery.close')}</ButtonText>
-                        </Button>
-                    </ScrollView>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.batchAmount')}: {new Intl.NumberFormat('de-DE').format(child.ticketTreeQuantityPrevious ?? 0)}
+                                                </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.ticketAmount')}: {new Intl.NumberFormat('de-DE').format(child.ticketQuantityPrevious ?? 0)}
+                                                </Text>
+                                            </HStack>
+                                            <HStack className="gap-3">
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.thisPeriod')}: {res?.ticketPeriodId}
+                                                </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.batchAmount')}: {new Intl.NumberFormat('de-DE').format(child.ticketTreeQuantity ?? 0)}
+                                                </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.ticketAmount')}: {new Intl.NumberFormat('de-DE').format(child.ticketQuantity ?? 0)}
+                                                </Text>
+                                            </HStack>
+                                            <Text
+                                                className="text-md"
+                                                numberOfLines={1} // Single line with ellipses
+                                                ellipsizeMode="tail"
+                                            >
+                                                {t('lottery.increaseDecrease')}: {child.differenceQuantity}
+                                            </Text>
+                                            <Text
+                                                className="text-md"
+                                                numberOfLines={1} // Single line with ellipses
+                                                ellipsizeMode="tail"
+                                            >
+                                                {t('lottery.note')}: {child.remark}
+                                            </Text>
+                                            <HStack className="justify-between" space="md" reversed={false} >
+                                                <Box
+                                                    className={`border border-border-300 rounded-lg  py-2 px-5 ${child.statusId === 'TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_NEW'
+                                                        ? "bg-primary-500" : child.statusId === 'TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_DONE' ? "bg-green-600"
+                                                            : ""
+                                                        }`}
+                                                >
+                                                    <Text className='text-typography-0'>
+                                                        {
+                                                            child?.statusId === 'TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_NEW' ? t('lottery.notDelivered') : child?.statusId === 'TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_DONE' ? t('lottery.delivered') : ''
+                                                        }
+                                                    </Text>
+                                                </Box>
+                                            </HStack>
+                                        </VStack>
+                                    );
+                                })}
+                            </VStack>
+                            <Button
+                                className="w-full mx-3 mt-4 "
+                                size="md"
+                                variant="solid"
+                                onPress={() => setShowActionSheet(false)}
+                            >
+                                <ButtonText>{t('lottery.close')}</ButtonText>
+                            </Button>
+                        </ScrollView>
 
 
-                </ActionsheetContent>
-            </Actionsheet>
+                    </ActionsheetContent>
+                </Actionsheet>
             </VStack>
-            <Footer> 
+            <Footer>
                 {
                     res?.statusId === "TICKET_DISTRIBUTION_PLAN_STATUS_DONE"
                         ? null

@@ -220,7 +220,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                 : null
                             // res?.ticketReturnCounting1stOrderId != null ? (
                             //     <Pressable onPress={() => navigateToEdit(res.ticketReturnCounting1stOrderId)}>
-                            //         <Icon as={Edit} className="text-blue-500" size='xl'/>
+                            //         <Icon as={Edit} className="text-primary" size='xl'/>
                             //     </Pressable>
                             // ) : null
                         }

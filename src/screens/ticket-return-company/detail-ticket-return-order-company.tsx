@@ -289,7 +289,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                 :
                                 res?.ticketReturnOrderId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res.ticketReturnOrderId)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }
@@ -449,7 +449,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                                 </Text>
                                                 <Text
                                                     numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" className="text-blue-600 text-base"
+                                                    ellipsizeMode="tail" className="text-primary text-base"
                                                 >
                                                     {new Intl.NumberFormat('de-DE').format(res?.quantity ?? 0)}
                                                 </Text>

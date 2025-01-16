@@ -142,7 +142,7 @@ const TicketRewardOrderScreen = () => {
                     <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
-                            <Icon as={FilterIcon} className="text-blue-500" size='xl' />
+                            <Icon as={FilterIcon} className="text-primary" size='xl' />
                         </Pressable>
                     } />
 
@@ -191,7 +191,7 @@ const TicketRewardOrderScreen = () => {
                                                 <Box
                                                     // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
+                                                        ? "bg-gray-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >
@@ -297,7 +297,7 @@ const TicketRewardOrderScreen = () => {
                     </VStack>
 
                     <Button
-                        className="w-full mx-10 mt-10  bg-blue-600"
+                        className="w-full mx-10 mt-10  "
                         size="md"
                         variant="solid"
                         onPress={handleFilter}
@@ -341,7 +341,7 @@ const TicketRewardOrderScreen = () => {
                         }));
 
                     }}>
-                        <ActionsheetItemText className="text-base text-indigo-600">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
+                        <ActionsheetItemText className="text-base text-primary">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();

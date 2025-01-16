@@ -352,7 +352,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                     <Box
                                                         // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                         className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_NEW'
-                                                            ? "bg-primary-500" : res?.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_DONE' ? "bg-green-600"
+                                                            ? "bg-gray-700" : res?.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_DONE' ? "bg-green-600"
                                                                 : ""
                                                             }`}
                                                     >
@@ -372,7 +372,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                 </Text>
                                                 <Text underline={true} onPress={() => navigateToPaymentOrderDetail(res?.paymentOrderId!)}
                                                     numberOfLines={1}
-                                                    ellipsizeMode="tail" className="text-blue-600 text-base"
+                                                    ellipsizeMode="tail" className="text-primary text-base"
                                                 >
                                                     {res?.paymentOrderId}
                                                 </Text>
@@ -413,7 +413,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                 </Text>
                                                 <Text underline={true} onPress={() => navigateToRewardOrderDetail(res?.ticketRewardedOrderId!)}
                                                     numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" className="text-blue-600 text-base"
+                                                    ellipsizeMode="tail" className="text-primary text-base"
                                                 >
                                                     {res?.ticketRewardedOrderId}
                                                 </Text>

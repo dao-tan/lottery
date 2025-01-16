@@ -151,13 +151,13 @@ const BankTransferRequestScreen = () => {
                     <MobileHeader title={t('lottery.bankTransferRequestOrder')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
-                            <Icon as={FilterIcon} className="text-blue-500" size='xl' />
+                            <Icon as={FilterIcon} className="text-primary" size='xl' />
                         </Pressable>
                     } />
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input size="xl" className="text-center md:hidden border-border-100 flex-1">
+                    <Input size="md" className="text-center md:hidden border-border-100 flex-1">
                         <InputField
                             placeholder={t("lottery.findByNumberOfVotesOrPaymentOrderId")}
                             defaultValue={params.textSearch ?? ''}
@@ -201,7 +201,7 @@ const BankTransferRequestScreen = () => {
                                                     <Box
                                                         // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                         className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_NEW'
-                                                            ? "bg-primary-500" : item.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_DONE' ? "bg-green-600"
+                                                            ? "bg-gray-700" : item.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'BANK_TRANSFER_REQUEST_ORDER_STATUS_DONE' ? "bg-green-600"
                                                                 : ""
                                                             }`}
                                                     >
@@ -306,7 +306,7 @@ const BankTransferRequestScreen = () => {
                     </VStack>
 
                     <Button
-                        className="w-full mx-10 mt-10  bg-blue-600"
+                        className="w-full mx-10 mt-10  "
                         size="md"
                         variant="solid"
                         onPress={handleFilter}
@@ -350,7 +350,7 @@ const BankTransferRequestScreen = () => {
                         }));
 
                     }}>
-                        <ActionsheetItemText className="text-base text-indigo-600">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
+                        <ActionsheetItemText className="text-base text-primary">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();

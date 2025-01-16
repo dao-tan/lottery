@@ -39,10 +39,10 @@ module.exports = {
           800: "var(--color-primary-800)",
           900: "var(--color-primary-900)",
           950: "var(--color-primary-950)",
-          // DEFAULT: '#0093D8',
+          DEFAULT: '#0093D8',
           // hover: '#007bb6',
           // active: '#005f8a',
-      },
+        },
         secondary: {
           0: "var(--color-secondary-0)",
           50: "var(--color-secondary-50)",

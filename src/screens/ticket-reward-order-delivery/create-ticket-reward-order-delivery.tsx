@@ -628,7 +628,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                         )
                     }
                     <Button
-                        className="w-full mx-3 mt-4 bg-blue-600"
+                        className="w-full mx-3 mt-4 "
                         size="md"
                         variant="solid"
                         onPress={handleSelectedRewardOrder}
@@ -1088,7 +1088,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                             </HStack>
                         </VStack>
                         <Button
-                            className="w-full mx-3 mt-4 bg-blue-600"
+                            className="w-full mx-3 mt-4 "
                             size="md"
                             variant="solid"
                             onPress={() => setShowActionSheetQuantity(false)}
@@ -1102,7 +1102,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
             </Actionsheet>
             {
                 <Button
-                    className="m-3 bg-blue-600"
+                    className="m-3 "
                     size="md"
                     variant="solid"
                     onPress={onSubmit}

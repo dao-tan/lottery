@@ -384,7 +384,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                 :
                                 res?.ticketRewardedOrderId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }
@@ -573,7 +573,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                             </Text>
                                             {res?.paymentOrderId ? <Text underline={true}
                                                 numberOfLines={1}
-                                                ellipsizeMode="tail" className="text-blue-600"
+                                                ellipsizeMode="tail" className="text-primary"
                                             >
                                                 {res?.paymentOrderId ?? '_'}
                                             </Text> : <Text>_</Text>}
@@ -586,7 +586,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                             </Text>
                                             {res?.bankTransferRequestOrderId ? <Text
                                                 numberOfLines={1}
-                                                ellipsizeMode="tail" className="text-blue-600" underline={true}
+                                                ellipsizeMode="tail" className="text-primary" underline={true}
                                             >
                                                 {res?.bankTransferRequestOrderId ?? '_'}
                                             </Text> : <Text>_</Text>}

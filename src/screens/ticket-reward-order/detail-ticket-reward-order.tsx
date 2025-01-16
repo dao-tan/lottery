@@ -440,7 +440,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                 :
                                 res?.ticketRewardedOrderId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res?.ticketRewardedOrderId!)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }
@@ -710,7 +710,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                         </Text>
                                         {res?.paymentOrderId ? <Text underline={true} onPress={() => navigateToPaymentOrder(res?.paymentOrderId ?? '')}
                                             numberOfLines={1}
-                                            ellipsizeMode="tail" className="text-blue-600"
+                                            ellipsizeMode="tail" className="text-primary"
                                         >
                                             {res?.paymentOrderId ?? '_'}
                                         </Text> : <Text>_</Text>}
@@ -723,7 +723,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                         </Text>
                                         {res?.bankTransferRequestOrderId ? <Text onPress={() => navigateToBankTransferRequest(res?.bankTransferRequestOrderId ?? '')}
                                             numberOfLines={1}
-                                            ellipsizeMode="tail" className="text-blue-600" underline={true}
+                                            ellipsizeMode="tail" className="text-primary" underline={true}
                                         >
                                             {res?.bankTransferRequestOrderId ?? '_'}
                                         </Text> : <Text>_</Text>}

@@ -195,6 +195,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
     }
     useEffect(() => {
         if (data && isTicketRewardOrderDeliveriesSuccess) {
+
             const tickets = data.filter(t => isNullOrWhiteSpace(t.ticketRewardedWorkOrderId!));
             setTicketRewardOrderDeliveries(tickets);
 
@@ -343,10 +344,10 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                 <VStack className="gap-4 p-4 w-full">
                                     <CmFormInput
                                         className="w-full"
-                                        name="paymentOrderId"
+                                        name="ticketRewardedWorkOrderId"
                                         control={control}
                                         placeholder="lottery.autoGenerateCode"
-                                        label="lottery.ticketRewardOrderCode"
+                                        label="lottery.voteNumber"
                                         handleKeyPress={handleKeyPress}
                                         errors={errors}
                                         isReadOnly={isLoading || action == Actions.Edit}
@@ -372,9 +373,9 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 
                                     <CmFormInput
                                         className="w-full ios:pb-20 android:pb-10"
-                                        name="ticketRewardedWorkOrderId"
+                                        name="ticketRewardedOrderDeliveryId"
                                         control={control}
-                                        label="lottery.ticketRewardedWorkOrderCode"
+                                        label="lottery.ticketRewardedOrderDelivery"
                                         type="select"
                                         isReadOnly={isLoading}
                                         isRequired={true}
@@ -469,7 +470,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                         validationSchema={customerCreateSchema}
                                     />
                                     <Text className="text-lg text-black font-medium">
-                                        {t('lottery.note')}
+                                        {t('lottery.description')}
                                     </Text>
                                     <Textarea size="lg" isReadOnly={isLoading}>
                                         <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
@@ -603,7 +604,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 
             </VStack >
             <Button
-                className="m-3  bg-blue-600"
+                className="m-3  bg-primary"
                 size="md"
                 variant="solid"
                 onPress={onSubmit}
@@ -697,7 +698,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                         )}
                     </ScrollView>
                     <Button
-                        className="w-full mx-3 mt-4 bg-blue-600"
+                        className="w-full mx-3 mt-4 bg-primary"
                         size="md"
                         variant="solid"
                         onPress={handleSaveCheckBox}
@@ -732,7 +733,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 
 
                     <Button
-                        className="w-full mx-3 mt-4 bg-blue-600"
+                        className="w-full mx-3 mt-4 bg-primary"
                         size="md"
                         variant="solid"
                         onPress={() => setShowActionSheetExpense(false)}

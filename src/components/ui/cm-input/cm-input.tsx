@@ -121,6 +121,7 @@ const CmInput: React.FC<CmInputProps> = ({
 
             {type === "select" ? (
                 <Select
+
                     onValueChange={(val) => handleChange(val)}
                     selectedValue={value}
                 >
@@ -131,7 +132,7 @@ const CmInput: React.FC<CmInputProps> = ({
                     <SelectPortal>
                         <SelectBackdrop />
                         <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
-                            <Input className='my-3 mx-3' variant="outline" size="xl">
+                            <Input className='my-3 mx-3' variant="outline" size="md">
                                 <InputField onChangeText={(text) => {
                                     setSearchTerm(text);
                                     setCurrentPage(1); // Reset về trang đầu
@@ -175,6 +176,7 @@ const CmInput: React.FC<CmInputProps> = ({
                     {type === "datepicker" && (
                         <>
                             <InputField
+                                size='md'
                                 value={value ? new Date(value).toLocaleDateString("vi-VN") : ""}
 
                                 placeholder={placeholder}

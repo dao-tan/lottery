@@ -163,7 +163,7 @@ const TicketReturnOrderAgencyScreen = () => {
                     <MobileHeader title={t('lottery.ticketReturnOrder')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
-                            <Icon as={FilterIcon} className="text-blue-500" size='xl' />
+                            <Icon as={FilterIcon} className="text-primary" size='xl' />
                         </Pressable>
                     } />
                 </Box>
@@ -209,7 +209,7 @@ const TicketReturnOrderAgencyScreen = () => {
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_RETURN_ORDERS_STATUS_NEW'
-                                                        ? "bg-primary-500" : item.statusId === 'TICKET_RETURN_ORDERS_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_RETURN_ORDERS_STATUS_DONE' ? "bg-green-600"
+                                                        ? "bg-gray-700" : item.statusId === 'TICKET_RETURN_ORDERS_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_RETURN_ORDERS_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >
@@ -271,7 +271,7 @@ const TicketReturnOrderAgencyScreen = () => {
 
                                 }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
                             </HStack>
-                            <Text className="text-blue-500 text-md" onPress={() => {
+                            <Text className="text-primary text-md" onPress={() => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
                                     statusId: null,
@@ -320,7 +320,7 @@ const TicketReturnOrderAgencyScreen = () => {
                     </VStack>
 
                     <Button
-                        className="w-full mx-10 mt-10  bg-blue-600"
+                        className="w-full mx-10 mt-10  "
                         size="md"
                         variant="solid"
                         onPress={handleFilter}
@@ -364,7 +364,7 @@ const TicketReturnOrderAgencyScreen = () => {
                         }));
 
                     }}>
-                        <ActionsheetItemText className="text-base text-indigo-600">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
+                        <ActionsheetItemText className="text-base text-primary">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();

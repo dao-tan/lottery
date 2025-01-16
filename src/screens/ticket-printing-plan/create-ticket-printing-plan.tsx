@@ -206,7 +206,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 deliveryDate: null,
                 sampleTicketImage: null,
                 setOfPrintedNumberId: null,
-                ticketQuantity: item.serialNumber.length * 1000000 ?? 0,
+                ticketQuantity: item.serialNumber.length * 1000000,
                 statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                 setOfPrintedNumberName: null,
                 statusName: null,
@@ -457,6 +457,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 </Box>
 
                 <Tab.Navigator
+
                     screenOptions={{
                         tabBarActiveTintColor: '#2563eb',
                         tabBarInactiveTintColor: 'gray',
@@ -735,7 +736,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                     />
                 </Tab.Navigator>
                 <Button
-                    className="m-3 bg-blue-600"
+                    className="m-3 "
                     size="md"
                     variant="solid"
                     onPress={onSubmit}
@@ -792,7 +793,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                             deliveryDate: null,
                                                             sampleTicketImage: null,
                                                             setOfPrintedNumberId: null,
-                                                            ticketQuantity: e.serialNumber.length * 1000000 ?? 0,
+                                                            ticketQuantity: e.serialNumber.length * 1000000,
                                                             statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                                                             setOfPrintedNumberName: null,
                                                             statusName: null,
@@ -830,7 +831,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                                         deliveryDate: null,
                                                                         sampleTicketImage: null,
                                                                         setOfPrintedNumberId: null,
-                                                                        ticketQuantity: e.serialNumber.length * 1000000 ?? 0,
+                                                                        ticketQuantity: e.serialNumber.length * 1000000,
                                                                         statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                                                                         setOfPrintedNumberName: null,
                                                                         statusName: null,
@@ -990,7 +991,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                 </HStack>
                             </VStack>
                             <Button
-                                className="w-full mx-3 mt-4 bg-blue-600"
+                                className="w-full mx-3 mt-4 "
                                 size="md"
                                 variant="solid"
                                 onPress={() => setShowActionSheetQuantity(false)}

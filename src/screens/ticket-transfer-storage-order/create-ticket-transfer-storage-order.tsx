@@ -705,7 +705,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                     />
                 </Tab.Navigator>
                 <Button
-                    className="m-3 bg-blue-600"
+                    className="m-3 "
                     size="md"
                     variant="solid"
                     onPress={onSubmit}

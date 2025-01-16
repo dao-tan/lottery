@@ -320,7 +320,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                                 :
                                 res?.ticketTransferExpertiseOrderId != null ? (
                                     <Pressable onPress={() => navigateToEdit(res?.ticketTransferExpertiseOrderId!)}>
-                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                        <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
                         }
@@ -476,7 +476,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                                                 </Text>
                                                 <Text underline={true} onPress={res?.paymentProposalTicketUnusualId ? () => navigateToPaymentProposalTicketUnusualDetail(res?.paymentProposalTicketUnusualId!) : undefined}
                                                     numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" className="text-blue-600 text-base"
+                                                    ellipsizeMode="tail" className="text-primary text-base"
                                                 >
                                                     {res?.paymentProposalTicketUnusualId ?? '_'}
                                                 </Text>

@@ -40,7 +40,10 @@ export const TicketReturnCounting2stOrderRepo = {
     },
 
     async updateStatus(req: TicketReturnCounting2stOrderStatusReq, ticketReturnCounting2stOrderId: string) {
-        return (await apiClient.put<Response<TicketReturnCounting2stOrderRes>>(`api/ticket-return-counting-2st-orders/${encodeURIComponent(ticketReturnCounting2stOrderId)}/status`, req)).data.data
+        var res = (await apiClient.put<Response<TicketReturnCounting2stOrderRes>>(`api/ticket-return-counting-2st-orders/${encodeURIComponent(ticketReturnCounting2stOrderId)}/status`, req)).data.data;
+        console.log(res);
+
+        return res;
     },
 
     async updateWorkflowRequest(ticketReturnCounting2stOrderId: string, req: TicketReturnCounting2stOrderUpdateWorkflowRequestReq) {

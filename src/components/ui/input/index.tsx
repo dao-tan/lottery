@@ -95,9 +95,9 @@ const inputStyle = tva({
 
   variants: {
     size: {
-      xl: 'h-12',
-      lg: 'h-11',
-      md: 'h-10',
+      xl: 'h-14',
+      lg: 'h-13',
+      md: 'h-12',
       sm: 'h-9',
     },
 
@@ -121,7 +121,7 @@ const inputIconStyle = tva({
       '2xs': 'h-3 w-3',
       'xs': 'h-3.5 w-3.5',
       'sm': 'h-4 w-4',
-      'md': 'h-[18px] w-[18px]',
+      'md': 'h-[5 w-[18px]',
       'lg': 'h-5 w-5',
       'xl': 'h-6 w-6',
     },
@@ -133,7 +133,7 @@ const inputSlotStyle = tva({
 });
 
 const inputFieldStyle = tva({
-  base: 'flex-1 text-typography-900 py-0 px-3 placeholder:text-typography-900  ios:leading-[0px] web:cursor-text web:data-[disabled=true]:cursor-not-allowed',
+  base: `flex-1 text-typography-900 py-0 px-3 placeholder:text-typography-900  ios:leading-[0px] web:cursor-text web:data-[disabled=true]:cursor-not-allowed h-full ${Platform.OS === 'ios' ? 'mb-2' : ''}`,
 
   parentVariants: {
     variant: {

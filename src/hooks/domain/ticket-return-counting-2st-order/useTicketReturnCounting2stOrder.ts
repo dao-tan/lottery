@@ -91,7 +91,8 @@ const useUpdateStatus = () => {
             TicketReturnCounting2stOrderRepo.updateStatus(body, ticketReturnCounting2stOrderDetailId),
         onSuccess: (_) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getTicketReturnCounting2stById],
+                exact: false
             });
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails],
@@ -106,7 +107,8 @@ const useUpdateWorkFlow = () => {
             TicketReturnCounting2stOrderRepo.updateWorkflowRequest(ticketReturnCounting2stOrderDetailId, body),
         onSuccess: (_) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getTicketReturnCounting2stById],
+                exact: false
             });
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails],
@@ -114,30 +116,22 @@ const useUpdateWorkFlow = () => {
         },
     });
 };
-
-
-// const useClearData = () => {
-//     const client = useQueryClient();
-//     return useMutation({
-//         mutationFn: ({ ticketReturnCounting2stOrderDetailId, returnTicketCountingScreenId }: { ticketReturnCounting2stOrderDetailId: string, returnTicketCountingScreenId: string }) =>
-//             TicketReturnCounting2stOrderRepo.clearData(ticketReturnCounting2stOrderDetailId, returnTicketCountingScreenId),
-//         onSuccess: (_) => {
-//             client.invalidateQueries({
-//                 queryKey: [ticketReturnCounting2stOrderQueryKeys.getDetails],
-//             });
-//             client.invalidateQueries({
-//                 queryKey: [ticketReturnCounting2stOrderQueryKeys.getReportDetails],
-//             });
-//         },
-//     });
-// };
-
-// const useGetByAgencyReport = (params?: { ticketPeriodId?: string, agencyId?: string }) => {
-//     return useQuery({
-//         queryKey: [ticketReturnCounting2stOrderQueryKeys.getByAgencyReport, params],
-//         queryFn: () => TicketReturnCounting2stOrderRepo.getByAgencyReport(params),
-//     });
-// };
+const useDelete = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ ticketReturnCounting2stOrderDetailId }: { ticketReturnCounting2stOrderDetailId: string }) =>
+            TicketReturnCounting2stOrderRepo.updateIsUseFalse(ticketReturnCounting2stOrderDetailId),
+        onSuccess: (_) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllTicketReturnCounting2stOrder],
+                exact: false
+            });
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails],
+            });
+        },
+    });
+};
 
 // const useExportExcel = (ids: string[]) => {
 //     return useMutation({
@@ -166,6 +160,7 @@ export const useTicketReturnCounting2stOrder = () => ({
     useGetByIdQuery,
     useUpdateWorkFlow,
     useUpdateStatus,
+    useDelete
     // useGetReportDetails,
     // useGetByAgencyReport,
     // usePerform,

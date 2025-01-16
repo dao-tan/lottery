@@ -740,7 +740,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     </View>
             )}
             <Button
-                className="m-3  bg-blue-600"
+                className="m-3  "
                 size="md"
                 variant="solid"
                 onPress={onSubmit}
