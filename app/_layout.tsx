@@ -1,19 +1,19 @@
-import {GluestackUIProvider} from "@/src/components/ui/gluestack-ui-provider";
+import { GluestackUIProvider } from "@/src/components/ui/gluestack-ui-provider";
 import '@/src/translations';
-import {DefaultTheme, NavigationContainer, NavigationIndependentTree} from "@react-navigation/native";
-import {createStackNavigator} from "@react-navigation/stack";
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import { DefaultTheme, NavigationContainer, NavigationIndependentTree } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import "@/global.css";
-import {SafeAreaView} from "@/src/components/ui/safe-area-view";
-import {Paths} from "@/src/navigation/paths";
+import { SafeAreaView } from "@/src/components/ui/safe-area-view";
+import { Paths } from "@/src/navigation/paths";
 import OtpScreen from "@/src/screens/auth/signin/otp-screen";
-import {SignIn} from "@/src/screens/auth/signin/sign-in";
+import { SignIn } from "@/src/screens/auth/signin/sign-in";
 import CustomerCreateScreen from "@/src/screens/customer/create-customer";
 import BottomTab from "@/src/screens/home/bottom-tab";
 import ProfileDetailScreen from "@/src/screens/home/profile-detail-screen";
 import DetailPrizeStructure from "@/src/screens/prize-structure/detail-prize-structure";
-import {CreateTicketRewardOrderScreen,} from "@/src/screens/ticket-reward-order/create-ticket-reward-order";
+import { CreateTicketRewardOrderScreen, } from "@/src/screens/ticket-reward-order/create-ticket-reward-order";
 import DetailTicketRewardOrderScreen from "@/src/screens/ticket-reward-order/detail-ticket-reward-order";
 import TicketRewardOrderScreen from "@/src/screens/ticket-reward-order/ticket-reward-order";
 import TicketRewardOrderAgencyScreen from "@/src/screens/ticket-reward-order-agency/ticket-reward-order-agency";
@@ -41,12 +41,12 @@ import {
 } from "@/src/screens/ticket-reward-order-delivery/create-ticket-reward-order-delivery";
 import PaymentOrderScreen from "@/src/screens/payment-order/payment-order";
 import DetailPaymentOrderScreen from "@/src/screens/payment-order/payment-order-detail";
-import {CreatePaymentOrderScreen} from "@/src/screens/payment-order/create-payment-order";
+import { CreatePaymentOrderScreen } from "@/src/screens/payment-order/create-payment-order";
 import BankTransferRequestScreen from "@/src/screens/bank-transfer-request/bank-transfer-request";
 import BankTransferRequestDetailScreen from "@/src/screens/bank-transfer-request/bank-transfer-request-detail";
-import {BankTransferRequestCreateScreen} from "@/src/screens/bank-transfer-request/create-bank-transfer-request";
+import { BankTransferRequestCreateScreen } from "@/src/screens/bank-transfer-request/create-bank-transfer-request";
 import AgencyInfoScreen from "@/src/screens/agency-info/agency-info-screen";
-import {CreateAgencyInfoScreen} from "@/src/screens/agency-info/create-agency-info";
+import { CreateAgencyInfoScreen } from "@/src/screens/agency-info/create-agency-info";
 import TicketTransferStorageOrderScreen
     from "@/src/screens/ticket-transfer-storage-order/ticket-transfer-storage-order";
 import DetailTicketTransferStorageOrderScreen
@@ -99,6 +99,8 @@ import DetailTicketReturnCounting2StOrder
 import TicketStubCompareReportScreen from "@/src/screens/ticket-stub-compare-report/ticketStubCompareReportScreen";
 import TicketStubCompareReportCreatedByUserScreen
     from "@/src/screens/ticket-stub-compare-report-created-by-user/ticketStubCompareReportCreatedByUserScreen";
+import TicketsNotEligiblePrizeOrderScreen from "../src/screens/tickets-not-eligible-prize-order/tickets-not-eligible-prize-order";
+import TicketsNotEligiblePrizeOrderDetailScreen from "../src/screens/tickets-not-eligible-prize-order/ticket-transfer-expertise-order-detail";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -244,6 +246,10 @@ function MainAppComponent() {
                                         {/* Báo cáo so cùi */}
                                         <Stack.Screen component={TicketStubCompareReportScreen} name={Paths.TicketStubCompareReportScreen} />
                                         <Stack.Screen component={TicketStubCompareReportCreatedByUserScreen} name={Paths.TicketStubCompareReportCreatedByUserScreen} />
+                                        {/* Bảng kê vé không đủ điều kiện lĩnh thưởng */}
+                                        <Stack.Screen component={TicketsNotEligiblePrizeOrderScreen} name={Paths.TicketsNotEligiblePrizeOrderScreen} />
+                                        <Stack.Screen component={TicketsNotEligiblePrizeOrderDetailScreen} name={Paths.TicketsNotEligiblePrizeOrderDetailScreen} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

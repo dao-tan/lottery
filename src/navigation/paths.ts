@@ -75,4 +75,7 @@ export const enum Paths {
   // Báo cáo so cùi
   TicketStubCompareReportScreen = "TicketStubCompareReportScreen",
   TicketStubCompareReportCreatedByUserScreen = "TicketStubCompareReportCreatedByUserScreen",
+  //Bảng kê vé không đủ điều kiện lĩnh thưởng
+  TicketsNotEligiblePrizeOrderScreen = "TicketsNotEligiblePrizeOrderScreen",
+  TicketsNotEligiblePrizeOrderDetailScreen = "TicketsNotEligiblePrizeOrderDetailScreen"
 }

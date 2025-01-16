@@ -92,7 +92,7 @@ const RewardScreen = () => {
         {
             icon: MonitorCheckIcon,
             label: t('lottery.ticketsNotEligiblePrizeOrder'),
-            path: Paths.TicketTransferExpertiseOrderScreen
+            path: Paths.TicketsNotEligiblePrizeOrderScreen
         },
     ];
     const options3 = [
@@ -181,7 +181,7 @@ const RewardScreen = () => {
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
                     <DashboardOptions options={options2} />
-                    {/* <DashboardOptions options={options3} /> */}
+                    <DashboardOptions options={options4} />
 
                 </VStack>
             </ScrollView>

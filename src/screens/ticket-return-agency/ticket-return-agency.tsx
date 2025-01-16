@@ -238,7 +238,7 @@ const TicketReturnOrderAgencyScreen = () => {
                 <AccessControl accessId="NEW_BTN" url="agency-ticket-return-order">
                     <Fab
                         size="lg"
-                        className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
+                        className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                         placement="bottom right"
                         onPress={navigate}
                     >

@@ -343,13 +343,18 @@
       "odd": "Lẻ",
       "personalInformation": "Thông tin cá nhân",
       "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng",
+      "ticketsNotEligiblePrizeOrderDetail": "Chi tiết bảng kê vé không đủ điều kiện lĩnh thưởng",
       "deleteRecord": "Xóa dữ liệu",
       "dataCannotRevert": "Dữ liệu không thể hoàn tác",
       "ticketStubCompareReport": "Báo cáo so cùi theo kỳ mở thưởng",
       "ticketStubCompareReportByCreatedUser": "Báo cáo so cùi theo người thực hiện",
       "value(d)": "Giá trị (đồng)",
       "numberOfReward": "Số lượng (giải)",
-      "proportionComparedToValueDuringTheBonusPeriod": "Tỷ trọng so với giá trị trong kỳ trả thưởng (%)"
+      "proportionComparedToValueDuringTheBonusPeriod": "Tỷ trọng so với giá trị trong kỳ trả thưởng (%)",
+      "rewardOrderDate": "Ngày bảng kê",
+      "payPrizeDate": "Ngày trả thưởng",
+      "ticketContent": "Nội dung vé",
+      "quantity": "Số lượng"
     },
     "com": {
       "redundant": "Thừa",

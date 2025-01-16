@@ -222,7 +222,10 @@
       "ticketCurrentStatus": "Ticket current status",
       "emailExisted": "Email existed",
       "personalInformation": "Personal Information",
-      "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng"
+      "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng",
+      "rewardOrderDate": "Reward order date",
+      "payPrizeDate": "Pay prize date",
+      "quantity": "Quantity"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",
