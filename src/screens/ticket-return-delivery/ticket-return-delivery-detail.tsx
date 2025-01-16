@@ -69,6 +69,7 @@ interface TableChildrendData {
 export interface GroupedPackageViewGrouped {
     id: string;
     name: string;
+    totalTickets: number | null;
     packages: GroupedPackageView[];
 }
 
@@ -102,7 +103,7 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
     const [total, setTotal] = useState<{codeNumber: number| null,packageCode: number| null,countedQuantity:number| null}>({ codeNumber: null, packageCode: null, countedQuantity: null });
     const [prefix, setPrefix] = useState<string>('');
     const [returnTicketTransferOrderDetailViews, setReturnTicketTransferOrderDetailViews] = useState<GroupedPackageViewGrouped[]>([]);
-    
+    const [totalCodeNumber, setTotalCodeNumber] = useState<number | null>(null);
 
 function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGrouped[] {
     const grouped = packages.reduce((acc, pkg) => {
@@ -111,6 +112,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
             acc[key] = {
                 id: pkg.id,
                 name: pkg.name,
+                totalTickets: pkg.totalTickets,
                 packages: []
             };
         }
@@ -224,11 +226,21 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
         }, [res]);
         console.log(returnTicketTransferOrderDetailViews[0]?.packages[0]?.details);
         
-        // useEffect(()=>{
-        //     let entity = returnTicketTransferOrderDetailViews
-        //     .find(e => e.details.length && e.details.some(d => d.some(d1 => d1 !== null)))
-        //     setPrefix(entity ? entity.details.find(e => e.some(d => d !== null))[0].slice(0, 2) : null)
-        // },[returnTicketTransferOrderDetailViews]);
+        useEffect(()=>{
+            const entity = returnTicketTransferOrderDetailViews.find(e => e.packages.length && e.packages.some(pkg => pkg.details.length && pkg.details.some(d => d.some(d1 => d1 !== null))));
+            const calculatedPrefix = entity ? entity.packages.find(pkg => pkg.details.some(d => d.some(d1 => d1 !== null)))?.details[0][0]?.slice(0, 2) : null;
+            setPrefix(calculatedPrefix);
+
+            const totalCodeNumber = returnTicketTransferOrderDetailViews.reduce((acc, group) => {
+                return acc + group.packages.reduce((pkgAcc, pkg) => {
+                    return pkgAcc + pkg.details.reduce((detailAcc, detail) => {
+                        return detailAcc + detail.filter(d => d !== null).length;
+                    }, 0);
+                }, 0);
+            }, 0);
+            setTotalCodeNumber(totalCodeNumber);
+        },[returnTicketTransferOrderDetailViews]);
+        console.log(prefix);
         
         
         const onRefresh = useCallback(() => {
@@ -567,8 +579,9 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                 <HStack space="md" reversed={false} >
                                                     <Box
                                                         // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                        className={`border border-border-300 rounded-lg  py-2 px-5`}
-                                                        style={{ backgroundColor: res?.statusColor}}
+                                                        className={`border border-border-300 rounded-lg  py-2 px-5 ${res.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_NEW'
+                                                        ? "bg-primary-500" : res.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
+                                                        }`}
                                                     >
                                                         <Text className='text-typography-0'>
                                                             {res?.statusName ?? '_'}
@@ -784,13 +797,14 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                         <VStack key={p.returnTicketTransferStorageOrderDetailId}>
                                             <HStack className="justify-between">
                                             <VStack className="justify-between">
-                                                <Text className="font-medium">{t('lottery.quantityCoupons')}: {p?.packageCode} </Text>
-                                                <Text className="font-medium">{t('lottery.envelopeCode')}: {p?.codeNumberPerBag}</Text>
+                                                <Text className="font-medium">{t('lottery.envelopeCode')}: {p?.packageCode}</Text>
+                                                <Text className="font-medium">{t('lottery.quantityCoupons')}: {new Intl.NumberFormat('vi-VN').format(p?.codeNumberPerBag)} </Text>
+                                                <Text className="font-medium">{t('lottery.couponCodeDetails')} {prefix?'( '+prefix +"... )":null} :</Text>
                                                 <VStack>
                                                 {p?.details?.map((d, i) => 
-                                                    <HStack key={i} className="justify-between">
+                                                    <HStack key={i}  className="">
                                                     {d.map((e, i) => (
-                                                        <Text key={i}> {e} </Text>
+                                                        <Text key={i}> {e? e.slice(2): null} </Text>
                                                     ))}
                                                     </HStack> 
                                                 )}
@@ -802,14 +816,14 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
 
                                     ))): null}
                                     <Text className="text-typography-900 text-base font-medium">
-                                        Tổng số phiếu: {data.countedQuantity}
+                                        {t('lottery.totalVotes')}: {new Intl.NumberFormat('vi-VN').format(data?.totalTickets)}
                                     </Text>
                                     </VStack>
                                     )) 
                                 ) : null}
                                 </VStack>
 
-                                    <Actionsheet
+                                    {/* <Actionsheet
                                         isOpen={modalVisible}
                                         onClose={() => setModalVisible(false)}
                                         className="flex justify-end"
@@ -861,7 +875,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                             {t('lottery.intoMoney')}:
                                                         </Text>
                                                         <Text className="text-slate-800 text-base font-semibold">
-                                                            {new Intl.NumberFormat('de-DE').format(totalChildValue ?? 0)}
+                                                            {new Intl.NumberFormat('de-DE').format(res.returnTicketCount ?? 0)}
                                                         </Text>
                                                     </HStack>
                                                 </HStack>
@@ -871,27 +885,27 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                             </View>
 
                                         </ActionsheetContent>
-                                    </Actionsheet>
+                                    </Actionsheet> */}
                                 </ScrollView>
                                 <Footer>
-                                    <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                    <VStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
                                         <HStack className="gap-2">
                                             <Text className="text-slate-800 font-semibold">
-                                                {t('lottery.quantity(ticket)')}:
+                                                {t('lottery.totalNumberVotesPerBag')}:
                                             </Text>
                                             <Text className="text-slate-800 text-base font-semibold">
-                                                {new Intl.NumberFormat('de-DE').format(totalDetailQuantity ?? 0)}
+                                                {new Intl.NumberFormat('de-DE').format(totalCodeNumber ?? 0)}
                                             </Text>
                                         </HStack>
                                         <HStack className="gap-2">
                                             <Text className="text-slate-800 font-semibold">
-                                                {t('lottery.intoMoney')}:
+                                                {t('lottery.totalTickets')}:
                                             </Text>
                                             <Text className="text-slate-800 text-base font-semibold">
-                                                {new Intl.NumberFormat('de-DE').format(totalDetailValue ?? 0)}
+                                                {new Intl.NumberFormat('de-DE').format(res.returnTicketCount ?? 0)}
                                             </Text>
                                         </HStack>
-                                    </HStack>
+                                    </VStack>
                                 </Footer>
                             </View>
                             : null

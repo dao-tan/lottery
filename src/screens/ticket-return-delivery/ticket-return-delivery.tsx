@@ -228,8 +228,10 @@ const TicketReturnDeliveryScreen = () => {
                                                     <HStack className="justify-between" space="md" reversed={false} >
                                                         <Box
                                                             // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                            className={`border border-border-300 rounded-lg  py-2 px-5 `}
-                                                            style={{ backgroundColor: item.statusColor }}
+                                                            className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_NEW'
+                                                                ? "bg-primary-500" : item.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
+                                                                }`}
+                                                            
                                                         >
                                                             <Text className='text-typography-0'>
                                                                 {t(item.statusName ?? '_')}

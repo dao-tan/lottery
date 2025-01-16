@@ -344,7 +344,11 @@
       "ticketReturnDelivery": "Phiếu bàn giao vé trả lại nhập kho lưu trữ",
       "ticketReturnDeliveryDetail": "Chi tiết phiếu bàn giao vé trả lại nhập kho",
       "quantityCoupons": "SL phiếu/bao",
-      "envelopeCode": "Mã bao"
+      "envelopeCode": "Mã bao",
+      "couponCodeDetails": "Chi tiết mã phiếu",
+      "totalTickets": "Tổng số vé tương ứng",
+      "totalNumberVotesPerBag": "Tổng số phiếu/bao",
+      "totalVotes": "Tổng số phiếu"
     },
     "com": {
       "redundant": "Thừa",
