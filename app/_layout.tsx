@@ -85,6 +85,8 @@ import TicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/
 import DetailTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/detail-ticket-printing-stock-in";
 import TicketReturnCounting2stOrderScreen from "@/src/screens/ticket-return-counting-2st-order/ticketReturnCounting2stOrder";
 import DetailTicketReturnCounting2StOrder from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
+import AggregateCountedTicketOrderScreen
+    from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -226,6 +228,9 @@ function MainAppComponent() {
                                         {/* Kế hoạch nhập kho vé */}
                                         <Stack.Screen component={TicketPrintingStockInScreen} name={Paths.TicketPrintingStockInScreen} />
                                         <Stack.Screen component={DetailTicketPrintingStockInScreen} name={Paths.DetailTicketPrintingStockInScreen} />
+
+                                        {/* Phiếu tổng hợp vé trúng đã kiểm đếm */}
+                                        <Stack.Screen component={AggregateCountedTicketOrderScreen} name={Paths.AggregateCountedTicketOrderScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

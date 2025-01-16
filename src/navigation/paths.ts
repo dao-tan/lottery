@@ -70,5 +70,11 @@ export const enum Paths {
   // Phiếu nhập kho vé
   TicketPrintingStockInScreen = 'TicketPrintingStockInScreen',
   DetailTicketPrintingStockInScreen ='DetailTicketPrintingStockInScreen',
-  PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen"
+  PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen",
+
+  // Phiếu tổng hợp vé trúng đã kiểm đếm
+  AggregateCountedTicketOrderScreen = "AggregateCountedTicketOrderScreen",
+  DetailAggregateCountedTicketOrderScreen = "DetailAggregateCountedTicketOrderScreen",
+
+
 }

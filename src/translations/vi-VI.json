@@ -340,7 +340,8 @@
       "encodeTicketOrder": "Phiếu mã hóa",
       "pile": "Cọc",
       "tep": "Tép",
-      "odd": "Lẻ"
+      "odd": "Lẻ",
+      "aggregateCountedTicketOrder": "Phiếu tổng hợp vé trúng đã kiểm đếm"
     },
     "com": {
       "redundant": "Thừa",
@@ -375,7 +376,8 @@
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
-      "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải."
+      "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
+      "searchByTotalVotes": "Tìm theo số phiếu tổng hợp"
     }
   }
 }

@@ -98,6 +98,12 @@ const RewardScreen = () => {
             label: "Phiếu bàn giao\nvé trúng thẩm định",
             path: Paths.TicketTransferExpertiseOrderScreen
         },
+
+        {
+            icon: MonitorCheckIcon,
+            label: "Phiếu tổng hợp \nvé trúng đã kiểm đếm",
+            path: Paths.AggregateCountedTicketOrderScreen
+        }
     ];
     const navigationToProfileDetail = () => {
 

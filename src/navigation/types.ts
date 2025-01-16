@@ -79,6 +79,11 @@ export type RootStackParamList = {
   // Phiếu nhập kho vé
   [Paths.TicketPrintingStockInScreen]: undefined;
   [Paths.DetailTicketPrintingStockInScreen]: { id: string };
+
+  // Phiếu tổng hợp vé trúng đã kiểm đếm
+  [Paths.AggregateCountedTicketOrderScreen] : undefined;
+  [Paths.DetailAggregateCountedTicketOrderScreen] : { id: string };
+
 };
 
 export type RootScreenProps<
