@@ -43,9 +43,9 @@ const MobileProfilePage = () => {
   const { useGetCurrentUserQuery } = useUser();
 
   const { data: userRes, error, isLoading } = useGetCurrentUserQuery();
-  if (isLoading) {
-    return <ActivityIndicator className="items-center" size="small" />
-  }
+  // if (isLoading) {
+  //   return <ActivityIndicator className="items-center" size="small" />
+  // }
   return (
     <ScrollView
     //  style={{ display: isActive ? "flex" : "none" }}
