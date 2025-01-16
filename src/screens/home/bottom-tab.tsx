@@ -83,8 +83,6 @@ const BottomTab = () => {
   );
 
   const activeScreen = filteredTabs.find((tab) => tab.label === activeTab)?.screen;
-  console.log(activeScreen);
-
   return (
     <Box className="flex-1">
       <StatusBar />
@@ -102,7 +100,6 @@ const BottomTab = () => {
         }
       </Box> */}
       <Box className="flex-1">{activeScreen}</Box>
-
       <Box className="p-4 -mt-4 items-center w-full flex md:hidden border-t border-outline-50">
         <MobileBottomTabs
           activeTab={activeTab}

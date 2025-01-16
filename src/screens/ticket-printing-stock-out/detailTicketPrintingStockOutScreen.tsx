@@ -105,7 +105,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
     // @ ------------------ Hooks ------------------ @ //
 
     // @ ------------------ Variables ------------------ @ //
-    const Tab = createMaterialTopTabNavigator();
+
     // @ ------------------ Variables ------------------ @ //
 
 

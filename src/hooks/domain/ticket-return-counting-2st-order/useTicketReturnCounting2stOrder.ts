@@ -6,8 +6,7 @@ import {
     TicketReturnCounting2stOrderDetailUpdateStatusReq
 } from "@/src/hooks/domain/return-ticket-counting-screen/types";
 import { TicketReturnCounting2stOrderRepo } from "./ticketReturnCounting2stOrderRepo";
-import { TicketReturnCounting2ndOrderService } from "../ticket-return-counting-2nd-order/ticket-return-counting-2nd-order.service";
-import { TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
+import { ReturnOrderReportParams, TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
 
 const enum TicketReturnCounting2stOrderQueryKeys {
     getDetails = "getDetails",
@@ -16,6 +15,7 @@ const enum TicketReturnCounting2stOrderQueryKeys {
     getByAgencyReport = "getByAgencyReport",
     getAllTicketReturnCounting2stOrder = 'getAllTicketReturnCounting2stOrder',
     getTicketReturnCounting2stById = 'getTicketReturnCounting2stById',
+    getNonConsumedResultReport= 'getNonConsumedResultReport'
 }
 
 
@@ -28,7 +28,12 @@ const useGetAllTicketReturnCounting2stOrder = (params?: {
         queryFn: () => TicketReturnCounting2stOrderRepo.getDetail(params),
     });
 };
-
+const useGetNonConsumedResultReport = (params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) => {
+    return useQuery({
+        queryKey: [TicketReturnCounting2stOrderQueryKeys.getNonConsumedResultReport, params],
+        queryFn: () => TicketReturnCounting2stOrderRepo.getNonConsumedResultReport(params),
+    });
+};
 // const useGetReportDetails = (params?: { codeNumber?: string }) => {
 //     return useQuery({
 //         queryKey: [ticketReturnCounting2stOrderQueryKeys.getReportDetails, params],
@@ -133,12 +138,14 @@ const useDelete = () => {
     });
 };
 
-// const useExportExcel = (ids: string[]) => {
-//     return useMutation({
-//         mutationFn: ({ ids }: { ids: string[] }) =>
-//             TicketReturnCounting2stOrderRepo.exportExcel(ids)
-//     });
-// };
+const useGetReportDetailQuery = (params?: ReturnOrderReportParams) => {
+  return useQuery({
+    // enabled: !!params?.ticketPeriodId,
+    queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails, params],
+    queryFn: () => TicketReturnCounting2stOrderRepo.getReportDetail(params),
+  });
+};
+
 const useGetAllQuery = (params) => {
 
     return useQuery({
@@ -160,6 +167,8 @@ export const useTicketReturnCounting2stOrder = () => ({
     useGetByIdQuery,
     useUpdateWorkFlow,
     useUpdateStatus,
+    useGetReportDetailQuery,
+    useGetNonConsumedResultReport,
     useDelete
     // useGetReportDetails,
     // useGetByAgencyReport,

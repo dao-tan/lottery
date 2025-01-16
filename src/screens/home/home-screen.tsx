@@ -180,7 +180,7 @@ const HomeScreen = () => {
 
             } else {
                 console.log('Ứng dụng chưa có gì mới');
-                setIsDialogOpen(true);
+                // setIsDialogOpen(true);
 
             }
         } catch (e) {

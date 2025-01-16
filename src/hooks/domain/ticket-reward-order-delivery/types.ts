@@ -97,3 +97,6 @@ export interface RewardOrderDeliverParams
         status?: string|null;
         zoneId?: string|null;
 }
+export interface TicketRewardedOrderDeliveryUpdateStatusReq {
+    statusId: string;
+}

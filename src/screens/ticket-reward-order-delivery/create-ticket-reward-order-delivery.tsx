@@ -35,7 +35,7 @@ import React from "react";
 import { ActivityIndicator, FlatList, Keyboard, RefreshControl, TextInput } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
@@ -52,6 +52,7 @@ import { TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryDetail
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { Footer } from "@expo/html-elements";
 
 const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -89,7 +90,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
         description: '',
     });
 
-    const Tab = createMaterialTopTabNavigator();
+
     const { control, handleSubmit, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
         defaultValues: {
@@ -1100,7 +1101,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
 
                 </ActionsheetContent>
             </Actionsheet>
-            {
+            <Footer className="pt-2 bg-white border-t border-border-300">
                 <Button
                     className="m-3 "
                     size="md"
@@ -1110,8 +1111,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                 >
                     {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
                 </Button>
-            }
-
+            </Footer>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {

@@ -46,7 +46,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Dimensions, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
@@ -566,7 +566,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     } `}
                                                             >
                                                                 <Text className='text-typography-0'>
-                                                                    {res?.statusName ?? '_'}
+                                                                    {t(res?.statusName ?? '_')}
                                                                 </Text>
                                                             </Box>
                                                         </HStack> */}
@@ -685,7 +685,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 numberOfLines={1}
                                                 ellipsizeMode="tail"
                                             >
-                                                {res?.createdUserName || '_'}
+                                                {res?.receivedUserName || '_'}
                                             </Text>
                                         </VStack>
                                         <VStack className="flex-1 gap-3">

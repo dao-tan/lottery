@@ -188,14 +188,13 @@ function LoginWithOTP() {
                   },
                 }}
                 render={({ field: { onChange, onBlur, value } }) => (
-                  <Input>
+                  <Input size="xl">
                     <InputField
                       placeholder={t('lottery.phoneNumber')}
                       value={value}
                       onChangeText={(text) => {
                         onChange(text.trim());
                         setPhoneNumber(text.trim());
-
                       }} onBlur={onBlur}
                       returnKeyType="done"
                     />

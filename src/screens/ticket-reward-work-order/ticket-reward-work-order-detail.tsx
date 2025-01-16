@@ -32,7 +32,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
@@ -49,10 +49,11 @@ import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateReq, PaymentO
 import { sampleImageBase64 } from "../../common/util/util";
 import { useTicketRewardWorkOrder } from "../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order";
 import { TicketRewardedWorkOrderDetailItemRes, TicketRewardedWorkOrderDetailRes, TicketRewardedWorkOrderUpdateReq, TicketRewardedWorkOrderUpdateStatusReq } from "../../hooks/domain/ticket-reward-work-order/types";
+import { Footer } from "@expo/html-elements";
 
 const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTicketRewardWordOrderByIdQuery, useUpdateTicketRewardWorkOrderMutation, useUpdateWorkflowRequestMutation, useUpdateStatusMutation } = useTicketRewardWorkOrder();
     const { data: res, error, isLoading, isError, refetch } = useTicketRewardWordOrderByIdQuery(route.params.id);
@@ -289,9 +290,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                     }}
                 />
 
-                {/* <Tab.Screen
-                        name={t('lottery.detail')}
-                        children={() => ( */}
+
                 {
                     tabIndex == 0 &&
 
@@ -316,20 +315,20 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Pressable> : null}
                                         </HStack>
                                         <Divider />
-                                        {/* {
-                                                    res?.requestId != null ?
-                                                        <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
-                                                            if (value == 'DONE') {
-                                                                handleUpdateStatus('TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED');
-                                                                return;
-                                                            }
-                                                            if (value == 'RETURN') {
-                                                                handleUpdateStatus('TICKET_REWARDED_WORK_ORDER_STATUS_NEW');
-                                                                return;
-                                                            }
-                                                            console.log(value, 'QUY TRINH');
+                                        {
+                                            res?.requestId != null ?
+                                                <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
+                                                    if (value == 'DONE') {
+                                                        handleUpdateStatus('TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED');
+                                                        return;
+                                                    }
+                                                    if (value == 'RETURN') {
+                                                        handleUpdateStatus('TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING');
+                                                        return;
+                                                    }
+                                                    console.log(value, 'QUY TRINH');
 
-                                                        }} /> : null} */}
+                                                }} /> : null}
                                         <HStack className="gap-3">
 
                                             <VStack className="flex-1 gap-3">
@@ -392,33 +391,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                                 </Text>
                                                             </Box>
                                                         </HStack> */}
-                                                <Menu
-                                                    placement="top"
-                                                    offset={5}
-                                                    //  disabledKeys={[...res?.statusId ?? '']}
-                                                    trigger={({ ...triggerProps }) => {
-                                                        return (
-                                                            <Button className={`border border-border-300 rounded-lg py-2 px-5 ${res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_NEW'
-                                                                ? 'bg-gray-700'
-                                                                : res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED'
-                                                                    ? 'bg-cyan-700'
-                                                                    : res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING'
-                                                                        ? 'bg-yellow-600' : res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_DONE'
-                                                                            ? 'bg-green-600'
-                                                                            : ''
-                                                                }`} {...triggerProps}>
-                                                                <ButtonText className='text-typography-0'>{t(res?.statusName)}</ButtonText>
-                                                            </Button>
-                                                        );
-                                                    }}
-                                                >
-                                                    <MenuItem onPress={() => res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED' ? null : handleUpdateStatus("TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED")} key="TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED" textValue="TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED">
-                                                        <MenuItemLabel size="xl">{t('com.approval')}</MenuItemLabel>
-                                                    </MenuItem>
-                                                    <MenuItem onPress={() => res?.statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING' ? null : handleUpdateStatus("TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING")} key="TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING" textValue="TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING">
-                                                        <MenuItemLabel size="xl">{t('com.processing')}</MenuItemLabel>
-                                                    </MenuItem>
-                                                </Menu>
+                                                <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />
                                             </VStack>
                                         </HStack>
                                         <HStack className="gap-3">
@@ -527,53 +500,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                     </VStack>
 
                                 </ScrollView>
-                                {
-                                    <View className="pt-4  bg-white border-t border-border-300">
-                                        {
-                                            <HStack className="justify-evenly items-center">
-                                                {
-                                                    res?.statusId === "TICKET_REWARDED_WORK_ORDER_STATUS_NEW"
-                                                        ? (
-                                                            <VStack className="gap-2 items-center">
-                                                                <Pressable onPress={() => setIsDelete(true)}>
-                                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                                </Pressable>
-                                                                <Text className="text-sm text-red-600">
-                                                                    {t('lottery.delete')}
-                                                                </Text>
-                                                            </VStack>
-                                                        ) : null
-                                                }
-                                                {/* {
-                                                            !res?.requestId
-                                                                ? (
-                                                                    <Pressable onPress={() => setIsDialogOpen(true)}>
-                                                                        <VStack className="gap-2 items-center">
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                            <Text>
-                                                                                {t('lottery.sendForApproval')}
-                                                                            </Text>
-                                                                        </VStack>
-                                                                    </Pressable>
 
-                                                                )
-                                                                : (
-                                                                    res.statusId != "TICKET_REWARDED_WORK_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
-                                                                        <VStack className="gap-2 items-center">
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                            <Text>
-                                                                                {t('lottery.recallRequest')}
-                                                                            </Text>
-                                                                        </VStack>
-                                                                    </Pressable> : null
-                                                                )
-                                                        } */}
-                                            </HStack>
-
-
-                                        }
-                                    </View>
-                                }
                             </VStack>
                         )}
 
@@ -679,7 +606,55 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                     )
                 }
             </VStack >
+            <Footer>
+                {
+                    <View className="pt-4  bg-white border-t border-border-300">
+                        {
+                            <HStack className="justify-evenly items-center">
+                                {
+                                    res?.statusId === "TICKET_REWARDED_WORK_ORDER_STATUS_NEW"
+                                        ? (
+                                            <VStack className="gap-2 items-center">
+                                                <Pressable onPress={() => setIsDelete(true)}>
+                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                                </Pressable>
+                                                <Text className="text-sm text-red-600">
+                                                    {t('lottery.delete')}
+                                                </Text>
+                                            </VStack>
+                                        ) : null
+                                }
+                                {
+                                    !res?.requestId
+                                        ? (
+                                            <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                <VStack className="gap-2 items-center">
+                                                    <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                    <Text>
+                                                        {t('lottery.sendForApproval')}
+                                                    </Text>
+                                                </VStack>
+                                            </Pressable>
 
+                                        )
+                                        : (
+                                            res.statusId != "TICKET_REWARDED_WORK_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
+                                                <VStack className="gap-2 items-center">
+                                                    <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                    <Text>
+                                                        {t('lottery.recallRequest')}
+                                                    </Text>
+                                                </VStack>
+                                            </Pressable> : null
+                                        )
+                                }
+                            </HStack>
+
+
+                        }
+                    </View>
+                }
+            </Footer>
             < SystemApprovalListPopup
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}
@@ -814,4 +789,42 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: TicketRewardedWorkOrderD
         </VStack>
     );
 };
+const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
+    return (
+        <Menu
+            //  isOpen={statusId == 'PAYMENT_ORDER_STATUS_DONE' ? false : false}
+            key={statusId}
+            placement="top"
+            offset={5}
+            disabledKeys={statusId == 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED' ? ['TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED', 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING'] : [statusId]}
+            trigger={({ ...triggerProps }) => (
+                <Button className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_NEW'
+                    ? 'bg-gray-700'
+                    : statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED'
+                        ? 'bg-cyan-700'
+                        : statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING'
+                            ? 'bg-yellow-600' : statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_DONE'
+                                ? 'bg-green-600'
+                                : ''
+                    }`} {...triggerProps}>
+                    <ButtonText className='text-typography-0'>{t(statusName)}</ButtonText>
+                </Button>
+            )}
+        >
+            <MenuItem
+                onPress={() => statusId == 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING' ? null : onStatusChange('TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING')}
+                key="TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING"
+            >
+                <MenuItemLabel size="xl">{t('com.processing')}</MenuItemLabel>
+            </MenuItem>
+            <MenuItem
+                onPress={() => statusId == 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED' ? null : onStatusChange('TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED')}
+                key="TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED"
+            >
+                <MenuItemLabel size="xl">{t('com.approval')}</MenuItemLabel>
+            </MenuItem>
+        </Menu>
+    );
+};
+
 export default DetailTicketRewardWordOrderScreen;

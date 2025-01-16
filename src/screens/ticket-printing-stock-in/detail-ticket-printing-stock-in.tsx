@@ -37,7 +37,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
@@ -59,7 +59,7 @@ import { TicketPrintingStockInReq, TicketPrintingStockInWorkflowReq } from "@/sr
 const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingStockInScreen> }) => {
     const { useTicketPrintingStockInByIdQuery, useTicketPrintingStockInUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketPrintingStockIn();
     const { data: res, error, isLoading, isError, refetch } = useTicketPrintingStockInByIdQuery(route.params.id);
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useTicketPrintingStockInUpdateMutation();
     const [isRecall, setIsRecall] = React.useState(false);
@@ -169,7 +169,7 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                     //         :
                     //         res?.ticketPrintingStockInId != null ? (
                     //             <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockInId)}>
-                    //                 <Icon as={Edit} className="text-primary" size='xl' />
+                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
                     //             </Pressable>
                     //         ) : null
                     // }

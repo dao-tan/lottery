@@ -39,6 +39,7 @@ import { useTicketPeriod } from "../../hooks/domain/ticket-period/use-ticket-per
 import Refresh from "../../components/ui/error/error";
 import { CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-company/types";
 import { useTicketReturnOrderCompany } from "../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company";
+import { Footer } from "@expo/html-elements";
 
 const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -476,18 +477,19 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
 
 
             </VStack>
-            {
-                !isUserLoading || !isTicketPeriodLoading ? <Button
-                    className="m-3 "
-                    size="md"
-                    variant="solid"
-                    onPress={onSubmit}
-                    disabled={isLoading}
-                >
-                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                </Button> : null
-            }
-
+            <Footer className="pt-2  bg-white border-t border-border-300">
+                {
+                    !isUserLoading || !isTicketPeriodLoading ? <Button
+                        className="m-3 bg-primary"
+                        size="md"
+                        variant="solid"
+                        onPress={onSubmit}
+                        disabled={isLoading}
+                    >
+                        {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                    </Button> : null
+                }
+            </Footer>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {

@@ -30,7 +30,7 @@ import React from "react";
 import { ActivityIndicator, Keyboard } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
@@ -94,7 +94,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         isUsed: true,
         ticketTransferExpertiseOrderDetails: []
     });
-    const Tab = createMaterialTopTabNavigator();
+
     const [isLoadingTicketCompare, setIsLoadingTicketCompare] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -739,15 +739,17 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                         </Footer>
                     </View>
             )}
-            <Button
-                className="m-3  "
-                size="md"
-                variant="solid"
-                onPress={onSubmit}
-                disabled={isLoading}
-            >
-                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-            </Button>
+            <Footer className="pt-2 bg-white border-t border-border-300">
+                <Button
+                    className="m-3  bg-primary"
+                    size="md"
+                    variant="solid"
+                    onPress={onSubmit}
+                    disabled={isLoading}
+                >
+                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                </Button>
+            </Footer>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {

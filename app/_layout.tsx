@@ -240,7 +240,7 @@ function MainAppComponent() {
 // import * as React from 'react';
 // import { Text, View } from 'react-native';
 // import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
-// import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+//
 // import { SafeAreaView } from 'react-native-safe-area-context';
 
 
@@ -260,7 +260,7 @@ function MainAppComponent() {
 //     );
 // }
 
-// const Tab = createMaterialTopTabNavigator();
+//
 
 // export default function App() {
 //     return (

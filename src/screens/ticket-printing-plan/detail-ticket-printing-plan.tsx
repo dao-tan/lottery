@@ -37,7 +37,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
@@ -60,7 +60,7 @@ import { API_URL } from "@/src/services/instance";
 const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingPlanScreen> }) => {
     const { useTicketPrintingPlanByIdQuery, useTicketPrintingPlanUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketPrintingPlan();
     const { data: res, error, isLoading, isError, refetch } = useTicketPrintingPlanByIdQuery(route.params.id);
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useTicketPrintingPlanUpdateMutation();
     const [isRecall, setIsRecall] = React.useState(false);

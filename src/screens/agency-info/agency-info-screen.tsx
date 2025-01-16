@@ -18,7 +18,7 @@ import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import { AgencyDetailRes, AgencyMemberRes } from "@/src/hooks/domain/agency/types";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { API_URL } from "@/src/services/instance";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
@@ -36,11 +36,12 @@ import { debounce, set } from "lodash";
 import { CmActivity } from "@/src/components/system/activity/activity";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
 
 const AgencyInfoScreen = () => {
     const [agencyId, setAgencyId] = useState('');
     const [agencyChildrenTextSearch, setAgencyChildrenTextSearch] = useState('');
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigateToEdit = (id: string, parentId: string) => {
         navigation.navigate(Paths.CreateAgencyInfoScreen, { action: Actions.Edit, id: id, parentId: parentId });
@@ -85,7 +86,7 @@ const AgencyInfoScreen = () => {
     const [refreshing, setRefreshing] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isShowCreateEditMemberPopup, setIsShowCreateEditMemberPopup] = useState(false);
-
+    const [tabIndex, setTabIndex] = React.useState(0);
     const handleCloseDialog = () => {
         setIsDialogOpen(false);
         navigation.goBack();
@@ -130,148 +131,121 @@ const AgencyInfoScreen = () => {
                         }
                     />
                 </Box>
-
-                <Tab.Navigator
-
-                    screenOptions={{
-                        tabBarActiveTintColor: '#2563eb',
-                        tabBarInactiveTintColor: 'gray',
-                        tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
-                        tabBarLabelStyle: { fontSize: 14 },
-                        tabBarStyle: { backgroundColor: '#f8f8f8' },
+                <SegmentedControl
+                    values={[t('lottery.detail'), t('lottery.members'), t('lottery.agencyChild'), t('lottery.document')]}
+                    selectedIndex={tabIndex}
+                    onChange={(event) => {
+                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
                     }}
-                >
+                    style={{
+                        height: 40,
+                        margin: 10,
+                    }}
+                />
+                {tabIndex == 0 && (
+                    <VStack className="flex-1">
+                        {isUserCurrentAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : isUserCurrentAgencyError ? <Refresh onPress={getUserAgencyCurrent} /> : (
 
-                    <Tab.Screen
-                        name={t('lottery.detail')}
-                        children={() => (
-                            <VStack>
-                                {isUserCurrentAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : isUserCurrentAgencyError ? <Refresh onPress={getUserAgencyCurrent} /> : (
-
-                                    <VStack className="h-full">
-                                        <ScrollView className="flex-1"
-                                            refreshControl={
-                                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                            }
-                                        >
-                                            <General userCurrentAgency={userCurrentAgency} fileList={fileList} />
-                                            <Address userCurrentAgency={userCurrentAgency} />
-                                        </ScrollView >
-                                    </VStack>
-                                )}
+                            <VStack className="h-full">
+                                <ScrollView className="flex-1"
+                                    refreshControl={
+                                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                    }
+                                >
+                                    <General userCurrentAgency={userCurrentAgency} fileList={fileList} />
+                                    <Address userCurrentAgency={userCurrentAgency} />
+                                </ScrollView >
                             </VStack>
-                        )
-                        }
-                    />
-                    <Tab.Screen
-                        name={t('lottery.members')}
-                        children={() => (
-                            <VStack>
-                                {isUserCurrentAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : isUserCurrentAgencyError ? <Refresh onPress={getUserAgencyCurrent} /> : (
+                        )}
+                    </VStack>
+                )
+                }
 
-                                    <VStack className="h-full">
-                                        <ScrollView className="flex-1"
-                                            refreshControl={
-                                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                            }
+                {tabIndex == 1 && (
+                    <VStack className="flex-1">
+                        {isUserCurrentAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : isUserCurrentAgencyError ? <Refresh onPress={getUserAgencyCurrent} /> : (
+
+                            <VStack className="h-full">
+                                <ScrollView className="flex-1"
+                                    refreshControl={
+                                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                    }
+                                >
+                                    <HStack className="flex flex-1  justify-end gap-3 items-center py-4 px-3">
+                                        <Button
+                                            onPress={() => (setIsShowCreateEditMemberPopup(true))}
                                         >
-                                            <HStack className="flex flex-1  justify-end gap-3 items-center py-4 px-3">
-                                                <Button
-                                                    onPress={() => (setIsShowCreateEditMemberPopup(true))}
-                                                >
-                                                    <Text className="text-white font-medium">{t('lottery.add')}</Text>
-                                                </Button>
-                                            </HStack>
-                                            <VStack className="gap-3">
-                                                <Member
-                                                    members={userCurrentAgency?.members ?? []}
-                                                    handleClosePopup={handleClose} />
-                                            </VStack>
-                                            {
-                                                isShowCreateEditMemberPopup &&
-                                                <AgencyCreateEditMemberPopup
-                                                    action={Actions.New}
-                                                    agencyId={userCurrentAgency?.businessAgencyId ?? ''}
-                                                    isShowActionSheet={isShowCreateEditMemberPopup}
-                                                    onClose={handleClose}
-
-                                                ></AgencyCreateEditMemberPopup>
-                                            }
-                                        </ScrollView >
+                                            <Text className="text-white font-medium">{t('lottery.add')}</Text>
+                                        </Button>
+                                    </HStack>
+                                    <VStack className="gap-3">
+                                        <Member
+                                            members={userCurrentAgency?.members ?? []}
+                                            handleClosePopup={handleClose} />
                                     </VStack>
-                                )}
+                                    {
+                                        isShowCreateEditMemberPopup &&
+                                        <AgencyCreateEditMemberPopup
+                                            action={Actions.New}
+                                            agencyId={userCurrentAgency?.businessAgencyId ?? ''}
+                                            isShowActionSheet={isShowCreateEditMemberPopup}
+                                            onClose={handleClose}
 
+                                        ></AgencyCreateEditMemberPopup>
+                                    }
+                                </ScrollView >
                             </VStack>
-                        )
-                        }
-                    />
-                    <Tab.Screen
-                        name={t('lottery.agencyChild')}
-                        children={() => (
-                            <VStack>
-                                {isAgencyChildrenLoading ? <ActivityIndicator className="items-center" size="small" /> : isAgencyChildrenError ? <Refresh onPress={getAgencyChildren} /> : (
+                        )}
 
-                                    <VStack className="h-full">
-                                        <ScrollView className="flex-1 p-3"
-                                            refreshControl={
-                                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                            }
+                    </VStack>
+                )
+                }
+                {tabIndex == 2 && (
+                    <VStack className="flex-1">
+                        {isAgencyChildrenLoading ? <ActivityIndicator className="items-center" size="small" /> : isAgencyChildrenError ? <Refresh onPress={getAgencyChildren} /> : (
+
+                            <VStack className="h-full">
+                                <ScrollView className="flex-1 p-3"
+                                    refreshControl={
+                                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                    }
+                                >
+                                    <HStack className="flex flex-1  justify-end gap-3 items-center pb-4 ">
+                                        <CmInput
+                                            className="flex-1"
+                                            placeholder={t('lottery.findByCodeTaxCodePhoneNumberEmail')}
+                                            inputText={agencyChildrenTextSearch}
+                                            onInputChange={(value) => {
+                                                setAgencyChildrenTextSearch(value);
+                                            }}
                                         >
-                                            <HStack className="flex flex-1  justify-end gap-3 items-center pb-4 ">
-                                                <CmInput
-                                                    className="flex-1"
-                                                    placeholder={t('lottery.findByCodeTaxCodePhoneNumberEmail')}
-                                                    inputText={agencyChildrenTextSearch}
-                                                    onInputChange={(value) => {
-                                                        setAgencyChildrenTextSearch(value);
-                                                    }}
-                                                >
 
-                                                </CmInput>
-                                                <Button
-                                                    onPress={() => userCurrentAgency?.businessAgencyId && navigateToCreateNewAgency(userCurrentAgency.businessAgencyId)}
-                                                >
-                                                    <Text className="text-white font-medium">{t('lottery.add')}</Text>
-                                                </Button>
-                                            </HStack>
-                                            <VStack className="gap-3">
-                                                <AgencyChild childAgencies={agencyChildren ?? []} navigateToAgencyChildDetail={navigateToAgencyChildDetail} />
-                                            </VStack>
-                                        </ScrollView >
+                                        </CmInput>
+                                        <Button
+                                            onPress={() => userCurrentAgency?.businessAgencyId && navigateToCreateNewAgency(userCurrentAgency.businessAgencyId)}
+                                        >
+                                            <Text className="text-white font-medium">{t('lottery.add')}</Text>
+                                        </Button>
+                                    </HStack>
+                                    <VStack className="gap-3">
+                                        <AgencyChild childAgencies={agencyChildren ?? []} navigateToAgencyChildDetail={navigateToAgencyChildDetail} />
                                     </VStack>
-                                )}
-
+                                </ScrollView >
                             </VStack>
-                        )
-                        }
-                    />
-                    < Tab.Screen
-                        name={t('lottery.document')}
-                        children={() => {
-                            return (
-                                isUserCurrentAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : isUserCurrentAgencyError ? <Refresh onPress={getUserAgencyCurrent} /> : (
-                                    userCurrentAgency?.businessAgencyId ?
-                                        <CmDocument pageId='PAGE_COLUMN_CONFIG_AGENCY' pageKey={userCurrentAgency?.businessAgencyId ?? ''} />
-                                        : null
-                                )
-                            );
-                        }}
-                    />
-                    {/* < Tab.Screen
-                        name={t('lottery.diary')}
-                        children={() => {
-                            return (
-                                isUserCurrentAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : isUserCurrentAgencyError ? <Refresh onPress={getUserAgencyCurrent} /> : (
-                                    userCurrentAgency?.businessAgencyId ?
-                                        <CmActivity pageId={"PAGE_COLUMN_CONFIG_AGENCY"} pageKey={userCurrentAgency?.businessAgencyId ?? ''} />
-                                        : null
-                                )
+                        )}
 
-                            );
-                        }}
-                    /> */}
+                    </VStack>
+                )
+                }
+                {tabIndex == 3 && (
+                    isUserCurrentAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : isUserCurrentAgencyError ? <Refresh onPress={getUserAgencyCurrent} /> : (
+                        userCurrentAgency?.businessAgencyId ?
+                            <CmDocument pageId='PAGE_COLUMN_CONFIG_AGENCY' pageKey={userCurrentAgency?.businessAgencyId ?? ''} />
+                            : null
+                    )
+                )
+                }
 
-                </Tab.Navigator >
             </VStack >
             <CustomAlertDialog
                 isOpen={isDialogOpen}

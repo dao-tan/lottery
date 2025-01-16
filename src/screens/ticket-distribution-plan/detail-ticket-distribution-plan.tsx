@@ -59,7 +59,6 @@ import { z } from "zod";
 import * as SunmiPrinterLibrary from './../../../src/index'
 import { useTicketDistributionPlan } from "@/src/hooks/domain/ticket-distribution-plan/use-ticket-distribution-plan";
 import { RouteProp } from "@react-navigation/native";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { TicketDistributionPlanDetailRes, TicketDistributionPlanUpdateReq, TicketDistributionPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-distribution-plan/types";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import CmProcess from "@/src/components/system/system-approval-list/cm-process";
@@ -71,7 +70,7 @@ import SystemApprovalListPopup from "@/src/components/system/system-approval-lis
 const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketDistributionPlanScreen> }) => {
     const { useTicketDistributionPlanByIdQuery, useTicketDistributionPlanUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketDistributionPlan();
     const { data: res, error, isLoading, isError, refetch } = useTicketDistributionPlanByIdQuery(route.params.id);
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useTicketDistributionPlanUpdateMutation();
     const [isRecall, setIsRecall] = React.useState(false);
@@ -242,7 +241,7 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                     //         :
                     //         res?.ticketDistributionPlanId != null ? (
                     //             <Pressable onPress={() => navigateToEdit(res.ticketDistributionPlanId)}>
-                    //                 <Icon as={Edit} className="text-primary" size='xl' />
+                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
                     //             </Pressable>
                     //         ) : null
                     // }
@@ -656,7 +655,7 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                                 })}
                             </VStack>
                             <Button
-                                className="w-full mx-3 mt-4 "
+                                className="w-full mx-3 mt-4 bg-primary"
                                 size="md"
                                 variant="solid"
                                 onPress={() => setShowActionSheet(false)}

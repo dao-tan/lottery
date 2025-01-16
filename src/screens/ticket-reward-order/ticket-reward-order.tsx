@@ -149,7 +149,7 @@ const TicketRewardOrderScreen = () => {
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input className="text-center md:hidden border-border-100 flex-1">
-                        <InputField size="xl"
+                        <InputField size="md"
                             placeholder={t("lottery.searchDescription")}
                             defaultValue={params.textSearch ?? ''}
                             onChangeText={(e) => {

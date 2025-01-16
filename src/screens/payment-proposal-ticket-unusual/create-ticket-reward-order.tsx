@@ -43,7 +43,7 @@ import React from "react";
 import { ActivityIndicator, Keyboard, TextInput } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
@@ -64,6 +64,7 @@ import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-rew
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import Refresh from "../../components/ui/error/error";
+import { Footer } from "@expo/html-elements";
 
 const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -922,15 +923,17 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                         </ScrollView>
                 )}
             </VStack>
-            <Button
-                className="m-3  "
-                size="md"
-                variant="solid"
-                onPress={onSubmit}
-                disabled={isLoading}
-            >
-                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-            </Button>
+            <Footer className="pt-2 bg-white border-t border-border-300">
+                <Button
+                    className="m-3  bg-primary"
+                    size="md"
+                    variant="solid"
+                    onPress={onSubmit}
+                    disabled={isLoading}
+                >
+                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                </Button>
+            </Footer>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>

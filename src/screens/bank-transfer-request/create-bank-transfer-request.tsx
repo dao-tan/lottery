@@ -21,7 +21,7 @@ import React from "react";
 import { ActivityIndicator, Keyboard } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
@@ -38,7 +38,7 @@ import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-ord
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
 import { BankTransferRequestOrderCreateReq, BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
-import { Pre } from "@expo/html-elements";
+import { Footer, Pre } from "@expo/html-elements";
 
 const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const action = route.params.action;
@@ -484,15 +484,17 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
 
                 </VStack>
             </VStack>
-            <Button
-                className="m-3 "
-                size="md"
-                variant="solid"
-                onPress={onSubmit}
-                disabled={isLoading}
-            >
-                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-            </Button>
+            <Footer className="pt-2 bg-white border-t border-border-300">
+                <Button
+                    className="m-3 bg-primary"
+                    size="md"
+                    variant="solid"
+                    onPress={onSubmit}
+                    disabled={isLoading}
+                >
+                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                </Button>
+            </Footer>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {

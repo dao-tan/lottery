@@ -1,7 +1,7 @@
 import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { TicketRewardedOrderDeliveryRes, TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryUpdateReq, RewardOrderDeliverParams } from "./types";
+import { TicketRewardedOrderDeliveryRes, TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryUpdateReq, RewardOrderDeliverParams, TicketRewardedOrderDeliveryUpdateStatusReq } from "./types";
 
 
 export const TicketRewardOrderDeliveryService = {
@@ -27,6 +27,9 @@ export const TicketRewardOrderDeliveryService = {
     // Delete a delivery
     async delete(deliveryId: string) {
         return (await apiClient.delete<Response>(`api/ticket-reward-order-deliveries/${encodeURIComponent(deliveryId)}`)).data.data;
-    }
+    },
 
+    async updateStatus(ticketTransferStorageOrderId : string,req: TicketRewardedOrderDeliveryUpdateStatusReq) {
+        return(await apiClient.put<Response<TicketRewardedOrderDeliveryDetailRes>>(`api/ticket-reward-order-deliveries/${encodeURIComponent(ticketTransferStorageOrderId )}/status`, req)).data.data;
+    },
 };

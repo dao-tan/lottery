@@ -341,7 +341,9 @@
       "pile": "Cọc",
       "tep": "Tép",
       "odd": "Lẻ",
-      "deleteRecord":"Xóa dữ liệu",
+      "personalInformation": "Thông tin cá nhân",
+      "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng",
+      "deleteRecord": "Xóa dữ liệu",
       "dataCannotRevert": "Dữ liệu không thể hoàn tác"
     },
     "com": {

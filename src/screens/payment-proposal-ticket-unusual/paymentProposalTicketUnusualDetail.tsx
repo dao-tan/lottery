@@ -46,7 +46,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Dimensions, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
@@ -581,20 +581,18 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
             <Footer>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : <View className="pt-4  bg-white border-t border-border-300">
                     <HStack className="justify-evenly items-center">
-
-                        {/* Nút Delete */}
                         {
                             res?.statusId === "PAYMENT_PROPOSAL_TICKET_UNUSUAL_STATUS_APPROVED" || res?.statusId === "PAYMENT_PROPOSAL_TICKET_UNUSUAL_STATUS_DONE"
                                 ? null
                                 : (
-                                    <VStack className="gap-2 items-center">
-                                        <Pressable onPress={() => setIsDelete(true)}>
+                                    <Pressable onPress={() => setIsDelete(true)}>
+                                        <VStack className="gap-2 items-center">
                                             <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                        </Pressable>
-                                        <Text className="text-sm text-red-600">
-                                            {t('lottery.delete')}
-                                        </Text>
-                                    </VStack>
+                                            <Text className="text-sm text-red-600">
+                                                {t('lottery.delete')}
+                                            </Text>
+                                        </VStack>
+                                    </Pressable>
                                 )
                         }
                         {

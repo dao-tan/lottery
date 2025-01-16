@@ -81,26 +81,7 @@ const TicketPrintingStockInScreen = () => {
     });
     const { data: res, error, isLoading, isError, refetch } = useGetAllTicketPrintingStockInQuery(params);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
 
-    const {
-        control,
-        formState: { errors },
-        handleSubmit,
-        reset,
-    } = useForm<userSchemaDetails>({
-        resolver: zodResolver(userSchema),
-    });
-
-    // const navigate = () => {
-    //     navigation.navigate(Paths.CreateTicketPrintingPlanScreen, { action: Actions.New });
-    // };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailTicketPrintingStockInScreen, { id });
     };
