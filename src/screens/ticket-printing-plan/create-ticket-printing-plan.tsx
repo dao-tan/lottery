@@ -867,7 +867,8 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                             className="w-full mx-3 mt-4"
                             size="md"
                             variant="solid"
-                            onPress={handleSaveCheckBox}
+                            disabled={values ? false : true}
+                            onPress={values ? handleSaveCheckBox : null}
                         >
                             <ButtonText>{t('lottery.choose')}({values.length})</ButtonText>
                         </Button>
@@ -965,7 +966,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                     <HStack className="flex-1 items-center gap-3">
                                         <CmInput
                                             className="w-full"
-                                            defaultValue={setOfPrintedNumbers?.find(e => e.setOfPrintedNumberId === selectedTicketPeriodEdit?.setOfPrintedNumberId)?.name}
+                                            defaultValue={setOfPrintedNumbers ? setOfPrintedNumbers.find(e => e.setOfPrintedNumberId === selectedTicketPeriodEdit?.setOfPrintedNumberId)?.name : ''}
                                             label=""
                                             type="select"
                                             onInputChange={function (value: string): void {
@@ -974,7 +975,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                             }}
                                             validationSchema={customerCreateSchema}
                                             options={setOfPrintedNumbers?.map((e) => ({
-                                                label: e.name.toString(),
+                                                label: e.name,
                                                 value: e.setOfPrintedNumberId ?? "",
                                             }))}
                                             handleKeyPress={handleKeyPress}

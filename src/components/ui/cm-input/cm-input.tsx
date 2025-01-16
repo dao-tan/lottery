@@ -178,7 +178,7 @@ const CmInput: React.FC<CmInputProps> = ({
                             <InputField
                                 size='md'
                                 value={value ? new Date(value).toLocaleDateString("vi-VN") : ""}
-
+                                readOnly={true}
                                 placeholder={placeholder}
                                 onChangeText={handleChange}
                                 onBlur={handleBlur}
