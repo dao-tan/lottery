@@ -85,6 +85,8 @@ import TicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/
 import DetailTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/detail-ticket-printing-stock-in";
 import TicketReturnCounting2stOrderScreen from "@/src/screens/ticket-return-counting-2st-order/ticketReturnCounting2stOrder";
 import DetailTicketReturnCounting2StOrder from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
+import TicketReturnDeliveryScreen from "@/src/screens/ticket-return-delivery/ticket-return-delivery";
+import TicketReturnDeliveryDetailScreen from "@/src/screens/ticket-return-delivery/ticket-return-delivery-detail";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -226,6 +228,10 @@ function MainAppComponent() {
                                         {/* Kế hoạch nhập kho vé */}
                                         <Stack.Screen component={TicketPrintingStockInScreen} name={Paths.TicketPrintingStockInScreen} />
                                         <Stack.Screen component={DetailTicketPrintingStockInScreen} name={Paths.DetailTicketPrintingStockInScreen} />
+
+                                        {/* Phiếu bàn giao vé trả lại nhập kho lưu trữ */}
+                                        <Stack.Screen component={TicketReturnDeliveryScreen} name={Paths.TicketReturnDeliveryScreen} />
+                                        <Stack.Screen component={TicketReturnDeliveryDetailScreen} name={Paths.TicketReturnDeliveryDetailScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

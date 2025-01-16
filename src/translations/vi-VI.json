@@ -340,7 +340,11 @@
       "encodeTicketOrder": "Phiếu mã hóa",
       "pile": "Cọc",
       "tep": "Tép",
-      "odd": "Lẻ"
+      "odd": "Lẻ",
+      "ticketReturnDelivery": "Phiếu bàn giao vé trả lại nhập kho lưu trữ",
+      "ticketReturnDeliveryDetail": "Chi tiết phiếu bàn giao vé trả lại nhập kho",
+      "quantityCoupons": "SL phiếu/bao",
+      "envelopeCode": "Mã bao"
     },
     "com": {
       "redundant": "Thừa",
