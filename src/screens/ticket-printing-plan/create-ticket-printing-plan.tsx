@@ -379,6 +379,8 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
             ticketPrintingPlanRes.details.forEach((e) => {
                 setImage([e.sampleTicketImage]);
             })
+            const newSelectedTicketPeriods = ticketPrintingPlanRes.details;
+            setSelectedTicketPeriods(newSelectedTicketPeriods)
         }
 
     }, [isDetailSuccess]);
@@ -659,21 +661,22 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                             </VStack>
                             <ScrollView>
                                 {
-                                    ticketPrintingPlanRes.details.map((e, index) => (
+                                    selectedTicketPeriods.map((e, index) => (
                                         <VStack key={index} className="gap-5">
                                             <HStack className="gap-3  p-3 justify-between">
                                                 <HStack className="flex-1 items-center">
                                                     <Pressable
                                                         onPress={() => {
-                                                            console.log('aaa');
-                                                            setValues((prev) =>
-                                                                prev.filter((item) => item !== e.ticketPeriodId)
-                                                            );
                                                             setSelectedTicketPeriods((prevState) =>
                                                                 prevState.filter(
                                                                     (item) => item.ticketPeriodId !== e.ticketPeriodId
                                                                 )
                                                             );
+                                                            setValues((prev) =>
+                                                                prev.filter((item) => item !== e.ticketPeriodId)
+                                                            );
+                                                            calculateTicketPeriodQuantity();
+                                                            calculateTotalTicketQuantity();
                                                         }}
                                                     >
                                                         <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
@@ -682,8 +685,6 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                         setShowActionSheet(false);
                                                         setSelectedTicketPeriodEdit(e);
                                                         setShowActionSheetQuantity(true);
-                                                        console.log(e);
-
                                                     }}>
                                                         <VStack className="gap-2">
                                                             <HStack space="sm" reversed={false} >
