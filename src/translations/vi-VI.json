@@ -340,7 +340,12 @@
       "encodeTicketOrder": "Phiếu mã hóa",
       "pile": "Cọc",
       "tep": "Tép",
-      "odd": "Lẻ"
+      "odd": "Lẻ",
+      "ticketStubCompareReport": "Báo cáo so cùi theo kỳ mở thưởng",
+      "ticketStubCompareReportByCreatedUser": "Báo cáo so cùi theo người thực hiện",
+      "value(d)": "Giá trị (đồng)",
+      "numberOfReward": "Số lượng (giải)",
+      "proportionComparedToValueDuringTheBonusPeriod": "Tỷ trọng so với giá trị trong kỳ trả thưởng (%)"
     },
     "com": {
       "redundant": "Thừa",
@@ -371,7 +376,9 @@
       "completed": "Hoàn thành",
       "processing": "Đang thực hiện",
       "department": "Phòng ban",
-      "filterKit": "Bộ lọc"
+      "filterKit": "Bộ lọc",
+      "stt": "STT",
+      "winPrize": "Giải trúng(đồng)"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
