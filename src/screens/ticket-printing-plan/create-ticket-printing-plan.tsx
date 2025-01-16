@@ -180,9 +180,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 });
                 return;
             }
-            // for (let i = 0; i < ticketPrintingPlanRes.details.length; i++) {
-            setValues([...ticketPrintingPlanRes.details.map(e => e.ticketPeriodId)]);
-            // }
+
             setTicketTypePrizeId(ticketTypePriceId);
             setShowActionSheet(true);
             await getTicketPeriod();
@@ -381,6 +379,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
             })
             const newSelectedTicketPeriods = ticketPrintingPlanRes.details;
             setSelectedTicketPeriods(newSelectedTicketPeriods)
+            setValues([...newSelectedTicketPeriods.map(e => e.ticketPeriodId)]);
         }
 
     }, [isDetailSuccess]);

@@ -277,6 +277,9 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                     selectedIndex={tabIndex}
                     onChange={(event) => {
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }} style={{
+                        height: 40,
+                        margin: 10,
                     }}
                 />
                 {tabIndex == 0 && (
