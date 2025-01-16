@@ -344,7 +344,17 @@
       "personalInformation": "Thông tin cá nhân",
       "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng",
       "deleteRecord": "Xóa dữ liệu",
-      "dataCannotRevert": "Dữ liệu không thể hoàn tác"
+      "dataCannotRevert": "Dữ liệu không thể hoàn tác",
+      "countingDate":"Ngày kiểm đếm",
+      "returnTicketCountingResult":"Phiếu tổng hợp kiểm đếm lần 2 vé KTTH",
+      "resultOfReturnTicketCounting":"Kết quả kiểm đếm số lượng vé ế",
+      "departmentOfFinance":"Sở Tài chính",
+      "departmentOfJustice":"Sở Tư pháp",
+      "provincialInspector":"Thanh tra tỉnh",
+      "provincialFatherlandFront":"Mặt trận Tổ quốc tỉnh",
+      "lottery.approveAt":"Đã xác nhận",
+      "confirmApproveReturnTicketCountingResult":"Xác nhận Phiếu tổng hợp kết quả kiểm đếm lần 2 vé không tiêu thụ hết",
+      "confirmApproveReturnTicketCountingResultDescription":"Thao tác xác nhận không thể hoàn tác. Ông(Bà) có chắc muốn xác nhận phiếu tổng hợp này?"
     },
     "com": {
       "redundant": "Thừa",

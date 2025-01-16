@@ -1,8 +1,21 @@
-﻿import React, { Fragment, useCallback, useState } from 'react';
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { Actions, RootStackParamList } from "@/src/navigation/types";
+﻿import * as SunmiPrinterLibrary from "@/src";
+import { CmActivity } from "@/src/components/system/activity/activity";
+import { CmDocument } from "@/src/components/system/document/document";
+import CmProcess from "@/src/components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from '@/src/components/system/system-approval-list/popup-approval-list';
+import Refresh from "@/src/components/ui/error/error";
+import MobileHeader from "@/src/components/ui/header/header";
+import { useUser } from "@/src/hooks";
+import {
+    TicketReturnCounting2stOrderReq,
+    TicketReturnCounting2stOrderUpdateWorkflowRequestReq
+} from "@/src/hooks/domain/ticket-return-counting-2st-order/types";
+import {
+    useTicketReturnCounting2stOrder
+} from "@/src/hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
 import { Paths } from "@/src/navigation/paths";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
+import { API_URL } from '@/src/services/instance';
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -29,7 +42,6 @@ import {
     Heading,
     HStack,
     Icon,
-    Image,
     Pressable,
     ScrollView,
     Text,
@@ -40,29 +52,14 @@ import {
     View,
     VStack
 } from "@common-ui";
-import * as SunmiPrinterLibrary from "@/src";
-import MobileHeader from "@/src/components/ui/header/header";
-import { t } from "i18next";
-import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import { ActivityIndicator, RefreshControl } from "react-native";
-import Refresh from "@/src/components/ui/error/error";
-import CmProcess from "@/src/components/system/system-approval-list/cm-process";
-import { CmDocument } from "@/src/components/system/document/document";
-import { CmActivity } from "@/src/components/system/activity/activity";
-import {
-    useTicketReturnCounting2stOrder
-} from "@/src/hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
-import {
-    TicketReturnCounting2stOrderReq,
-    TicketReturnCounting2stOrderUpdateWorkflowRequestReq
-} from "@/src/hooks/domain/ticket-return-counting-2st-order/types";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { t } from "i18next";
+import { SendIcon } from "lucide-react-native";
 import moment from "moment";
-import { useUser } from "@/src/hooks";
-import { CondPairNullary } from 'lodash';
-import { useTicketReturnCounting2ndOrder } from '@/src/hooks/domain/ticket-return-counting-2nd-order/use-ticket-return-counting-2nd-order';
-import { API_URL } from '@/src/services/instance';
-import SystemApprovalListPopup from '@/src/components/system/system-approval-list/popup-approval-list';
+import React, { useCallback, useState } from 'react';
+import { ActivityIndicator, RefreshControl } from "react-native";
 
 const DetailTicketReturnCounting2StOrder = ({ route }: {
     route: RouteProp<RootStackParamList, Paths.DetailTicketReturnCounting2stOrderScreen>

@@ -55,6 +55,9 @@ export type RootStackParamList = {
   [Paths.CreateTicketReturnCounting2stOrderScreen]: { action: Actions, id?: string };
   [Paths.DetailTicketReturnCounting2stOrderScreen]: { id: string };
 
+  [Paths.ReturnCountingTicketResultScreen]: undefined //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
+  [Paths.DetailReturnCountingTicketResultScreen]: { id: string };
+
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   [Paths.TicketNonConsumedResultReport]: undefined;
 
