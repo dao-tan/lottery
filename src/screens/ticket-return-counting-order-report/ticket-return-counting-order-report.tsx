@@ -5,8 +5,6 @@ import CmInput from "@/src/components/ui/cm-input/cm-input";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import { ReturnOrderReportParams, TicketReturnCounting2stOrderReportRes } from "@/src/hooks/domain/ticket-return-counting-2nd-order/types";
-import { useTicketReturnCounting2ndOrder } from "@/src/hooks/domain/ticket-return-counting-2nd-order/use-ticket-return-counting-2nd-order";
 import { RootStackParamList } from "@/src/navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
@@ -15,14 +13,12 @@ import { Box, FilterIcon, ChevronLeftIcon } from "lucide-react-native";
 import React, { useState } from "react";
 import { View, Pressable, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
 import { number, z } from "zod";
+import { ReturnOrderReportParams, TicketReturnCounting2stOrderReportRes } from "../../hooks/domain/ticket-return-counting-2st-order/types";
+import { useTicketReturnCounting2stOrder } from "../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
 
 const TicketReturnCounting2ndOrderScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
-    const [showActionsheet, setShowActionsheet] = useState(false)
-    const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
-    const handleClose = () => setShowActionsheet(false);
-    const handleCloseStatus = () => setShowActionsheetStatus(false);
-    const { useGetReportDetailQuery } = useTicketReturnCounting2ndOrder();
+    const { useGetReportDetailQuery } = useTicketReturnCounting2stOrder();
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" });
     const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({
@@ -39,27 +35,10 @@ const TicketReturnCounting2ndOrderScreen = () => {
         localParams,
     );
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
-
     const [refreshing, setRefreshing] = React.useState(false);
-    // const debouncedSearch = debounce((text: string) => {
-    //     params.textSearch = text;
-    //     refetch();
-    // }, 300);
 
     const handleSearch = async () => {
         await refetch();
-    };
-    const handleFilter = () => {
-        console.log(localParams);
-        setParams(localParams);
-        setShowActionsheet(false);
     };
 
     const onRefresh = React.useCallback(() => {

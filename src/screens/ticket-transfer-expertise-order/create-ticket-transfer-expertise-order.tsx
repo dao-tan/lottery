@@ -739,15 +739,17 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                         </Footer>
                     </View>
             )}
-            <Button
-                className="m-3  bg-blue-600"
-                size="md"
-                variant="solid"
-                onPress={onSubmit}
-                disabled={isLoading}
-            >
-                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-            </Button>
+            <Footer className="pt-2 bg-white border-t border-border-300">
+                <Button
+                    className="m-3  bg-blue-600"
+                    size="md"
+                    variant="solid"
+                    onPress={onSubmit}
+                    disabled={isLoading}
+                >
+                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                </Button>
+            </Footer>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {

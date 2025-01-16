@@ -46,6 +46,7 @@ import { RefreshControl } from "react-native-gesture-handler";
 import { Footer } from "@expo/html-elements";
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import moment from "moment";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
@@ -89,7 +90,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
     const [totalChildValue, setTotalChildValue] = useState<number>(0);
     const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
     const [modalVisible, setModalVisible] = useState(false);
-
+    const [tabIndex, setTabIndex] = React.useState(0);
     const [totalDetailQuantity, settotalDetailQuantity] = useState<number>(0);
     const [totalDetailValue, settotalDetailValue] = useState<number>(0);
 
@@ -368,342 +369,339 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketTransferStorageOrderCreate')} />
                 </Box>
+                <SegmentedControl
+                    values={[t('lottery.detail'), t('lottery.handoverInformation')]}
+                    selectedIndex={tabIndex}
+                    onChange={(event) => {
+                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }} style={{
+                        height: 40,
+                        margin: 10,
+                    }}
+                />
+                {tabIndex == 0 && (
+                    <VStack className="h-full w-full bg-background-0">
+                        {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                            <ScrollView showsVerticalScrollIndicator={false}
+                                contentContainerStyle={{
+                                    paddingBottom: 160,
+                                    flexGrow: 1,
+                                }}>
+                                <VStack className="gap-4 p-4 w-full">
+                                    <CmFormInput
+                                        isRequired={true}
+                                        className="w-full"
+                                        name="ticketTransferStorageOrderId"
+                                        control={control}
+                                        placeholder="lottery.autoGenerateCode"
+                                        label="lottery.votes"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={isLoading || action == Actions.Edit}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                            ticketTransferStorageOrderReq.ticketTransferStorageOrderId = value;
+                                        }}
+                                    />
+                                    <Pressable onPress={showCalendar}>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketTransferStorageOrderDate"
+                                            control={control}
+                                            label="lottery.handoverDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar()}
+                                            type="datepicker" />
+                                    </Pressable>
+                                    <Pressable onPress={showCalendar2}>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="stubsExpertiseStartDate"
+                                            control={control}
+                                            label="lottery.appraisalStartDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={isLoading || action == Actions.Edit}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar2()}
+                                            type="datepicker" />
+                                    </Pressable>
+                                    <Pressable onPress={showCalendar}>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="stubsExpertiseEndDate"
+                                            control={control}
+                                            label="lottery.appraisalEndDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={isLoading || action == Actions.Edit}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar3()}
+                                            type="datepicker" />
+                                    </Pressable>
+                                    <CmFormInput
+                                        isReadOnly={true}
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="ticketTypeName"
+                                        control={control}
+                                        label="com.itemType"
+                                        type="text"
+                                        validationSchema={customerCreateSchema}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="ticketTypePriceName"
+                                        control={control}
+                                        label="lottery.faceValue"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            ticketTransferStorageOrderReq.ticketTypePriceId = value;
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={ticketTypes?.map((e) => ({
+                                            label: e.name.toString(),
+                                            value: e.ticketTypePriceId ?? "",
+                                        }))}
+                                        isReadOnly={Actions.Edit == action}
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="deliveryByName"
+                                        control={control}
+                                        isReadOnly={isLoading}
+                                        label="lottery.deliver"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            ticketTransferStorageOrderReq.deliveryById = value;
+                                            handleDepartmentUserDelivery(value);
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={users?.map((e) => ({
+                                            label: e.fullName ?? "",
+                                            value: e.id ?? "",
+                                        }))}
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                    />
 
-                <Tab.Navigator
-                    screenOptions={{
-                        tabBarActiveTintColor: '#2563eb',
-                        tabBarInactiveTintColor: 'gray',
-                        tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
-                        tabBarLabelStyle: { fontSize: 14 },
-                        tabBarStyle: { backgroundColor: '#f8f8f8' },
-                    }}>
-                    <Tab.Screen
-                        name={t('lottery.detail')}
-                        children={() => (
-                            <VStack className="h-full w-full bg-background-0">
-                                {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
-                                    <ScrollView showsVerticalScrollIndicator={false}
-                                        contentContainerStyle={{
-                                            paddingBottom: 160,
-                                            flexGrow: 1,
-                                        }}>
-                                        <VStack className="gap-4 p-4 w-full">
-                                            <CmFormInput
-                                                isRequired={true}
-                                                className="w-full"
-                                                name="ticketTransferStorageOrderId"
-                                                control={control}
-                                                placeholder="lottery.autoGenerateCode"
-                                                label="lottery.votes"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={isLoading || action == Actions.Edit}
-                                                validationSchema={customerCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                    ticketTransferStorageOrderReq.ticketTransferStorageOrderId = value;
-                                                }}
-                                            />
-                                            <Pressable onPress={showCalendar}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="ticketTransferStorageOrderDate"
-                                                    control={control}
-                                                    label="lottery.handoverDate"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
-                                                    validationSchema={customerCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendar()}
-                                                    type="datepicker" />
-                                            </Pressable>
-                                            <Pressable onPress={showCalendar2}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="stubsExpertiseStartDate"
-                                                    control={control}
-                                                    label="lottery.appraisalStartDate"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={isLoading || action == Actions.Edit}
-                                                    validationSchema={customerCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendar2()}
-                                                    type="datepicker" />
-                                            </Pressable>
-                                            <Pressable onPress={showCalendar}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="stubsExpertiseEndDate"
-                                                    control={control}
-                                                    label="lottery.appraisalEndDate"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={isLoading || action == Actions.Edit}
-                                                    validationSchema={customerCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendar3()}
-                                                    type="datepicker" />
-                                            </Pressable>
-                                            <CmFormInput
-                                                isReadOnly={true}
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="ticketTypeName"
-                                                control={control}
-                                                label="com.itemType"
-                                                type="text"
-                                                validationSchema={customerCreateSchema}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="ticketTypePriceName"
-                                                control={control}
-                                                label="lottery.faceValue"
-                                                type="select"
-                                                isRequired={true}
-                                                onInputChange={function (value: string): void {
-                                                    ticketTransferStorageOrderReq.ticketTypePriceId = value;
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={ticketTypes?.map((e) => ({
-                                                    label: e.name.toString(),
-                                                    value: e.ticketTypePriceId ?? "",
-                                                }))}
-                                                isReadOnly={Actions.Edit == action}
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="deliveryByName"
-                                                control={control}
-                                                isReadOnly={isLoading}
-                                                label="lottery.deliver"
-                                                type="select"
-                                                isRequired={true}
-                                                onInputChange={function (value: string): void {
-                                                    ticketTransferStorageOrderReq.deliveryById = value;
-                                                    handleDepartmentUserDelivery(value);
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={users?.map((e) => ({
-                                                    label: e.fullName ?? "",
-                                                    value: e.id ?? "",
-                                                }))}
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                            />
-
-                                            <CmFormInput
-                                                isReadOnly={true}
-                                                className="flex-1"
-                                                name="deliveryByDepartmentName"
-                                                control={control}
-                                                label="lottery.deliveryUnit"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={customerCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                }}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="receivedByName"
-                                                control={control}
-                                                isReadOnly={isLoading}
-                                                label="lottery.receiveBy"
-                                                type="select"
-                                                isRequired={true}
-                                                onInputChange={function (value: string): void {
-                                                    ticketTransferStorageOrderReq.receivedById = value;
-                                                    handleDepartmentUserReceive(value);
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={users?.map((e) => ({
-                                                    label: e.fullName ?? "",
-                                                    value: e.id ?? "",
-                                                }))}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                isReadOnly={true}
-                                                className="flex-1"
-                                                name="receivedByDepartmentName"
-                                                control={control}
-                                                label="lottery.unitReceiveBy"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={customerCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                }}
-                                            />
-                                            <Text className="text-lg text-black font-medium">
-                                                {t('lottery.note')}
-                                            </Text>
-                                            <Textarea size="lg" isReadOnly={isLoading}>
-                                                <TextareaInput className='text-black text-xl' defaultValue={ticketTransferStorageOrderReq.remark ?? ''}
-                                                    onChangeText={(value) => {
-                                                        ticketTransferStorageOrderReq.remark = value;
-                                                    }}
-                                                />
-                                            </Textarea>
-                                        </VStack>
-                                    </ScrollView>
-                                )}
-                            </VStack>
+                                    <CmFormInput
+                                        isReadOnly={true}
+                                        className="flex-1"
+                                        name="deliveryByDepartmentName"
+                                        control={control}
+                                        label="lottery.deliveryUnit"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                        }}
+                                    />
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="receivedByName"
+                                        control={control}
+                                        isReadOnly={isLoading}
+                                        label="lottery.receiveBy"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            ticketTransferStorageOrderReq.receivedById = value;
+                                            handleDepartmentUserReceive(value);
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={users?.map((e) => ({
+                                            label: e.fullName ?? "",
+                                            value: e.id ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        isReadOnly={true}
+                                        className="flex-1"
+                                        name="receivedByDepartmentName"
+                                        control={control}
+                                        label="lottery.unitReceiveBy"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                        }}
+                                    />
+                                    <Text className="text-lg text-black font-medium">
+                                        {t('lottery.note')}
+                                    </Text>
+                                    <Textarea size="lg" isReadOnly={isLoading}>
+                                        <TextareaInput className='text-black text-xl' defaultValue={ticketTransferStorageOrderReq.remark ?? ''}
+                                            onChangeText={(value) => {
+                                                ticketTransferStorageOrderReq.remark = value;
+                                            }}
+                                        />
+                                    </Textarea>
+                                </VStack>
+                            </ScrollView>
                         )}
-                    />
+                    </VStack>
+                )}
 
-                    <Tab.Screen
-                        name={t('lottery.handoverInformation')}
-                        children={() => (
-                            isLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                                <View className="h-[71vh] w-full bg-background-0">
-                                    <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
-                                        <HStack className="flex justify-between items-center">
-                                            <Text
-                                                className="text-typography-900 font-bold flex-shrink"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                {tabIndex == 1 && (
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                        <View className="h-[71vh] w-full bg-background-0">
+                            <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                <HStack className="flex justify-between items-center">
+                                    <Text
+                                        className="text-typography-900 font-bold flex-shrink"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.handoverInformation')}
+                                    </Text>
+                                    <HStack className="gap-2">
+                                        <Button
+                                            onPress={getComparedTicketData}
+                                            size="md"
+                                            variant="solid"
+                                        >
+                                            <ButtonText>{t('lottery.getAppraisedTicketData')}</ButtonText>
+                                        </Button>
+                                        {/* <Icon as={QrCodeIcon} className="text-typography-500 w-10 h-10" /> */}
+                                    </HStack>
+                                </HStack>
+                                <Divider />
+                                {
+                                    <View className="h-full pt-3">
+                                        <ScrollView className="h-full"
+                                            refreshControl={
+                                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                            }>
+                                            <VStack className="my-4 gap-5 px-4">
+                                                {Array.isArray(groupedData) && groupedData.length > 0 ? (
+                                                    groupedData.map((item, index) => {
+                                                        return (
+                                                            <Pressable key={index} onPress={() => onPressDetail(item.details)}>
+                                                                <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                                    <Text
+                                                                        className="text-typography-900 text-base font-medium"
+                                                                        numberOfLines={2} // Limit to 2 lines
+                                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                    >
+                                                                        {t('lottery.ticketPeriod')}:  #{item.ticketPeriodId}
+                                                                    </Text>
+                                                                    <HStack space="sm" reversed={false} >
+                                                                        <Text
+                                                                            className="text-typography-900 text-base font-medium"
+                                                                        >{t('lottery.rewardDate')}: </Text>
+                                                                        <Text>{item.rewardDate ? moment(item.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
+                                                                    </HStack>
+                                                                </VStack>
+                                                            </Pressable>
+                                                        );
+                                                    })
+                                                ) : null}
+                                            </VStack>
+
+                                            <Actionsheet
+                                                isOpen={modalVisible}
+                                                onClose={() => setModalVisible(false)}
+                                                className="flex justify-end"
                                             >
-                                                {t('lottery.handoverInformation')}
-                                            </Text>
-                                            <HStack className="gap-2">
-                                                <Button
-                                                    onPress={getComparedTicketData}
-                                                    size="md"
-                                                    variant="solid"
-                                                >
-                                                    <ButtonText>{t('lottery.getAppraisedTicketData')}</ButtonText>
-                                                </Button>
-                                                {/* <Icon as={QrCodeIcon} className="text-typography-500 w-10 h-10" /> */}
-                                            </HStack>
-                                        </HStack>
-                                        <Divider />
-                                        {
-                                            <View className="h-full pt-3">
-                                                <ScrollView className="h-full"
-                                                    refreshControl={
-                                                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                                    }>
-                                                    <VStack className="my-4 gap-5 px-4">
-                                                        {Array.isArray(groupedData) && groupedData.length > 0 ? (
-                                                            groupedData.map((item, index) => {
-                                                                return (
-                                                                    <Pressable key={index} onPress={() => onPressDetail(item.details)}>
-                                                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                                                            <Text
-                                                                                className="text-typography-900 text-base font-medium"
-                                                                                numberOfLines={2} // Limit to 2 lines
-                                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                                            >
-                                                                                {t('lottery.ticketPeriod')}:  #{item.ticketPeriodId}
-                                                                            </Text>
-                                                                            <HStack space="sm" reversed={false} >
-                                                                                <Text
-                                                                                    className="text-typography-900 text-base font-medium"
-                                                                                >{t('lottery.rewardDate')}: </Text>
-                                                                                <Text>{item.rewardDate ? moment(item.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
-                                                                            </HStack>
-                                                                        </VStack>
-                                                                    </Pressable>
-                                                                );
-                                                            })
-                                                        ) : null}
-                                                    </VStack>
+                                                <ActionsheetBackdrop></ActionsheetBackdrop>
+                                                <ActionsheetContent >
+                                                    <ActionsheetDragIndicatorWrapper>
+                                                        <ActionsheetDragIndicator />
+                                                    </ActionsheetDragIndicatorWrapper>
+                                                    <View className="bg-white  p-5 rounded-lg w-full h-[80vh]">
+                                                        <ScrollView>
+                                                            <VStack className="my-4 gap-5 px-4">
+                                                                {Array.isArray(childrendDatas) && childrendDatas.length > 0 ? (
+                                                                    childrendDatas.map((item, index) => {
+                                                                        return (
+                                                                            <Pressable key={index}>
+                                                                                <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                                                    <Text
+                                                                                        className="text-typography-900 text-base font-medium"
+                                                                                        numberOfLines={2} // Limit to 2 lines
+                                                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                                    >
+                                                                                        {t('lottery.winningPrize')}:  {new Intl.NumberFormat('de-DE').format(item.prizePrice)}
+                                                                                    </Text>
+                                                                                    <HStack space="sm" reversed={false} >
+                                                                                        <Text
+                                                                                            className="text-typography-900 text-base font-medium"
+                                                                                        >{t('lottery.qtyByAgency')}: </Text>
+                                                                                        <Text>{item.quantity}</Text>
+                                                                                    </HStack>
+                                                                                </VStack>
+                                                                            </Pressable>
+                                                                        );
+                                                                    })
+                                                                ) : null}
+                                                            </VStack>
+                                                        </ScrollView>
+                                                        <HStack className="text-lg my-2 p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                                            <HStack className="gap-2">
+                                                                <Text className="text-slate-800 font-semibold">
+                                                                    {t('lottery.quantity(ticket)')}:
+                                                                </Text>
+                                                                <Text className="text-slate-800 text-base font-semibold">
+                                                                    {new Intl.NumberFormat('de-DE').format(totalChildQuantity ?? 0)}
+                                                                </Text>
+                                                            </HStack>
+                                                            <HStack className="gap-2">
+                                                                <Text className="text-slate-800 font-semibold">
+                                                                    {t('lottery.intoMoney')}:
+                                                                </Text>
+                                                                <Text className="text-slate-800 text-base font-semibold">
+                                                                    {new Intl.NumberFormat('de-DE').format(totalChildValue ?? 0)}
+                                                                </Text>
+                                                            </HStack>
+                                                        </HStack>
+                                                        <Button onPress={() => setModalVisible(false)}>
+                                                            <Text className="text-white">Close</Text>
+                                                        </Button>
+                                                    </View>
 
-                                                    <Actionsheet
-                                                        isOpen={modalVisible}
-                                                        onClose={() => setModalVisible(false)}
-                                                        className="flex justify-end"
-                                                    >
-                                                        <ActionsheetBackdrop></ActionsheetBackdrop>
-                                                        <ActionsheetContent >
-                                                            <ActionsheetDragIndicatorWrapper>
-                                                                <ActionsheetDragIndicator />
-                                                            </ActionsheetDragIndicatorWrapper>
-                                                            <View className="bg-white  p-5 rounded-lg w-full h-[80vh]">
-                                                                <ScrollView>
-                                                                    <VStack className="my-4 gap-5 px-4">
-                                                                        {Array.isArray(childrendDatas) && childrendDatas.length > 0 ? (
-                                                                            childrendDatas.map((item, index) => {
-                                                                                return (
-                                                                                    <Pressable key={index}>
-                                                                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                                                                            <Text
-                                                                                                className="text-typography-900 text-base font-medium"
-                                                                                                numberOfLines={2} // Limit to 2 lines
-                                                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                                                            >
-                                                                                                {t('lottery.winningPrize')}:  {new Intl.NumberFormat('de-DE').format(item.prizePrice)}
-                                                                                            </Text>
-                                                                                            <HStack space="sm" reversed={false} >
-                                                                                                <Text
-                                                                                                    className="text-typography-900 text-base font-medium"
-                                                                                                >{t('lottery.qtyByAgency')}: </Text>
-                                                                                                <Text>{item.quantity}</Text>
-                                                                                            </HStack>
-                                                                                        </VStack>
-                                                                                    </Pressable>
-                                                                                );
-                                                                            })
-                                                                        ) : null}
-                                                                    </VStack>
-                                                                </ScrollView>
-                                                                <HStack className="text-lg my-2 p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
-                                                                    <HStack className="gap-2">
-                                                                        <Text className="text-slate-800 font-semibold">
-                                                                            {t('lottery.quantity(ticket)')}:
-                                                                        </Text>
-                                                                        <Text className="text-slate-800 text-base font-semibold">
-                                                                            {new Intl.NumberFormat('de-DE').format(totalChildQuantity ?? 0)}
-                                                                        </Text>
-                                                                    </HStack>
-                                                                    <HStack className="gap-2">
-                                                                        <Text className="text-slate-800 font-semibold">
-                                                                            {t('lottery.intoMoney')}:
-                                                                        </Text>
-                                                                        <Text className="text-slate-800 text-base font-semibold">
-                                                                            {new Intl.NumberFormat('de-DE').format(totalChildValue ?? 0)}
-                                                                        </Text>
-                                                                    </HStack>
-                                                                </HStack>
-                                                                <Button onPress={() => setModalVisible(false)}>
-                                                                    <Text className="text-white">Close</Text>
-                                                                </Button>
-                                                            </View>
+                                                </ActionsheetContent>
+                                            </Actionsheet>
+                                        </ScrollView>
+                                    </View>
+                                }
+                            </VStack>
+                            <Footer>
+                                <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                    <HStack className="gap-2">
+                                        <Text className="text-slate-800 font-semibold">
+                                            {t('lottery.quantity(ticket)')}:
+                                        </Text>
+                                        <Text className="text-slate-800 text-base font-semibold">
+                                            {new Intl.NumberFormat('de-DE').format(totalDetailQuantity ?? 0)}
+                                        </Text>
+                                    </HStack>
+                                    <HStack className="gap-2">
+                                        <Text className="text-slate-800 font-semibold">
+                                            {t('lottery.intoMoney')}:
+                                        </Text>
+                                        <Text className="text-slate-800 text-base font-semibold">
+                                            {new Intl.NumberFormat('de-DE').format(totalDetailValue ?? 0)}
+                                        </Text>
+                                    </HStack>
+                                </HStack>
+                            </Footer>
+                        </View>
+                )}
 
-                                                        </ActionsheetContent>
-                                                    </Actionsheet>
-                                                </ScrollView>
-                                            </View>
-                                        }
-                                    </VStack>
-                                    <Footer>
-                                        <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
-                                            <HStack className="gap-2">
-                                                <Text className="text-slate-800 font-semibold">
-                                                    {t('lottery.quantity(ticket)')}:
-                                                </Text>
-                                                <Text className="text-slate-800 text-base font-semibold">
-                                                    {new Intl.NumberFormat('de-DE').format(totalDetailQuantity ?? 0)}
-                                                </Text>
-                                            </HStack>
-                                            <HStack className="gap-2">
-                                                <Text className="text-slate-800 font-semibold">
-                                                    {t('lottery.intoMoney')}:
-                                                </Text>
-                                                <Text className="text-slate-800 text-base font-semibold">
-                                                    {new Intl.NumberFormat('de-DE').format(totalDetailValue ?? 0)}
-                                                </Text>
-                                            </HStack>
-                                        </HStack>
-                                    </Footer>
-                                </View>
-                        )}
-                    />
-                </Tab.Navigator>
+            </VStack>
+            <Footer className="pt-2 bg-white border-t border-border-300">
                 <Button
                     className="m-3 bg-blue-600"
                     size="md"
@@ -713,9 +711,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                 >
                     {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
                 </Button>
-
-            </VStack>
-
+            </Footer>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {

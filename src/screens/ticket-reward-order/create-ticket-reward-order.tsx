@@ -64,6 +64,7 @@ import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-rew
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import Refresh from "../../components/ui/error/error";
+import { Footer } from "@expo/html-elements";
 
 const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -765,7 +766,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     errors={errors}
                                                     isReadOnly={true}
                                                     validationSchema={customerCreateSchema}
-                                                    handleInPutPress={() => showCalendar()}
+                                                    handleInPutPress={() => setCalendarCitizenCardIssuedDate(true)}
                                                     type="datepicker" />
                                             </Pressable>
                                             {/* <FormControl isReadOnly={isLoading} size="lg">
@@ -922,15 +923,17 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                         </ScrollView>
                 )}
             </VStack>
-            <Button
-                className="m-3  bg-blue-600"
-                size="md"
-                variant="solid"
-                onPress={onSubmit}
-                disabled={isLoading}
-            >
-                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-            </Button>
+            <Footer className="pt-2 bg-white border-t border-border-300">
+                <Button
+                    className="m-3  bg-blue-600"
+                    size="md"
+                    variant="solid"
+                    onPress={onSubmit}
+                    disabled={isLoading}
+                >
+                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                </Button>
+            </Footer>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>

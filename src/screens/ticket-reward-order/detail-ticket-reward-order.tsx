@@ -566,7 +566,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     } `}
                                                             >
                                                                 <Text className='text-typography-0'>
-                                                                    {res?.statusName ?? '_'}
+                                                                    {t(res?.statusName ?? '_')}
                                                                 </Text>
                                                             </Box>
                                                         </HStack> */}
@@ -685,7 +685,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                 numberOfLines={1}
                                                 ellipsizeMode="tail"
                                             >
-                                                {res?.createdUserName || '_'}
+                                                {res?.receivedUserName || '_'}
                                             </Text>
                                         </VStack>
                                         <VStack className="flex-1 gap-3">

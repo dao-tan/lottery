@@ -81,26 +81,7 @@ const TicketPrintingStockInScreen = () => {
     });
     const { data: res, error, isLoading, isError, refetch } = useGetAllTicketPrintingStockInQuery(params);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
 
-    const {
-        control,
-        formState: { errors },
-        handleSubmit,
-        reset,
-    } = useForm<userSchemaDetails>({
-        resolver: zodResolver(userSchema),
-    });
-
-    // const navigate = () => {
-    //     navigation.navigate(Paths.CreateTicketPrintingPlanScreen, { action: Actions.New });
-    // };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailTicketPrintingStockInScreen, { id });
     };
@@ -152,7 +133,7 @@ const TicketPrintingStockInScreen = () => {
                     </Input>
                 </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    res&& <ScrollView className="px-4" refreshControl={
+                    res && <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5">
@@ -307,14 +288,14 @@ const TicketPrintingStockInScreen = () => {
                         </VStack>
                         <VStack className="gap-5">
                             <Divider />
-                                <HStack className="w-full justify-between gap-2">
-                                    <CmInput className="flex-1" type="select" inputText={localParams.vendorId ?? ''} options={vendors.map(val => ({
-                                        label: t(val.name),
-                                        value: t(val.businessVendorId)
-                                        }))} label={t("lottery.vendor")} onInputChange={function (value: string): void {
-                                            localParams.vendorId = value;
-                                        }} />
-                                </HStack>
+                            <HStack className="w-full justify-between gap-2">
+                                <CmInput className="flex-1" type="select" inputText={localParams.vendorId ?? ''} options={vendors.map(val => ({
+                                    label: t(val.name),
+                                    value: t(val.businessVendorId)
+                                }))} label={t("lottery.vendor")} onInputChange={function (value: string): void {
+                                    localParams.vendorId = value;
+                                }} />
+                            </HStack>
                             <Divider />
                         </VStack>
                     </VStack>

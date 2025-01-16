@@ -51,7 +51,6 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
                                         uri: API_URL ?? '' + item.createdUserImage,
                                     }}
                                 />
-                                <AvatarBadge />
                             </Avatar>
 
                             {/* Name, Content, and Date */}
@@ -60,7 +59,7 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
                                     {item.createdUserName}
                                 </Text>
                                 <Text className="text-md text-typography-700">
-                                    {item.content}
+                                    {t(item.content)}
                                 </Text>
                                 <Text className="text-md text-gray-500">
                                     {item.createDate ? moment(item.createDate).format('DD/MM/YYYY HH:mm') : '_'}

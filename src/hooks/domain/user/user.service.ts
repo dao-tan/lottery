@@ -9,7 +9,7 @@ async getUserCurrent ()  {
 },
 
     async userEdit(id: string, req: UserReq) {
-        return (await apiClient.put<Response>(`/api/users/${encodeURIComponent(id)}`, req)).data;
+        return (await apiClient.put<Response>(`api/users/${encodeURIComponent(id)}`, req)).data.data;
     },
     async  get(filter: { activeFlag?: string, searchNameOrId?: string} = {}) {
         return (await apiClient.get<Response<UserRes[]>>('/api/users', {
@@ -17,9 +17,9 @@ async getUserCurrent ()  {
         })).data.data;
     },
     async create(req: UserReq) {
-        return (await apiClient.post<Response>('/api/users', req)).data;
+        return (await apiClient.post<Response>('api/users', req)).data;
     },
     async resetPassword(id:string, req:UserReq){
-        return (await apiClient.put<Response>(`/api/users/${encodeURIComponent(id)}/reset-password`, req)).data;
+        return (await apiClient.put<Response>(`api/users/${encodeURIComponent(id)}/reset-password`, req)).data;
     }
 };

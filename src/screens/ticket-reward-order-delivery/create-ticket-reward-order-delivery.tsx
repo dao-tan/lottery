@@ -52,6 +52,7 @@ import { TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryDetail
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { Footer } from "@expo/html-elements";
 
 const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -1100,7 +1101,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
 
                 </ActionsheetContent>
             </Actionsheet>
-            {
+            <Footer className="pt-2 bg-white border-t border-border-300">
                 <Button
                     className="m-3 bg-blue-600"
                     size="md"
@@ -1110,8 +1111,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                 >
                     {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
                 </Button>
-            }
-
+            </Footer>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {

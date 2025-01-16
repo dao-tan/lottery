@@ -64,6 +64,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
 const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketPrintingPlanScreen> }) => {
     const action = route.params.action;
     const customerCreateSchema = z.object({
@@ -206,7 +207,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 deliveryDate: null,
                 sampleTicketImage: null,
                 setOfPrintedNumberId: null,
-                ticketQuantity: item.serialNumber.length * 1000000 ?? 0,
+                ticketQuantity: item.serialNumber.length * 1000000,
                 statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                 setOfPrintedNumberName: null,
                 statusName: null,
@@ -239,6 +240,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
     const showCalendar3 = () => {
         setCalendarVisible3(true);
     };
+    const [tabIndex, setTabIndex] = React.useState(0);
     const [refreshing, setRefreshing] = React.useState(false);
     const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
@@ -388,7 +390,12 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
             alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
-
+        for (const detail of ticketPrintingPlanRes.details) {
+            if (!detail.setOfPrintedNumberId) {
+                alert(t('lottery.pleaseEnterFullRequired'));
+                return;
+            }
+        }
         setIsLoading(true);
         if (action == Actions.New) {
             const ticketPrintingPlanCreateReq: TicketPrintingPlanCreateReq = cloneDeep(ticketPrintingPlanRes);
@@ -397,11 +404,11 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 setIsDialogOpen(true);
                 setIsLoading(false);
             } catch (error) {
+                console.log(error);
                 if (error == "message.ticketTransferStorageOrderIdAlreadyInSystem") {
-                    console.log(error);
                     setIsDialogOpenError(true);
-                    setIsLoading(false);
                 }
+                setIsLoading(false);
             }
         }
 
@@ -434,8 +441,6 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
         ticketPrintingPlanRes.totalTicketQuantity = ticketPrintingPlanRes.details.reduce((a, b) => a + b.ticketQuantity, 0);
     }
 
-    const Tab = createMaterialTopTabNavigator();
-
     const removeCurrentImage = () => {
         setImage([]);
     }
@@ -455,294 +460,282 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.addTicketPrintingPlan')} />
                 </Box>
+                <SegmentedControl
+                    values={[t('lottery.detail'), t('lottery.rewardDate')]}
+                    selectedIndex={tabIndex}
+                    onChange={(event) => {
+                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
+                    }} style={{
+                        height: 40,
+                        margin: 10,
+                    }}
+                />
+                {tabIndex == 0 && (
+                    <VStack className="h-full w-full bg-background-0">
+                        {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                            <ScrollView showsVerticalScrollIndicator={false}
+                                contentContainerStyle={{
+                                    paddingBottom: 160,
+                                    flexGrow: 1,
+                                }}>
+                                <VStack className="gap-4 p-4 w-full">
+                                    <CmFormInput
+                                        isRequired={true}
+                                        className="w-full"
+                                        name="ticketPrintingPlanId"
+                                        control={control}
+                                        placeholder="lottery.autoGenerateCode"
+                                        label="lottery.planCode"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={isLoading || action == Actions.Edit}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                            ticketPrintingPlanRes.ticketPrintingPlanId = value;
+                                        }}
+                                    />
+                                    <Pressable onPress={showCalendar}>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketPrintingPlanDate"
+                                            control={control}
+                                            label="lottery.planDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar()}
+                                            type="datepicker" />
+                                    </Pressable>
+                                    <Pressable onPress={showCalendar2}>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="month"
+                                            control={control}
+                                            label="lottery.monthPrinting"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={isLoading || action == Actions.Edit}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar2()}
+                                            type="datepicker" />
+                                    </Pressable>
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="contractNumber"
+                                        control={control}
+                                        label={t("lottery.contractNumber")}
+                                        isRequired={true}
+                                        isReadOnly={isLoading}
+                                        onInputChange={(value: string) => {
+                                            ticketPrintingPlanRes.contractNumber = value;
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="contractAppendixNumber"
+                                        control={control}
+                                        label={t("lottery.contractAddendumNumber")}
+                                        isReadOnly={isLoading}
+                                        onInputChange={(value: string) => {
+                                            ticketPrintingPlanRes.contractAppendixNumber = value;
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="businessVendorId"
+                                        control={control}
+                                        label="lottery.vendor"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            ticketPrintingPlanRes.businessVendorId = value;
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={vendors?.map((e) => ({
+                                            label: e.name.toString(),
+                                            value: e.businessVendorId ?? "",
+                                        }))}
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        isReadOnly={true}
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="ticketTypeName"
+                                        control={control}
+                                        label="com.itemType"
+                                        type="text"
+                                        validationSchema={customerCreateSchema}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        className="w-full ios:pb-20 android:pb-10"
+                                        name="ticketTypePriceId"
+                                        control={control}
+                                        label="com.parValue"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            ticketPrintingPlanRes.ticketTypePriceId = value;
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={ticketTypes?.map((e) => ({
+                                            label: e.name.toString(),
+                                            value: e.ticketTypePriceId ?? "",
+                                        }))}
+                                        isReadOnly={Actions.Edit == action}
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        isReadOnly={true}
+                                        className="flex-1"
+                                        name="ticketPeriodQuantity"
+                                        control={control}
+                                        label="lottery.ticketPeriodNumber"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        validationSchema={customerCreateSchema}
+                                        defaultValue={ticketPrintingPlanRes.ticketPeriodQuantity?.toString()}
+                                    />
+                                    <CmFormInput
+                                        isReadOnly={true}
+                                        className="flex-1"
+                                        name="totalTicketQuantity"
+                                        control={control}
+                                        label="lottery.totalNumberOfPrintedTicket"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        validationSchema={customerCreateSchema}
+                                        defaultValue={ticketPrintingPlanRes.totalTicketQuantity?.toString()}
+                                    />
+                                    <Text className="text-lg text-black font-medium">
+                                        {t('lottery.note')}
+                                    </Text>
+                                    <Textarea size="lg" isReadOnly={isLoading}>
+                                        <TextareaInput className='text-black text-xl' defaultValue={ticketPrintingPlanRes.remark ?? ''}
+                                            onChangeText={(value) => {
+                                                ticketPrintingPlanRes.remark = value;
+                                            }}
+                                        />
+                                    </Textarea>
+                                </VStack>
+                            </ScrollView>
+                        )}
+                    </VStack>
+                )}
 
-                <Tab.Navigator
-                    screenOptions={{
-                        tabBarActiveTintColor: '#2563eb',
-                        tabBarInactiveTintColor: 'gray',
-                        tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
-                        tabBarLabelStyle: { fontSize: 14 },
-                        tabBarStyle: { backgroundColor: '#f8f8f8' },
-                    }}>
-                    <Tab.Screen
-                        name={t('lottery.detail')}
-                        children={() => (
-                            <VStack className="h-full w-full bg-background-0">
-                                {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
-                                    <ScrollView showsVerticalScrollIndicator={false}
-                                        contentContainerStyle={{
-                                            paddingBottom: 160,
-                                            flexGrow: 1,
-                                        }}>
-                                        <VStack className="gap-4 p-4 w-full">
-                                            <CmFormInput
-                                                isRequired={true}
-                                                className="w-full"
-                                                name="ticketPrintingPlanId"
-                                                control={control}
-                                                placeholder="lottery.autoGenerateCode"
-                                                label="lottery.planCode"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={isLoading || action == Actions.Edit}
-                                                validationSchema={customerCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                    ticketPrintingPlanRes.ticketPrintingPlanId = value;
-                                                }}
-                                            />
-                                            <Pressable onPress={showCalendar}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="ticketPrintingPlanDate"
-                                                    control={control}
-                                                    label="lottery.planDate"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
-                                                    validationSchema={customerCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendar()}
-                                                    type="datepicker" />
-                                            </Pressable>
-                                            <Pressable onPress={showCalendar2}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="month"
-                                                    control={control}
-                                                    label="lottery.monthPrinting"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={isLoading || action == Actions.Edit}
-                                                    validationSchema={customerCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendar2()}
-                                                    type="datepicker" />
-                                            </Pressable>
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="contractNumber"
-                                                control={control}
-                                                label={t("lottery.contractNumber")}
-                                                isRequired={true}
-                                                isReadOnly={isLoading}
-                                                onInputChange={(value: string) => {
-                                                    ticketPrintingPlanRes.contractNumber = value;
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="contractAppendixNumber"
-                                                control={control}
-                                                label={t("lottery.contractAddendumNumber")}
-                                                isReadOnly={isLoading}
-                                                onInputChange={(value: string) => {
-                                                    ticketPrintingPlanRes.contractAppendixNumber = value;
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="businessVendorId"
-                                                control={control}
-                                                label="lottery.vendor"
-                                                type="select"
-                                                isRequired={true}
-                                                onInputChange={function (value: string): void {
-                                                    ticketPrintingPlanRes.businessVendorId = value;
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={vendors?.map((e) => ({
-                                                    label: e.name.toString(),
-                                                    value: e.businessVendorId ?? "",
-                                                }))}
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                isReadOnly={true}
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="ticketTypeName"
-                                                control={control}
-                                                label="com.itemType"
-                                                type="text"
-                                                validationSchema={customerCreateSchema}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="ticketTypePriceId"
-                                                control={control}
-                                                label="com.parValue"
-                                                type="select"
-                                                isRequired={true}
-                                                onInputChange={function (value: string): void {
-                                                    ticketPrintingPlanRes.ticketTypePriceId = value;
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={ticketTypes?.map((e) => ({
-                                                    label: e.name.toString(),
-                                                    value: e.ticketTypePriceId ?? "",
-                                                }))}
-                                                isReadOnly={Actions.Edit == action}
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                isReadOnly={true}
-                                                className="flex-1"
-                                                name="ticketPeriodQuantity"
-                                                control={control}
-                                                label="lottery.ticketPeriodNumber"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={customerCreateSchema}
-                                                defaultValue={ticketPrintingPlanRes.ticketPeriodQuantity?.toString()}
-                                            />
-                                            <CmFormInput
-                                                isReadOnly={true}
-                                                className="flex-1"
-                                                name="totalTicketQuantity"
-                                                control={control}
-                                                label="lottery.totalNumberOfPrintedTicket"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={customerCreateSchema}
-                                                defaultValue={ticketPrintingPlanRes.totalTicketQuantity?.toString()}
-                                            />
-                                            <Text className="text-lg text-black font-medium">
-                                                {t('lottery.note')}
-                                            </Text>
-                                            <Textarea size="lg" isReadOnly={isLoading}>
-                                                <TextareaInput className='text-black text-xl' defaultValue={ticketPrintingPlanRes.remark ?? ''}
-                                                    onChangeText={(value) => {
-                                                        ticketPrintingPlanRes.remark = value;
-                                                    }}
-                                                />
-                                            </Textarea>
-                                        </VStack>
-                                    </ScrollView>
-                                )}
+
+                {tabIndex == 1 && (
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                        <View className="h-[71vh] w-full bg-background-0">
+                            <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                <HStack className="flex justify-between items-center">
+                                    <Text
+                                        className="text-typography-900 font-bold flex-shrink"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.prizeOpeningDateAsPlanned')}
+                                    </Text>
+                                    <HStack className="gap-2">
+                                        <Button
+                                            onPress={handleActionSheet}
+                                            size="md"
+                                            variant="solid"
+                                        >
+                                            <ButtonText>{t('lottery.addTicketPeriod')}</ButtonText>
+                                        </Button>
+                                    </HStack>
+                                </HStack>
+                                <Divider />
                             </VStack>
-                        )}
-                    />
+                            <ScrollView>
+                                {
+                                    ticketPrintingPlanRes.details.map((e, index) => (
+                                        <VStack key={index} className="gap-5">
+                                            <HStack className="gap-3  p-3 justify-between">
+                                                <HStack className="flex-1 items-center">
+                                                    <Pressable
+                                                        onPress={() => {
+                                                            console.log('aaa');
+                                                            setValues((prev) =>
+                                                                prev.filter((item) => item !== e.ticketPeriodId)
+                                                            );
+                                                            setSelectedTicketPeriods((prevState) =>
+                                                                prevState.filter(
+                                                                    (item) => item.ticketPeriodId !== e.ticketPeriodId
+                                                                )
+                                                            );
+                                                        }}
+                                                    >
+                                                        <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
+                                                    </Pressable>
+                                                    <Pressable onPress={() => {
+                                                        setShowActionSheet(false);
+                                                        setSelectedTicketPeriodEdit(e);
+                                                        setShowActionSheetQuantity(true);
+                                                        console.log(e);
 
-                    <Tab.Screen
-                        name={t('lottery.rewardDate')}
-                        children={() => (
-                            isLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                                <View className="h-[71vh] w-full bg-background-0">
-                                    <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
-                                        <HStack className="flex justify-between items-center">
-                                            <Text
-                                                className="text-typography-900 font-bold flex-shrink"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {t('lottery.prizeOpeningDateAsPlanned')}
-                                            </Text>
-                                            <HStack className="gap-2">
-                                                <Button
-                                                    onPress={handleActionSheet}
-                                                    size="md"
-                                                    variant="solid"
-                                                >
-                                                    <ButtonText>{t('lottery.addTicketPeriod')}</ButtonText>
-                                                </Button>
-                                            </HStack>
-                                        </HStack>
-                                        <Divider />
-                                    </VStack>
-                                    <ScrollView>
-                                        {
-                                            ticketPrintingPlanRes.details.map((e, index) => (
-                                                <VStack key={index} className="gap-5">
-                                                    <HStack className="gap-3  p-3 justify-between">
-                                                        <HStack className="flex-1 items-center">
-                                                            <Pressable
-                                                                onPress={() => {
-                                                                    setValues((prev) =>
-                                                                        prev.filter((item) => item !== e.ticketPeriodId)
-                                                                    );
-                                                                    setSelectedTicketPeriods((prevState) =>
-                                                                        prevState.filter(
-                                                                            (item) => item.ticketPeriodId !== e.ticketPeriodId
-                                                                        )
-                                                                    );
-                                                                }}
-                                                            >
-                                                                <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
-                                                            </Pressable>
-                                                            <Pressable onPress={() => {
-                                                                setShowActionSheet(false);
-                                                                setSelectedTicketPeriodEdit(e);
-                                                                setShowActionSheetQuantity(true);
-                                                                console.log(e);
-
-                                                            }}>
-                                                                <VStack className="gap-2">
-                                                                    <HStack space="sm" reversed={false} >
-                                                                        <Text>{t('lottery.rewardDate')}: </Text>
-                                                                        <Text>{e.rewardDate ? moment(e.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
-                                                                    </HStack>
-                                                                    <Text
-                                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                                    >
-                                                                        {t('lottery.ticketPeriod')}:  {e.ticketPeriodId}
-                                                                    </Text>
-                                                                    <Text
-                                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                                    >
-                                                                        {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(e.ticketQuantity ?? 0)}
-                                                                    </Text>
-                                                                </VStack>
-                                                            </Pressable>
-                                                        </HStack>
-                                                        <Pressable onPress={() => {
-                                                            setShowActionSheet(false);
-                                                            setSelectedTicketPeriodEdit(e);
-                                                            setShowActionSheetQuantity(true);
-                                                            console.log(e);
-                                                        }}>
-                                                            <HStack className="flex-1">
-                                                                <Icon as={ArrowRightIcon} className="m-2 w-6 h-6" />
+                                                    }}>
+                                                        <VStack className="gap-2">
+                                                            <HStack space="sm" reversed={false} >
+                                                                <Text>{t('lottery.rewardDate')}: </Text>
+                                                                <Text>{e.rewardDate ? moment(e.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
                                                             </HStack>
-                                                        </Pressable>
+                                                            <Text
+                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                            >
+                                                                {t('lottery.ticketPeriod')}:  {e.ticketPeriodId}
+                                                            </Text>
+                                                            <Text
+                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                            >
+                                                                {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(e.ticketQuantity ?? 0)}
+                                                            </Text>
+                                                        </VStack>
+                                                    </Pressable>
+                                                </HStack>
+                                                <Pressable onPress={() => {
+                                                    setShowActionSheet(false);
+                                                    setSelectedTicketPeriodEdit(e);
+                                                    setShowActionSheetQuantity(true);
+                                                    console.log(e);
+                                                }}>
+                                                    <HStack className="flex-1">
+                                                        <Icon as={ArrowRightIcon} className="m-2 w-6 h-6" />
                                                     </HStack>
-                                                    {index !== selectedTicketPeriods.length - 1 || selectedTicketPeriods.length == 1 && <Divider />}
-                                                </VStack>
-                                            ))
-                                        }
-                                    </ScrollView>
-                                    <Footer>
-                                        <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
-                                            <HStack className="gap-2">
+                                                </Pressable>
                                             </HStack>
-                                            <HStack className="gap-2">
-                                                <Text className="text-slate-800 font-semibold">
-                                                    {t('lottery.total')}:
-                                                </Text>
-                                                <Text className="text-slate-800 text-base font-semibold">
-                                                    {new Intl.NumberFormat('de-DE').format(ticketPrintingPlanRes.totalTicketQuantity ?? 0)}
-                                                </Text>
-                                            </HStack>
-                                        </HStack>
-                                    </Footer>
-                                </View>
-                        )}
-                    />
-                </Tab.Navigator>
-                <Button
-                    className="m-3 bg-blue-600"
-                    size="md"
-                    variant="solid"
-                    onPress={onSubmit}
-                    disabled={isLoading}
-                >
-                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                </Button>
+                                            {index !== selectedTicketPeriods.length - 1 || selectedTicketPeriods.length == 1 && <Divider />}
+                                        </VStack>
+                                    ))
+                                }
+                            </ScrollView>
+                            <Footer>
+                                <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
+                                    <HStack className="gap-2">
+                                    </HStack>
+                                    <HStack className="gap-2">
+                                        <Text className="text-slate-800 font-semibold">
+                                            {t('lottery.total')}:
+                                        </Text>
+                                        <Text className="text-slate-800 text-base font-semibold">
+                                            {new Intl.NumberFormat('de-DE').format(ticketPrintingPlanRes.totalTicketQuantity ?? 0)}
+                                        </Text>
+                                    </HStack>
+                                </HStack>
+                            </Footer>
+                        </View>
+                )}
+
                 <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                     <ActionsheetBackdrop />
                     <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
@@ -792,7 +785,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                             deliveryDate: null,
                                                             sampleTicketImage: null,
                                                             setOfPrintedNumberId: null,
-                                                            ticketQuantity: e.serialNumber.length * 1000000 ?? 0,
+                                                            ticketQuantity: e.serialNumber.length * 1000000,
                                                             statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                                                             setOfPrintedNumberName: null,
                                                             statusName: null,
@@ -830,7 +823,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                                         deliveryDate: null,
                                                                         sampleTicketImage: null,
                                                                         setOfPrintedNumberId: null,
-                                                                        ticketQuantity: e.serialNumber.length * 1000000 ?? 0,
+                                                                        ticketQuantity: e.serialNumber.length * 1000000,
                                                                         statusId: "TICKET_PRINTING_PLAN_DETAIL_STOCK_IN_STATUS_NEW",
                                                                         setOfPrintedNumberName: null,
                                                                         statusName: null,
@@ -1002,8 +995,19 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
 
                     </ActionsheetContent>
                 </Actionsheet>
-            </VStack>
 
+            </VStack>
+            <Footer className="pt-2 bg-white border-t border-border-300">
+                <Button
+                    className="m-3 bg-blue-600"
+                    size="md"
+                    variant="solid"
+                    onPress={onSubmit}
+                    disabled={isLoading}
+                >
+                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                </Button>
+            </Footer>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {

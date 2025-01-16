@@ -340,7 +340,8 @@
       "encodeTicketOrder": "Phiếu mã hóa",
       "pile": "Cọc",
       "tep": "Tép",
-      "odd": "Lẻ"
+      "odd": "Lẻ",
+      "personalInformation": "Thông tin cá nhân"
     },
     "com": {
       "redundant": "Thừa",

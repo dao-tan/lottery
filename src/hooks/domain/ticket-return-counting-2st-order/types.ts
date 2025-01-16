@@ -140,3 +140,30 @@ export interface TicketReturnCounting2stOrderReportRes {
     performName?: string;
     performDate?: string;
 }
+export interface TicketReturnCounting2stOrderReportRes {
+    agencyId?: string;
+    ticketPeriodId?: string;
+    agencyName?: string;
+    zone?: string;
+    countedQuantity?: number;
+    performId?: string;
+    performName?: string;
+    performDate?: string;
+}
+
+export interface ReturnOrderReportParams
+{
+    ticketPeriodId?: string | null;
+    startDate?: string | null;
+    endDate?: string | null;
+}
+export interface NonConsumedResultReportRes {
+    ticketTypeName: string | null;
+    ticketPeriodId: string | null;
+    ticketReturnQuantity: number | null;
+    countedQuantity: number | null;
+    surplusQuantity: number | null;
+    missingQuantity: number | null;
+    businessAgencyId: string | null;
+    businessAgencyName: string | null;
+}

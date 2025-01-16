@@ -220,7 +220,8 @@
       "symbol": "Symbol",
       "ticketNumber": "Ticket number",
       "ticketCurrentStatus": "Ticket current status",
-      "emailExisted": "Email existed"
+      "emailExisted": "Email existed",
+      "personalInformation": "Personal Information"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",
@@ -239,7 +240,9 @@
       "done": "Done",
       "takeCareDone": "Done",
       "completed": "Complete",
-      "processing": "Processing"
+      "processing": "Processing",
+      "createAction": "tạo mới",
+      "updateAction": "cập nhật"
     }
   }
 }

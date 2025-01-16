@@ -24,6 +24,7 @@ import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import React, { useEffect, useState } from "react";
 import CmInput from "../../components/ui/cm-input/cm-input";
 import moment from "moment";
+import { ActivityIndicator } from "react-native";
 
 
 
@@ -46,12 +47,12 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
         roleId: userDetailRes.roleId,
         userName: userDetailRes.userName,
     }); const { useUserEditMutation, useGetCurrentUserQuery } = useUser();
-    const [loading, setLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const { mutateAsync: userEdit } = useUserEditMutation();
     const { data: currentUserData, refetch: refetchCurrentUser } = useGetCurrentUserQuery();
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
     const handleSave = async () => {
-        setLoading(true);
+        setIsLoading(true);
         try {
             console.log(userReq);
 
@@ -61,7 +62,9 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
 
             // Thông báo thành công
         } catch (error) {
-            setLoading(false);
+            console.log(error);
+
+            setIsLoading(false);
             setIsDialogOpen(false)
             console.error(error);
             if (error == "error.emailExisted") {
@@ -76,7 +79,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
     return (
         <VStack className="h-full w-full bg-background-0">
             <Box className="md:hidden">
-                <MobileHeader title="Profile" />
+                <MobileHeader title={t('lottery.personalInformation')} />
             </Box>
             <ScrollView
                 showsVerticalScrollIndicator={false}
@@ -186,8 +189,8 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
                     </VStack>
                 </VStack>
             </ScrollView>
-            <Button className="m-3" size="md" variant="solid" action="primary" onPress={handleSave} disabled={loading}>
-                <ButtonText>{t('lottery.save')}</ButtonText>
+            <Button className="m-3" size="md" variant="solid" action="primary" onPress={handleSave} disabled={isLoading}>
+                {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
             </Button>
             <CustomAlertDialog
                 isOpen={isDialogOpen}

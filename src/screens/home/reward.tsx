@@ -66,14 +66,15 @@ const RewardScreen = () => {
             label: "Phiếu đề\nnghị CK",
             path: Paths.BankTransferRequestScreen
         },
-
-    ];
-    const options2 = [
         {
             icon: TruckIcon,
             label: "Phiếu bàn\ngiao BKVT",
             path: Paths.TicketRewardOrderDeliverScreen
         },
+
+    ];
+    const options2 = [
+
         {
             icon: LayoutDashboardIcon,
             label: "Bảng\nliệt kê",
@@ -81,23 +82,23 @@ const RewardScreen = () => {
         },
         {
             icon: BookTextIcon,
-            label: t('lottery.paymentProposalTicketUnusual'),
+            label: "Phiếu đề nghị trả thưởng VT có YTBT",
             path: Paths.PaymentProposalTicketUnusualScreen
         },
-
-
-    ];
-    const options3 = [
         {
             icon: BookOpenIcon,
-            label: "BBGN VT\nNK lưu trữ",
+            label: "Phiếu BGVT nhập kho lưu trữ",
             path: Paths.TicketTransferStorageOrderScreen
         },
         {
             icon: MonitorCheckIcon,
-            label: "Phiếu bàn giao\nvé trúng thẩm định",
+            label: "Phiếu bàn giao\nVTTD",
             path: Paths.TicketTransferExpertiseOrderScreen
         },
+
+    ];
+    const options3 = [
+
     ];
     const navigationToProfileDetail = () => {
 
@@ -167,7 +168,7 @@ const RewardScreen = () => {
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
                     <DashboardOptions options={options2} />
-                    <DashboardOptions options={options3} />
+                    {/* <DashboardOptions options={options3} /> */}
 
                 </VStack>
             </ScrollView>
@@ -208,7 +209,6 @@ const RewardScreen = () => {
 
     );
 };
-
 const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: string; path: keyof RootStackParamList }[] }) => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigate = (path: keyof RootStackParamList) => {
@@ -218,10 +218,17 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
 
     return (
         <Box className="rounded-xl border border-border-300 p-5 bg-gray-50">
-            <HStack className="flex-wrap gap-5 justify-start">
+            <HStack className="flex-wrap justify-between">
                 {options.map((e, index) => (
-                    <Pressable key={index} onPress={() => navigate(e.path)}>
-                        <VStack className="items-center max-w-[100px] gap-2">
+                    <Pressable
+                        key={index}
+                        onPress={() => navigate(e.path)}
+                        style={{
+                            width: '30%', // Mỗi mục chiếm 30% chiều rộng để vừa 3 mục trong mỗi hàng
+                            marginBottom: 16, // Khoảng cách giữa các hàng
+                        }}
+                    >
+                        <VStack className="items-center gap-2">
                             <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
                                 <Icon
                                     as={e.icon}
@@ -229,7 +236,11 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                                     className="text-typography-400 items-center text-blue-600"
                                 />
                             </Box>
-                            <Text className="text-center text-black">
+                            <Text
+                                className="text-center text-black"
+                                numberOfLines={2} // Giới hạn text hiển thị tối đa 2 dòng
+                                ellipsizeMode="tail" // Nếu text quá dài, cắt ở cuối và thêm '...'
+                            >
                                 {e.label}
                             </Text>
                         </VStack>
@@ -239,4 +250,5 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
         </Box>
     );
 };
+
 export default RewardScreen;

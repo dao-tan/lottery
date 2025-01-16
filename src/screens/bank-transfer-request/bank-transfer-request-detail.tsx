@@ -357,7 +357,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                             }`}
                                                     >
                                                         <Text className='text-typography-0'>
-                                                            {res?.statusName ?? '_'}
+                                                            {t(res?.statusName ?? '_')}
                                                         </Text>
                                                     </Box>
                                                 </HStack>

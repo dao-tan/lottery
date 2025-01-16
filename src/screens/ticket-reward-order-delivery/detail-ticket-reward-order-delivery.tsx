@@ -12,7 +12,12 @@ import {
     ChevronRightIcon,
     Toast,
     ToastTitle,
-    useToast
+    useToast,
+    Menu,
+    Button,
+    MenuItem,
+    MenuItemLabel,
+    ButtonText
 } from "../../components/ui";
 
 import React, { useCallback, useState } from "react";
@@ -30,19 +35,22 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
-import { TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryItemDetailRes } from "../../hooks/domain/ticket-reward-order-delivery/types";
+import { TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryItemDetailRes, TicketRewardedOrderDeliveryUpdateStatusReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
 import * as SunmiPrinterLibrary from './../../../src/index'
 import { sampleImageBase64 } from "../../common/util/util";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { Footer } from "@expo/html-elements";
 
 
 const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
-    const { useTicketRewardOrderDeliveryByIdQuery, useTickerRewardOrderDeleteMutation } = useTicketRewardOrderDeliveryAgency();
+    const { useTicketRewardOrderDeliveryByIdQuery, useTickerRewardOrderDeleteMutation, useTickerRewardOrderUpdateStatusMutation } = useTicketRewardOrderDeliveryAgency();
     const { data: res, error, isLoading: isDetailLoading, isError, refetch } = useTicketRewardOrderDeliveryByIdQuery(route.params.id);
     const Tab = createMaterialTopTabNavigator();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useTickerRewardOrderDeleteMutation();
+    const { mutateAsync: updateStatusAsync } = useTickerRewardOrderUpdateStatusMutation();
+
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.CreateTicketRewardOrderDeliverScreen, { action: Actions.Edit, id: id });
     };
@@ -57,9 +65,10 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
             alert('Mã không tồn tại, vui lòng thử lại sau');
         }
         try {
+            console.log(id);
+
             setIsLoading(true);
             await mutateAsync({ id: id });
-            console.log('jjjj');
             navigation.goBack();
         } catch (e) {
             setIsLoading(false);
@@ -77,6 +86,8 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
         let total = res?.details.reduce((sum, item) => sum + (item.totalAmount || 0), 0);
         return total;
     };
+    const [isRecall, setIsRecall] = React.useState(false);
+
     const onPressPrepare = useCallback(async () => {
         try {
             toast.show({
@@ -186,6 +197,22 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
             console.warn(error)
         }
     }, [toast])
+    const handleUpdateStatus = async (status: string) => {
+        try {
+            const req = { statusId: status ?? 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW' } as TicketRewardedOrderDeliveryUpdateStatusReq;
+            if (!res.ticketRewardedOrderDeliveryId) {
+                alert('Lỗi dữ liệu, vui lòng thử lại sau');
+                return;
+            }
+            await updateStatusAsync({ id: res.ticketRewardedOrderDeliveryId, body: req });
+            setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false);
+        } catch (e) {
+            alert('Vui lòng thử lại sau');
+            console.error(e);
+        }
+    };
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -193,7 +220,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                     <MobileHeader
                         title={t('lottery.ticketRewardOrderDeliveryDetail')}
                         rightComponent={
-                            res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
+                            res?.statusId === "TICKET_REWARDED_ORDER_DELIVERY_STATUS_APPROVED" || res?.statusId === "TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE"
                                 ? null
                                 :
                                 res?.ticketRewardedOrderDeliveryId != null ? (
@@ -295,7 +322,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                 >
                                                     {t('lottery.status')}
                                                 </Text>
-                                                <HStack space="md" reversed={false} >
+                                                {/* <HStack space="md" reversed={false} >
                                                     <Box
                                                         className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW'
                                                             ? "bg-primary-500" : res?.statusId === 'TICKET_RETURN_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : res?.statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? "bg-green-600"
@@ -306,7 +333,9 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                             {t(res?.statusName ?? '_')}
                                                         </Text>
                                                     </Box>
-                                                </HStack>
+                                                </HStack> */}
+                                                <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />
+
                                             </VStack>
                                         </HStack>
                                         <HStack className="gap-3">
@@ -383,74 +412,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                     </VStack>
 
                                 </ScrollView >
-                                {
-                                    <View className="pt-4  bg-white border-t border-border-300">
-                                        {
-                                            <HStack className="justify-evenly items-center">
-                                                {/* Nút Delete */}
-                                                {
-                                                    res?.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED" || res?.statusId === "TICKET_REWARD_ORDER_STATUS_DONE" || !res?.ticketRewardedOrderDeliveryId
-                                                        ? null
-                                                        : (
-                                                            // <VStack className="gap-2 items-center">
-                                                            //     {!isLoading ? <Icon as={TrashIcon} className="text-red-600" size='md' /> : <ActivityIndicator className="items-center" size="small" />}
 
-                                                            //     <Pressable onPress={() => handleDelete(res?.ticketRewardedOrderDeliveryId!)}>
-                                                            //         {/* <Icon as={TrashIcon} className="text-red-600" size='md' /> */}
-                                                            //         {!isLoading ? <Icon as={TrashIcon} className="text-red-600" size='md' /> : <ActivityIndicator className="items-center" size="small" />}
-
-                                                            //     </Pressable>
-                                                            // <Text className="text-sm text-red-600">
-                                                            //     {t('lottery.delete')}
-                                                            // </Text>
-                                                            // </VStack>
-                                                            <>
-                                                                {
-                                                                    !isLoading ? <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => handleDelete(res?.ticketRewardedOrderDeliveryId!)}>
-                                                                            <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                                            <Text className="text-sm text-red-600">
-                                                                                {t('lottery.delete')}
-                                                                            </Text>
-                                                                        </Pressable>
-
-                                                                    </VStack> : <ActivityIndicator className="items-center" size="small" />
-                                                                }
-                                                            </>
-
-                                                        )
-                                                }
-
-                                                {/* Nút Send for Approval hoặc Recall Request */}
-                                                {/* {
-                                                            !res?.requestId
-                                                                ? (
-                                                                    <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => setIsDialogOpen(true)}>
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                        </Pressable>
-                                                                        <Text>
-                                                                            {t('lottery.sendForApproval')}
-                                                                        </Text>
-                                                                    </VStack>
-                                                                )
-                                                                : (
-                                                                    <VStack className="gap-2 items-center">
-                                                                        <Pressable onPress={() => handleUpdate()}>
-                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                        </Pressable>
-                                                                        <Text>
-                                                                            {t('lottery.recallRequest')}
-                                                                        </Text>
-                                                                    </VStack>
-                                                                )
-                                                        } */}
-                                            </HStack>
-
-
-                                        }
-                                    </View>
-                                }
                             </VStack>
                         )}
 
@@ -550,7 +512,75 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                 )
                 }
             </VStack>
+            <Footer>
+                {
+                    <View className="pt-4  bg-white border-t border-border-300">
+                        {
+                            <HStack className="justify-evenly items-center">
+                                {
+                                    res?.statusId === "TICKET_REWARDED_ORDER_DELIVERY_STATUS_APPROVED" || res?.statusId === "TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE" || !res?.ticketRewardedOrderDeliveryId
+                                        ? null
+                                        : (
+                                            // <VStack className="gap-2 items-center">
+                                            //     {!isLoading ? <Icon as={TrashIcon} className="text-red-600" size='md' /> : <ActivityIndicator className="items-center" size="small" />}
 
+                                            //     <Pressable onPress={() => handleDelete(res?.ticketRewardedOrderDeliveryId!)}>
+                                            //         {/* <Icon as={TrashIcon} className="text-red-600" size='md' /> */}
+                                            //         {!isLoading ? <Icon as={TrashIcon} className="text-red-600" size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+
+                                            //     </Pressable>
+                                            // <Text className="text-sm text-red-600">
+                                            //     {t('lottery.delete')}
+                                            // </Text>
+                                            // </VStack>
+                                            <>
+                                                {
+                                                    !isLoading ? <VStack className="gap-2 items-center">
+                                                        <Pressable onPress={() => handleDelete(res?.ticketRewardedOrderDeliveryId!)}>
+                                                            <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                                            <Text className="text-sm text-red-600">
+                                                                {t('lottery.delete')}
+                                                            </Text>
+                                                        </Pressable>
+
+                                                    </VStack> : <ActivityIndicator className="items-center" size="small" />
+                                                }
+                                            </>
+
+                                        )
+                                }
+
+                                {/* Nút Send for Approval hoặc Recall Request */}
+                                {/* {
+                                                            !res?.requestId
+                                                                ? (
+                                                                    <VStack className="gap-2 items-center">
+                                                                        <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                        </Pressable>
+                                                                        <Text>
+                                                                            {t('lottery.sendForApproval')}
+                                                                        </Text>
+                                                                    </VStack>
+                                                                )
+                                                                : (
+                                                                    <VStack className="gap-2 items-center">
+                                                                        <Pressable onPress={() => handleUpdate()}>
+                                                                            <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                        </Pressable>
+                                                                        <Text>
+                                                                            {t('lottery.recallRequest')}
+                                                                        </Text>
+                                                                    </VStack>
+                                                                )
+                                                        } */}
+                            </HStack>
+
+
+                        }
+                    </View>
+                }
+            </Footer>
             < SystemApprovalListPopup
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}
@@ -570,23 +600,43 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
     );
 
 };
-const WinningPrizeItem = ({ ticket, index, }: { ticket: TicketRewardedOrderDeliveryItemDetailRes, index: number }) => {
+const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
     return (
-        <VStack className="gap-7 py-4">
-            <HStack className="justify-between gap-4">
-                <VStack className="gap-2">
-                    <Text className="text-md font-medium text-typography-900">
-                        {ticket.ticketRewardedOrderId}
-                    </Text>
-                    <Text className="text-sm">
-                        {ticket.agencyName}
-                    </Text>
-                </VStack>
-                <Text className="text-slate-500 font-medium text-typography-900">
-                    {new Intl.NumberFormat('de-DE').format(ticket.totalAmount ?? 0)}
-                </Text>
-            </HStack>
-        </VStack>
+        <Menu
+            //  isOpen={statusId == 'PAYMENT_ORDER_STATUS_DONE' ? false : false}
+            key={statusId}
+            placement="top"
+            offset={5}
+            disabledKeys={statusId == 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? ['TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE', 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW'] : [statusId]}
+            trigger={({ ...triggerProps }) => (
+                <Button
+                    className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'PAYMENT_ORDER_STATUS_NEW'
+                        ? 'bg-primary-500'
+                        : statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_APPROVED'
+                            ? 'bg-cyan-700'
+                            : statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE'
+                                ? 'bg-green-600'
+                                : ''
+                        }`}
+                    {...triggerProps}
+                >
+                    <ButtonText className="text-typography-0">{t(statusName)}</ButtonText>
+                </Button>
+            )}
+        >
+            <MenuItem
+                onPress={() => statusId == 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW' ? null : onStatusChange('TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW')}
+                key="TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW"
+            >
+                <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
+            </MenuItem>
+            <MenuItem
+                onPress={() => statusId == 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? null : onStatusChange('TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE')}
+                key="TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE"
+            >
+                <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
+            </MenuItem>
+        </Menu>
     );
 };
 export default DetailTicketRewardOrderDeliveryScreen;

@@ -433,7 +433,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                                                             }`}
                                                     >
                                                         <Text className='text-typography-0'>
-                                                            {res?.statusName ?? '_'}
+                                                            {t(res?.statusName ?? '_')}
                                                         </Text>
                                                     </Box>
                                                 </HStack>

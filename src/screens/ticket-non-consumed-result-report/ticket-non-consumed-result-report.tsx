@@ -48,7 +48,14 @@ import { getDefaultDates } from '../../common/time/time';
 import { TicketReturnCounting2stOrderDetailRes } from '../../hooks/domain/ticket-return-counting-2st-order/types';
 import { Footer } from '@expo/html-elements';
 import { useTicketPeriod } from '../../hooks/domain/ticket-period/use-ticket-period';
-
+type GroupedResult = {
+    businessAgencyId: string;
+    businessAgencyName: string;
+    ticketReturnQuantity: number;
+    countedQuantity: number;
+    surplusQuantity: number;
+    missingQuantity: number;
+};
 const TicketNonConsumedResultReport = () => {
     const [ticketPeriod, setTicketPeriod] = useState<string | null>(); // State to toggle camera
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
@@ -62,9 +69,9 @@ const TicketNonConsumedResultReport = () => {
     // --------- USE STATES --------- //
 
     // --------- USE QUERIES, MUTATIONS --------- //
-    const { useGetAllTicketReturnCounting2stOrder } = useTicketReturnCounting2stOrder();
-    const { data: listOfData, error, isLoading, isError, refetch, isSuccess } = useGetAllTicketReturnCounting2stOrder(
-        { startDate: startOfMonth, endDate: endOfMonth, ticketPeriodId: ticketPeriod },
+    const { useGetNonConsumedResultReport } = useTicketReturnCounting2stOrder();
+    const { data: listOfData, error, isLoading, isError, refetch, isSuccess } = useGetNonConsumedResultReport(
+        { startDate: null, endDate: null, ticketPeriodId: ticketPeriod },
     );
     // --------- USE QUERIES, MUTATIONS --------- //
 
@@ -91,33 +98,25 @@ const TicketNonConsumedResultReport = () => {
         }} onClose={() => setScannerOpen(false)} />)
     }
 
-    function groupByPackageCode(
+    const groupByPackageCode = (
         data: TicketReturnCounting2stOrderDetailRes[]
-    ): {
-        businessAgencyId: string;
-        businessAgencyName: string;
-        ticketReturnQuantity: number;
-        countedQuantity: number;
-        surplusQuantity: number;
-        missingQuantity: number;
-    }[] {
+    ): GroupedResult[] => {
         // Group data by businessAgencyId
-        const object: { [key: string]: TicketReturnCounting2stOrderDetailRes[] } =
+        const groupedData: { [key: string]: TicketReturnCounting2stOrderDetailRes[] } =
             data.reduce((acc, item) => {
-                const key = item.businessAgencyId;
-                if (!acc[key]) {
-                    acc[key] = [];
+                if (!acc[item.businessAgencyId]) {
+                    acc[item.businessAgencyId] = [];
                 }
-                acc[key].push(item);
+                acc[item.businessAgencyId].push(item);
                 return acc;
             }, {} as { [key: string]: TicketReturnCounting2stOrderDetailRes[] });
 
-        // Aggregate the data
-        const arr = Object.keys(object).map((key) => {
-            const group = object[key];
+        // Transform grouped data into an array with aggregated values
+        const result: GroupedResult[] = Object.keys(groupedData).map((key) => {
+            const group = groupedData[key];
             return {
                 businessAgencyId: key,
-                businessAgencyName: group[0].businessAgencyName,
+                businessAgencyName: group[0]?.businessAgencyName ?? '',
                 ticketReturnQuantity: group.reduce(
                     (sum, item) => sum + item.ticketReturnQuantity,
                     0
@@ -128,13 +127,13 @@ const TicketNonConsumedResultReport = () => {
             };
         });
 
-        return arr;
-    }
-    useEffect(() => {
-        if (isSuccess && listOfData) {
-            groupByPackageCode([...listOfData!]);
-        }
-    }, [listOfData, isSuccess])
+        return result;
+    };
+    // useEffect(() => {
+    //     if (isSuccess && listOfData) {
+    //         groupByPackageCode([...listOfData!]);
+    //     }
+    // }, [listOfData, isSuccess])
     const handleSumTotalRewardOrder = () => {
         if (!listOfData || !Array.isArray(listOfData)) {
             return {

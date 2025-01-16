@@ -12,8 +12,9 @@ import {
 import { Input, InputField, InputSlot } from '../input';
 import { KeyboardTypeOptions } from 'react-native';
 import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
-import { Button, ButtonText, ChevronDownIcon, HStack, Icon, Textarea, TextareaInput } from '../../ui'
+import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput } from '../../ui'
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
+import { Pressable } from 'react-native-gesture-handler';
 
 interface CmFormInputProps {
     name: string;
@@ -108,9 +109,8 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                             <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                         </SelectTrigger>
                         <SelectPortal preventScroll={true}>
-
                             <SelectBackdrop />
-                            <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
+                            <SelectContent className="max-h-[80%] min-h-[80%] overflow-y-auto text-black text-xl">
                                 <Input className='my-3 mx-3' variant="outline" size="xl">
                                     <InputField onChangeText={(text) => {
                                         setSearchTerm(text);
@@ -124,7 +124,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                             <SelectItem key={index} label={option.label} value={option.value} />
                                         ))}
                                         {
-                                            options.length > 10 ? <HStack className='py-5 items-end gap-3'>
+                                            options.length > 10 ? <HStack className='p-5 items-end gap-3'>
                                                 <Button
                                                     disabled={currentPage === 1}
                                                     onPress={() => handlePageChange("prev")}
@@ -153,24 +153,28 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
 
             case "datepicker":
                 return (
-                    <Input isReadOnly={isReadOnly} size='xl'>
-                        <InputField
-                            className={`text-typography-900 text-xl
+                    <Pressable onPress={handleInPutPress}>
+                        <Input isReadOnly={isReadOnly} size='xl'>
+                            <InputField
+                                className={`text-typography-900 text-xl
 
                                                 `}
-                            //   ${isReadOnly ? 'opacity-70' : ''}
-                            value={value ? new Date(value).toLocaleDateString('vi-VN') : ''}
-                            placeholder={t(placeholder)}
-                            onChangeText={onChange}
-                            onBlur={onBlur}
-                            onSubmitEditing={handleKeyPress}
-                            returnKeyType="done"
-                            readOnly={true}
-                        />
-                        <InputSlot onPress={handleInPutPress}>
-                            <Icon className="mr-3" as={CalendarIcon} size="md" />
-                        </InputSlot>
-                    </Input>)
+                                //   ${isReadOnly ? 'opacity-70' : ''}
+                                value={value ? new Date(value).toLocaleDateString('vi-VN') : ''}
+                                placeholder={t(placeholder)}
+                                onChangeText={onChange}
+                                onBlur={onBlur}
+                                onSubmitEditing={handleKeyPress}
+                                returnKeyType="done"
+                                readOnly={true}
+                            />
+                            <InputSlot
+                                onPress={handleInPutPress}
+                            >
+                                <Icon className="mr-3" as={CalendarIcon} size="md" />
+                            </InputSlot>
+                        </Input>
+                    </Pressable>)
 
             case "text":
                 return (

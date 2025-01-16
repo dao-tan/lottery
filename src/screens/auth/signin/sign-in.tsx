@@ -188,14 +188,13 @@ function LoginWithOTP() {
                   },
                 }}
                 render={({ field: { onChange, onBlur, value } }) => (
-                  <Input>
+                  <Input size="xl">
                     <InputField
                       placeholder={t('lottery.phoneNumber')}
                       value={value}
                       onChangeText={(text) => {
                         onChange(text.trim());
                         setPhoneNumber(text.trim());
-
                       }} onBlur={onBlur}
                       returnKeyType="done"
                     />
@@ -245,7 +244,7 @@ function LoginWithOTP() {
         {
           isInputDomain && (
             <HStack className='justify-end'>
-              <Text onPress={() => setIsInputDomain(false)} className="text-blue-600">{t('lottery.login')}
+              <Text onPress={() => setIsInputDomain(false)} className="font-medium">{t('lottery.login')}
               </Text>
             </HStack>
           )

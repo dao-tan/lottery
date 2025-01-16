@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { TicketRewardOrderDeliveryService } from './ticket-reward-order-delivery.service';
-import { RewardOrderDeliverParams, TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryUpdateReq } from './types';
+import { RewardOrderDeliverParams, TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryUpdateReq, TicketRewardedOrderDeliveryUpdateStatusReq } from './types';
 
 const enum TicketRewardOrderDeliveryQueryKey {
   getAllTicketRewardOrderDelivery = 'getByIdTicketRewardOrderDelivery',
@@ -27,6 +27,21 @@ const useTickerRewardOrderUpdateMutation = () => {
   return useMutation({
     mutationFn: ({ id, body }: { id: string , body:TicketRewardedOrderDeliveryUpdateReq}) =>
       TicketRewardOrderDeliveryService.update(id, body),
+      onSuccess: (_, { id }) => {
+      client.invalidateQueries({
+        queryKey: [TicketRewardOrderDeliveryQueryKey.getByIdTicketRewardOrderDelivery, id],
+      });
+      client.invalidateQueries({
+        queryKey: [TicketRewardOrderDeliveryQueryKey.getAllTicketRewardOrderDelivery],
+      });
+    },
+  });
+};
+const useTickerRewardOrderUpdateStatusMutation = () => {
+    const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string , body:TicketRewardedOrderDeliveryUpdateStatusReq}) =>
+      TicketRewardOrderDeliveryService.updateStatus(id, body),
       onSuccess: (_, { id }) => {
       client.invalidateQueries({
         queryKey: [TicketRewardOrderDeliveryQueryKey.getByIdTicketRewardOrderDelivery, id],
@@ -93,6 +108,7 @@ export const useTicketRewardOrderDeliveryAgency = () => {
     useTicketRewardOrderDeliveryByIdQuery,
    useTickerRewardOrderUpdateMutation,
     useTickerRewardOrderDeliverCreateMutation,
- useTickerRewardOrderDeleteMutation
+    useTickerRewardOrderDeleteMutation,
+ useTickerRewardOrderUpdateStatusMutation
   };
 };

@@ -432,7 +432,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                                     }`}
                                                             >
                                                                 <Text className='text-typography-0'>
-                                                                    {res?.statusName ?? '_'}
+                                                                    {t(res?.statusName ?? '_')}
                                                                 </Text>
                                                             </Box>
                                                         </HStack>
@@ -893,11 +893,11 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
     return (
         <Menu
-            isOpen={statusId == 'PAYMENT_ORDER_STATUS_DONE' ? false : true}
+            //  isOpen={statusId == 'PAYMENT_ORDER_STATUS_DONE' ? false : false}
             key={statusId}
             placement="top"
             offset={5}
-            disabledKeys={[statusId]}
+            disabledKeys={statusId == 'PAYMENT_ORDER_STATUS_DONE' ? ['PAYMENT_ORDER_STATUS_DONE', 'PAYMENT_ORDER_STATUS_NEW'] : [statusId]}
             trigger={({ ...triggerProps }) => (
                 <Button
                     className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'PAYMENT_ORDER_STATUS_NEW'
