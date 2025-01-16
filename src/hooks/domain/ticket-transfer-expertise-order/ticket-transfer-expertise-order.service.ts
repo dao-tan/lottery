@@ -8,9 +8,12 @@ import { TicketRewardedWorkOrderDetailTicketRes, TicketTransferExpertiseOrderCre
 
 export const TicketTransferExpertiseOrderService = {
     async getAll(param: SearchParam) {
-        return( await apiClient.get<Response<TicketTransferExpertiseOrderRes[]>>('api/ticket-transfer-expertise-orders', {
+        var res = (await apiClient.get<Response<TicketTransferExpertiseOrderRes[]>>('api/ticket-transfer-expertise-orders', {
             params: { ...param }
         })).data.data;
+        console.log(res, param);
+
+        return res ;
     },
 
     async getById(id: string) {

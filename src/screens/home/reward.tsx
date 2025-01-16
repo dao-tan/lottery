@@ -1,49 +1,43 @@
 import React, { useEffect, useState } from "react";
 import {
-    HStack,
-    Text,
-    Avatar,
-    VStack,
-    Icon,
-    Pressable,
-    AvatarFallbackText,
-    AvatarImage,
-    ScrollView,
-    Box,
     AlertDialog,
     AlertDialogBackdrop,
-    AlertDialogContent,
-    AlertDialogHeader,
-    Heading,
     AlertDialogBody,
+    AlertDialogContent,
     AlertDialogFooter,
+    AlertDialogHeader,
+    Avatar,
+    AvatarFallbackText,
+    AvatarImage,
+    Box,
     Button,
     ButtonText,
+    Heading,
+    HStack,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    VStack,
 } from "../../components/ui";
 import {
-    BanknoteIcon,
     BookCheckIcon,
     BookOpenIcon,
     BookTextIcon,
-    ClipboardCheck,
-    ClipboardList,
     CreditCardIcon,
     LayoutDashboardIcon,
     LucideIcon,
     MonitorCheckIcon,
-    PiggyBankIcon,
     ReceiptIcon,
-    ReceiptText,
     TruckIcon,
 } from "lucide-react-native";
-import { useUser } from "../../hooks/domain/user/use-user";
+import { useUser } from "@/src/hooks";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { API_URL } from "../../services/instance";
-import TicketTransferExpertiseOrderScreen from '@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order';
 import * as Updates from 'expo-updates';
 
 const RewardScreen = () => {
@@ -104,6 +98,21 @@ const RewardScreen = () => {
     const options3 = [
 
     ];
+
+    const options4 = [
+        {
+            icon: BookOpenIcon,
+            label: "Báo cáo so cùi\n theo kỳ mở thưởng",
+            path: Paths.TicketStubCompareReportScreen
+        },
+
+        {
+            icon: BookOpenIcon,
+            label: "Báo cáo so cùi\n theo nhân viên",
+            path: Paths.TicketStubCompareReportCreatedByUserScreen
+        },
+    ];
+
     const navigationToProfileDetail = () => {
 
     }

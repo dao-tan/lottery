@@ -24,7 +24,6 @@ import {
 
 import { useAddress } from "@/src/hooks/domain/address/use-address";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";

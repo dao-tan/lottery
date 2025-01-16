@@ -5,10 +5,13 @@ import { PaymentProposalTicketUnusualCreateReq, PaymentProposalTicketUnusualDeta
 
 
 export const PaymentProposalTicketUnusualRepository = {
-      async getAll(filter: PaymentProposalTicketUnusualParams) {
-        return (await apiClient.get<Response<PaymentProposalTicketUnusualRes[]>>('api/payment-proposal-ticket-unusual', {
+    async getAll(filter: PaymentProposalTicketUnusualParams) {
+        var res = (await apiClient.get<Response<PaymentProposalTicketUnusualRes[]>>('api/payment-proposal-ticket-unusual', {
             params: filter
         })).data.data;
+        console.log(res, filter);
+
+        return res;
     },
     async getById(id: string) {
         return (await apiClient.get<Response<PaymentProposalTicketUnusualRes>>(`api/payment-proposal-ticket-unusual/${encodeURIComponent(id)}`)).data.data

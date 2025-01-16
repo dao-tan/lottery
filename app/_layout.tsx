@@ -1,19 +1,19 @@
-import { GluestackUIProvider } from "@/src/components/ui/gluestack-ui-provider";
+import {GluestackUIProvider} from "@/src/components/ui/gluestack-ui-provider";
 import '@/src/translations';
-import { DefaultTheme, NavigationContainer, NavigationIndependentTree } from "@react-navigation/native";
-import { createStackNavigator } from "@react-navigation/stack";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {DefaultTheme, NavigationContainer, NavigationIndependentTree} from "@react-navigation/native";
+import {createStackNavigator} from "@react-navigation/stack";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import React from "react";
 import "@/global.css";
-import { SafeAreaView } from "@/src/components/ui/safe-area-view";
-import { Paths } from "@/src/navigation/paths";
+import {SafeAreaView} from "@/src/components/ui/safe-area-view";
+import {Paths} from "@/src/navigation/paths";
 import OtpScreen from "@/src/screens/auth/signin/otp-screen";
-import { SignIn } from "@/src/screens/auth/signin/sign-in";
+import {SignIn} from "@/src/screens/auth/signin/sign-in";
 import CustomerCreateScreen from "@/src/screens/customer/create-customer";
 import BottomTab from "@/src/screens/home/bottom-tab";
 import ProfileDetailScreen from "@/src/screens/home/profile-detail-screen";
 import DetailPrizeStructure from "@/src/screens/prize-structure/detail-prize-structure";
-import { CreateTicketRewardOrderScreen, } from "@/src/screens/ticket-reward-order/create-ticket-reward-order";
+import {CreateTicketRewardOrderScreen,} from "@/src/screens/ticket-reward-order/create-ticket-reward-order";
 import DetailTicketRewardOrderScreen from "@/src/screens/ticket-reward-order/detail-ticket-reward-order";
 import TicketRewardOrderScreen from "@/src/screens/ticket-reward-order/ticket-reward-order";
 import TicketRewardOrderAgencyScreen from "@/src/screens/ticket-reward-order-agency/ticket-reward-order-agency";
@@ -41,19 +41,26 @@ import {
 } from "@/src/screens/ticket-reward-order-delivery/create-ticket-reward-order-delivery";
 import PaymentOrderScreen from "@/src/screens/payment-order/payment-order";
 import DetailPaymentOrderScreen from "@/src/screens/payment-order/payment-order-detail";
-import { CreatePaymentOrderScreen } from "@/src/screens/payment-order/create-payment-order";
+import {CreatePaymentOrderScreen} from "@/src/screens/payment-order/create-payment-order";
 import BankTransferRequestScreen from "@/src/screens/bank-transfer-request/bank-transfer-request";
 import BankTransferRequestDetailScreen from "@/src/screens/bank-transfer-request/bank-transfer-request-detail";
-import { BankTransferRequestCreateScreen } from "@/src/screens/bank-transfer-request/create-bank-transfer-request";
+import {BankTransferRequestCreateScreen} from "@/src/screens/bank-transfer-request/create-bank-transfer-request";
 import AgencyInfoScreen from "@/src/screens/agency-info/agency-info-screen";
-import { CreateAgencyInfoScreen } from "@/src/screens/agency-info/create-agency-info";
-import TicketTransferStorageOrderScreen from "@/src/screens/ticket-transfer-storage-order/ticket-transfer-storage-order";
-import DetailTicketTransferStorageOrderScreen from "@/src/screens/ticket-transfer-storage-order/detail-ticket-transfer-storage-order";
-import { CreateTicketTransferStorageOrderScreen } from "@/src/screens/ticket-transfer-storage-order/create-ticket-transfer-storage-order";
-import TicketTransferExpertiseOrderScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
-import TicketTransferExpertiseOrderDetailScreen from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
-import { TicketTransferExpertiseOrderCreateScreen } from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
-import { S } from "@expo/html-elements";
+import {CreateAgencyInfoScreen} from "@/src/screens/agency-info/create-agency-info";
+import TicketTransferStorageOrderScreen
+    from "@/src/screens/ticket-transfer-storage-order/ticket-transfer-storage-order";
+import DetailTicketTransferStorageOrderScreen
+    from "@/src/screens/ticket-transfer-storage-order/detail-ticket-transfer-storage-order";
+import {
+    CreateTicketTransferStorageOrderScreen
+} from "@/src/screens/ticket-transfer-storage-order/create-ticket-transfer-storage-order";
+import TicketTransferExpertiseOrderScreen
+    from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
+import TicketTransferExpertiseOrderDetailScreen
+    from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order-detail";
+import {
+    TicketTransferExpertiseOrderCreateScreen
+} from "@/src/screens/ticket-transfer-expertise-order/create-ticket-transfer-expertise-order";
 import TicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order";
 import DetailTicketRewardWordOrderScreen from "@/src/screens/ticket-reward-work-order/ticket-reward-work-order-detail";
 import {
@@ -71,8 +78,10 @@ import CreateTicketReturnCounting1StOrder
 import TicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/ticket-printing-plan";
 import CreateTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/create-ticket-printing-plan";
 import DetailTicketPrintingPlanScreen from "@/src/screens/ticket-printing-plan/detail-ticket-printing-plan";
-import PaymentProposalTicketUnusualScreen from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusual";
-import PaymentProposalTicketUnusualDetailScreen from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusualDetail";
+import PaymentProposalTicketUnusualScreen
+    from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusual";
+import PaymentProposalTicketUnusualDetailScreen
+    from "../src/screens/payment-proposal-ticket-unusual/paymentProposalTicketUnusualDetail";
 import TicketReturnCounting2ndOrderScreen
     from "@/src/screens/ticket-return-counting-order-report/ticket-return-counting-order-report";
 import TicketPrintingStockOutScreen from "@/src/screens/ticket-printing-stock-out/ticketPrintingStockOutScreen";
@@ -83,8 +92,13 @@ import TicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan
 import DetailTicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/detail-ticket-distribution-plan";
 import TicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/ticket-printing-stock-in";
 import DetailTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/detail-ticket-printing-stock-in";
-import TicketReturnCounting2stOrderScreen from "@/src/screens/ticket-return-counting-2st-order/ticketReturnCounting2stOrder";
-import DetailTicketReturnCounting2StOrder from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
+import TicketReturnCounting2stOrderScreen
+    from "@/src/screens/ticket-return-counting-2st-order/ticketReturnCounting2stOrder";
+import DetailTicketReturnCounting2StOrder
+    from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
+import TicketStubCompareReportScreen from "@/src/screens/ticket-stub-compare-report/ticketStubCompareReportScreen";
+import TicketStubCompareReportCreatedByUserScreen
+    from "@/src/screens/ticket-stub-compare-report-created-by-user/ticketStubCompareReportCreatedByUserScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -226,6 +240,10 @@ function MainAppComponent() {
                                         {/* Kế hoạch nhập kho vé */}
                                         <Stack.Screen component={TicketPrintingStockInScreen} name={Paths.TicketPrintingStockInScreen} />
                                         <Stack.Screen component={DetailTicketPrintingStockInScreen} name={Paths.DetailTicketPrintingStockInScreen} />
+
+                                        {/* Báo cáo so cùi */}
+                                        <Stack.Screen component={TicketStubCompareReportScreen} name={Paths.TicketStubCompareReportScreen} />
+                                        <Stack.Screen component={TicketStubCompareReportCreatedByUserScreen} name={Paths.TicketStubCompareReportCreatedByUserScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

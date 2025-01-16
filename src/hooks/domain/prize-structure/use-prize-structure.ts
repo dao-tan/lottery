@@ -1,15 +1,13 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { PrizeStructureService } from './prize-structure.service';
-import { AxiosError } from 'axios';
-import { PrizeStructureUpdateReq } from './types';
-
+import {useMutation, useQuery} from '@tanstack/react-query';
+import {PrizeStructureService} from './prize-structure.service';
+import {PrizeStructureUpdateReq} from './types';
 
 
 const enum PrizeStructureQueryKey {
   getAllPrizeStructure = 'getAllPrizeStructure',
     getByIdPrizeStructure = 'getByIdPrizeStructure',
 }
-const useGetAllPrizeStructureQuery = (textSearch?: string,isUsed?: boolean) => {
+const useGetAllPrizeStructureQuery = (textSearch?: string,isUsed?: boolean, statusId?: string) => {
   return useQuery({
     queryKey: [PrizeStructureQueryKey.getAllPrizeStructure,textSearch],
     queryFn: () => PrizeStructureService.getAll(textSearch, isUsed),

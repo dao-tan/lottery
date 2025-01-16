@@ -3,7 +3,8 @@ export interface SearchParam
     textSearch?: string|null;
     startDate?: string|null;
     endDate?: string|null;
-    statusId?: string|null;
+    statusId?: string | null;
+    isUsed?: boolean
 }
 
 export interface TicketTransferExpertiseOrderRes {

@@ -294,6 +294,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
     // }
 
     const navigateToPaymentProposalTicketUnusualDetail = (id: string) => {
+        navigation.navigate(Paths.PaymentProposalTicketUnusualDetailScreen, { id: id });
 
     };
     const navigateToEdit = (id: string) => {
