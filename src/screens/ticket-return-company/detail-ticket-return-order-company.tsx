@@ -37,7 +37,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
@@ -64,7 +64,7 @@ import { Footer } from "@expo/html-elements";
 const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const { useTicketReturnOrderCompanyByIdQuery, useTickerReturnOrderCompanyUpdateMutation, useUpdateWorkflowRequestCompanyMutation } = useTicketReturnOrderCompany();
     const { data: res, error, isLoading, isError, refetch } = useTicketReturnOrderCompanyByIdQuery(route.params.id);
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useTickerReturnOrderCompanyUpdateMutation();
     const [isRecall, setIsRecall] = React.useState(false);

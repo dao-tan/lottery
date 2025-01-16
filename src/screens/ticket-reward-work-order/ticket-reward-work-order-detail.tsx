@@ -32,7 +32,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
@@ -53,7 +53,7 @@ import { Footer } from "@expo/html-elements";
 
 const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTicketRewardWordOrderByIdQuery, useUpdateTicketRewardWorkOrderMutation, useUpdateWorkflowRequestMutation, useUpdateStatusMutation } = useTicketRewardWorkOrder();
     const { data: res, error, isLoading, isError, refetch } = useTicketRewardWordOrderByIdQuery(route.params.id);

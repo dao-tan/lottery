@@ -37,7 +37,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
@@ -59,7 +59,7 @@ import { TicketPrintingStockInReq, TicketPrintingStockInWorkflowReq } from "@/sr
 const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingStockInScreen> }) => {
     const { useTicketPrintingStockInByIdQuery, useTicketPrintingStockInUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketPrintingStockIn();
     const { data: res, error, isLoading, isError, refetch } = useTicketPrintingStockInByIdQuery(route.params.id);
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useTicketPrintingStockInUpdateMutation();
     const [isRecall, setIsRecall] = React.useState(false);
@@ -84,7 +84,7 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
             alert('Mã phiếu chưa hợp lệ');
             return;
         };
-        
+
         try {
             await updateProcess({ id: res?.ticketPrintingStockInId!, request: req });
             if (!requestId) handleUpdateStatus('TICKET_PRINTING_STOCKIN_STATUS_NEW');
@@ -163,16 +163,16 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                 <Box className="md:hidden">
                     <MobileHeader
                         title={t('lottery.ticketPrintingStockInDetail')}
-                        // rightComponent={
-                        //     res?.statusId === "TICKET_PRINTING_STOCKIN_STATUS_APPROVED"
-                        //         ? null
-                        //         :
-                        //         res?.ticketPrintingStockInId != null ? (
-                        //             <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockInId)}>
-                        //                 <Icon as={Edit} className="text-blue-500" size='xl' />
-                        //             </Pressable>
-                        //         ) : null
-                        // }
+                    // rightComponent={
+                    //     res?.statusId === "TICKET_PRINTING_STOCKIN_STATUS_APPROVED"
+                    //         ? null
+                    //         :
+                    //         res?.ticketPrintingStockInId != null ? (
+                    //             <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockInId)}>
+                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
+                    //             </Pressable>
+                    //         ) : null
+                    // }
                     />
 
                 </Box>
@@ -186,16 +186,16 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                 {tabIndex == 0 && (
                     <VStack className="flex-1">
                         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                                <ScrollView className="flex-1" refreshControl={
-                                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                }>
-                                    <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
-                                        <HStack className="justify-between">
-                                            <Text className="text-slate-800 font-semibold text-lg"
-                                            >
-                                                {t('lottery.general')}
-                                            </Text>
-                                            {/* {
+                            <ScrollView className="flex-1" refreshControl={
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            }>
+                                <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
+                                    <HStack className="justify-between">
+                                        <Text className="text-slate-800 font-semibold text-lg"
+                                        >
+                                            {t('lottery.general')}
+                                        </Text>
+                                        {/* {
                                                 res ?
                                                     <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable(res!)}>
                                                         {isLoadingPrint ? (
@@ -205,166 +205,166 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                                                         )}
                                                     </Pressable> : null
                                             } */}
-                                        </HStack>
-                                        <Divider />
-                                        {
-                                            res?.requestId != null ?
-                                                <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
-                                                    if (value == 'DONE') {
-                                                        handleUpdateStatus('TICKET_PRINTING_STOCKIN_STATUS_APPROVED');
-                                                        return;
-                                                    }
-                                                    if (value == 'RETURN') {
-                                                        handleUpdateStatus('TICKET_PRINTING_STOCKIN_STATUS_NEW');
-                                                        return;
-                                                    }
-                                                }} /> : null}
-                                        <HStack className="gap-3">
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.voteNumber')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {res?.ticketPrintingStockInId}
-                                                </Text>
-                                            </VStack>
-
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.warehouseEntryDate')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {res?.ticketPrintingStockInDate ? new Date(res?.ticketPrintingStockInDate!).toLocaleDateString('vi-VN') : null}
-                                                </Text>
-                                            </VStack>
-                                        </HStack>
-                                        <HStack className="gap-3">
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.warehouse')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {res.stockZoneName ?? '_'}
-                                                </Text>
-                                            </VStack>
-
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.status')}
-                                                </Text>
-                                                <HStack space="md" reversed={false} >
-                                                    <Box
-                                                        className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_PRINTING_STOCKIN_STATUS_NEW'
-                                                            ? "bg-primary-500" : res?.statusId === 'TICKET_PRINTING_STOCKIN_STATUS_APPROVED' ? "bg-green-600"
-                                                                : ""
-                                                            }`}
-                                                    >
-                                                        <Text className='text-typography-0'>
-                                                            {
-                                                                res?.statusId === 'TICKET_PRINTING_STOCKIN_STATUS_NEW' ? t('lottery.new') : res?.statusId === 'TICKET_PRINTING_STOCKIN_STATUS_APPROVED' ? t('com.processDone') : ''
-                                                            }
-                                                        </Text>
-                                                    </Box>
-                                                </HStack>
-                                            </VStack>
-                                        </HStack>
-                                        <HStack className="gap-3">
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.printingPlan')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {res?.ticketPrintingPlanId ?? '_'}
-                                                </Text>
-                                            </VStack>
-
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.vendor')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {res?.vendorName ?? '_'}
-                                                </Text>
-                                            </VStack>
-                                        </HStack>
-                                        <HStack className="gap-3">
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.deliver')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {res?.deliveryByName ?? '_'}
-                                                </Text>
-                                            </VStack>
-
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.deliverySlipNumber')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {res?.stockOutId ?? '_'}
-                                                </Text>
-                                            </VStack>
-                                        </HStack>
-
-                                        <VStack className="gap-3">
+                                    </HStack>
+                                    <Divider />
+                                    {
+                                        res?.requestId != null ?
+                                            <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
+                                                if (value == 'DONE') {
+                                                    handleUpdateStatus('TICKET_PRINTING_STOCKIN_STATUS_APPROVED');
+                                                    return;
+                                                }
+                                                if (value == 'RETURN') {
+                                                    handleUpdateStatus('TICKET_PRINTING_STOCKIN_STATUS_NEW');
+                                                    return;
+                                                }
+                                            }} /> : null}
+                                    <HStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
-                                                {t('lottery.note')}
+                                                {t('lottery.voteNumber')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.ticketPrintingStockInId}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.warehouseEntryDate')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.ticketPrintingStockInDate ? new Date(res?.ticketPrintingStockInDate!).toLocaleDateString('vi-VN') : null}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+                                    <HStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.warehouse')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res.stockZoneName ?? '_'}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.status')}
+                                            </Text>
+                                            <HStack space="md" reversed={false} >
+                                                <Box
+                                                    className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKET_PRINTING_STOCKIN_STATUS_NEW'
+                                                        ? "bg-primary-500" : res?.statusId === 'TICKET_PRINTING_STOCKIN_STATUS_APPROVED' ? "bg-green-600"
+                                                            : ""
+                                                        }`}
+                                                >
+                                                    <Text className='text-typography-0'>
+                                                        {
+                                                            res?.statusId === 'TICKET_PRINTING_STOCKIN_STATUS_NEW' ? t('lottery.new') : res?.statusId === 'TICKET_PRINTING_STOCKIN_STATUS_APPROVED' ? t('com.processDone') : ''
+                                                        }
+                                                    </Text>
+                                                </Box>
+                                            </HStack>
+                                        </VStack>
+                                    </HStack>
+                                    <HStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.printingPlan')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.ticketPrintingPlanId ?? '_'}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.vendor')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.vendorName ?? '_'}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+                                    <HStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.deliver')}
                                             </Text>
                                             <Text
                                                 numberOfLines={1}
                                                 ellipsizeMode="tail"
                                             >
-                                                {res?.remark ?? '_'}
+                                                {res?.deliveryByName ?? '_'}
                                             </Text>
                                         </VStack>
-                                    </VStack>
-                                    <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
-                                        <HStack className="justify-between">
-                                            <Text className="text-slate-800 font-semibold text-lg"
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
                                             >
-                                                {t('lottery.receiveQRCodeEmailData')}
+                                                {t('lottery.deliverySlipNumber')}
                                             </Text>
-                                            {/* {
+                                            <Text
+                                                numberOfLines={1}
+                                                ellipsizeMode="tail"
+                                            >
+                                                {res?.stockOutId ?? '_'}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+
+                                    <VStack className="gap-3">
+                                        <Text
+                                            className="font-medium text-slate-500"
+                                        >
+                                            {t('lottery.note')}
+                                        </Text>
+                                        <Text
+                                            numberOfLines={1}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {res?.remark ?? '_'}
+                                        </Text>
+                                    </VStack>
+                                </VStack>
+                                <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
+                                    <HStack className="justify-between">
+                                        <Text className="text-slate-800 font-semibold text-lg"
+                                        >
+                                            {t('lottery.receiveQRCodeEmailData')}
+                                        </Text>
+                                        {/* {
                                                 res ?
                                                     <Pressable disabled={isLoadingPrint} onPress={() => onPressPrintTable(res!)}>
                                                         {isLoadingPrint ? (
@@ -374,96 +374,96 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                                                         )}
                                                     </Pressable> : null
                                             } */}
-                                        </HStack>
-                                        <Divider />
-                                        <HStack className="gap-3">
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.sender')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {res?.qrDeliveryByName ?? '_'}
-                                                </Text>
-                                            </VStack>
-
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.phoneNumber')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {res?.qrDeliveryByPhone ?? '_'}
-                                                </Text>
-                                            </VStack>
-                                        </HStack>
-
-                                        <VStack className="gap-3">
+                                    </HStack>
+                                    <Divider />
+                                    <HStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
-                                                {t('lottery.emailAddress')}
+                                                {t('lottery.sender')}
                                             </Text>
                                             <Text
                                                 numberOfLines={1}
                                                 ellipsizeMode="tail"
                                             >
-                                                {res?.qrDeliveryByEmail ?? '_'}
+                                                {res?.qrDeliveryByName ?? '_'}
                                             </Text>
                                         </VStack>
-                                        <HStack className="gap-3">
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.receiveBy')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {res?.qrReceivedByName ?? '_'}
-                                                </Text>
-                                            </VStack>
 
-                                            <VStack className="flex-1 gap-3">
-                                                <Text
-                                                    className="font-medium text-slate-500"
-                                                >
-                                                    {t('lottery.phoneNumber')}
-                                                </Text>
-                                                <Text
-                                                    numberOfLines={1}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {res?.qrReceivedByPhone ?? '_'}
-                                                </Text>
-                                            </VStack>
-                                        </HStack>
-
-                                        <VStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
-                                                {t('lottery.emailAddress')}
+                                                {t('lottery.phoneNumber')}
                                             </Text>
                                             <Text
                                                 numberOfLines={1}
                                                 ellipsizeMode="tail"
                                             >
-                                                {res?.qrReceivedByEmail ?? '_'}
+                                                {res?.qrDeliveryByPhone ?? '_'}
                                             </Text>
                                         </VStack>
+                                    </HStack>
+
+                                    <VStack className="gap-3">
+                                        <Text
+                                            className="font-medium text-slate-500"
+                                        >
+                                            {t('lottery.emailAddress')}
+                                        </Text>
+                                        <Text
+                                            numberOfLines={1}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {res?.qrDeliveryByEmail ?? '_'}
+                                        </Text>
                                     </VStack>
-                                </ScrollView >
+                                    <HStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.receiveBy')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1}
+                                                ellipsizeMode="tail"
+                                            >
+                                                {res?.qrReceivedByName ?? '_'}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.phoneNumber')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1}
+                                                ellipsizeMode="tail"
+                                            >
+                                                {res?.qrReceivedByPhone ?? '_'}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+
+                                    <VStack className="gap-3">
+                                        <Text
+                                            className="font-medium text-slate-500"
+                                        >
+                                            {t('lottery.emailAddress')}
+                                        </Text>
+                                        <Text
+                                            numberOfLines={1}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {res?.qrReceivedByEmail ?? '_'}
+                                        </Text>
+                                    </VStack>
+                                </VStack>
+                            </ScrollView >
                         )}
 
                     </VStack>
@@ -624,9 +624,9 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
 
                 )
                 }
-                
+
             </VStack>
-            <Footer> 
+            <Footer>
                 {
                     res?.statusId === "TICKET_PRINTING_STOCKIN_STATUS_APPROVED"
                         ? null

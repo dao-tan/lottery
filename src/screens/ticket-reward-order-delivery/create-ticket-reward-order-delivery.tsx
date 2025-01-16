@@ -35,7 +35,7 @@ import React from "react";
 import { ActivityIndicator, FlatList, Keyboard, RefreshControl, TextInput } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
@@ -90,7 +90,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
         description: '',
     });
 
-    const Tab = createMaterialTopTabNavigator();
+
     const { control, handleSubmit, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
         defaultValues: {

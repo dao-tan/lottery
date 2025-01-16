@@ -50,30 +50,52 @@ import { CameraIcon, Plus, PlusIcon, TrashIcon, Upload } from 'lucide-react-nati
 import { ImageIcon } from 'lucide-react-native';
 import { set } from "lodash";
 import { isUndefinedOrWhiteSpace } from "@/src/common/util/util";
+import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { Footer } from "@expo/html-elements";
 const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateAgencyInfoScreen> }) => {
     const action = route.params.action;
     const parentId = route.params.parentId;
     const agencyId = route.params.id;
-    const Tab = createMaterialTopTabNavigator();
-    const agencyReqSchema: z.ZodType<AgencyReq> = z.object({
-        businessAgencyId: z.string().min(1, t("lottery.required"),),
-        idCardNumber: z.string().min(1, t("lottery.required"),),
-        name: z.string().min(1, t("lottery.required"),),
-        taxCode: z.string(),
-        phoneNumber: z.string(),
-        email: z.string(),
-        description: z.string(),
-        criminalRecords: z.string(),
-        provinceCityId: z.string().min(1, t("lottery.required"),),
-        districtId: z.string(),
-        wardsId: z.string(),
-        street: z.string(),
-        address: z.string(),
-        agencyLevel: z.number(),
-        imageUrl: z.string(),
+
+    // const agencyReqSchema: z.ZodType<AgencyReq> = z.object({
+    //     businessAgencyId: z.string().min(1, t("lottery.required"),),
+    //     idCardNumber: z.string().min(1, t("lottery.required"),),
+    //     name: z.string().min(1, t("lottery.required"),),
+    //     taxCode: z.string(),
+    //     phoneNumber: z.string(),
+    //     email: z.string(),
+    //     description: z.string(),
+    //     criminalRecords: z.string(),
+    //     provinceCityId: z.string().min(1, t("lottery.required"),),
+    //     districtId: z.string(),
+    //     wardsId: z.string(),
+    //     street: z.string(),
+    //     address: z.string(),
+    //     agencyLevel: z.number(),
+    //     imageUrl: z.string(),
+    //     isUsed: z.boolean(),
+    //     parentId: z.string(),
+    //     shortName: z.string(),
+    // });
+    const agencyReqSchema = z.object({
+        businessAgencyId: z.string().min(1, t("lottery.required")),
+        idCardNumber: z.string().min(1, t("lottery.required")),
+        name: z.string().min(1, t("lottery.required")),
+        taxCode: z.string().optional(),
+        phoneNumber: z.string().optional(),
+        email: z.string().optional(),
+        description: z.string().optional(),
+        criminalRecords: z.string().optional(),
+        provinceCityId: z.string().min(1, t("lottery.required")),
+        districtId: z.string().optional(),
+        wardsId: z.string().optional(),
+        street: z.string().optional(),
+        address: z.string().optional(),
+        agencyLevel: z.number().optional(),
+        imageUrl: z.string().optional(),
         isUsed: z.boolean(),
-        parentId: z.string(),
-        shortName: z.string(),
+        parentId: z.string().optional(),
+        shortName: z.string().optional(),
     });
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -187,6 +209,7 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
         }
 
     };
+    const [tabIndex, setTabIndex] = React.useState(0);
     const [refreshing, setRefreshing] = useState(false);
     const [showUploadImage, setShowUploadImage] = useState(false)
     const [showUploadFile, setShowUploadFile] = useState(false)
@@ -347,329 +370,326 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
             <Box className="md:hidden">
                 <MobileHeader title={action == Actions.Edit ? agencyReq.name : t('lottery.addAgency')} />
             </Box>
-            <Tab.Navigator
-                screenOptions={{
-                    tabBarActiveTintColor: '#2563eb',
-                    tabBarInactiveTintColor: 'gray',
-                    tabBarIndicatorStyle: { backgroundColor: '#2563eb' },
-                    tabBarLabelStyle: { fontSize: 14 },
-                    tabBarStyle: { backgroundColor: '#f8f8f8' },
+            <SegmentedControl
+                values={[t('lottery.general'), t('lottery.address')]}
+                selectedIndex={tabIndex}
+                onChange={(event) => {
+                    setTabIndex(event.nativeEvent.selectedSegmentIndex)
                 }}
-            >
-                <Tab.Screen
-                    name={t('lottery.general')}
-                    children={() => (
-                        <VStack className="bg-background-0 flex-1">
-                            {isDetailLoading ? <ActivityIndicator className="items-center" size="small" /> : (isDetailError && getDetail) ? <Refresh onPress={getDetail} /> : (
-                                <ScrollView showsVerticalScrollIndicator={false}
-                                    refreshControl={
-                                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                                    }
-                                    contentContainerStyle={{
-                                        paddingBottom: 160,
-                                        flexGrow: 1,
-                                    }}>
-                                    <VStack className="gap-3 p-4 w-full">
-                                        <VStack >
-                                            <Text
-                                                className="text-lg text-black font-medium">
-                                                {t('lottery.image')}
-                                            </Text>
-                                            <HStack>
-                                                {
-                                                    (image.length != 0 && image[0] != '') && (
-                                                        <>
-                                                            <Image
-                                                                className="w-40 h-40 object-contain"
-                                                                size="xl"
-                                                                source={{
-                                                                    uri: API_URL! + image[0],
-                                                                }}
-                                                                alt="image"
-                                                            />
-                                                            <Pressable onPress={() => removeCurrentImage()}>
-                                                                <Box className="w-40 h-40 bg-slate-100 items-center top-0 left-0 justify-center">
-                                                                    <Icon as={TrashIcon} className="text-slate-500" />
-                                                                </Box>
-                                                            </Pressable>
-                                                        </>
-                                                    )
-                                                }
-                                                {
-                                                    (image.length == 0 || image[0] == '') && < Pressable onPress={() => setShowUploadImage(true)}>
+                style={{
+                    height: 40,
+                    margin: 10,
+                }}
+            />
+            {tabIndex == 0 && (
+                <VStack className="bg-background-0 flex-1">
+                    {isDetailLoading ? <ActivityIndicator className="items-center" size="small" /> : (isDetailError && getDetail) ? <Refresh onPress={getDetail} /> : (
+                        <ScrollView showsVerticalScrollIndicator={false}
+                            refreshControl={
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            }
+                            contentContainerStyle={{
+                                paddingBottom: 160,
+                                flexGrow: 1,
+                            }}>
+                            <VStack className="gap-3 p-4 w-full">
+                                <VStack >
+                                    <Text
+                                        className="text-lg text-black font-medium">
+                                        {t('lottery.image')}
+                                    </Text>
+                                    <HStack>
+                                        {
+                                            (image.length != 0 && image[0] != '') && (
+                                                <>
+                                                    <Image
+                                                        className="w-40 h-40 object-contain"
+                                                        size="xl"
+                                                        source={{
+                                                            uri: API_URL! + image[0],
+                                                        }}
+                                                        alt="image"
+                                                    />
+                                                    <Pressable onPress={() => removeCurrentImage()}>
                                                         <Box className="w-40 h-40 bg-slate-100 items-center top-0 left-0 justify-center">
-                                                            <Icon as={PlusIcon} className="text-slate-500" />
+                                                            <Icon as={TrashIcon} className="text-slate-500" />
                                                         </Box>
                                                     </Pressable>
-                                                }
-                                            </HStack>
-                                            <AddImage
-                                                showUploadImage={showUploadImage}
-                                                setShowActionSheet={setShowUploadImage}
-                                                pickImage={pickImage}
-                                                ImageLibrary={ImageLibrary}
-                                            />
-                                        </VStack>
+                                                </>
+                                            )
+                                        }
+                                        {
+                                            (image.length == 0 || image[0] == '') && < Pressable onPress={() => setShowUploadImage(true)}>
+                                                <Box className="w-40 h-40 bg-slate-100 items-center top-0 left-0 justify-center">
+                                                    <Icon as={PlusIcon} className="text-slate-500" />
+                                                </Box>
+                                            </Pressable>
+                                        }
+                                    </HStack>
+                                    <AddImage
+                                        showUploadImage={showUploadImage}
+                                        setShowActionSheet={setShowUploadImage}
+                                        pickImage={pickImage}
+                                        ImageLibrary={ImageLibrary}
+                                    />
+                                </VStack>
 
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="businessAgencyId"
-                                            control={control}
-                                            isRequired={true}
-                                            label="lottery.agencyCode"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading || action == Actions.Edit}
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={function (value: string): void {
-                                                agencyReq.businessAgencyId = value.trim()
-                                            }}
-                                        />
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="name"
-                                            isRequired={true}
-                                            control={control}
-                                            label="lottery.agencyName"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={function (value: string): void {
-                                                agencyReq.name = value.trim()
-                                            }}
-                                        />
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="idCardNumber"
-                                            isRequired={true}
-                                            control={control}
-                                            label="lottery.citizenNumber"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={function (value: string): void {
-                                                agencyReq.idCardNumber = value.trim()
-                                            }}
-                                        />
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="taxCode"
-                                            control={control}
-                                            label="lottery.faxNumber"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={function (value: string): void {
-                                                agencyReq.taxCode = value.trim()
-                                            }}
-                                        />
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="phoneNumber"
-                                            control={control}
-                                            label="lottery.phoneNumber"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={function (value: string): void {
-                                                agencyReq.phoneNumber = value.trim()
-                                            }}
-                                        />
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="email"
-                                            control={control}
-                                            label="lottery.email"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={function (value: string): void {
-                                                agencyReq.email = value.trim()
-                                            }}
-                                        />
-                                        <Text className="text-lg text-black font-medium">
-                                            {t('lottery.note')}
+                                <CmFormInput
+                                    className="w-full"
+                                    name="businessAgencyId"
+                                    control={control}
+                                    isRequired={true}
+                                    label="lottery.agencyCode"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading || action == Actions.Edit}
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={function (value: string): void {
+                                        agencyReq.businessAgencyId = value.trim()
+                                    }}
+                                />
+                                <CmFormInput
+                                    className="w-full"
+                                    name="name"
+                                    isRequired={true}
+                                    control={control}
+                                    label="lottery.agencyName"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading}
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={function (value: string): void {
+                                        agencyReq.name = value.trim()
+                                    }}
+                                />
+                                <CmFormInput
+                                    className="w-full"
+                                    name="idCardNumber"
+                                    isRequired={true}
+                                    control={control}
+                                    label="lottery.citizenNumber"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading}
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={function (value: string): void {
+                                        agencyReq.idCardNumber = value.trim()
+                                    }}
+                                />
+                                <CmFormInput
+                                    className="w-full"
+                                    name="taxCode"
+                                    control={control}
+                                    label="lottery.faxNumber"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading}
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={function (value: string): void {
+                                        agencyReq.taxCode = value.trim()
+                                    }}
+                                />
+                                <CmFormInput
+                                    className="w-full"
+                                    name="phoneNumber"
+                                    control={control}
+                                    label="lottery.phoneNumber"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading}
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={function (value: string): void {
+                                        agencyReq.phoneNumber = value.trim()
+                                    }}
+                                />
+                                <CmFormInput
+                                    className="w-full"
+                                    name="email"
+                                    control={control}
+                                    label="lottery.email"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading}
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={function (value: string): void {
+                                        agencyReq.email = value.trim()
+                                    }}
+                                />
+                                <Text className="text-lg text-black font-medium">
+                                    {t('lottery.note')}
+                                </Text>
+                                <Textarea size="lg" isReadOnly={isLoading}>
+                                    <TextareaInput defaultValue={agencyReq.description ?? ''}
+                                        onChangeText={(value) => {
+                                            agencyReq.description = value;
+                                        }}
+                                    />
+                                </Textarea>
+                                <VStack className="gap-3">
+                                    <HStack className=" flex justify-between">
+                                        <Text
+                                            className="text-lg text-black font-medium max-w-screen-50 "
+                                        >
+                                            {t('lottery.legalDocument')}
                                         </Text>
-                                        <Textarea size="lg" isReadOnly={isLoading}>
-                                            <TextareaInput defaultValue={agencyReq.description ?? ''}
-                                                onChangeText={(value) => {
-                                                    agencyReq.description = value;
-                                                }}
-                                            />
-                                        </Textarea>
-                                        <VStack className="gap-3">
-                                            <HStack className=" flex justify-between">
-                                                <Text
-                                                    className="text-lg text-black font-medium max-w-screen-50 "
-                                                >
-                                                    {t('lottery.legalDocument')}
-                                                </Text>
-                                                <Pressable onPress={() => setShowUploadFile(true)}>
-                                                    <HStack className="border border-slate-100 justify-between items-center rounded-md p-2 bg-slate-50">
-                                                        <Icon as={Plus} className=" flex justify-between items-center" />
-                                                    </HStack>
-                                                </Pressable>
+                                        <Pressable onPress={() => setShowUploadFile(true)}>
+                                            <HStack className="border border-slate-100 justify-between items-center rounded-md p-2 bg-slate-50">
+                                                <Icon as={Plus} className=" flex justify-between items-center" />
                                             </HStack>
-                                            <VStack className="flex gap-3">
+                                        </Pressable>
+                                    </HStack>
+                                    <VStack className="flex gap-3">
 
-                                                {Array.isArray(fileList) && fileList.length > 0 ? (
-                                                    fileList.map((element, index) => (
-                                                        <HStack key={index} className="justify-between w-full">
-                                                            <Text className="">
-                                                                {element.name}
-                                                            </Text>
-                                                            <Pressable onPress={() => { removeFile(element.uid) }} className="bg-slate-50 p-2 rounded-md">
-                                                                <Icon as={TrashIcon} className="text-red-500" />
-                                                            </Pressable>
-                                                        </HStack>
+                                        {Array.isArray(fileList) && fileList.length > 0 ? (
+                                            fileList.map((element, index) => (
+                                                <HStack key={index} className="justify-between w-full">
+                                                    <Text className="">
+                                                        {element.name}
+                                                    </Text>
+                                                    <Pressable onPress={() => { removeFile(element.uid) }} className="bg-slate-50 p-2 rounded-md">
+                                                        <Icon as={TrashIcon} className="text-red-500" />
+                                                    </Pressable>
+                                                </HStack>
 
-                                                    ))
-                                                ) : null}
-                                                <UploadFile
-                                                    showUploadFile={showUploadFile}
-                                                    setShowActionSheet={setShowUploadFile}
-                                                    pickFile={pickFile}
-                                                />
-                                            </VStack>
-                                        </VStack>
+                                            ))
+                                        ) : null}
+                                        <UploadFile
+                                            showUploadFile={showUploadFile}
+                                            setShowActionSheet={setShowUploadFile}
+                                            pickFile={pickFile}
+                                        />
                                     </VStack>
+                                </VStack>
+                            </VStack>
 
-                                </ScrollView>)}
-                        </VStack>
-                    )}
-                />
-                <Tab.Screen
-                    name={t('lottery.address')}
-                    children={() => (
-                        <VStack className="bg-background-0 flex-1">
-                            {isDetailLoading ? <ActivityIndicator className="items-center" size="small" /> : (isDetailError && getDetail) ? <Refresh onPress={getDetail} /> : (
-                                <ScrollView showsVerticalScrollIndicator={false}
-                                    refreshControl={
-                                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                        </ScrollView>)}
+                </VStack>
+            )}
+            {tabIndex == 1 && (
+                <VStack className="bg-background-0 flex-1">
+                    {isDetailLoading ? <ActivityIndicator className="items-center" size="small" /> : (isDetailError && getDetail) ? <Refresh onPress={getDetail} /> : (
+                        <ScrollView showsVerticalScrollIndicator={false}
+                            refreshControl={
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            }
+                            contentContainerStyle={{
+                                paddingBottom: 160,
+                                flexGrow: 1,
+                            }}>
+                            <VStack className="gap-3 p-4 w-full">
+                                <CmFormInput
+                                    className="w-full"
+                                    name="provinceCityId"
+                                    control={control}
+                                    isRequired={true}
+                                    label="lottery.province"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    type="select"
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={(value: string) => {
+                                        setAgencyReq((prev) => ({ ...prev, provinceCityId: value.trim() }));
+                                        const selectedProvince = provinceCities?.find((item) => item.provinceCityId == value.trim());
+                                        setProvinceCityName(selectedProvince ? selectedProvince.name : '');
+                                    }}
+                                    options={provinceCities ? provinceCities.map((item) => {
+                                        return {
+                                            value: item.provinceCityId,
+                                            label: item.name
+                                        }
                                     }
-                                    contentContainerStyle={{
-                                        paddingBottom: 160,
-                                        flexGrow: 1,
-                                    }}>
-                                    <VStack className="gap-3 p-4 w-full">
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="provinceCityId"
-                                            control={control}
-                                            isRequired={true}
-                                            label="lottery.province"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            type="select"
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={(value: string) => {
-                                                setAgencyReq((prev) => ({ ...prev, provinceCityId: value.trim() }));
-                                                const selectedProvince = provinceCities?.find((item) => item.provinceCityId == value.trim());
-                                                setProvinceCityName(selectedProvince ? selectedProvince.name : '');
-                                            }}
-                                            options={provinceCities ? provinceCities.map((item) => {
-                                                return {
-                                                    value: item.provinceCityId,
-                                                    label: item.name
-                                                }
-                                            }
-                                            ) : []}
-                                        />
-                                        < CmFormInput
-                                            className="w-full"
-                                            name="districtId"
-                                            control={control}
-                                            label="lottery.district"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            validationSchema={agencyReqSchema}
-                                            type="select"
-                                            onInputChange={
-                                                function (value: string): void {
-                                                    setAgencyReq((prev) => ({ ...prev, districtId: value.trim() }));
-                                                    const selectedDistrict = districts?.find((item) => item.districtId == value.trim());
-                                                    setDistrictName(selectedDistrict?.name ?? '');
-                                                }
-                                            }
-                                            options={districts ? districts.map((item) => {
-                                                return {
-                                                    value: item.districtId,
-                                                    label: item.name
-                                                }
-                                            }
-                                            ) : []}
-                                        />
+                                    ) : []}
+                                />
+                                < CmFormInput
+                                    className="w-full"
+                                    name="districtId"
+                                    control={control}
+                                    label="lottery.district"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading}
+                                    validationSchema={agencyReqSchema}
+                                    type="select"
+                                    onInputChange={
+                                        function (value: string): void {
+                                            setAgencyReq((prev) => ({ ...prev, districtId: value.trim() }));
+                                            const selectedDistrict = districts?.find((item) => item.districtId == value.trim());
+                                            setDistrictName(selectedDistrict?.name ?? '');
+                                        }
+                                    }
+                                    options={districts ? districts.map((item) => {
+                                        return {
+                                            value: item.districtId,
+                                            label: item.name
+                                        }
+                                    }
+                                    ) : []}
+                                />
 
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="wardsId"
-                                            control={control}
-                                            label="lottery.wards"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            type="select"
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={function (value: string): void {
-                                                setAgencyReq((prev) => ({ ...prev, wardsId: value.trim() }));
-                                                const selectedWard = wards?.find((item) => item.wardId == value.trim());
-                                                setWardName(selectedWard ? selectedWard.name : '');
-                                            }}
-                                            options={wards?.map((item) => {
-                                                return {
-                                                    value: item.wardId,
-                                                    label: item.name
-                                                }
-                                            }
-                                            )}
-                                        />
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="street"
-                                            control={control}
-                                            label="lottery.street"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading}
-                                            validationSchema={agencyReqSchema}
-                                            onInputChange={function (value: string): void {
-                                                setAgencyReq((prev) => ({ ...prev, street: value.trim() }));
-                                            }}
-                                        />
-                                        <Text className="text-lg text-black font-medium">
-                                            {t('lottery.address')}
-                                        </Text>
-                                        <Textarea size="lg" isReadOnly={isLoading}>
-                                            <TextareaInput
-                                                defaultValue={agencyReq.address}
-                                                onChangeText={(value) => {
-                                                    agencyReq.address = value;
-                                                }}
-                                            />
-                                        </Textarea>
-                                    </VStack>
-                                </ScrollView>)}
-                        </VStack>
-                    )}
-                />
-            </Tab.Navigator>
-            {
-                !isDetailLoading ? <Button
-                    className="m-3 bg-blue-600"
-                    size="md"
-                    variant="solid"
-                    onPress={onSubmit}
-                    disabled={isLoading}
-                >
-                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                </Button> : null
-            }
+                                <CmFormInput
+                                    className="w-full"
+                                    name="wardsId"
+                                    control={control}
+                                    label="lottery.wards"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading}
+                                    type="select"
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={function (value: string): void {
+                                        setAgencyReq((prev) => ({ ...prev, wardsId: value.trim() }));
+                                        const selectedWard = wards?.find((item) => item.wardId == value.trim());
+                                        setWardName(selectedWard ? selectedWard.name : '');
+                                    }}
+                                    options={wards?.map((item) => {
+                                        return {
+                                            value: item.wardId,
+                                            label: item.name
+                                        }
+                                    }
+                                    )}
+                                />
+                                <CmFormInput
+                                    className="w-full"
+                                    name="street"
+                                    control={control}
+                                    label="lottery.street"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={isLoading}
+                                    validationSchema={agencyReqSchema}
+                                    onInputChange={function (value: string): void {
+                                        setAgencyReq((prev) => ({ ...prev, street: value.trim() }));
+                                    }}
+                                />
+                                <Text className="text-lg text-black font-medium">
+                                    {t('lottery.address')}
+                                </Text>
+                                <Textarea size="lg" isReadOnly={isLoading}>
+                                    <TextareaInput
+                                        defaultValue={agencyReq.address}
+                                        onChangeText={(value) => {
+                                            agencyReq.address = value;
+                                        }}
+                                    />
+                                </Textarea>
+                            </VStack>
+                        </ScrollView>)}
+                </VStack>
+            )}
+            <Footer>
+                {
+                    !isDetailLoading ? <Button
+                        className="m-3 bg-blue-600"
+                        size="md"
+                        variant="solid"
+                        onPress={onSubmit}
+                        disabled={isLoading}
+                    >
+                        {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                    </Button> : null
+                }
+            </Footer>
 
             <CustomAlertDialog
                 isOpen={isDialogOpen}
@@ -742,14 +762,14 @@ const AddImage = ({ showUploadImage,
                         </Box>
                     </Pressable>
 
-                    <Pressable onPress={ImageLibrary}>
+                    {/* <Pressable onPress={ImageLibrary}>
                         <Box
                             className="bg-slate-100 p-3"
                         >
                             <Icon as={ImageIcon} className="text-slate-500" />
 
                         </Box>
-                    </Pressable>
+                    </Pressable> */}
                 </HStack>
             </ActionsheetContent>
         </Actionsheet>

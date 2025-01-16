@@ -95,7 +95,11 @@ const RewardScreen = () => {
             label: "Phiếu bàn giao\nVTTD",
             path: Paths.TicketTransferExpertiseOrderScreen
         },
-
+        {
+            icon: MonitorCheckIcon,
+            label: t('lottery.ticketsNotEligiblePrizeOrder'),
+            path: Paths.TicketTransferExpertiseOrderScreen
+        },
     ];
     const options3 = [
 

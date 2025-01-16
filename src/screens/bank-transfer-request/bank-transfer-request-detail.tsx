@@ -29,7 +29,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+
 import { RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
@@ -51,7 +51,7 @@ import SegmentedControl from "@react-native-segmented-control/segmented-control"
 const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const Tab = createMaterialTopTabNavigator();
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useBankTransferRequestByIdQuery, useUpdateBankTransferRequestMutation, useUpdateWorkflowRequestMutation } = useBankTransferRequest();
     const { data: res, isLoading, isError, refetch } = useBankTransferRequestByIdQuery(route.params.id);

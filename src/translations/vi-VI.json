@@ -341,7 +341,8 @@
       "pile": "Cọc",
       "tep": "Tép",
       "odd": "Lẻ",
-      "personalInformation": "Thông tin cá nhân"
+      "personalInformation": "Thông tin cá nhân",
+      "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng"
     },
     "com": {
       "redundant": "Thừa",

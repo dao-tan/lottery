@@ -221,7 +221,8 @@
       "ticketNumber": "Ticket number",
       "ticketCurrentStatus": "Ticket current status",
       "emailExisted": "Email existed",
-      "personalInformation": "Personal Information"
+      "personalInformation": "Personal Information",
+      "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",
