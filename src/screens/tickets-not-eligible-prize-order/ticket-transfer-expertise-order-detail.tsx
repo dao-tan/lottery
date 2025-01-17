@@ -203,7 +203,7 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
-                <Box className="md:hidden">
+                <Box>
                     {/* HEADER */}
                     <MobileHeader
                         title={t('lottery.ticketsNotEligiblePrizeOrderDetail')}

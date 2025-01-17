@@ -37,7 +37,6 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
@@ -60,6 +59,7 @@ import { useReturnTicketTransferOrder } from "@/src/hooks/domain/return-ticket-t
 import { ReturnTicketTransferStorageOrderDetailRes, ReturnTicketTransferStorageOrderItemDetailIRes } from "@/src/hooks/domain/return-ticket-transfer-order/type";
 import { flattenDeep, uniq } from "lodash";
 import { addLeadingZerosToFitPeriod } from '../../common/read-vietnamese-number/reader';
+import moment from "moment";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
@@ -100,28 +100,28 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
     const { useGetByIdReturnTicketTransferOrderQuery } = useReturnTicketTransferOrder();
     const { data: res, isLoading, isError, refetch } = useGetByIdReturnTicketTransferOrderQuery(route.params.id);
 
-    const [total, setTotal] = useState<{codeNumber: number| null,packageCode: number| null,countedQuantity:number| null}>({ codeNumber: null, packageCode: null, countedQuantity: null });
+    const [total, setTotal] = useState<{ codeNumber: number | null, packageCode: number | null, countedQuantity: number | null }>({ codeNumber: null, packageCode: null, countedQuantity: null });
     const [prefix, setPrefix] = useState<string>('');
     const [returnTicketTransferOrderDetailViews, setReturnTicketTransferOrderDetailViews] = useState<GroupedPackageViewGrouped[]>([]);
     const [totalCodeNumber, setTotalCodeNumber] = useState<number | null>(null);
 
-function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGrouped[] {
-    const grouped = packages.reduce((acc, pkg) => {
-        const key = `${pkg.id}-${pkg.name}`;
-        if (!acc[key]) {
-            acc[key] = {
-                id: pkg.id,
-                name: pkg.name,
-                totalTickets: pkg.totalTickets,
-                packages: []
-            };
-        }
-        acc[key].packages.push(pkg);
-        return acc;
-    }, {} as { [key: string]: GroupedPackageViewGrouped });
+    function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGrouped[] {
+        const grouped = packages.reduce((acc, pkg) => {
+            const key = `${pkg.id}-${pkg.name}`;
+            if (!acc[key]) {
+                acc[key] = {
+                    id: pkg.id,
+                    name: pkg.name,
+                    totalTickets: pkg.totalTickets,
+                    packages: []
+                };
+            }
+            acc[key].packages.push(pkg);
+            return acc;
+        }, {} as { [key: string]: GroupedPackageViewGrouped });
 
-    return Object.values(grouped);
-}
+        return Object.values(grouped);
+    }
     const splitDetailsToRows = (details: number[], chunkSize: number): number[][] => {
         const rows = [];
         for (let i = 0; i < details.length; i += chunkSize) {
@@ -137,7 +137,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
 
         return rows;
     }
-    
+
     const groupByPackageCode = (data: ReturnTicketTransferStorageOrderItemDetailIRes[], chunkSize: number): GroupedPackageView[] => {
         // let totalTickets = 0
         const grouped = data.reduce((acc, curr) => {
@@ -146,34 +146,34 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                 returnTicketTransferStorageOrderId,
                 ticketReturnOrderId } = curr;
 
-                for (let index = 0; index < packageCodes.length; index++) {
-                    const packageCode = packageCodes[index];
-                    if (!acc[`${performerId}:${packageCode}`]) {
-                        acc[`${performerId}:${packageCode}`] = {
-                            packageCode: packageCode,
-                            totalTickets: 0,
-                            details: [],
-                            ticketPerBag: 0,
-                            id: performerId,
-                            name: performerName,
-                            ticketReturnCounting2stOrderDetailId: ticketReturnCounting2stOrderDetailId,
-                            ticketReturnOrderId: ticketReturnOrderId,
-                            performerId: performerId,
-                            returnTicketTransferStorageOrderDetailId: returnTicketTransferStorageOrderDetailId,
-                            returnTicketTransferStorageOrderId: returnTicketTransferStorageOrderId
-                        };
-                    }
-                   
-                    acc[`${performerId}:${packageCode}`].details.push(codeNumber);
-                    acc[`${performerId}:${packageCode}`].codeNumberPerBag = acc[`${performerId}:${packageCode}`].details.length;
-                    acc[`${performerId}:${packageCode}`].ticketPerCodeNumber = acc[`${performerId}:${packageCode}`].details.map(e => ({
-                        codeNumber: e,
-                        total: data.find(t => t.codeNumber == e)?.countedQuantity ?? 0,
-                        ticketReturnCounting2stOrderDetailId: data.find(t => t.codeNumber == e)?.ticketReturnCounting2stOrderDetailId ?? 0
-                    })).filter(e => e.codeNumber !== null);
+            for (let index = 0; index < packageCodes.length; index++) {
+                const packageCode = packageCodes[index];
+                if (!acc[`${performerId}:${packageCode}`]) {
+                    acc[`${performerId}:${packageCode}`] = {
+                        packageCode: packageCode,
+                        totalTickets: 0,
+                        details: [],
+                        ticketPerBag: 0,
+                        id: performerId,
+                        name: performerName,
+                        ticketReturnCounting2stOrderDetailId: ticketReturnCounting2stOrderDetailId,
+                        ticketReturnOrderId: ticketReturnOrderId,
+                        performerId: performerId,
+                        returnTicketTransferStorageOrderDetailId: returnTicketTransferStorageOrderDetailId,
+                        returnTicketTransferStorageOrderId: returnTicketTransferStorageOrderId
+                    };
                 }
-                // totalTickets += countedQuantity || 0;
-                acc[`${performerId}:${packageCodes[0]}`].ticketPerBag += countedQuantity || 0;
+
+                acc[`${performerId}:${packageCode}`].details.push(codeNumber);
+                acc[`${performerId}:${packageCode}`].codeNumberPerBag = acc[`${performerId}:${packageCode}`].details.length;
+                acc[`${performerId}:${packageCode}`].ticketPerCodeNumber = acc[`${performerId}:${packageCode}`].details.map(e => ({
+                    codeNumber: e,
+                    total: data.find(t => t.codeNumber == e)?.countedQuantity ?? 0,
+                    ticketReturnCounting2stOrderDetailId: data.find(t => t.codeNumber == e)?.ticketReturnCounting2stOrderDetailId ?? 0
+                })).filter(e => e.codeNumber !== null);
+            }
+            // totalTickets += countedQuantity || 0;
+            acc[`${performerId}:${packageCodes[0]}`].ticketPerBag += countedQuantity || 0;
 
             return acc;
         }, {});
@@ -183,7 +183,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
             details: splitDetailsToRows(group.details, chunkSize),
         }));
     }
-    const getRowspanAndTotalTicket = (id: string, arr: GroupedPackageView[]): { rowSpan: number, total: number } =>{
+    const getRowspanAndTotalTicket = (id: string, arr: GroupedPackageView[]): { rowSpan: number, total: number } => {
         let a = arr.filter(t => t.performerId === id);
         let rowSpan = 0;
         let total = 0;
@@ -195,7 +195,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
 
         return { rowSpan: rowSpan, total: total };
     }
-    
+
     const mapToDataViewRes = (data: ReturnTicketTransferStorageOrderItemDetailIRes[]): GroupedPackageView[] => {
         const result = groupByPackageCode(data, 6);
         setTotal({
@@ -210,47 +210,47 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
         })
         return result;
 
-        }
-        useEffect(() => {
-            if (res && res.details) {
-                setReturnTicketTransferOrderDetailViews(
-                    groupByIdAndName(mapToDataViewRes(res.details.map(e => ({
-                        packageCodes: e.packageCodes, countedQuantity: e.countedQuantity, codeNumber: e.codeNumber, performerId: e.performerId, performerName: e.performerName, ticketReturnCounting2stOrderDetailId: e.ticketReturnCounting2stOrderDetailId,
-                        ticketReturnOrderId: e.ticketReturnOrderId,
-                        returnTicketTransferStorageOrderDetailId: e.returnTicketTransferStorageOrderDetailId,
-                        returnTicketTransferStorageOrderId: e.returnTicketTransferStorageOrderId,
-                    }))).sort((a, b) => a.id.localeCompare(b.id)))
-                    
-            )         
-            }
-        }, [res]);
-        console.log(returnTicketTransferOrderDetailViews[0]?.packages[0]?.details);
-        
-        useEffect(()=>{
-            const entity = returnTicketTransferOrderDetailViews.find(e => e.packages.length && e.packages.some(pkg => pkg.details.length && pkg.details.some(d => d.some(d1 => d1 !== null))));
-            const calculatedPrefix = entity ? entity.packages.find(pkg => pkg.details.some(d => d.some(d1 => d1 !== null)))?.details[0][0]?.slice(0, 2) : null;
-            setPrefix(calculatedPrefix);
+    }
+    useEffect(() => {
+        if (res && res.details) {
+            setReturnTicketTransferOrderDetailViews(
+                groupByIdAndName(mapToDataViewRes(res.details.map(e => ({
+                    packageCodes: e.packageCodes, countedQuantity: e.countedQuantity, codeNumber: e.codeNumber, performerId: e.performerId, performerName: e.performerName, ticketReturnCounting2stOrderDetailId: e.ticketReturnCounting2stOrderDetailId,
+                    ticketReturnOrderId: e.ticketReturnOrderId,
+                    returnTicketTransferStorageOrderDetailId: e.returnTicketTransferStorageOrderDetailId,
+                    returnTicketTransferStorageOrderId: e.returnTicketTransferStorageOrderId,
+                }))).sort((a, b) => a.id.localeCompare(b.id)))
 
-            const totalCodeNumber = returnTicketTransferOrderDetailViews.reduce((acc, group) => {
-                return acc + group.packages.reduce((pkgAcc, pkg) => {
-                    return pkgAcc + pkg.details.reduce((detailAcc, detail) => {
-                        return detailAcc + detail.filter(d => d !== null).length;
-                    }, 0);
+            )
+        }
+    }, [res]);
+    console.log(returnTicketTransferOrderDetailViews[0]?.packages[0]?.details);
+
+    useEffect(() => {
+        const entity = returnTicketTransferOrderDetailViews.find(e => e.packages.length && e.packages.some(pkg => pkg.details.length && pkg.details.some(d => d.some(d1 => d1 !== null))));
+        const calculatedPrefix = entity ? entity.packages.find(pkg => pkg.details.some(d => d.some(d1 => d1 !== null)))?.details[0][0]?.slice(0, 2) : null;
+        setPrefix(calculatedPrefix);
+
+        const totalCodeNumber = returnTicketTransferOrderDetailViews.reduce((acc, group) => {
+            return acc + group.packages.reduce((pkgAcc, pkg) => {
+                return pkgAcc + pkg.details.reduce((detailAcc, detail) => {
+                    return detailAcc + detail.filter(d => d !== null).length;
                 }, 0);
             }, 0);
-            setTotalCodeNumber(totalCodeNumber);
-        },[returnTicketTransferOrderDetailViews]);
-        console.log(prefix);
-        
-        
-        const onRefresh = useCallback(() => {
-            setRefreshing(true);
-            setTimeout(async () => {
-                setRefreshing(false);
-                await refetch();
-            }, 2000);
-        }, []);
-    
+        }, 0);
+        setTotalCodeNumber(totalCodeNumber);
+    }, [returnTicketTransferOrderDetailViews]);
+    console.log(prefix);
+
+
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
+    }, []);
+
 
     //
     const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
@@ -289,7 +289,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
     const [isDelete, setIsDelete] = useState(false);
     const [isRecall, setIsRecall] = useState(false);
 
-    
+
     const onPressDetail = (childDatas: TableChildrendData[]) => {
         calculateChild(childDatas);
         setChildrendData(childDatas)
@@ -460,21 +460,21 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
-                <Box className="md:hidden">
+                <Box>
                     {/* HEADER */}
-                    <MobileHeader               
+                    <MobileHeader
                         title={t('lottery.ticketReturnDeliveryDetail')}
-                        // ẨN NÚT SỬA
-                        // rightComponent={
-                        //     res?.statusId === "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"
-                        //         ? null
-                        //         :
-                        //         res?.returnTicketTransferStorageOrderId != null ? (
-                        //             <Pressable onPress={() => navigateToEdit(res?.returnTicketTransferStorageOrderId!)}>
-                        //                 <Icon as={Edit} className="text-blue-500" size='xl' />
-                        //             </Pressable>
-                        //         ) : null
-                        // }
+                    // ẨN NÚT SỬA
+                    // rightComponent={
+                    //     res?.statusId === "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"
+                    //         ? null
+                    //         :
+                    //         res?.returnTicketTransferStorageOrderId != null ? (
+                    //             <Pressable onPress={() => navigateToEdit(res?.returnTicketTransferStorageOrderId!)}>
+                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
+                    //             </Pressable>
+                    //         ) : null
+                    // }
                     />
 
                 </Box>
@@ -551,7 +551,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {new Date(res?.returnTicketTransferStorageOrderDate!).toLocaleDateString('vi-VN')}
+                                                    {res?.returnTicketTransferStorageOrderDate ? moment(res.returnTicketTransferStorageOrderDate).format('DD/MM/YYYY') : '_'}
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -580,8 +580,8 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                     <Box
                                                         // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                         className={`border border-border-300 rounded-lg  py-2 px-5 ${res.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_NEW'
-                                                        ? "bg-primary-500" : res.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
-                                                        }`}
+                                                            ? "bg-primary-500" : res.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
+                                                            }`}
                                                     >
                                                         <Text className='text-typography-0'>
                                                             {res?.statusName ?? '_'}
@@ -614,7 +614,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                     numberOfLines={1}
                                                     ellipsizeMode="tail"
                                                 >
-                                                    {new Date(res?.rewardDate).toLocaleDateString('vi-VN')}
+                                                    {res?.rewardDate ? moment(res.rewardDate).format('DD/MM/YYYY') : '_'}
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -639,7 +639,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                     {t('lottery.faceValue')}
                                                 </Text>
                                                 <Text
-                                                    numberOfLines={1}
+                                                    numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
                                                     {res?.ticketTypePriceValue}
@@ -654,7 +654,7 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                     {t('lottery.deliver')}
                                                 </Text>
                                                 <Text
-                                                    numberOfLines={1}
+                                                    numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
                                                     {res?.deliveryByName}
@@ -667,7 +667,6 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                     {t('lottery.position')}
                                                 </Text>
                                                 <Text
-                                                    numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
                                                     {
@@ -683,7 +682,6 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                     {t('lottery.receiveBy')}
                                                 </Text>
                                                 <Text
-                                                    numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
                                                     {res?.receivedByName}
@@ -696,7 +694,6 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                     {t('lottery.position')}
                                                 </Text>
                                                 <Text
-                                                    numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
                                                     {res?.receivedByJobTitle ?? '_'}
@@ -710,7 +707,6 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                                 {t('lottery.description')}
                                             </Text>
                                             <Text
-                                                numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
                                                 {res?.remark ?? '_'}
@@ -782,46 +778,42 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                         res?.returnTicketTransferStorageOrderId ?
                             // Details
-                            <View  className="h-full pt-3 flex-1">
+                            <View className="h-full pt-3 flex-1">
                                 <ScrollView>
-                                <VStack className="my-4 gap-5 px-4">
-                                {Array.isArray(returnTicketTransferOrderDetailViews) && returnTicketTransferOrderDetailViews.length > 0 ? (
-                                    returnTicketTransferOrderDetailViews.map((data, i) => (
-                                    <VStack key={data.id} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                        <Text className="text-typography-900 text-base font-medium">
-                                        {data.name}
-                                        </Text>
-                                        <Divider></Divider>
-                                        {Array.isArray(data.packages) && data.packages.length > 0 ? (
-                                    data.packages.map((p, i) => (
-                                        <VStack key={p.returnTicketTransferStorageOrderDetailId}>
-                                            <HStack className="justify-between">
-                                            <VStack className="justify-between">
-                                                <Text className="font-medium">{t('lottery.envelopeCode')}: {p?.packageCode}</Text>
-                                                <Text className="font-medium">{t('lottery.quantityCoupons')}: {new Intl.NumberFormat('vi-VN').format(p?.codeNumberPerBag)} </Text>
-                                                <Text className="font-medium">{t('lottery.couponCodeDetails')} {prefix?'( '+prefix +"... )":null} :</Text>
-                                                <VStack>
-                                                {p?.details?.map((d, i) => 
-                                                    <HStack key={i}  className="">
-                                                    {d.map((e, i) => (
-                                                        <Text key={i}> {e? e.slice(2): null} </Text>
-                                                    ))}
-                                                    </HStack> 
-                                                )}
-                                                </VStack>
-                                            </VStack>
-                                        </HStack>
-                                        <Divider></Divider>
-                                        </VStack>
+                                    <VStack className="my-4 gap-5 px-4">
+                                        {Array.isArray(returnTicketTransferOrderDetailViews) && returnTicketTransferOrderDetailViews.length > 0 ? (
+                                            returnTicketTransferOrderDetailViews.map((data, i) => (
+                                                <VStack key={data.id} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                    <Text className="text-xl text-black font-medium">
+                                                        {data.name}
+                                                    </Text>
+                                                    <Divider></Divider>
+                                                    {Array.isArray(data.packages) && data.packages.length > 0 ? (
+                                                        data.packages.map((p, i) => (
+                                                            <VStack className="gap-4" key={p.returnTicketTransferStorageOrderDetailId}>
+                                                                <Text className="font-medium">{t('lottery.envelopeCode')}: {p?.packageCode}</Text>
+                                                                <Text className="font-medium">{t('lottery.quantityCoupons')}: {new Intl.NumberFormat('vi-VN').format(p?.codeNumberPerBag)} </Text>
+                                                                <Text className="font-medium">{t('lottery.couponCodeDetails')} {prefix ? '( ' + prefix + "... )" : null} :</Text>
+                                                                <VStack>
+                                                                    {p?.details?.map((d, i) =>
+                                                                        <HStack key={i} className="">
+                                                                            {d.map((e, i) => (
+                                                                                <Text key={i}> {e ? e.slice(2) : null} </Text>
+                                                                            ))}
+                                                                        </HStack>
+                                                                    )}
+                                                                </VStack>
+                                                                <Divider></Divider>
+                                                            </VStack>
 
-                                    ))): null}
-                                    <Text className="text-typography-900 text-base font-medium">
-                                        {t('lottery.totalVotes')}: {new Intl.NumberFormat('vi-VN').format(data?.totalTickets)}
-                                    </Text>
+                                                        ))) : null}
+                                                    <Text className="text-black text-xl font-medium">
+                                                        {t('lottery.totalVotes')}: {new Intl.NumberFormat('vi-VN').format(data?.totalTickets)}
+                                                    </Text>
+                                                </VStack>
+                                            ))
+                                        ) : null}
                                     </VStack>
-                                    )) 
-                                ) : null}
-                                </VStack>
 
                                     {/* <Actionsheet
                                         isOpen={modalVisible}
@@ -888,20 +880,20 @@ function groupByIdAndName(packages: GroupedPackageView[]): GroupedPackageViewGro
                                     </Actionsheet> */}
                                 </ScrollView>
                                 <Footer>
-                                    <VStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
-                                        <HStack className="gap-2">
-                                            <Text className="text-slate-800 font-semibold">
+                                    <VStack className="p-3 bg-white border-t border-border-300">
+                                        <HStack className="gap-2 justify-between">
+                                            <Text className="text-black text-xl font-medium">
                                                 {t('lottery.totalNumberVotesPerBag')}:
                                             </Text>
-                                            <Text className="text-slate-800 text-base font-semibold">
+                                            <Text className="text-black text-xl font-medium">
                                                 {new Intl.NumberFormat('de-DE').format(totalCodeNumber ?? 0)}
                                             </Text>
                                         </HStack>
-                                        <HStack className="gap-2">
-                                            <Text className="text-slate-800 font-semibold">
+                                        <HStack className="gap-2 justify-between">
+                                            <Text className="text-black text-xl font-medium">
                                                 {t('lottery.totalTickets')}:
                                             </Text>
-                                            <Text className="text-slate-800 text-base font-semibold">
+                                            <Text className="text-black text-xl font-medium">
                                                 {new Intl.NumberFormat('de-DE').format(res.returnTicketCount ?? 0)}
                                             </Text>
                                         </HStack>

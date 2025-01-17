@@ -248,7 +248,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
 
     return (
         <View className="h-full w-full bg-background-0">
-            <Box className="md:hidden">
+            <Box>
                 <MobileHeader title={t('lottery.ticketRewardOrderDelivery')} />
             </Box>
             <CustomSegmentedControl
@@ -533,7 +533,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                         </Button>
                     </Box> */}
 
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
@@ -636,7 +636,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

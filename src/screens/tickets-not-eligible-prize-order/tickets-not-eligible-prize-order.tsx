@@ -149,7 +149,7 @@ const TicketsNotEligiblePrizeOrderScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketsNotEligiblePrizeOrder')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
@@ -159,7 +159,7 @@ const TicketsNotEligiblePrizeOrderScreen = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input size="xl" className="text-center md:hidden border-border-100 flex-1">
+                    <Input size="xl" className="text-center  border-border-100 flex-1">
                         <InputField
                             placeholder={t("lottery.findByTicketDeliveryCode")}
                             defaultValue={params.textSearch ?? ''}
@@ -229,7 +229,7 @@ const TicketsNotEligiblePrizeOrderScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className="w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
@@ -311,7 +311,7 @@ const TicketsNotEligiblePrizeOrderScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

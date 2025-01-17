@@ -73,7 +73,7 @@ const CustomerListScreen = () => {
                 space="xl">
                 <HStack space="md" className="items-center w-full">
                     <Input
-                        className="text-center md:hidden border-border-100"
+                        className="text-center  border-border-100"
                         style={{ flex: 3 }}
                     >
                         <InputField />

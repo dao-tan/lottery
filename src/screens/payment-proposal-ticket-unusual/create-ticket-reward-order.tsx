@@ -567,7 +567,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.createTicketRewardOrder')} />
                 </Box>
                 <CustomSegmentedControl
@@ -940,7 +940,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                         </Button>
                     </Box> */}
 
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

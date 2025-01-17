@@ -16,7 +16,7 @@ import CalendarPicker from '../../system/calendar/calendar';
 import { Button, ButtonText, ChevronDownIcon, HStack, Icon } from '../../ui'
 import { t } from 'i18next';
 import { isNullOrWhiteSpace } from "@/src/common/util/util";
-import { KeyboardTypeOptions } from 'react-native';
+import { KeyboardTypeOptions, Pressable } from 'react-native';
 
 interface CmInputProps {
     className: string;
@@ -117,11 +117,8 @@ const CmInput: React.FC<CmInputProps> = ({
                     <FormControlLabelText>{label}</FormControlLabelText>
                     {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
                 </FormControlLabel>}
-
-
             {type === "select" ? (
                 <Select
-
                     onValueChange={(val) => handleChange(val)}
                     selectedValue={value}
                 >
@@ -171,38 +168,45 @@ const CmInput: React.FC<CmInputProps> = ({
                         </SelectContent>
                     </SelectPortal>
                 </Select>
-            ) : (
-                <Input isReadOnly={isReadOnly}>
-                    {type === "datepicker" && (
-                        <>
-                            <InputField
-                                size='md'
-                                value={value ? new Date(value).toLocaleDateString("vi-VN") : ""}
-                                readOnly={true}
-                                placeholder={placeholder}
-                                onChangeText={handleChange}
-                                onBlur={handleBlur}
-                                onSubmitEditing={handleInPutPress}
-                                onPressIn={() => setCalendarVisible(true)}
-                                onKeyPress={() => setCalendarVisible(true)}
-                                returnKeyType="done"
-                            />
-                            {isCalendarVisible && (
-                                <CalendarPicker
-                                    visible={isCalendarVisible}
-                                    onClose={() => setCalendarVisible(false)}
-                                    onDateSelect={handleDateSelect}
-                                />
-                            )}
-                        </>
-                    )}
-                    {type === 'datepicker' && (
-                        <InputSlot onPress={handleInPutPress}>
-                            <Icon className="mr-3" as={CalendarIcon} size="md" />
-                        </InputSlot>
-                    )}
+            ) :
+                type == 'datepicker' ? (
 
-                    {type === "text" && (
+                    <Pressable>
+                        <Input isReadOnly={true}>
+                            {type === "datepicker" && (
+                                <>
+                                    <InputField
+                                        size='md'
+                                        value={value ? new Date(value).toLocaleDateString("vi-VN") : ""}
+                                        readOnly={true}
+                                        placeholder={placeholder}
+                                        onChangeText={handleChange}
+                                        onBlur={handleBlur}
+                                        onSubmitEditing={handleInPutPress}
+                                        onPressIn={() => setCalendarVisible(true)}
+                                        onKeyPress={() => setCalendarVisible(true)}
+                                        returnKeyType="done"
+                                    />
+                                    {isCalendarVisible && (
+                                        <CalendarPicker
+                                            visible={isCalendarVisible}
+                                            onClose={() => setCalendarVisible(false)}
+                                            onDateSelect={handleDateSelect}
+                                        />
+                                    )}
+                                </>
+                            )}
+                            {type === 'datepicker' && (
+                                <InputSlot onPress={handleInPutPress}>
+                                    <Icon className="mr-3" as={CalendarIcon} size="md" />
+                                </InputSlot>
+                            )}
+
+                        </Input>
+                    </Pressable>
+                ) :
+                    type == 'text' ? <Input isReadOnly={isReadOnly}>
+
                         <InputField
                             keyboardType={keyboardType}
                             value={value}
@@ -213,9 +217,23 @@ const CmInput: React.FC<CmInputProps> = ({
                             onPress={handleInPutPress}
                             onChangeText={handleChange}
                         />
-                    )}
-                </Input>
-            )}
+
+                    </Input> : <Input isReadOnly={isReadOnly}>
+
+                        <InputField
+                            keyboardType={keyboardType}
+                            value={value}
+                            placeholder={placeholder}
+                            onBlur={handleBlur}
+                            onSubmitEditing={handleKeyPress}
+                            returnKeyType="done"
+                            onPress={handleInPutPress}
+                            onChangeText={handleChange}
+                        />
+
+                    </Input>
+
+            }
 
             {children}
         </FormControl>

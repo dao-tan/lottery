@@ -130,7 +130,7 @@ const TicketPrintingPlanScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketPrintingPlan')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
@@ -140,7 +140,7 @@ const TicketPrintingPlanScreen = () => {
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input size="md"
-                        className="text-center md:hidden border-border-100"
+                        className="text-center  border-border-100"
                         style={{ flex: 3 }}
                     >
                         <InputField
@@ -233,7 +233,7 @@ const TicketPrintingPlanScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
@@ -329,7 +329,7 @@ const TicketPrintingPlanScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

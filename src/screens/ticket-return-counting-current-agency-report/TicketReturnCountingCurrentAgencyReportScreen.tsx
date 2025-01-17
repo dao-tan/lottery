@@ -107,7 +107,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketReturnCountingCurrentAgencyReport')} />
                 </Box>
 

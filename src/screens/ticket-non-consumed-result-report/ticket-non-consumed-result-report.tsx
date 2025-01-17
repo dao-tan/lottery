@@ -162,7 +162,7 @@ const TicketNonConsumedResultReport = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden px-3">
+                <Box className=" px-3">
                     <MobileHeader title={t('lottery.traditionalTicketNonConsumedResultReport')} />
 
                 </Box>
@@ -328,7 +328,7 @@ const TicketNonConsumedResultReport = () => {
         // <View className="h-full w-full bg-background-0">
         //     <VStack className="pb-2 self-center mb-2 md:mb-2"
         //         space="xl">
-        //         <Box className="md:hidden">
+        //         <Box>
         //             <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
         //                 <Pressable onPress={() => setShowActionsheet(true)
         //                 }>
@@ -397,7 +397,7 @@ const TicketNonConsumedResultReport = () => {
         //             <ActionsheetDragIndicatorWrapper>
         //                 <ActionsheetDragIndicator />
         //             </ActionsheetDragIndicatorWrapper>
-        //             <Box className="md:hidden w-full">
+        //             <Box className=" w-full">
         //                 <HStack
         //                     className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
         //                     space="md"

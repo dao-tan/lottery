@@ -241,7 +241,7 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
     }
     return (
         <View className="h-full w-full bg-background-0">
-            <Box className="md:hidden">
+            <Box>
                 <MobileHeader title={t('lottery.ticketReturnOrder')} />
             </Box>
             <VStack className="bg-background-0 flex-1">

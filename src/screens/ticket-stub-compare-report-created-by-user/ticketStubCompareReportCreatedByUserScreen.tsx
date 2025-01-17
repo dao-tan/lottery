@@ -1,6 +1,6 @@
-﻿import React, {Fragment, useEffect, useState} from 'react';
-import {getDefaultDates} from "@/src/common/time/time";
-import {orderBy} from "lodash";
+﻿import React, { Fragment, useEffect, useState } from 'react';
+import { getDefaultDates } from "@/src/common/time/time";
+import { orderBy } from "lodash";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -21,23 +21,23 @@ import {
     VStack
 } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {ActivityIndicator, Pressable} from "react-native";
-import {FilterIcon} from "lucide-react-native";
+import { t } from "i18next";
+import { ActivityIndicator, Pressable } from "react-native";
+import { FilterIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
 import moment from "moment/moment";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import {useAgency} from "@/src/hooks/domain/agency/use-agency";
-import {usePrizeStructure} from "@/src/hooks/domain/prize-structure/use-prize-structure";
-import {PrizeStructureDetailRes} from "@/src/hooks/domain/prize-structure/types";
-import {useTicketComparison} from "@/src/hooks/domain/ticket-comparison/useTicketComparison";
-import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import {formatCurrency} from "@/src/common/util/currency-format";
+import { useAgency } from "@/src/hooks/domain/agency/use-agency";
+import { usePrizeStructure } from "@/src/hooks/domain/prize-structure/use-prize-structure";
+import { PrizeStructureDetailRes } from "@/src/hooks/domain/prize-structure/types";
+import { useTicketComparison } from "@/src/hooks/domain/ticket-comparison/useTicketComparison";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { formatCurrency } from "@/src/common/util/currency-format";
 import {
     QuantityByPrizeStructureDetailRes,
     StubsCompareByUserCreatedReportRes
 } from "@/src/hooks/domain/ticket-comparison/types";
-import {useDepartment} from "@/src/hooks/domain/department/useDepartment";
+import { useDepartment } from "@/src/hooks/domain/department/useDepartment";
 
 const TicketStubCompareReportCreatedByUserScreen = () => {
     // @ ------------------ States ------------------ @ //
@@ -50,7 +50,7 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
         endDate: endOfMonth,
     });
 
-    const [params, setParams] = useState<{ ticketPeriodId?: string, startDate?: string, endDate?: string}>({
+    const [params, setParams] = useState<{ ticketPeriodId?: string, startDate?: string, endDate?: string }>({
         ticketPeriodId: null,
         startDate: startOfMonth,
         endDate: endOfMonth,
@@ -65,14 +65,14 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
     const { useGetCompareReportByUserCreated } = useTicketComparison()
     const { data: res, error, isLoading, isError, refetch } = useGetCompareReportByUserCreated(params);
     const { useGetAllPrizeStructureQuery } = usePrizeStructure()
-    const {data:  prizeStructure, isLoading: isPrizeStructureLoading } = useGetAllPrizeStructureQuery(null, true, 'PRIZE_STRUCTURE_STATUS_APPROVED')
+    const { data: prizeStructure, isLoading: isPrizeStructureLoading } = useGetAllPrizeStructureQuery(null, true, 'PRIZE_STRUCTURE_STATUS_APPROVED')
 
     const { useGetAllAgencyQuery } = useAgency()
     const { data: agencies } = useGetAllAgencyQuery({ isUsed: true })
 
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { useGetUserOfDepartmentQuery } = useDepartment();
-    const {data: users} = useGetUserOfDepartmentQuery("06");
+    const { data: users } = useGetUserOfDepartmentQuery("06");
     const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod();
     // @ ------------------ Queries & Mutations ------------------ @ //
 
@@ -94,8 +94,7 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
 
         const data = orderBy(prizeStructure, "appliedDate", "desc");
 
-        if (!data.length)
-        {
+        if (!data.length) {
             return;
         }
 
@@ -123,8 +122,7 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
             (reward) => reward.prizeStructureDetailId === prizeStructureDetailId
         );
 
-        if (!foundReward)
-        {
+        if (!foundReward) {
             return 0;
         }
 
@@ -172,8 +170,8 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
-                    space="xl">
-                <Box className="md:hidden">
+                space="xl">
+                <Box>
                     <MobileHeader title={t('lottery.ticketStubCompareReportByCreatedUser')} rightComponent={
                         <Pressable onPress={() => setShowActionSheet(true)
                         }>
@@ -256,7 +254,7 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
                                             {t('lottery.rewardDate')}: {item?.rewardDate ? moment(item?.rewardDate).format('DD/MM/yyyy') : '_'}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
 
                                         <HStack className="justify-between">
                                             <Text className="text-slate-800 font-semibold text-lg"
@@ -299,13 +297,13 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
                                             {t('lottery.value(d)')}: {formatCurrency(item.totalPrice)}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
                                         <Text className="text-slate-800 font-semibold text-lg"
                                         >
                                             {t('lottery.numberOfReward')}: {formatCurrency(item.totalTicket)}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
                                         <Text className="text-slate-800 font-semibold text-lg"
                                         >
                                             {t('lottery.proportionComparedToValueDuringTheBonusPeriod')}: {rewardScale(item.totalPrice, totalPrice(res)).toFixed(1)}
@@ -321,7 +319,7 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
                                         {t('lottery.total')}
                                     </Text>
 
-                                    <Divider/>
+                                    <Divider />
 
                                     <HStack className="justify-between">
                                         <Text className="text-slate-800 font-semibold text-lg"
@@ -364,13 +362,13 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
                                         {t('lottery.value(d)')}: {formatCurrency(totalPrice(res))}
                                     </Text>
 
-                                    <Divider/>
+                                    <Divider />
                                     <Text className="text-slate-800 font-semibold text-lg"
                                     >
                                         {t('lottery.numberOfReward')}: {formatCurrency(totalTicket(res))}
                                     </Text>
 
-                                    <Divider/>
+                                    <Divider />
                                     <Text className="text-slate-800 font-semibold text-lg"
                                     >
                                         {t('lottery.proportionComparedToValueDuringTheBonusPeriod')}: 100
@@ -390,7 +388,7 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

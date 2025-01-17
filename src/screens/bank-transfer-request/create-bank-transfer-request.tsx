@@ -241,7 +241,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.bankTransferRequestOrder')} />
                 </Box>
 
