@@ -270,6 +270,8 @@ function MainAppComponent() {
                                         {/* Ticket Reward Counting Screen */}
                                         <Stack.Screen name={Paths.TicketRewardCountingScreen} component={TicketRewardCountingScreen} />
                                         <Stack.Screen name={Paths.EditTicketRewardCountingDetailScreen} component={EditTicketRewardCountingScreen} />
+                                        <Stack.Screen name={Paths.TicketNonConsumedResultByTicketPeriodReportScreen} component={TicketNonConsumedResultByTicketPeriodReportScreen} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
