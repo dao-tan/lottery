@@ -107,38 +107,6 @@ const ReturnTicketCountingScreen = () => {
                     onChange={setTabIndex}
                     selectedIndex={tabIndex}
                 />
-                {/* <VStack>
-                    <HStack className="w-full justify-between gap-3 px-3">
-                            <CmInput
-                                className="flex-1"
-                                label={t("lottery.fromDate")}
-                                type="datepicker"
-                                inputText={params.startDate ?? ''}
-                                onInputChange={function (value: string): void {
-                                    handleSearch({ ...params, startDate: moment(value).startOf('day').toISOString() });
-                                }}
-                            />
-                            <CmInput
-                                className="flex-1"
-                                inputText={params.endDate ?? ''}
-                                label={t("lottery.toDate")}
-                                type="datepicker"
-                                onInputChange={function (value: string): void {
-                                    handleSearch({ ...params, endDate: moment(value).endOf('day').toISOString() });
-                                }}
-                            />
-                        </HStack>
-                        <CmInput
-                            className='flex-1 px-3  w-full'
-                            type='text'
-                            // label={t("lottery.encodeTicketOrder")}
-                            placeholder={t("placeholder.enterEncodeTicket")}
-                            inputText={params.codeNumber ?? ''}
-                            onInputChange={function (value: string): void {
-                                handleSearch({ ...params, codeNumber: value });
-                            }}
-                        ></CmInput>
-                </VStack> */}
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                     <Refresh onPress={refetch} /> :
                     <ScrollView>
@@ -146,6 +114,39 @@ const ReturnTicketCountingScreen = () => {
                         {tabIndex == 1 && (<TabScreen currentTab={'rejected'} data={detailsData} />)}
                         {tabIndex == 2 && (
                             <VStack className='flex gap-3'>
+                                <HStack className="w-full justify-between gap-3 px-3">
+                                    <CmInput
+                                        className="flex-1"
+                                        label={t("lottery.fromDate")}
+                                        type="datepicker"
+                                        inputText={params.startDate ?? ''}
+                                        onInputChange={function (value: string): void {
+                                            handleSearch({ ...params, startDate: moment(value).startOf('day').toISOString() });
+                                        }}
+                                    />
+                                    <CmInput
+                                        className="flex-1"
+                                        inputText={params.endDate ?? ''}
+                                        label={t("lottery.toDate")}
+                                        type="datepicker"
+                                        onInputChange={function (value: string): void {
+                                            handleSearch({ ...params, endDate: moment(value).endOf('day').toISOString() });
+                                        }}
+                                    />
+
+                                </HStack>
+                                <CmInput
+                                    className='flex-1 px-3  w-full'
+                                    type='text'
+                                    // label={t("lottery.encodeTicketOrder")}
+                                    placeholder={t("placeholder.enterEncodeTicket")}
+                                    inputText={params.codeNumber ?? ''}
+                                    onInputChange={function (value: string): void {
+                                        handleSearch({ ...params, codeNumber: value });
+                                    }}
+                                >
+
+                                </CmInput>
                                 <TabScreen currentTab={'completed'} data={detailsData} />
                             </VStack>
                         )}
