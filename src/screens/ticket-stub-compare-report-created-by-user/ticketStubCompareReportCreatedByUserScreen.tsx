@@ -314,68 +314,71 @@ const TicketStubCompareReportCreatedByUserScreen = () => {
                                 );
                             })}
 
-
-                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text className="text-slate-800 font-semibold text-lg"
-                                >
-                                    {t('lottery.total')}
-                                </Text>
-
-                                <Divider/>
-
-                                <HStack className="justify-between">
+                            {res?.length ? (
+                                <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                     <Text className="text-slate-800 font-semibold text-lg"
                                     >
-                                        {t('com.winPrize')}
+                                        {t('lottery.total')}
                                     </Text>
+
+                                    <Divider/>
+
+                                    <HStack className="justify-between">
+                                        <Text className="text-slate-800 font-semibold text-lg"
+                                        >
+                                            {t('com.winPrize')}
+                                        </Text>
+
+                                        <Text className="text-slate-800 font-semibold text-lg"
+                                        >
+                                            {t('lottery.quantity(ticket)')}
+                                        </Text>
+                                    </HStack>
+
+
+                                    {prizeStructureDetail.map((pDetail) => (
+                                        <Fragment key={pDetail.prizeStructureDetailId}>
+                                            <HStack className="justify-between">
+                                                <Text
+                                                    className="text-typography-900 text-base font-medium"
+                                                    numberOfLines={2} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {formatCurrency(pDetail.prizePrice)}
+                                                </Text>
+                                                <Text
+                                                    className="text-typography-900 text-base font-medium"
+                                                    numberOfLines={2} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {calculateTotalByRewardType(pDetail.prizeStructureDetailId, res)}
+                                                </Text>
+                                            </HStack>
+
+                                            <Divider />
+                                        </Fragment>
+                                    ))}
 
                                     <Text className="text-slate-800 font-semibold text-lg"
                                     >
-                                        {t('lottery.quantity(ticket)')}
+                                        {t('lottery.value(d)')}: {formatCurrency(totalPrice(res))}
                                     </Text>
-                                </HStack>
 
+                                    <Divider/>
+                                    <Text className="text-slate-800 font-semibold text-lg"
+                                    >
+                                        {t('lottery.numberOfReward')}: {formatCurrency(totalTicket(res))}
+                                    </Text>
 
-                                {prizeStructureDetail.map((pDetail) => (
-                                    <Fragment key={pDetail.prizeStructureDetailId}>
-                                        <HStack className="justify-between">
-                                            <Text
-                                                className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {formatCurrency(pDetail.prizePrice)}
-                                            </Text>
-                                            <Text
-                                                className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {calculateTotalByRewardType(pDetail.prizeStructureDetailId, res)}
-                                            </Text>
-                                        </HStack>
+                                    <Divider/>
+                                    <Text className="text-slate-800 font-semibold text-lg"
+                                    >
+                                        {t('lottery.proportionComparedToValueDuringTheBonusPeriod')}: 100
+                                    </Text>
+                                </VStack>
 
-                                        <Divider />
-                                    </Fragment>
-                                ))}
+                            ) : <></>}
 
-                                <Text className="text-slate-800 font-semibold text-lg"
-                                >
-                                    {t('lottery.value(d)')}: {formatCurrency(totalPrice(res))}
-                                </Text>
-
-                                <Divider/>
-                                <Text className="text-slate-800 font-semibold text-lg"
-                                >
-                                    {t('lottery.numberOfReward')}: {formatCurrency(totalTicket(res))}
-                                </Text>
-
-                                <Divider/>
-                                <Text className="text-slate-800 font-semibold text-lg"
-                                >
-                                    {t('lottery.proportionComparedToValueDuringTheBonusPeriod')}: 100
-                                </Text>
-                            </VStack>
                         </VStack>
                     </ScrollView>
                 )

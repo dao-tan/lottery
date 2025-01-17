@@ -50,5 +50,10 @@ export const ReturnTicketCountingScreenRepo = {
 
     async exportExcel(ids: string[]) {
         return (await apiClient.post<Response<string>>('api/return-ticket-counting-screen/export-excel', ids)).data.data;
+    },
+
+    async getByCurrentAgencyReport(params?: {ticketPeriodId?: string, agencyId?: string})
+    {
+        return (await apiClient.get<Response<TicketReturnCountingByAgencyReportRes[]>>(`api/return-ticket-counting-screen/report-current-agency`, {params})).data.data
     }
 };

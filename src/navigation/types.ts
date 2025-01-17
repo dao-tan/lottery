@@ -85,7 +85,11 @@ export type RootStackParamList = {
 //Bảng kê vé không đủ điều kiện lĩnh thưởng
   [Paths.TicketsNotEligiblePrizeOrderScreen]: undefined;
     [Paths.TicketsNotEligiblePrizeOrderDetailScreen]: { id: string };
+
+    // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
+  [Paths.TicketReturnCountingCurrentAgencyReportScreen]: undefined
 };
+
 
 export type RootScreenProps<
   S extends keyof RootStackParamList = keyof RootStackParamList,

@@ -12,7 +12,8 @@ const enum ReturnTicketCountingScreenQueryKeys {
     getDetails = "getDetails",
     getReportDetails = "getReportDetails",
     update = "update",
-    getByAgencyReport = "getByAgencyReport"
+    getByAgencyReport = "getByAgencyReport",
+    getByCurrentAgencyReport = "getByCurrentAgencyReport"
 }
 
 
@@ -117,6 +118,14 @@ const useGetByAgencyReport = (params?: { ticketPeriodId?: string, agencyId?: str
     });
 };
 
+const useGetByCurrentAgencyReport = (params?: { ticketPeriodId?: string, agencyId?: string }) => {
+    return useQuery({
+        queryKey: [ReturnTicketCountingScreenQueryKeys.getByCurrentAgencyReport, params],
+        queryFn: () => ReturnTicketCountingScreenRepo.getByCurrentAgencyReport(params),
+        enabled: (!!params.ticketPeriodId) && (!!params.agencyId)
+    });
+};
+
 const useExportExcel = (ids: string[]) => {
     return useMutation({
         mutationFn: ({ ids }: { ids: string[] }) =>
@@ -134,5 +143,6 @@ export const useTicketReturnCountingScreen = () => ({
     usePatchUpdate,
     useClearData,
     useUpdateStatus,
-    useExportExcel
+    useExportExcel,
+    useGetByCurrentAgencyReport
 })
