@@ -346,15 +346,18 @@
       "deleteRecord": "Xóa dữ liệu",
       "dataCannotRevert": "Dữ liệu không thể hoàn tác",
       "countingDate":"Ngày kiểm đếm",
-      "returnTicketCountingResult":"Phiếu tổng hợp kiểm đếm lần 2 vé KTTH",
-      "resultOfReturnTicketCounting":"Kết quả kiểm đếm số lượng vé ế",
+      "returnTicketCountingResult":"Phiếu TH KĐ lần 2 vé KTTH",
+      "returnTicketCountingResultDetail":"Kết quả kiểm đếm số lượng vé ế",
       "departmentOfFinance":"Sở Tài chính",
       "departmentOfJustice":"Sở Tư pháp",
       "provincialInspector":"Thanh tra tỉnh",
       "provincialFatherlandFront":"Mặt trận Tổ quốc tỉnh",
       "lottery.approveAt":"Đã xác nhận",
       "confirmApproveReturnTicketCountingResult":"Xác nhận Phiếu tổng hợp kết quả kiểm đếm lần 2 vé không tiêu thụ hết",
-      "confirmApproveReturnTicketCountingResultDescription":"Thao tác xác nhận không thể hoàn tác. Ông(Bà) có chắc muốn xác nhận phiếu tổng hợp này?"
+      "confirmApproveReturnTicketCountingResultDescription":"Thao tác xác nhận không thể hoàn tác. Ông(Bà) có chắc muốn xác nhận phiếu tổng hợp này?",
+      "tunSupervisorCouncil":"TUN Hội đồng Giám sát",
+      "countingUser":"Người kiểm đếm",
+      "actualCountedAmount":"Số lượng kiểm đếm thực tế"
     },
     "com": {
       "redundant": "Thừa",
@@ -385,7 +388,8 @@
       "completed": "Hoàn thành",
       "processing": "Đang thực hiện",
       "department": "Phòng ban",
-      "filterKit": "Bộ lọc"
+      "filterKit": "Bộ lọc",
+      "result":"Kết quả"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",

@@ -1,4 +1,5 @@
 ﻿import * as SunmiPrinterLibrary from "@/src";
+import { toDotNumberUnit } from "@/src/common/util/util";
 import { CmActivity } from "@/src/components/system/activity/activity";
 import { CmDocument } from "@/src/components/system/document/document";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
@@ -48,7 +49,7 @@ import SegmentedControl from "@react-native-segmented-control/segmented-control"
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import { CheckCircle2 } from "lucide-react-native";
+import { BadgeCheck, BadgeCheckIcon, CheckCircle2 } from "lucide-react-native";
 import moment from "moment";
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, RefreshControl } from "react-native";
@@ -73,7 +74,6 @@ const DetailReturnCountingTicketResult = ({ route }: {
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [isRecall, setIsRecall] = React.useState(false);
     const [isDelete, setIsDelete] = React.useState(false);
 
     const { mutateAsync: deleteMutateAsync } = useDeleteReturnCountingTicket();
@@ -90,8 +90,6 @@ const DetailReturnCountingTicketResult = ({ route }: {
         setIsApproveDialogOpen(false);
     }
     const handleOpenApproveDialog = (id: string) => {
-        console.log(id);
-
         setMemberId(id);
         setIsApproveDialogOpen(true);
     }
@@ -201,11 +199,16 @@ const DetailReturnCountingTicketResult = ({ route }: {
             approvedDate: new Date().toISOString(),
             returnTicketCountingResultMemberId: returnTicketCountingResultMemberId
         }
+        console.log(1);
+
         await confirmAsync({ body: req });
         setMemberId('');
     }
     const getMemberByType = (type: string) => {
         return res?.returnTicketCountingResultMembers?.find(member => member.type === type);
+    }
+    const getTotal = () => {
+        return res?.returnTicketCountingResultDetails?.reduce((acc, curr) => acc + curr.quantity, 0);
     }
 
     return (
@@ -229,7 +232,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                 </Box>
                 <SegmentedControl
                     className='w-full'
-                    values={[t('lottery.detail'), t('lottery.resultOfReturnTicketCountingss'), t('lottery.document'), t('lottery.diary')]}
+                    values={[t('lottery.detail'), t('com.result'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
                     onChange={(event) => {
                         setTabIndex(event.nativeEvent.selectedSegmentIndex)
@@ -387,7 +390,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                         numberOfLines={1} // Limit to 2 lines
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
-                                                        {res?.rewardDate ? new Date(res?.rewardDate!).toLocaleDateString('vi-VN') : null}
+                                                        {res?.rewardDate ? moment(res?.rewardDate!).format('DD/MM/YYYY') : null}
                                                     </Text>
                                                 </VStack>
                                             </HStack>
@@ -421,46 +424,44 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     {res.remark ? res.remark : '_'}
                                                 </Text>
                                             </VStack>
-                                            <Button onPress={() => {
-                                                console.log('kjakakak');
-
-                                            }} size="md" variant="solid" action="primary" >
-                                                <ButtonText>Hello World!</ButtonText>
-                                            </Button>
                                             <VStack className="flex-1 gap-3">
+                                                <Text className="font-medium text-slate-500">
+                                                    {t('lottery.tunSupervisorCouncil')}
+                                                </Text>
                                                 <Text
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
+
                                                     <VStack className="flex flex-1 gap-3 flex-wrap">
                                                         <RenderMemberSection
                                                             type={'STT'}
                                                             label={'lottery.departmentOfFinance'}
-                                                            onOpenConfirmDialog={() => handleOpenApproveDialog}
+                                                            onOpenConfirmDialog={handleOpenApproveDialog}
                                                             getMemberByType={getMemberByType}
                                                             currentUserId={userRes.id!}
                                                         >
                                                         </RenderMemberSection>
                                                         <RenderMemberSection
                                                             type={'STP'}
-                                                            label={'lottery.departmentOfFinance'}
-                                                            onOpenConfirmDialog={() => handleOpenApproveDialog}
+                                                            label={'lottery.departmentOfJustice'}
+                                                            onOpenConfirmDialog={handleOpenApproveDialog}
                                                             getMemberByType={getMemberByType}
                                                             currentUserId={userRes.id!}
                                                         >
                                                         </RenderMemberSection>
                                                         <RenderMemberSection
                                                             type={'TTT'}
-                                                            label={'lottery.departmentOfFinance'}
-                                                            onOpenConfirmDialog={() => handleOpenApproveDialog}
+                                                            label={'lottery.provincialInspector'}
+                                                            onOpenConfirmDialog={handleOpenApproveDialog}
                                                             getMemberByType={getMemberByType}
                                                             currentUserId={userRes.id!}
                                                         >
                                                         </RenderMemberSection>
                                                         <RenderMemberSection
                                                             type={'MTTQT'}
-                                                            label={'lottery.departmentOfFinance'}
-                                                            onOpenConfirmDialog={() => handleOpenApproveDialog}
+                                                            label={'lottery.provincialFatherlandFront'}
+                                                            onOpenConfirmDialog={handleOpenApproveDialog}
                                                             getMemberByType={getMemberByType}
                                                             currentUserId={userRes.id!}
 
@@ -509,57 +510,39 @@ const DetailReturnCountingTicketResult = ({ route }: {
                     </VStack>
                 )
                 }
-                {/* {
+                {
                     tabIndex == 1 && (
                         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                             <Refresh onPress={refetch} /> : (
                                 res?.returnTicketCountingResultId ?
                                     <VStack>
                                         <Text className="text-slate-800  px-2 font-semibold text-lg">
-                                            {t('lottery.total')}: {totalQuantity()}
+                                            {t('lottery.total')}: {toDotNumberUnit(getTotal())}
                                         </Text>
-                                        {res.details?.map((r, index) => (
+                                        {res.returnTicketCountingResultDetails?.map((r, index) => (
                                             <VStack
                                                 key={index}
                                                 className="border border-border-300 rounded-md p-3 justify-between m-3"
                                                 space="sm">
-                                                <HStack className="justify-between flex-wrap flex">
+                                                <VStack className="justify-between flex-wrap flex">
                                                     <Text className="text-slate-800 "
-                                                    >{t('lottery.encodeTicketOrder')}: {r.codeNumber}</Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.rewardedOrderId')}: {r.ticketReturnOrderId}
-                                                    </Text>
-                                                </HStack>
-                                                <HStack className="justify-between flex-wrap flex">
+                                                    >{t('lottery.countingUser')}: {r.countedByName}</Text>
                                                     <Text className="text-slate-800 "
                                                     >
-                                                        {t('lottery.customer')}: {r.businessAgencyName}
-                                                    </Text>
-                                                </HStack>
-                                                <HStack className="justify-between flex-wrap flex">
-                                                    <Text className="text-slate-800 "
-                                                    >{t('lottery.quantityForRewardOrder')}: {r.ticketReturnQuantity}</Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.pile')}: {r.bigBundle}
+                                                        {t('lottery.actualCountedAmount')}: {toDotNumberUnit(r.quantity)}
                                                     </Text>
                                                     <Text className="text-slate-800 "
                                                     >
-                                                        {t('lottery.tep')}: {r.smallBundle}
+                                                        {t('lottery.note')}: {r.remark}
                                                     </Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.odd')}: {r.odd > 0 ? 'x' : null}
-                                                    </Text>
-                                                </HStack>
+                                                </VStack>
                                             </VStack>
                                         ))}
                                     </VStack>
                                     : null
                             )
                     )
-                } */}
+                }
 
                 {
                     tabIndex == 2 && (
@@ -567,7 +550,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                             <Refresh onPress={refetch} /> : (
                                 res?.returnTicketCountingResultId ?
-                                    <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_RETURN_COUNTING_2ST'
+                                    <CmDocument pageId='PAGE_COLUMN_CONFIG_RETURN_TICKET_COUNTING_RESULT'
                                         pageKey={res?.returnTicketCountingResultId ?? ''} />
                                     : null
                             )
@@ -578,7 +561,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                             <Refresh onPress={refetch} /> : (
                                 res?.returnTicketCountingResultId ?
-                                    <CmActivity pageId={"PAGE_COLUMN_CONFIG_TICKET_RETURN_COUNTING_2ST"}
+                                    <CmActivity pageId={"PAGE_COLUMN_CONFIG_RETURN_TICKET_COUNTING_RESULT"}
                                         pageKey={res?.returnTicketCountingResultId ?? ''} />
                                     : null
                             )
@@ -601,7 +584,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                 description={t('lottery.confirmApproveReturnTicketCountingResultDescription')}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleCloseApproveDialog}
-                onConfirm={() => handleConfirm}
+                onConfirm={() => handleConfirm(memberId)}
             >
             </CustomAlertDialog>
 
@@ -647,49 +630,43 @@ const DetailReturnCountingTicketResult = ({ route }: {
 };
 const RenderMemberSection = ({ type, label, getMemberByType, onOpenConfirmDialog, currentUserId }: { type: string, label: string, getMemberByType(type: string): ReturnTicketCountingResultMemberRes, onOpenConfirmDialog: (id: string) => void, currentUserId: string }) => {
     const member = getMemberByType(type);
+
     return (
-        // <HStack className="w-full flex justify-center items-center" >
-        //     <Text className="flex flex-1 font-semibold text-slate-500 ">
-        //         {t(label)}
-        //     </Text>
-        //     <HStack className="flex gap-3 items-center">
+        <HStack className="w-full flex justify-center items-center" >
+            <Text className="flex flex-1  text-slate-500 ">
+                {t(label)}
+            </Text>
+            <HStack className="flex gap-3 items-center">
 
-        //         <Text >{member.userName}</Text>
-        //         {!member.isApproved && member?.userId === currentUserId && (
-        //             <Button className="w-24"
-        //                 onPress={() => {
-        //                     onOpenConfirmDialog(member.returnTicketCountingResultMemberId)
-        //                         ;
-        //                 }}
-        //             >
-        //                 <Icon
-        //                     as={CheckIcon}
+                <Text >{member.userName}</Text>
+                {!member.isApproved && member?.userId === currentUserId && (
+                    <Button className="w-24"
+                        onPress={() => {
+                            onOpenConfirmDialog(member.returnTicketCountingResultMemberId)
+                                ;
+                        }}
+                    >
+                        <Icon
+                            as={BadgeCheckIcon}
 
-        //                     className="bg-primary text-white rounded-full"
-        //                 >
-        //                 </Icon>
-        //             </Button>
-        //         )}
-        //         {member?.isApproved && (
-        //             <Icon
-        //                 as={CheckCircle2}
-        //                 className="bg-green-600 text-white rounded-full"
-        //                 color="#16a34a"
-        //                 size={24}
-        //                 containerStyle={{ marginRight: 8 }}
-        //                 tooltip={`${t('lottery.approveAt')} ${new Date(member?.approvedDate).toLocaleString()}`}
-        //             />
-        //         )}
-        //     </HStack>
-        // </HStack>
+                            className="bg-primary text-white rounded-full"
+                        >
+                        </Icon>
+                    </Button>
+                )}
+                {member?.isApproved && (
+                    <Icon
+                        as={BadgeCheckIcon}
+                        className="bg-green-600 text-white rounded-full"
+                        color="#16a34a"
+                        size={24}
+                        containerStyle={{ marginRight: 8 }}
+                        tooltip={`${t('lottery.approveAt')} ${moment(member?.approvedDate).format('DD/MM/YYYY : HH:mm')}`}
+                    />
+                )}
+            </HStack>
+        </HStack>
 
-        <>
-            <Button onPress={() => {
-                console.log('kjakakak');
-
-            }} size="md" variant="solid" action="primary" >
-                <ButtonText>Hello World!</ButtonText>
-            </Button></>
 
     );
 

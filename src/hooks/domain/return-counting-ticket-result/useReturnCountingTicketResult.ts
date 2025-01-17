@@ -74,8 +74,11 @@ const useDeleteReturnCountingTicket = () => {
 const useApproveReturnCountingTicket = () => {
     const client = useQueryClient();
     return useMutation({
-        mutationFn: ({ body }: { body: ReturnTicketCountingResultApproveReq }) =>
-            ReturnCountingTicketResultRepo.approve(body),
+        mutationFn: ({ body }: { body: ReturnTicketCountingResultApproveReq }) => {
+            console.log(body.approvedDate);
+
+            return ReturnCountingTicketResultRepo.approve(body)
+        },
         onSuccess: (_) => {
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting2stOrderQueryKeys.getById],
