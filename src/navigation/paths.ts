@@ -87,4 +87,8 @@ export const enum Paths {
   // Phiếu bàn giao vé trả lại nhập kho lưu trữ
   TicketReturnDeliveryScreen = "TicketReturnDeliveryScreen",
   TicketReturnDeliveryDetailScreen = "TicketReturnDeliveryDetailScreen",
+
+  TicketRewardCountingScreen = "TicketRewardCountingScreen",
+  TicketRewardCountingDetailScreen = "TicketRewardCountingDetailScreen",
+  EditTicketRewardCountingDetailScreen = "EditTicketRewardCountingDetailScreen"
 }

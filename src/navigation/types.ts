@@ -95,6 +95,9 @@ export type RootStackParamList = {
   // Phiếu bàn giao vé trả lại nhập kho lưu trữ
   [Paths.TicketReturnDeliveryScreen]: undefined;
   [Paths.TicketReturnDeliveryDetailScreen]: { id: string };
+
+  [Paths.TicketRewardCountingDetailScreen]: { id: string };
+  [Paths.EditTicketRewardCountingDetailScreen]: { id: string };
 };
 
 
