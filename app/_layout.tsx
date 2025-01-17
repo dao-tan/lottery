@@ -92,10 +92,6 @@ import TicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan
 import DetailTicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/detail-ticket-distribution-plan";
 import TicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/ticket-printing-stock-in";
 import DetailTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/detail-ticket-printing-stock-in";
-import TicketReturnCounting2stOrderScreen
-    from "@/src/screens/ticket-return-counting-2st-order/ticketReturnCounting2stOrder";
-import DetailTicketReturnCounting2StOrder
-    from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
 import TicketStubCompareReportScreen from "@/src/screens/ticket-stub-compare-report/ticketStubCompareReportScreen";
 import TicketStubCompareReportCreatedByUserScreen
     from "@/src/screens/ticket-stub-compare-report-created-by-user/ticketStubCompareReportCreatedByUserScreen";
@@ -105,6 +101,10 @@ import TicketReturnCountingCurrentAgencyReportScreen
     from "@/src/screens/ticket-return-counting-current-agency-report/TicketReturnCountingCurrentAgencyReportScreen";
 import ReturnCountingTicketResultScreen from "@/src/screens/return-counting-ticket-result/return-couting-ticket-result";
 import DetailReturnCountingTicketResult from "@/src/screens/return-counting-ticket-result/detail-return-couting-ticket-result";
+import TicketReturnCounting2stOrderScreen from "@/src/screens/ticket-return-counting-2st-order/ticketReturnCounting2stOrder";
+import DetailTicketReturnCounting2StOrder from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
+import TicketReturnDeliveryScreen from "@/src/screens/ticket-return-delivery/ticket-return-delivery";
+import TicketReturnDeliveryDetailScreen from "@/src/screens/ticket-return-delivery/ticket-return-delivery-detail";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -259,6 +259,9 @@ function MainAppComponent() {
                                         {/* Báo cáo Bảng kê chi tiết vé trả lại (đại lý) */}
                                         <Stack.Screen name={Paths.TicketReturnCountingCurrentAgencyReportScreen} component={TicketReturnCountingCurrentAgencyReportScreen} />
 
+                                        {/* Phiếu bàn giao vé trả lại nhập kho lưu trữ */}
+                                        <Stack.Screen component={TicketReturnDeliveryScreen} name={Paths.TicketReturnDeliveryScreen} />
+                                        <Stack.Screen component={TicketReturnDeliveryDetailScreen} name={Paths.TicketReturnDeliveryDetailScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

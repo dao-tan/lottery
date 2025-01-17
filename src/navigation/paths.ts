@@ -81,6 +81,10 @@ export const enum Paths {
 
   // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
   TicketReturnCountingCurrentAgencyReportScreen = "TicketReturnCountingCurrentAgencyReportScreen",
-  DetailTicketPrintingStockInScreen = 'DetailTicketPrintingStockInScreen',
-  PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen"
+  DetailTicketPrintingStockInScreen ='DetailTicketPrintingStockInScreen',
+  PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen",
+
+  // Phiếu bàn giao vé trả lại nhập kho lưu trữ
+  TicketReturnDeliveryScreen = "TicketReturnDeliveryScreen",
+  TicketReturnDeliveryDetailScreen = "TicketReturnDeliveryDetailScreen",
 }

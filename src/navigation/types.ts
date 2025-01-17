@@ -91,6 +91,10 @@ export type RootStackParamList = {
 
     // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
   [Paths.TicketReturnCountingCurrentAgencyReportScreen]: undefined
+
+  // Phiếu bàn giao vé trả lại nhập kho lưu trữ
+  [Paths.TicketReturnDeliveryScreen]: undefined;
+  [Paths.TicketReturnDeliveryDetailScreen]: { id: string };
 };
 
 

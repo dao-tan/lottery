@@ -371,7 +371,15 @@
       "confirmApproveReturnTicketCountingResultDescription": "Thao tác xác nhận không thể hoàn tác. Ông(Bà) có chắc muốn xác nhận phiếu tổng hợp này?",
       "tunSupervisorCouncil": "TUN Hội đồng Giám sát",
       "countingUser": "Người kiểm đếm",
-      "actualCountedAmount": "Số lượng kiểm đếm thực tế"
+      "actualCountedAmount": "Số lượng kiểm đếm thực tế",
+      "ticketReturnDelivery": "Phiếu bàn giao vé trả lại nhập kho lưu trữ",
+      "ticketReturnDeliveryDetail": "Chi tiết phiếu bàn giao vé trả lại nhập kho",
+      "quantityCoupons": "SL phiếu/bao",
+      "envelopeCode": "Mã bao",
+      "couponCodeDetails": "Chi tiết mã phiếu",
+      "totalTickets": "Tổng số vé tương ứng",
+      "totalNumberVotesPerBag": "Tổng số phiếu/bao",
+      "totalVotes": "Tổng số phiếu"
     },
     "com": {
       "redundant": "Thừa",

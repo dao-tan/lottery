@@ -50,7 +50,7 @@ import { Footer } from "@expo/html-elements";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import moment from "moment";
 import { TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
-interface TableChildrendData {
+interface TableChildrenData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
     quantity: number | null;
@@ -63,7 +63,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTicketTransferExpertiseByIdQuery, useUpdateTicketTransferExpertiseMutation, useUpdateWorkflowRequestMutation } = useTicketTransferExpertise();
     const { data: res, isLoading, isError, refetch } = useTicketTransferExpertiseByIdQuery(route.params.id);
-    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);
+    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrenData[] }[]>([]);
     const mapDataToTable = (data: TicketTransferExpertiseOrderDetailRes[]) => {
         const groupedDataMap = data.reduce((acc, item) => {
             if (!acc[item.ticketPeriodId]) {
@@ -79,17 +79,17 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                 quantity: item.quantity
             });
             return acc;
-        }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] } });
+        }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrenData[] } });
         setGroupedData(Object.values(groupedDataMap));
     };
-    const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
+    const [childrendDatas, setChildrendData] = useState<TableChildrenData[]>([]);
     const [totalChildQuantity, setTotalChildQuantity] = useState<number>(0);
     const [totalChildValue, setTotalChildValue] = useState<number>(0);
 
     const [totalDetailQuantity, settotalDetailQuantity] = useState<number>(0);
     const [totalDetailValue, settotalDetailValue] = useState<number>(0);
 
-    const calculateChild = (data: TableChildrendData[]) => {
+    const calculateChild = (data: TableChildrenData[]) => {
         const totalQuantity = data.reduce((acc, item) => {
             return acc + (item.quantity ?? 0);
         }, 0);
@@ -128,7 +128,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
 
         }
     }, [res]);
-    const onPressDetail = (childDatas: TableChildrendData[]) => {
+    const onPressDetail = (childDatas: TableChildrenData[]) => {
         calculateChild(childDatas);
         setChildrendData(childDatas)
         setModalVisible(true);
