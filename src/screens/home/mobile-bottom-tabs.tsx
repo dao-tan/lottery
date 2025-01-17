@@ -2,7 +2,6 @@ import { HStack, Text } from "../../components/ui";
 import { Pressable } from "../../components/ui/pressable";
 import { VStack } from "../../components/ui/vstack";
 import { Icon } from "../../components/ui/icon";
-import { useState } from "react";
 import React from "react";
 
 const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
