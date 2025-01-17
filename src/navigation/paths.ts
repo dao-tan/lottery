@@ -47,6 +47,8 @@ export const enum Paths {
   TicketReturnCounting2stOrderScreen = "TicketReturnCounting2stOrderScreen", //Biên bản mã hoá vé trả lại thu hồi
   CreateTicketReturnCounting2stOrderScreen = "CreateTicketReturnCounting2stOrderScreen",
   DetailTicketReturnCounting2stOrderScreen = "DetailTicketReturnCounting2stOrderScreen",
+  ReturnCountingTicketResultScreen = "ReturnCountingTicketResultScreen", //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
+  DetailReturnCountingTicketResultScreen = "DetailReturnCountingTicketResultScreen",
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   TicketNonConsumedResultReport = 'TicketNonConsumedResultReport',
 
@@ -69,8 +71,6 @@ export const enum Paths {
   DetailTicketDistributionPlanScreen = 'DetailTicketDistributionPlanScreen',
   // Phiếu nhập kho vé
   TicketPrintingStockInScreen = 'TicketPrintingStockInScreen',
-  DetailTicketPrintingStockInScreen ='DetailTicketPrintingStockInScreen',
-  PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen",
 
   // Báo cáo so cùi
   TicketStubCompareReportScreen = "TicketStubCompareReportScreen",
@@ -80,5 +80,7 @@ export const enum Paths {
   TicketsNotEligiblePrizeOrderDetailScreen = "TicketsNotEligiblePrizeOrderDetailScreen",
 
   // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
-  TicketReturnCountingCurrentAgencyReportScreen = "TicketReturnCountingCurrentAgencyReportScreen"
+  TicketReturnCountingCurrentAgencyReportScreen = "TicketReturnCountingCurrentAgencyReportScreen",
+  DetailTicketPrintingStockInScreen = 'DetailTicketPrintingStockInScreen',
+  PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen"
 }

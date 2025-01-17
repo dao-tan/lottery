@@ -420,7 +420,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                     {t('lottery.note')}
                                 </Text>
                                 <Textarea size="lg" isReadOnly={isLoading}>
-                                    <TextareaInput size="xl" defaultValue={createReq.description ?? ''}
+                                    <TextareaInput size="md" defaultValue={createReq.description ?? ''}
                                         onChangeText={(value) => {
                                             createReq.description = value;
                                         }}

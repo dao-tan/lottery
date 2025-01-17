@@ -134,7 +134,6 @@ const inputSlotStyle = tva({
 
 const inputFieldStyle = tva({
   base: `flex-1 text-typography-900 py-0 px-3 placeholder:text-typography-900  ios:leading-[0px] web:cursor-text web:data-[disabled=true]:cursor-not-allowed h-full ${Platform.OS === 'ios' ? 'mb-2' : ''}`,
-
   parentVariants: {
     variant: {
       underlined: 'web:outline-0 web:outline-none px-0',
@@ -275,6 +274,7 @@ const InputField = React.forwardRef<
         },
         class: className,
       })}
+      placeholderTextColor={'gray'}
     />
   );
 });

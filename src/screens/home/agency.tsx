@@ -11,14 +11,14 @@ import {
     Text,
     VStack,
 } from "../../components/ui";
-import {BookCheckIcon, ClipboardCheck, LucideIcon, SquareArrowDownLeft,} from "lucide-react-native";
-import {useUser} from "../../hooks/domain/user/use-user";
-import {t} from "i18next";
-import {RootStackParamList} from "../../navigation/types";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {useNavigation} from "@react-navigation/native";
-import {Paths} from "../../navigation/paths";
-import {API_URL} from "../../services/instance";
+import { BarChart, BarChartIcon, BookCheckIcon, ClipboardCheck, LucideIcon, ReceiptPoundSterlingIcon, SquareArrowDownLeft, } from "lucide-react-native";
+import { useUser } from "../../hooks/domain/user/use-user";
+import { t } from "i18next";
+import { RootStackParamList } from "../../navigation/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useNavigation } from "@react-navigation/native";
+import { Paths } from "../../navigation/paths";
+import { API_URL } from "../../services/instance";
 
 const AgencyScreen = () => {
     const { useGetCurrentUserQuery } = useUser();
@@ -44,7 +44,7 @@ const AgencyScreen = () => {
 
     const options2 = [
         {
-            icon: BookCheckIcon,
+            icon: BarChartIcon,
             label: "Báo cáo Bảng kê chi tiết vé trả lại",
             path: Paths.TicketReturnCountingCurrentAgencyReportScreen
         },

@@ -641,7 +641,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                         </HStack>
                     </Box>
                     <HStack space="md" className="items-center w-full py-4">
-                        <Input size="xl" className="text-center md:hidden border-border-100 flex-1">
+                        <Input size="md" className="text-center md:hidden border-border-100 flex-1">
                             <InputField
                                 placeholder={t("lottery.searchByNameEmployeeEmail")}
                                 // defaultValue={searchText}

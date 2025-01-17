@@ -358,7 +358,20 @@
       "quantity": "Số lượng",
       "ticketReturnCountingCurrentAgencyReport": "Báo cáo bảng kê chi tiết vé trả lại (Đại lý)",
       "returnTicketZone": "Điểm trả ế",
-      "returnerName": "Tên người trả"
+      "returnerName": "Tên người trả",
+      "countingDate": "Ngày kiểm đếm",
+      "returnTicketCountingResult": "Phiếu TH KĐ lần 2 vé KTTH",
+      "returnTicketCountingResultDetail": "Kết quả kiểm đếm số lượng vé ế",
+      "departmentOfFinance": "Sở Tài chính",
+      "departmentOfJustice": "Sở Tư pháp",
+      "provincialInspector": "Thanh tra tỉnh",
+      "provincialFatherlandFront": "Mặt trận Tổ quốc tỉnh",
+      "lottery.approveAt": "Đã xác nhận",
+      "confirmApproveReturnTicketCountingResult": "Xác nhận Phiếu tổng hợp kết quả kiểm đếm lần 2 vé không tiêu thụ hết",
+      "confirmApproveReturnTicketCountingResultDescription": "Thao tác xác nhận không thể hoàn tác. Ông(Bà) có chắc muốn xác nhận phiếu tổng hợp này?",
+      "tunSupervisorCouncil": "TUN Hội đồng Giám sát",
+      "countingUser": "Người kiểm đếm",
+      "actualCountedAmount": "Số lượng kiểm đếm thực tế"
     },
     "com": {
       "redundant": "Thừa",
@@ -392,7 +405,8 @@
       "filterKit": "Bộ lọc",
       "stt": "STT",
       "winPrize": "Giải trúng(đồng)",
-      "dong": "đồng"
+      "dong": "đồng",
+      "result": "Kết quả"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
