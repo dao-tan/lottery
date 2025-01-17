@@ -235,7 +235,9 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Ngày bảng kê:', !res?.paymentOrderDate ? '' : new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN'),],
+                ['Ngày bảng kê:', !res?.paymentOrderDate ? '' :
+                    moment(res?.paymentOrderDate).format('DD/MM/YYYY')
+                    ,],
                 widths,
                 ['left', 'right'],
 
@@ -398,7 +400,10 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN')}
+                                                    {
+                                                        res?.paymentOrderDate ? moment(res?.paymentOrderDate).format('DD/MM/YYYY') : '_'
+                                                    }
+                                                    {/* {new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN')} */}
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -901,7 +906,7 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
             trigger={({ ...triggerProps }) => (
                 <Button
                     className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'PAYMENT_ORDER_STATUS_NEW'
-                        ? 'bg-primary-500'
+                        ? 'bg-gray-700'
                         : statusId === 'PAYMENT_ORDER_STATUS_APPROVED'
                             ? 'bg-cyan-700'
                             : statusId === 'PAYMENT_ORDER_STATUS_DONE'

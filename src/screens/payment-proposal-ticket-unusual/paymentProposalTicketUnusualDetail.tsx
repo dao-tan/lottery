@@ -177,7 +177,9 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Ngày bảng kê:', !res?.ticketRewardedOrderDate ? '' : new Date(res?.ticketRewardedOrderDate!).toLocaleDateString('vi-VN'),],
+                ['Ngày bảng kê:', !res?.ticketRewardedOrderDate ? '' :
+                    moment(res?.ticketRewardedOrderDate).format('DD/MM/YYYY')
+                    ,],
                 widths,
                 ['left', 'right'],
 

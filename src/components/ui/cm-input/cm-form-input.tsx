@@ -15,6 +15,7 @@ import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectP
 import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput } from '../../ui'
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
 import { Pressable } from 'react-native-gesture-handler';
+import moment from 'moment';
 
 interface CmFormInputProps {
     name: string;
@@ -162,7 +163,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
 
                                                 `}
                                 //   ${isReadOnly ? 'opacity-70' : ''}
-                                value={value ? new Date(value).toLocaleDateString('vi-VN') : ''}
+                                value={value ? moment(value).format('DD/MM/YYYY') : ''}
                                 placeholder={t(placeholder)}
                                 onChangeText={onChange}
                                 onBlur={onBlur}

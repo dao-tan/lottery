@@ -1,12 +1,9 @@
 import { t } from "i18next";
-import React, { useEffect } from "react";
-import { Button, ButtonText, Divider, HStack, Icon, Pressable, ScrollView, VStack, Text, ActionsheetContent, Actionsheet, ActionsheetBackdrop, ChevronRightIcon, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Checkbox, CheckboxIcon, CheckboxIndicator, CheckboxLabel, View, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, CheckIcon, Box, Avatar, AvatarBadge, AvatarFallbackText, AvatarImage } from "../../ui";
-import { CameraIcon, LinkIcon } from "lucide-react-native";
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import React from "react";
+import { HStack, VStack, Text, Box, Avatar, AvatarFallbackText, AvatarImage } from "../../ui";
 import { useActivity } from "../../../hooks/domain/activity/use-activity";
 import Refresh from "../../ui/error/error";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
-import { format } from "date-fns";
 import { API_URL } from "../../../services/instance";
 import moment from "moment";
 

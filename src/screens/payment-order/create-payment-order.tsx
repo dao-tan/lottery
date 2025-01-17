@@ -642,7 +642,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 detail.totalIncomeExpenditureId === 'INFLOW_OTHER'
             )
             .reduce((sum, detail) => sum + (detail.amount ?? 0), 0);
-
         const updatedIncomes = [...incomes];
 
         // Update TOTAL_INCOME
@@ -790,6 +789,78 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
             return updatedExpenditures;
         });
+    };
+    const onAmountChange2 = () => {
+        const updatedIncomes = [...incomes];
+        const updatedExpenditures = [...expenditures];
+
+        const getAmount = (list, id) =>
+            list.find((detail) => detail.totalIncomeExpenditureId === id)?.amount || 0;
+
+        const setAmount = (list, id, value) => {
+            const detail = list.find((item) => item.totalIncomeExpenditureId === id);
+            if (detail) detail.amount = value ?? null;
+        };
+        const totalIncomeAmount =
+            getAmount(updatedIncomes, 'INFLOW_LOTTERY_PRICE') +
+            getAmount(updatedIncomes, 'INFLOW_AUTHORITY_PAY_TAX') +
+            getAmount(updatedIncomes, 'INFLOW_IRREGULAR_TAX') +
+            getAmount(updatedIncomes, 'INFLOW_UNUSUAL_PRICE') +
+            getAmount(updatedIncomes, 'INFLOW_OTHER_DEBT') +
+            getAmount(updatedIncomes, 'INFLOW_OTHER');
+        setAmount(updatedIncomes, 'TOTAL_INCOME', totalIncomeAmount);
+        // Tính tổng chi phí
+        const totalExpenditureAmount =
+            getAmount(updatedIncomes, 'BONUS_PAYMENT') +
+            getAmount(updatedIncomes, 'OUTFLOW_AUTHORITY_PAY') +
+            getAmount(updatedIncomes, 'OUTFLOW_OTHER_1') +
+            getAmount(updatedIncomes, 'OUTFLOW_OTHER_2');
+        setAmount(updatedIncomes, 'TOTAL_EXPENDITURE', totalExpenditureAmount);
+
+        // Tính số phải thu
+        const receivableAmount =
+            totalIncomeAmount > totalExpenditureAmount
+                ? totalIncomeAmount - totalExpenditureAmount
+                : null;
+        setAmount(updatedIncomes, 'RECEIVABLE', receivableAmount);
+
+        // Tính số phải trả
+        const payableAmount =
+            totalIncomeAmount < totalExpenditureAmount
+                ? totalExpenditureAmount - totalIncomeAmount
+                : null;
+        setAmount(updatedIncomes, 'PAYABLE', payableAmount);
+
+        // Tính tiền mặt thực trả
+        const bankTransferRequest = getAmount(updatedIncomes, 'BANK_TRANSFER_REQUEST_ODER');
+        var actualCashPay = getAmount(updatedIncomes, 'ACTUAL_CASH_PAY');
+        if (payableAmount === null || payableAmount === 0) {
+            setAmount(updatedIncomes, 'ACTUAL_CASH_PAY', 0);
+            setAmount(updatedIncomes, 'BANK_TRANSFER_REQUEST_ODER', 0);
+        } else if (bankTransferRequest === 0 || bankTransferRequest === null) {
+            setAmount(updatedIncomes, 'ACTUAL_CASH_PAY', payableAmount);
+        } else {
+            actualCashPay =
+                payableAmount && bankTransferRequest
+                    ? Math.max(payableAmount - bankTransferRequest, 0)
+                    : null;
+            setAmount(updatedIncomes, 'ACTUAL_CASH_PAY', actualCashPay);
+        }
+
+        // Tính nợ còn lại
+        const receivable = getAmount(updatedIncomes, 'RECEIVABLE');
+        const actualCashReceive = getAmount(updatedIncomes, 'ACTUAL_CASH_RECEIVE');
+        const bankTransferred = getAmount(updatedIncomes, 'BANK_TRANSFERRED');
+        const remainingDebt = receivable - (actualCashReceive + bankTransferred);
+        if (receivable === 0 || receivable === null) {
+            setAmount(updatedIncomes, 'REMAINING_DEBT', 0);
+        } else {
+            setAmount(updatedIncomes, 'REMAINING_DEBT', remainingDebt);
+        }
+        setIncomes(updatedIncomes);
+        setIncomes(updatedExpenditures);
+        console.log(updatedIncomes, updatedExpenditures);
+
     };
 
     return (
@@ -1168,7 +1239,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                     }
                                     if (expenditure.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
                                         console.log('amount', expenditure.amount);
-
                                         return (
                                             <HStack key={index} className="justify-between">
                                                 <Text className="text-typography-900 font-bold">
@@ -1177,7 +1247,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 10} onChange={(value) => {
                                                     expenditure.amount = value;
                                                     onAmountChange();
-
                                                 }} />
                                             </HStack>
                                         );

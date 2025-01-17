@@ -124,11 +124,11 @@ const TicketsNotEligiblePrizeOrderScreen = () => {
     };
 
     const onRefresh = React.useCallback(() => {
-        // setRefreshing(true);
-        // setTimeout(async () => {
-        //     setRefreshing(false);
-        //     await refetch();
-        // }, 2000);
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
     }, []);
 
     if (isScannerOpen) {

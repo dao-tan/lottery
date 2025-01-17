@@ -143,7 +143,7 @@ const RewardScreen = () => {
 
             } else {
                 console.log('Ứng dụng chưa có gì mới');
-                setIsDialogOpen(true);
+                // setIsDialogOpen(true);
                 // alert('Ứng dụng chưa có gì mới');
             }
         } catch (e) {

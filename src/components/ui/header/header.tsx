@@ -24,8 +24,8 @@ const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
                     onPress={() => {
                         navigation.goBack();
                     }}
-                    onPressIn={() => setIsPressed(true)}
-                    onPressOut={() => setIsPressed(false)}
+                    // onPressIn={() => setIsPressed(true)}
+                    // onPressOut={() => setIsPressed(false)}
                     className={`p-2 rounded-full bg-background-50 ${isPressed ? 'bg-background-200' : ''}`}
                 >
                     <Icon as={ChevronLeftIcon} className="text-slate-900" />

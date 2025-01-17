@@ -40,6 +40,7 @@ import * as SunmiPrinterLibrary from './../../../src/index'
 import { sampleImageBase64 } from "../../common/util/util";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { Footer } from "@expo/html-elements";
+import moment from "moment";
 
 
 const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -159,7 +160,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Ngày bảng kê:', !res?.ticketRewardedOrderDeliveryDate ? '' : new Date(res?.ticketRewardedOrderDeliveryDate!).toLocaleDateString('vi-VN'),],
+                ['Ngày bảng kê:', !res?.ticketRewardedOrderDeliveryDate ? '' : moment(res.ticketRewardedOrderDeliveryDate).format('DD/MM/YYYY'),],
                 widths,
                 ['left', 'left'],
 
@@ -297,7 +298,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {res?.ticketRewardedOrderDeliveryDate ? new Date(res?.ticketRewardedOrderDeliveryDate!).toLocaleDateString('vi-VN') : null}
+                                                    {res?.ticketRewardedOrderDeliveryDate ? moment(res.ticketRewardedOrderDeliveryDate).format('DD/MM/YYYY') : null}
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -467,8 +468,6 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                     <Text>{new Intl.NumberFormat('de-DE').format(item.totalAmount ?? 0)}</Text>
 
                                                 </VStack>
-                                                <Icon as={ChevronRightIcon} className="w-6 h-6" />
-
 
                                             </HStack>
                                         )}
@@ -610,8 +609,8 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
             disabledKeys={statusId == 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' ? ['TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE', 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW'] : [statusId]}
             trigger={({ ...triggerProps }) => (
                 <Button
-                    className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'PAYMENT_ORDER_STATUS_NEW'
-                        ? 'bg-primary-500'
+                    className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_NEW'
+                        ? 'bg-gray-700'
                         : statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_APPROVED'
                             ? 'bg-cyan-700'
                             : statusId === 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE'

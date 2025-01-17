@@ -39,6 +39,7 @@ import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
 import { BankTransferRequestOrderCreateReq, BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
 import { Footer, Pre } from "@expo/html-elements";
+import moment from "moment";
 
 const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const action = route.params.action;
@@ -163,7 +164,8 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                 bankTransferRequestOrderId: res.bankTransferRequestOrderId || '',
                 bankTransferRequestOrderDate: res?.bankTransferRequestOrderDate || '',
                 paymentOrder: res.paymentOrderId,
-                paymentOrderDate: res?.paymentOrderDate ? new Date(res!.paymentOrderDate).toLocaleDateString('vi-VN') : '',
+                paymentOrderDate:
+                    res?.paymentOrderDate ? moment(res?.paymentOrderDate).format('DD/MM/YYYY') : '_',
                 zone: res?.zoneName,
                 requestByType: res.requestByTypeName,
                 businessAgency: res?.businessAgencyName,
@@ -220,7 +222,9 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
             createReq.businessAgencyId = selectedOrder.businessAgencyId ?? '';
             onChooseAgency();
             createReq.businessAgencyMemberId = selectedOrder.businessAgencyMemberId;
-            setValue('paymentOrderDate', selectedOrder?.paymentOrderDate ? new Date(selectedOrder!.paymentOrderDate).toLocaleDateString('vi-VN') : '');
+            setValue('paymentOrderDate', selectedOrder?.paymentOrderDate ?
+                moment(selectedOrder.paymentOrderDate).format('DD/MM/YYYY')
+                : '');
             setValue('requestByType', selectedOrder.customerTypeName ?? '');
             setValue('businessAgency', selectedOrder.businessAgencyName ?? '');
             setValue('businessAgencyMember', selectedOrder.businessAgencyMemberName ?? '');

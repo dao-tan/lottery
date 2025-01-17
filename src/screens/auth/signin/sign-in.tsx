@@ -105,14 +105,18 @@ function LoginWithOTP() {
       return;
     }
     // Trigger the phone number check query
-    setLoading(true);
-    const response = await refetchCheckPhone();
-    setLoading(false);
-    if (response.data) {
-      setValidated({ phoneValid: true });
+    try {
+      setLoading(true);
+      const response = await refetchCheckPhone();
       setLoading(false);
-      navigationToOtpScreen();
-    } else {
+      if (response.data) {
+        setValidated({ phoneValid: true });
+        setLoading(false);
+        navigationToOtpScreen();
+      } else {
+        setValidated({ phoneValid: false });
+      }
+    } catch (e) {
       setValidated({ phoneValid: false });
     }
   };

@@ -47,6 +47,7 @@ import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateWorkflowReque
 import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
 import { BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import moment from "moment";
 
 const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -151,7 +152,9 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Ngày lập:', !res?.bankTransferRequestOrderDate ? '' : new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN'),],
+                ['Ngày lập:', !res?.bankTransferRequestOrderDate ? '' :
+                    res?.bankTransferRequestOrderDate ? moment(res?.bankTransferRequestOrderDate).format('DD/MM/YYYY') : '_'
+                ],
                 widths,
                 ['left', 'left'],
 
@@ -323,7 +326,9 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {new Date(res?.bankTransferRequestOrderDate!).toLocaleDateString('vi-VN')}
+                                                    {
+                                                        res?.bankTransferRequestOrderDate ? moment(res?.bankTransferRequestOrderDate).format('DD/MM/YYYY') : '_'
+                                                    }
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -387,7 +392,9 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN')}
+                                                    {
+                                                        res?.paymentOrderDate ? moment(res?.paymentOrderDate).format('DD/MM/YYYY') : '_'
+                                                    }
                                                 </Text>
                                             </VStack>
                                         </HStack>

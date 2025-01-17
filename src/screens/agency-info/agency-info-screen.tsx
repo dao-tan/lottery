@@ -37,6 +37,7 @@ import { CmActivity } from "@/src/components/system/activity/activity";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import moment from "moment";
 
 const AgencyInfoScreen = () => {
     const [agencyId, setAgencyId] = useState('');
@@ -164,7 +165,6 @@ const AgencyInfoScreen = () => {
                 {tabIndex == 1 && (
                     <VStack className="flex-1">
                         {isUserCurrentAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : isUserCurrentAgencyError ? <Refresh onPress={getUserAgencyCurrent} /> : (
-
                             <VStack className="h-full">
                                 <ScrollView className="flex-1"
                                     refreshControl={
@@ -276,7 +276,9 @@ const CmTextView = ({ className, title, value, type }: { className?: string, tit
             {
                 type == 'text' ? <Text numberOfLines={1} ellipsizeMode="tail">{value}</Text> :
                     type == 'number' ? <Text numberOfLines={1} ellipsizeMode="tail">{new Intl.NumberFormat('de-DE').format(value as number)}</Text> :
-                        type == 'date' ? <Text numberOfLines={1} ellipsizeMode="tail">{new Date(value).toLocaleDateString('vi-VN')}</Text> : null
+                        type == 'date' ? <Text numberOfLines={1} ellipsizeMode="tail">{
+                            value ? moment(value).format('DD/MM/YYYY') : '_'
+                        }</Text> : null
             }
         </VStack>
     );
