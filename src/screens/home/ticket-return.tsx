@@ -14,13 +14,10 @@ import {
 import {
     ClipboardCheck,
     ImportIcon,
-    FileText,
     LucideIcon,
-    TicketPercentIcon,
     TerminalIcon,
     ClipboardTypeIcon,
     BookDownIcon,
-    BarChart2,
     BarChart2Icon,
     AreaChartIcon,
 } from "lucide-react-native";

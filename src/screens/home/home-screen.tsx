@@ -45,8 +45,6 @@ const HomeScreen = () => {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-
     type userSchemaDetails = z.infer<typeof userSchema>;
     const userSchema = z.object({
         process: z
