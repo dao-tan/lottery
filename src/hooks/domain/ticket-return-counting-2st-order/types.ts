@@ -160,6 +160,7 @@ export interface ReturnOrderReportParams
 export interface NonConsumedResultReportRes {
     ticketTypeName: string | null;
     ticketPeriodId: string | null;
+    rewardDate?: string | null;
     ticketReturnQuantity: number | null;
     countedQuantity: number | null;
     surplusQuantity: number | null;

@@ -1,7 +1,6 @@
 import {
     HStack,
     Text,
-    Heading,
     VStack,
     ScrollView,
     Input,
@@ -33,24 +32,19 @@ import {
     FilterIcon,
     QrCodeIcon,
 } from "lucide-react-native";
-import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types";
 import { debounce } from 'lodash';
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
-import CalendarPicker from "../../components/system/calendar/calendar";
 import { getDefaultDates } from "../../common/time/time";
 import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
 import { ReturnOrderParams } from "../../hooks/domain/ticket-return-order-agency/types";
@@ -159,7 +153,7 @@ const TicketReturnOrderAgencyScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketReturnOrder')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
@@ -169,7 +163,7 @@ const TicketReturnOrderAgencyScreen = () => {
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input size="md"
-                        className="text-center md:hidden border-border-100"
+                        className="text-center  border-border-100"
                         style={{ flex: 3 }}
 
                     >
@@ -252,7 +246,7 @@ const TicketReturnOrderAgencyScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
@@ -335,7 +329,7 @@ const TicketReturnOrderAgencyScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

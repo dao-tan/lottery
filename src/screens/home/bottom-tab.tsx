@@ -2,19 +2,14 @@ import { useEffect } from "react";
 import { StatusBar, Platform } from "react-native";
 import {
   Plus,
-  Home,
   MessageCircle,
   User,
   SlidersHorizontal,
-  PlaneIcon,
   PrinterIcon,
 } from "lucide-react-native";
-import { Box, Text } from "../../components/ui";
-import MobileModeChangeButton from "./mobile-mode-change-button";
+import { Box } from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
-import HomeScreen from "./home-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
-import CustomerListScreen from "../customer/customer-list";
 import React from "react";
 import { t } from "i18next";
 import TicketReturnScreen from "./ticket-return";

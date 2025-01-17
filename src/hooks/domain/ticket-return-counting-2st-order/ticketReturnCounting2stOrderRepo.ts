@@ -82,5 +82,9 @@ export const TicketReturnCounting2stOrderRepo = {
     },
    async getNonConsumedResultReport(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
         return (await apiClient.get<Response<NonConsumedResultReportRes[]>>(`api/ticket-return-counting-2st-orders/non-consumpted-result-report`, {params})).data.data;
+    },
+
+    async getNonConsumedResultByTicketPeriodReport(params?: { startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<NonConsumedResultReportRes[]>>(`api/ticket-return-counting-2st-orders/non-consumpted-result-report-by-ticket-period`, {params})).data.data;
     }
 };

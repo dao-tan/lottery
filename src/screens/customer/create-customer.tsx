@@ -99,7 +99,7 @@ const CustomerCreateScreen = () => {
     };
     return (
         <VStack className="h-full w-full bg-background-0">
-            <Box className="md:hidden">
+            <Box>
                 <MobileHeader title={t('lottery.customerCreate')} />
             </Box>
             <ScrollView

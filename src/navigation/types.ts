@@ -97,6 +97,11 @@ export type RootStackParamList = {
   // Phiếu bàn giao vé trả lại nhập kho lưu trữ
   [Paths.TicketReturnDeliveryScreen]: undefined;
   [Paths.TicketReturnDeliveryDetailScreen]: { id: string };
+  // Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết (đại lý)
+  [Paths.TicketNonConsumedResultByTicketPeriodReportScreen]: undefined;
+
+  [Paths.TicketRewardCountingDetailScreen]: { id: string };
+  [Paths.EditTicketRewardCountingDetailScreen]: { id: string };
 };
 
 

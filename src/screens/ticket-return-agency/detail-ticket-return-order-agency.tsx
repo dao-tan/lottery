@@ -22,9 +22,9 @@ import { ActivityIndicator, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
+import { Edit, PrinterIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
+import { TicketRewardedOrderDetailRes } from "../../hooks/domain/ticket-reward-order/types";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
 import Refresh from "../../components/ui/error/error";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
@@ -35,7 +35,6 @@ import { AgencyTicketReturnOrderRes, AgencyTicketReturnOrderUpdateReq } from "..
 import * as SunmiPrinterLibrary from './../../../src/index'
 import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
 import { sampleImageBase64 } from "../../common/util/util";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { Footer } from "@expo/html-elements";
 
 
@@ -236,7 +235,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader
                         title={t('lottery.ticketReturnOrderDetail')}
                         rightComponent={

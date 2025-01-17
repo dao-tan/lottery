@@ -4,7 +4,6 @@ import {
   Heading,
   Avatar,
   VStack,
-  Link,
   Icon,
   Pressable,
   Divider,
@@ -12,9 +11,7 @@ import {
   ButtonText,
   AvatarFallbackText,
   AvatarImage,
-  LinkText,
   ScrollView,
-  Box,
 } from "../../components/ui";
 import {
   Blinds,
@@ -32,7 +29,6 @@ import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import { ActivityIndicator } from "react-native";
 import React from "react";
 import { UserRes } from "../../hooks/domain/user/types";
 import { t } from "i18next";

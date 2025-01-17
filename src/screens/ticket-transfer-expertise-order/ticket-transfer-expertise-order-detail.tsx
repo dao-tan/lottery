@@ -47,7 +47,6 @@ import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/C
 import { HStack } from '@/src/components/ui/hstack';
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import { Footer } from "@expo/html-elements";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import moment from "moment";
 import { TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
 interface TableChildrenData {
@@ -305,7 +304,7 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
-                <Box className="md:hidden">
+                <Box>
                     {/* HEADER */}
                     <MobileHeader
                         title={t('lottery.ticketTransferExpertiseOrderDetail')}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useState} from "react";
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -21,23 +21,27 @@ import {
     VStack,
 } from "../../components/ui";
 import {
+    BarChart2Icon,
+    BarChartBigIcon,
     BookCheckIcon,
     BookOpenIcon,
     BookTextIcon,
+    ClipboardPenIcon,
     CreditCardIcon,
     LayoutDashboardIcon,
     LucideIcon,
     MonitorCheckIcon,
+    MonitorIcon,
     ReceiptIcon,
     TruckIcon,
 } from "lucide-react-native";
-import { useUser } from "@/src/hooks";
-import { t } from "i18next";
-import { RootStackParamList } from "../../navigation/types";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
-import { Paths } from "../../navigation/paths";
-import { API_URL } from "../../services/instance";
+import {useUser} from "@/src/hooks";
+import {t} from "i18next";
+import {RootStackParamList} from "../../navigation/types";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {useNavigation} from "@react-navigation/native";
+import {Paths} from "../../navigation/paths";
+import {API_URL} from "../../services/instance";
 import * as Updates from 'expo-updates';
 
 const RewardScreen = () => {
@@ -68,7 +72,11 @@ const RewardScreen = () => {
 
     ];
     const options2 = [
-
+        {
+            icon: MonitorIcon,
+            label: 'Màn hình làm vé',
+            path: Paths.TicketRewardCountingScreen
+        },
         {
             icon: LayoutDashboardIcon,
             label: "Bảng\nliệt kê",
@@ -90,7 +98,7 @@ const RewardScreen = () => {
             path: Paths.TicketTransferExpertiseOrderScreen
         },
         {
-            icon: MonitorCheckIcon,
+            icon: ClipboardPenIcon,
             label: t('lottery.ticketsNotEligiblePrizeOrder'),
             path: Paths.TicketsNotEligiblePrizeOrderScreen
         },
@@ -101,13 +109,13 @@ const RewardScreen = () => {
 
     const options4 = [
         {
-            icon: BookOpenIcon,
+            icon: BarChart2Icon,
             label: "Báo cáo so cùi\n theo kỳ mở thưởng",
             path: Paths.TicketStubCompareReportScreen
         },
 
         {
-            icon: BookOpenIcon,
+            icon: BarChartBigIcon,
             label: "Báo cáo so cùi\n theo nhân viên",
             path: Paths.TicketStubCompareReportCreatedByUserScreen
         },
@@ -245,7 +253,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                             <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
                                 <Icon
                                     as={e.icon}
-                                    size="xl"
+                                    size="2xl"
                                     className="text-typography-400 items-center text-primary"
                                 />
                             </Box>

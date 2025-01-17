@@ -295,7 +295,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketRewardedWorkOrder')} />
                 </Box>
                 <CustomSegmentedControl
@@ -591,7 +591,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
@@ -612,7 +612,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                         </HStack>
                     </Box>
                     <HStack space="md" className="items-center w-full py-4">
-                        <Input size="md" className="text-center md:hidden border-border-100 flex-1">
+                        <Input size="md" className="text-center  border-border-100 flex-1">
                             <InputField
                                 placeholder={t("lottery.searchByNameEmployeeEmail")}
                                 // defaultValue={searchText}
@@ -686,7 +686,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

@@ -277,7 +277,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     return (
         <>
             <View className="h-full w-full bg-background-0">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketReturnCounting1stOrder')} />
                 </Box>
                 <VStack className="bg-background-0 flex-1">

@@ -2,7 +2,6 @@ import {
     Box,
     Button,
     ButtonText,
-    ChevronRightIcon,
     Divider,
     HStack,
     Icon,
@@ -36,10 +35,9 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
-import { TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryItemDetailRes, TicketRewardedOrderDeliveryUpdateStatusReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
+import { TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryUpdateStatusReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
 import * as SunmiPrinterLibrary from './../../../src/index'
 import { sampleImageBase64 } from "../../common/util/util";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { Footer } from "@expo/html-elements";
 import moment from "moment";
 
@@ -218,7 +216,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader
                         title={t('lottery.ticketRewardOrderDeliveryDetail')}
                         rightComponent={

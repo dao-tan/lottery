@@ -1,12 +1,10 @@
 import {
     HStack,
     Text,
-    Heading,
     VStack,
     ScrollView,
     Input,
     InputField,
-    InputIcon,
     InputSlot,
     Box,
     AddIcon,
@@ -37,23 +35,19 @@ import {
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Actions, RootStackParamList } from "../../navigation/types";
+import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types";
 import { debounce } from 'lodash';
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
-import { getDefaultDates } from "../../common/time/time";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { useTicketTransferExpertise } from "../../hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import { SearchParam } from "../../hooks/domain/ticket-transfer-expertise-order/type";
 import moment from "moment";
@@ -62,7 +56,7 @@ import { useReturnTicketTransferOrder } from "@/src/hooks/domain/return-ticket-t
 const TicketReturnDeliveryScreen = () => {
     const { useGetAllReturnTicketTransferOrderQuery } = useReturnTicketTransferOrder();
     const [params, setParams] = useState<{ textSearch?: string, statusId?: string, startDate?: string, endDate?: string, isUse?: boolean }>(
-        { 
+        {
             textSearch: null,
             statusId: null,
             startDate: moment().startOf('month').startOf('day').toISOString(),
@@ -158,7 +152,7 @@ const TicketReturnDeliveryScreen = () => {
         }} onClose={() => setScannerOpen(false)} />)
     }
 
-    // 
+    //
 
 
 
@@ -168,7 +162,7 @@ const TicketReturnDeliveryScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketReturnDelivery')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
@@ -178,7 +172,7 @@ const TicketReturnDeliveryScreen = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input size="xl" className="text-center md:hidden border-border-100 flex-1">
+                    <Input size="xl" className="text-center  border-border-100 flex-1">
                         <InputField
                             placeholder={t("lottery.findByTicketDeliveryCode")}
                             defaultValue={params.textSearch ?? ''}
@@ -215,7 +209,7 @@ const TicketReturnDeliveryScreen = () => {
 
                                                     <Text
                                                     >
-                                                        {t('lottery.deliveryDate')}: {new Date(item.returnTicketTransferStorageOrderDate).toLocaleDateString('vi-VN')}
+                                                        {t('lottery.deliveryDate')}: {item.returnTicketTransferStorageOrderDate ? moment(item.returnTicketTransferStorageOrderDate).format('DD/MM/YYYY') : '_'}
                                                     </Text>
                                                     <Text
                                                     >
@@ -231,7 +225,7 @@ const TicketReturnDeliveryScreen = () => {
                                                             className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_NEW'
                                                                 ? "bg-primary-500" : item.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
                                                                 }`}
-                                                            
+
                                                         >
                                                             <Text className='text-typography-0'>
                                                                 {t(item.statusName ?? '_')}
@@ -263,7 +257,7 @@ const TicketReturnDeliveryScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
@@ -345,7 +339,7 @@ const TicketReturnDeliveryScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

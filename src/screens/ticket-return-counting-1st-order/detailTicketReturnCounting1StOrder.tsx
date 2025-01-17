@@ -284,7 +284,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.recordCode')}
                                                     </Text>
                                                     <Text
-                                                        numberOfLines={1} // Limit to 2 lines
+
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {res?.ticketReturnCounting1stOrderId}
@@ -298,7 +298,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.recordDate')}
                                                     </Text>
                                                     <Text
-                                                        numberOfLines={1} // Limit to 2 lines
+
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {res?.ticketReturnCounting1stOrderDate ? moment(res?.ticketReturnCounting1stOrderDate!).format('DD/MM/yyyy HH:mm') : null}
@@ -313,7 +313,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.region')}
                                                     </Text>
                                                     <Text
-                                                        numberOfLines={1} // Limit to 2 lines
+
                                                         ellipsizeMode="tail" className="text-base"
                                                     >
                                                         {t(res.zoneName)}
@@ -364,7 +364,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.faceValue')}
                                                     </Text>
                                                     <Text
-                                                        numberOfLines={1} // Limit to 2 lines
+                                                        numberOfLines={2} // Limit to 2 lines
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {res?.ticketPeriod.ticketTypePriceName ?? '_'}
@@ -380,7 +380,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.ticketPeriod')}
                                                     </Text>
                                                     <Text
-                                                        numberOfLines={1} // Limit to 2 lines
+
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {res?.ticketPeriod.ticketPeriodId ?? '_'}
@@ -394,10 +394,12 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.rewardDate')}
                                                     </Text>
                                                     <Text
-                                                        numberOfLines={1} // Limit to 2 lines
+
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
-                                                        {res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate!).toLocaleDateString('vi-VN') : null}
+                                                        {
+                                                            res?.ticketPeriod.rewardDate ? moment(res?.ticketPeriod.rewardDate).format('DD/MM/YYYY') : '_'
+                                                        }
                                                     </Text>
                                                 </VStack>
                                             </HStack>
@@ -409,10 +411,9 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                     {t('lottery.note')}
                                                 </Text>
                                                 <Text
-                                                    numberOfLines={1}
                                                     ellipsizeMode="tail"
                                                 >
-                                                    {res.remark ? res.remark : '_'}
+                                                    {res.remark ?? '_'}
                                                 </Text>
                                             </VStack>
                                         </VStack>
@@ -439,7 +440,6 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 {t('lottery.fullName')}
                                                             </Text>
                                                             <Text
-                                                                numberOfLines={1} // Limit to 2 lines
                                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                                             >
                                                                 {r.fullName}
@@ -453,7 +453,6 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 {t('lottery.position')}
                                                             </Text>
                                                             <Text
-                                                                numberOfLines={1} // Limit to 2 lines
                                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                                             >
                                                                 {r.jobTitle ? r.jobTitle : '_'}
@@ -479,7 +478,6 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                     {t('lottery.confirmedInto')}
                                                                 </Text>
                                                                 <Text
-                                                                    numberOfLines={1} // Limit to 2 lines
                                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                                     className="font-semibold text-green-600"
                                                                 >
@@ -515,7 +513,6 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 {t('lottery.fullName')}
                                                             </Text>
                                                             <Text
-                                                                numberOfLines={1} // Limit to 2 lines
                                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                                             >
                                                                 {r.fullName}
@@ -529,7 +526,6 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 {t('lottery.position')}
                                                             </Text>
                                                             <Text
-                                                                numberOfLines={1} // Limit to 2 lines
                                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                                             >
                                                                 {r.jobTitle ? r.jobTitle : '_'}

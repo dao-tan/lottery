@@ -8,9 +8,6 @@ import {
     AvatarFallbackText,
     AvatarImage,
     ScrollView,
-    AvatarBadge,
-    Input,
-    InputField,
 } from "../../components/ui";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { UserReq } from "../../hooks/domain/user/types";
@@ -21,9 +18,8 @@ import MobileHeader from "../../components/ui/header/header";
 import { API_URL } from "../../services/instance";
 import { t } from "i18next";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import CmInput from "../../components/ui/cm-input/cm-input";
-import moment from "moment";
 import { ActivityIndicator } from "react-native";
 
 
@@ -78,7 +74,7 @@ const ProfileDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, P
 
     return (
         <VStack className="h-full w-full bg-background-0">
-            <Box className="md:hidden">
+            <Box>
                 <MobileHeader title={t('lottery.personalInformation')} />
             </Box>
             <ScrollView

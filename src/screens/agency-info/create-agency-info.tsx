@@ -362,7 +362,7 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
     };
     return (
         <View className="h-full w-full bg-background-0">
-            <Box className="md:hidden">
+            <Box>
                 <MobileHeader title={action == Actions.Edit ? agencyReq.name : t('lottery.addAgency')} />
             </Box>
             <CustomSegmentedControl

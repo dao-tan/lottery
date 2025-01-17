@@ -27,13 +27,11 @@ import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
 import { AgencyTicketReturnOrderCreateReq, AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
 import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
 import { useTicketPeriod } from "../../hooks/domain/ticket-period/use-ticket-period";
 import Refresh from "../../components/ui/error/error";
-import CurrencyInput from "../../components/system/curency-input/curency-input";
 
 const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -229,7 +227,7 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
     }
     return (
         <View className="h-full w-full bg-background-0">
-            <Box className="md:hidden">
+            <Box>
                 <MobileHeader title={t('lottery.ticketReturnOrder')} />
             </Box>
             <VStack className="bg-background-0 flex-1">

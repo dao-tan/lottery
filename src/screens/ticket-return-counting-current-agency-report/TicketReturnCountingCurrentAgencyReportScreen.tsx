@@ -1,4 +1,4 @@
-﻿import React, { Fragment, useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Box, Divider, HStack, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
@@ -6,7 +6,6 @@ import { ActivityIndicator } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
-import { usePrizeStructure } from "@/src/hooks/domain/prize-structure/use-prize-structure";
 import { PrizeStructureDetailRes } from "@/src/hooks/domain/prize-structure/types";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { formatCurrency } from "@/src/common/util/currency-format";
@@ -107,7 +106,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketReturnCountingCurrentAgencyReport')} />
                 </Box>
 

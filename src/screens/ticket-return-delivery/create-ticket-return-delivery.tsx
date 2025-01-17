@@ -393,7 +393,7 @@
 
 //     return (
 //         <View className="h-full w-full bg-background-0">
-//             <Box className="md:hidden">
+//             <Box>
 //                 <MobileHeader title={t('lottery.ticketTransferExpertiseOrder')} />
 //             </Box>
 //             <SegmentedControl

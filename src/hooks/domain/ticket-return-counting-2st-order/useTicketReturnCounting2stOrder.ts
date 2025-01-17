@@ -1,12 +1,10 @@
-﻿
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+﻿import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {TicketReturnCounting2stOrderRepo} from "./ticketReturnCounting2stOrderRepo";
 import {
-    TicketReturnCounting2stOrderDetailPerformReturnCountingScreenReq,
-    TicketReturnCounting2stOrderDetailUpdateReturnCountingScreenReq,
-    TicketReturnCounting2stOrderDetailUpdateStatusReq
-} from "@/src/hooks/domain/return-ticket-counting-screen/types";
-import { TicketReturnCounting2stOrderRepo } from "./ticketReturnCounting2stOrderRepo";
-import { ReturnOrderReportParams, TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
+    ReturnOrderReportParams,
+    TicketReturnCounting2stOrderStatusReq,
+    TicketReturnCounting2stOrderUpdateWorkflowRequestReq
+} from "./types";
 
 const enum TicketReturnCounting2stOrderQueryKeys {
     getDetails = "getDetails",
@@ -15,7 +13,8 @@ const enum TicketReturnCounting2stOrderQueryKeys {
     getByAgencyReport = "getByAgencyReport",
     getAllTicketReturnCounting2stOrder = 'getAllTicketReturnCounting2stOrder',
     getTicketReturnCounting2stById = 'getTicketReturnCounting2stById',
-    getNonConsumedResultReport= 'getNonConsumedResultReport'
+    getNonConsumedResultReport= 'getNonConsumedResultReport',
+    getNonConsumedResultByTicketPeriodReport= 'getNonConsumedResultByTicketPeriodReport'
 }
 
 
@@ -34,6 +33,14 @@ const useGetNonConsumedResultReport = (params?: { ticketPeriodId?: string, start
         queryFn: () => TicketReturnCounting2stOrderRepo.getNonConsumedResultReport(params),
     });
 };
+
+const useGetNonConsumedResultByTicketPeriodReport = (params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) => {
+    return useQuery({
+        queryKey: [TicketReturnCounting2stOrderQueryKeys.getNonConsumedResultByTicketPeriodReport, params],
+        queryFn: () => TicketReturnCounting2stOrderRepo.getNonConsumedResultByTicketPeriodReport(params),
+    });
+};
+
 // const useGetReportDetails = (params?: { codeNumber?: string }) => {
 //     return useQuery({
 //         queryKey: [ticketReturnCounting2stOrderQueryKeys.getReportDetails, params],
@@ -169,6 +176,7 @@ export const useTicketReturnCounting2stOrder = () => ({
     useUpdateStatus,
     useGetReportDetailQuery,
     useGetNonConsumedResultReport,
+    useGetNonConsumedResultByTicketPeriodReport,
     useDelete
     // useGetReportDetails,
     // useGetByAgencyReport,

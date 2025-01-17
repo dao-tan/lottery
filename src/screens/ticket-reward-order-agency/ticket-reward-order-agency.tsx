@@ -1,12 +1,10 @@
 import {
     HStack,
     Text,
-    Heading,
     VStack,
     ScrollView,
     Input,
     InputField,
-    InputIcon,
     InputSlot,
     Box,
     AddIcon,
@@ -33,14 +31,11 @@ import {
     FilterIcon,
     QrCodeIcon,
 } from "lucide-react-native";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
@@ -50,7 +45,6 @@ import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types"
 import { debounce } from 'lodash';
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
-import CalendarPicker from "../../components/system/calendar/calendar";
 import { getDefaultDates } from "../../common/time/time";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
@@ -158,7 +152,7 @@ const TicketRewardOrderAgencyScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
@@ -168,7 +162,7 @@ const TicketRewardOrderAgencyScreen = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input size="md" className="text-center md:hidden border-border-100 flex-1">
+                    <Input size="md" className="text-center  border-border-100 flex-1">
                         <InputField
                             placeholder={t("lottery.searchDescription")}
                             defaultValue={params.textSearch ?? ''}
@@ -206,7 +200,7 @@ const TicketRewardOrderAgencyScreen = () => {
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {item.businessAgencyMemberName ?? item.customerName}
+                                                {item.businessAgencyName ?? item.customerName}
                                             </Text>
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
@@ -250,7 +244,7 @@ const TicketRewardOrderAgencyScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
@@ -334,7 +328,7 @@ const TicketRewardOrderAgencyScreen = () => {
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className="md:hidden w-full">
+                    <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"

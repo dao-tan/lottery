@@ -7,9 +7,6 @@
     InputField,
     InputSlot,
     Box,
-    AddIcon,
-    Fab,
-    FabIcon,
     RefreshControl,
     Icon,
     View,
@@ -71,12 +68,12 @@ const ReturnTicketCountingScreenAccounting = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className="md:hidden">
+                <Box>
                     <MobileHeader title={t('lottery.returnTicketCountingScreenAccounting')} />
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input className="text-center md:hidden border-border-100 flex-1">
+                    <Input className="text-center  border-border-100 flex-1">
                         <InputField size="md"
                             placeholder={t("placeholder.enterEncodedBallotCountForCounting")}
                             defaultValue={textSearch}

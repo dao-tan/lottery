@@ -142,7 +142,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
     }, []);
     return (
         <VStack className="max-w-[440px] w-full" space="md">
-            <Box className="md:hidden">
+            <Box>
                 <MobileHeader title={t('lottery.login')} />
             </Box>
             <ScrollView className="p-4"

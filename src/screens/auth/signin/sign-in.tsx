@@ -6,7 +6,7 @@ import { VStack } from "@/src/components/ui/vstack";
 import { Heading } from "@/src/components/ui/heading";
 import { Text } from "@/src/components/ui/text";
 import { LinkText } from "@/src/components/ui/link";
-import Link from "@unitools/link";
+import { Image } from "@/src/components/ui/image";
 import {
   FormControl,
   FormControlError,
@@ -132,6 +132,8 @@ function LoginWithOTP() {
   };
   return (
     <VStack className="max-w-[440px] w-full" space="md">
+
+
       <Heading className="md:text-center gap-3" size="3xl">
         {t('lottery.login')}
       </Heading>
@@ -260,9 +262,18 @@ function LoginWithOTP() {
 }
 export const SignIn = () => {
   return (
-    <AuthLayout >
-      <LoginWithOTP />
-    </AuthLayout>
+    <VStack>
+      <Image
+        source={require("@/assets/images/banner.jpg")}
+        className="w-full"
+        alt="Radial Gradient"
+        resizeMode="contain"
+      />
+      <AuthLayout >
+        <LoginWithOTP />
+      </AuthLayout>
+    </VStack>
+
   );
 };
 
