@@ -5,7 +5,7 @@ const enum ReturnTicketTransferOrderKey {
   getAllReturnTicketTransferOrder = 'getAllReturnTicketTransferOrder',
   getByIdreturnTicketTransferOrder = 'getByIdreturnTicketTransferOrder',
   // detailsFromTicketRewardedWorkOrderDetailTickets = 'getDetailsFromTicketRewardedWorkOrderDetailTickets',
-  
+
 }
 
 const useGetByIdReturnTicketTransferOrderQuery = (id: string) => {

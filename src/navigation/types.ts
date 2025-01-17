@@ -58,6 +58,8 @@ export type RootStackParamList = {
   [Paths.ReturnCountingTicketResultScreen]: undefined //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
   [Paths.DetailReturnCountingTicketResultScreen]: { id: string };
 
+  [Paths.ReturnTicketCountingScreen]: undefined //Màn hình kiểm đếm vé trả lại
+
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   [Paths.TicketNonConsumedResultReport]: undefined;
 
@@ -82,14 +84,14 @@ export type RootStackParamList = {
   // Phiếu nhập kho vé
   [Paths.TicketPrintingStockInScreen]: undefined;
   [Paths.DetailTicketPrintingStockInScreen]: { id: string };
-//Báo cáo so cùi
+  //Báo cáo so cùi
   [Paths.TicketStubCompareReportScreen]: undefined;
   [Paths.TicketStubCompareReportCreatedByUserScreen]: undefined;
-//Bảng kê vé không đủ điều kiện lĩnh thưởng
+  //Bảng kê vé không đủ điều kiện lĩnh thưởng
   [Paths.TicketsNotEligiblePrizeOrderScreen]: undefined;
-    [Paths.TicketsNotEligiblePrizeOrderDetailScreen]: { id: string };
+  [Paths.TicketsNotEligiblePrizeOrderDetailScreen]: { id: string };
 
-    // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
+  // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
   [Paths.TicketReturnCountingCurrentAgencyReportScreen]: undefined
 
   // Phiếu bàn giao vé trả lại nhập kho lưu trữ

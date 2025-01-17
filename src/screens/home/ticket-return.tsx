@@ -21,6 +21,7 @@ import {
     TerminalIcon,
     ClipboardTypeIcon,
     BookDownIcon,
+    Monitor,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -85,6 +86,11 @@ const TicketReturnScreen = () => {
             icon: BookDownIcon,
             label: t('lottery.ticketReturnDelivery'),
             path: Paths.TicketReturnDeliveryScreen
+        },
+        {
+            icon: Monitor,
+            label: t('lottery.returnTicketCountingScreen'),
+            path: Paths.ReturnTicketCountingScreen
         },
     ];
 
