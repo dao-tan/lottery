@@ -11,11 +11,7 @@ import {
     Text,
     VStack,
 } from "../../components/ui";
-<<<<<<< Updated upstream
-import { BarChartIcon, BookCheckIcon, ClipboardCheck, LucideIcon, SquareArrowDownLeft, } from "lucide-react-native";
-=======
-import { BarChart, BarChartIcon, BookCheckIcon, ClipboardCheck, LucideIcon, PieChartIcon, ReceiptPoundSterlingIcon, SquareArrowDownLeft, } from "lucide-react-native";
->>>>>>> Stashed changes
+import { BarChartIcon, BookCheckIcon, ClipboardCheck, LucideIcon, PieChartIcon, SquareArrowDownLeft, } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
