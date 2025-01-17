@@ -147,7 +147,7 @@ const TicketRewardOrderDeliverScreen = () => {
 
                 </Box>
                 {/* <HStack space="md" className="items-center w-full px-4">
-                    <Input size="xl"
+                    <Input size="md"
                         className="text-center md:hidden border-border-100"
                         style={{ flex: 3 }}
 

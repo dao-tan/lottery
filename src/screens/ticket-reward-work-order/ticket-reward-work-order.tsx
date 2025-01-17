@@ -152,7 +152,7 @@ const TicketRewardWordOrderScreen = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input size="xl" className="text-center md:hidden border-border-100 flex-1">
+                    <Input size="md" className="text-center md:hidden border-border-100 flex-1">
                         <InputField
                             placeholder={t("lottery.findByNumberOfVotes")}
                             defaultValue={params.textSearch ?? ''}

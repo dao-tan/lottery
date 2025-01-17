@@ -145,7 +145,7 @@ function LoginWithOTP() {
             //     handleSearch(value);
             //   }}
             // />
-            <Input size="xl"
+            <Input size="md"
               className="text-center md:hidden border-border-100"
               style={{ flex: 1 }}
             >
@@ -188,7 +188,7 @@ function LoginWithOTP() {
                   },
                 }}
                 render={({ field: { onChange, onBlur, value } }) => (
-                  <Input size="xl">
+                  <Input size="md">
                     <InputField
                       placeholder={t('lottery.phoneNumber')}
                       value={value}
