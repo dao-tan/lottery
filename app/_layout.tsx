@@ -101,6 +101,8 @@ import TicketStubCompareReportCreatedByUserScreen
     from "@/src/screens/ticket-stub-compare-report-created-by-user/ticketStubCompareReportCreatedByUserScreen";
 import TicketsNotEligiblePrizeOrderScreen from "../src/screens/tickets-not-eligible-prize-order/tickets-not-eligible-prize-order";
 import TicketsNotEligiblePrizeOrderDetailScreen from "../src/screens/tickets-not-eligible-prize-order/ticket-transfer-expertise-order-detail";
+import TicketReturnCountingCurrentAgencyReportScreen
+    from "@/src/screens/ticket-return-counting-current-agency-report/TicketReturnCountingCurrentAgencyReportScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -249,6 +251,9 @@ function MainAppComponent() {
                                         {/* Bảng kê vé không đủ điều kiện lĩnh thưởng */}
                                         <Stack.Screen component={TicketsNotEligiblePrizeOrderScreen} name={Paths.TicketsNotEligiblePrizeOrderScreen} />
                                         <Stack.Screen component={TicketsNotEligiblePrizeOrderDetailScreen} name={Paths.TicketsNotEligiblePrizeOrderDetailScreen} />
+
+                                        {/* Báo cáo Bảng kê chi tiết vé trả lại (đại lý) */}
+                                        <Stack.Screen name={Paths.TicketReturnCountingCurrentAgencyReportScreen} component={TicketReturnCountingCurrentAgencyReportScreen}/>
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

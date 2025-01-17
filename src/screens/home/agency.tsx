@@ -1,32 +1,24 @@
-import React, { } from "react";
+import React from "react";
 import {
-    HStack,
-    Text,
     Avatar,
-    VStack,
-    Icon,
-    Pressable,
     AvatarFallbackText,
     AvatarImage,
-    ScrollView,
     Box,
+    HStack,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    VStack,
 } from "../../components/ui";
-import {
-    BookCheckIcon,
-    ClipboardCheck,
-    ClipboardList,
-    ItalicIcon,
-    LucideIcon,
-    ReceiptText,
-    SquareArrowDownLeft,
-} from "lucide-react-native";
-import { useUser } from "../../hooks/domain/user/use-user";
-import { t } from "i18next";
-import { RootStackParamList } from "../../navigation/types";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
-import { Paths } from "../../navigation/paths";
-import { API_URL } from "../../services/instance";
+import {BookCheckIcon, ClipboardCheck, LucideIcon, SquareArrowDownLeft,} from "lucide-react-native";
+import {useUser} from "../../hooks/domain/user/use-user";
+import {t} from "i18next";
+import {RootStackParamList} from "../../navigation/types";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {useNavigation} from "@react-navigation/native";
+import {Paths} from "../../navigation/paths";
+import {API_URL} from "../../services/instance";
 
 const AgencyScreen = () => {
     const { useGetCurrentUserQuery } = useUser();
@@ -47,6 +39,14 @@ const AgencyScreen = () => {
             icon: SquareArrowDownLeft,
             label: t('Bảng kê\nvé ế'),
             path: Paths.TicketReturnOrderAgencyScreen
+        },
+    ];
+
+    const options2 = [
+        {
+            icon: BookCheckIcon,
+            label: "Báo cáo Bảng kê chi tiết vé trả lại",
+            path: Paths.TicketReturnCountingCurrentAgencyReportScreen
         },
     ];
 
@@ -78,6 +78,7 @@ const AgencyScreen = () => {
             <ScrollView >
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
+                    <DashboardOptions options={options2} />
                 </VStack>
             </ScrollView>
         </VStack>
