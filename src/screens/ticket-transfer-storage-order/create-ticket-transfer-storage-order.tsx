@@ -1,52 +1,51 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    Button,
-    ButtonText,
-    Textarea,
-    TextareaInput,
-    HStack,
-    Pressable,
-    View,
-    Divider,
     Actionsheet,
+    ActionsheetBackdrop,
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
-    useToast,
+    Box,
+    Button,
+    ButtonText,
+    Divider,
+    Heading,
+    HStack,
+    Pressable,
+    ScrollView,
+    Text,
+    Textarea,
+    TextareaInput,
     Toast,
     ToastTitle,
-    Heading,
-    ActionsheetBackdrop,
+    useToast,
+    View,
+    VStack,
 } from "../../components/ui";
 
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
-import React from "react";
-import { ActivityIndicator, Keyboard } from "react-native";
 import { t } from "i18next";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { ActivityIndicator, Keyboard } from "react-native";
+import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
+import { TicketTransferStorageOrderDetailReq, TicketTransferStorageOrderDetailRes, TicketTransferStorageOrderReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
+import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
+import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
+import moment from "moment";
+import { RefreshControl } from "react-native-gesture-handler";
+import CalendarPicker from "../../components/system/calendar/calendar";
+import CmFormInput from "../../components/ui/cm-input/cm-form-input";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { useUser } from "../../hooks";
 import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
-import CalendarPicker from "../../components/system/calendar/calendar";
-import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
-import { Actions, RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { TicketTransferStorageOrderDetailReq, TicketTransferStorageOrderDetailRes, TicketTransferStorageOrderReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
-import { RefreshControl } from "react-native-gesture-handler";
-import { Footer } from "@expo/html-elements";
-import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
-import moment from "moment";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { Actions, RootStackParamList } from "../../navigation/types";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
@@ -369,15 +368,11 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketTransferStorageOrderCreate')} />
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.handoverInformation')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }} style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
@@ -754,4 +749,5 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         </View>
     );
 };
-export { CreateTicketTransferStorageOrderScreen, };
+export { CreateTicketTransferStorageOrderScreen };
+

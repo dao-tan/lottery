@@ -11,8 +11,6 @@ import {
     HStack,
     Icon,
     Image,
-    ImageBackground,
-    LinkIcon,
     Pressable,
     ScrollView,
     Text,
@@ -24,9 +22,10 @@ import {
 
 import { useAddress } from "@/src/hooks/domain/address/use-address";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
+import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -40,18 +39,14 @@ import { AgencyReq } from "../../hooks/domain/agency/types";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import * as ImagePicker from 'expo-image-picker';
-import * as DocumentPicker from 'expo-document-picker';
 
 // import { compressImage } from "./compress-file";
+import { isUndefinedOrWhiteSpace } from "@/src/common/util/util";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
 import { API_URL } from "@/src/services/instance";
-import { CameraIcon, Plus, PlusIcon, TrashIcon, Upload } from 'lucide-react-native';
-import { ImageIcon } from 'lucide-react-native';
-import { set } from "lodash";
-import { isUndefinedOrWhiteSpace } from "@/src/common/util/util";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { Footer } from "@expo/html-elements";
+import { CameraIcon, Plus, PlusIcon, TrashIcon } from 'lucide-react-native';
 const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateAgencyInfoScreen> }) => {
     const action = route.params.action;
     const parentId = route.params.parentId;
@@ -370,16 +365,10 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
             <Box className="md:hidden">
                 <MobileHeader title={action == Actions.Edit ? agencyReq.name : t('lottery.addAgency')} />
             </Box>
-            <SegmentedControl
+            <CustomSegmentedControl
                 values={[t('lottery.general'), t('lottery.address')]}
                 selectedIndex={tabIndex}
-                onChange={(event) => {
-                    setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                }}
-                style={{
-                    height: 40,
-                    margin: 10,
-                }}
+                onChange={setTabIndex}
             />
             {tabIndex == 0 && (
                 <VStack className="bg-background-0 flex-1">

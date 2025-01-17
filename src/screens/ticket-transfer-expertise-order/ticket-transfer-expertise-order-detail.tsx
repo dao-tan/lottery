@@ -1,16 +1,9 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -18,44 +11,43 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
+    Divider,
+    Heading,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    TrashIcon,
     useToast,
-    Toast,
-    ToastTitle,
-    Modal,
-    ModalHeader,
-    ModalCloseButton,
-    ModalFooter,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetDragIndicator
+    View,
+    VStack
 } from "../../components/ui";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
+import React, { useEffect, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
-import { RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
 
-import * as SunmiPrinterLibrary from '../../index'
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
-import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
-import { TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { HStack } from '@/src/components/ui/hstack';
+import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import { Footer } from "@expo/html-elements";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
@@ -327,16 +319,11 @@ const TicketTransferExpertiseOrderDetailScreen = ({ route }: { route: RouteProp<
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.handoverInformation'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack>

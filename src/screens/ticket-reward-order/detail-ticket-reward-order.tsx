@@ -1,18 +1,11 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    HStack,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    ArrowRightIcon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetItem,
+    ActionsheetItemText,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -20,56 +13,52 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
-    useToast,
-    Toast,
-    ToastTitle,
-    Spinner,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetVirtualizedList,
-    ActionsheetItem,
-    ActionsheetItemText,
+    Divider,
+    HStack,
+    Heading,
+    Icon,
     Menu,
     MenuItem,
     MenuItemLabel,
-    GlobeIcon,
-    AddIcon,
-    PlayIcon,
-    SettingsIcon,
-    ShareIcon
+    Pressable,
+    ScrollView,
+    ShareIcon,
+    Text,
+    Toast,
+    ToastTitle,
+    TrashIcon,
+    VStack,
+    View,
+    useToast
 } from "@common-ui";
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, Dimensions, RefreshControl } from "react-native";
 import { t } from "i18next";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import * as Print from 'expo-print';
+import { shareAsync } from 'expo-sharing';
+import { Edit, PrinterIcon } from "lucide-react-native";
+import moment from "moment/moment";
+import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
+import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
+import { TicketRewardedOrderDetailRes, TicketRewardedOrderReq, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon, ViewIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
-import moment from "moment/moment";
-import * as SunmiPrinterLibrary from './../../../src/index'
-import { getItem } from "../../common/local_storage";
-import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
-import { useUser } from "../../hooks";
-import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import DownloadPdfComponent from "../../common/pdf/pdf";
-import { Footer } from "@expo/html-elements";
-import * as Print from 'expo-print';
-import { shareAsync } from 'expo-sharing';
+import * as SunmiPrinterLibrary from './../../../src/index';
 const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
@@ -447,7 +436,7 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[
                         t('lottery.detail'),
                         t('lottery.winningPrize'),
@@ -457,13 +446,8 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                     selectedIndex={tabIndex}
                     // tintColor="#0093D8" // Màu tab được chọn
                     // backgroundColor="#F3F4F6" // Màu nền cho toàn bộ
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex);
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : !isSuccess ? null : (

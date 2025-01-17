@@ -1,45 +1,40 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
     Box,
-    HStack,
-    View,
     Divider,
-    Heading,
+    HStack,
     Icon,
-    ArrowRightIcon,
     Pressable,
-    Button,
-    ButtonText,
+    ScrollView,
+    Text,
+    Toast,
+    ToastTitle,
     TrashIcon,
     useToast,
-    Toast,
-    ToastTitle
+    View,
+    VStack
 } from "../../components/ui";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
-import { t } from "i18next";
-import MobileHeader from "../../components/ui/header/header";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { RouteProp, useNavigation } from "@react-navigation/native";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { t } from "i18next";
+import { Edit, PrinterIcon } from "lucide-react-native";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
+import { sampleImageBase64 } from "../../common/util/util";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
+import MobileHeader from "../../components/ui/header/header";
+import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
+import { AgencyTicketReturnOrderRes, AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
+import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
+import { TicketRewardedOrderDetailRes } from "../../hooks/domain/ticket-reward-order/types";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
-import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
-import { AgencyTicketReturnOrderRes, AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
-import * as SunmiPrinterLibrary from './../../../src/index'
-import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
-import { sampleImageBase64 } from "../../common/util/util";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import * as SunmiPrinterLibrary from './../../../src/index';
 
 
 const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -256,16 +251,11 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack>

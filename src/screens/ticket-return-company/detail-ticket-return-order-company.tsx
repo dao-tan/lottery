@@ -1,21 +1,11 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    HStack,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    ArrowRightIcon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
-    useToast,
-    Toast,
-    ToastTitle,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetItem,
+    ActionsheetItemText,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -23,42 +13,47 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetItem,
-    ActionsheetItemText
+    Divider,
+    Heading,
+    HStack,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    Toast,
+    ToastTitle,
+    TrashIcon,
+    useToast,
+    View,
+    VStack
 } from "../../components/ui";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import { t } from "i18next";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { Paths } from "../../navigation/paths";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
+import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
+import { sampleImageBase64 } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
-import { useTicketReturnOrderAgency } from "../../hooks/domain/ticket-return-order-agency/use-ticket-return-order-agency";
-import { AgencyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-agency/types";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
+import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
 import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-company/types";
 import { useTicketReturnOrderCompany } from "../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company";
-import * as SunmiPrinterLibrary from './../../../src/index'
-import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
-import { sampleImageBase64 } from "../../common/util/util";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import { Footer } from "@expo/html-elements";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
+import * as SunmiPrinterLibrary from './../../../src/index';
 
 
 const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -297,15 +292,11 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }} style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack>

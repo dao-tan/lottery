@@ -1,65 +1,59 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    Button,
-    ButtonText,
-    Textarea,
-    TextareaInput,
-    HStack,
-    Pressable,
-    View,
-    Divider,
-    Icon,
-    ActionsheetBackdrop,
     Actionsheet,
+    ActionsheetBackdrop,
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
+    Box,
+    Button,
+    ButtonText,
     Checkbox,
     CheckboxIcon,
     CheckboxIndicator,
     CheckboxLabel,
-    TrashIcon,
-    useToast,
+    ChevronLeftIcon,
+    Divider,
+    HStack,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    Textarea,
+    TextareaInput,
     Toast,
     ToastTitle,
-    ChevronLeftIcon,
-    Heading
+    TrashIcon,
+    useToast,
+    View,
+    VStack
 } from "../../components/ui";
 
-import {
-    CheckIcon,
-    CircleMinus,
-    CirclePlus,
-    QrCodeIcon,
-} from "lucide-react-native";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef, useState } from "react";
-import React from "react";
-import { ActivityIndicator, Keyboard, TextInput } from "react-native";
 import { t } from "i18next";
+import {
+    CheckIcon
+} from "lucide-react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { ActivityIndicator, Keyboard } from "react-native";
+import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardOrderQueryKey, useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
-import { useUser } from "../../hooks";
-import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
-import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
 import CalendarPicker from "../../components/system/calendar/calendar";
-import { useAgency } from "../../hooks/domain/agency/use-agency";
-import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Paths } from "../../navigation/paths";
-import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import CmFormInput from "../../components/ui/cm-input/cm-form-input";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import { useUser } from "../../hooks";
+import { useAgency } from "../../hooks/domain/agency/use-agency";
+import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
+import { TicketRewardedOrderDetailReq, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
+import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
+import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
 
 
 const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
@@ -315,15 +309,11 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.createTicketRewardOrder')} />
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.winningPrize')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }} style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
@@ -760,3 +750,4 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 };
 
 export { CreateTicketRewardOrderAgencyScreen };
+

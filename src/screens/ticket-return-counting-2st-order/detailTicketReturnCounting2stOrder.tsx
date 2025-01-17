@@ -3,6 +3,7 @@ import { CmActivity } from "@/src/components/system/activity/activity";
 import { CmDocument } from "@/src/components/system/document/document";
 import CmProcess from "@/src/components/system/system-approval-list/cm-process";
 import SystemApprovalListPopup from '@/src/components/system/system-approval-list/popup-approval-list';
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { useUser } from "@/src/hooks";
@@ -52,7 +53,6 @@ import {
     View,
     VStack
 } from "@common-ui";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
@@ -227,13 +227,10 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                     />
 
                 </Box>
-                <SegmentedControl
-                    className='w-full'
-                    values={[t('lottery.detail'), t('lottery.handoverInformation'), t('lottery.document'), t('lottery.diary')]}
+                <CustomSegmentedControl
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
+                    values={[t('lottery.detail'), t('lottery.handoverInformation'), t('lottery.document'), t('lottery.diary')]}
+                    onChange={setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="w-full h-full flex-1">
@@ -564,47 +561,49 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                             <Refresh onPress={refetch} /> : (
                                 res?.ticketReturnCounting2stOrderId ?
-                                    <VStack>
+                                    <VStack className="flex-1">
                                         <Text className="text-slate-800  px-2 font-semibold text-lg">
                                             {t('lottery.total')}: {totalQuantity()}
                                         </Text>
-                                        {res.details?.map((r, index) => (
-                                            <VStack
-                                                key={index}
-                                                className="border border-border-300 rounded-md p-3 justify-between m-3"
-                                                space="sm">
-                                                <HStack className="justify-between flex-wrap flex">
-                                                    <Text className="text-slate-800 "
-                                                    >{t('lottery.encodeTicketOrder')}: {r.codeNumber}</Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.rewardedOrderId')}: {r.ticketReturnOrderId}
-                                                    </Text>
-                                                </HStack>
-                                                <HStack className="justify-between flex-wrap flex">
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.customer')}: {r.businessAgencyName}
-                                                    </Text>
-                                                </HStack>
-                                                <HStack className="justify-between flex-wrap flex">
-                                                    <Text className="text-slate-800 "
-                                                    >{t('lottery.quantityForRewardOrder')}: {r.ticketReturnQuantity}</Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.pile')}: {r.bigBundle}
-                                                    </Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.tep')}: {r.smallBundle}
-                                                    </Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.odd')}: {r.odd > 0 ? 'x' : null}
-                                                    </Text>
-                                                </HStack>
-                                            </VStack>
-                                        ))}
+                                        <ScrollView>
+                                            {res.details?.map((r, index) => (
+                                                <VStack
+                                                    key={index}
+                                                    className="border border-border-300 rounded-md p-3 justify-between m-3"
+                                                    space="sm">
+                                                    <HStack className="justify-between flex-wrap flex">
+                                                        <Text className="text-slate-800 "
+                                                        >{t('lottery.encodeTicketOrder')}: {r.codeNumber}</Text>
+                                                        <Text className="text-slate-800 "
+                                                        >
+                                                            {t('lottery.rewardedOrderId')}: {r.ticketReturnOrderId}
+                                                        </Text>
+                                                    </HStack>
+                                                    <HStack className="justify-between flex-wrap flex">
+                                                        <Text className="text-slate-800 "
+                                                        >
+                                                            {t('lottery.customer')}: {r.businessAgencyName}
+                                                        </Text>
+                                                    </HStack>
+                                                    <HStack className="justify-between flex-wrap flex">
+                                                        <Text className="text-slate-800 "
+                                                        >{t('lottery.quantityForRewardOrder')}: {r.ticketReturnQuantity}</Text>
+                                                        <Text className="text-slate-800 "
+                                                        >
+                                                            {t('lottery.pile')}: {r.bigBundle}
+                                                        </Text>
+                                                        <Text className="text-slate-800 "
+                                                        >
+                                                            {t('lottery.tep')}: {r.smallBundle}
+                                                        </Text>
+                                                        <Text className="text-slate-800 "
+                                                        >
+                                                            {t('lottery.odd')}: {r.odd > 0 ? 'x' : null}
+                                                        </Text>
+                                                    </HStack>
+                                                </VStack>
+                                            ))}
+                                        </ScrollView>
                                     </VStack>
                                     : null
                             )

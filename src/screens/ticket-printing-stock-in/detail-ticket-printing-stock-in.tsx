@@ -1,22 +1,14 @@
+import { t } from "i18next";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    HStack,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    Image,
-    ArrowRightIcon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
-    useToast,
-    Toast,
-    ToastTitle,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetItem,
+    ActionsheetItemText,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -24,38 +16,41 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetItem,
-    ActionsheetItemText
+    Divider,
+    Heading,
+    HStack,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    Toast,
+    ToastTitle,
+    TrashIcon,
+    useToast,
+    View,
+    VStack
 } from "../../components/ui";
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
-import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { Paths } from "../../navigation/paths";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
-import { sampleImageBase64 } from "../../common/util/util";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import * as SunmiPrinterLibrary from './../../../src/index'
-import { Footer } from "@expo/html-elements";
-import moment from "moment";
-import { API_URL } from "@/src/services/instance";
-import { useTicketPrintingStockIn } from "@/src/hooks/domain/ticket-printing-stock-in/use-ticket-printing-stock-in";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { TicketPrintingStockInReq, TicketPrintingStockInWorkflowReq } from "@/src/hooks/domain/ticket-printing-stock-in/types";
+import { useTicketPrintingStockIn } from "@/src/hooks/domain/ticket-printing-stock-in/use-ticket-printing-stock-in";
+import { Footer } from "@expo/html-elements";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { SendIcon } from "lucide-react-native";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
+import { Paths } from "../../navigation/paths";
+import { RootStackParamList } from "../../navigation/types";
+import * as SunmiPrinterLibrary from './../../../src/index';
 const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingStockInScreen> }) => {
     const { useTicketPrintingStockInByIdQuery, useTicketPrintingStockInUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketPrintingStockIn();
     const { data: res, error, isLoading, isError, refetch } = useTicketPrintingStockInByIdQuery(route.params.id);
@@ -176,12 +171,11 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.stockIn'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="flex-1">

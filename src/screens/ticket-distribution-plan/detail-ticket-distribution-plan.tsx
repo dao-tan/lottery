@@ -1,71 +1,56 @@
+import { CmActivity } from "@/src/components/system/activity/activity";
+import { CmDocument } from "@/src/components/system/document/document";
+import CmProcess from "@/src/components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "@/src/components/system/system-approval-list/popup-approval-list";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import Refresh from "@/src/components/ui/error/error";
+import MobileHeader from "@/src/components/ui/header/header";
+import { TicketDistributionPlanDetailRes, TicketDistributionPlanUpdateReq, TicketDistributionPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-distribution-plan/types";
+import { useTicketDistributionPlan } from "@/src/hooks/domain/ticket-distribution-plan/use-ticket-distribution-plan";
+import { Paths } from "@/src/navigation/paths";
+import { RootStackParamList } from "@/src/navigation/types";
+import { Footer } from "@expo/html-elements";
+import { RouteProp } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useNavigation } from "expo-router";
+import { t } from "i18next";
+import { ArrowRightIcon, SendIcon, TrashIcon } from "lucide-react-native";
+import React, { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, Pressable } from "react-native";
 import {
-    HStack,
-    Text,
-    Heading,
-    VStack,
-    ScrollView,
-    Input,
-    InputField,
-    InputIcon,
-    InputSlot,
-    Box,
-    AddIcon,
-    Fab,
-    FabIcon,
-    RefreshControl,
-    Icon,
     Actionsheet,
     ActionsheetBackdrop,
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
-    ChevronLeftIcon,
-    Divider,
-    View,
-    Button,
-    ButtonText,
     ActionsheetItem,
     ActionsheetItemText,
-    ChevronRightIcon,
-    useToast,
-    Toast,
-    ToastTitle,
     AlertDialog,
     AlertDialogBackdrop,
-    AlertDialogContent,
-    AlertDialogHeader,
-    AlertDialogCloseButton,
     AlertDialogBody,
+    AlertDialogCloseButton,
+    AlertDialogContent,
     AlertDialogFooter,
-    CloseIcon
+    AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
+    ChevronLeftIcon,
+    CloseIcon,
+    Divider,
+    Heading,
+    HStack,
+    Icon,
+    RefreshControl,
+    ScrollView,
+    Text,
+    Toast,
+    ToastTitle,
+    useToast,
+    View,
+    VStack
 } from "../../components/ui";
-import CmInput from "@/src/components/ui/cm-input/cm-input";
-import Refresh from "@/src/components/ui/error/error";
-import MobileHeader from "@/src/components/ui/header/header";
-import { Paths } from "@/src/navigation/paths";
-import { Actions, RootStackParamList } from "@/src/navigation/types";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "expo-router";
-import { debounce } from "lodash";
-import { ArrowRightIcon, FilterIcon, QrCodeIcon, SendIcon, TrashIcon } from "lucide-react-native";
-import moment from "moment";
-import React, { useCallback, useEffect } from "react";
-import { t } from "i18next";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { ActivityIndicator, Pressable } from "react-native";
-import { z } from "zod";
-import * as SunmiPrinterLibrary from './../../../src/index'
-import { useTicketDistributionPlan } from "@/src/hooks/domain/ticket-distribution-plan/use-ticket-distribution-plan";
-import { RouteProp } from "@react-navigation/native";
-import { TicketDistributionPlanDetailRes, TicketDistributionPlanUpdateReq, TicketDistributionPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-distribution-plan/types";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import CmProcess from "@/src/components/system/system-approval-list/cm-process";
-import { CmDocument } from "@/src/components/system/document/document";
-import { CmActivity } from "@/src/components/system/activity/activity";
-import { Footer } from "@expo/html-elements";
-import SystemApprovalListPopup from "@/src/components/system/system-approval-list/popup-approval-list";
+import * as SunmiPrinterLibrary from './../../../src/index';
 
 const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketDistributionPlanScreen> }) => {
     const { useTicketDistributionPlanByIdQuery, useTicketDistributionPlanUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketDistributionPlan();
@@ -248,12 +233,11 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.information'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack>
