@@ -19,40 +19,24 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     CloseIcon,
-    useToast,
-    Toast,
-    ToastTitle,
-    Modal,
-    ModalHeader,
-    ModalCloseButton,
-    ModalFooter,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetDragIndicator
+    useToast
 } from "../../components/ui";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 
-import { RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
+import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
+import { PrinterIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
 import Refresh from "../../components/ui/error/error";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 
-import * as SunmiPrinterLibrary from '../../index'
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
-import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
-import { TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
 import { HStack } from '@/src/components/ui/hstack';
 import { Footer } from "@expo/html-elements";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
@@ -60,14 +44,9 @@ import { useTicketNotEligiblePrizeOrder } from "../../hooks/domain/tickets-not-e
 import { TicketsNotEligiblePrizeOrderUpdateStatusReq } from "../../hooks/domain/tickets-not-eligible-prize-order/type";
 import moment from "moment";
 import { isNullOrWhiteSpace, toDotNumberUnit } from "../../common/util/util";
-interface TableChildrendData {
-    prizeStructureDetailId: string | null;
-    prizePrice: number;
-    quantity: number | null;
-}
 
 const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const [tabIndex, setTabIndex] = useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
 
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -98,9 +77,9 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
     // const { mutateAsync } = useUpdateTicketTransferExpertiseMutation();
     // const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
     const toast = useToast()
-    const [refreshing, setRefreshing] = React.useState(false);
-    const [isDelete, setIsDelete] = React.useState(false);
-    const [isRecall, setIsRecall] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
+    const [isDelete, setIsDelete] = useState(false);
+    const [isRecall, setIsRecall] = useState(false);
 
     // useEffect(() => {
     //     console.log(res);
@@ -181,7 +160,7 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.TicketTransferExpertiseOrderCreateScreen, { action: Actions.Edit, id: id });
     };
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);

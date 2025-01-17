@@ -11,7 +11,11 @@ import {
     Text,
     VStack,
 } from "../../components/ui";
-import { BarChart, BarChartIcon, BookCheckIcon, ClipboardCheck, LucideIcon, ReceiptPoundSterlingIcon, SquareArrowDownLeft, } from "lucide-react-native";
+<<<<<<< Updated upstream
+import { BarChartIcon, BookCheckIcon, ClipboardCheck, LucideIcon, SquareArrowDownLeft, } from "lucide-react-native";
+=======
+import { BarChart, BarChartIcon, BookCheckIcon, ClipboardCheck, LucideIcon, PieChartIcon, ReceiptPoundSterlingIcon, SquareArrowDownLeft, } from "lucide-react-native";
+>>>>>>> Stashed changes
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
@@ -50,7 +54,7 @@ const AgencyScreen = () => {
         },
 
         {
-            icon: BookCheckIcon,
+            icon: PieChartIcon,
             label: "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết",
             path: Paths.TicketNonConsumedResultByTicketPeriodReportScreen
         },
@@ -116,7 +120,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                             <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
                                 <Icon
                                     as={e.icon}
-                                    size="xl"
+                                    size="2xl"
                                     className="text-typography-400 items-center text-primary"
                                 />
                             </Box>

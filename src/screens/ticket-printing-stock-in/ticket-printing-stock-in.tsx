@@ -1,7 +1,6 @@
 import {
     HStack,
     Text,
-    Heading,
     VStack,
     ScrollView,
     Input,
@@ -9,9 +8,6 @@ import {
     InputIcon,
     InputSlot,
     Box,
-    AddIcon,
-    Fab,
-    FabIcon,
     RefreshControl,
     Icon,
     Actionsheet,
@@ -32,19 +28,15 @@ import CmInput from "@/src/components/ui/cm-input/cm-input";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { Paths } from "@/src/navigation/paths";
-import { Actions, RootStackParamList } from "@/src/navigation/types";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { RootStackParamList } from "@/src/navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 import { debounce } from "lodash";
 import { FilterIcon, QrCodeIcon } from "lucide-react-native";
-import moment from "moment";
 import React from "react";
 import { t } from "i18next";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
 import { ActivityIndicator, Pressable } from "react-native";
-import { z } from "zod";
 import { getDefaultDates } from "@/src/common/time/time";
 import { useTicketPrintingStockIn } from "@/src/hooks/domain/ticket-printing-stock-in/use-ticket-printing-stock-in";
 import { TicketStockInParams } from "@/src/hooks/domain/ticket-printing-stock-in/types";

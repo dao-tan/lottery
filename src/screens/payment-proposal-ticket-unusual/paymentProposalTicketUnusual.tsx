@@ -1,17 +1,12 @@
 import {
     HStack,
     Text,
-    Heading,
     VStack,
     ScrollView,
     Input,
     InputField,
-    InputIcon,
     InputSlot,
     Box,
-    AddIcon,
-    Fab,
-    FabIcon,
     RefreshControl,
     Icon,
     Actionsheet,
@@ -34,20 +29,16 @@ import {
     FilterIcon,
     QrCodeIcon,
 } from "lucide-react-native";
-import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types";
 import { debounce } from 'lodash';
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";

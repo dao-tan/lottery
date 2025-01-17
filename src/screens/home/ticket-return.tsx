@@ -16,11 +16,13 @@ import {
     ImportIcon,
     FileText,
     LucideIcon,
-    TicketIcon,
     TicketPercentIcon,
     TerminalIcon,
     ClipboardTypeIcon,
     BookDownIcon,
+    BarChart2,
+    BarChart2Icon,
+    AreaChartIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -61,7 +63,7 @@ const TicketReturnScreen = () => {
             path: Paths.TicketReturnCounting2stOrderScreen
         },
         {
-            icon: FileText,
+            icon: AreaChartIcon,
             label: t('lottery.ticketReturnCountingOrderReport'),
             path: Paths.TicketReturnCounting2ndOrderReportScreen
         },
@@ -72,7 +74,7 @@ const TicketReturnScreen = () => {
         //     path: Paths.ReturnTicketCountingScreenAccounting
         // },
         {
-            icon: TicketPercentIcon,
+            icon: BarChart2Icon,
             label: t('lottery.traditionalTicketNonConsumedResultReport'),
             path: Paths.TicketNonConsumedResultReport
         },
@@ -147,7 +149,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                             <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
                                 <Icon
                                     as={e.icon}
-                                    size="xl"
+                                    size="2xl"
                                     className="text-typography-400 items-center text-primary"
                                 />
                             </Box>

@@ -715,7 +715,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                                     <FormControlLabelText>{t('lottery.phoneNumber')}</FormControlLabelText>
                                                 </FormControlLabel>
                                                 <Input variant="outline" size="md" >
-                                                    <InputField className='text-black text-xl'
+                                                    <InputField keyboardType="numeric" className='text-black text-xl'
                                                         defaultValue={ticketRewardedOrderReq.customerPhoneNumber ?? ''}
                                                         onChangeText={(value) => {
                                                             ticketRewardedOrderReq.customerPhoneNumber = value;

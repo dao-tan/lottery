@@ -61,7 +61,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     maxLength
 }) => {
     const { t } = useTranslation();
-    const itemsPerPage = 15; // Số item mỗi trang
+    const itemsPerPage = 12; // Số item mỗi trang
     const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
     // Phân trang option

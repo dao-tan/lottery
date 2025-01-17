@@ -1,12 +1,10 @@
 import {
     HStack,
     Text,
-    Heading,
     VStack,
     ScrollView,
     Input,
     InputField,
-    InputIcon,
     InputSlot,
     Box,
     AddIcon,
@@ -34,14 +32,12 @@ import {
     FilterIcon,
     QrCodeIcon,
 } from "lucide-react-native";
-import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
@@ -185,7 +181,7 @@ const TicketRewardOrderScreen = () => {
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {item.businessAgencyMemberName ?? item.customerName}
+                                                {item.businessAgencyName ?? item.customerName}
                                             </Text>
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box

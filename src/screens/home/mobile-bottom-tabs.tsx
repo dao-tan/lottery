@@ -2,14 +2,10 @@ import { HStack, Text } from "../../components/ui";
 import { Pressable } from "../../components/ui/pressable";
 import { VStack } from "../../components/ui/vstack";
 import { Icon } from "../../components/ui/icon";
-import { useContext } from "react";
-import { ThemeContext } from "../../../app/_layout";
+import { useState } from "react";
 import React from "react";
 
 const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
-  const [modalVisible, setModalVisible] = React.useState(false);
-  const [actionsheetVisible, setActionsheetVisible] = React.useState(false);
-
   return (
     <>
       <HStack className="w-full justify-evenly">

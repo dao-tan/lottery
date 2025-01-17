@@ -1,22 +1,22 @@
-﻿import React, {Fragment, useEffect, useState} from 'react';
-import {Box, Divider, HStack, RefreshControl, ScrollView, Text, View, VStack} from "@common-ui";
+﻿import React, { useEffect, useState } from 'react';
+import { Box, Divider, HStack, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {ActivityIndicator} from "react-native";
+import { t } from "i18next";
+import { ActivityIndicator } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import {formatCurrency} from "@/src/common/util/currency-format";
+import { formatCurrency } from "@/src/common/util/currency-format";
 import {
     useTicketReturnCounting2stOrder
 } from "@/src/hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
-import {getDefaultDates} from "@/src/common/time/time";
+import { getDefaultDates } from "@/src/common/time/time";
 import moment from "moment";
-import {NonConsumedResultReportRes} from "@/src/hooks/domain/ticket-return-counting-2st-order/types";
-import {useAgency} from "@/src/hooks/domain/agency/use-agency";
+import { NonConsumedResultReportRes } from "@/src/hooks/domain/ticket-return-counting-2st-order/types";
+import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import {useNavigation} from "expo-router";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {RootStackParamList} from "@/src/navigation/types";
+import { useNavigation } from "expo-router";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "@/src/navigation/types";
 
 const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -24,7 +24,7 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
     // @ ------------------ States ------------------ @ //
 
     const [refreshing, setRefreshing] = React.useState(false);
-    const [params, setParams] = useState<{startDate?: string, endDate?: string}>({startDate: startOfMonth, endDate: endOfMonth});
+    const [params, setParams] = useState<{ startDate?: string, endDate?: string }>({ startDate: startOfMonth, endDate: endOfMonth });
     const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
 
     // @ ------------------ States ------------------ @ //
@@ -32,7 +32,7 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
 
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetNonConsumedResultByTicketPeriodReport } = useTicketReturnCounting2stOrder()
-    const { data: res, error, isLoading, isError, refetch } = useGetNonConsumedResultByTicketPeriodReport({...params});
+    const { data: res, error, isLoading, isError, refetch } = useGetNonConsumedResultByTicketPeriodReport({ ...params });
     const { useGetCurrentUserAgencyQuery } = useAgency();
     const { data: currentAgency, isError: isCurrentAgencyError, error: userAgencyError } = useGetCurrentUserAgencyQuery()
 
@@ -100,9 +100,9 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
-                    space="xl">
+                space="xl">
                 <Box className="md:hidden">
-                    <MobileHeader title={t('lottery.agencyTraditionalTicketNonConsumedResultReport')}/>
+                    <MobileHeader title={t('lottery.agencyTraditionalTicketNonConsumedResultReport')} />
                 </Box>
 
                 <HStack space="md" className="items-center w-full px-4">
@@ -150,20 +150,20 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
                                             numberOfLines={2} // Limit to 2 lines
                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                         >
-                                            {t('lottery.ticketPeriod')}: { item.ticketPeriodId }
+                                            {t('lottery.ticketPeriod')}: {item.ticketPeriodId}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
 
                                         <Text
                                             className="text-typography-900 text-base font-medium"
                                             numberOfLines={2} // Limit to 2 lines
                                             ellipsizeMode="tail" // Add "..." at the end if truncated
                                         >
-                                            {t('lottery.rewardDate')}: { item.rewardDate ? moment(item.rewardDate).format('DD/MM/yyyy') : '_' }
+                                            {t('lottery.rewardDate')}: {item.rewardDate ? moment(item.rewardDate).format('DD/MM/yyyy') : '_'}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
 
                                         <Text
                                             className="text-typography-900 text-base font-medium"
@@ -173,7 +173,7 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
                                             {t('lottery.ticketReturnOrderQuantity')}: {item.ticketReturnQuantity ? formatCurrency(item.ticketReturnQuantity) : '_'}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
 
                                         <Text
                                             className="text-typography-900 font-medium text-lg"
@@ -191,7 +191,7 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
                                             {t('lottery.realCheck')}: {item.countedQuantity ? formatCurrency(item.countedQuantity) : '_'}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
 
                                         <Text
                                             className="text-typography-900 text-base font-medium"
@@ -221,7 +221,7 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
                                 );
                             })}
 
-                            { res && res.length ? (
+                            {res && res.length ? (
                                 <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                     <Text className="text-slate-800 font-semibold text-lg"
                                     >
@@ -242,7 +242,7 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
-                                        {t('lottery.realCheck')}: {totalCountedQuantity(res) ? formatCurrency(totalCountedQuantity(res))  : '_'}
+                                        {t('lottery.realCheck')}: {totalCountedQuantity(res) ? formatCurrency(totalCountedQuantity(res)) : '_'}
                                     </Text>
 
                                     <Text
@@ -250,7 +250,7 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
-                                        {t('com.redundant')}: {totalSurplusQuantity(res) ? formatCurrency(totalSurplusQuantity(res))  : '_'}
+                                        {t('com.redundant')}: {totalSurplusQuantity(res) ? formatCurrency(totalSurplusQuantity(res)) : '_'}
                                     </Text>
                                     <Text
                                         className="text-typography-900 text-base font-medium"

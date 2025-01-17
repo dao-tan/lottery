@@ -2,29 +2,19 @@
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { Paths } from "@/src/navigation/paths";
-import { undefined, z } from "zod";
+import { z } from "zod";
 import { t } from "i18next";
 import { useUser } from "@/src/hooks";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import {
-    TicketReturnCounting1stOrderCreateReq,
-    TicketReturnCounting1stOrderUpdateReq
-} from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
-import {
     Box,
     Button,
     ButtonText, Divider,
-    FormControl,
-    FormControlLabel,
-    FormControlLabelText,
     HStack, Icon,
-    Input,
-    InputField, Pressable,
+    Pressable,
     ScrollView,
     Text,
-    Textarea,
-    TextareaInput,
     View,
     VStack
 } from "@common-ui";
@@ -33,15 +23,13 @@ import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
-import { usePrizeStructure } from "@/src/hooks/domain/prize-structure/use-prize-structure";
 import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
 import moment from "moment";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
-import { CirclePlus, PrinterIcon } from "lucide-react-native";
+import { CirclePlus } from "lucide-react-native";
 
 const CreateTicketReturnCounting2StOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnCounting2stOrderScreen> }) => {
 

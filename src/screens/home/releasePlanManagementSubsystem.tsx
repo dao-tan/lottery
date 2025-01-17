@@ -16,8 +16,6 @@ import {
     FileDownIcon,
     LucideIcon,
     PrinterIcon,
-    TicketIcon,
-    TicketPercentIcon,
     TruckIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
@@ -124,7 +122,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                             <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
                                 <Icon
                                     as={e.icon}
-                                    size="xl"
+                                    size="2xl"
                                     className="text-typography-400 items-center text-primary"
                                 />
                             </Box>

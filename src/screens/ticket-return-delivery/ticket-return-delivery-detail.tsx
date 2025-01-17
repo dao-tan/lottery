@@ -19,28 +19,17 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     CloseIcon,
-    useToast,
-    Toast,
-    ToastTitle,
-    Modal,
-    ModalHeader,
-    ModalCloseButton,
-    ModalFooter,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetDragIndicator
+    useToast
 } from "../../components/ui";
 
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
+import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
+import { RootStackParamList } from "../../navigation/types";
+import { PrinterIcon, SendIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
 import Refresh from "../../components/ui/error/error";
@@ -48,17 +37,14 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
 
-import * as SunmiPrinterLibrary from '../../index'
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 // import { useTicketReturnDelivery } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 // import { TicketReturnDeliveryDetailRes, TicketReturnDeliveryRes, TicketReturnDeliveryUpdateReq, TicketReturnDeliveryUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
 import { HStack } from '@/src/components/ui/hstack';
 import { Footer } from "@expo/html-elements";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { useReturnTicketTransferOrder } from "@/src/hooks/domain/return-ticket-transfer-order/use-return-ticket-transfer-order";
-import { ReturnTicketTransferStorageOrderDetailRes, ReturnTicketTransferStorageOrderItemDetailIRes } from "@/src/hooks/domain/return-ticket-transfer-order/type";
+import { ReturnTicketTransferStorageOrderItemDetailIRes } from "@/src/hooks/domain/return-ticket-transfer-order/type";
 import { flattenDeep, uniq } from "lodash";
-import { addLeadingZerosToFitPeriod } from '../../common/read-vietnamese-number/reader';
 import moment from "moment";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;

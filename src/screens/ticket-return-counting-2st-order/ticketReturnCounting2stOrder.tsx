@@ -6,15 +6,12 @@
     ActionsheetDragIndicatorWrapper,
     ActionsheetItem,
     ActionsheetItemText,
-    AddIcon,
     Box,
     Button,
     ButtonText,
     ChevronLeftIcon,
     ChevronRightIcon,
     Divider,
-    Fab,
-    FabIcon,
     HStack,
     Icon,
     Input,
@@ -27,14 +24,13 @@
     View,
     VStack
 } from '@common-ui';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { getDefaultDates } from "@/src/common/time/time";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "@/src/navigation/types";
-import { z } from "zod";
 import MobileHeader from "@/src/components/ui/header/header";
-import { t, use } from "i18next";
+import { t } from "i18next";
 import { ActivityIndicator, Pressable } from "react-native";
 import { FilterIcon, QrCodeIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
@@ -44,8 +40,6 @@ import {
 } from "@/src/hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
 import moment from "moment";
 import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { Paths } from '@/src/navigation/paths';
 import { debounce } from 'lodash';
 

@@ -21,9 +21,12 @@ import {
     VStack,
 } from "../../components/ui";
 import {
+    BarChart2Icon,
+    BarChartBigIcon,
     BookCheckIcon,
     BookOpenIcon,
     BookTextIcon,
+    ClipboardPenIcon,
     CreditCardIcon,
     LayoutDashboardIcon,
     LucideIcon,
@@ -90,7 +93,7 @@ const RewardScreen = () => {
             path: Paths.TicketTransferExpertiseOrderScreen
         },
         {
-            icon: MonitorCheckIcon,
+            icon: ClipboardPenIcon,
             label: t('lottery.ticketsNotEligiblePrizeOrder'),
             path: Paths.TicketsNotEligiblePrizeOrderScreen
         },
@@ -101,13 +104,13 @@ const RewardScreen = () => {
 
     const options4 = [
         {
-            icon: BookOpenIcon,
+            icon: BarChart2Icon,
             label: "Báo cáo so cùi\n theo kỳ mở thưởng",
             path: Paths.TicketStubCompareReportScreen
         },
 
         {
-            icon: BookOpenIcon,
+            icon: BarChartBigIcon,
             label: "Báo cáo so cùi\n theo nhân viên",
             path: Paths.TicketStubCompareReportCreatedByUserScreen
         },
@@ -245,7 +248,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                             <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
                                 <Icon
                                     as={e.icon}
-                                    size="xl"
+                                    size="2xl"
                                     className="text-typography-400 items-center text-primary"
                                 />
                             </Box>

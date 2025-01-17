@@ -1,45 +1,18 @@
 ﻿import {
     HStack,
     Text,
-    Heading,
     VStack,
     ScrollView,
-    Input,
-    InputField,
-    InputIcon,
-    InputSlot,
     Box,
-    AddIcon,
-    Fab,
-    FabIcon,
     RefreshControl,
-    Icon,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ChevronLeftIcon,
-    Divider,
     View,
-    Button,
-    ButtonText,
-    ActionsheetItem,
-    ActionsheetItemText,
-    ChevronRightIcon,
-    Center,
 } from '@common-ui';
-import React, { useCallback, useEffect, useState } from 'react';
-import {
-    useTicketReturnCountingScreen
-} from "@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen";
+import React, { useCallback, useState } from 'react';
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, Pressable } from "react-native";
-import { FilterIcon, QrCodeIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import moment from "moment";
 import { toDotNumberUnit } from "@/src/common/util/util";
 import { debounce } from 'lodash';
 import CmScannerQrCode from '../../components/system/scanner/scaner';
