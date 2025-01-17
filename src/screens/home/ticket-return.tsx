@@ -14,15 +14,12 @@ import {
 import {
     ClipboardCheck,
     ImportIcon,
-    KanbanIcon,
     FileText,
     LucideIcon,
-    PlaneTakeoffIcon,
-    TagIcon,
     TicketIcon,
     TicketPercentIcon,
     TerminalIcon,
-    ClipboardIcon,
+    ClipboardTypeIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -68,18 +65,18 @@ const TicketReturnScreen = () => {
             path: Paths.TicketReturnCounting2ndOrderReportScreen
         },
 
-        {
-            icon: TicketIcon,
-            label: t('lottery.returnTicketCountingScreenAccounting'),
-            path: Paths.ReturnTicketCountingScreenAccounting
-        },
+        // {
+        //     icon: TicketIcon,
+        //     label: t('lottery.returnTicketCountingScreenAccounting'),
+        //     path: Paths.ReturnTicketCountingScreenAccounting
+        // },
         {
             icon: TicketPercentIcon,
             label: t('lottery.traditionalTicketNonConsumedResultReport'),
             path: Paths.TicketNonConsumedResultReport
         },
         {
-            icon: ClipboardIcon,
+            icon: ClipboardTypeIcon,
             label: t('lottery.returnTicketCountingResult'),
             path: Paths.ReturnCountingTicketResultScreen
         },

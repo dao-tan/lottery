@@ -1,16 +1,9 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -18,37 +11,44 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
+    Divider,
+    Heading,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    TrashIcon,
     useToast,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetDragIndicator
+    View,
+    VStack
 } from "../../components/ui";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
+import React, { useEffect, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
-import { RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Edit, SendIcon } from "lucide-react-native";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
 
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { HStack } from '@/src/components/ui/hstack';
 import { TicketTransferStorageOrderDetailRes, TicketTransferStorageOrderReq, TicketTransferStorageOrderUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
 import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
-import { HStack } from '@/src/components/ui/hstack';
 import { Footer } from "@expo/html-elements";
 import moment from "moment";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
@@ -225,7 +225,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[
                         t('lottery.detail'),
                         t('lottery.handoverInformation'),
@@ -235,13 +235,8 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                     selectedIndex={tabIndex}
                     // tintColor="#0093D8" // Màu tab được chọn
                     // backgroundColor="#F3F4F6" // Màu nền cho toàn bộ
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex);
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (

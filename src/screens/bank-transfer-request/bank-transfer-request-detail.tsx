@@ -1,17 +1,4 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    HStack,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -19,35 +6,48 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
-    useToast,
+    Divider,
+    Heading,
+    HStack,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
     Toast,
-    ToastTitle
+    ToastTitle,
+    TrashIcon,
+    useToast,
+    View,
+    VStack
 } from "../../components/ui";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, RefreshControl } from "react-native";
 import { t } from "i18next";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
-import { RouteProp, useFocusEffect, useNavigation } from "@react-navigation/native";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
 
-import * as SunmiPrinterLibrary from '../../index'
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
-import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
-import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import moment from "moment";
+import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request-oder/use-bank-transfer-request-oder";
+import { PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
+import * as SunmiPrinterLibrary from '../../index';
 
 const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -255,15 +255,11 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }} style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="flex-1">

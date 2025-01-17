@@ -1,22 +1,14 @@
+import { t } from "i18next";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    HStack,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    Image,
-    ArrowRightIcon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
-    useToast,
-    Toast,
-    ToastTitle,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetItem,
+    ActionsheetItemText,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -24,38 +16,44 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetItem,
-    ActionsheetItemText
+    Divider,
+    Heading,
+    HStack,
+    Icon,
+    Image,
+    Pressable,
+    ScrollView,
+    Text,
+    Toast,
+    ToastTitle,
+    TrashIcon,
+    useToast,
+    View,
+    VStack
 } from "../../components/ui";
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
-import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { TicketPrintingPlanUpdateReq, TicketPrintingPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-printing-plan/types";
+import { useTicketPrintingPlan } from "@/src/hooks/domain/ticket-printing-plan/useTicketPrintingPlan";
+import { API_URL } from "@/src/services/instance";
+import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Edit, SendIcon } from "lucide-react-native";
+import moment from "moment";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
-import { sampleImageBase64 } from "../../common/util/util";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import { useTicketPrintingPlan } from "@/src/hooks/domain/ticket-printing-plan/useTicketPrintingPlan";
-import { TicketPrintingPlanUpdateReq, TicketPrintingPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-printing-plan/types";
-import * as SunmiPrinterLibrary from './../../../src/index'
-import { Footer } from "@expo/html-elements";
-import moment from "moment";
-import { API_URL } from "@/src/services/instance";
+import * as SunmiPrinterLibrary from './../../../src/index';
 
 const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingPlanScreen> }) => {
     const { useTicketPrintingPlanByIdQuery, useTicketPrintingPlanUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketPrintingPlan();
@@ -272,15 +270,11 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.rewardDateShort'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }} style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack>

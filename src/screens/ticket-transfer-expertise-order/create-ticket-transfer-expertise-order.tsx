@@ -1,62 +1,56 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    Button,
-    ButtonText,
-    Textarea,
-    TextareaInput,
-    Pressable,
-    View,
-    Heading,
-    HStack,
-    Divider,
     Actionsheet,
     ActionsheetBackdrop,
     ActionsheetContent,
-    ActionsheetDragIndicatorWrapper,
     ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    Box,
+    Button,
+    ButtonText,
+    Divider,
+    Heading,
+    HStack,
+    Pressable,
+    ScrollView,
+    Text,
+    Textarea,
+    TextareaInput,
     Toast,
     ToastTitle,
     useToast,
+    View,
+    VStack,
 } from "../../components/ui";
 
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
-import React from "react";
-import { ActivityIndicator, Keyboard } from "react-native";
 import { t } from "i18next";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { ActivityIndicator, Keyboard } from "react-native";
+import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import CalendarPicker from "../../components/system/calendar/calendar";
-import { useAgency } from "../../hooks/domain/agency/use-agency";
-import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Paths } from "../../navigation/paths";
-import { AgencyMemberRes } from "../../hooks/domain/agency/types";
-import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { CmSelectType } from "../../hooks/domain/common-code/types";
-import CurrencyInput from "../../components/system/curency-input/curency-input";
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
-import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { useUser } from "@/src/hooks";
 import { TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderDetailCreateReq, TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderDetailUpdateReq, TicketTransferExpertiseOrderUpdateReq } from "@/src/hooks/domain/ticket-transfer-expertise-order/type";
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
-import moment from 'moment'
 import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
-import { useUser } from "@/src/hooks";
-import Refresh from '../../components/ui/error/error';
-import { TicketRewardedWorkOrderDetailTicketRes } from '../../hooks/domain/ticket-transfer-expertise-order/type';
-import { cloneDeep } from "lodash";
-import { RefreshControl } from "react-native-gesture-handler";
 import { Footer } from "@expo/html-elements";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { cloneDeep } from "lodash";
+import moment from 'moment';
+import { RefreshControl } from "react-native-gesture-handler";
+import CalendarPicker from "../../components/system/calendar/calendar";
+import CmFormInput from "../../components/ui/cm-input/cm-form-input";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import { AgencyMemberRes } from "../../hooks/domain/agency/types";
+import { useAgency } from "../../hooks/domain/agency/use-agency";
+import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
@@ -401,16 +395,13 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.ticketTransferExpertiseOrder')} />
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.general'), t('lottery.handoverInformation')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex
+                    }
+
                 />
                 {tabIndex == 0 && (
                     <View className="h-full w-full bg-background-0">
@@ -809,4 +800,6 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         </View>
     );
 };
+
 export { TicketTransferExpertiseOrderCreateScreen };
+

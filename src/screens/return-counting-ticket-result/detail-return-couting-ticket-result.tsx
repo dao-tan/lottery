@@ -3,6 +3,7 @@ import { toDotNumberUnit } from "@/src/common/util/util";
 import { CmActivity } from "@/src/components/system/activity/activity";
 import { CmDocument } from "@/src/components/system/document/document";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { useUser } from "@/src/hooks";
@@ -28,8 +29,6 @@ import {
     Box,
     Button,
     ButtonText,
-    Center,
-    CheckIcon,
     CloseIcon,
     Divider,
     Heading,
@@ -45,11 +44,10 @@ import {
     View,
     VStack
 } from "@common-ui";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import { BadgeCheck, BadgeCheckIcon, CheckCircle2 } from "lucide-react-native";
+import { BadgeCheckIcon } from "lucide-react-native";
 import moment from "moment";
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, RefreshControl } from "react-native";
@@ -230,13 +228,11 @@ const DetailReturnCountingTicketResult = ({ route }: {
                     />
 
                 </Box>
-                <SegmentedControl
-                    className='w-full'
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('com.result'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="w-full h-full flex-1">
@@ -515,29 +511,31 @@ const DetailReturnCountingTicketResult = ({ route }: {
                         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                             <Refresh onPress={refetch} /> : (
                                 res?.returnTicketCountingResultId ?
-                                    <VStack>
+                                    <VStack className="flex-1">
                                         <Text className="text-slate-800  px-2 font-semibold text-lg">
                                             {t('lottery.total')}: {toDotNumberUnit(getTotal())}
                                         </Text>
-                                        {res.returnTicketCountingResultDetails?.map((r, index) => (
+                                        <ScrollView>
                                             <VStack
-                                                key={index}
-                                                className="border border-border-300 rounded-md p-3 justify-between m-3"
-                                                space="sm">
-                                                <VStack className="justify-between flex-wrap flex">
-                                                    <Text className="text-slate-800 "
-                                                    >{t('lottery.countingUser')}: {r.countedByName}</Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.actualCountedAmount')}: {toDotNumberUnit(r.quantity)}
-                                                    </Text>
-                                                    <Text className="text-slate-800 "
-                                                    >
-                                                        {t('lottery.note')}: {r.remark}
-                                                    </Text>
-                                                </VStack>
+
+                                            >
+                                                {res.returnTicketCountingResultDetails?.map((r, index) => (
+
+                                                    <VStack className="border border-border-300 rounded-md p-3 justify-between mx-3 my-2 ">
+                                                        <Text className="text-slate-800 "
+                                                        >{t('lottery.countingUser')}: {r.countedByName}</Text>
+                                                        <Text className="text-slate-800 "
+                                                        >
+                                                            {t('lottery.actualCountedAmount')}: {toDotNumberUnit(r.quantity)}
+                                                        </Text>
+                                                        <Text className="text-slate-800 "
+                                                        >
+                                                            {t('lottery.note')}: {r.remark}
+                                                        </Text>
+                                                    </VStack>
+                                                ))}
                                             </VStack>
-                                        ))}
+                                        </ScrollView>
                                     </VStack>
                                     : null
                             )

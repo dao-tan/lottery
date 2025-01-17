@@ -1,29 +1,25 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
     Box,
-    HStack,
-    View,
     Divider,
-    Heading,
+    HStack,
     Icon,
-    ArrowRightIcon,
     Pressable,
-    Button,
-    ButtonText,
+    ScrollView,
+    Text,
+    Toast,
+    ToastTitle,
     TrashIcon,
     useToast,
-    Toast,
-    ToastTitle
+    View,
+    VStack
 } from "../../components/ui";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
-import { t } from "i18next";
-import MobileHeader from "../../components/ui/header/header";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { RouteProp, useNavigation } from "@react-navigation/native";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
+import { t } from "i18next";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
+import MobileHeader from "../../components/ui/header/header";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon } from "lucide-react-native";
@@ -257,16 +253,11 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (

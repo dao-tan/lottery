@@ -1,37 +1,42 @@
-﻿import React, {Fragment, useEffect, useState} from 'react';
-import {Box, Divider, HStack, RefreshControl, ScrollView, Text, View, VStack} from "@common-ui";
+﻿import React, { Fragment, useEffect, useState } from 'react';
+import { Box, Divider, HStack, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {ActivityIndicator} from "react-native";
+import { t } from "i18next";
+import { ActivityIndicator } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import {useAgency} from "@/src/hooks/domain/agency/use-agency";
-import {usePrizeStructure} from "@/src/hooks/domain/prize-structure/use-prize-structure";
-import {PrizeStructureDetailRes} from "@/src/hooks/domain/prize-structure/types";
-import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import {formatCurrency} from "@/src/common/util/currency-format";
+import { useAgency } from "@/src/hooks/domain/agency/use-agency";
+import { usePrizeStructure } from "@/src/hooks/domain/prize-structure/use-prize-structure";
+import { PrizeStructureDetailRes } from "@/src/hooks/domain/prize-structure/types";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { formatCurrency } from "@/src/common/util/currency-format";
 import {
     useTicketReturnCountingScreen
 } from "@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen";
-import {isNullOrWhiteSpace} from "@/src/common/util/util";
-import {TicketReturnCountingByAgencyReportRes} from "@/src/hooks/domain/return-ticket-counting-screen/types";
+import { isNullOrWhiteSpace } from "@/src/common/util/util";
+import { TicketReturnCountingByAgencyReportRes } from "@/src/hooks/domain/return-ticket-counting-screen/types";
+import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from 'expo-router';
+import { RootStackParamList } from '../../navigation/types';
 
 const TicketReturnCountingCurrentAgencyReportScreen = () => {
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+
     // @ ------------------ States ------------------ @ //
 
     const [refreshing, setRefreshing] = React.useState(false);
     const [prizeStructureDetail, setPrizeStructureDetail] = useState<PrizeStructureDetailRes[]>([]);
-    const [params, setParams] = useState<{ticketPeriodId: string, agencyId: string}>({ticketPeriodId: null, agencyId: null});
+    const [params, setParams] = useState<{ ticketPeriodId: string, agencyId: string }>({ ticketPeriodId: null, agencyId: null });
     // @ ------------------ States ------------------ @ //
 
 
     // @ ------------------ Queries & Mutations ------------------ @ //
-    const {useGetCurrentUserAgencyQuery} = useAgency();
-    const { data: currentAgency, error: currentAgencyErr, isError: isCurrentAgencyError } = useGetCurrentUserAgencyQuery()
+    const { useGetCurrentUserAgencyQuery } = useAgency();
+    const { data: currentAgency, error: currentAgencyErr, isError: isCurrentAgencyError, error: userAgencyError } = useGetCurrentUserAgencyQuery()
     const { useGetByCurrentAgencyReport } = useTicketReturnCountingScreen()
-    const { data: res, error, isLoading, isError, refetch } = useGetByCurrentAgencyReport({ticketPeriodId: params.ticketPeriodId, agencyId: params.agencyId});
-    const { useGetAllPrizeStructureQuery } = usePrizeStructure()
-    const {data:  prizeStructure, isLoading: isPrizeStructureLoading } = useGetAllPrizeStructureQuery(null, true, 'PRIZE_STRUCTURE_STATUS_APPROVED')
+    const { data: res, error, isLoading, isError, refetch } = useGetByCurrentAgencyReport({ ticketPeriodId: params.ticketPeriodId, agencyId: params.agencyId });
+    const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
 
 
 
@@ -52,8 +57,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
 
 
     useEffect(() => {
-        if (currentAgency && !isNullOrWhiteSpace(currentAgency.businessAgencyId))
-        {
+        if (currentAgency && !isNullOrWhiteSpace(currentAgency.businessAgencyId)) {
             setParams(prev => ({
                 ...prev,
                 agencyId: currentAgency.businessAgencyId
@@ -93,12 +97,18 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
 
 
     // @ ------------------ Rendering ------------------ @ //
+    useEffect(() => {
+        if (isCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
+            setIsDialogOpenUserNotExistAgency(true);
+        }
+    }, [isCurrentAgencyError]);
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
-                    space="xl">
+                space="xl">
                 <Box className="md:hidden">
-                    <MobileHeader title={t('lottery.ticketReturnCountingCurrentAgencyReport')}/>
+                    <MobileHeader title={t('lottery.ticketReturnCountingCurrentAgencyReport')} />
                 </Box>
 
                 <HStack space="md" className="items-center w-full px-4">
@@ -118,7 +128,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
                         }}
                     />
                 </HStack>
-                {isPrizeStructureLoading || isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isCurrentAgencyError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
@@ -140,7 +150,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
                                             {t('lottery.returnTicketZone')}: {item.zoneName}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
 
                                         <Text
                                             className="text-typography-900 text-base font-medium"
@@ -150,7 +160,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
                                             {t('lottery.returnerName')}: {item.returnerName}
                                         </Text>
 
-                                        <Divider/>
+                                        <Divider />
 
                                         <Text
                                             className="text-typography-900 text-base font-medium text-lg"
@@ -189,7 +199,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
                                 );
                             })}
 
-                            { res && res.length ? (
+                            {res && res.length ? (
                                 <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                     <Text className="text-slate-800 font-semibold text-lg"
                                     >
@@ -210,7 +220,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
-                                        {t('com.redundant')}: {totalSurplusQuantity(res) ? formatCurrency(totalSurplusQuantity(res))  : '_'}
+                                        {t('com.redundant')}: {totalSurplusQuantity(res) ? formatCurrency(totalSurplusQuantity(res)) : '_'}
                                     </Text>
                                     <Text
                                         className="text-typography-900 text-base font-medium"
@@ -226,6 +236,14 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
                 )
                 }
             </VStack>
+            <CustomAlertDialog
+                isOpen={isDialogOpenUserNotExistAgency}
+                onClose={() => setIsDialogOpenUserNotExistAgency(false)}
+                title={t('lottery.userIsNotInTheAgent')}
+                description={t('lottery.uerCurrentlyLoggedInIsNotInTheAgent')}
+                cancelText={t('lottery.close')}
+                onCancel={() => { setIsDialogOpenUserNotExistAgency(false); navigation.goBack(); }}
+            />
         </View>
     );
 };

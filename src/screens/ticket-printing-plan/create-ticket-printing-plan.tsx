@@ -1,70 +1,67 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    Button,
-    ButtonText,
-    Textarea,
-    TextareaInput,
-    HStack,
-    Pressable,
-    View,
-    Image,
-    Divider,
     Actionsheet,
+    ActionsheetBackdrop,
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
-    useToast,
+    ArrowRightIcon,
+    Box,
+    Button,
+    ButtonText,
+    Checkbox,
+    CheckboxIcon,
+    CheckboxIndicator,
+    CheckIcon,
+    ChevronLeftIcon,
+    Divider,
+    Heading,
+    HStack,
+    Icon,
+    Image,
+    Pressable,
+    ScrollView,
+    Text,
+    Textarea,
+    TextareaInput,
     Toast,
     ToastTitle,
-    Heading,
-    ActionsheetBackdrop,
-    Icon,
-    ChevronLeftIcon,
-    Checkbox,
-    CheckboxIndicator,
-    CheckboxIcon,
-    CheckIcon,
     TrashIcon,
-    ArrowRightIcon,
+    useToast,
+    View,
+    VStack,
 } from "../../components/ui";
 
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
-import React from "react";
-import { ActivityIndicator, Keyboard } from "react-native";
 import { t } from "i18next";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { ActivityIndicator, Keyboard } from "react-native";
+import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
+import CalendarPicker from "@/src/components/system/calendar/calendar";
+import CmInput from "@/src/components/ui/cm-input/cm-input";
+import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { useSetOfPrintedNumber } from "@/src/hooks/domain/set-of-printed-number/use-set-of-printed-number";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { TicketPrintingPlanCreateReq, TicketPrintingPlanDetailRes, TicketPrintingPlanRes, TicketPrintingPlanUpdateReq } from "@/src/hooks/domain/ticket-printing-plan/types";
+import { useTicketPrintingPlan } from "@/src/hooks/domain/ticket-printing-plan/useTicketPrintingPlan";
+import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
+import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
+import { useVendor } from "@/src/hooks/domain/vendor/useVendor";
+import { API_URL } from "@/src/services/instance";
+import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Paths } from "../../navigation/paths";
-import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { RefreshControl } from "react-native-gesture-handler";
-import { Footer } from "@expo/html-elements";
-import moment from "moment";
-import { useVendor } from "@/src/hooks/domain/vendor/useVendor";
-import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
-import { useTicketPrintingPlan } from "@/src/hooks/domain/ticket-printing-plan/useTicketPrintingPlan";
-import { TicketPrintingPlanCreateReq, TicketPrintingPlanDetailRes, TicketPrintingPlanRes, TicketPrintingPlanUpdateReq } from "@/src/hooks/domain/ticket-printing-plan/types";
-import { cloneDeep } from "lodash";
-import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import CalendarPicker from "@/src/components/system/calendar/calendar";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import { TicketPeriodRes } from "@/src/hooks/domain/ticket-return-order-agency/types";
-import { useSetOfPrintedNumber } from "@/src/hooks/domain/set-of-printed-number/use-set-of-printed-number";
-import { API_URL } from "@/src/services/instance";
-import { CameraIcon, ImageIcon, PlusIcon } from "lucide-react-native";
-import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
-import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
-import CmInput from "@/src/components/ui/cm-input/cm-input";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import * as ImagePicker from 'expo-image-picker';
+import { cloneDeep } from "lodash";
+import { CameraIcon, ImageIcon, PlusIcon } from "lucide-react-native";
+import moment from "moment";
+import CmFormInput from "../../components/ui/cm-input/cm-form-input";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
 const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketPrintingPlanScreen> }) => {
     const action = route.params.action;
     const customerCreateSchema = z.object({
@@ -461,15 +458,11 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.addTicketPrintingPlan')} />
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.rewardDate')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }} style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">

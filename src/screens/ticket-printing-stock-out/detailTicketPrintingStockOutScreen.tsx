@@ -1,9 +1,19 @@
-﻿import React, { useState } from 'react';
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { RootStackParamList } from "@/src/navigation/types";
+﻿import { CmActivity } from "@/src/components/system/activity/activity";
+import { CmDocument } from "@/src/components/system/document/document";
+import CmProcess from "@/src/components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "@/src/components/system/system-approval-list/popup-approval-list";
+import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl';
+import Refresh from "@/src/components/ui/error/error";
+import MobileHeader from "@/src/components/ui/header/header";
+import { TicketPrintingPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-printing-plan/types";
+import {
+    TicketPrintingStockOutDetailRes,
+    TicketPrintingStockOutRes,
+    TicketPrintingStockOutUpdateReq
+} from "@/src/hooks/domain/ticket-printing-stock-out/types";
+import { useTicketPrintingStockOut } from "@/src/hooks/domain/ticket-printing-stock-out/useTicketPrintingStockOut";
 import { Paths } from "@/src/navigation/paths";
+import { RootStackParamList } from "@/src/navigation/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -33,26 +43,15 @@ import {
     View,
     VStack
 } from "@common-ui";
-import { TicketPrintingPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-printing-plan/types";
-import MobileHeader from "@/src/components/ui/header/header";
-import { t } from "i18next";
-import { SendIcon, TrashIcon } from "lucide-react-native";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import { ActivityIndicator, RefreshControl } from "react-native";
-import Refresh from "@/src/components/ui/error/error";
-import CmProcess from "@/src/components/system/system-approval-list/cm-process";
-import { CmDocument } from "@/src/components/system/document/document";
-import { CmActivity } from "@/src/components/system/activity/activity";
 import { Footer } from "@expo/html-elements";
-import SystemApprovalListPopup from "@/src/components/system/system-approval-list/popup-approval-list";
-import { useTicketPrintingStockOut } from "@/src/hooks/domain/ticket-printing-stock-out/useTicketPrintingStockOut";
-import {
-    TicketPrintingStockOutDetailRes,
-    TicketPrintingStockOutRes,
-    TicketPrintingStockOutUpdateReq
-} from "@/src/hooks/domain/ticket-printing-stock-out/types";
-import moment from "moment";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { t } from "i18next";
 import { uniq } from "lodash";
+import { SendIcon, TrashIcon } from "lucide-react-native";
+import moment from "moment";
+import React, { useState } from 'react';
+import { ActivityIndicator, RefreshControl } from "react-native";
 
 const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingStockOut> }) => {
     // @ ------------------ States ------------------ @ //
@@ -195,12 +194,11 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="w-full h-full flex-1">

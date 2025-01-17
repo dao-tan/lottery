@@ -1,58 +1,55 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    Button,
-    ButtonText,
-    Textarea,
-    TextareaInput,
-    HStack,
-    Pressable,
-    View,
-    Divider,
-    Icon,
     Actionsheet,
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
+    ArrowRightIcon,
+    Box,
+    Button,
+    ButtonText,
     Checkbox,
     CheckboxIcon,
     CheckboxIndicator,
     CheckboxLabel,
-    ArrowRightIcon,
-    TrashIcon,
-    ChevronLeftIcon,
     CheckIcon,
-    ChevronsRightIcon,
+    ChevronLeftIcon,
+    Divider,
+    HStack,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    Textarea,
+    TextareaInput,
+    TrashIcon,
+    View,
+    VStack
 } from "../../components/ui";
 
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
-import React from "react";
-import { ActivityIndicator, FlatList, Keyboard, RefreshControl, TextInput } from "react-native";
 import { t } from "i18next";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { ActivityIndicator, FlatList, Keyboard, RefreshControl } from "react-native";
+import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { useUser } from "../../hooks";
 import CalendarPicker from "../../components/system/calendar/calendar";
-import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Paths } from "../../navigation/paths";
-import { CircleMinus, CirclePlus } from "lucide-react-native";
+import CurrencyInput from "../../components/system/curency-input/curency-input";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import Refresh from "../../components/ui/error/error";
+import { useUser } from "../../hooks";
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { TicketRewardedOrderDeliveryCreateReq, TicketRewardedOrderDeliveryDetailRes, TicketRewardedOrderDeliveryItemDetailRes, TicketRewardedOrderDeliveryUpdateReq } from "../../hooks/domain/ticket-reward-order-delivery/types";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
-import CurrencyInput from "../../components/system/curency-input/curency-input";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import { Footer } from "@expo/html-elements";
+import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
 
 const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -254,16 +251,11 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
             <Box className="md:hidden">
                 <MobileHeader title={t('lottery.ticketRewardOrderDelivery')} />
             </Box>
-            <SegmentedControl
+            <CustomSegmentedControl
                 values={[t('lottery.detail'), t('lottery.handoverInformation')]}
                 selectedIndex={tabIndex}
-                onChange={(event) => {
-                    setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                }}
-                style={{
-                    height: 40,
-                    margin: 10,
-                }}
+                onChange={
+                    setTabIndex}
             />
             {tabIndex == 0 && (
                 <VStack className="bg-background-0 flex-1">
@@ -1141,3 +1133,4 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
 };
 
 export { CreateTicketRewardOrderDeliverScreen };
+

@@ -1,42 +1,41 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
     Box,
-    HStack,
-    View,
     Divider,
+    HStack,
     Icon,
     Pressable,
-    TrashIcon,
+    ScrollView,
+    Text,
     Toast,
     ToastTitle,
-    useToast
+    TrashIcon,
+    useToast,
+    View,
+    VStack
 } from "../../components/ui";
 
+import { t } from "i18next";
 import moment from "moment/moment";
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
-import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Edit, PrinterIcon } from "lucide-react-native";
+import { doReadNumber, ReadingConfig } from "../../common/read-vietnamese-number";
+import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
+import { TicketRewardedOrderDetailRes, TicketRewardedOrderReq, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailRes, TicketRewardedOrderReq, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
-import * as SunmiPrinterLibrary from './../../../src/index'
-import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
-import { doReadNumber, ReadingConfig } from "../../common/read-vietnamese-number";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import { Footer } from "@expo/html-elements";
+import * as SunmiPrinterLibrary from './../../../src/index';
 
 
 const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
@@ -391,16 +390,11 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.winningPrize'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (

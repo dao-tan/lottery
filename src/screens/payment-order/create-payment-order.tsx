@@ -1,70 +1,54 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Input,
-    InputField,
-    Box,
-    Button,
-    ButtonText,
-    FormControl,
-    FormControlLabel,
-    FormControlLabelText,
-    Textarea,
-    TextareaInput,
-    HStack,
-    Pressable,
-    View,
-    Divider,
-    Icon,
     Actionsheet,
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
-    Checkbox,
-    CheckboxIcon,
-    CheckboxIndicator,
-    CheckboxLabel,
-    TrashIcon,
-    useToast,
-    Toast,
-    ToastTitle,
+    Box,
+    Button,
+    ButtonText,
     ChevronLeftIcon,
-    CheckIcon,
+    Divider,
+    FormControl,
+    FormControlLabel,
+    FormControlLabelText,
     Heading,
+    HStack,
+    Icon,
+    Input,
+    InputField,
+    Pressable,
+    ScrollView,
+    Text,
+    Textarea,
+    TextareaInput,
+    View,
+    VStack
 } from "../../components/ui";
 
-import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef, useState } from "react";
-import React from "react";
-import { ActivityIndicator, Keyboard, TextInput } from "react-native";
 import { t } from "i18next";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { ActivityIndicator, Keyboard } from "react-native";
+import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
-import { useUser } from "../../hooks";
-import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
-import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
 import CalendarPicker from "../../components/system/calendar/calendar";
-import { useAgency } from "../../hooks/domain/agency/use-agency";
-import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Paths } from "../../navigation/paths";
-import { QrCodeIcon, CircleMinus, CirclePlus } from "lucide-react-native";
-import { AgencyMemberRes } from "../../hooks/domain/agency/types";
-import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { mapPaymentOrderDetailResToUpdateReq, PaymentOrderCreateReq, PaymentOrderDetailRes, PaymentOrderDetailUpdateReq, PaymentOrderRes, PaymentOrderUpdateReq } from "../../hooks/domain/paymen-order/types";
-import { useIncomeExpenditure } from "../../hooks/domain/income-expenditure/use-income-expenditure";
-import { CmSelectType } from "../../hooks/domain/common-code/types";
-import { formatCurrency } from "../../common/util/currency-format";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
+import CmFormInput from "../../components/ui/cm-input/cm-form-input";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import { AgencyMemberRes } from "../../hooks/domain/agency/types";
+import { useAgency } from "../../hooks/domain/agency/use-agency";
+import { CmSelectType } from "../../hooks/domain/common-code/types";
+import { PaymentOrderCreateReq, PaymentOrderDetailRes, PaymentOrderRes } from "../../hooks/domain/paymen-order/types";
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
+
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { Footer } from "@expo/html-elements";
 
 const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
@@ -869,15 +853,10 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 <Box className="md:hidden">
                     <MobileHeader title={t('lottery.paymentOrder')} />
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.incomeExpenditure')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }} style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
@@ -1501,3 +1480,4 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     );
 };
 export { CreatePaymentOrderScreen };
+

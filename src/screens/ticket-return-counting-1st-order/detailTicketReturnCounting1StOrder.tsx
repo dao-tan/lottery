@@ -1,8 +1,20 @@
-﻿import React, { Fragment, useCallback, useState } from 'react';
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { Actions, RootStackParamList } from "@/src/navigation/types";
+﻿import * as SunmiPrinterLibrary from "@/src";
+import { CmActivity } from "@/src/components/system/activity/activity";
+import { CmDocument } from "@/src/components/system/document/document";
+import CmProcess from "@/src/components/system/system-approval-list/cm-process";
+import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl';
+import Refresh from "@/src/components/ui/error/error";
+import MobileHeader from "@/src/components/ui/header/header";
+import { useUser } from "@/src/hooks";
+import {
+    TicketReturnCounting1stOrderUpdateReq,
+    TicketReturnCounting1stOrderUpdateWorkflowRequestReq
+} from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
+import {
+    useTicketReturnCounting1StOrder
+} from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
 import { Paths } from "@/src/navigation/paths";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -36,26 +48,13 @@ import {
     View,
     VStack
 } from "@common-ui";
-import * as SunmiPrinterLibrary from "@/src";
-import MobileHeader from "@/src/components/ui/header/header";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import { Edit, PrinterIcon } from "lucide-react-native";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import { ActivityIndicator, RefreshControl } from "react-native";
-import Refresh from "@/src/components/ui/error/error";
-import CmProcess from "@/src/components/system/system-approval-list/cm-process";
-import { CmDocument } from "@/src/components/system/document/document";
-import { CmActivity } from "@/src/components/system/activity/activity";
-import {
-    useTicketReturnCounting1StOrder
-} from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
-import {
-    TicketReturnCounting1stOrderUpdateReq,
-    TicketReturnCounting1stOrderUpdateWorkflowRequestReq
-} from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
+import { PrinterIcon } from "lucide-react-native";
 import moment from "moment";
-import { useUser } from "@/src/hooks";
-import { CondPairNullary } from 'lodash';
+import React, { Fragment, useCallback, useState } from 'react';
+import { ActivityIndicator, RefreshControl } from "react-native";
 
 const DetailTicketReturnCounting1StOrder = ({ route }: {
     route: RouteProp<RootStackParamList, Paths.DetailTicketReturnCounting1stOrder>
@@ -227,12 +226,11 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     <VStack className="w-full h-full flex-1">

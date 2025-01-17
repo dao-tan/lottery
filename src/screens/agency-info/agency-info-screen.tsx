@@ -36,7 +36,7 @@ import { debounce, set } from "lodash";
 import { CmActivity } from "@/src/components/system/activity/activity";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import moment from "moment";
 
 const AgencyInfoScreen = () => {
@@ -132,16 +132,12 @@ const AgencyInfoScreen = () => {
                         }
                     />
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.members'), t('lottery.agencyChild'), t('lottery.document')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex
+                    }
                 />
                 {tabIndex == 0 && (
                     <VStack className="flex-1">

@@ -1,18 +1,11 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    HStack,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    ArrowRightIcon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetItem,
+    ActionsheetItemText,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -20,58 +13,49 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
-    useToast,
+    Divider,
+    HStack,
+    Heading,
+    Icon,
+    Menu,
+    Pressable,
+    ScrollView,
+    Text,
     Toast,
     ToastTitle,
-    Spinner,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetVirtualizedList,
-    ActionsheetItem,
-    ActionsheetItemText,
-    Menu,
-    MenuItem,
-    MenuItemLabel,
-    GlobeIcon,
-    AddIcon,
-    PlayIcon,
-    SettingsIcon,
-    ShareIcon
+    TrashIcon,
+    VStack,
+    View,
+    useToast
 } from "@common-ui";
-import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, Dimensions, RefreshControl } from "react-native";
 import { t } from "i18next";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { Paths } from "../../navigation/paths";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { Edit, PrinterIcon, SendHorizonalIcon, SendIcon, ViewIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderDetailRes, TicketRewardedOrderReq, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
-import { CmActivity } from "../../components/system/activity/activity";
-import moment from "moment/moment";
-import * as SunmiPrinterLibrary from '../../index'
-import { getItem } from "../../common/local_storage";
-import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
-import { useUser } from "../../hooks";
-import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import DownloadPdfComponent from "../../common/pdf/pdf";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { Footer } from "@expo/html-elements";
-import * as Print from 'expo-print';
-import { shareAsync } from 'expo-sharing';
-import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { SendIcon } from "lucide-react-native";
+import moment from "moment/moment";
+import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
+import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
 import { PaymentProposalTicketUnusualDetailRes, PaymentProposalTicketUnusualUpdateReq } from "../../hooks/domain/payment-proposal-ticket-unusual/types";
+import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
+import { TicketRewardedOrderDetailRes, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
+import * as SunmiPrinterLibrary from '../../index';
+import { Paths } from "../../navigation/paths";
+import { RootStackParamList } from "../../navigation/types";
 const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
@@ -408,7 +392,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[
                         t('lottery.general*'),
                         t('lottery.detail'),
@@ -418,13 +402,8 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                     selectedIndex={tabIndex}
                     // tintColor="#0093D8" // Màu tab được chọn
                     // backgroundColor="#F3F4F6" // Màu nền cho toàn bộ
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex);
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : !isSuccess ? null : (
