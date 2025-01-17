@@ -1,4 +1,4 @@
-﻿import React, {Fragment, useState} from 'react';
+﻿import React, {Fragment, useEffect, useState} from 'react';
 import {Box, Divider, HStack, RefreshControl, ScrollView, Text, View, VStack} from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import {t} from "i18next";
@@ -12,6 +12,11 @@ import {
 import {getDefaultDates} from "@/src/common/time/time";
 import moment from "moment";
 import {NonConsumedResultReportRes} from "@/src/hooks/domain/ticket-return-counting-2st-order/types";
+import {useAgency} from "@/src/hooks/domain/agency/use-agency";
+import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
+import {useNavigation} from "expo-router";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {RootStackParamList} from "@/src/navigation/types";
 
 const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -20,12 +25,17 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
 
     const [refreshing, setRefreshing] = React.useState(false);
     const [params, setParams] = useState<{startDate?: string, endDate?: string}>({startDate: startOfMonth, endDate: endOfMonth});
+    const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
+
     // @ ------------------ States ------------------ @ //
 
 
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetNonConsumedResultByTicketPeriodReport } = useTicketReturnCounting2stOrder()
     const { data: res, error, isLoading, isError, refetch } = useGetNonConsumedResultByTicketPeriodReport({...params});
+    const { useGetCurrentUserAgencyQuery } = useAgency();
+    const { data: currentAgency, isError: isCurrentAgencyError, error: userAgencyError } = useGetCurrentUserAgencyQuery()
+
     // @ ------------------ Queries & Mutations ------------------ @ //
 
 
@@ -38,6 +48,15 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
             await refetch();
         }, 2000);
     }, []);
+
+    useEffect(() => {
+        if (isCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
+            setIsDialogOpenUserNotExistAgency(true);
+        }
+    }, [isCurrentAgencyError]);
+
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+
 
     // @ ------------------ Hooks ------------------ @ //
 
@@ -247,6 +266,15 @@ const TicketNonConsumedResultByTicketPeriodReportScreen = () => {
                 )
                 }
             </VStack>
+
+            <CustomAlertDialog
+                isOpen={isDialogOpenUserNotExistAgency}
+                onClose={() => setIsDialogOpenUserNotExistAgency(false)}
+                title={t('lottery.userIsNotInTheAgent')}
+                description={t('lottery.uerCurrentlyLoggedInIsNotInTheAgent')}
+                cancelText={t('lottery.close')}
+                onCancel={() => { setIsDialogOpenUserNotExistAgency(false); navigation.goBack(); }}
+            />
         </View>
     );
 };
