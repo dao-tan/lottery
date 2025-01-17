@@ -383,7 +383,26 @@
       "ticketReturnOrderQuantity": "Số lượng vé ế theo bảng kê",
       "numberOfTicketsActuallyChecked": "Số lượng vé thực kiểm",
       "disproportionComparedToOrder": "Chênh lệch so bảng kê",
-      "agencyTraditionalTicketNonConsumedResultReport": "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết"
+      "agencyTraditionalTicketNonConsumedResultReport": "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết",
+      "scanQrCodeOrEnterStatementCodeToSearch": "Quét mã QR hoặc nhập mã bảng kê",
+      "ticketRewardWorkOrder": "Bảng liệt kê",
+      "listOfWinningTickets": "Bảng kê vé trúng",
+      "continuePerforming": "Đang thực hiện",
+      "confirmedPerformTicketRewardCounting": "Xác nhận thực hiện bảng kê",
+      "doYouWantPerformTicketRewardCounting": "Bạn có chắc muốn thực hiện bảng kê vé trúng #{{id}}",
+      "countingTicketReward": "Kiểm đếm vé trúng",
+      "scanTicketQr": "Quét vé QR Code",
+      "addTicket": "Thêm vé",
+      "technicalErrorTicket*": "Vé SKT",
+      "character": "Ký tự",
+      "chooseWinningPrize": "chọn Giải trúng",
+      "ticketCountingScreenValidDefects": "Vé SKT đảm bảo điều kiện lĩnh thưởng",
+      "ticketCharacterAndSerial": "Ký hiệu và số Seri",
+      "ticketCountingScreenInvalidDefects": "Vé SKT không đảm bảo điều kiện lĩnh thưởng",
+      "inspectQuantity": "Số lượng kiểm đếm",
+      "winningNumber": "Lô trúng",
+      "winningTicketNumber": "Số trúng",
+      "ticketRewardCountingScreen": "Màn hình làm vé"
     },
     "com": {
       "redundant": "Thừa",
@@ -418,7 +437,14 @@
       "stt": "STT",
       "winPrize": "Giải trúng(đồng)",
       "dong": "đồng",
-      "result": "Kết quả"
+      "result": "Kết quả",
+      "perform": "Thực hiện",
+      "symbol": "Ký hiệu",
+      "amountReceived": "Số lượng nhận",
+      "amountHasChecked*": "SL kiểm đếm",
+      "technicalError": "Sai kĩ thuật",
+      "total(VND)": "Thành tiền (đồng)",
+      "character": "Ký tự"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",

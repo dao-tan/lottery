@@ -89,6 +89,9 @@ export const enum Paths {
   TicketReturnDeliveryDetailScreen = "TicketReturnDeliveryDetailScreen",
 
   // Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết (đại lý)
-  TicketNonConsumedResultByTicketPeriodReportScreen = "TicketNonConsumedResultByTicketPeriodReportScreen"
+  TicketNonConsumedResultByTicketPeriodReportScreen = "TicketNonConsumedResultByTicketPeriodReportScreen",
 
+  TicketRewardCountingScreen = "TicketRewardCountingScreen",
+  TicketRewardCountingDetailScreen = "TicketRewardCountingDetailScreen",
+  EditTicketRewardCountingDetailScreen = "EditTicketRewardCountingDetailScreen"
 }
