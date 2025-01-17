@@ -48,6 +48,12 @@ const AgencyScreen = () => {
             label: "Báo cáo Bảng kê chi tiết vé trả lại",
             path: Paths.TicketReturnCountingCurrentAgencyReportScreen
         },
+
+        {
+            icon: BookCheckIcon,
+            label: "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết",
+            path: Paths.TicketNonConsumedResultByTicketPeriodReportScreen
+        },
     ];
 
     const navigationToProfileDetail = () => {

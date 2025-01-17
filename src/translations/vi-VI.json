@@ -379,7 +379,11 @@
       "couponCodeDetails": "Chi tiết mã phiếu",
       "totalTickets": "Tổng số vé tương ứng",
       "totalNumberVotesPerBag": "Tổng số phiếu/bao",
-      "totalVotes": "Tổng số phiếu"
+      "totalVotes": "Tổng số phiếu",
+      "ticketReturnOrderQuantity": "Số lượng vé ế theo bảng kê",
+      "numberOfTicketsActuallyChecked": "Số lượng vé thực kiểm",
+      "disproportionComparedToOrder": "Chênh lệch so bảng kê",
+      "agencyTraditionalTicketNonConsumedResultReport": "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết"
     },
     "com": {
       "redundant": "Thừa",

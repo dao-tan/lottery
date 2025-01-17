@@ -87,4 +87,8 @@ export const enum Paths {
   // Phiếu bàn giao vé trả lại nhập kho lưu trữ
   TicketReturnDeliveryScreen = "TicketReturnDeliveryScreen",
   TicketReturnDeliveryDetailScreen = "TicketReturnDeliveryDetailScreen",
+
+  // Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết (đại lý)
+  TicketNonConsumedResultByTicketPeriodReportScreen = "TicketNonConsumedResultByTicketPeriodReportScreen"
+
 }

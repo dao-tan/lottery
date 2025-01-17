@@ -105,6 +105,8 @@ import TicketReturnCounting2stOrderScreen from "@/src/screens/ticket-return-coun
 import DetailTicketReturnCounting2StOrder from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
 import TicketReturnDeliveryScreen from "@/src/screens/ticket-return-delivery/ticket-return-delivery";
 import TicketReturnDeliveryDetailScreen from "@/src/screens/ticket-return-delivery/ticket-return-delivery-detail";
+import TicketNonConsumedResultByTicketPeriodReportScreen
+    from "@/src/screens/ticket-non-consumed-result-by-ticket-period-report-screen/TicketNonConsumedResultByTicketPeriodReportScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -262,6 +264,7 @@ function MainAppComponent() {
                                         {/* Phiếu bàn giao vé trả lại nhập kho lưu trữ */}
                                         <Stack.Screen component={TicketReturnDeliveryScreen} name={Paths.TicketReturnDeliveryScreen} />
                                         <Stack.Screen component={TicketReturnDeliveryDetailScreen} name={Paths.TicketReturnDeliveryDetailScreen} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
