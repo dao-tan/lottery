@@ -131,7 +131,7 @@ const SignUpWithLeftBackground = () => {
         >
           <Icon
             as={ArrowLeftIcon}
-            className="md:hidden stroke-background-800"
+            className=" stroke-background-800"
             size="xl"
           />
         </Pressable>
@@ -309,7 +309,7 @@ const SignUpWithLeftBackground = () => {
             variant="outline"
             action="secondary"
             className="w-full gap-1"
-            onPress={() => {}}
+            onPress={() => { }}
           >
             <ButtonText className="font-medium">
               Continue with Google

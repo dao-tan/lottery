@@ -60,7 +60,7 @@ const ForgotPasswordScreen = () => {
   };
   const router = useRouter();
   return (
-   <VStack className="max-w-[440px] w-full" space="md">
+    <VStack className="max-w-[440px] w-full" space="md">
       <VStack className="md:items-center" space="md">
         <Pressable
           onPress={() => {
@@ -69,7 +69,7 @@ const ForgotPasswordScreen = () => {
         >
           <Icon
             as={ArrowLeftIcon}
-            className="md:hidden stroke-background-800"
+            className="stroke-background-800"
             size="xl"
           />
         </Pressable>

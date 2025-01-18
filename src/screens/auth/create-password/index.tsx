@@ -114,7 +114,7 @@ const CreatePasswordWithLeftBackground = () => {
         >
           <Icon
             as={ArrowLeftIcon}
-            className="md:hidden stroke-background-800"
+            className="stroke-background-800"
             size="xl"
           />
         </Pressable>

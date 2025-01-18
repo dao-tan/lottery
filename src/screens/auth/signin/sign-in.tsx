@@ -152,7 +152,7 @@ function LoginWithOTP() {
             //   }}
             // />
             <Input size="md"
-              className="text-center md:hidden border-border-100"
+              className="text-center border-border-100"
               style={{ flex: 1 }}
             >
               <InputField defaultValue={API_URL}

@@ -1,36 +1,36 @@
-﻿import React, {Fragment, useCallback, useMemo, useState} from 'react';
-import {Box, Divider, HStack, ScrollView, Text, View, VStack,} from "@common-ui";
-import {t} from "i18next";
+﻿import React, { Fragment, useCallback, useMemo, useState } from 'react';
+import { Box, Divider, HStack, ScrollView, Text, View, VStack, } from "@common-ui";
+import { t } from "i18next";
 import {
     useTicketRewardCountingScreen
 } from "@/src/hooks/domain/ticket-reward-counting-screen/useTicketRewardCountingScreen";
-import {z} from "zod";
-import {useForm} from "react-hook-form";
-import {zodResolver} from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import MobileHeader from "@/src/components/ui/header/header";
-import {ActivityIndicator, RefreshControl} from "react-native";
+import { ActivityIndicator, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
-import {orderBy} from "lodash";
-import {RouteProp} from "@react-navigation/native";
-import {RootStackParamList} from "@/src/navigation/types";
-import {Paths} from "@/src/navigation/paths";
-import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { orderBy } from "lodash";
+import { RouteProp } from "@react-navigation/native";
+import { RootStackParamList } from "@/src/navigation/types";
+import { Paths } from "@/src/navigation/paths";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import {
     TicketCountingScreenRes,
     TicketCountingSmallPrizeScreenRes
 } from "@/src/hooks/domain/ticket-reward-counting-screen/types";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
-import {formatCurrency} from "@/src/common/util/currency-format";
+import { formatCurrency } from "@/src/common/util/currency-format";
 import moment from 'moment';
 
-const EditTicketRewardCountingDetailScreen = ({route}: {
+const EditTicketRewardCountingDetailScreen = ({ route }: {
     route: RouteProp<RootStackParamList, Paths.EditTicketRewardCountingDetailScreen>
 }) => {
     // use query
     const { useGetRewardedOrderDetailFromCountingScreen, useUpdateCountingScreenMutation } = useTicketRewardCountingScreen();
-    const {mutateAsync: updateCountingScreenAsync, isSuccess: isUpdateCountingScreenSuccess } = useUpdateCountingScreenMutation();
+    const { mutateAsync: updateCountingScreenAsync, isSuccess: isUpdateCountingScreenSuccess } = useUpdateCountingScreenMutation();
     const {
         data: res,
         error,
@@ -59,7 +59,7 @@ const EditTicketRewardCountingDetailScreen = ({route}: {
         handleSubmit,
         getValues,
         setValue,
-        formState: {errors},
+        formState: { errors },
         reset
     } = useForm<TicketRewardCountingSelectSchemaType>({
         resolver: zodResolver(ticketRewardCountingSelectSchema),
@@ -140,33 +140,33 @@ const EditTicketRewardCountingDetailScreen = ({route}: {
             setScannedTicketId(result);
 
 
-        }} onClose={() => setScannerOpen(false)}/>)
+        }} onClose={() => setScannerOpen(false)} />)
     }
 
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
-                <Box className="md:hidden">
+                <Box className="">
                     <MobileHeader
                         title={t('lottery.ticketRewardCountingScreen')}
                     />
                 </Box>
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small"/> : isError ?
-                    <Refresh onPress={refetch}/> : (
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
+                    <Refresh onPress={refetch} /> : (
                         <VStack className="h-full flex-1">
                             <ScrollView refreshControl={
-                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                             }>
                                 <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3"
-                                        space="sm">
+                                    space="sm">
                                     <HStack className="justify-between">
                                         <Text className="text-slate-800 font-semibold text-lg"
                                         >
                                             {t('lottery.general')}
                                         </Text>
                                     </HStack>
-                                    <Divider/>
+                                    <Divider />
 
                                     <HStack className="gap-3">
                                         <VStack className="flex-1 gap-3">
@@ -273,10 +273,10 @@ const EditTicketRewardCountingDetailScreen = ({route}: {
                                             onInputChange={onSelectChange}
                                             validationSchema={ticketRewardCountingSelectSchema}
                                             options={orderBy(res.ticketCountingScreens, x => x.prizePrice).map(e =>
-                                                ({
-                                                    label: `${formatCurrency(e.prizePrice)} đồng`,
-                                                    value: e.ticketCountingScreenId
-                                                }))}
+                                            ({
+                                                label: `${formatCurrency(e.prizePrice)} đồng`,
+                                                value: e.ticketCountingScreenId
+                                            }))}
                                             errors={errors}
                                         />
                                     </HStack>
@@ -287,7 +287,7 @@ const EditTicketRewardCountingDetailScreen = ({route}: {
                                     <>
                                         {isSmallStrategy ? (
                                             <SmallScreenStrategyView key={getValues('ticketCountingScreenId')}
-                                                                     ticketCountingScreen={selectedCountingScreen}
+                                                ticketCountingScreen={selectedCountingScreen}
                                             />
                                         ) : (
                                             <BigScreenStrategyView
@@ -481,14 +481,14 @@ const BigScreenStrategyView = ({ ticketCountingScreen }: {
     ticketCountingScreen: TicketCountingScreenRes,
 }) => {
     // use query
-    const {userGetAllTicketPeriod} = useTicketPeriod();
+    const { userGetAllTicketPeriod } = useTicketPeriod();
 
     const {
         data: ticketPeriods,
         isLoading: isTicketPeriodLoading,
         isError: isTicketPeriodError,
         refetch
-    } = userGetAllTicketPeriod({ticketPeriodStatusId: 'TICKET_PERIOD_STATUS_CONFIRMED'});
+    } = userGetAllTicketPeriod({ ticketPeriodStatusId: 'TICKET_PERIOD_STATUS_CONFIRMED' });
 
 
     const joinTicket = (ticketPeriodId: string, ticketNumber: string, ticketCharacter: string) => {
@@ -553,7 +553,7 @@ const BigScreenStrategyView = ({ ticketCountingScreen }: {
                                     numberOfLines={2} // Limit to 2 lines
                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                 >
-                                    {t('lottery.ticketPeriod')}: { ticket.ticketPeriodId }
+                                    {t('lottery.ticketPeriod')}: {ticket.ticketPeriodId}
                                 </Text>
 
                                 <Divider />
@@ -563,7 +563,7 @@ const BigScreenStrategyView = ({ ticketCountingScreen }: {
                                     numberOfLines={2} // Limit to 2 lines
                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                 >
-                                    {t('lottery.rewardDate')}: { ticket.rewardDate ? moment(ticket.rewardDate).format('DD/MM/yyyy') : '_' }
+                                    {t('lottery.rewardDate')}: {ticket.rewardDate ? moment(ticket.rewardDate).format('DD/MM/yyyy') : '_'}
                                 </Text>
 
                                 <Divider />
@@ -573,7 +573,7 @@ const BigScreenStrategyView = ({ ticketCountingScreen }: {
                                     numberOfLines={2} // Limit to 2 lines
                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                 >
-                                    {t('lottery.winningNumber')}: { ticket.winningNumbers }
+                                    {t('lottery.winningNumber')}: {ticket.winningNumbers}
                                 </Text>
 
                                 <Divider />
@@ -583,7 +583,7 @@ const BigScreenStrategyView = ({ ticketCountingScreen }: {
                                     numberOfLines={2} // Limit to 2 lines
                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                 >
-                                    {t('lottery.winningTicketNumber')}: { ticket.ticketNumber }
+                                    {t('lottery.winningTicketNumber')}: {ticket.ticketNumber}
                                 </Text>
 
                                 <Divider />
@@ -593,7 +593,7 @@ const BigScreenStrategyView = ({ ticketCountingScreen }: {
                                     numberOfLines={2} // Limit to 2 lines
                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                 >
-                                    {t('lottery.character')}: { ticket.ticketCharacters }
+                                    {t('lottery.character')}: {ticket.ticketCharacters}
                                 </Text>
 
                             </VStack>
