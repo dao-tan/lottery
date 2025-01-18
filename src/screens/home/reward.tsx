@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -35,13 +35,13 @@ import {
     ReceiptIcon,
     TruckIcon,
 } from "lucide-react-native";
-import {useUser} from "@/src/hooks";
-import {t} from "i18next";
-import {RootStackParamList} from "../../navigation/types";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {useNavigation} from "@react-navigation/native";
-import {Paths} from "../../navigation/paths";
-import {API_URL} from "../../services/instance";
+import { useUser } from "@/src/hooks";
+import { t } from "i18next";
+import { RootStackParamList } from "../../navigation/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useNavigation } from "@react-navigation/native";
+import { Paths } from "../../navigation/paths";
+import { API_URL } from "../../services/instance";
 import * as Updates from 'expo-updates';
 
 const RewardScreen = () => {
@@ -83,7 +83,7 @@ const RewardScreen = () => {
             path: Paths.TicketRewardWordOrderScreen
         },
         {
-            icon: BookTextIcon,
+            icon: BookOpenIcon,
             label: "Phiếu đề nghị trả thưởng VT có YTBT",
             path: Paths.PaymentProposalTicketUnusualScreen
         },
