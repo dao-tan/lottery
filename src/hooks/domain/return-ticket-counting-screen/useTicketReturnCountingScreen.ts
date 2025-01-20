@@ -1,7 +1,7 @@
 ﻿import {
     ReturnTicketCountingScreenRepo
 } from "@/src/hooks/domain/return-ticket-counting-screen/returnTicketCountingScreenRepo";
-import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
     TicketReturnCounting2stOrderDetailPerformReturnCountingScreenReq,
     TicketReturnCounting2stOrderDetailUpdateReturnCountingScreenReq,
@@ -17,7 +17,9 @@ const enum ReturnTicketCountingScreenQueryKeys {
 }
 
 
-const useGetDetails = (params?: { codeNumber?: string, statusId?: string, exceptStatusId?: string, performerId?: string, receivedById?: string, isCompleted?: boolean }) => {
+const useGetDetails = (params?: { codeNumber?: string, statusId?: string, exceptStatusId?: string, performerId?: string, receivedById?: string, isCompleted?: boolean, startDate?:string, endDate?:string }) => {
+    console.log('params', params);
+    
     return useQuery({
         queryKey: [ReturnTicketCountingScreenQueryKeys.getDetails, params],
         queryFn: () => ReturnTicketCountingScreenRepo.getDetails(params),

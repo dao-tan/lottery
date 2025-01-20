@@ -1,5 +1,5 @@
-﻿import {apiClient} from "@/src/services/instance";
-import {Response} from "@/src/hooks/response.types";
+﻿import { apiClient } from "@/src/services/instance";
+import { Response } from "@/src/hooks/response.types";
 import {
     TicketReturnCounting2stOrderDetailPerformReturnCountingScreenReq,
     TicketReturnCounting2stOrderDetailReturnCountingScreenRes,
@@ -17,11 +17,13 @@ export const ReturnTicketCountingScreenRepo = {
         receivedById?: string,
         isCompleted?: boolean
     }) {
-        return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/return-ticket-counting-screen`, {params})).data.data;
+        var data = (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/return-ticket-counting-screen`, { params })).data.data;
+        console.log('data', data);
+        return data;
     },
 
     async getReportDetails(params?: { codeNumber?: string }) {
-        return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/return-ticket-counting-screen/reports`, {params})).data.data;
+        return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/return-ticket-counting-screen/reports`, { params })).data.data;
     },
 
     async perform(ticketReturnCounting2stOrderDetailId: string, returnTicketCountingScreenId: string, body: TicketReturnCounting2stOrderDetailPerformReturnCountingScreenReq) {
@@ -45,15 +47,14 @@ export const ReturnTicketCountingScreenRepo = {
     },
 
     async getByAgencyReport(params?: { ticketPeriodId?: string, agencyId?: string }) {
-        return (await apiClient.get<Response<TicketReturnCountingByAgencyReportRes[]>>(`api/return-ticket-counting-screen/report-by-agency`, {params})).data.data;
+        return (await apiClient.get<Response<TicketReturnCountingByAgencyReportRes[]>>(`api/return-ticket-counting-screen/report-by-agency`, { params })).data.data;
     },
 
     async exportExcel(ids: string[]) {
         return (await apiClient.post<Response<string>>('api/return-ticket-counting-screen/export-excel', ids)).data.data;
     },
 
-    async getByCurrentAgencyReport(params?: {ticketPeriodId?: string, agencyId?: string})
-    {
-        return (await apiClient.get<Response<TicketReturnCountingByAgencyReportRes[]>>(`api/return-ticket-counting-screen/report-current-agency`, {params})).data.data
+    async getByCurrentAgencyReport(params?: { ticketPeriodId?: string, agencyId?: string }) {
+        return (await apiClient.get<Response<TicketReturnCountingByAgencyReportRes[]>>(`api/return-ticket-counting-screen/report-current-agency`, { params })).data.data
     }
 };

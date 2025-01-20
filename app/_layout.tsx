@@ -105,6 +105,7 @@ import TicketReturnCounting2stOrderScreen from "@/src/screens/ticket-return-coun
 import DetailTicketReturnCounting2StOrder from "@/src/screens/ticket-return-counting-2st-order/detailTicketReturnCounting2stOrder";
 import TicketReturnDeliveryScreen from "@/src/screens/ticket-return-delivery/ticket-return-delivery";
 import TicketReturnDeliveryDetailScreen from "@/src/screens/ticket-return-delivery/ticket-return-delivery-detail";
+import ReturnTicketCountingScreen from "@/src/screens/return-ticket-counting-screen/return-ticket-counting-screen";
 import TicketNonConsumedResultByTicketPeriodReportScreen
     from "@/src/screens/ticket-non-consumed-result-by-ticket-period-report-screen/TicketNonConsumedResultByTicketPeriodReportScreen";
 import TicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/TicketRewardCountingScreen";
@@ -223,6 +224,7 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.DetailTicketReturnCounting2stOrderScreen} component={DetailTicketReturnCounting2StOrder} />
                                         <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
                                         <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
+                                        <Stack.Screen name={Paths.ReturnTicketCountingScreen} component={ReturnTicketCountingScreen} />{/*Màn hình kiểm đếm vé trả lại*/}
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />
                                         <Stack.Screen name={Paths.TicketReturnCounting1stOrder} component={TicketReturnCounting1StOrder} />

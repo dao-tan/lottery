@@ -462,7 +462,6 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                                                             (<HStack
                                                                 key={r.receivedById}
                                                                 className="bg-slate-100 rounded-md p-2 gap-2 items-center "
-                                                                nativeEvent// Add "..." at the end if truncated
                                                             >
                                                                 <Avatar size="xs" >
                                                                     <AvatarFallbackText>{r.receivedByName}</AvatarFallbackText>
