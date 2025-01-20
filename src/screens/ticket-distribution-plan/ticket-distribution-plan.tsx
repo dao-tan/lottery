@@ -47,7 +47,7 @@ import { SearchParam } from "@/src/hooks/domain/ticket-distribution-plan/types";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 
 const TicketDistributionPlanScreen = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
+    // const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => {
@@ -62,15 +62,15 @@ const TicketDistributionPlanScreen = () => {
 
     const [localParams, setLocalParams] = useState<SearchParam>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: null,
+        endDate: null,
         statusId: null,
         ticketPeriodId: null
     });
     const [params, setParams] = useState<SearchParam>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: null,
+        endDate: null,
         statusId: null,
         ticketPeriodId: null
     });
@@ -237,14 +237,14 @@ const TicketDistributionPlanScreen = () => {
                                 <Text onPress={() => {
                                     console.log(params);
 
-                                }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
+                                }} className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
                             </HStack>
                             <Text className="text-primary text-md" onPress={() => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
                                     statusId: null,
-                                    startDate: startOfMonth,
-                                    endDate: endOfMonth,
+                                    startDate: null,
+                                    endDate: null,
                                     ticketPeriodId: null
                                 }));
                             }}>{t("lottery.reset")}</Text>

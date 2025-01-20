@@ -42,7 +42,7 @@ import { useTicketPrintingStockIn } from "@/src/hooks/domain/ticket-printing-sto
 import { TicketStockInParams } from "@/src/hooks/domain/ticket-printing-stock-in/types";
 import { useVendor } from "@/src/hooks/domain/vendor/useVendor";
 const TicketPrintingStockInScreen = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
+    // const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => {
@@ -57,16 +57,16 @@ const TicketPrintingStockInScreen = () => {
 
     const [localParams, setLocalParams] = useState<TicketStockInParams>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: null,
+        endDate: null,
         statusId: null,
         vendorId: null,
         isUsed: true
     });
     const [params, setParams] = useState<TicketStockInParams>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: null,
+        endDate: null,
         statusId: null,
         vendorId: null,
         isUsed: true
@@ -229,14 +229,14 @@ const TicketPrintingStockInScreen = () => {
                                 <Text onPress={() => {
                                     console.log(params);
 
-                                }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
+                                }} className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
                             </HStack>
                             <Text className="text-primary text-md" onPress={() => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
                                     statusId: null,
-                                    startDate: startOfMonth,
-                                    endDate: endOfMonth,
+                                    startDate: null,
+                                    endDate: null,
                                     vendorId: null
                                 }));
                             }}>{t("lottery.reset")}</Text>

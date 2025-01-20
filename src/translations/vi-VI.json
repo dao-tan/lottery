@@ -435,6 +435,7 @@
       "parValue": "Mệnh giá (đồng)",
       "role": "Quyền",
       "completed": "Hoàn thành",
+      "complete": "Hoàn thành",
       "processing": "Đang thực hiện",
       "department": "Phòng ban",
       "filterKit": "Bộ lọc",
