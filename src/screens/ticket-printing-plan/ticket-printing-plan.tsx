@@ -49,7 +49,7 @@ import { ActivityIndicator, Pressable } from "react-native";
 import { z } from "zod";
 
 const TicketPrintingPlanScreen = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
+    // const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const [showActionsheetVendor, setShowActionsheetVendor] = useState(false)
@@ -64,16 +64,16 @@ const TicketPrintingPlanScreen = () => {
 
     const [localParams, setLocalParams] = useState<PrintingPlanParams>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: null,
+        endDate: null,
         statusId: null,
         vendorId: null,
         isUsed: true,
     });
     const [params, setParams] = useState<PrintingPlanParams>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: null,
+        endDate: null,
         statusId: null,
         vendorId: null,
         isUsed: true,
@@ -249,14 +249,14 @@ const TicketPrintingPlanScreen = () => {
                                 <Text onPress={() => {
                                     console.log(params);
 
-                                }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
+                                }} className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
                             </HStack>
                             <Text className="text-primary text-md" onPress={() => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
                                     statusId: null,
-                                    startDate: startOfMonth,
-                                    endDate: endOfMonth,
+                                    startDate: null,
+                                    endDate: null,
                                 }));
                             }}>{t("lottery.reset")}</Text>
                         </HStack>
