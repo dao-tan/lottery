@@ -898,7 +898,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                     <HStack className="flex-1 items-center gap-3">
                                         <Pressable onPress={showCalendar3}>
                                             <CmInput
-                                                className="w-52"
+                                                className="w-40"
                                                 defaultValue={selectedTicketPeriodEdit?.deliveryDate}
                                                 label=""
                                                 handleKeyPress={handleKeyPress}
