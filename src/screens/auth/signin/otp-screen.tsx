@@ -45,7 +45,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
     const [validated, setValidated] = useState({
         otpValid: true,
     });
-    const [otp, setOtp] = useState<string>('');
+    const [otp, setOtp] = useState<string>('000000');
     const {
         control,
         formState: { errors },
@@ -74,6 +74,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
         }
         try {
             setLoading(true)
+            console.log(req);
             const data = await mutateLoginOtpAsync(req);
             await setItem('tokenUser', data.accessToken);
             setLoading(false);
@@ -164,7 +165,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                         isInvalid={!!errors.phoneNumber || !validated.otpValid || isInvalid}
                     >
                         <Controller
-                            defaultValue=""
+                            defaultValue="000000"
                             name="phoneNumber"
                             control={control}
                             rules={{
@@ -188,6 +189,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                                             setOtp(text!);
                                         }} onBlur={onBlur}
                                         returnKeyType="done"
+                                        keyboardType="numeric"
                                     />
                                 </Input>
                             )}

@@ -203,6 +203,7 @@ function LoginWithOTP() {
                         setPhoneNumber(text.trim());
                       }} onBlur={onBlur}
                       returnKeyType="done"
+                      keyboardType="numeric"
                     />
                   </Input>
                 )}

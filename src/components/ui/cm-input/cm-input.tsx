@@ -171,7 +171,7 @@ const CmInput: React.FC<CmInputProps> = ({
             ) :
                 type == 'datepicker' ? (
 
-                    <Pressable>
+                    <Pressable onPress={() => setCalendarVisible(true)}>
                         <Input isReadOnly={true}>
                             {type === "datepicker" && (
                                 <>
