@@ -106,6 +106,10 @@ export type RootStackParamList = {
 
   // Báo cáo kiểm đếm theo người thực hiện
   [Paths.TicketCountingScreenReportScreen]: undefined
+  //Báo cáo nhanh vé trả lại thu hồi tại các khu vực
+  [Paths.TicketReturnAtZoneReportScreen]: undefined;
+  // Báo cáo kế hoạch phân phối vé xổ số truyền thống
+  [Paths.TicketDistributionPlanReportScreen]: undefined;
 };
 
 

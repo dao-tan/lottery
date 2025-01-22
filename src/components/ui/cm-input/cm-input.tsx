@@ -55,6 +55,7 @@ const CmInput: React.FC<CmInputProps> = ({
     keyboardType
 }) => {
     const [value, setValue] = useState(defaultValue);
+
     const [isCalendarVisible, setCalendarVisible] = useState(false);
 
     // Đồng bộ giá trị inputText vào state value

@@ -6,6 +6,7 @@ const enum TicketDistributionPlanQueryKey {
     getLists = "getLists",
     getDetails = "getDetails",
     update = "update",
+    getReport = "getReport"
 }
 
 const useGetAllTicketDistributionPlanQuery = (params?: SearchParam) => {
@@ -90,7 +91,12 @@ const useUpdateWorkflowRequestMutation = () => {
         },
     });
 };
-
+const useGetReportTicketDistributionPlanQuery = (params) => {
+    return useQuery({
+        queryKey: [TicketDistributionPlanQueryKey.getReport, params],
+        queryFn: () => TicketDistributionPlanService.getReport(params),
+    });
+}
 export const useTicketDistributionPlan = () => {
     const client = useQueryClient();
     const invalidateQuery = (queryKeys: TicketDistributionPlanQueryKey[]) =>
@@ -104,6 +110,7 @@ export const useTicketDistributionPlan = () => {
         useTicketDistributionPlanByIdQuery,
         useTicketDistributionPlanUpdateMutation,
         useTicketDistributionPlanCreateMutation,
-        useUpdateWorkflowRequestMutation
+        useUpdateWorkflowRequestMutation,
+        useGetReportTicketDistributionPlanQuery
     };
   };

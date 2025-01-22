@@ -1,10 +1,10 @@
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { SearchParam, TicketDistributionPlanCreateReq, TicketDistributionPlanRes, TicketDistributionPlanUpdateReq, TicketDistributionPlanUpdateWorkflowRequestReq } from "./types";
+import { SearchParam, TicketDistributionPlanCreateReq, TicketDistributionPlanReportRes, TicketDistributionPlanRes, TicketDistributionPlanUpdateReq, TicketDistributionPlanUpdateWorkflowRequestReq } from "./types";
 export const TicketDistributionPlanService = {
 
     async getAll(params?: SearchParam) {
-        return (await apiClient.get<Response<TicketDistributionPlanRes[]>>('api/ticket-distribution-plans',  { params })).data.data;
+        return (await apiClient.get<Response<TicketDistributionPlanRes[]>>('api/ticket-distribution-plans', { params })).data.data;
     },
 
     async getById(id: string) {
@@ -30,4 +30,12 @@ export const TicketDistributionPlanService = {
     async exportExcel(id: string) {
         return (await apiClient.get<Response<string>>(`api/ticket-distribution-plans/${encodeURIComponent(id)}/export`)).data.data;
     },
+    async getReport(param?: { ticketPeriodId?: string, zoneId?: string, agencyId?: string }) {
+        console.log(param);
+
+        return (await apiClient.get<Response<TicketDistributionPlanReportRes[]>>(`api/ticket-distribution-plans/report`,
+            {
+                params: { ...param }
+            })).data.data;
+    }
 };

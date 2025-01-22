@@ -144,3 +144,16 @@ export interface TicketReturnReportByZoneRes {
     zoneId?: string;
     zoneName?: string;
 }
+export interface TicketReturnQuickReportByZoneRes {
+    zoneId?: string;
+    zoneName?: string;
+    ticketCurrentPeriodId?: string;
+    ticketReturnCurrentQuantity?: number;
+    ticketPreviousPeriodId?: string;
+    ticketReturnPreviousQuantity?: number;
+    increaseDecreaseQuantity?: number;
+    ticketPrizePriceCurrent?: number;
+    ticketPrizePricePrevious?: number;
+    totalDistributedTicketQuantityCurrent?: number;
+    totalDistributedTicketQuantityPrevious?: number;
+}

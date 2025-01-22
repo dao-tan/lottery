@@ -113,6 +113,8 @@ import EditTicketRewardCountingScreen from "@/src/screens/ticket-reward-counting
 import { SignUp } from "../src/screens/auth/signup";
 import TicketCountingScreenReportScreen
     from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
+import TicketReturnAtZoneReportScreen from "@/src/screens/ticket-at-zone-report/ticket-at-zone-report-screen";
+import TicketDistributionPlanReportScreen from "@/src/screens/ticket-distribution-plan-report/ticket-distribution-plan-report-screen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -277,6 +279,10 @@ function MainAppComponent() {
 
                                         {/* Báo cáo kiểm đếm theo người thực hiện */}
                                         <Stack.Screen name={Paths.TicketCountingScreenReportScreen} component={TicketCountingScreenReportScreen} />
+                                        {/* Báo cáo nhanh vé trả lại thu hồi tại các khu vực */}
+                                        <Stack.Screen name={Paths.TicketReturnAtZoneReportScreen} component={TicketReturnAtZoneReportScreen} />
+                                        {/* Báo cáo kế hoạch phân phối vé xổ số truyền thống */}
+                                        <Stack.Screen name={Paths.TicketDistributionPlanReportScreen} component={TicketDistributionPlanReportScreen} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >
