@@ -12,10 +12,14 @@ import {
     VStack,
 } from "../../components/ui";
 import {
+    BarChart2Icon,
+    BarChart3Icon,
+    BarChartBigIcon,
     BookMarkedIcon,
     ClipboardCheck,
     FileDownIcon,
     LucideIcon,
+    PieChartIcon,
     PrinterIcon,
     TruckIcon,
 } from "lucide-react-native";
@@ -32,27 +36,22 @@ const ReportScreen = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
         {
-            icon: PrinterIcon,
-            label: t('lottery.ticketPrintingPlan'),
-            path: Paths.TicketPrintingPlanScreen
-        },
-        {
-            icon: FileDownIcon,
+            icon: BarChart2Icon,
             label: t('lottery.ticketAtZoneReport'),
             path: Paths.TicketReturnAtZoneReportScreen
         },
         {
-            icon: FileDownIcon,
+            icon: BarChart3Icon,
             label: t('lottery.ticketDistributionPlanReprot'),
             path: Paths.TicketDistributionPlanReportScreen
         },
         {
-            icon: BookMarkedIcon,
+            icon: BarChartBigIcon,
             label: t('lottery.ticketReturnByZoneReport'),
             path: Paths.TicketReturnByZoneReportScreen
         },
         {
-            icon: ClipboardCheck,
+            icon: PieChartIcon,
             label: t('lottery.ticketReturnAtZoneByTicketPeriodReport'),
             path: Paths.TicketReturnAtZoneByTicketPeriodReportScreen
         },
@@ -94,7 +93,7 @@ const ReportScreen = () => {
             <ScrollView >
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
-                    <DashboardOptions options={options2} />
+                    {/* <DashboardOptions options={options2} /> */}
                 </VStack>
             </ScrollView>
         </VStack>
