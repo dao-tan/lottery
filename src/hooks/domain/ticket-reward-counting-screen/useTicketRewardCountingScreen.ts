@@ -10,7 +10,9 @@ const enum TicketRewardCountingScreenQueryKey {
     getTicketCountingScreenByCurrentUser = "getTicketCountingScreenByCurrentUser",
     getTicketRewardWorkOrderDetailFromCountingScreen = "getTicketRewardWorkOrderDetailFromCountingScreen",
     getTicketBigScreens = "getTicketBigScreens",
-    getTicketSmallScreens = "getTicketSmallScreens"
+    getTicketSmallScreens = "getTicketSmallScreens",
+    getBigScreenStatistics = "getBigScreenStatistics",
+    getSmallScreenStatistics = "getSmallScreenStatistics"
 
 }
 
@@ -40,6 +42,25 @@ const useGetBigScreens = (ticketRewardWorkOrderDetailId: string, ticketCountingS
     return useQuery({
         queryKey: [TicketRewardCountingScreenQueryKey.getTicketBigScreens, ticketRewardWorkOrderDetailId, ticketCountingScreenId],
         queryFn: () => TicketCountingScreenRepo.getBigScreenData(ticketRewardWorkOrderDetailId, ticketCountingScreenId, params)
+    })
+}
+
+const useGetBigScreenStatistics = (params?: { startDate?: string,
+    endDate?: string,
+    ticketPeriodId?: string,
+    performerId?: string}) => {
+    return useQuery({
+        queryKey: [TicketRewardCountingScreenQueryKey.getBigScreenStatistics, params],
+        queryFn: () => TicketCountingScreenRepo.getBigScreenStatistics(params)
+    })
+}
+
+const useGetSmallScreenStatistics = (params?: { startDate?: string,
+    endDate?: string,
+    performerId?: string}) => {
+    return useQuery({
+        queryKey: [TicketRewardCountingScreenQueryKey.getSmallScreenStatistics, params],
+        queryFn: () => TicketCountingScreenRepo.getSmallScreenStatistics(params)
     })
 }
 
@@ -87,6 +108,8 @@ export const useTicketRewardCountingScreen = () => {
         useGetSmallScreens,
         useGetBigScreens,
         usePerformCountingMutation,
-        useUpdateCountingScreenMutation
+        useUpdateCountingScreenMutation,
+        useGetBigScreenStatistics,
+        useGetSmallScreenStatistics
     }
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useState} from "react";
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -25,7 +25,6 @@ import {
     BarChartBigIcon,
     BookCheckIcon,
     BookOpenIcon,
-    BookTextIcon,
     ClipboardPenIcon,
     CreditCardIcon,
     LayoutDashboardIcon,
@@ -35,13 +34,13 @@ import {
     ReceiptIcon,
     TruckIcon,
 } from "lucide-react-native";
-import { useUser } from "@/src/hooks";
-import { t } from "i18next";
-import { RootStackParamList } from "../../navigation/types";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
-import { Paths } from "../../navigation/paths";
-import { API_URL } from "../../services/instance";
+import {useUser} from "@/src/hooks";
+import {t} from "i18next";
+import {RootStackParamList} from "../../navigation/types";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {useNavigation} from "@react-navigation/native";
+import {Paths} from "../../navigation/paths";
+import {API_URL} from "../../services/instance";
 import * as Updates from 'expo-updates';
 
 const RewardScreen = () => {
@@ -118,6 +117,12 @@ const RewardScreen = () => {
             icon: BarChartBigIcon,
             label: "Báo cáo so cùi\n theo nhân viên",
             path: Paths.TicketStubCompareReportCreatedByUserScreen
+        },
+
+        {
+            icon: BarChartBigIcon,
+            label: "Báo cáo kiểm đếm\n theo người thực hiện",
+            path: Paths.TicketCountingScreenReportScreen
         },
     ];
 

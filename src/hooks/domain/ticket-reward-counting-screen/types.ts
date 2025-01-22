@@ -1,3 +1,5 @@
+import {QuantityByPrizeStructureDetailRes} from "@/src/hooks/domain/ticket-comparison/types";
+
 export interface TicketCountingScreenRes {
     ticketCountingScreenId: string;
     ticketRewardedWorkOrderDetailId?: string;
@@ -203,3 +205,24 @@ export interface TicketRewardedWorkOrderDetailCountingScreenRes {
     requestActionDescription?: string;
     ticketCountingScreens: TicketCountingScreenRes[];
 }
+
+
+export interface TicketCountingStatisticBigPrizeScreenRes {
+    ticketPeriodId?: string;
+    rewardDate?: string;
+    performDate?: string;
+    quantity?: number;
+    prizeStructureDetailId?: string;
+    totalTicketReward?: number;
+    performerId?: string;
+    quantityByRewardType: QuantityByPrizeStructureDetailRes[];
+    totalTicket?: number;
+}
+
+
+export interface TicketCountingStatisticSmallPrizeScreenRes {
+    performDate?: string;
+    performerId?: string;
+    quantity?: number;
+}
+

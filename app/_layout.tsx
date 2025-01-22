@@ -111,6 +111,8 @@ import TicketNonConsumedResultByTicketPeriodReportScreen
 import TicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/TicketRewardCountingScreen";
 import EditTicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/EditTicketRewardCountingScreen";
 import { SignUp } from "../src/screens/auth/signup";
+import TicketCountingScreenReportScreen
+    from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -272,6 +274,9 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketRewardCountingScreen} component={TicketRewardCountingScreen} />
                                         <Stack.Screen name={Paths.EditTicketRewardCountingDetailScreen} component={EditTicketRewardCountingScreen} />
                                         <Stack.Screen name={Paths.TicketNonConsumedResultByTicketPeriodReportScreen} component={TicketNonConsumedResultByTicketPeriodReportScreen} />
+
+                                        {/* Báo cáo kiểm đếm theo người thực hiện */}
+                                        <Stack.Screen name={Paths.TicketCountingScreenReportScreen} component={TicketCountingScreenReportScreen} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >
