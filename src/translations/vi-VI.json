@@ -421,7 +421,18 @@
       "deleteAccount": "Xóa tài khoản",
       "doYouWantToDeleteAccount": "Bạn có muốn xóa tài khoản không?",
       "yes": "Cos",
-      "report": "Báo cáo"
+      "report": "Báo cáo",
+      "ticketReturnByZoneReport": "Báo cáo số liệu vé trả lại theo khu vực",
+      "ticketByRewardedOrder":"Số vé theo bảng kê",
+      "totalTicketByRewardedOrder": "Tổng cộng số vé theo bảng kê",
+      "selectZone": "Chọn khu vực",
+      "selectAgency": "Chọn đại lý",
+      "zone": "Khu vực",
+      "ticketReturnAtZoneByTicketPeriodReport": "Báo cáo theo dõi vé trả lại các khu vực theo kỳ vé",
+      "rewardedOrderReturnAmount": "Số lượng phiếu trả lại",
+      "ticketReturnByNumberAmount": "Số lượng vé trả lại",
+      "increase/decrease": "Tăng/ giảm",
+      "viewTotal": "Xem tổng cộng"
     },
     "com": {
       "redundant": "Thừa",

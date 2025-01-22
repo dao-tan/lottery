@@ -10,6 +10,7 @@ import { PaymentOrderUpdateWorkflowRequestReq } from '../paymen-order/types';
 const enum TicketReturnOrderQueryKey {
   getAllTicketRewardCompany = 'getAllTicketRewardCompany',
   getByIdTicketRewardCompany = 'getByIdTicketRewardCompany',
+  getReturnAtZoneReport = 'getReturnAtZoneReport'
 }
 
 const useGetAllTicketReturnOrderCompanyQuery = (params?: ReturnOrderParams) => {
@@ -94,6 +95,12 @@ const useUpdateWorkflowRequestCompanyMutation = () => {
     },
   });
 };
+const useGetReturnAtZoneReportReturnAtZoneReport = (params: {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
+    return useQuery({
+        queryKey: [TicketReturnOrderQueryKey.getReturnAtZoneReport, params],
+        queryFn: () => TicketReturnOrderCompanyService.getReturnAtZoneReportReturnAtZoneReport(params),
+    });
+};
 export const useTicketReturnOrderCompany = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketReturnOrderQueryKey[]) =>
@@ -105,8 +112,9 @@ export const useTicketReturnOrderCompany = () => {
     invalidateQuery,
     useGetAllTicketReturnOrderCompanyQuery,
     useTicketReturnOrderCompanyByIdQuery,
-   useTickerReturnOrderCompanyUpdateMutation,
+    useTickerReturnOrderCompanyUpdateMutation,
     useTickerReturnOrderCompanyCreateMutation,
- useUpdateWorkflowRequestCompanyMutation
+    useUpdateWorkflowRequestCompanyMutation,
+    useGetReturnAtZoneReportReturnAtZoneReport
   };
 };

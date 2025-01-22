@@ -80,6 +80,12 @@ const useConfirmTicketReturnCounting1StOrderMutation = () => {
         },
     });
 }
+const useGetDetailByZoneQuery = (params?: { zoneId: string, agencyId: string }) => {
+    return useQuery({
+        queryKey: [TicketReturnCounting1stOrderQueryKeys.getDetailByZone, params],
+        queryFn: () => TicketReturnCounting1stOrderRepo.getDetailByZone(params),
+    });
+};
 
 export const useTicketReturnCounting1StOrder = () => {
     return {
@@ -87,6 +93,7 @@ export const useTicketReturnCounting1StOrder = () => {
         useGetByIdTicketReturnCounting1StOrderQuery,
         useUpdateTicketReturnCounting1StOrderMutation,
         useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation,
-        useConfirmTicketReturnCounting1StOrderMutation
+        useConfirmTicketReturnCounting1StOrderMutation,
+        useGetDetailByZoneQuery
     }
 }

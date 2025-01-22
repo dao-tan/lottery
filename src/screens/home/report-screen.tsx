@@ -12,6 +12,7 @@ import {
     VStack,
 } from "../../components/ui";
 import {
+    BookMarkedIcon,
     ClipboardCheck,
     FileDownIcon,
     LucideIcon,
@@ -34,6 +35,16 @@ const ReportScreen = () => {
             icon: PrinterIcon,
             label: t('lottery.ticketPrintingPlan'),
             path: Paths.TicketPrintingPlanScreen
+        },
+        {
+            icon: BookMarkedIcon,
+            label: t('lottery.ticketReturnByZoneReport'),
+            path: Paths.TicketReturnByZoneReportScreen
+        },       
+        {
+            icon: ClipboardCheck,
+            label: t('lottery.ticketReturnAtZoneByTicketPeriodReport'),
+            path: Paths.TicketReturnAtZoneByTicketPeriodReportScreen
         },
     ];
     const options2 = [
