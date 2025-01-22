@@ -6,6 +6,7 @@ import {
   User,
   SlidersHorizontal,
   PrinterIcon,
+  PieChartIcon,
 } from "lucide-react-native";
 import { Box } from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
@@ -17,6 +18,7 @@ import AgencyScreen from "./agency";
 import RewardScreen from "./reward";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
+import ReportScreen from "./report-screen";
 
 
 const bottomTabs = [
@@ -50,6 +52,12 @@ const bottomTabs = [
     label: t('lottery.releasePlanManagementSubsystem'),
     screen: <ReleasePlanManagementSubsystem />,
     permission: 'nav.releasePlanManagementSubsystem', // Always visible
+  },
+  {
+    icon: PieChartIcon,
+    label: t('lottery.report'),
+    screen: <ReportScreen />,//tu them vao
+    permission: 'nav.reports', // Always visible
   },
   {
     icon: User,

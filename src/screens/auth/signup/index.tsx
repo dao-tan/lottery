@@ -39,29 +39,36 @@ import { Pressable } from "@/src/components/ui/pressable";
 import useRouter from "@unitools/router";
 import { AuthLayout } from "../layout";
 import React from "react";
+import { t } from "i18next";
+import { useNavigation } from "expo-router";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "../../../navigation/types";
+import { CommonActions } from "@react-navigation/native";
+import { Paths } from "../../../navigation/paths";
 
 const signUpSchema = z.object({
-  email: z.string().min(1, "Email is required").email(),
+  email: z.string().min(1, t('lottery.emailRequired')
+  ).email(),
   password: z
     .string()
-    .min(6, "Must be at least 8 characters in length")
-    .regex(new RegExp(".*[A-Z].*"), "One uppercase character")
-    .regex(new RegExp(".*[a-z].*"), "One lowercase character")
-    .regex(new RegExp(".*\\d.*"), "One number")
-    .regex(
-      new RegExp(".*[`~<>?,./!@#$%^&*()\\-_+=\"'|{}\\[\\];:\\\\].*"),
-      "One special character"
-    ),
+    .min(6, t('lottery.passwordMinLength')),
+  // .regex(new RegExp(".*[A-Z].*"), t('lottery.passwordUppercase'))
+  // .regex(new RegExp(".*[a-z].*"), t('lottery.passwordLowercase'))
+  //.regex(new RegExp(".*\\d.*"), "One number")
+  // .regex(
+  //   new RegExp(".*[`~<>?,./!@#$%^&*()\\-_+=\"'|{}\\[\\];:\\\\].*"),
+  //   t("lottery.passwordSpecialChar")
+  // ),
   confirmpassword: z
     .string()
-    .min(6, "Must be at least 8 characters in length")
-    .regex(new RegExp(".*[A-Z].*"), "One uppercase character")
-    .regex(new RegExp(".*[a-z].*"), "One lowercase character")
-    .regex(new RegExp(".*\\d.*"), "One number")
-    .regex(
-      new RegExp(".*[`~<>?,./!@#$%^&*()\\-_+=\"'|{}\\[\\];:\\\\].*"),
-      "One special character"
-    ),
+    .min(6, t('lottery.passwordMinLength')),
+  // .regex(new RegExp(".*[A-Z].*"), t('lottery.passwordUppercase'))
+  // .regex(new RegExp(".*[a-z].*"), t('lottery.passwordLowercase'))
+  // .regex(new RegExp(".*\\d.*"), "One number")
+  // .regex(
+  //   new RegExp(".*[`~<>?,./!@#$%^&*()\\-_+=\"'|{}\\[\\];:\\\\].*"),
+  //   t("lottery.passwordSpecialChar")
+  // ),
   rememberme: z.boolean().optional(),
 });
 type SignUpSchemaType = z.infer<typeof signUpSchema>;
@@ -80,11 +87,11 @@ const SignUpWithLeftBackground = () => {
   const onSubmit = (data: SignUpSchemaType) => {
     if (data.password === data.confirmpassword) {
       toast.show({
-        placement: "bottom right",
+        placement: "top right",
         render: ({ id }) => {
           return (
             <Toast nativeID={id} variant="solid" action="success">
-              <ToastTitle>Success</ToastTitle>
+              <ToastTitle>{t("lottery.success")}</ToastTitle>
             </Toast>
           );
         },
@@ -120,13 +127,20 @@ const SignUpWithLeftBackground = () => {
     Keyboard.dismiss();
     handleSubmit(onSubmit)();
   };
-  const router = useRouter();
+  type PersonalInfoSectionNavigationProp = StackNavigationProp<RootStackParamList>;
+  const navigation = useNavigation<PersonalInfoSectionNavigationProp>();
+
   return (
     <VStack className="max-w-[440px] w-full" space="md">
       <VStack className="md:items-center" space="md">
         <Pressable
           onPress={() => {
-            router.back();
+            navigation.dispatch(
+              CommonActions.reset({
+                index: 0,
+                routes: [{ name: Paths.SignIn }],
+              })
+            );
           }}
         >
           <Icon
@@ -137,16 +151,15 @@ const SignUpWithLeftBackground = () => {
         </Pressable>
         <VStack>
           <Heading className="md:text-center" size="3xl">
-            Sign up
+            {t("lottery.signUp")}
           </Heading>
-          <Text>Sign up and start using gluestack</Text>
         </VStack>
       </VStack>
       <VStack className="w-full">
         <VStack space="xl" className="w-full">
           <FormControl isInvalid={!!errors.email}>
             <FormControlLabel>
-              <FormControlLabelText>Email</FormControlLabelText>
+              <FormControlLabelText>{t("lottery.email")}</FormControlLabelText>
             </FormControlLabel>
             <Controller
               name="email"
@@ -186,7 +199,7 @@ const SignUpWithLeftBackground = () => {
           </FormControl>
           <FormControl isInvalid={!!errors.password}>
             <FormControlLabel>
-              <FormControlLabelText>Password</FormControlLabelText>
+              <FormControlLabelText>{t("lottery.password")}</FormControlLabelText>
             </FormControlLabel>
             <Controller
               defaultValue=""
@@ -208,7 +221,7 @@ const SignUpWithLeftBackground = () => {
                 <Input>
                   <InputField
                     className="text-sm"
-                    placeholder="Password"
+                    placeholder={t("lottery.password")}
                     value={value}
                     onChangeText={onChange}
                     onBlur={onBlur}
@@ -231,7 +244,7 @@ const SignUpWithLeftBackground = () => {
           </FormControl>
           <FormControl isInvalid={!!errors.confirmpassword}>
             <FormControlLabel>
-              <FormControlLabelText>Confirm Password</FormControlLabelText>
+              <FormControlLabelText>{t('lottery.confirmPassword')}</FormControlLabelText>
             </FormControlLabel>
             <Controller
               defaultValue=""
@@ -252,7 +265,7 @@ const SignUpWithLeftBackground = () => {
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input>
                   <InputField
-                    placeholder="Confirm Password"
+                    placeholder={t("lottery.confirmPassword")}
                     className="text-sm"
                     value={value}
                     onChangeText={onChange}
@@ -278,7 +291,7 @@ const SignUpWithLeftBackground = () => {
             </FormControlError>
           </FormControl>
 
-          <Controller
+          {/* <Controller
             name="rememberme"
             defaultValue={false}
             control={control}
@@ -298,14 +311,14 @@ const SignUpWithLeftBackground = () => {
                 </CheckboxLabel>
               </Checkbox>
             )}
-          />
+          /> */}
         </VStack>
 
         <VStack className="w-full my-7" space="lg">
           <Button className="w-full" onPress={handleSubmit(onSubmit)}>
-            <ButtonText className="font-medium">Sign up</ButtonText>
+            <ButtonText className="font-medium">{t("lottery.signUp")}</ButtonText>
           </Button>
-          <Button
+          {/* <Button
             variant="outline"
             action="secondary"
             className="w-full gap-1"
@@ -315,18 +328,23 @@ const SignUpWithLeftBackground = () => {
               Continue with Google
             </ButtonText>
             <ButtonIcon as={GoogleIcon} />
-          </Button>
+          </Button> */}
         </VStack>
         <HStack className="self-center" space="sm">
-          <Text size="md">Already have an account?</Text>
-          <Link href="/auth/signin">
-            <LinkText
-              className="font-medium text-primary-700 group-hover/link:text-primary-600 group-hover/pressed:text-primary-700"
-              size="md"
-            >
-              Login
-            </LinkText>
-          </Link>
+          <Text size="md">{t("lottery.alreadyAccount")}</Text>
+          <Text onPress={() => {
+            navigation.dispatch(
+              CommonActions.reset({
+                index: 0,
+                routes: [{ name: Paths.SignIn }],
+              })
+            );
+          }}
+            className="font-medium text-primary-700 group-hover/link:text-primary-600 group-hover/pressed:text-primary-700"
+            size="md"
+          >
+            {t("lottery.login")}
+          </Text>
         </HStack>
       </VStack>
     </VStack>
