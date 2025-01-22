@@ -14,6 +14,7 @@ import {
 import {
     ClipboardCheck,
     FileDownIcon,
+    FileText,
     LucideIcon,
     PrinterIcon,
     TruckIcon,
@@ -35,12 +36,22 @@ const ReportScreen = () => {
             label: t('lottery.ticketPrintingPlan'),
             path: Paths.TicketPrintingPlanScreen
         },
+        {
+            icon: FileText,
+            label: t('lottery.ticketConsumptionResultSummaryReportScreen'),
+            path: Paths.TicketConsumptionResultSummaryReportScreen
+        },
     ];
     const options2 = [
         {
             icon: FileDownIcon,
             label: t('lottery.ticketPrintingStockIn'),
             path: Paths.TicketPrintingStockInScreen
+        },
+        {
+            icon: FileText,
+            label: t('lottery.rewardDetailReport'),
+            path: Paths.TicketRewardDetailReportScreen
         },
     ];
 

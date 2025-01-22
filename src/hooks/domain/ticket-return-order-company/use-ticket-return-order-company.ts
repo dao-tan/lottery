@@ -10,6 +10,7 @@ import { PaymentOrderUpdateWorkflowRequestReq } from '../paymen-order/types';
 const enum TicketReturnOrderQueryKey {
   getAllTicketRewardCompany = 'getAllTicketRewardCompany',
   getByIdTicketRewardCompany = 'getByIdTicketRewardCompany',
+  getTicketConsumptionResultSummaryReport = 'getTicketConsumptionResultSummaryReport',
 }
 
 const useGetAllTicketReturnOrderCompanyQuery = (params?: ReturnOrderParams) => {
@@ -94,6 +95,13 @@ const useUpdateWorkflowRequestCompanyMutation = () => {
     },
   });
 };
+
+const useGetTicketConsumptionResultSummaryReport = (query: {ticketPeriodId: string}) => {
+  return useQuery({
+    queryKey: [TicketReturnOrderQueryKey.getTicketConsumptionResultSummaryReport,query],
+    queryFn: () => TicketReturnOrderCompanyService.getTicketConsumptionResultSummaryReport(query),
+  });
+};
 export const useTicketReturnOrderCompany = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketReturnOrderQueryKey[]) =>
@@ -105,8 +113,9 @@ export const useTicketReturnOrderCompany = () => {
     invalidateQuery,
     useGetAllTicketReturnOrderCompanyQuery,
     useTicketReturnOrderCompanyByIdQuery,
-   useTickerReturnOrderCompanyUpdateMutation,
+    useTickerReturnOrderCompanyUpdateMutation,
     useTickerReturnOrderCompanyCreateMutation,
- useUpdateWorkflowRequestCompanyMutation
+    useUpdateWorkflowRequestCompanyMutation,
+    useGetTicketConsumptionResultSummaryReport
   };
 };

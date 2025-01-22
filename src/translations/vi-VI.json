@@ -421,7 +421,10 @@
       "deleteAccount": "Xóa tài khoản",
       "doYouWantToDeleteAccount": "Bạn có muốn xóa tài khoản không?",
       "yes": "Cos",
-      "report": "Báo cáo"
+      "report": "Báo cáo",
+      "amount(ticket)": "Số lượng(Vé)",
+      "price(tax)(vnd)": "Giá trị (có thuế ) (Đồng)",
+      "rewardExceptSKT": "Trả thưởng trừ SKT"
     },
     "com": {
       "redundant": "Thừa",
@@ -464,7 +467,10 @@
       "amountHasChecked*": "SL kiểm đếm",
       "technicalError": "Sai kĩ thuật",
       "total(VND)": "Thành tiền (đồng)",
-      "character": "Ký tự"
+      "character": "Ký tự",
+      "code": "Mã",
+      "type": "Loại",
+      "totalByOrder": "Tổng số theo Bảng kê"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",

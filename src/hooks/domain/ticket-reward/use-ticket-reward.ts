@@ -5,6 +5,7 @@ import { TicketRewardService } from './ticket-reward.service';
 
 const enum TicketRewardKey {
   checkAdvancedRewardByTicketId = 'checkAdvancedRewardByTicketId',
+  getRewardDetailReport = 'getRewardDetailReport'
 }
 
 const useCheckAdvancedRewardByTicketIdQuery = ({id}:{id:string}) => {
@@ -98,6 +99,13 @@ const useCheckAdvancedRewardByTicketIdQuery = ({id}:{id:string}) => {
 //     },
 //   });
 // };
+const useGetRewarDetailReport= (query: {start: string, end: string, ticketTypePriceId: string}) => {
+  return useQuery({
+    queryKey: [TicketRewardKey.getRewardDetailReport,query],
+    queryFn: () => TicketRewardService.getRewardDetailReport(query),
+  });
+};
+
 export const useTicketReward = () => {
    const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketRewardKey[]) =>
@@ -106,12 +114,13 @@ export const useTicketReward = () => {
     });
   return {
     invalidateQuery,
-    useCheckAdvancedRewardByTicketIdQuery
+    useCheckAdvancedRewardByTicketIdQuery,
 //     useTicketRewardWordOrderByIdQuery: useTicketRewardWByIdQuery,
 //     useGetAllTicketRewardWordOrderQuery,
 //     useUpdateWorkflowRequestMutation,
 //     useUpdateTicketRewardWordOrderMutation,
 //     useCreateTicketRewardWordOrderMutation,
 //  useUpdateStatusMutation
+    useGetRewarDetailReport
   };
 };

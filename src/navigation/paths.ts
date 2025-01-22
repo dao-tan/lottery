@@ -96,5 +96,11 @@ export const enum Paths {
 
   TicketRewardCountingScreen = "TicketRewardCountingScreen",
   TicketRewardCountingDetailScreen = "TicketRewardCountingDetailScreen",
-  EditTicketRewardCountingDetailScreen = "EditTicketRewardCountingDetailScreen"
+  EditTicketRewardCountingDetailScreen = "EditTicketRewardCountingDetailScreen",
+
+  //Báo cáo tổng hợp kết quả tiêu thụ vé
+  TicketConsumptionResultSummaryReportScreen = "TicketConsumptionResultSummaryReportScreen",
+
+  //Báo cáo chi tiết trả thưởng
+  TicketRewardDetailReportScreen = "TicketRewardDetailReportScreen"
 }

@@ -47,3 +47,20 @@ export interface CompanyTicketReturnOrderUpdateReq {
     isUsed: boolean | null;
     statusId: string | null;
 }
+
+export interface TicketConsumptionResultSummaryReportRes {
+    totalPrintedQuantity: number;
+    totalPrintedAmount: number;
+    totalStockQuantity: number;
+    totalStockAmount: number;
+    totalStockOutQuantity: number;
+    totalStockOutAmount: number;
+    totalReturnedQuantity: number;
+    totalReturnedAmount: number;
+    totalConsumedQuantity: number;
+    totalConsumedAmount: number;
+    ticketTypeName?: string;
+    ticketTypePrice?: number;
+    ticketPeriodId?: string;
+    rewardDate: string;
+}

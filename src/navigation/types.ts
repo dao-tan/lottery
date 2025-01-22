@@ -103,6 +103,12 @@ export type RootStackParamList = {
 
   [Paths.TicketRewardCountingDetailScreen]: { id: string };
   [Paths.EditTicketRewardCountingDetailScreen]: { id: string };
+  
+  //Báo cáo tổng hợp kết quả tiêu thụ vé
+  [Paths.TicketConsumptionResultSummaryReportScreen]: { id: string };
+  
+  //Báo cáo chi tiết trả thưởng
+  [Paths.TicketRewardDetailReportScreen]: { id: string };
 };
 
 
