@@ -47,3 +47,24 @@ export interface CompanyTicketReturnOrderUpdateReq {
     isUsed: boolean | null;
     statusId: string | null;
 }
+export interface TicketReturnAtZoneByPeriodReportRes {
+    agencyId: string ;
+    agencyName : string ;
+    zoneId: string;
+    zoneName: string;
+
+    rewardedOrderReturnDifference: number;
+    ticketReturnDifference: number;
+
+    newRewardedOrderReturnAmount: number;
+    newTicketReturnAmount: number;
+    newTicketPeriodId: string;
+    newRewardDate?: string;
+    newTicketTypePrice?: string;
+
+    oldRewardedOrderReturnAmount: number;
+    oldTicketReturnAmount: number;
+    oldTTicketPeriodId: string;
+
+    details?: TicketReturnAtZoneByPeriodReportRes[];
+}

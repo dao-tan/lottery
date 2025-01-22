@@ -2,7 +2,7 @@ import { tap } from "lodash";
 import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq } from "./types";
+import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq, TicketReturnAtZoneByPeriodReportRes } from "./types";
 import { ReturnOrderParams } from "../ticket-return-order-agency/types";
 import { PaymentOrderUpdateWorkflowRequestReq } from "../paymen-order/types";
 
@@ -13,19 +13,24 @@ export const TicketReturnOrderCompanyService = {
             params: {...params }
         })).data.data;
     },
-   async getById(id: string) {
+    async getById(id: string) {
         return (await apiClient.get<Response<CompanyTicketReturnOrderRes>>(`api/company-ticket-return-orders/${id}`)).data.data
     },
-  async  create(body: CompanyTicketReturnOrderCreateReq) {
+    async  create(body: CompanyTicketReturnOrderCreateReq) {
         return (await apiClient.post<Response<CompanyTicketReturnOrderRes>>('api/company-ticket-return-orders', body)).data.data
     },
-  async  update(id: string, body: CompanyTicketReturnOrderUpdateReq) {
+    async  update(id: string, body: CompanyTicketReturnOrderUpdateReq) {
         return (await apiClient.put<Response<CompanyTicketReturnOrderRes>>(`api/company-ticket-return-orders/${id}`, body)).data.data
     },
-   async delete(id: string) {
+    async delete(id: string) {
         return (await apiClient.delete<Response<boolean>>(`api/company-ticket-return-orders/${id}`)).data.data;
     },
-     async  updateWorkflowRequest(id: string, request: PaymentOrderUpdateWorkflowRequestReq) {
-            return (await apiClient.put<Response<CompanyTicketReturnOrderRes>>(`/api/company-ticket-return-orders/${encodeURIComponent(id)}/workflow-request`, request)).data.data;
-        }
+    async updateWorkflowRequest(id: string, request: PaymentOrderUpdateWorkflowRequestReq) {
+        return (await apiClient.put<Response<CompanyTicketReturnOrderRes>>(`/api/company-ticket-return-orders/${encodeURIComponent(id)}/workflow-request`, request)).data.data;
+    },
+    async getReturnAtZoneReportReturnAtZoneReport(params: {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) {
+        return (await (apiClient.get<Response<TicketReturnAtZoneByPeriodReportRes[]>>(`api/company-ticket-return-orders/return-at-zone-by-ticket-period-report`, {
+            params: params
+        }))).data.data;
+    }
 };
