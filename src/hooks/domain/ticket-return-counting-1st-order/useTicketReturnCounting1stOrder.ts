@@ -11,7 +11,8 @@ const enum TicketReturnCounting1stOrderQueryKeys {
     getAll = "getAll",
     getById = "getById",
     getDetailByZone = "getDetailByZone",
-    getByIdOrQuantity = "getByIdOrQuantity"
+    getByIdOrQuantity = "getByIdOrQuantity",
+    getReportByZone = "getReportByZone",
 }
 
 const useGetAllTicketReturnCounting1StOrderQuery = (params?: {
@@ -80,6 +81,12 @@ const useConfirmTicketReturnCounting1StOrderMutation = () => {
         },
     });
 }
+const useGetDataQuickReportByZone = () => {
+    return useQuery({
+        queryKey: [TicketReturnCounting1stOrderQueryKeys.getReportByZone],
+        queryFn: () => TicketReturnCounting1stOrderRepo.getDataQuickReportByZone(),
+    });
+}
 
 export const useTicketReturnCounting1StOrder = () => {
     return {
@@ -87,6 +94,7 @@ export const useTicketReturnCounting1StOrder = () => {
         useGetByIdTicketReturnCounting1StOrderQuery,
         useUpdateTicketReturnCounting1StOrderMutation,
         useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation,
-        useConfirmTicketReturnCounting1StOrderMutation
+        useConfirmTicketReturnCounting1StOrderMutation,
+        useGetDataQuickReportByZone
     }
 }

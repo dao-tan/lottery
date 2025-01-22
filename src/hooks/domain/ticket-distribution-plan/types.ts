@@ -96,3 +96,24 @@ export interface TicketDistributionPlanDetailUpdateReq {
 export interface TicketDistributionPlanUpdateWorkflowRequestReq {
     requestId?: string;
 }
+
+export interface TicketDistributionPlanReportRes {
+    businessAgencyId?: string;
+    businessAgencyName?: string;
+    businessAgencyProvinceId?: string;
+    businessAgencyProvince?: string;
+    ticketPeriodId?: string;
+    ticketPeriodIdPrevious?: string;
+    ticketTreeQuantity?: number;
+    ticketTreeQuantityPrevious?: number;
+    totalTicketTreeQuantity?: number;
+    totalTicketTreeQuantityPrevious?: number;
+    ticketQuantity?: number;
+    ticketQuantityPrevious?: number;
+    totalTicketQuantity?: number;
+    totalTicketQuantityPrevious?: number;
+    differenceQuantity?: number;
+    totalDifferenceQuantity?: number;
+    ticketTypePrice?: number;
+    details: TicketDistributionPlanReportRes[];
+}

@@ -140,16 +140,6 @@ export interface TicketReturnCounting2stOrderReportRes {
     performName?: string;
     performDate?: string;
 }
-export interface TicketReturnCounting2stOrderReportRes {
-    agencyId?: string;
-    ticketPeriodId?: string;
-    agencyName?: string;
-    zone?: string;
-    countedQuantity?: number;
-    performId?: string;
-    performName?: string;
-    performDate?: string;
-}
 
 export interface ReturnOrderReportParams
 {

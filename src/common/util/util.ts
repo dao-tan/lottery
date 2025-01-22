@@ -60,11 +60,13 @@ export const isNullOrWhiteSpace = (str: string| null) => {
 
 
 export const toDotNumberUnit = (value: number) => {
-    if (!value)
-    {
+    if (value === null || value === undefined) {
         return value;
     }
 
-    let nbr = Number((value + '').replace(/,|-/g, ""));
-    return (nbr + '').replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
-}
+    const isNegative = value < 0;
+    let nbr = Number((Math.abs(value) + '').replace(/,/g, ""));
+    let formattedNumber = (nbr + '').replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+
+    return isNegative ? `-${formattedNumber}` : formattedNumber;
+};

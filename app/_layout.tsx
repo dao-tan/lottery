@@ -111,6 +111,8 @@ import TicketNonConsumedResultByTicketPeriodReportScreen
 import TicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/TicketRewardCountingScreen";
 import EditTicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/EditTicketRewardCountingScreen";
 import { SignUp } from "../src/screens/auth/signup";
+import TicketReturnAtZoneReportScreen from "@/src/screens/ticket-at-zone-report/ticket-at-zone-report-screen";
+import TicketDistributionPlanReportScreen from "@/src/screens/ticket-distribution-plan-report/ticket-distribution-plan-report-screen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -272,6 +274,11 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketRewardCountingScreen} component={TicketRewardCountingScreen} />
                                         <Stack.Screen name={Paths.EditTicketRewardCountingDetailScreen} component={EditTicketRewardCountingScreen} />
                                         <Stack.Screen name={Paths.TicketNonConsumedResultByTicketPeriodReportScreen} component={TicketNonConsumedResultByTicketPeriodReportScreen} />
+
+                                        {/* Báo cáo nhanh vé trả lại thu hồi tại các khu vực */}
+                                        <Stack.Screen name={Paths.TicketReturnAtZoneReportScreen} component={TicketReturnAtZoneReportScreen} />
+                                        {/* Báo cáo kế hoạch phân phối vé xổ số truyền thống */}
+                                        <Stack.Screen name={Paths.TicketDistributionPlanReportScreen} component={TicketDistributionPlanReportScreen} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

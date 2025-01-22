@@ -6,6 +6,7 @@ import {
     TicketReturnCounting1stOrderRes,
     TicketReturnCounting1stOrderUpdateReq,
     TicketReturnCounting1stOrderUpdateWorkflowRequestReq,
+    TicketReturnQuickReportByZoneRes,
     TicketReturnReportByZoneRes
 } from "./types";
 import {Response} from "@/src/hooks/response.types";
@@ -78,5 +79,12 @@ export const TicketReturnCounting1stOrderRepo = {
         return (await apiClient.get<Response<TicketReturnCounting1stOrderRes>>(`api/ticket-return-counting-1st-orders/${ticketReturnCounting1stOrderId}/id-or-quantity`, {
             params: { ticketReturnCounting1stOrderIdOrQuantity: encodeURIComponent(idOrQuantity) }
         })).data.data;
-    }
+    },
+    async getDataQuickReportByZone(params?: { zoneId: string }) {
+        return (await apiClient.get<Response<TicketReturnQuickReportByZoneRes[]>>(`api/ticket-return-counting-1st-orders/quick-report-by-zone`,
+            {
+                params: { ...params }
+            }
+        )).data.data;
+    },
 };

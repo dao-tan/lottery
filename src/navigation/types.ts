@@ -103,6 +103,11 @@ export type RootStackParamList = {
 
   [Paths.TicketRewardCountingDetailScreen]: { id: string };
   [Paths.EditTicketRewardCountingDetailScreen]: { id: string };
+
+  //Báo cáo nhanh vé trả lại thu hồi tại các khu vực
+  [Paths.TicketReturnAtZoneReportScreen]: undefined;
+  // Báo cáo kế hoạch phân phối vé xổ số truyền thống
+  [Paths.TicketDistributionPlanReportScreen]: undefined;
 };
 
 

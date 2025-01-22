@@ -35,6 +35,16 @@ const ReportScreen = () => {
             label: t('lottery.ticketPrintingPlan'),
             path: Paths.TicketPrintingPlanScreen
         },
+        {
+            icon: FileDownIcon,
+            label: t('lottery.ticketAtZoneReport'),
+            path: Paths.TicketReturnAtZoneReportScreen
+        },
+        {
+            icon: FileDownIcon,
+            label: t('lottery.ticketDistributionPlanReprot'),
+            path: Paths.TicketDistributionPlanReportScreen
+        },
     ];
     const options2 = [
         {
@@ -42,6 +52,7 @@ const ReportScreen = () => {
             label: t('lottery.ticketPrintingStockIn'),
             path: Paths.TicketPrintingStockInScreen
         },
+
     ];
 
     const navigationToProfileDetail = () => {
