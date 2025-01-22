@@ -257,16 +257,16 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 <Box>
                     <MobileHeader
                         title={t('lottery.ticketPrintingPlanDetail')}
-                        rightComponent={
-                            res?.statusId === "TICKET_PRINTING_PLAN_STATUS_DONE"
-                                ? null
-                                :
-                                res?.ticketPrintingPlanId != null ? (
-                                    <Pressable onPress={() => navigateToEdit(res.ticketPrintingPlanId)}>
-                                        <Icon as={Edit} className="text-primary" size='xl' />
-                                    </Pressable>
-                                ) : null
-                        }
+                    // rightComponent={
+                    //     res?.statusId === "TICKET_PRINTING_PLAN_STATUS_DONE"
+                    //         ? null
+                    //         :
+                    //         res?.ticketPrintingPlanId != null ? (
+                    //             <Pressable onPress={() => navigateToEdit(res.ticketPrintingPlanId)}>
+                    //                 <Icon as={Edit} className="text-primary" size='xl' />
+                    //             </Pressable>
+                    //         ) : null
+                    // }
                     />
 
                 </Box>

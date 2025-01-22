@@ -313,16 +313,16 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 <Box>
                     <MobileHeader
                         title={t('lottery.paymentOrderDetail')}
-                        rightComponent={
-                            res?.statusId === "PAYMENT_ORDER_STATUS_APPROVED" || res?.statusId === "PAYMENT_ORDER_STATUS_DONE"
-                                ? null
-                                :
-                                res?.paymentOrderId != null ? (
-                                    <Pressable onPress={() => navigateToEdit(res?.paymentOrderId!)}>
-                                        <Icon as={Edit} className="text-primary" size='xl' />
-                                    </Pressable>
-                                ) : null
-                        }
+                    // rightComponent={
+                    //     res?.statusId === "PAYMENT_ORDER_STATUS_APPROVED" || res?.statusId === "PAYMENT_ORDER_STATUS_DONE"
+                    //         ? null
+                    //         :
+                    //         res?.paymentOrderId != null ? (
+                    //             <Pressable onPress={() => navigateToEdit(res?.paymentOrderId!)}>
+                    //                 <Icon as={Edit} className="text-primary" size='xl' />
+                    //             </Pressable>
+                    //         ) : null
+                    // }
                     />
 
                 </Box>

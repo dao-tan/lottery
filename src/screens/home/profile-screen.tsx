@@ -12,6 +12,14 @@ import {
   AvatarFallbackText,
   AvatarImage,
   ScrollView,
+  AlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogHeader,
+  AlertDialogContent,
+  AlertDialogCloseButton,
+  CloseIcon,
+  AlertDialogBody,
+  AlertDialogFooter,
 } from "../../components/ui";
 import {
   Blinds,
@@ -25,23 +33,38 @@ import {
 import LogoutAlertDialog from "./logout-alert-dialog";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { API_URL } from "../../services/instance";
-import { useNavigation } from "@react-navigation/native";
+import { CommonActions, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import React from "react";
+import React, { useState } from "react";
 import { UserRes } from "../../hooks/domain/user/types";
 import { t } from "i18next";
+import { removeItem } from "../../common/local_storage";
 
 const MobileProfilePage = () => {
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
-    React.useState(false);
+    useState(false);
+  const [openDeleteAlertDialog, setOpenDeleteAlertDialog] =
+    useState(false);
   const { useGetCurrentUserQuery } = useUser();
-
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const { data: userRes, error, isLoading } = useGetCurrentUserQuery();
   // if (isLoading) {
   //   return <ActivityIndicator className="items-center" size="small" />
   // }
+
+  const handleLogout = () => {
+    removeItem('tokenUser');
+    setOpenLogoutAlertDialog(false);
+    // navigation.navigate(Paths.SignIn);
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: Paths.SignIn }],
+      })
+    );
+  };
   return (
     <ScrollView
     //  style={{ display: isActive ? "flex" : "none" }}
@@ -59,11 +82,40 @@ const MobileProfilePage = () => {
           openLogoutAlertDialog={openLogoutAlertDialog}
           setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
         />
+        <Button
+          onPress={() => {
+            setOpenDeleteAlertDialog(true);
+          }}
+        >
+          <ButtonText>{t("lottery.deleteAccount")}</ButtonText>
+        </Button>
       </VStack>
       <LogoutAlertDialog
         setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
         openLogoutAlertDialog={openLogoutAlertDialog}
       />
+      <AlertDialog isOpen={openDeleteAlertDialog} onClose={() => setOpenDeleteAlertDialog(false)}>
+        <AlertDialogBackdrop />
+        <AlertDialogContent className="p-4">
+          <AlertDialogHeader>
+            <Heading>{t("lottery.doYouWantToDeleteAccount")}</Heading>
+            <AlertDialogCloseButton>
+              <Icon as={CloseIcon} />
+            </AlertDialogCloseButton>
+          </AlertDialogHeader>
+          {/* <AlertDialogBody className="" contentContainerClassName="">
+            <Text className="mb-6">{t("lottery.logOutDes")}</Text>
+          </AlertDialogBody> */}
+          <AlertDialogFooter>
+            <Button variant="outline" action="secondary" onPress={() => setOpenDeleteAlertDialog(false)}>
+              <ButtonText>{t("lottery.cancel")}</ButtonText>
+            </Button>
+            <Button action="negative" onPress={handleLogout}>
+              <ButtonText className="text-white">{t("lottery.yes")}</ButtonText>
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </ScrollView>
   );
 };
@@ -187,5 +239,4 @@ const LogoutButton = ({ setOpenLogoutAlertDialog }: any) => {
     </Button>
   );
 };
-
 export default MobileProfilePage;

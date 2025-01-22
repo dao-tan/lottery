@@ -110,6 +110,7 @@ import TicketNonConsumedResultByTicketPeriodReportScreen
     from "@/src/screens/ticket-non-consumed-result-by-ticket-period-report-screen/TicketNonConsumedResultByTicketPeriodReportScreen";
 import TicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/TicketRewardCountingScreen";
 import EditTicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/EditTicketRewardCountingScreen";
+import { SignUp } from "../src/screens/auth/signup";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -169,13 +170,11 @@ function MainAppComponent() {
                         }}
                     >
                         {
-                            // progress || syncMessage ? (
-                            //     <CodePushLoading progress={progress} subHeader={syncMessage} />
-                            // ) :
                             <NavigationIndependentTree>
                                 <NavigationContainer theme={MyTheme} i18nIsDynamicList={true}>
                                     <Stack.Navigator screenOptions={{ headerShown: false }}>
                                         <Stack.Screen component={SignIn} name={Paths.SignIn} />
+                                        <Stack.Screen component={SignUp} name={Paths.SignUp} />
                                         <Stack.Screen component={BottomTab} name={Paths.Home} />
                                         <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />
                                         <Stack.Screen component={ProfileDetailScreen} name={Paths.ProfileDetailScreen} />

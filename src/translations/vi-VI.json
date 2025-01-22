@@ -380,10 +380,10 @@
       "totalTickets": "Tổng số vé tương ứng",
       "totalNumberVotesPerBag": "Tổng số phiếu/bao",
       "totalVotes": "Tổng số phiếu",
-      "returnTicketCountingScreen":"Màn hình kiểm đếm vé trả lại",
-      "performDate":"Ngày thực hiện",
-      "currentHandoverState":"Hiện trạng bàn giao",
-      "realityQuantity":"Số lượng thực tế",
+      "returnTicketCountingScreen": "Màn hình kiểm đếm vé trả lại",
+      "performDate": "Ngày thực hiện",
+      "currentHandoverState": "Hiện trạng bàn giao",
+      "realityQuantity": "Số lượng thực tế",
       "ticketReturnOrderQuantity": "Số lượng vé ế theo bảng kê",
       "numberOfTicketsActuallyChecked": "Số lượng vé thực kiểm",
       "disproportionComparedToOrder": "Chênh lệch so bảng kê",
@@ -406,7 +406,22 @@
       "inspectQuantity": "Số lượng kiểm đếm",
       "winningNumber": "Lô trúng",
       "winningTicketNumber": "Số trúng",
-      "ticketRewardCountingScreen": "Màn hình làm vé"
+      "ticketRewardCountingScreen": "Màn hình làm vé",
+      "signUp": "Đăng kí",
+      "alreadyAccount": "Đã có tài khoản?",
+      "confirmPassword": "Xác nhận mật khẩu",
+      "password": "Mật khẩu",
+      "emailRequired": "Vui lòng nhập email",
+      "invalidEmail": "Địa chỉ email không hợp lệ",
+      "passwordMinLength": "Phải có ít nhất 6 ký tự",
+      "passwordUppercase": "Phải có ít nhất một chữ hoa",
+      "passwordLowercase": "Phải có ít nhất một chữ thường",
+      "passwordNumber": "Phải có ít nhất một chữ số",
+      "passwordSpecialChar": "Phải có ít nhất một ký tự đặc biệt",
+      "deleteAccount": "Xóa tài khoản",
+      "doYouWantToDeleteAccount": "Bạn có muốn xóa tài khoản không?",
+      "yes": "Cos",
+      "report": "Báo cáo"
     },
     "com": {
       "redundant": "Thừa",
@@ -453,7 +468,7 @@
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
-      "enterEncodeTicket":"Nhập số phiếu mã hóa",
+      "enterEncodeTicket": "Nhập số phiếu mã hóa",
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải."
     }
   }

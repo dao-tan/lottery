@@ -225,7 +225,22 @@
       "ticketsNotEligiblePrizeOrder": "Bảng kê vé không đủ điều kiện lĩnh thưởng",
       "rewardOrderDate": "Reward order date",
       "payPrizeDate": "Pay prize date",
-      "quantity": "Quantity"
+      "quantity": "Quantity",
+      "signUp": "Sign up",
+      "alreadyAccount": "Already have an account?",
+      "confirmPassword": "Confirm password",
+      "password": "Password",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "passwordMinLength": "Must be at least 6 characters in length",
+      "passwordUppercase": "One uppercase character",
+      "passwordLowercase": "One lowercase character",
+      "passwordNumber": "One number",
+      "passwordSpecialChar": "One special character",
+      "deleteAccount": "Delete account",
+      "doYouWantToDeleteAccount": "Do you want to delete account?",
+      "yes": "Yes",
+      "report": "Report"
     },
     "error_boundary": {
       "title": "Oops! Something went wrong.",

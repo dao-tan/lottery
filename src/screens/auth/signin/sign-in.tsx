@@ -123,6 +123,9 @@ function LoginWithOTP() {
   const navigationToOtpScreen = () => {
     navigation.navigate(Paths.OtpScreen, { phoneNumber });
   };
+  const navigationToSignUpScreen = () => {
+    navigation.navigate(Paths.SignUp);
+  };
   const debouncedSearch = debounce((text: string) => {
     setDomain(text)
 
@@ -242,8 +245,10 @@ function LoginWithOTP() {
         }
         {
           (!isInputDomain) && (
-            <HStack className='justify-end'>
+            <HStack className='justify-between'>
               <Text onPress={() => setIsInputDomain(true)} className="font-medium text-primary">{t('lottery.changeDomain')}
+              </Text>
+              <Text onPress={() => navigationToSignUpScreen()} className="font-medium text-primary">{t('lottery.signUp')}
               </Text>
             </HStack>
           )
