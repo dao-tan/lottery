@@ -102,6 +102,9 @@ export type RootStackParamList = {
 
   [Paths.TicketRewardCountingDetailScreen]: { id: string };
   [Paths.EditTicketRewardCountingDetailScreen]: { id: string };
+
+  // Báo cáo kiểm đếm theo người thực hiện
+  [Paths.TicketCountingScreenReportScreen]: undefined
 };
 
 

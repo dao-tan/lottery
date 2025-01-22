@@ -4,6 +4,8 @@ import {
     TicketCountingScreenReq,
     TicketCountingScreenRes,
     TicketCountingSmallPrizeScreenRes,
+    TicketCountingStatisticBigPrizeScreenRes,
+    TicketCountingStatisticSmallPrizeScreenRes,
     TicketRewardedWorkOrderDetailCountingScreenRes,
     TicketRewardedWorkOrderDetailItemPerformReq
 } from "@/src/hooks/domain/ticket-reward-counting-screen/types";
@@ -82,4 +84,18 @@ export const TicketCountingScreenRepo = {
         );
         return response.data.data;
     },
+    async getBigScreenStatistics(params?: { startDate?: string,
+        endDate?: string,
+        ticketPeriodId?: string,
+        performerId?: string}){
+
+        return (await apiClient.get<Response<TicketCountingStatisticBigPrizeScreenRes[]>>(`api/ticket-counting-screens/statistics/big-screens`, { params })).data.data;
+    },
+
+    async getSmallScreenStatistics(params?: { startDate?: string,
+        endDate?: string,
+        performerId?: string}){
+
+        return (await apiClient.get<Response<TicketCountingStatisticSmallPrizeScreenRes[]>>(`api/ticket-counting-screens/statistics/small-screens`, { params })).data.data;
+    }
 }
