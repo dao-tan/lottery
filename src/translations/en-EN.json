@@ -8,9 +8,9 @@
       "initials": "RNB"
     },
     "lottery": {
-      "checkTicket":"Check the winning results",
-      "success":"Success",
-      "shareFeedback":"Share your feedback",
+      "checkTicket": "Check the winning results",
+      "success": "Success",
+      "shareFeedback": "Share your feedback",
       "description": "Describe",
       "login": "Log in",
       "loginToUse": "Login to use the application",
@@ -445,7 +445,9 @@
       "rewardedOrderReturnAmount": "Number of votes returned",
       "ticketReturnByNumberAmount": "Number of returned tickets",
       "increase/decrease": "Increase/decrease",
-      "viewTotal": "See total"
+      "viewTotal": "See total",
+      "ticketConsumptionResultSummaryReport": "Ticket consumption results summary report",
+      "detailRewardReport": "Details of the reward report"
     },
     "com": {
       "redundant": "Excess",

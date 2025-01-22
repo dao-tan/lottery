@@ -48,8 +48,8 @@ export interface CompanyTicketReturnOrderUpdateReq {
     statusId: string | null;
 }
 export interface TicketReturnAtZoneByPeriodReportRes {
-    agencyId: string ;
-    agencyName : string ;
+    agencyId: string;
+    agencyName: string;
     zoneId: string;
     zoneName: string;
 
@@ -67,4 +67,20 @@ export interface TicketReturnAtZoneByPeriodReportRes {
     oldTTicketPeriodId: string;
 
     details?: TicketReturnAtZoneByPeriodReportRes[];
+}
+export interface TicketConsumptionResultSummaryReportRes {
+    totalPrintedQuantity: number;
+    totalPrintedAmount: number;
+    totalStockQuantity: number;
+    totalStockAmount: number;
+    totalStockOutQuantity: number;
+    totalStockOutAmount: number;
+    totalReturnedQuantity: number;
+    totalReturnedAmount: number;
+    totalConsumedQuantity: number;
+    totalConsumedAmount: number;
+    ticketTypeName?: string;
+    ticketTypePrice?: number;
+    ticketPeriodId?: string;
+    rewardDate: string;
 }

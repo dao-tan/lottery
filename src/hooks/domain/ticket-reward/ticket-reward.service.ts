@@ -1,7 +1,5 @@
 ﻿
-import {Observable} from 'rxjs';
-
-import {TicketPeriodRewardRes, TicketRewardCheckManualRewardReq, TicketRewardRes} from './types';
+import {RewardDetailReportRes, TicketPeriodRewardRes, TicketRewardCheckManualRewardReq, TicketRewardRes} from './types';
 import {Response} from "../../response.types"; // Import your models
 import { apiClient } from '../../../services/instance';
 
@@ -24,5 +22,9 @@ export const TicketRewardService ={
 
     async getRewardByManual(req: TicketRewardCheckManualRewardReq) {
         return (await apiClient.post<Response<TicketRewardRes>>(`/api/ticket-rewards/prizes/manual`, req)).data.data;
+    },
+
+    async getRewardDetailReport(query: {start: string, end: string, ticketTypePriceId: string}){
+        return (await apiClient.get<Response<RewardDetailReportRes[]>>(`api/ticket-rewards/reward-detail-reports`, { params: {...query} })).data.data;
     }
 }

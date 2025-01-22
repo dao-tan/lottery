@@ -13,11 +13,14 @@ import {
 } from "../../components/ui";
 import {
     BarChart2Icon,
+    BarChart3,
     BarChart3Icon,
     BarChartBigIcon,
     BookMarkedIcon,
     ClipboardCheck,
     FileDownIcon,
+    FilePieChartIcon,
+    FileText,
     LucideIcon,
     PieChartIcon,
     PrinterIcon,
@@ -55,14 +58,18 @@ const ReportScreen = () => {
             label: t('lottery.ticketReturnAtZoneByTicketPeriodReport'),
             path: Paths.TicketReturnAtZoneByTicketPeriodReportScreen
         },
+        {
+            icon: FileText,
+            label: t('lottery.ticketConsumptionResultSummaryReport'),
+            path: Paths.TicketConsumptionResultSummaryReportScreen
+        },
     ];
     const options2 = [
         {
-            icon: FileDownIcon,
-            label: t('lottery.ticketPrintingStockIn'),
-            path: Paths.TicketPrintingStockInScreen
+            icon: FilePieChartIcon,
+            label: t('lottery.detailRewardReport'),
+            path: Paths.TicketRewardDetailReportScreen
         },
-
     ];
 
     const navigationToProfileDetail = () => {
@@ -93,7 +100,7 @@ const ReportScreen = () => {
             <ScrollView >
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
-                    {/* <DashboardOptions options={options2} /> */}
+                    <DashboardOptions options={options2} />
                 </VStack>
             </ScrollView>
         </VStack>

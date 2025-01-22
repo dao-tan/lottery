@@ -110,4 +110,9 @@ export const enum Paths {
   TicketReturnByZoneReportScreen = "TicketReturnByZoneReportScreen",
   // Báo cáo theo dõi vé trả lại các khu vực theo kỳ vé
   TicketReturnAtZoneByTicketPeriodReportScreen = "TicketReturnAtZoneByTicketPeriodReportScreen",
+  //Báo cáo tổng hợp kết quả tiêu thụ vé
+  TicketConsumptionResultSummaryReportScreen = "TicketConsumptionResultSummaryReportScreen",
+
+  //Báo cáo chi tiết trả thưởng
+  TicketRewardDetailReportScreen = "TicketRewardDetailReportScreen"
 }

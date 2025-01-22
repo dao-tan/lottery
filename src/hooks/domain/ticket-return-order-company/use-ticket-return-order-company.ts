@@ -10,7 +10,8 @@ import { PaymentOrderUpdateWorkflowRequestReq } from '../paymen-order/types';
 const enum TicketReturnOrderQueryKey {
   getAllTicketRewardCompany = 'getAllTicketRewardCompany',
   getByIdTicketRewardCompany = 'getByIdTicketRewardCompany',
-  getReturnAtZoneReport = 'getReturnAtZoneReport'
+  getReturnAtZoneReport = 'getReturnAtZoneReport',
+  getTicketConsumptionResultSummaryReport = 'getTicketConsumptionResultSummaryReport',
 }
 
 const useGetAllTicketReturnOrderCompanyQuery = (params?: ReturnOrderParams) => {
@@ -95,11 +96,18 @@ const useUpdateWorkflowRequestCompanyMutation = () => {
     },
   });
 };
-const useGetReturnAtZoneReportReturnAtZoneReport = (params: {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
-    return useQuery({
-        queryKey: [TicketReturnOrderQueryKey.getReturnAtZoneReport, params],
-        queryFn: () => TicketReturnOrderCompanyService.getReturnAtZoneReportReturnAtZoneReport(params),
-    });
+const useGetReturnAtZoneReportReturnAtZoneReport = (params: { ticketPeriodId?: string, agencyId?: string, provinceId?: string }) => {
+  return useQuery({
+    queryKey: [TicketReturnOrderQueryKey.getReturnAtZoneReport, params],
+    queryFn: () => TicketReturnOrderCompanyService.getReturnAtZoneReportReturnAtZoneReport(params),
+  });
+}
+const useGetTicketConsumptionResultSummaryReport = (query: {ticketPeriodId: string}) => {
+  return useQuery({
+    queryKey: [TicketReturnOrderQueryKey.getTicketConsumptionResultSummaryReport,query],
+    queryFn: () => TicketReturnOrderCompanyService.getTicketConsumptionResultSummaryReport(query),
+    enabled: !!query.ticketPeriodId,
+  });
 };
 export const useTicketReturnOrderCompany = () => {
   const client = useQueryClient();
@@ -115,6 +123,7 @@ export const useTicketReturnOrderCompany = () => {
     useTickerReturnOrderCompanyUpdateMutation,
     useTickerReturnOrderCompanyCreateMutation,
     useUpdateWorkflowRequestCompanyMutation,
-    useGetReturnAtZoneReportReturnAtZoneReport
+    useGetReturnAtZoneReportReturnAtZoneReport,
+    useGetTicketConsumptionResultSummaryReport
   };
 };

@@ -2,7 +2,7 @@ import { tap } from "lodash";
 import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq, TicketReturnAtZoneByPeriodReportRes } from "./types";
+import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq, TicketReturnAtZoneByPeriodReportRes, TicketConsumptionResultSummaryReportRes } from "./types";
 import { ReturnOrderParams } from "../ticket-return-order-agency/types";
 import { PaymentOrderUpdateWorkflowRequestReq } from "../paymen-order/types";
 
@@ -28,9 +28,12 @@ export const TicketReturnOrderCompanyService = {
     async updateWorkflowRequest(id: string, request: PaymentOrderUpdateWorkflowRequestReq) {
         return (await apiClient.put<Response<CompanyTicketReturnOrderRes>>(`/api/company-ticket-return-orders/${encodeURIComponent(id)}/workflow-request`, request)).data.data;
     },
-    async getReturnAtZoneReportReturnAtZoneReport(params: {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) {
+    async getReturnAtZoneReportReturnAtZoneReport(params: { ticketPeriodId?: string, agencyId?: string, provinceId?: string }) {
         return (await (apiClient.get<Response<TicketReturnAtZoneByPeriodReportRes[]>>(`api/company-ticket-return-orders/return-at-zone-by-ticket-period-report`, {
             params: params
         }))).data.data;
+    },
+    async getTicketConsumptionResultSummaryReport(query : {ticketPeriodId: string}){
+        return (await apiClient.get<Response<TicketConsumptionResultSummaryReportRes>>(`/api/company-ticket-return-orders/ticket-consumption-result-summary-report`, {params: {...query}})).data.data;
     }
 };

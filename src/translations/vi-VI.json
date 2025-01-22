@@ -8,9 +8,9 @@
       "initials": "RNB"
     },
     "lottery": {
-      "checkTicket":"Kiểm tra kết quả trúng thưởng",
-      "success":"Thành công",
-      "shareFeedback":"Ghi nhận góp ý",
+      "checkTicket": "Kiểm tra kết quả trúng thưởng",
+      "success": "Thành công",
+      "shareFeedback": "Ghi nhận góp ý",
       "description": "Mô tả",
       "login": "Đăng nhập",
       "loginToUse": "Đăng nhập để sử dụng ứng dụng",
@@ -423,8 +423,6 @@
       "passwordSpecialChar": "Phải có ít nhất một ký tự đặc biệt",
       "deleteAccount": "Xóa tài khoản",
       "doYouWantToDeleteAccount": "Bạn có muốn xóa tài khoản không?",
-      "yes": "Có",
-      "report": "Báo cáo",
       "ticketAtZoneReport": "BC nhanh VTL thu hồi tại các KV",
       "increaseDecreaseBetweenPeriods": "Tăng giảm so với kỳ trước",
       "releasedTicketsAmount": "SL vé phát hành",
@@ -445,7 +443,14 @@
       "rewardedOrderReturnAmount": "Số lượng phiếu trả lại",
       "ticketReturnByNumberAmount": "Số lượng vé trả lại",
       "increase/decrease": "Tăng/ giảm",
-      "viewTotal": "Xem tổng cộng"
+      "viewTotal": "Xem tổng cộng",
+      "yes": "Có",
+      "report": "Báo cáo",
+      "amount(ticket)": "Số lượng(Vé)",
+      "price(tax)(vnd)": "Giá trị (có thuế ) (Đồng)",
+      "rewardExceptSKT": "Trả thưởng trừ SKT",
+      "ticketConsumptionResultSummaryReport": "Báo cáo tổng hợp kết quả tiêu thụ vé",
+      "detailRewardReport": "Báo cáo chi tiết trả thưởng"
     },
     "com": {
       "redundant": "Thừa",
@@ -488,7 +493,10 @@
       "amountHasChecked*": "SL kiểm đếm",
       "technicalError": "Sai kĩ thuật",
       "total(VND)": "Thành tiền (đồng)",
-      "character": "Ký tự"
+      "character": "Ký tự",
+      "code": "Mã",
+      "type": "Loại",
+      "totalByOrder": "Tổng số theo Bảng kê"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",

@@ -43,3 +43,17 @@ export interface TicketRewardCheckManualRewardReq {
     ticketCharacters: string;
     rewardDate: string;
 }
+
+export interface RewardDetailReportRes {
+    agencyId?: string;
+    agencyName?: string;
+    customerTypeId?: string;
+    customerName?: string;
+    ticketTypePriceId?: string;
+    ticketPrizePrice: number | null;
+    ticketQuantity: number;
+    invalidTicketQuantity: number;
+    prizePrice: number | null;
+    invalidPrizePrice: number | null;
+    valueTicketQuantity: number;
+}

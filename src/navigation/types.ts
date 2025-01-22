@@ -113,6 +113,12 @@ export type RootStackParamList = {
   [Paths.TicketDistributionPlanReportScreen]: undefined;
   // Kiểm tra kết quả
   [Paths.TicketChecking] : { id: string };
+
+  //Báo cáo tổng hợp kết quả tiêu thụ vé
+  [Paths.TicketConsumptionResultSummaryReportScreen]: { id: string };
+
+  //Báo cáo chi tiết trả thưởng
+  [Paths.TicketRewardDetailReportScreen]: { id: string };
 };
 
 
