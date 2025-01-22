@@ -17,17 +17,19 @@ import {
 } from "@/src/components/ui/form-control";
 import { Input, InputField, InputIcon, InputSlot } from "@/src/components/ui/input";
 import {
+  AddIcon,
   ArrowLeftIcon,
   CloseIcon,
   EyeIcon,
   EyeOffIcon,
+  GlobeIcon,
   Icon,
 } from "@/src/components/ui/icon";
 import { Button, ButtonText, ButtonIcon } from "@/src/components/ui/button";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, CalendarIcon, CheckCircleIcon } from "lucide-react-native";
+import { AlertTriangle, CalendarIcon, CheckCircleIcon, LanguagesIcon } from "lucide-react-native";
 import { GoogleIcon } from "../../../../assets/icon/google";
 import { AuthLayout } from "../layout";
 import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
@@ -36,12 +38,15 @@ import { RootStackParamList } from "../../../navigation/types";
 import React from "react";
 import { Paths } from "../../../navigation/paths";
 import { useAuth } from "../../../hooks/domain/authenticate/use-auth";
-import { t } from "i18next";
+import i18next, { t } from "i18next";
 import { getItem, removeItem, setItem } from "../../../common/local_storage";
 import { API_URL, getApiUrl } from "../../../services/instance";
 import CmInput from "../../../components/ui/cm-input/cm-input";
 import { debounce } from "lodash";
-import { Spinner } from "../../../components/ui";
+import { Menu, MenuItem, MenuItemLabel, Spinner, Switch } from "../../../components/ui";
+import { useI18n } from "../../../hooks";
+import { TouchableOpacity } from "react-native";
+import { SupportedLanguages } from "../../../hooks/language/schema";
 
 
 const loginSchema = z.object({
@@ -135,8 +140,6 @@ function LoginWithOTP() {
   };
   return (
     <VStack className="max-w-[440px] w-full" space="md">
-
-
       <Heading className="md:text-center gap-3" size="3xl">
         {t('lottery.login')}
       </Heading>

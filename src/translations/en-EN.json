@@ -1,14 +1,14 @@
 {
   "boilerplate": {
-    "new": "Tạo mới",
-    "done": "Hoàn thành",
-    "approval": "Đã xác nhận",
+    "new": "New",
+    "done": "Done",
+    "approval": "Approval",
     "common_appName": {
       "full": "React Native Boilerplate",
       "initials": "RNB"
     },
     "common_error": "Oops! Something went wrong.",
-    "screen_example": {
+    "lottery": {
       "hello_user": "Hi, my name is {{name}}",
       "title": "Welcome on The $t(common_appName.full)",
       "description": "Description",
