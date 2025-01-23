@@ -33,7 +33,7 @@ const CmScannerQrCode: React.FC<ScannerProps> = ({ onClose, isOpen, onInputChang
                     variant="solid"
                     onPress={requestPermission}
                 >
-                    <ButtonText>Yêu cầu</ButtonText>
+                    <ButtonText>{t("lottery.next")}</ButtonText>
                 </Button>
             </View>
         );
