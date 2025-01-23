@@ -867,9 +867,9 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                         >
                                             <ButtonText>{t('lottery.choosePrize')}</ButtonText>
                                         </Button>
-                                        <Pressable onPress={() => setScannerOpen(true)}>
+                                        {/* <Pressable onPress={() => setScannerOpen(true)}>
                                             <Icon as={QrCodeIcon} className="text-typography-500 w-10 h-10" />
-                                        </Pressable>
+                                        </Pressable> */}
                                     </HStack>
 
 

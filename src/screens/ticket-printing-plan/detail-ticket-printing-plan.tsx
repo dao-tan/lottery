@@ -277,10 +277,10 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                         setTabIndex}
                 />
                 {tabIndex == 0 && (
-                    <VStack>
+                    <VStack className="flex-1">
                         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                             <VStack className="h-full">
-                                <ScrollView className="flex-1" refreshControl={
+                                <ScrollView refreshControl={
                                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                 }>
                                     <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3" space="sm">
