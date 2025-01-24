@@ -117,6 +117,7 @@ import TicketReturnAtZoneReportScreen from "@/src/screens/ticket-at-zone-report/
 import TicketDistributionPlanReportScreen from "@/src/screens/ticket-distribution-plan-report/ticket-distribution-plan-report-screen";
 import TicketReturnByZoneReportScreen from "@/src/screens/ticket-return-by-zone-report/ticket-return-by-zone-report";
 import TicketReturnAtZoneByTicketPeriodReportScreen from "@/src/screens/ticket-return-at-zone-by-ticket-period-report/ticket-return-at-zone-by-ticket-period-report";
+import { Feedback } from "@/src/screens/auth/signin/feedback";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -180,6 +181,8 @@ function MainAppComponent() {
                                 <NavigationContainer theme={MyTheme} i18nIsDynamicList={true}>
                                     <Stack.Navigator screenOptions={{ headerShown: false }}>
                                         <Stack.Screen component={SignIn} name={Paths.SignIn} />
+                                        <Stack.Screen component={Feedback} name={Paths.Feedback} />
+
                                         <Stack.Screen component={SignUp} name={Paths.SignUp} />
                                         <Stack.Screen component={BottomTab} name={Paths.Home} />
                                         <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />

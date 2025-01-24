@@ -1,5 +1,6 @@
 export const enum Paths {
   SignIn = 'SignIn',
+  Feedback='Feedback',
     SignUp = 'SignUp',
   Home = 'Home',
   OtpScreen = 'OtpScreen',

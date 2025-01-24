@@ -131,6 +131,9 @@ function LoginWithOTP() {
   const navigationToSignUpScreen = () => {
     navigation.navigate(Paths.SignUp);
   };
+  const navigationToFeedbackScreen = () => {
+    navigation.navigate(Paths.Feedback);
+  };
   const debouncedSearch = debounce((text: string) => {
     setDomain(text)
 
@@ -264,6 +267,9 @@ function LoginWithOTP() {
             </HStack>
           )
         }
+        <Text onPress={()=>navigationToFeedbackScreen()}>
+          share feedback
+        </Text>
       </VStack>
 
     </VStack>

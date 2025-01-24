@@ -5,6 +5,7 @@ import { ProcessLogRes } from '../hooks/domain/request/types';
 
 export type RootStackParamList = {
   [Paths.SignIn]: undefined;
+  [Paths.Feedback]: undefined;
     [Paths.SignUp]: undefined;
   [Paths.Home]: undefined;
   [Paths.OtpScreen]: { phoneNumber: string };
