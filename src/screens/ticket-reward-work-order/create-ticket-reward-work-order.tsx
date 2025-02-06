@@ -50,11 +50,13 @@ import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { useUser } from "../../hooks";
 import { TicketRewardedOrderDeliveryRes } from "../../hooks/domain/ticket-reward-order-delivery/types";
 import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-reward-order-delivery/use-ticket-reward-order-delivery";
-import { TicketRewardedWorkOrderCreateReq, TicketRewardedWorkOrderUpdateReq } from "../../hooks/domain/ticket-reward-work-order/types";
+import { TicketRewardedWorkOrderCreateReq, TicketRewardedWorkOrderDetailRes, TicketRewardedWorkOrderUpdateReq } from "../../hooks/domain/ticket-reward-work-order/types";
 import { useTicketRewardWorkOrder } from "../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { API_URL } from "../../services/instance";
+import { useDepartment } from "../../hooks/domain/department/useDepartment";
+import CmInput from "../../components/ui/cm-input/cm-input";
 
 const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const action = route.params.action;
@@ -69,21 +71,33 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
         totalTicketRewardedOrder: z.string(),
         totalReceived: z.string(),
     });
-    let [createReq, setCreateReq] = useState<TicketRewardedWorkOrderCreateReq>({
-        ticketRewardedWorkOrderId: '',
-        ticketRewardedWorkOrderDate: new Date().toISOString(),
-        statusId: 'PAYMENT_ORDER_STATUS_NEW',
-        startDate: '',
-        dueDate: '',
-        deliveryById: '',
-        totalTicketRewardedOrder: 0,
-        totalReceived: 0,
-        isUsed: true,
-        details: [],
-        description: null,
-        requestId: null,
+    // let [createReq, setCreateReq] = useState<TicketRewardedWorkOrderCreateReq>({
+    //     ticketRewardedWorkOrderId: '',
+    //     ticketRewardedWorkOrderDate: new Date().toISOString(),
+    //     statusId: 'PAYMENT_ORDER_STATUS_NEW',
+    //     startDate: '',
+    //     dueDate: '',
+    //     deliveryById: '',
+    //     totalTicketRewardedOrder: 0,
+    //     totalReceived: 0,
+    //     isUsed: true,
+    //     //   details: [],
+    //     description: null,
+    //     requestId: null,
+    //     details: null
+    //     // members: [],
+    //     // ticketRewardedOrderDeliveryId: '',
+    // });
+    let [createReq, setCreateReq] = useState<TicketRewardedWorkOrderDetailRes>({
+        deliveryById: null,
+        dueDate: null,
         members: [],
-        ticketRewardedOrderDeliveryId: '',
+        ticketRewardedWorkOrderDate: null,
+        ticketRewardedWorkOrderId: null,
+        details: [],
+        statusId: null,
+        ticketRewardedOrderDeliveryId: null,
+        zoneId: null
     });
 
 
@@ -103,8 +117,9 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
         action === Actions.Edit ? useTicketRewardWordOrderByIdQuery(route.params?.id!) : { data: null, };
     const [searchText, setSearchText] = useState('');
     const [filteredUsers, setFilteredUsers] = useState(users);
-    const shouldFetchData = action === Actions.New;
-    const [values, setValues] = React.useState<string[]>([])
+    const { useGetUserOfDepartmentQuery } = useDepartment();
+    const { data: departmentUsers, isSuccess: isUserDepartmentSuccess, isLoading: isUserDepartmentLoading, } = useGetUserOfDepartmentQuery("06");
+    const [values, setValues] = useState<string[]>([])
     const { control, handleSubmit, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
         defaultValues: {
@@ -120,14 +135,17 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
     type LoginSchemaType = z.infer<typeof customerCreateSchema>;
     const onSubmit = async () => {
         if (!createReq.ticketRewardedWorkOrderDate || !createReq.ticketRewardedOrderDeliveryId || !createReq.startDate || !createReq.dueDate || !createReq.deliveryById || !createReq.members) {
-            console.log(createReq);
             alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
         setIsLoading(true);
         if (action == Actions.New) {
             try {
-                await create(createReq);
+                const payload = {
+                    ...createReq
+                } as unknown as TicketRewardedWorkOrderCreateReq
+
+                await create(payload);
                 setIsLoading(false);
                 setIsDialogOpen(true);
             } catch (error) {
@@ -154,8 +172,8 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
         }
 
     };
-    const [showActionSheet, setShowActionSheet] = React.useState(false)
-    const [showActionSheetExpense, setShowActionSheetExpense] = React.useState(false)
+    const [showActionSheet, setShowActionSheet] = useState(false)
+    const [showActionSheetExpense, setShowActionSheetExpense] = useState(false)
 
     const handleClose = () => {
         setShowActionSheet(false);
@@ -185,9 +203,8 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
             setFilteredUsers(users)
         }
     }, [isSuccessUser])
-
     useEffect(() => {
-        if (res && isDetailSuccess && action == Actions.Edit) {
+        if (res && isDetailSuccess && action === Actions.Edit) {
             reset({
                 ticketRewardedWorkOrderId: res.ticketRewardedWorkOrderId || '',
                 ticketRewardedWorkOrderDate: res?.ticketRewardedWorkOrderDate || new Date().toISOString(),
@@ -199,34 +216,29 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                 totalTicketRewardedOrder: new Intl.NumberFormat('de-DE').format(res.totalTicketRewardedOrder ?? 0),
                 totalReceived: new Intl.NumberFormat('de-DE').format(res.totalReceived ?? 0),
             });
-            setTicketRewardedOrderDeliveryId(res.ticketRewardedOrderDeliveryId ?? '')
+
+            // setTicketRewardedOrderDeliveryId(res.ticketRewardedOrderDeliveryId ?? '');
             let ids = res.members.map((e) => e.receivedById);
             setValues([...ids]);
 
-            createReq.ticketRewardedWorkOrderId = res.ticketRewardedWorkOrderId;
-            createReq.ticketRewardedWorkOrderDate = res.ticketRewardedWorkOrderDate;
-            createReq.statusId = res.statusId;
-            createReq.startDate = res.startDate ?? '';
-            createReq.dueDate = res.dueDate;
-            createReq.deliveryById = res.deliveryById;
-            createReq.totalTicketRewardedOrder = res.totalTicketRewardedOrder;
-            createReq.totalReceived = res.totalReceived;
-            createReq.description = res.description;
-            createReq.isUsed = res.isUsed;
-            createReq.requestId = res.requestId;
-            createReq.members = res.members;
-            createReq.ticketRewardedOrderDeliveryId = res.ticketRewardedOrderDeliveryId ?? '';
-            // const payload = {
-            //     ...createReq
-            // } as unknown as TicketRewardedWorkOrderCreateReq
-            // console.log(payload);
-
-            setCreateReq((prev) => ({
-                ...prev,
+            // Cập nhật state bằng prevState để đảm bảo bất đồng bộ
+            setCreateReq((prevState) => ({
+                ...prevState,
+                ticketRewardedWorkOrderId: res.ticketRewardedWorkOrderId,
+                ticketRewardedWorkOrderDate: res.ticketRewardedWorkOrderDate,
+                statusId: res.statusId,
+                startDate: res.startDate ?? '',
+                dueDate: res.dueDate,
+                deliveryById: res.deliveryById,
+                totalTicketRewardedOrder: res.totalTicketRewardedOrder,
+                totalReceived: res.totalReceived,
+                description: res.description,
+                isUsed: res.isUsed,
+                requestId: res.requestId,
                 members: res.members ?? [],
+                ticketRewardedOrderDeliveryId: res.ticketRewardedOrderDeliveryId ?? '',
+                details: res.details,
             }));
-
-
         }
     }, [isDetailSuccess]);
     useEffect(() => {
@@ -234,10 +246,25 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
             let totalReceived = ticketRewardOrderDeliveryByIdRes.details.reduce((prev, curr) => prev + curr.totalTicketQuantity, 0);
             setValue('totalTicketRewardedOrder', new Intl.NumberFormat('de-DE').format(ticketRewardOrderDeliveryByIdRes.totalTicketRewardedOrder ?? 0));
             setValue('totalReceived', new Intl.NumberFormat('de-DE').format(totalReceived));
-            setCreateReq((prev) => ({
-                ...prev,
-                details: ticketRewardOrderDeliveryByIdRes.details,
-            }));
+            createReq.zoneId = ticketRewardOrderDeliveryByIdRes.zoneId;
+            createReq.zoneName = ticketRewardOrderDeliveryByIdRes.zoneName;
+            createReq.totalTicketRewardedOrder = ticketRewardOrderDeliveryByIdRes.totalTicketRewardedOrder;
+            if (ticketRewardOrderDeliveryByIdRes.details.length) {
+                createReq.totalReceived = totalReceived;
+                createReq.details = ticketRewardOrderDeliveryByIdRes.details.map((detail) => ({
+                    ticketRewardedWorkOrderDetailId: null,
+                    dueDate: createReq.dueDate, // replace "value" with the actual due date
+                    totalTicketCountingSmallPrizeScreen: 0,
+                    totalTicketCountingBigPrizeScreen: 0,
+                    spareTicketCount: 0,
+                    missingTicketCount: 0,
+                    ticketRewardedOrderId: detail.ticketRewardedOrderId,
+                    agencyName: detail.agencyName,
+                    totalCheckedTicketCount: 0,
+                    totalTicketQuantity: detail.totalTicketQuantity,
+                    remark: null
+                }))
+            }
         }
     }, [isTicketRewardOrderDeliverySuccess]);
     const handleSaveCheckBox = () => {
@@ -290,7 +317,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 
         setFilteredUsers(filtered);
     };
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const [tabIndex, setTabIndex] = useState(0);
 
     return (
         <View className="h-full w-full bg-background-0">
@@ -307,7 +334,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
-                        {isTicketRewardOrderDeliveriesLoading || isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketRewardOrderDeliveriesError || userError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                        {isTicketRewardOrderDeliveriesLoading || isUserLoading || isUserDepartmentLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketRewardOrderDeliveriesError || userError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                             <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
@@ -358,7 +385,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                         }}
                                         validationSchema={customerCreateSchema}
                                         options={ticketRewardOrderDeliveries?.map((e) => ({
-                                            label: e.ticketRewardedOrderDeliveryId ?? "",
+                                            label: `[${e.zoneName}] ${e.ticketRewardedOrderDeliveryId}`,
                                             value: e.ticketRewardedOrderDeliveryId ?? "",
                                         }))}
                                         errors={errors}
@@ -452,7 +479,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             }}
                                         />
                                     </Textarea>
-                                    <VStack className="gap-3">
+                                    {/* <VStack className="gap-3">
                                         <HStack className=" flex justify-between">
                                             <HStack>
                                                 <Text
@@ -479,8 +506,6 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                         key={index}
                                                         className="flex-row bg-slate-100 rounded-md items-center p-4"
                                                     >
-                                                        {/* Avatar */}
-
                                                         <Avatar className="bg-slate-400 mr-2" size="sm" >
                                                             <AvatarFallbackText >{member.receivedByUserFullName}</AvatarFallbackText>
                                                             <AvatarImage
@@ -489,7 +514,6 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                                 }}
                                                             />
                                                         </Avatar>
-                                                        {/* Name */}
                                                         <Text className="text-slate-700 font-medium flex-1">
                                                             {member.receivedByUserFullName}
                                                         </Text>
@@ -513,7 +537,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                         </View>
 
 
-                                    </VStack>
+                                    </VStack>*/}
                                 </VStack>
 
                             </ScrollView>
@@ -524,7 +548,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                 )}
 
                 {tabIndex == 1 && (
-                    isTicketRewardOrderDeliveriesLoading || isUserLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                    isTicketRewardOrderDeliveriesLoading || isUserDepartmentLoading ? <ActivityIndicator className="items-center" size="small" /> :
                         <VStack className="flex-1 gap-3">
                             <ScrollView >
                                 <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
@@ -538,28 +562,54 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                         </Text>
                                     </HStack>
                                     <Divider />
-                                    {
-                                        createReq.details.map((e, index) => <VStack key={index} className="gap-3 py-4">
-                                            <HStack className="justify-between ">
-                                                <VStack className="gap-2">
-                                                    <Text className="text-md font-medium text-typography-900">
-                                                        {e.ticketRewardedOrderId}
-                                                    </Text>
-                                                    <Text className="text-md">
-                                                        {e.agencyName}
-                                                    </Text>
+                                    {createReq.details &&
+                                        createReq.details.map((e, index) => {
+                                            console.log('e', e);
+
+                                            return (
+                                                <VStack key={index} className="gap-3 py-4">
+                                                    <HStack className="justify-between ">
+                                                        <VStack className="gap-2">
+                                                            <Text className="text-md font-medium text-typography-900">
+                                                                {e.ticketRewardedOrderId}
+                                                            </Text>
+                                                            <Text className="text-md">
+                                                                {e.agencyName}
+                                                            </Text>
+                                                        </VStack>
+                                                        <VStack className="gap-2 items-end">
+                                                            <Text className="text-md font-medium text-typography-900">
+                                                                {t('lottery.amountReceived')}
+                                                            </Text>
+                                                            <Text className="text-md">
+                                                                {new Intl.NumberFormat('de-DE').format(e.totalTicketQuantity)}
+                                                            </Text>
+                                                        </VStack>
+                                                    </HStack>
+                                                    <CmInput
+                                                        className="w-full ios:pb-20 android:pb-10"
+                                                        label="lottery.shipper"
+                                                        type="select"
+                                                        isReadOnly={isLoading}
+                                                        isRequired={true}
+                                                        onInputChange={(value: string) => {
+                                                            setCreateReq((prev) => {
+                                                                const newDetails = [...prev.details];
+                                                                newDetails[index] = { ...newDetails[index], performerId: value };
+                                                                return { ...prev, details: newDetails };
+                                                            });
+                                                        }}
+                                                        defaultValue={e.performerId}
+                                                        options={departmentUsers?.map((user) => ({
+                                                            label: user.fullName ?? "",
+                                                            value: user.id ?? "",
+                                                        }))}
+                                                    />
                                                 </VStack>
-                                                <VStack className="gap-2 items-end">
-                                                    <Text className="text-md font-medium text-typography-900">
-                                                        {t('lottery.amountReceived')}
-                                                    </Text>
-                                                    <Text className="text-md">
-                                                        {new Intl.NumberFormat('de-DE').format(e.totalTicketQuantity)}
-                                                    </Text>
-                                                </VStack>
-                                            </HStack>
-                                        </VStack>)
+                                            );
+                                        })
                                     }
+
                                 </VStack>
                             </ScrollView>
                             <HStack className="text-lg px-4 py-4 justify-between bg-white border-t border-border-300 fixed bottom-0 left-0 right-0">

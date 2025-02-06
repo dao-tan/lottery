@@ -217,13 +217,13 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
 
     const handleDepartmentUserDelivery = (id: string) => {
         if (!users) return;
-        var res = users!.find(d => d.id === id)?.departmentName?.toString();
+        var res = users!.find(d => d.id === id)?.jobTitleName?.toString();
         setValue('deliveryByDepartmentName', res ?? '')
     }
 
     const handleDepartmentUserReceive = (id: string) => {
         if (!users) return;
-        var res = users!.find(d => d.id === id)?.departmentName?.toString();
+        var res = users!.find(d => d.id === id)?.jobTitleName?.toString();
         setValue('receivedByDepartmentName', res ?? '')
     }
 

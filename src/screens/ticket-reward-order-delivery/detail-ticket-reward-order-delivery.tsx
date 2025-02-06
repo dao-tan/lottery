@@ -358,7 +358,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {res?.deliveryFullName}
+                                                    {res?.deliveryJobTitleName}
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -387,7 +387,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {res?.receivedByDepartmentName}
+                                                    {res?.receivedByJobTitleName}
                                                 </Text>
                                             </VStack>
                                         </HStack>

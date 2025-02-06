@@ -347,7 +347,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {new Date(res?.ticketRewardedWorkOrderDate!).toLocaleDateString('vi-VN')}
+                                                {res.ticketRewardedWorkOrderDate ? moment(res.ticketRewardedWorkOrderDate).format('DD/MM/YYYY') : '_'}
                                             </Text>
                                         </VStack>
                                     </HStack>
@@ -383,7 +383,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                                 </Text>
                                                             </Box>
                                                         </HStack> */}
-                                            <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />
+                                            {res.statusName && <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />}
                                         </VStack>
                                     </HStack>
                                     <HStack className="gap-3">
@@ -398,7 +398,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {new Date(res?.startDate!).toLocaleDateString('vi-VN')}
+                                                {res.startDate ? moment(res.startDate).format('DD/MM/YYYY') : '_'}
                                             </Text>
                                         </VStack>
 
@@ -412,7 +412,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {new Date(res?.dueDate!).toLocaleDateString('vi-VN')}
+                                                {res.dueDate ? moment(res.dueDate).format('DD/MM/YYYY') : '_'}
                                             </Text>
                                         </VStack>
                                     </HStack>
@@ -710,25 +710,45 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 };
 const WinningPrizeItem = ({ ticket, index, }: { ticket: TicketRewardedWorkOrderDetailItemRes, index: number }) => {
     return (
-        <VStack className="gap-3 py-4">
-            <HStack className="justify-between ">
+        <VStack className="gap-5 py-4">
+            <HStack className="justify-between">
                 <VStack className="gap-2">
                     <Text className="text-md font-medium text-typography-900">
-                        {ticket.ticketRewardedWorkOrderId}
+                        {t("lottery.rewardedOrder")}
                     </Text>
                     <Text className="text-md">
-                        {ticket.agencyName}
+                        {ticket.ticketRewardedOrderId}
                     </Text>
                 </VStack>
                 <VStack className="gap-2 items-end">
                     <Text className="text-md font-medium text-typography-900">
-                        {ticket.createdByUserFullName}
+                        {t("lottery.agencyName")}
                     </Text>
                     <Text className="text-md">
-                        {new Date(ticket?.performDate!).toLocaleDateString('vi-VN')}
+                        {ticket.agencyName ?? '_'}
                     </Text>
                 </VStack>
             </HStack>
+
+            <HStack className="justify-between">
+                <VStack className="gap-2">
+                    <Text className="text-md font-medium text-typography-900">
+                        {t("lottery.amountReceived")}
+                    </Text>
+                    <Text className="text-md">
+                        {new Intl.NumberFormat('de-DE').format(ticket.totalTicketQuantity ?? 0)}
+                    </Text>
+                </VStack>
+                <VStack className="gap-2 items-end">
+                    <Text className="text-md font-medium text-typography-900">
+                        {t("lottery.receiveBy")}
+                    </Text>
+                    <Text className="text-md">
+                        {ticket.performerFullName ?? '_'}
+                    </Text>
+                </VStack>
+            </HStack>
+
             <HStack className="justify-between ">
                 <VStack className="gap-2">
                     <Text className="text-md font-medium text-typography-900">
@@ -767,15 +787,7 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: TicketRewardedWorkOrderD
                     </Text>
                 </VStack>
             </HStack>
-            <VStack className="gap-2 items-end">
-                <Text className="text-md font-medium text-typography-900">
-                    {t('lottery.amountReceived')}
-                </Text>
-                <Text className="text-md">
-                    {new Intl.NumberFormat('de-DE').format(ticket.totalTicketQuantity ?? 0)}
 
-                </Text>
-            </VStack>
         </VStack>
     );
 };

@@ -78,23 +78,6 @@ const TicketRewardWordOrderScreen = () => {
     );
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
-
-    const {
-        control,
-        formState: { errors },
-        handleSubmit,
-        reset,
-    } = useForm<userSchemaDetails>({
-        resolver: zodResolver(userSchema),
-    });
-
     const navigate = () => {
         navigation.navigate(Paths.CreateTicketRewardWordOrderScreen, { action: Actions.New });
     };

@@ -60,6 +60,8 @@ const CmInput: React.FC<CmInputProps> = ({
 
     // Đồng bộ giá trị inputText vào state value
     useEffect(() => {
+        console.log(options, value);
+
         if (isNullOrWhiteSpace(inputText)) {
             setValue(null);
         }
@@ -121,7 +123,7 @@ const CmInput: React.FC<CmInputProps> = ({
             {type === "select" ? (
                 <Select
                     onValueChange={(val) => handleChange(val)}
-                    selectedValue={value}
+                    selectedValue={options?.find((option) => option.value === defaultValue)?.label ?? value}
                 >
                     <SelectTrigger className="w-full justify-between" variant="outline" size="md">
                         <SelectInput placeholder={placeholder} />

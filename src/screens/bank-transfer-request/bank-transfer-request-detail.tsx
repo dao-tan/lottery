@@ -375,7 +375,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                     numberOfLines={1}
                                                     ellipsizeMode="tail" className="text-primary text-base"
                                                 >
-                                                    {res?.paymentOrderId}
+                                                    {res?.paymentOrderId ?? '_'}
                                                 </Text>
                                             </VStack>
                                             <VStack className="flex-1 gap-3">
@@ -418,7 +418,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" className="text-primary text-base"
                                                 >
-                                                    {res?.ticketRewardedOrderId}
+                                                    {res?.ticketRewardedOrderId ?? '_'}
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -462,7 +462,7 @@ const BankTransferRequestDetailScreen = ({ route }: { route: RouteProp<RootStack
                                                     numberOfLines={1} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {res?.bankAccountName}
+                                                    {res?.bankAccountName ?? '_'}
                                                 </Text>
                                             </VStack>
                                             <VStack className="flex-1 gap-3">

@@ -229,12 +229,12 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
     }
     const handleDepartmentUserDelivery = (id: string) => {
         if (!users) return;
-        var res = users!.find(d => d.id === id)?.departmentName?.toString();
+        var res = users!.find(d => d.id === id)?.jobTitleName?.toString();
         setValue('deliveryUnit', res ?? '')
     }
     const handleDepartmentUserReceive = (id: string) => {
         if (!users) return;
-        var res = users!.find(d => d.id === id)?.departmentName?.toString();
+        var res = users!.find(d => d.id === id)?.jobTitleName?.toString();
         setValue('unitReceiveBy', res ?? '')
     }
     const onRefresh = () => {

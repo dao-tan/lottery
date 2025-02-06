@@ -29,6 +29,8 @@ export interface TicketRewardedOrderDeliveryDetailRes {
     deliveryDepartmentName?: string;
     receivedByFullName?: string;
     receivedByDepartmentName?: string;
+    deliveryJobTitleName?: string;
+receivedByJobTitleName?: string;
     details: TicketRewardedOrderDeliveryItemDetailRes[];
 }
 
@@ -55,6 +57,8 @@ export interface TicketRewardedOrderDeliveryItemDetailRes {
     totalTicketQuantity: number;
     isRequestTransferred: boolean;
     hasBankTransferRequestOrder?: boolean;
+    performerId?: string;
+    performerFullName?: string;
 }
 
 export interface TicketRewardedOrderDeliveryRes {

@@ -37,7 +37,7 @@ const ReturnTicketCountingScreenAccounting = () => {
 
     // --------- USE QUERIES, MUTATIONS --------- //
     const { useGetReportDetails } = useTicketReturnCountingScreen();
-    const { data: listOfData, error, isLoading, isError, refetch } = useGetReportDetails(
+    const { data: listOfData, isLoading, isError, refetch } = useGetReportDetails(
         { codeNumber: textSearch },
     );
     // --------- USE QUERIES, MUTATIONS --------- //
@@ -59,11 +59,11 @@ const ReturnTicketCountingScreenAccounting = () => {
         }, 300), // 300ms debounce
         []
     );
-    if (isScannerOpen) {
-        return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
-            setTextSearch(e);
-        }} onClose={() => setScannerOpen(false)} />)
-    }
+    // if (isScannerOpen) {
+    //     return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
+    //         setTextSearch(e);
+    //     }} onClose={() => setScannerOpen(false)} />)
+    // }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -81,11 +81,11 @@ const ReturnTicketCountingScreenAccounting = () => {
                                 debouncedSetTextSearch(e);
                             }}
                         />
-                        <InputSlot className="pr-3">
+                        {/* <InputSlot className="pr-3">
                             <Pressable onPress={() => setScannerOpen(true)}>
                                 <Icon as={QrCodeIcon} size="md" className="text-gray-500" />
                             </Pressable>
-                        </InputSlot>
+                        </InputSlot> */}
                     </Input>
                 </HStack>
 

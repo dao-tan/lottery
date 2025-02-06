@@ -107,7 +107,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
     type bankTransferRequestSchemaType = z.infer<typeof bankTransferRequestCreateSchema>;
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
     const onSubmit = async () => {
-        if (!createReq.paymentOrderId || !createReq.bankTransferRequestOrderDate || !createReq.zoneId || !createReq.paymentOrderId || !createReq.totalAmount || !createReq.requestByTypeId || !createReq.businessAgencyId || !createReq.bankAccountName || !createReq.bankAccountNumber || !createReq.bankAccountName) {
+        if (!createReq.paymentOrderId || !createReq.bankTransferRequestOrderDate || !createReq.zoneId || !createReq.paymentOrderId || !createReq.totalAmount || !createReq.requestByTypeId || !createReq.businessAgencyId || !createReq.bankName || !createReq.bankAccountNumber || !createReq.bankAccountName) {
             alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
@@ -120,7 +120,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                 setIsLoading(false);
                 setIsDialogOpen(true);
             } catch (error) {
-                if (error == "message.paymentOrderIdExisted") {
+                if (error == "message.bankTransferRequestOrderIdExisted") {
                     console.log(error);
                     setIsDialogOpenError(true);
 
@@ -215,20 +215,25 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
     const handleChoosePaymentOrder = (id: string) => {
         if (!paymentOder) return;
         var selectedOrder = paymentOder!.find(agency => agency.paymentOrderId === id);
+        createReq.requestByTypeId = 'AUTHORIZED_STAFF';
         if (selectedOrder) {
+            setRequestByType('AUTHORIZED_STAFF');
             // createReq.paymentOrderDate = selectedOrder.paymentOrderDate;
-            const createReqAmount = selectedOrder.paymentOrderDetails?.find((e) => e.totalIncomeExpenditureId == 'BANK_TRANSFER_REQUEST_ODER')?.amount;
-            createReq.totalAmount = createReqAmount ?? null;
+            const bankTransferRequestOrderAmount = selectedOrder.paymentOrderDetails.find(e => e.totalIncomeExpenditureId === "BANK_TRANSFER_REQUEST_ODER").amount;
+            createReq.totalAmount = bankTransferRequestOrderAmount ?? null;
             createReq.businessAgencyId = selectedOrder.businessAgencyId ?? '';
             onChooseAgency();
             createReq.businessAgencyMemberId = selectedOrder.businessAgencyMemberId;
             setValue('paymentOrderDate', selectedOrder?.paymentOrderDate ?
                 moment(selectedOrder.paymentOrderDate).format('DD/MM/YYYY')
                 : '');
-            setValue('requestByType', selectedOrder.customerTypeName ?? '');
+            setValue('requestByType', 'Nhân viên uỷ quyền');
             setValue('businessAgency', selectedOrder.businessAgencyName ?? '');
             setValue('businessAgencyMember', selectedOrder.businessAgencyMemberName ?? '');
-
+            setCreateReq((prev) => ({
+                ...prev,
+                totalAmount: bankTransferRequestOrderAmount,
+            }))
         } else {
             createReq.totalAmount = null;
             createReq.businessAgencyId = '';
@@ -264,7 +269,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                     isReadOnly={isLoading || action == Actions.Edit}
                                     validationSchema={bankTransferRequestCreateSchema}
                                     onInputChange={function (value: string): void {
-                                        createReq.bankTransferRequestOrderId = value
+                                        createReq.bankTransferRequestOrderId = value.trim();
                                     }}
                                 />
                                 <Pressable onPress={showCalendar}>
@@ -375,7 +380,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                         if (value == 'AGENCY') {
                                             setRequestByType('AGENCY');
                                             createReq.businessAgencyMemberId = null;
-                                            createReq.businessAgencyMemberId = null;
+                                            createReq.businessAgencyMemberName = null;
                                             setValue('businessAgencyMember', '');
                                         } else {
                                             setRequestByType('AUTHORIZED_STAFF');
@@ -401,7 +406,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                             createReq.businessAgencyId = value;
                                             createReq.businessAgencyMemberId = null;
                                             setValue('businessAgencyMember', '');
-                                            onChooseAgency();
+                                            // onChooseAgency();
                                         }
                                     }}
                                     validationSchema={bankTransferRequestCreateSchema}
@@ -417,18 +422,17 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                     name="businessAgencyMember"
                                     control={control}
                                     label={t("lottery.authorizedOfficer")}
-                                    type="select"
+                                    //  type="select"
                                     isReadOnly={isLoading || requestByType === 'AGENCY'}
                                     onInputChange={(value: string) => {
                                         console.log(value);
-
-                                        createReq.businessAgencyMemberId = value;
+                                        createReq.businessAgencyMemberName = value;
                                     }}
                                     validationSchema={bankTransferRequestCreateSchema}
-                                    options={memberAgency?.map((e) => ({
-                                        label: e.fullName ?? "",
-                                        value: e.businessAgencyMemberId ?? "",
-                                    }))}
+                                    // options={memberAgency?.map((e) => ({
+                                    //     label: e.fullName ?? "",
+                                    //     value: e.businessAgencyMemberId ?? "",
+                                    // }))}
                                     errors={errors}
                                 />
                                 <CmFormInput
@@ -456,6 +460,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                     }}
                                     validationSchema={bankTransferRequestCreateSchema}
                                     errors={errors}
+                                    keyboardType="numeric"
                                 />
                                 <CmFormInput
                                     className="w-full ios:pb-20 android:pb-10"

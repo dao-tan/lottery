@@ -44,7 +44,8 @@ export interface BankTransferRequestOrderCreateReq {
     totalAmount?: number|null;
     requestByTypeId: string;
     businessAgencyId: string;
-    businessAgencyMemberId?: string|null;
+    businessAgencyMemberId?: string | null;
+    businessAgencyMemberName?: string | null;
     bankAccountName: string;
     bankAccountNumber: string;
     bankName: string;
