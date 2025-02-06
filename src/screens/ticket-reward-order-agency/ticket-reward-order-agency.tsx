@@ -162,23 +162,21 @@ const TicketRewardOrderAgencyScreen = () => {
 
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
-                    <Input size="md" className="text-center  border-border-100 flex-1">
-                        <InputField
+                    <Input className="text-center  border-border-100 flex-1">
+                        <InputField size="md"
                             placeholder={t("lottery.searchDescription")}
                             defaultValue={params.textSearch ?? ''}
                             onChangeText={(e) => {
                                 handleSearch(e)
                             }}
                         />
-                        <InputSlot className="pr-3">
+                        {/* <InputSlot className="pr-3">
                             <Pressable onPress={() => setScannerOpen(true)}>
-                                <Icon as={QrCodeIcon} size="md" className="text-gray-500" />
+                                <Icon as={QrCodeIcon} className="text-gray-500" />
                             </Pressable>
-                        </InputSlot>
+                        </InputSlot> */}
                     </Input>
                 </HStack>
-
-
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     (!isUserCurrentAgencyError && res) && <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
