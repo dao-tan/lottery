@@ -154,7 +154,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
     const [showSelected, setShowSelected] = useState(false);
     const [showActionSheetQuantity, setShowActionSheetQuantity] = React.useState(false);
     const [selectedTicketPeriods, setSelectedTicketPeriods] = useState<TicketPrintingPlanDetailRes[]>([]);
-    let [selectedTicketPeriodEdit, setSelectedTicketPeriodEdit] = useState<TicketPrintingPlanDetailRes>();
+    const [selectedTicketPeriodEdit, setSelectedTicketPeriodEdit] = useState<TicketPrintingPlanDetailRes>();
     const ticketPeriods = showSelected
         ? ticketPeriodRes?.filter((e) =>
             values.includes(e.ticketPeriodId)
@@ -372,7 +372,10 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
             ticketPrintingPlanRes.isUsed = res.isUsed
             ticketPrintingPlanRes.details = res.details ?? [];
             ticketPrintingPlanRes.details.forEach((e) => {
-                setImage([e.sampleTicketImage]);
+                if(e.sampleTicketImage !== null)
+                {
+                    setImage([e.sampleTicketImage]);
+                }
             })
             const newSelectedTicketPeriods = ticketPrintingPlanRes.details;
             setSelectedTicketPeriods(newSelectedTicketPeriods)
@@ -667,17 +670,18 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                             setValues((prev) =>
                                                                 prev.filter((item) => item !== e.ticketPeriodId)
                                                             );
+                                                            ticketPrintingPlanRes.details = ticketPrintingPlanRes.details.filter((item) => item.ticketPeriodId !== e.ticketPeriodId);
                                                             calculateTicketPeriodQuantity();
                                                             calculateTotalTicketQuantity();
                                                         }}
                                                     >
                                                         <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
                                                     </Pressable>
-                                                    <Pressable onPress={() => {
+                                                    {/* <Pressable onPress={() => {
                                                         setShowActionSheet(false);
                                                         setSelectedTicketPeriodEdit(e);
                                                         setShowActionSheetQuantity(true);
-                                                    }}>
+                                                    }}> */}
                                                         <VStack className="gap-2">
                                                             <HStack space="sm" reversed={false} >
                                                                 <Text>{t('lottery.rewardDate')}: </Text>
@@ -693,21 +697,77 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                             >
                                                                 {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(e.ticketQuantity ?? 0)}
                                                             </Text>
+                                                            <HStack className="justify-between items-center">
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <Text>{t('lottery.ticketDeliveryDate')}:</Text>
+                                                                </HStack>
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <Pressable onPress={showCalendar3}>
+                                                                        <CmInput
+                                                                            className="w-48"
+                                                                            defaultValue={e.deliveryDate}
+                                                                            label=""
+                                                                            handleKeyPress={handleKeyPress}
+                                                                            errors={errors}
+                                                                            validationSchema={customerCreateSchema}
+                                                                            handleInPutPress={() => showCalendar3()}
+                                                                            type="datepicker" />
+                                                                    </Pressable>
+                                                                    {
+                                                                        isCalendarVisible3 && (
+                                                                            <CalendarPicker visible={isCalendarVisible3} onClose={function (): void {
+                                                                                setCalendarVisible3(false)
+                                                                            }} onDateSelect={function (date: string): void {
+                                                                                // const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === e.ticketPeriodId);
+                                                                                setValue('deliveryDate', date)
+                                                                                ticketPrintingPlanRes.details[index].deliveryDate = date;
+                                                                                selectedTicketPeriods[index].deliveryDate = date;
+                                                                                setCalendarVisible3(false)
+                                                                            }} />
+                                                                        )
+                                                                    }
+                                                                </HStack>
+                                                            </HStack>
+                                                            <HStack className="justify-between items-center">
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <Text>{t('lottery.setOfPrintedNumber')}:</Text>
+                                                                </HStack>
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <CmInput
+                                                                        className="w-48"
+                                                                        defaultValue={e.setOfPrintedNumberName}
+                                                                        label=""
+                                                                        type="select"
+                                                                        onInputChange={function (value: string): void {
+                                                                            // const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === selectedTicketPeriodEdit.ticketPeriodId);
+                                                                            ticketPrintingPlanRes.details[index].setOfPrintedNumberId = value;
+                                                                            selectedTicketPeriods[index].setOfPrintedNumberId = value;
+                                                                        }}
+                                                                        validationSchema={customerCreateSchema}
+                                                                        options={setOfPrintedNumbers?.map((e) => ({
+                                                                            label: e.name,
+                                                                            value: e.setOfPrintedNumberId ?? "",
+                                                                        }))}
+                                                                        handleKeyPress={handleKeyPress}
+                                                                        errors={errors}
+                                                                    />
+                                                                </HStack>
+                                                            </HStack>
                                                         </VStack>
-                                                    </Pressable>
+                                                    {/* </Pressable> */}
                                                 </HStack>
-                                                <Pressable onPress={() => {
+                                                {/* <Pressable onPress={() => {
                                                     setShowActionSheet(false);
                                                     setSelectedTicketPeriodEdit(e);
                                                     setShowActionSheetQuantity(true);
-                                                    console.log(e);
+                                                    console.log(selectedTicketPeriodEdit);
                                                 }}>
                                                     <HStack className="flex-1">
                                                         <Icon as={ArrowRightIcon} className="m-2 w-6 h-6" />
                                                     </HStack>
-                                                </Pressable>
+                                                </Pressable> */}
                                             </HStack>
-                                            {index !== selectedTicketPeriods.length - 1 || selectedTicketPeriods.length == 1 && <Divider />}
+                                            <Divider />
                                         </VStack>
                                     ))
                                 }
@@ -825,7 +885,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                                 ]);
                                                             } else {
                                                                 setValues((prev) =>
-                                                                    prev.filter((item) => item === e.ticketPeriodId)
+                                                                    prev.filter((item) => item !== e.ticketPeriodId)
                                                                 );
                                                                 setSelectedTicketPeriods((prevState) =>
                                                                     prevState.filter(
@@ -906,6 +966,17 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                 validationSchema={customerCreateSchema}
                                                 handleInPutPress={() => showCalendar3()}
                                                 type="datepicker" />
+                                            {/* <CmFormInput
+                                                className="w-full"
+                                                defaultValue={selectedTicketPeriodEdit?.deliveryDate}
+                                                name="deliveryDate"
+                                                control={control}
+                                                label=""
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                validationSchema={customerCreateSchema}
+                                                handleInPutPress={() => showCalendar3()}
+                                                type="datepicker" /> */}
                                         </Pressable>
                                     </HStack>
 
@@ -956,7 +1027,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                         <Text>{t('lottery.setOfPrintedNumber')}:</Text>
                                     </HStack>
                                     <HStack className="flex-1 items-center gap-3">
-                                        <CmInput
+                                        {/* <CmInput
                                             className="w-full"
                                             defaultValue={setOfPrintedNumbers ? setOfPrintedNumbers.find(e => e.setOfPrintedNumberId === selectedTicketPeriodEdit?.setOfPrintedNumberId)?.name : ''}
                                             label=""
@@ -964,6 +1035,26 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                             onInputChange={function (value: string): void {
                                                 const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === selectedTicketPeriodEdit.ticketPeriodId);
                                                 ticketPrintingPlanRes.details[index].setOfPrintedNumberId = value;
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={setOfPrintedNumbers?.map((e) => ({
+                                                label: e.name,
+                                                value: e.setOfPrintedNumberId ?? "",
+                                            }))}
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                        /> */}
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="setOfPrintedNumberId"
+                                            control={control}
+                                            label=""
+                                            type="select"
+                                            defaultValue={setOfPrintedNumbers ? setOfPrintedNumbers.find(e => e.setOfPrintedNumberId === selectedTicketPeriodEdit?.setOfPrintedNumberId)?.name : ''}
+                                            onInputChange={function (value: string): void {
+                                                const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === selectedTicketPeriodEdit.ticketPeriodId);
+                                                ticketPrintingPlanRes.details[index].setOfPrintedNumberId = value;
+                                                selectedTicketPeriods[index].setOfPrintedNumberId = value;
                                             }}
                                             validationSchema={customerCreateSchema}
                                             options={setOfPrintedNumbers?.map((e) => ({
@@ -1017,18 +1108,19 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 ticketPrintingPlanRes.month = date;
                 setCalendarVisible2(false)
             }} />
-            {
+            {/* {
                 isCalendarVisible3 && (
                     <CalendarPicker visible={isCalendarVisible3} onClose={function (): void {
                         setCalendarVisible3(false)
                     }} onDateSelect={function (date: string): void {
-                        const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === selectedTicketPeriodEdit.ticketPeriodId);
+                        const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === e.ticketPeriodId);
                         setValue('deliveryDate', date)
                         ticketPrintingPlanRes.details[index].deliveryDate = date;
+                        selectedTicketPeriods[index].deliveryDate = date;
                         setCalendarVisible3(false)
                     }} />
                 )
-            }
+            } */}
             <CustomAlertDialog
                 isOpen={isDialogOpen}
                 onClose={handleCloseDialog}
