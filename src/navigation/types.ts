@@ -111,6 +111,8 @@ export type RootStackParamList = {
   [Paths.TicketReturnAtZoneReportScreen]: undefined;
   // Báo cáo kế hoạch phân phối vé xổ số truyền thống
   [Paths.TicketDistributionPlanReportScreen]: undefined;
+  // Kiểm tra kết quả
+  [Paths.TicketChecking] : { id: string };
 };
 
 

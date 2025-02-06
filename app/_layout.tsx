@@ -118,6 +118,7 @@ import TicketDistributionPlanReportScreen from "@/src/screens/ticket-distributio
 import TicketReturnByZoneReportScreen from "@/src/screens/ticket-return-by-zone-report/ticket-return-by-zone-report";
 import TicketReturnAtZoneByTicketPeriodReportScreen from "@/src/screens/ticket-return-at-zone-by-ticket-period-report/ticket-return-at-zone-by-ticket-period-report";
 import { Feedback } from "@/src/screens/auth/signin/feedback";
+import { TicketChecking } from "@/src/screens/ticket-checking/ticket-checking";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -294,6 +295,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnByZoneReportScreen} component={TicketReturnByZoneReportScreen} />
                                         {/* Báo cáo theo dõi vé trả lại các khu vực theo kỳ vé */}
                                         <Stack.Screen name={Paths.TicketReturnAtZoneByTicketPeriodReportScreen} component={TicketReturnAtZoneByTicketPeriodReportScreen} />
+                                        {/* Kiểm tra kết quả */}
+                                        <Stack.Screen name={Paths.TicketChecking} component={TicketChecking} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

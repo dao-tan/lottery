@@ -91,7 +91,8 @@ const HomeScreen = () => {
     ];
     const checkForUpdates = async () => {
         try {
-            const update = await Updates.checkForUpdateAsync();
+            if(!__DEV__){
+                const update = await Updates.checkForUpdateAsync();
             if (update.isAvailable) {
                 // Alert(
                 //     'Update Available',
@@ -117,6 +118,7 @@ const HomeScreen = () => {
                 // setIsDialogOpen(true);
 
             }
+        }
         } catch (e) {
             console.error('Error checking for updates:', e);
             // alert(JSON.stringify(e))

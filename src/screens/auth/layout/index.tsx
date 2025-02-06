@@ -11,9 +11,9 @@ type AuthLayoutProps = {
 
 export const AuthLayout = (props: AuthLayoutProps) => {
   return (
-    <SafeAreaView className="w-full h-full">
+    <SafeAreaView className="w-full">
       <ScrollView
-        className="w-full h-full"
+        className="w-full"
         contentContainerStyle={{ flexGrow: 1 }}
       >
         <HStack className="w-full h-full bg-background-0 flex-grow justify-center">

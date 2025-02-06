@@ -19,17 +19,20 @@ import { Input, InputField, InputIcon, InputSlot } from "@/src/components/ui/inp
 import {
   AddIcon,
   ArrowLeftIcon,
+  SearchIcon,
   CloseIcon,
   EyeIcon,
   EyeOffIcon,
   GlobeIcon,
+  MailIcon,
   Icon,
 } from "@/src/components/ui/icon";
+import { WebView } from 'react-native-webview';
 import { Button, ButtonText, ButtonIcon } from "@/src/components/ui/button";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, CalendarIcon, CheckCircleIcon, LanguagesIcon } from "lucide-react-native";
+import { AlertTriangle, Box, CalendarIcon, CheckCircleIcon, LanguagesIcon, QrCodeIcon } from "lucide-react-native";
 import { GoogleIcon } from "../../../../assets/icon/google";
 import { AuthLayout } from "../layout";
 import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
@@ -45,8 +48,10 @@ import CmInput from "../../../components/ui/cm-input/cm-input";
 import { debounce } from "lodash";
 import { Menu, MenuItem, MenuItemLabel, Spinner, Switch } from "../../../components/ui";
 import { useI18n } from "../../../hooks";
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { SupportedLanguages } from "../../../hooks/language/schema";
+import CmScannerQrCode from "@/src/components/system/scanner/scaner";
+import MobileHeader from "@/src/components/ui/header/header";
 
 
 const loginSchema = z.object({
@@ -65,6 +70,7 @@ type LoginOTPSchemaType = z.infer<typeof loginOTPSchema>;
 ;
 
 function LoginWithOTP() {
+  const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
   const [triggerGetEmail, setTriggerGetEmail] = useState(false);
   const [isInputDomain, setIsInputDomain] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState<string>('');
@@ -141,143 +147,24 @@ function LoginWithOTP() {
   const handleSearch = (text: string) => {
     debouncedSearch(text);
   };
-  return (
-    <VStack className="max-w-[440px] w-full" space="md">
-      <Heading className="md:text-center gap-3" size="3xl">
-        {t('lottery.login')}
-      </Heading>
-      <Text>{t('lottery.loginToUse')}
-      </Text>
-      <VStack space="xl" className="w-full">
-        {
-          isInputDomain && (
-            // <CmInput
-            //   className="flex-1"
-            //   placeholder={t("lottery.domain")}
-            //   label={t("lottery.domain")}
-            //   inputText={API_URL}
-            //   onInputChange={function (value: string): void {
-            //     handleSearch(value);
-            //   }}
-            // />
-            <Input size="md"
-              className="text-center border-border-100"
-              style={{ flex: 1 }}
-            >
-              <InputField defaultValue={API_URL}
-                placeholder={t("lottery.domain")}
-                onChangeText={(e) => handleSearch(e)}
-              />
-              {isDomainLoading ? <InputSlot className="pr-3 text-red-600">
-                <InputIcon as={CalendarIcon} />
-              </InputSlot>
-                : isDomainError ? <InputSlot className="pr-3 text-red-600">
-                  <InputIcon as={CloseIcon} />
-                </InputSlot> : isDomainSuccess ? <InputSlot className="pr-3 text-green-600">
-                  <InputIcon as={CheckCircleIcon} />
-                </InputSlot> : null}
-            </Input>
-          )
-        }
-        {
-          !isInputDomain && (
-            <FormControl
-              isInvalid={!!errors.phoneNumber || !validated.phoneValid}
-              className="w-full"
-            >
-              <FormControlLabel>
-                <FormControlLabelText>{t('lottery.phoneNumber')}</FormControlLabelText>
-              </FormControlLabel>
-              <Controller
-                defaultValue=""
-                name="phoneNumber"
-                control={control}
-                rules={{
-                  validate: async (value) => {
-                    try {
-                      await loginOTPSchema.parseAsync({ password: value });
-                      return true;
-                    } catch (error: any) {
-                      return error.message;
-                    }
-                  },
-                }}
-                render={({ field: { onChange, onBlur, value } }) => (
-                  <Input size="md">
-                    <InputField
-                      placeholder={t('lottery.phoneNumber')}
-                      value={value}
-                      onChangeText={(text) => {
-                        onChange(text.trim());
-                        setPhoneNumber(text.trim());
-                      }} onBlur={onBlur}
-                      returnKeyType="done"
-                      keyboardType="numeric"
-                    />
-                  </Input>
-                )}
-
-              />
-              <FormControlError>
-                <FormControlErrorIcon as={AlertTriangle} />
-                <FormControlErrorText>
-                  {
-                    (!validated.phoneValid && t('lottery.phoneNumberNotRegistered'))}
-                </FormControlErrorText>
-              </FormControlError>
-            </FormControl>
-          )
-        }
-        {
-          !isInputDomain && (
-            <Button className="w-full bg-primary " onPress={onSubmit} isDisabled={loading} >
-              <ButtonText className="font-medium ">{t('lottery.login')}</ButtonText>
-            </Button>
-          )
-
-        }
-        {
-          (isInputDomain && isDomainSuccess) && (
-            <Button className="w-full" onPress={async () => {
-              await setItem('domain', domainValid);
-              await removeItem('tokenUser');
-              await removeItem('userId');
-              getApiUrl();
-              setIsInputDomain(false);
-            }} isDisabled={loading} >
-              <ButtonText className="font-medium">{t('lottery.next')}</ButtonText>
-            </Button>
-          )
-        }
-        {
-          (!isInputDomain) && (
-            <HStack className='justify-between'>
-              <Text onPress={() => setIsInputDomain(true)} className="font-medium text-primary">{t('lottery.changeDomain')}
-              </Text>
-              <Text onPress={() => navigationToSignUpScreen()} className="font-medium text-primary">{t('lottery.signUp')}
-              </Text>
-            </HStack>
-          )
-        }
-        {
-          isInputDomain && (
-            <HStack className='justify-end'>
-              <Text onPress={() => setIsInputDomain(false)} className="text-primary">{t('lottery.login')}
-              </Text>
-            </HStack>
-          )
-        }
-        <Text onPress={()=>navigationToFeedbackScreen()}>
-          share feedback
-        </Text>
-      </VStack>
-
-    </VStack>
-  );
+  const navigateTicketChecking = (id: string) => {
+          navigation.navigate(Paths.TicketChecking, { id });
+          //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
+      };
+  const changeLanguage =  async (lang : SupportedLanguages) => {
+    await useI18n().changeLanguage(lang);
+    setLoading(true)
+    setTimeout(()=>  setLoading(false),100)
+   
+  }
+  if (isScannerOpen) {
+  
+    return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
+      navigateTicketChecking(e.split('/').pop())
+    }} onClose={() => setScannerOpen(false)} />)
 }
-export const SignIn = () => {
   return (
-    <VStack>
+    <VStack className="">
       <Image
         source={require("@/assets/images/banner.jpg")}
         className="w-full"
@@ -285,9 +172,161 @@ export const SignIn = () => {
         resizeMode="contain"
       />
       <AuthLayout >
-        <LoginWithOTP />
+        <VStack className="max-w-[440px] w-full" space="md">
+          <HStack className="justify-between items-center">
+            <Heading className="md:text-center gap-3" size="3xl">
+              {t('lottery.login')}
+            </Heading>
+            <HStack>
+              <Text onPress={() => changeLanguage(SupportedLanguages.VI_VI)} className="text-xl text-primary">Tiếng Việt</Text>
+              <Text className="text-xl text-primary"> | </Text>
+              <Text onPress={() => changeLanguage(SupportedLanguages.EN_EN)} className="text-xl text-primary">English</Text>
+            </HStack>
+            
+          </HStack>
+          
+          <Text>{t('lottery.loginToUse')}
+          </Text>
+          <VStack space="xl" className="w-full">
+            {
+              isInputDomain && (
+                // <CmInput
+                //   className="flex-1"
+                //   placeholder={t("lottery.domain")}
+                //   label={t("lottery.domain")}
+                //   inputText={API_URL}
+                //   onInputChange={function (value: string): void {
+                //     handleSearch(value);
+                //   }}
+                // />
+                <Input size="md"
+                  className="text-center border-border-100"
+                  style={{ flex: 1 }}
+                >
+                  <InputField defaultValue={API_URL}
+                    placeholder={t("lottery.domain")}
+                    onChangeText={(e) => handleSearch(e)}
+                  />
+                  {isDomainLoading ? <InputSlot className="pr-3 text-red-600">
+                    <InputIcon as={CalendarIcon} />
+                  </InputSlot>
+                    : isDomainError ? <InputSlot className="pr-3 text-red-600">
+                      <InputIcon as={CloseIcon} />
+                    </InputSlot> : isDomainSuccess ? <InputSlot className="pr-3 text-green-600">
+                      <InputIcon as={CheckCircleIcon} />
+                    </InputSlot> : null}
+                </Input>
+              )
+            }
+            {
+              !isInputDomain && (
+                <FormControl
+                  isInvalid={!!errors.phoneNumber || !validated.phoneValid}
+                  className="w-full"
+                >
+                  <FormControlLabel>
+                    <FormControlLabelText>{t('lottery.phoneNumber')}</FormControlLabelText>
+                  </FormControlLabel>
+                  <Controller
+                    defaultValue=""
+                    name="phoneNumber"
+                    control={control}
+                    rules={{
+                      validate: async (value) => {
+                        try {
+                          await loginOTPSchema.parseAsync({ password: value });
+                          return true;
+                        } catch (error: any) {
+                          return error.message;
+                        }
+                      },
+                    }}
+                    render={({ field: { onChange, onBlur, value } }) => (
+                      <Input size="md">
+                        <InputField
+                          placeholder={t('lottery.phoneNumber')}
+                          value={value}
+                          onChangeText={(text) => {
+                            onChange(text.trim());
+                            setPhoneNumber(text.trim());
+                          }} onBlur={onBlur}
+                          returnKeyType="done"
+                          keyboardType="numeric"
+                        />
+                      </Input>
+                    )}
+
+                  />
+                  <FormControlError>
+                    <FormControlErrorIcon as={AlertTriangle} />
+                    <FormControlErrorText>
+                      {
+                        (!validated.phoneValid && t('lottery.phoneNumberNotRegistered'))}
+                    </FormControlErrorText>
+                  </FormControlError>
+                </FormControl>
+              )
+            }
+            {
+              !isInputDomain && (
+                <Button className="w-full bg-primary " onPress={onSubmit} isDisabled={loading} >
+                  <ButtonText className="font-medium ">{t('lottery.login')}</ButtonText>
+                </Button>
+              )
+
+            }
+            {
+              (isInputDomain && isDomainSuccess) && (
+                <Button className="w-full" onPress={async () => {
+                  await setItem('domain', domainValid);
+                  await removeItem('tokenUser');
+                  await removeItem('userId');
+                  getApiUrl();
+                  setIsInputDomain(false);
+                }} isDisabled={loading} >
+                  <ButtonText className="font-medium">{t('lottery.next')}</ButtonText>
+                </Button>
+              )
+            }
+            {
+              (!isInputDomain) && (
+                <HStack className='justify-between'>
+                  <Text onPress={() => setIsInputDomain(true)} className="font-medium text-primary">{t('lottery.changeDomain')}
+                  </Text>
+                  <Text onPress={() => navigationToSignUpScreen()} className="font-medium text-primary">{t('lottery.signUp')}
+                  </Text>
+                </HStack>
+              )
+            }
+            {
+              isInputDomain && (
+                <HStack className='justify-end'>
+                  <Text onPress={() => setIsInputDomain(false)} className="text-primary">{t('lottery.login')}
+                  </Text>
+                </HStack>
+              )
+            }
+            <Button variant="link" className="w-full border border-primary" onPress={navigationToFeedbackScreen}>
+                  <ButtonIcon className="mr-2 text-primary" as={MailIcon} />
+                  <ButtonText className="text-primary">{t('lottery.shareFeedback')}</ButtonText>
+            </Button>
+            <Button variant="link" className="w-full border border-primary" onPress={() => setScannerOpen(true)}>
+                  <ButtonIcon className="mr-2 text-primary" as={QrCodeIcon} />
+                  <ButtonText className="text-primary">{t('lottery.checkTicket')}</ButtonText>
+            </Button>
+            
+          </VStack>
+
+        </VStack>
       </AuthLayout>
     </VStack>
+  );
+}
+export const SignIn = () => {
+  return (
+   
+        <LoginWithOTP />
+     
 
   );
 };

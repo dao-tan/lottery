@@ -3,14 +3,14 @@ import i18next from 'i18next';
 import { SupportedLanguages } from './schema';
 
 const changeLanguage = (lang: SupportedLanguages) => {
-  i18next.changeLanguage(lang);
+  return i18next.changeLanguage(lang);
 };
 
 const toggleLanguage = () => {
   i18next.changeLanguage(
     i18next.language === SupportedLanguages.EN_EN
-      ? SupportedLanguages.VI_VI
-      : SupportedLanguages.EN_EN,
+      ? SupportedLanguages.EN_EN
+      : SupportedLanguages.VI_VI,
   );
 };
 

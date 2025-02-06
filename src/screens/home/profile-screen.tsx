@@ -121,7 +121,6 @@ const MobileProfilePage = () => {
 };
 
 const ProfileCard = ({ userDetailRes }: { userDetailRes: UserRes }) => {
-  console.log('saa' + userDetailRes?.fullName);
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const navigationToProfileDetail = () => {
     navigation.navigate(Paths.ProfileDetailScreen, { userDetailRes })

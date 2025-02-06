@@ -121,6 +121,12 @@ const FeedbackWithLeftBackground = () => {
                                 );
                             },
                         });
+                        navigation.dispatch(
+                            CommonActions.reset({
+                                index: 0,
+                                routes: [{ name: Paths.SignIn }],
+                            })
+                        );
                     }}>
                         <ButtonText className="font-medium">Submit</ButtonText>
                     </Button>

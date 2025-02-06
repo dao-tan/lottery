@@ -154,7 +154,7 @@ const TicketRewardOrderScreen = () => {
                         />
                         <InputSlot className="pr-3">
                             <Pressable onPress={() => setScannerOpen(true)}>
-                                <Icon as={QrCodeIcon} size="md" className="text-gray-500" />
+                                <Icon as={QrCodeIcon}  className="text-gray-500" />
                             </Pressable>
                         </InputSlot>
                     </Input>

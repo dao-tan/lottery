@@ -133,6 +133,7 @@ const RewardScreen = () => {
 
     const checkForUpdates = async () => {
         try {
+            if(!__DEV__){
             const update = await Updates.checkForUpdateAsync();
             if (update.isAvailable) {
                 // Alert(
@@ -159,6 +160,7 @@ const RewardScreen = () => {
                 // setIsDialogOpen(true);
                 // alert('Ứng dụng chưa có gì mới');
             }
+        }
         } catch (e) {
             console.error('Error checking for updates:', e);
             // alert(JSON.stringify(e))
