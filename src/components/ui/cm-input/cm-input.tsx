@@ -60,10 +60,10 @@ const CmInput: React.FC<CmInputProps> = ({
 
     // Đồng bộ giá trị inputText vào state value
     useEffect(() => {
-        if (isNullOrWhiteSpace(inputText)) {
-            setValue(null);
-        }
-        else if (inputText !== undefined && inputText !== null) {
+        // if (isNullOrWhiteSpace(inputText)) {
+        //     setValue(null);
+        // }
+        if (inputText !== undefined && inputText !== null) {
             setValue(inputText);
         }
     }, [inputText]);
