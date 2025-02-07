@@ -17,10 +17,8 @@ import { FlatList } from "react-native-gesture-handler";
 
 const TicketRewardDetailReportScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
-    const { useGetRewarDetailReport } = useTicketReward();
+    const { useGetRewardDetailReport } = useTicketReward();
     const { useTicketTypeByIdQuery } = useTicketType();
-    const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" });
     const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const [localParams, setLocalParams] = useState<{ start: string, end: string, ticketTypePriceId: string }>({
         start: startOfMonth,
@@ -32,7 +30,7 @@ const TicketRewardDetailReportScreen = () => {
         end: endOfMonth,
         ticketTypePriceId: null,
     });
-    const { data: res, error, isLoading, isError, refetch } = useGetRewarDetailReport(
+    const { data: res, error, isLoading, isError, refetch } = useGetRewardDetailReport(
         localParams,
     );
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();

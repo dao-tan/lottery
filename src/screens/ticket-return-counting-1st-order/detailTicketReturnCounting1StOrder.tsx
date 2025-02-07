@@ -201,7 +201,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
     async function onPressConfirm(ticketReturnCounting1stOrderId: string, ticketReturnCounting1stOrderMemberId: string) {
         try {
             await confirmAsync({ id: ticketReturnCounting1stOrderId, body: { ticketReturnCounting1stOrderMemberId } });
-            await refetch()
+            //  await refetch()
         } catch (e) {
 
         }
@@ -430,8 +430,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                             </HStack>
                                             <Divider />
 
-                                            {res.ticketReturnCounting1stOrderMembers.filter(t => t.isBoardOfSupervisor).map(r => (
-                                                <Fragment key={r.ticketReturnCounting1stOrderId}>
+                                            {res.ticketReturnCounting1stOrderMembers.filter(t => t.isBoardOfSupervisor).map((r, index) => (
+                                                <Fragment key={index}>
                                                     <HStack className="gap-3">
                                                         <VStack className="flex-1 gap-3">
                                                             <Text
@@ -463,7 +463,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                     <HStack className="gap-3">
                                                         {(!r.isConfirmed && r.userId === userRes.id) && (
                                                             <VStack className="flex-1 gap-3">
-                                                                <Button onPress={() => onPressConfirm(res.ticketReturnCounting1stOrderId, r.ticketReturnCounting1stOrderMemberId)} className="w-full bg-primary-500">
+                                                                <Button onPress={() => onPressConfirm(res.ticketReturnCounting1stOrderId, r.ticketReturnCounting1stOrderMemberId)} className="w-full bg-primary">
                                                                     <ButtonText className="font-medium">{t('com.confirm')}</ButtonText>
                                                                 </Button>
                                                             </VStack>

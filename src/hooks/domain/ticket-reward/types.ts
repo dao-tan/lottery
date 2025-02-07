@@ -57,3 +57,14 @@ export interface RewardDetailReportRes {
     invalidPrizePrice: number | null;
     valueTicketQuantity: number;
 }
+
+//Báo cáo ủy quyền trả thưởng
+export interface AuthorizedOfficerReportRes {
+    agencyId?: string;
+    agencyName?: string;
+    agencyMemberName?: string;
+    agencyMemberId?: string;
+    paidPrizeAmount: number | null;
+    nonEligibleTicketAmount: number | null;
+    stockOutValue?: string;
+}

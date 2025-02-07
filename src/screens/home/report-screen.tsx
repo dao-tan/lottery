@@ -70,6 +70,11 @@ const ReportScreen = () => {
             label: t('lottery.detailRewardReport'),
             path: Paths.TicketRewardDetailReportScreen
         },
+        {
+            icon: FilePieChartIcon,
+            label: t('lottery.rewardAuthorizationReport'),
+            path: Paths.RewardAuthorizationReport
+        },
     ];
 
     const navigationToProfileDetail = () => {

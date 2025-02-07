@@ -119,6 +119,9 @@ export type RootStackParamList = {
 
   //Báo cáo chi tiết trả thưởng
   [Paths.TicketRewardDetailReportScreen]: { id: string };
+  //
+    [Paths.RewardAuthorizationReport]: undefined;
+
 };
 
 

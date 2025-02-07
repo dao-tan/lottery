@@ -21,6 +21,7 @@ import {
     Monitor,
     BarChart2Icon,
     AreaChartIcon,
+    TicketIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -33,18 +34,7 @@ import { API_URL } from "../../services/instance";
 const TicketReturnScreen = () => {
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
-        // {
-        //     icon: ClipboardCheck,
-        //     label: "Bảng kê vé trúng",
-        //     path: Paths.TicketRewardOrderAgencyScreen
-        // },
-        // {
-        //     icon: ClipboardCheck,
-        //     label: "Bảng kê vé công ty",
-        //     path: Paths.TicketRewardOrderScreen
-        // },
         {
             icon: ClipboardCheck,
             label: t('lottery.ticketReturnOrder'),
@@ -59,22 +49,6 @@ const TicketReturnScreen = () => {
             icon: TerminalIcon,
             label: t('lottery.ticketReturnCounting2stOrder'),
             path: Paths.TicketReturnCounting2stOrderScreen
-        },
-        {
-            icon: AreaChartIcon,
-            label: t('lottery.ticketReturnCountingOrderReport'),
-            path: Paths.TicketReturnCounting2ndOrderReportScreen
-        },
-
-        // {
-        //     icon: TicketIcon,
-        //     label: t('lottery.returnTicketCountingScreenAccounting'),
-        //     path: Paths.ReturnTicketCountingScreenAccounting
-        // },
-        {
-            icon: BarChart2Icon,
-            label: t('lottery.traditionalTicketNonConsumedResultReport'),
-            path: Paths.TicketNonConsumedResultReport
         },
         {
             icon: ClipboardTypeIcon,
@@ -92,7 +66,28 @@ const TicketReturnScreen = () => {
             path: Paths.ReturnTicketCountingScreen
         },
     ];
+    const options2 = [
+        //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
 
+        {
+            icon: AreaChartIcon,
+            label: t('lottery.ticketReturnCountingOrderReport'),
+            path: Paths.TicketReturnCounting2ndOrderReportScreen
+        },
+        //Báo cáo kiểm đếm vé trả lại - Kế toán
+        {
+            icon: TicketIcon,
+            label: t('lottery.returnTicketCountingScreenAccounting'),
+            path: Paths.ReturnTicketCountingScreenAccounting
+        },
+        //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
+        {
+            icon: BarChart2Icon,
+            label: t('lottery.traditionalTicketNonConsumedResultReport'),
+            path: Paths.TicketNonConsumedResultReport
+        },
+
+    ];
     const navigationToProfileDetail = () => {
 
     }
@@ -121,6 +116,8 @@ const TicketReturnScreen = () => {
             <ScrollView >
                 <VStack className="gap-5">
                     <DashboardOptions options={options} />
+                    <DashboardOptions options={options2} />
+
                 </VStack>
             </ScrollView>
         </VStack>

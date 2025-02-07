@@ -450,7 +450,9 @@
       "price(tax)(vnd)": "Giá trị (có thuế ) (Đồng)",
       "rewardExceptSKT": "Trả thưởng trừ SKT",
       "ticketConsumptionResultSummaryReport": "Báo cáo tổng hợp kết quả tiêu thụ vé",
-      "detailRewardReport": "Báo cáo chi tiết trả thưởng"
+      "detailRewardReport": "Báo cáo chi tiết trả thưởng",
+      "rewardAuthorizationReport": "Báo cáo ủy quyền trả thưởng",
+      "rewardPaidAmount": "Số tiền đã chi trả thưởng"
     },
     "com": {
       "redundant": "Thừa",

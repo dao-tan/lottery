@@ -447,7 +447,9 @@
       "increase/decrease": "Increase/decrease",
       "viewTotal": "See total",
       "ticketConsumptionResultSummaryReport": "Ticket consumption results summary report",
-      "detailRewardReport": "Details of the reward report"
+      "detailRewardReport": "Details of the reward report",
+      "rewardAuthorizationReport": "Reward authorization report",
+      "rewardPaidAmount": "Amount of reward paid"
     },
     "com": {
       "redundant": "Excess",

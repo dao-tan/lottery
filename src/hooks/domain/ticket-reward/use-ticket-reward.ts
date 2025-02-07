@@ -5,7 +5,8 @@ import { TicketRewardService } from './ticket-reward.service';
 
 const enum TicketRewardKey {
   checkAdvancedRewardByTicketId = 'checkAdvancedRewardByTicketId',
-  getRewardDetailReport = 'getRewardDetailReport'
+  getRewardDetailReport = 'getRewardDetailReport',
+  getRewardAuthorizationReport = 'getRewardAuthorizationReport',
 }
 
 const useCheckAdvancedRewardByTicketIdQuery = ({id}:{id:string}) => {
@@ -99,13 +100,18 @@ const useCheckAdvancedRewardByTicketIdQuery = ({id}:{id:string}) => {
 //     },
 //   });
 // };
-const useGetRewarDetailReport= (query: {start: string, end: string, ticketTypePriceId: string}) => {
+const useGetRewardDetailReport= (query: {start: string, end: string, ticketTypePriceId: string}) => {
   return useQuery({
     queryKey: [TicketRewardKey.getRewardDetailReport,query],
     queryFn: () => TicketRewardService.getRewardDetailReport(query),
   });
 };
-
+const useGetRewardAuthorizationReport= (query: {start: string, end: string, ticketTypePriceId: string}) => {
+  return useQuery({
+    queryKey: [TicketRewardKey.getRewardAuthorizationReport,query],
+    queryFn: () => TicketRewardService.getAuthorizedOfficerReport(query),
+  });
+};
 export const useTicketReward = () => {
    const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketRewardKey[]) =>
@@ -121,6 +127,7 @@ export const useTicketReward = () => {
 //     useUpdateTicketRewardWordOrderMutation,
 //     useCreateTicketRewardWordOrderMutation,
 //  useUpdateStatusMutation
-    useGetRewarDetailReport
+    useGetRewardDetailReport,
+    useGetRewardAuthorizationReport
   };
 };

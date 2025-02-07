@@ -18,7 +18,7 @@ import { debounce } from 'lodash';
 import CmScannerQrCode from '../../components/system/scanner/scaner';
 import { useTicketReturnCounting2stOrder } from '../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder';
 import { getDefaultDates } from '../../common/time/time';
-import { TicketReturnCounting2stOrderDetailRes } from '../../hooks/domain/ticket-return-counting-2st-order/types';
+import { ReturnOrderReportParams, TicketReturnCounting2stOrderDetailRes } from '../../hooks/domain/ticket-return-counting-2st-order/types';
 import { Footer } from '@expo/html-elements';
 import { useTicketPeriod } from '../../hooks/domain/ticket-period/use-ticket-period';
 type GroupedResult = {
@@ -30,9 +30,13 @@ type GroupedResult = {
     missingQuantity: number;
 };
 const TicketNonConsumedResultReport = () => {
-    const [ticketPeriod, setTicketPeriod] = useState<string | null>(); // State to toggle camera
-    const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const { startOfMonth, endOfMonth } = getDefaultDates();
+
+    const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({
+        ticketPeriodId: null,
+        startDate: startOfMonth,
+        endDate: endOfMonth,
+    }); const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod();
     // --------- USE STATES --------- //
@@ -44,7 +48,7 @@ const TicketNonConsumedResultReport = () => {
     // --------- USE QUERIES, MUTATIONS --------- //
     const { useGetNonConsumedResultReport } = useTicketReturnCounting2stOrder();
     const { data: listOfData, error, isLoading, isError, refetch, isSuccess } = useGetNonConsumedResultReport(
-        { startDate: null, endDate: null, ticketPeriodId: ticketPeriod },
+        localParams,
     );
     // --------- USE QUERIES, MUTATIONS --------- //
 
@@ -59,54 +63,13 @@ const TicketNonConsumedResultReport = () => {
         }, 2000);
     }, []);
     // --------- USE CALLBACK --------- //
-    const debouncedSetTextSearch = useCallback(
-        debounce((value) => {
-            setTextSearch(value);
-        }, 300), // 300ms debounce
-        []
-    );
+
     if (isScannerOpen) {
         return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
             setTextSearch(e);
         }} onClose={() => setScannerOpen(false)} />)
     }
 
-    const groupByPackageCode = (
-        data: TicketReturnCounting2stOrderDetailRes[]
-    ): GroupedResult[] => {
-        // Group data by businessAgencyId
-        const groupedData: { [key: string]: TicketReturnCounting2stOrderDetailRes[] } =
-            data.reduce((acc, item) => {
-                if (!acc[item.businessAgencyId]) {
-                    acc[item.businessAgencyId] = [];
-                }
-                acc[item.businessAgencyId].push(item);
-                return acc;
-            }, {} as { [key: string]: TicketReturnCounting2stOrderDetailRes[] });
-
-        // Transform grouped data into an array with aggregated values
-        const result: GroupedResult[] = Object.keys(groupedData).map((key) => {
-            const group = groupedData[key];
-            return {
-                businessAgencyId: key,
-                businessAgencyName: group[0]?.businessAgencyName ?? '',
-                ticketReturnQuantity: group.reduce(
-                    (sum, item) => sum + item.ticketReturnQuantity,
-                    0
-                ),
-                countedQuantity: group.reduce((sum, item) => sum + item.countedQuantity, 0),
-                surplusQuantity: group.reduce((sum, item) => sum + item.surplusQuantity, 0),
-                missingQuantity: group.reduce((sum, item) => sum + item.missingQuantity, 0),
-            };
-        });
-
-        return result;
-    };
-    // useEffect(() => {
-    //     if (isSuccess && listOfData) {
-    //         groupByPackageCode([...listOfData!]);
-    //     }
-    // }, [listOfData, isSuccess])
     const handleSumTotalRewardOrder = () => {
         if (!listOfData || !Array.isArray(listOfData)) {
             return {
@@ -129,31 +92,44 @@ const TicketNonConsumedResultReport = () => {
             totalLack: 0,
         })
     }
-    const [showActionsheet, setShowActionsheet] = useState(false)
-
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box className=" px-3">
-                    <MobileHeader title={t('lottery.traditionalTicketNonConsumedResultReport')} />
-
-                </Box>
+                <MobileHeader title={t('lottery.traditionalTicketNonConsumedResultReport')} />
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
                         label={t("lottery.ticketPeriod")}
                         type="select"
                         options={ticketPeriods?.map((e) => ({
-                            label: e.ticketPeriodId ?? '',
+                            label: e.ticketPeriodId ?? "",
                             value: e.ticketPeriodId ?? "",
                         }))}
                         onInputChange={function (value: string): void {
-                            setTicketPeriod(value);
+                            setLocalParams((prev) => ({ ...prev, ticketPeriodId: value }));
                         }}
                     />
                 </HStack>
-
+                <HStack space="md" className="items-center w-full px-4">
+                    <CmInput
+                        className="flex-1"
+                        type="datepicker"
+                        inputText={localParams.startDate ?? ''}
+                        onInputChange={function (value: string): void {
+                            setLocalParams((prev) => ({ ...prev, startDate: value }));
+                        }}
+                    />
+                    <CmInput
+                        className="flex-1"
+                        inputText={localParams.endDate ?? ''}
+                        type="datepicker"
+                        placeholder={t("lottery.toDate")}
+                        onInputChange={function (value: string): void {
+                            setLocalParams((prev) => ({ ...prev, endDate: value }));
+                        }}
+                    />
+                </HStack>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     listOfData && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -163,8 +139,6 @@ const TicketNonConsumedResultReport = () => {
                                 return (
                                     <Pressable key={index} onPress={null}>
                                         <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-
-
                                             <HStack className="justify-between" space="md" reversed={false}>
                                                 <Text
                                                     className="text-typography-900 text-md font-medium"

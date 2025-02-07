@@ -121,6 +121,7 @@ import { Feedback } from "@/src/screens/auth/signin/feedback";
 import { TicketChecking } from "@/src/screens/ticket-checking/ticket-checking";
 import TicketConsumptionResultSummaryReportScreen from "@/src/screens/ticket-consumption-result-summary-report/ticket-consumption-result-summary-report";
 import TicketRewardDetailReportScreen from "@/src/screens/ticket-reward-detail-report/ticket-reward-detail-report";
+import RewardAuthorizationReport from "../src/screens/reward-authorization-report/reward-authorization-report";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -304,6 +305,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnAtZoneByTicketPeriodReportScreen} component={TicketReturnAtZoneByTicketPeriodReportScreen} />
                                         {/* Kiểm tra kết quả */}
                                         <Stack.Screen name={Paths.TicketChecking} component={TicketChecking} />
+                                        {/* Báo cáo ủy quyền trả thưởng */}
+                                        <Stack.Screen name={Paths.RewardAuthorizationReport} component={RewardAuthorizationReport} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >
