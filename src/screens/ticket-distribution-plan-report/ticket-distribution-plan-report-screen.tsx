@@ -200,7 +200,7 @@ const TicketDistributionPlanReportScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 w-full flex-1 self-center mb-2 md:mb-2"
                 space="xl">
-                <MobileHeader title={t('lottery.ticketDistributionPlanReprot')} rightComponent={
+                <MobileHeader title={t('lottery.ticketDistributionPlanReport')} rightComponent={
                     <Pressable onPress={() => setShowActionSheet(true)
                     }>
                         <Icon as={FilterIcon} className="text-primary" size='xl' />

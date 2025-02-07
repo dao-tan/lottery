@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -22,6 +22,7 @@ import {
 } from "../../components/ui";
 import {
     BarChart2Icon,
+    BarChart4Icon,
     BarChartBigIcon,
     BookCheckIcon,
     BookOpenIcon,
@@ -33,96 +34,119 @@ import {
     MonitorIcon,
     ReceiptIcon,
     TruckIcon,
+    WarehouseIcon,
 } from "lucide-react-native";
-import {useUser} from "@/src/hooks";
-import {t} from "i18next";
-import {RootStackParamList} from "../../navigation/types";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {useNavigation} from "@react-navigation/native";
-import {Paths} from "../../navigation/paths";
-import {API_URL} from "../../services/instance";
+import { useUser } from "@/src/hooks";
+import { t } from "i18next";
+import { RootStackParamList } from "../../navigation/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useNavigation } from "@react-navigation/native";
+import { Paths } from "../../navigation/paths";
+import { API_URL } from "../../services/instance";
 import * as Updates from 'expo-updates';
+import { ChildElement } from "../../hooks/domain/menu-page/types";
+import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
+import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 
 const RewardScreen = () => {
+    const { useGetMenuPage } = useMenuPage();
+    const { data: menuPermissions, isLoading } = useGetMenuPage();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
         {
             icon: BookCheckIcon,
-            label: "Bảng kê\nvé trúng",
-            path: Paths.TicketRewardOrderScreen
+            label: t('lottery.listOfWinningTickets'),
+            path: Paths.TicketRewardOrderScreen,
+            link: "/ticket-reward-orders"
         },
         {
             icon: ReceiptIcon,
-            label: "Phiếu\nthanh toán",
-            path: Paths.PaymentOrderScreen
+            label: t('lottery.paymentOrder'),
+            path: Paths.PaymentOrderScreen,
+            link: "/payment-order"
         },
         {
             icon: CreditCardIcon,
-            label: "Phiếu đề\nnghị CK",
-            path: Paths.BankTransferRequestScreen
+            label: t('lottery.bankTransferRequestOrder'),
+            path: Paths.BankTransferRequestScreen,
+            link: "/bank-transfer-request-order"
         },
         {
             icon: TruckIcon,
             label: "Phiếu bàn\ngiao BKVT",
-            path: Paths.TicketRewardOrderDeliverScreen
+            path: Paths.TicketRewardOrderDeliverScreen,
+            link: "/ticket-rewarded-order-delivery"
         },
 
     ];
     const options2 = [
-        {
-            icon: MonitorIcon,
-            label: 'Màn hình làm vé',
-            path: Paths.TicketRewardCountingScreen
-        },
+        //Bảng liệt kê
+
         {
             icon: LayoutDashboardIcon,
-            label: "Bảng\nliệt kê",
-            path: Paths.TicketRewardWordOrderScreen
+            label: t('lottery.ticketRewardedWorkOrder'),
+            path: Paths.TicketRewardWordOrderScreen,
+            link: "/ticket-rewarded-work-order"
         },
+        //Màn hình làm vé
+        {
+            icon: MonitorIcon,
+            label: t('lottery.ticketRewardCountingScreen'),
+            path: Paths.TicketRewardCountingScreen,
+            link: "/ticket-count-monitor"
+        },
+        //Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường
         {
             icon: BookOpenIcon,
-            label: "Phiếu đề nghị trả thưởng VT có YTBT",
-            path: Paths.PaymentProposalTicketUnusualScreen
+            label: t('lottery.paymentProposalTicketUnusual'),
+            path: Paths.PaymentProposalTicketUnusualScreen,
+            link: "/payment-proposal-ticket-unusual"
         },
+        //Phiếu bàn giao vé trúng nhập kho lưu trữ
         {
-            icon: BookOpenIcon,
-            label: "Phiếu BGVT nhập kho lưu trữ",
-            path: Paths.TicketTransferStorageOrderScreen
+            icon: WarehouseIcon,
+            label: t('lottery.ticketTransferStorageOrder'),
+            path: Paths.TicketTransferStorageOrderScreen,
+            link: "/ticket-transfer-storage-order"
         },
+        //Phiếu bàn giao vé trúng thẩm định
         {
             icon: MonitorCheckIcon,
-            label: "Phiếu bàn giao\nVTTD",
-            path: Paths.TicketTransferExpertiseOrderScreen
+            label: t('lottery.ticketTransferExpertiseOrder'),
+            path: Paths.TicketTransferExpertiseOrderScreen,
+            link: "/ticket-transfer-expertise-order"
         },
+        //Bảng kê vé không đủ điều kiện lĩnh thưởng
         {
             icon: ClipboardPenIcon,
             label: t('lottery.ticketsNotEligiblePrizeOrder'),
-            path: Paths.TicketsNotEligiblePrizeOrderScreen
+            path: Paths.TicketsNotEligiblePrizeOrderScreen,
+            link: "/tickets-not-eligible-prize-order"
         },
     ];
+
     const options3 = [
-
-    ];
-
-    const options4 = [
         {
             icon: BarChart2Icon,
-            label: "Báo cáo so cùi\n theo kỳ mở thưởng",
-            path: Paths.TicketStubCompareReportScreen
+            label: t('lottery.ticketStubCompareReport'),
+            path: Paths.TicketStubCompareReportScreen,
+            link: "/ticket-stub-compare-report"
+        },
+
+        {
+            icon: BarChart4Icon,
+            label: t('lottery.ticketStubCompareReportByCreatedUser'),
+            path: Paths.TicketStubCompareReportCreatedByUserScreen,
+            link: "/ticket-stub-compare-report-by-created-user"
         },
 
         {
             icon: BarChartBigIcon,
-            label: "Báo cáo so cùi\n theo nhân viên",
-            path: Paths.TicketStubCompareReportCreatedByUserScreen
-        },
-
-        {
-            icon: BarChartBigIcon,
-            label: "Báo cáo kiểm đếm\n theo người thực hiện",
-            path: Paths.TicketCountingScreenReportScreen
+            label: t('lottery.ticketCountingScreenReport'),
+            path: Paths.TicketCountingScreenReportScreen,
+            link: "/ticket-counting-screen-report"
         },
     ];
 
@@ -133,44 +157,39 @@ const RewardScreen = () => {
 
     const checkForUpdates = async () => {
         try {
-            if(!__DEV__){
-            const update = await Updates.checkForUpdateAsync();
-            if (update.isAvailable) {
-                // Alert(
-                //     'Update Available',
-                //     'A new update is available. Do you want to update now?',
-                //     [
-                //         {
-                //             text: 'No',
-                //             style: 'cancel',
-                //         },
-                //         {
-                //             text: 'Yes',
-                //             onPress: async () => {
-                //                 await Updates.fetchUpdateAsync();
-                //                 await Updates.reloadAsync(); // App will restart
-                //             },
-                //         },
-                //     ]
-                // );
-                setIsDialogOpen(true);
+            if (!__DEV__) {
+                const update = await Updates.checkForUpdateAsync();
+                if (update.isAvailable) {
+                    setIsDialogOpen(true);
 
-            } else {
-                console.log('Ứng dụng chưa có gì mới');
-                // setIsDialogOpen(true);
-                // alert('Ứng dụng chưa có gì mới');
+                } else {
+                    console.log('Ứng dụng chưa có gì mới');
+                }
             }
-        }
         } catch (e) {
             console.error('Error checking for updates:', e);
-            // alert(JSON.stringify(e))
-            // setIsDialogOpen(true);
         }
     };
 
     useEffect(() => {
         checkForUpdates();
     }, []);
+
+    const filteredOptions = filterOptionsBasedOnPermissions({
+        options: options,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data
+        menu: 'nav.rewardControl' // Menu key
+    });
+    const filteredOptions2 = filterOptionsBasedOnPermissions({
+        options: options2,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data,
+        menu: 'nav.rewardControl' // Menu key
+    });
+    const filteredOptions3 = filterOptionsBasedOnPermissions({
+        options: options3,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data,
+        menu: 'nav.rewardControl' // Menu key
+    });
     return (
         <VStack className="p-4 h-full gap-4">
             <Pressable onPress={navigationToProfileDetail}>
@@ -194,9 +213,9 @@ const RewardScreen = () => {
             </Pressable>
             <ScrollView >
                 <VStack className="gap-5">
-                    <DashboardOptions options={options} />
-                    <DashboardOptions options={options2} />
-                    <DashboardOptions options={options4} />
+                    {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
+                    {filteredOptions2.length > 0 && <DashboardOptions options={filteredOptions2} />}
+                    {filteredOptions3.length > 0 && <DashboardOptions options={filteredOptions3} />}
 
                 </VStack>
             </ScrollView>

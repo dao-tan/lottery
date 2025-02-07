@@ -115,5 +115,9 @@ export const enum Paths {
 
   //Báo cáo chi tiết trả thưởng
   TicketRewardDetailReportScreen = "TicketRewardDetailReportScreen",
-  RewardAuthorizationReport = "RewardAuthorizationReport"
+  RewardAuthorizationReport = "RewardAuthorizationReport",
+  //Báo cáo Bảng kê chi tiết vé trả lại
+  TicketReturnCountingByAgencyReportScreen = "TicketReturnCountingByAgencyReportScreen",
+  //Báo cáo chi tiết Kiểm đếm vé trả lại
+  DetailedReportTallyingReturnedTickets = "DetailedReportTallyingReturnedTickets",
 }

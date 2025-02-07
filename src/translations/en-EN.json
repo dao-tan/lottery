@@ -351,6 +351,7 @@
       "deleteRecord": "Delete data",
       "dataCannotRevert": "Data cannot be undone",
       "ticketStubCompareReport": "Report on profit comparison according to prize opening period",
+      "ticketCountingScreenReport": "Counting reports by person",
       "ticketStubCompareReportByCreatedUser": "Report comparison by person",
       "value(d)": "Value (VND)",
       "numberOfReward": "Quantity (prizes)",
@@ -360,6 +361,7 @@
       "ticketContent": "Ticket content",
       "quantity": "Quantity",
       "ticketReturnCountingCurrentAgencyReport": "Report detailed return ticket list (Agent)",
+      "ticketReturnCountingByAgencyReport": "Report detailed list of returned tickets",
       "returnTicketZone": "Payment point",
       "returnerName": "Name of the Payer",
       "countingDate": "Trying date",
@@ -434,7 +436,7 @@
       "summary": "Synthetic",
       "chooseZone": "Choose the area",
       "chooseAgency": "Choose agent",
-      "ticketDistributionPlanReprot": "BC KH distributes XSTT tickets",
+      "ticketDistributionPlanReport": "BC KH distributes XSTT tickets",
       "ticketReturnByZoneReport": "Report the return ticket data by area",
       "ticketByRewardedOrder": "Ticket number according to the list",
       "totalTicketByRewardedOrder": "Total number of tickets according to the list",
@@ -449,7 +451,8 @@
       "ticketConsumptionResultSummaryReport": "Ticket consumption results summary report",
       "detailRewardReport": "Details of the reward report",
       "rewardAuthorizationReport": "Reward authorization report",
-      "rewardPaidAmount": "Amount of reward paid"
+      "rewardPaidAmount": "Amount of reward paid",
+      "detailedReportTallyingReturnedTickets": "Detailed report on tallying returned tickets"
     },
     "com": {
       "redundant": "Excess",

@@ -25,73 +25,75 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { API_URL } from "../../services/instance";
+import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
+import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 
 const ReleasePlanManagementSubsystem = () => {
+    const { useGetMenuPage } = useMenuPage();
+    const { data: menuPermissions, isLoading } = useGetMenuPage();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
-        // {
-        //     icon: ClipboardCheck,
-        //     label: "Bảng kê vé trúng",
-        //     path: Paths.TicketRewardOrderAgencyScreen
-        // },
-        // {
-        //     icon: ClipboardCheck,
-        //     label: "Bảng kê vé công ty",
-        //     path: Paths.TicketRewardOrderScreen
-        // },
+        //Kế hoạch in vé xổ số truyền thống
+
         {
             icon: PrinterIcon,
             label: t('lottery.ticketPrintingPlan'),
-            path: Paths.TicketPrintingPlanScreen
+            path: Paths.TicketPrintingPlanScreen,
+            link: "/ticket-printing-plans"
         },
+        //Kế hoạch phân phối vé xổ số truyền thống
+        {
+            icon: TruckIcon,
+            label: t('lottery.ticketDistributionPlan'),
+            path: Paths.TicketDistributionPlanScreen,
+            link: "/ticket-distribution-plans"
+        },
+        //Phiếu nhập kho vé
+        {
+            icon: FileDownIcon,
+            label: t('lottery.ticketPrintingStockIn'),
+            path: Paths.TicketPrintingStockInScreen,
+            link: "/ticket-printing-stock-in"
+        },
+        //Phiếu giao nhận
 
         {
             icon: ClipboardCheck,
             label: t('lottery.ticketPrintingStockOut'),
-            path: Paths.TicketPrintingStockOut
-        },
-        {
-            icon: TruckIcon,
-            label: t('lottery.ticketDistributionPlan'),
-            path: Paths.TicketDistributionPlanScreen
-        },
-        {
-            icon: FileDownIcon,
-            label: t('lottery.ticketPrintingStockIn'),
-            path: Paths.TicketPrintingStockInScreen
+            path: Paths.TicketPrintingStockOut,
+            link: "/ticket-printing-stock-outs"
         },
     ];
 
-    const navigationToProfileDetail = () => {
-
-    }
-
+    const filteredOptions = filterOptionsBasedOnPermissions({
+        options: options,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data,
+        menu: 'nav.releasePlanManagementSubsystem' // Menu key
+    });
     return (
         <VStack className="p-4 h-full gap-4">
-            <Pressable onPress={navigationToProfileDetail}>
-                <HStack className="justify-between items-center" >
-                    <HStack space="md">
-                        <Avatar size="md" >
-                            <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
-                            <AvatarImage
-                                source={{
-                                    uri: API_URL! + userRes?.imageUrl,
-                                }}
-                            />
-                        </Avatar>
+            <HStack className="justify-between items-center" >
+                <HStack space="md">
+                    <Avatar size="md" >
+                        <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
+                        <AvatarImage
+                            source={{
+                                uri: API_URL! + userRes?.imageUrl,
+                            }}
+                        />
+                    </Avatar>
 
-                        <VStack>
-                            <Text>{userRes?.fullName}</Text>
-                            <Text>{userRes?.email}</Text>
-                        </VStack>
-                    </HStack>
+                    <VStack>
+                        <Text>{userRes?.fullName}</Text>
+                        <Text>{userRes?.email}</Text>
+                    </VStack>
                 </HStack>
-            </Pressable>
+            </HStack>
             <ScrollView >
                 <VStack className="gap-5">
-                    <DashboardOptions options={options} />
+                    {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
                 </VStack>
             </ScrollView>
         </VStack>

@@ -22,7 +22,9 @@ const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
             <HStack className="items-center" space="md" style={{ flex: 1 }}>
                 <Pressable
                     onPress={() => {
-                        navigation.goBack();
+                        if (navigation.canGoBack()) {
+                            navigation.goBack();
+                        }
                     }}
                     // onPressIn={() => setIsPressed(true)}
                     // onPressOut={() => setIsPressed(false)}

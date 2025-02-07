@@ -120,7 +120,11 @@ export type RootStackParamList = {
   //Báo cáo chi tiết trả thưởng
   [Paths.TicketRewardDetailReportScreen]: { id: string };
   //
-    [Paths.RewardAuthorizationReport]: undefined;
+  [Paths.RewardAuthorizationReport]: undefined;
+    //Báo cáo Bảng kê chi tiết vé trả lại
+    [Paths.TicketReturnCountingByAgencyReportScreen]: undefined;
+  //Báo cáo chi tiết Kiểm đếm vé trả lại
+    [Paths.DetailedReportTallyingReturnedTickets]: undefined;
 
 };
 

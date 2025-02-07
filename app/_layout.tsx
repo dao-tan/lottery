@@ -112,7 +112,7 @@ import TicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-scr
 import EditTicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/EditTicketRewardCountingScreen";
 import { SignUp } from "../src/screens/auth/signup";
 import TicketCountingScreenReportScreen
-    from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
+    from "@/src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
 import TicketReturnAtZoneReportScreen from "@/src/screens/ticket-at-zone-report/ticket-at-zone-report-screen";
 import TicketDistributionPlanReportScreen from "@/src/screens/ticket-distribution-plan-report/ticket-distribution-plan-report-screen";
 import TicketReturnByZoneReportScreen from "@/src/screens/ticket-return-by-zone-report/ticket-return-by-zone-report";
@@ -122,6 +122,8 @@ import { TicketChecking } from "@/src/screens/ticket-checking/ticket-checking";
 import TicketConsumptionResultSummaryReportScreen from "@/src/screens/ticket-consumption-result-summary-report/ticket-consumption-result-summary-report";
 import TicketRewardDetailReportScreen from "@/src/screens/ticket-reward-detail-report/ticket-reward-detail-report";
 import RewardAuthorizationReport from "../src/screens/reward-authorization-report/reward-authorization-report";
+import TicketReturnCountingByAgencyReportScreen from "../src/screens/ticket-return-counting-by-agency-report/TicketReturnCountingByAgencyReport";
+import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-report-tallying-returned-tickets/DetailedReportTallyingReturnedTickets";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -307,6 +309,10 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketChecking} component={TicketChecking} />
                                         {/* Báo cáo ủy quyền trả thưởng */}
                                         <Stack.Screen name={Paths.RewardAuthorizationReport} component={RewardAuthorizationReport} />
+                                        {/* Báo cáo ủy quyền trả thưởng */}
+                                        <Stack.Screen name={Paths.TicketReturnCountingByAgencyReportScreen} component={TicketReturnCountingByAgencyReportScreen} />
+                                        {/* Báo cáo chi tiết Kiểm đếm vé trả lại */}
+                                        <Stack.Screen name={Paths.DetailedReportTallyingReturnedTickets} component={DetailedReportTallyingReturnedTickets} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

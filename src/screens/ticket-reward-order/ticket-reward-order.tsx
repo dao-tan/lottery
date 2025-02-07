@@ -134,15 +134,12 @@ const TicketRewardOrderScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box>
-                    <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
-                        <Pressable onPress={() => setShowActionsheet(true)
-                        }>
-                            <Icon as={FilterIcon} className="text-primary" size='xl' />
-                        </Pressable>
-                    } />
-
-                </Box>
+                <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
+                    <Pressable onPress={() => setShowActionsheet(true)
+                    }>
+                        <Icon as={FilterIcon} className="text-primary" size='xl' />
+                    </Pressable>
+                } />
                 <HStack space="md" className="items-center w-full px-4">
                     <Input className="text-center  border-border-100 flex-1">
                         <InputField size="md"
@@ -154,7 +151,7 @@ const TicketRewardOrderScreen = () => {
                         />
                         <InputSlot className="pr-3">
                             <Pressable onPress={() => setScannerOpen(true)}>
-                                <Icon as={QrCodeIcon}  className="text-gray-500" />
+                                <Icon as={QrCodeIcon} className="text-gray-500" />
                             </Pressable>
                         </InputSlot>
                     </Input>

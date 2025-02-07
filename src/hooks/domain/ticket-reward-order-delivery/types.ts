@@ -99,7 +99,8 @@ export interface RewardOrderDeliverParams
         startDate?: string|null
         endDate?: string|null;
         status?: string|null;
-        zoneId?: string|null;
+    zoneId?: string | null;
+    isUsed?: boolean;
 }
 export interface TicketRewardedOrderDeliveryUpdateStatusReq {
     statusId: string;

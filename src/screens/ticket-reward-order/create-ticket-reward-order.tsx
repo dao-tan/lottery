@@ -63,6 +63,7 @@ import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-rew
 import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
+import { isNullOrWhiteSpace } from "../../common/util/util";
 
 const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -150,14 +151,14 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         console.log(ticketRewardedOrderReq);
 
         if (ticketRewardedOrderReq.customerTypeId === "AGENCY") {
-            if (!ticketRewardedOrderReq.businessAgencyId || !ticketRewardedOrderReq.businessAgencyMemberName) {
+            if (!ticketRewardedOrderReq.businessAgencyId || !ticketRewardedOrderReq.businessAgencyMemberName || isNullOrWhiteSpace(ticketRewardedOrderReq.receivedById)) {
                 alert(t('lottery.pleaseEnterFullRequired'));
                 return;
             }
         }
 
         if (ticketRewardedOrderReq.customerTypeId === "CUSTOMER") {
-            if (!ticketRewardedOrderReq.customerName || !ticketRewardedOrderReq.citizenIdNumber || !ticketRewardedOrderReq.customerAddress || !ticketRewardedOrderReq.customerAddress) {
+            if (!ticketRewardedOrderReq.customerName || !ticketRewardedOrderReq.citizenIdNumber || !ticketRewardedOrderReq.customerAddress || !ticketRewardedOrderReq.customerAddress || isNullOrWhiteSpace(ticketRewardedOrderReq.receivedById)) {
                 alert(t('lottery.pleaseEnterFullRequired'));
                 return;
             }

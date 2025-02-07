@@ -124,8 +124,8 @@ const CmInput: React.FC<CmInputProps> = ({
                     selectedValue={options?.find((option) => option.value === defaultValue)?.label ?? value}
                 >
                     <SelectTrigger className="w-full justify-between" variant="outline" size="md">
-                        <SelectInput placeholder={placeholder} />
-                        <SelectIcon className="mr-3" as={ChevronDownIcon} />
+                        <SelectInput placeholder={t(placeholder)} />
+                        <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                     </SelectTrigger>
                     <SelectPortal>
                         <SelectBackdrop />

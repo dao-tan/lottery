@@ -1,12 +1,12 @@
-﻿import React, {Fragment, useEffect, useState} from 'react';
-import {getDefaultDates} from "@/src/common/time/time";
-import {PrizeStructureDetailRes} from "@/src/hooks/domain/prize-structure/types";
-import {usePrizeStructure} from "@/src/hooks/domain/prize-structure/use-prize-structure";
-import {useAgency} from "@/src/hooks/domain/agency/use-agency";
-import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import {useDepartment} from "@/src/hooks/domain/department/useDepartment";
-import {orderBy} from "lodash";
-import {QuantityByPrizeStructureDetailRes,} from "@/src/hooks/domain/ticket-comparison/types";
+﻿import React, { Fragment, useEffect, useState } from 'react';
+import { getDefaultDates } from "@/src/common/time/time";
+import { PrizeStructureDetailRes } from "@/src/hooks/domain/prize-structure/types";
+import { usePrizeStructure } from "@/src/hooks/domain/prize-structure/use-prize-structure";
+import { useAgency } from "@/src/hooks/domain/agency/use-agency";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { useDepartment } from "@/src/hooks/domain/department/useDepartment";
+import { orderBy } from "lodash";
+import { QuantityByPrizeStructureDetailRes, } from "@/src/hooks/domain/ticket-comparison/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -27,13 +27,13 @@ import {
     VStack
 } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {ActivityIndicator, Pressable} from "react-native";
-import {FilterIcon} from "lucide-react-native";
+import { t } from "i18next";
+import { ActivityIndicator, Pressable } from "react-native";
+import { FilterIcon } from "lucide-react-native";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import Refresh from "@/src/components/ui/error/error";
 import moment from "moment";
-import {formatCurrency} from "@/src/common/util/currency-format";
+import { formatCurrency } from "@/src/common/util/currency-format";
 import {
     useTicketRewardCountingScreen
 } from "@/src/hooks/domain/ticket-reward-counting-screen/useTicketRewardCountingScreen";
@@ -187,9 +187,9 @@ const TicketCountingScreenReportScreen = () => {
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
-                    space="xl">
+                space="xl">
                 <Box>
-                    <MobileHeader title={t('lottery.ticketStubCompareReportByCreatedUser')} rightComponent={
+                    <MobileHeader title={t('lottery.ticketCountingScreenReport')} rightComponent={
                         <Pressable onPress={() => setShowActionSheet(true)
                         }>
                             <Icon as={FilterIcon} className="text-blue-500" size='xl' />
@@ -248,7 +248,7 @@ const TicketCountingScreenReportScreen = () => {
                             }}
                         />
                     </HStack>
-                ) : (<></>) }
+                ) : (<></>)}
 
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
@@ -268,7 +268,7 @@ const TicketCountingScreenReportScreen = () => {
                     />
                 </HStack>
 
-                { viewStrategy === 'big' ? (
+                {viewStrategy === 'big' ? (
                     <Fragment>
                         {isPrizeStructureLoading || isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                             <ScrollView className="px-4" refreshControl={
@@ -458,12 +458,12 @@ const TicketCountingScreenReportScreen = () => {
                                             <HStack className="justify-between">
                                                 <Text className="text-slate-800 font-semibold text-lg"
                                                 >
-                                                    { smallItem.performDate ? moment(smallItem.performDate).format('DD/MM/yyyy') : '_' }
+                                                    {smallItem.performDate ? moment(smallItem.performDate).format('DD/MM/yyyy') : '_'}
                                                 </Text>
 
                                                 <Text className="text-slate-800 font-semibold text-lg"
                                                 >
-                                                    { smallItem.quantity ? formatCurrency(smallItem.quantity) : '_' }
+                                                    {smallItem.quantity ? formatCurrency(smallItem.quantity) : '_'}
                                                 </Text>
                                             </HStack>
                                         </VStack>
@@ -504,7 +504,7 @@ const TicketCountingScreenReportScreen = () => {
                         </ScrollView>
                     )
                     }
-                </Fragment>) : (<Fragment></Fragment>) }
+                </Fragment>) : (<Fragment></Fragment>)}
 
 
             </VStack>

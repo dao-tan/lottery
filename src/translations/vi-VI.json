@@ -351,6 +351,7 @@
       "deleteRecord": "Xóa dữ liệu",
       "dataCannotRevert": "Dữ liệu không thể hoàn tác",
       "ticketStubCompareReport": "Báo cáo so cùi theo kỳ mở thưởng",
+      "ticketCountingScreenReport": "Báo cáo kiểm đếm theo người thực hiện",
       "ticketStubCompareReportByCreatedUser": "Báo cáo so cùi theo người thực hiện",
       "value(d)": "Giá trị (đồng)",
       "numberOfReward": "Số lượng (giải)",
@@ -360,6 +361,7 @@
       "ticketContent": "Nội dung vé",
       "quantity": "Số lượng",
       "ticketReturnCountingCurrentAgencyReport": "Báo cáo bảng kê chi tiết vé trả lại (Đại lý)",
+      "ticketReturnCountingByAgencyReport": "Báo cáo Bảng kê chi tiết vé trả lại",
       "returnTicketZone": "Điểm trả ế",
       "returnerName": "Tên người trả",
       "countingDate": "Ngày kiểm đếm",
@@ -432,7 +434,7 @@
       "summary": "Tổng hợp",
       "chooseZone": "Chọn khu vực",
       "chooseAgency": "Chọn đại lý",
-      "ticketDistributionPlanReprot": "BC KH phân phối vé XSTT",
+      "ticketDistributionPlanReport": "BC KH phân phối vé XSTT",
       "ticketReturnByZoneReport": "Báo cáo số liệu vé trả lại theo khu vực",
       "ticketByRewardedOrder": "Số vé theo bảng kê",
       "totalTicketByRewardedOrder": "Tổng cộng số vé theo bảng kê",
@@ -452,7 +454,8 @@
       "ticketConsumptionResultSummaryReport": "Báo cáo tổng hợp kết quả tiêu thụ vé",
       "detailRewardReport": "Báo cáo chi tiết trả thưởng",
       "rewardAuthorizationReport": "Báo cáo ủy quyền trả thưởng",
-      "rewardPaidAmount": "Số tiền đã chi trả thưởng"
+      "rewardPaidAmount": "Số tiền đã chi trả thưởng",
+      "detailedReportTallyingReturnedTickets": "Báo cáo chi tiết Kiểm đếm vé trả lại"
     },
     "com": {
       "redundant": "Thừa",

@@ -33,79 +33,98 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { API_URL } from "../../services/instance";
+import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
+import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 const ReportScreen = () => {
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const { useGetMenuPage } = useMenuPage();
+    const { data: menuPermissions, isLoading } = useGetMenuPage();
     const options = [
+        //Báo cáo nhanh vé trả lại thu hồi tại các khu vực
         {
             icon: BarChart2Icon,
             label: t('lottery.ticketAtZoneReport'),
-            path: Paths.TicketReturnAtZoneReportScreen
+            path: Paths.TicketReturnAtZoneReportScreen,
+            link: "/ticket-return-at-zone-report"
         },
-        {
-            icon: BarChart3Icon,
-            label: t('lottery.ticketDistributionPlanReprot'),
-            path: Paths.TicketDistributionPlanReportScreen
-        },
+        //
+        // {
+        //     icon: BarChart3Icon,
+        //     label: t('lottery.ticketDistributionPlanReport'),
+        //     path: Paths.TicketDistributionPlanReportScreen,
+        //     link: "/ticket-distribution-plan"
+        // },
+        //Báo cáo số liệu vé trả lại theo khu vực
         {
             icon: BarChartBigIcon,
             label: t('lottery.ticketReturnByZoneReport'),
-            path: Paths.TicketReturnByZoneReportScreen
+            path: Paths.TicketReturnByZoneReportScreen,
+            link: "/ticket-return-by-zone-report"
         },
+        //Báo cáo theo dõi vé trả lại các khu vực theo kỳ vé
         {
             icon: PieChartIcon,
             label: t('lottery.ticketReturnAtZoneByTicketPeriodReport'),
-            path: Paths.TicketReturnAtZoneByTicketPeriodReportScreen
+            path: Paths.TicketReturnAtZoneByTicketPeriodReportScreen,
+            link: "/ticket-return-at-zone-by-ticket-period-report"
         },
+        //Báo cáo tổng hợp kết quả tiêu thụ vé
         {
             icon: FileText,
             label: t('lottery.ticketConsumptionResultSummaryReport'),
-            path: Paths.TicketConsumptionResultSummaryReportScreen
+            path: Paths.TicketConsumptionResultSummaryReportScreen,
+            link: "/ticket-consumption-result-summary-report"
         },
     ];
     const options2 = [
         {
             icon: FilePieChartIcon,
             label: t('lottery.detailRewardReport'),
-            path: Paths.TicketRewardDetailReportScreen
+            path: Paths.TicketRewardDetailReportScreen,
+            link: "/ticket-reward-detail"
         },
         {
             icon: FilePieChartIcon,
             label: t('lottery.rewardAuthorizationReport'),
-            path: Paths.RewardAuthorizationReport
+            path: Paths.RewardAuthorizationReport,
+            link: "/reward-authorization"
         },
     ];
 
-    const navigationToProfileDetail = () => {
-
-    }
-
+    const filteredOptions = filterOptionsBasedOnPermissions({
+        options: options,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data,
+        menu: "nav.reports" // Menu key
+    });
+    const filteredOptions2 = filterOptionsBasedOnPermissions({
+        options: options2,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data,
+        menu: "nav.reports" // Menu key
+    });
     return (
         <VStack className="p-4 h-full gap-4">
-            <Pressable onPress={navigationToProfileDetail}>
-                <HStack className="justify-between items-center" >
-                    <HStack space="md">
-                        <Avatar size="md" >
-                            <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
-                            <AvatarImage
-                                source={{
-                                    uri: API_URL! + userRes?.imageUrl,
-                                }}
-                            />
-                        </Avatar>
+            <HStack className="justify-between items-center" >
+                <HStack space="md">
+                    <Avatar size="md" >
+                        <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
+                        <AvatarImage
+                            source={{
+                                uri: API_URL! + userRes?.imageUrl,
+                            }}
+                        />
+                    </Avatar>
 
-                        <VStack>
-                            <Text>{userRes?.fullName}</Text>
-                            <Text>{userRes?.email}</Text>
-                        </VStack>
-                    </HStack>
+                    <VStack>
+                        <Text>{userRes?.fullName}</Text>
+                        <Text>{userRes?.email}</Text>
+                    </VStack>
                 </HStack>
-            </Pressable>
+            </HStack>
             <ScrollView >
                 <VStack className="gap-5">
-                    <DashboardOptions options={options} />
-                    <DashboardOptions options={options2} />
+                    {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
+                    {filteredOptions2.length > 0 && <DashboardOptions options={filteredOptions2} />}
                 </VStack>
             </ScrollView>
         </VStack>

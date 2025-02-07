@@ -1,4 +1,4 @@
-﻿import React, { Fragment, useEffect, useState } from 'react';
+﻿import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { getDefaultDates } from "@/src/common/time/time";
 import { orderBy } from "lodash";
 import {
@@ -41,17 +41,17 @@ const TicketStubCompareReportScreen = () => {
 
     const [showActionSheet, setShowActionSheet] = useState(false)
 
-    const [localParams, setLocalParams] = useState<{ startDate?: string, endDate?: string }>({
-        startDate: startOfMonth,
-        endDate: endOfMonth,
-    });
+    // const [localParams, setLocalParams] = useState<{ startDate?: string, endDate?: string }>({
+    //     startDate: startOfMonth,
+    //     endDate: endOfMonth,
+    // });
 
     const [params, setParams] = useState<{ ticketPeriodId?: string, startDate?: string, endDate?: string }>({
         ticketPeriodId: null,
         startDate: startOfMonth,
         endDate: endOfMonth,
     });
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
 
     const [prizeStructureDetail, setPrizeStructureDetail] = useState<PrizeStructureDetailRes[]>([]);
     // @ ------------------ States ------------------ @ //
@@ -62,10 +62,6 @@ const TicketStubCompareReportScreen = () => {
     const { data: res, error, isLoading, isError, refetch } = useGetCompareReport(params);
     const { useGetAllPrizeStructureQuery } = usePrizeStructure()
     const { data: prizeStructure, isLoading: isPrizeStructureLoading } = useGetAllPrizeStructureQuery(null, true, 'PRIZE_STRUCTURE_STATUS_APPROVED')
-
-    const { useGetAllAgencyQuery } = useAgency()
-    const { data: agencies } = useGetAllAgencyQuery({ isUsed: true })
-
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod();
     // @ ------------------ Queries & Mutations ------------------ @ //
@@ -75,7 +71,7 @@ const TicketStubCompareReportScreen = () => {
 
 
     // @ ------------------ Hooks ------------------ @ //
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -103,7 +99,7 @@ const TicketStubCompareReportScreen = () => {
     };
 
     const handleFilter = () => {
-        setParams(localParams);
+        setParams(params);
         setShowActionSheet(false);
     };
 
@@ -183,6 +179,7 @@ const TicketStubCompareReportScreen = () => {
                             label: e.ticketPeriodId ?? '',
                             value: e.ticketPeriodId ?? "",
                         }))}
+                        // defaultValue={params.ticketPeriodId}
                         onInputChange={function (value: string): void {
                             setParams(prev => ({
                                 ...prev,
@@ -258,7 +255,7 @@ const TicketStubCompareReportScreen = () => {
                                                         numberOfLines={2} // Limit to 2 lines
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
-                                                        {findQuantityByPrizeStructureDetailId(pDetail.prizeStructureDetailId, item.quantityByRewardType)}
+                                                        {formatCurrency(findQuantityByPrizeStructureDetailId(pDetail.prizeStructureDetailId, item.quantityByRewardType))}
                                                     </Text>
                                                 </HStack>
 
@@ -379,12 +376,14 @@ const TicketStubCompareReportScreen = () => {
                                 }} className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
                             </HStack>
                             <Text className="text-blue-500 text-md" onPress={() => {
-                                console.log({ currentState: localParams })
-
-                                setLocalParams((prevParams) => ({
+                                console.log({ currentState: params })
+                                setParams(({
                                     startDate: startOfMonth,
                                     endDate: endOfMonth,
+                                    ticketPeriodId: null,
                                 }));
+                                setTimeout(() => console.log({ afterReset: params }), 0);
+
                             }}>{t("lottery.reset")}</Text>
                         </HStack>
                     </Box>
@@ -395,9 +394,9 @@ const TicketStubCompareReportScreen = () => {
                                 placeholder={t("lottery.fromDate")}
                                 label={t("lottery.fromDate")}
                                 type="datepicker"
-                                inputText={localParams.startDate ?? ''}
+                                inputText={params.startDate ?? ''}
                                 onInputChange={function (value: string): void {
-                                    setLocalParams(prev => ({
+                                    setParams(prev => ({
                                         ...prev,
                                         startDate: value
                                     }))
@@ -405,11 +404,11 @@ const TicketStubCompareReportScreen = () => {
                             />
                             <CmInput
                                 className="flex-1"
-                                inputText={localParams.endDate ?? ''}
+                                inputText={params.endDate ?? ''}
                                 label={t("lottery.toDate")}
                                 type="datepicker"
                                 onInputChange={function (value: string): void {
-                                    setLocalParams(prev => ({
+                                    setParams(prev => ({
                                         ...prev,
                                         endDate: value
                                     }))

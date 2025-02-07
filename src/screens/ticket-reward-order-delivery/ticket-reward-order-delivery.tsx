@@ -64,6 +64,7 @@ const TicketRewardOrderDeliverScreen = () => {
         endDate: endOfMonth,
         status: null,
         zoneId: null,
+        isUsed: true
     });
     const [params, setParams] = useState<RewardOrderDeliverParams>({
         textSearch: null,
@@ -71,33 +72,11 @@ const TicketRewardOrderDeliverScreen = () => {
         endDate: endOfMonth,
         status: null,
         zoneId: null,
+        isUsed: true
+
     });
     const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderDeliveryQuery(params);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
-    // useFocusEffect(
-    //     useCallback(() => {
-    //         // Reload data when the screen is focused
-    //         refetch();
-    //     }, [refetch])
-    // );
-
-    const {
-        control,
-        formState: { errors },
-        handleSubmit,
-        reset,
-    } = useForm<userSchemaDetails>({
-        resolver: zodResolver(userSchema),
-    });
-    if (error) console.log(error);
-
     const navigate = () => {
         navigation.navigate(Paths.CreateTicketRewardOrderDeliverScreen, { action: Actions.New });
     };
@@ -130,15 +109,13 @@ const TicketRewardOrderDeliverScreen = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box>
-                    <MobileHeader title={t('lottery.ticketRewardOrderDelivery')} rightComponent={
-                        <Pressable onPress={() => setShowActionsheet(true)
-                        }>
-                            <Icon as={FilterIcon} className="text-primary" size='xl' />
-                        </Pressable>
-                    } />
+                <MobileHeader title={t('lottery.ticketRewardOrderDelivery')} rightComponent={
+                    <Pressable onPress={() => setShowActionsheet(true)
+                    }>
+                        <Icon as={FilterIcon} className="text-primary" size='xl' />
+                    </Pressable>
+                } />
 
-                </Box>
                 {/* <HStack space="md" className="items-center w-full px-4">
                     <Input size="md"
                         className="text-center  border-border-100"

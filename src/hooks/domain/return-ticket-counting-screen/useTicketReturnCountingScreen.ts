@@ -13,13 +13,14 @@ const enum ReturnTicketCountingScreenQueryKeys {
     getReportDetails = "getReportDetails",
     update = "update",
     getByAgencyReport = "getByAgencyReport",
-    getByCurrentAgencyReport = "getByCurrentAgencyReport"
+    getByCurrentAgencyReport = "getByCurrentAgencyReport",
+    getDetailedReportTallyingReturnedTickets = 'getDetailedReportTallyingReturnedTickets'
 }
 
 
 const useGetDetails = (params?: { codeNumber?: string, statusId?: string, exceptStatusId?: string, performerId?: string, receivedById?: string, isCompleted?: boolean, startDate?:string, endDate?:string }) => {
     console.log('params', params);
-    
+
     return useQuery({
         queryKey: [ReturnTicketCountingScreenQueryKeys.getDetails, params],
         queryFn: () => ReturnTicketCountingScreenRepo.getDetails(params),
@@ -32,7 +33,13 @@ const useGetReportDetails = (params?: { codeNumber?: string }) => {
         queryFn: () => ReturnTicketCountingScreenRepo.getReportDetails(params),
     });
 };
-
+const useGetDetailedReportTallyingReturnedTickets = (params?: {codeNumber?: string,ticketPeriodId?: string, statusId?: string, performerId?: string}) => {
+    return useQuery({
+        queryKey: [ReturnTicketCountingScreenQueryKeys.getDetailedReportTallyingReturnedTickets, params],
+        queryFn: () => ReturnTicketCountingScreenRepo.getDetailedReportTallyingReturnedTickets(params),
+       enabled: !!params.codeNumber
+    });
+};
 const usePerform = () => {
     const client = useQueryClient();
     return useMutation({
@@ -146,5 +153,6 @@ export const useTicketReturnCountingScreen = () => ({
     useClearData,
     useUpdateStatus,
     useExportExcel,
-    useGetByCurrentAgencyReport
+    useGetByCurrentAgencyReport,
+    useGetDetailedReportTallyingReturnedTickets
 })

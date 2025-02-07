@@ -494,7 +494,6 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
                                                         }} /> : null} */}
                                     <HStack className="gap-3">
-
                                         <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"

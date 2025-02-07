@@ -25,7 +25,6 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
     // @ ------------------ States ------------------ @ //
 
     const [refreshing, setRefreshing] = React.useState(false);
-    const [prizeStructureDetail, setPrizeStructureDetail] = useState<PrizeStructureDetailRes[]>([]);
     const [params, setParams] = useState<{ ticketPeriodId: string, agencyId: string }>({ ticketPeriodId: null, agencyId: null });
     // @ ------------------ States ------------------ @ //
 

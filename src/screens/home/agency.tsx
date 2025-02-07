@@ -19,8 +19,12 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { API_URL } from "../../services/instance";
+import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
+import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 
 const AgencyScreen = () => {
+    const { useGetMenuPage } = useMenuPage();
+    const { data: menuPermissions, isLoading } = useGetMenuPage();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -28,17 +32,21 @@ const AgencyScreen = () => {
         {
             icon: BookCheckIcon,
             label: "Thông tin\nđại lý",
-            path: Paths.AgencyInfoScreen
+            path: Paths.AgencyInfoScreen,
+            link: "/agency-info"
         },
         {
             icon: ClipboardCheck,
             label: "Bảng kê\nvé trúng",
-            path: Paths.TicketRewardOrderAgencyScreen
+            path: Paths.TicketRewardOrderAgencyScreen,
+            link: "/ticket-reward-orders-agency"
+
         },
         {
             icon: SquareArrowDownLeft,
             label: t('Bảng kê\nvé ế'),
-            path: Paths.TicketReturnOrderAgencyScreen
+            path: Paths.TicketReturnOrderAgencyScreen,
+            link: "/agency-ticket-return-order"
         },
     ];
 
@@ -46,45 +54,51 @@ const AgencyScreen = () => {
         {
             icon: BarChartIcon,
             label: "Báo cáo Bảng kê chi tiết vé trả lại",
-            path: Paths.TicketReturnCountingCurrentAgencyReportScreen
+            path: Paths.TicketReturnCountingCurrentAgencyReportScreen,
+            link: '/ticket-return-counting-current-agency-report'
         },
 
         {
             icon: PieChartIcon,
             label: "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết",
-            path: Paths.TicketNonConsumedResultByTicketPeriodReportScreen
+            path: Paths.TicketNonConsumedResultByTicketPeriodReportScreen,
+            link: '/ticket-non-consumpted-result-by-ticket-period-report'
+
         },
     ];
-
-    const navigationToProfileDetail = () => {
-
-    }
-
+    const filteredOptions = filterOptionsBasedOnPermissions({
+        options: options,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data
+        menu: 'nav.agency' // Menu key
+    });
+    const filteredOptions2 = filterOptionsBasedOnPermissions({
+        options: options2,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data
+        menu: 'nav.agency' // Menu key
+    });
     return (
         <VStack className="p-4 h-full gap-4">
-            <Pressable onPress={navigationToProfileDetail}>
-                <HStack className="justify-between items-center" >
-                    <HStack space="md">
-                        <Avatar size="md" >
-                            <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
-                            <AvatarImage
-                                source={{
-                                    uri: API_URL! + userRes?.imageUrl,
-                                }}
-                            />
-                        </Avatar>
+            <HStack className="justify-between items-center" >
+                <HStack space="md">
+                    <Avatar size="md" >
+                        <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
+                        <AvatarImage
+                            source={{
+                                uri: API_URL! + userRes?.imageUrl,
+                            }}
+                        />
+                    </Avatar>
 
-                        <VStack>
-                            <Text>{userRes?.fullName}</Text>
-                            <Text>{userRes?.email}</Text>
-                        </VStack>
-                    </HStack>
+                    <VStack>
+                        <Text>{userRes?.fullName}</Text>
+                        <Text>{userRes?.email}</Text>
+                    </VStack>
                 </HStack>
-            </Pressable>
+            </HStack>
             <ScrollView >
                 <VStack className="gap-5">
-                    <DashboardOptions options={options} />
-                    <DashboardOptions options={options2} />
+                    {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
+                    {filteredOptions2.length > 0 && <DashboardOptions options={filteredOptions2} />}
                 </VStack>
             </ScrollView>
         </VStack>
