@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { StatusBar, Platform } from "react-native";
 import {
   Plus,
@@ -8,7 +8,7 @@ import {
   PrinterIcon,
   PieChartIcon,
 } from "lucide-react-native";
-import { Box } from "../../components/ui";
+import { Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText } from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
 import React from "react";
@@ -19,15 +19,10 @@ import RewardScreen from "./reward";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
 import ReportScreen from "./report-screen";
+import * as Updates from 'expo-updates';
 
 
 const bottomTabs = [
-  // {
-  //   icon: Home,
-  //   label: t('lottery.home'),
-  //   screen: <HomeScreen />,
-  //   permission: null, // Always visible
-  // },
   {
     icon: SlidersHorizontal,
     label: t('lottery.reward'),
@@ -72,6 +67,7 @@ const BottomTab = () => {
   const [activeTab, setActiveTab] = React.useState(t('lottery.reward'));
   const { useGetMenuPage } = useMenuPage();
   const { data: menuPermissions, isLoading } = useGetMenuPage();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -86,22 +82,29 @@ const BottomTab = () => {
   );
 
   const activeScreen = filteredTabs.find((tab) => tab.label === activeTab)?.screen;
+
+  const checkForUpdates = async () => {
+    try {
+      if (!__DEV__) {
+        const update = await Updates.checkForUpdateAsync();
+        if (update.isAvailable) {
+          setIsDialogOpen(true);
+
+        } else {
+          console.log('Ứng dụng chưa có gì mới');
+        }
+      }
+    } catch (e) {
+      console.error('Error checking for updates:', e);
+    }
+  };
+
+  useEffect(() => {
+    checkForUpdates();
+  }, []);
   return (
     <Box className="flex-1">
       <StatusBar />
-      {/* <Box className="flex-1">
-        {activeTab === t('lottery.home') && <HomeScreen />}
-        {activeTab === t('lottery.ticketReturn') && <TicketReturnScreen />}
-        {activeTab === t('lottery.agency') &&
-          <AgencyScreen />
-        }
-        {activeTab === t('lottery.reward') &&
-          <RewardScreen />
-        }
-        {activeTab === t('lottery.another') &&
-          <MobileProfilePage />
-        }
-      </Box> */}
       <Box className="flex-1">{activeScreen}</Box>
       <Box className="p-4 -mt-4 items-center w-full flex border-t border-outline-50">
         <MobileBottomTabs
@@ -110,6 +113,38 @@ const BottomTab = () => {
           bottomTabs={filteredTabs}
         />
       </Box>
+      <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} size="md">
+        <AlertDialogBackdrop />
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <Heading className="text-typography-950 font-semibold" size="md">
+              Cập nhật ứng dụng?
+            </Heading>
+          </AlertDialogHeader>
+          <AlertDialogBody className="mt-3 mb-4">
+            <Text size="sm">
+              Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?
+            </Text>
+          </AlertDialogBody>
+          <AlertDialogFooter className="">
+            <Button
+              variant="outline"
+              action="secondary"
+              onPress={() => setIsDialogOpen(false)}
+              size="sm"
+            >
+              <ButtonText>{t('lottery.cancel')}</ButtonText>
+            </Button>
+            <Button size="sm" onPress={async () => {
+              await Updates.fetchUpdateAsync();
+              await Updates.reloadAsync();
+              setIsDialogOpen(false);
+            }}>
+              <ButtonText>{t('lottery.update')}</ButtonText>
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Box>
   );
 };

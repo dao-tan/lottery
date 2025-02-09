@@ -20,6 +20,7 @@ i18n
     defaultNS,
     fallbackLng: 'vi-VI',
     lng: 'vi-VI',
+    interpolation: { escapeValue: false }, // ✅ Cần có để thay thế biến
     resources,
   })
   .then(() => {

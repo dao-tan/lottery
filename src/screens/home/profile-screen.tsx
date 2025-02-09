@@ -20,7 +20,8 @@ import {
   CloseIcon,
   AlertDialogBody,
   AlertDialogFooter,
-} from "../../components/ui";
+  ButtonIcon,
+} from "@common-ui";
 import {
   Blinds,
   ChevronRight,
@@ -29,6 +30,7 @@ import {
   User,
   MessageCircleQuestionIcon,
   HeadsetIcon,
+  QrCodeIcon,
 } from "lucide-react-native";
 import LogoutAlertDialog from "./logout-alert-dialog";
 import { useUser } from "../../hooks/domain/user/use-user";
@@ -41,8 +43,10 @@ import React, { useState } from "react";
 import { UserRes } from "../../hooks/domain/user/types";
 import { t } from "i18next";
 import { removeItem } from "../../common/local_storage";
+import CmScannerQrCode from "../../components/system/scanner/scaner";
 
 const MobileProfilePage = () => {
+  const [isScannerOpen, setScannerOpen] = useState(false);
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
     useState(false);
   const [openDeleteAlertDialog, setOpenDeleteAlertDialog] =
@@ -50,10 +54,6 @@ const MobileProfilePage = () => {
   const { useGetCurrentUserQuery } = useUser();
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const { data: userRes, error, isLoading } = useGetCurrentUserQuery();
-  // if (isLoading) {
-  //   return <ActivityIndicator className="items-center" size="small" />
-  // }
-
   const handleLogout = () => {
     removeItem('tokenUser');
     setOpenLogoutAlertDialog(false);
@@ -65,6 +65,14 @@ const MobileProfilePage = () => {
       })
     );
   };
+  const navigateTicketChecking = (id: string) => {
+    navigation.navigate(Paths.TicketChecking, { id });
+  };
+  if (isScannerOpen) {
+    return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
+      navigateTicketChecking(e.split('/').pop())
+    }} onClose={() => setScannerOpen(false)} />)
+  }
   return (
     <ScrollView
     //  style={{ display: isActive ? "flex" : "none" }}
@@ -89,6 +97,11 @@ const MobileProfilePage = () => {
         >
           <ButtonText>{t("lottery.deleteAccount")}</ButtonText>
         </Button>
+        <Button variant="link" className="w-full border border-primary" onPress={() => setScannerOpen(true)}>
+          <ButtonIcon className="mr-2 text-primary" as={QrCodeIcon} />
+          <ButtonText className="text-primary">{t('lottery.checkTicket')}</ButtonText>
+        </Button>
+
       </VStack>
       <LogoutAlertDialog
         setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}

@@ -1,35 +1,31 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
-import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, ActionsheetItem, ActionsheetItemText, Box, Button, ButtonText, ChevronLeftIcon, ChevronRightIcon, Divider, HStack, Icon, Pressable, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
+﻿import React, { useCallback, useState } from 'react';
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import { useAgency } from "@/src/hooks/domain/agency/use-agency";
-import { PrizeStructureDetailRes } from "@/src/hooks/domain/prize-structure/types";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { formatCurrency } from "@/src/common/util/currency-format";
 import {
     useTicketReturnCountingScreen
 } from "@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen";
-import { TicketReturnCounting2stOrderDetailReturnCountingScreenRes, TicketReturnCountingByAgencyReportRes } from "@/src/hooks/domain/return-ticket-counting-screen/types";
-import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from 'expo-router';
-import { RootStackParamList } from '../../navigation/types';
+import { TicketReturnCounting2stOrderDetailReturnCountingScreenRes } from "@/src/hooks/domain/return-ticket-counting-screen/types";
 import { Footer } from '@expo/html-elements';
 import { FilterIcon } from 'lucide-react-native';
-import { getDefaultDates } from '../../common/time/time';
 import moment from 'moment';
+import { useUser } from '../../hooks';
+import { useCommonCode } from '../../hooks/domain/common-code/use-common-code';
+import { debounce } from 'lodash';
 
 const DetailedReportTallyingReturnedTickets = () => {
     const [showActionsheet, setShowActionsheet] = useState(false)
-    const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
+    const { useCommonCodeById } = useCommonCode();
+    const { data: statuses, refetch: getZone } = useCommonCodeById('CODE_NUMBER_STATUS')
     const handleClose = () => setShowActionsheet(false);
-    const handleCloseStatus = () => setShowActionsheetStatus(false); const { useGetAllAgencyQuery } = useAgency();
-    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError } = useGetAllAgencyQuery({ isUsed: true });
+    const { useGetAllUserQuery } = useUser();
+    const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: userError, refetch: getAllUser } = useGetAllUserQuery();
     // @ ------------------ States ------------------ @ //
-
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<{ codeNumber?: string, ticketPeriodId?: string, statusId?: string, performerId?: string }>(
         {
@@ -57,39 +53,40 @@ const DetailedReportTallyingReturnedTickets = () => {
     // @ ------------------ Hooks ------------------ @ //
     const onRefresh = useCallback(() => {
         setRefreshing(true);
-        // setTimeout(async () => {
-        //     setRefreshing(false);
-        //     await refetch();
-        // }, 2000);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
     }, []);
 
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
-    const totalTicketReturnQuantity = (listOfData: TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]): number => {
-        return listOfData.reduce(
-            (total, data) => total + (data.ticketReturnQuantity || 0),
-            0
-        );
-    }
-
-    const totalSurplusQuantity = (listOfData: TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]): number => {
-        return listOfData.reduce(
-            (total, data) => total + (data.surplusQuantity || 0),
-            0
-        );
-    }
-
-    const totalMissingQuantity = (listOfData: TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]): number => {
-        return listOfData.reduce(
-            (total, data) => total + (data.missingQuantity || 0),
-            0
-        );
-    }
     const handleFilter = () => {
-        console.log(localParams);
         setParams(localParams);
         setShowActionsheet(false);
     };
+    const sumColumn = (
+        data: TicketReturnCounting2stOrderDetailReturnCountingScreenRes[],
+        columnName: keyof TicketReturnCounting2stOrderDetailReturnCountingScreenRes
+    ): number => {
+        if (!data?.length) {
+            return 0;
+        }
+
+        return data.reduce((sum, item) => {
+            const value = item[columnName];
+            return Number.isNaN(value) ? sum : sum + (value as number);
+        }, 0);
+    };
+    const debouncedSetTextSearch = useCallback(
+        debounce((value) => {
+            setParams(prev => ({
+                ...prev,
+                codeNumber: value
+            }));
+        }, 300), // 300ms debounce
+        []
+    );
     const renderSummaryItem = ({ item, index }: { item: TicketReturnCounting2stOrderDetailReturnCountingScreenRes; index: number }) => (
         <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-3" space="sm">
             <Text className="text-slate-800 font-semibold text-lg"
@@ -101,7 +98,7 @@ const DetailedReportTallyingReturnedTickets = () => {
                     <Text
                         className="font-medium text-slate-500"
                     >
-                        {t('lottery.rewardedOrderId')}
+                        {t('lottery.codeNumber')}
                     </Text>
                     <Text
                         numberOfLines={1}
@@ -134,19 +131,6 @@ const DetailedReportTallyingReturnedTickets = () => {
                     <Text
                         className="font-medium text-slate-500"
                     >
-                        {t('lottery.ticketRewardOrderDate')}
-                    </Text>
-                    <Text
-                        numberOfLines={1}
-                        ellipsizeMode="tail"
-                    >
-                        {moment(item?.performDate).format('DD/MM/YYYY hh:mm')}
-                    </Text>
-                </VStack>
-                <VStack className="flex-1 gap-3">
-                    <Text
-                        className="font-medium text-slate-500"
-                    >
                         {t('com.performer')}
                     </Text>
                     <Text
@@ -156,6 +140,20 @@ const DetailedReportTallyingReturnedTickets = () => {
                         {item?.performFullName}
                     </Text>
                 </VStack>
+                <VStack className="flex-1 gap-3">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.performDate')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.performDate ? moment(item?.performDate).format('DD/MM/YYYY hh:mm') : '_'}
+                    </Text>
+                </VStack>
+
             </HStack>
             <HStack className="gap-3">
                 <VStack className="flex-1 gap-3">
@@ -183,7 +181,7 @@ const DetailedReportTallyingReturnedTickets = () => {
                         numberOfLines={1}
                         ellipsizeMode="tail"
                     >
-                        {!item.countedQuantity ? '_' : formatCurrency(item.countedQuantity)}
+                        {!item.surplusQuantity ? '_' : formatCurrency(item.surplusQuantity)}
                     </Text>
                 </VStack>
                 <VStack className="flex-1 gap-3">
@@ -196,7 +194,7 @@ const DetailedReportTallyingReturnedTickets = () => {
                         numberOfLines={1}
                         ellipsizeMode="tail"
                     >
-                        {formatCurrency(item.countedQuantity)}
+                        {!item.missingQuantity ? '_' : formatCurrency(item.missingQuantity)}
                     </Text>
                 </VStack>
                 <VStack className="flex-1 gap-3">
@@ -209,7 +207,7 @@ const DetailedReportTallyingReturnedTickets = () => {
                         numberOfLines={1}
                         ellipsizeMode="tail"
                     >
-                        {formatCurrency(item.countedQuantity)}
+                        {item.currentTime == -1 ? '3' : item.currentTime}
                     </Text>
                 </VStack>
             </HStack>
@@ -221,53 +219,19 @@ const DetailedReportTallyingReturnedTickets = () => {
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
                 <MobileHeader title={t('lottery.detailedReportTallyingReturnedTickets')}
-                //     rightComponent={
-                //     <Pressable onPress={() => setShowActionsheet(true)
-                //     }>
-                //         <Icon as={FilterIcon} className="text-primary" size='xl' />
-                //     </Pressable>
-                // }
+                    rightComponent={
+                        <Pressable onPress={() => setShowActionsheet(true)
+                        }>
+                            <Icon as={FilterIcon} className="text-primary" size='xl' />
+                        </Pressable>
+                    }
                 />
-                {/* <HStack space="md" className="items-center w-full px-4">
-                    <CmInput
-                        className="flex-1"
-                        label={t("lottery.ticketPeriod")}
-                        type="select"
-                        onInputChange={function (value: string): void {
-                            setParams(prev => ({
-                                ...prev,
-                                ticketPeriodId: value
-                            }));
-                        }}
-                        options={ticketPeriods?.map((e) => ({
-                            label: e.ticketPeriodId ?? '',
-                            value: e.ticketPeriodId ?? "",
-                        }))} />
-                    <CmInput
-                        className="flex-1"
-                        label={t("lottery.agency")}
-                        type="select"
-                        options={agencies?.map((e) => ({
-                            label: e.name ?? '',
-                            value: e.businessAgencyId ?? "",
-                        }))}
-                        onInputChange={function (value: string): void {
-                            setParams(prev => ({
-                                ...prev,
-                                agencyId: value
-                            }));
-                        }}
-                    />
-                </HStack> */}
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
-                        placeholder={t("lottery.searchDescription")}
+                        placeholder={t("placeholder.enterEncodedBallotCountForCounting")}
                         onInputChange={function (value: string): void {
-                            setParams(prev => ({
-                                ...prev,
-                                codeNumber: value
-                            }));
+                            debouncedSetTextSearch(value);
                         }}
                     />
                 </HStack>
@@ -281,7 +245,7 @@ const DetailedReportTallyingReturnedTickets = () => {
 
                     </FlatList>
                 )}
-                {/* <Footer>
+                <Footer>
                     {(res && res.length) && <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                         <Text className="text-slate-800 font-semibold text-lg"
                         >
@@ -293,7 +257,7 @@ const DetailedReportTallyingReturnedTickets = () => {
                             numberOfLines={2}
                             ellipsizeMode="tail"
                         >
-                            {t('lottery.accordingRewardOrder')}: {formatCurrency(totalTicketReturnQuantity(res))}
+                            {t('lottery.accordingRewardOrder')}: {formatCurrency(sumColumn(res, "countedQuantity"))}
                         </Text>
 
                         <Text
@@ -301,26 +265,27 @@ const DetailedReportTallyingReturnedTickets = () => {
                             numberOfLines={2}
                             ellipsizeMode="tail"
                         >
-                            {t('com.redundant')}: {totalSurplusQuantity(res) ? formatCurrency(totalSurplusQuantity(res)) : '_'}
+                            {t('com.redundant')}: {formatCurrency(sumColumn(res, "surplusQuantity"))}
                         </Text>
                         <Text
                             className="text-typography-900 text-base font-medium"
                             numberOfLines={2}
                             ellipsizeMode="tail"
                         >
-                            {t('com.lack')}: {totalMissingQuantity(res) ? formatCurrency(totalMissingQuantity(res)) : '_'}
+                            {t('com.lack')}: {formatCurrency(sumColumn(res, "missingQuantity"))}
                         </Text>
                     </VStack>
                     }
-                </Footer> */}
+                </Footer>
             </VStack>
+
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-                    <Box className=" w-full">
+                    <VStack className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
@@ -334,58 +299,71 @@ const DetailedReportTallyingReturnedTickets = () => {
                                 >
                                     <Icon as={ChevronLeftIcon} className="text-slate-900" />
                                 </Pressable>
-                                {/* <Text onPress={() => {
-                                    console.log(params);
-
-                                }} className="text-slate-900 bold" size="xl">{t('lottery.filter')}</Text> */}
+                                <Text className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
                             </HStack>
                             <Text onPress={() => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
                                     statusId: null,
+                                    performerId: null,
+                                    ticketPeriodId: null
                                 }));
                             }}>{t("lottery.reset")}</Text>
                         </HStack>
-                    </Box>
+                    </VStack>
                     <VStack className="py-5 gap-3">
                         <HStack className="w-full justify-between gap-5 pb-3">
                             <CmInput
                                 className="flex-1"
-
-                                label={t("lottery.fromDate")}
-                                type="datepicker"
-                                //  inputText={localParams.startDate ?? ''}
+                                label={t("lottery.ticketPeriod")}
+                                type="select"
                                 onInputChange={function (value: string): void {
-                                    //   localParams.startDate = value;
+                                    setLocalParams(prev => ({
+                                        ...prev,
+                                        ticketPeriodId: value
+                                    }));
                                 }}
-                            />
+                                defaultValue={localParams.ticketPeriodId}
+                                options={ticketPeriods?.map((e) => ({
+                                    label: e.ticketPeriodId ?? '',
+                                    value: e.ticketPeriodId ?? "",
+                                }))} />
                             <CmInput
                                 className="flex-1"
-                                //  inputText={localParams.endDate ?? ''}
-                                label={t("lottery.toDate")}
-                                type="datepicker"
+                                label={t("lottery.status")}
+                                defaultValue={localParams.statusId}
+                                type="select"
+                                options={statuses?.map((e) => ({
+                                    label: e.name ?? '',
+                                    value: e.id ?? "",
+                                }))}
                                 onInputChange={function (value: string): void {
-                                    //  localParams.endDate = value;
+                                    setLocalParams(prev => ({
+                                        ...prev,
+                                        statusId: value
+                                    }));
                                 }}
                             />
                         </HStack>
-                        <VStack className="gap-5">
-                            <Divider />
-                            <Pressable onPress={() => setShowActionsheetStatus(true)}>
-                                <HStack className="w-full justify-between gap-2">
-                                    <Text>{t('lottery.status')}</Text>
-                                    <HStack className="gap-3">
-                                        <Text>{localParams.statusId == "TICKET_REWARD_ORDER_STATUS_NEW" ? t("lottery.new") : localParams.statusId == "TICKET_REWARD_ORDER_STATUS_APPROVED" ? t("lottery.approval") : localParams.statusId == "TICKET_REWARD_ORDER_STATUS_DONE" ? t("lottery.done") : t("lottery.all")}</Text>
-                                        <Icon as={ChevronRightIcon} className="text-slate-900" />
-
-                                    </HStack>
-                                </HStack>
-                            </Pressable>
-
-                            <Divider />
-                        </VStack>
+                        <HStack>
+                            <CmInput
+                                className="flex-1"
+                                label={t("com.performer")}
+                                type="select"
+                                defaultValue={localParams.performerId}
+                                options={users?.map((e) => ({
+                                    label: e.fullName ?? '',
+                                    value: e.id ?? "",
+                                }))}
+                                onInputChange={function (value: string): void {
+                                    setLocalParams(prev => ({
+                                        ...prev,
+                                        performerId: value
+                                    }));
+                                }}
+                            />
+                        </HStack>
                     </VStack>
-
                     <Button
                         className="w-full mx-10 mt-10  "
                         size="md"
@@ -394,73 +372,6 @@ const DetailedReportTallyingReturnedTickets = () => {
                     >
                         <ButtonText>{t('lottery.choose')}</ButtonText>
                     </Button>
-                </ActionsheetContent>
-            </Actionsheet>}
-            {showActionsheetStatus && <Actionsheet isOpen={showActionsheetStatus} onClose={handleCloseStatus}>
-                <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <Box className=" w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-
-                                        setShowActionsheetStatus(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text onPress={() => {
-                                    console.log(params);
-
-                                }} className="text-slate-900 bold" size="xl">{t('lottery.status')}</Text>
-                            </HStack>
-                        </HStack>
-                    </Box>
-                    <ActionsheetItem onPress={() => {
-                        handleCloseStatus();
-                        setLocalParams((prevParams) => ({
-                            ...prevParams,
-                            statusId: null,
-                        }));
-
-                    }}>
-                        <ActionsheetItemText className="text-base text-primary">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
-                    </ActionsheetItem>
-                    <ActionsheetItem onPress={() => {
-                        handleCloseStatus();
-                        setLocalParams((prevParams) => ({
-                            ...prevParams,
-                            statusId: 'TICKET_REWARD_ORDER_STATUS_NEW',
-                        }));
-
-                    }}>
-                        <ActionsheetItemText className="text-base">{t('lottery.new')}</ActionsheetItemText>
-                    </ActionsheetItem>
-                    <ActionsheetItem onPress={() => {
-                        handleCloseStatus()
-                        setLocalParams((prevParams) => ({
-                            ...prevParams,
-                            statusId: 'TICKET_REWARD_ORDER_STATUS_APPROVED',
-                        }));
-                    }}>
-                        <ActionsheetItemText className="text-base">{t('lottery.approval')}</ActionsheetItemText>
-                    </ActionsheetItem>
-                    <ActionsheetItem onPress={() => {
-                        handleCloseStatus();
-                        setLocalParams((prevParams) => ({
-                            ...prevParams,
-                            statusId: 'TICKET_REWARD_ORDER_STATUS_DONE',
-                        }));
-                    }}>
-                        <ActionsheetItemText className="text-base">{t('lottery.done')}</ActionsheetItemText>
-                    </ActionsheetItem>
                 </ActionsheetContent>
             </Actionsheet>}
 

@@ -1,14 +1,8 @@
 ﻿import { apiClient } from "@/src/services/instance";
 import { Response } from "@/src/hooks/response.types";
 import {
-    TicketReturnCounting2stOrderDetailPerformReturnCountingScreenReq,
-    TicketReturnCounting2stOrderDetailReturnCountingScreenRes,
-    TicketReturnCounting2stOrderDetailUpdateReturnCountingScreenReq,
-    TicketReturnCounting2stOrderDetailUpdateStatusReq,
-    TicketReturnCountingByAgencyReportRes
-} from "@/src/hooks/domain/return-ticket-counting-screen/types";
-import { NonConsumedResultReportRes, TicketReturnCounting2stOrderDetailRes, TicketReturnCounting2stOrderReportRes, TicketReturnCounting2stOrderReq, TicketReturnCounting2stOrderRes, TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
-import { tap } from "lodash";
+    TicketReturnCounting2stOrderDetailReturnCountingScreenRes} from "@/src/hooks/domain/return-ticket-counting-screen/types";
+import { NonConsumedResultReportRes, TicketReturnCounting2stOrderDetailRes, TicketReturnCounting2stOrderReq, TicketReturnCounting2stOrderRes, TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
 
 export const TicketReturnCounting2stOrderRepo = {
     async get(params?: { starDate?: string, endDate?: string, status?: string, textSearch?: string, zone?: string, isUsed?: boolean }) {
@@ -61,7 +55,8 @@ export const TicketReturnCounting2stOrderRepo = {
     },
 
     async getReportDetail(params?: { ticketPeriodId?: string, starDate?: string, endDate?: string }) {
-        return (await apiClient.get<Response<TicketReturnCounting2stOrderReportRes[]>>(`api/ticket-return-counting-2st-orders/report`, { params })).data.data;
+        console.log('CALL API', params);
+        return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/ticket-return-counting-2st-orders/report`, { params })).data.data;
     },
 
     async exportExcel(params?: { ticketPeriodId?: string, starDate?: string, endDate?: string }) {

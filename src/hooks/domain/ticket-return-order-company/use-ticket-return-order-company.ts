@@ -12,6 +12,8 @@ const enum TicketReturnOrderQueryKey {
   getByIdTicketRewardCompany = 'getByIdTicketRewardCompany',
   getReturnAtZoneReport = 'getReturnAtZoneReport',
   getTicketConsumptionResultSummaryReport = 'getTicketConsumptionResultSummaryReport',
+  getTicketPeriodConsumedReport = 'getTicketPeriodConsumedReport',
+  useGetReturnedTicketZonePeriodReport = 'useGetReturnedTicketZonePeriodReport'
 }
 
 const useGetAllTicketReturnOrderCompanyQuery = (params?: ReturnOrderParams) => {
@@ -109,6 +111,24 @@ const useGetTicketConsumptionResultSummaryReport = (query: {ticketPeriodId: stri
     enabled: !!query.ticketPeriodId,
   });
 };
+const useGetTicketPeriodConsumedReport = (query: {
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+    }) => {
+  return useQuery({
+    queryKey: [TicketReturnOrderQueryKey.getTicketPeriodConsumedReport,query],
+    queryFn: () => TicketReturnOrderCompanyService.getTicketPeriodConsumedReport(query),
+    enabled: !!query.ticketPeriodId,
+  });
+};
+const useGetReturnedTicketZonePeriodReport = (query: {
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+    }) => {
+  return useQuery({
+    queryKey: [TicketReturnOrderQueryKey.useGetReturnedTicketZonePeriodReport,query],
+    queryFn: () => TicketReturnOrderCompanyService.getReturnedTicketZonePeriodReport(query),
+    enabled: !!query.ticketPeriodId,
+  });
+};
 export const useTicketReturnOrderCompany = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketReturnOrderQueryKey[]) =>
@@ -124,6 +144,8 @@ export const useTicketReturnOrderCompany = () => {
     useTickerReturnOrderCompanyCreateMutation,
     useUpdateWorkflowRequestCompanyMutation,
     useGetReturnAtZoneReportReturnAtZoneReport,
-    useGetTicketConsumptionResultSummaryReport
+    useGetTicketConsumptionResultSummaryReport,
+    useGetTicketPeriodConsumedReport,
+    useGetReturnedTicketZonePeriodReport
   };
 };

@@ -429,9 +429,8 @@
       "report": "Report",
       "ticketAtZoneReport": "BC fast VTL recovered at KV",
       "increaseDecreaseBetweenPeriods": "Increase decrease compared to the previous period",
-      "releasedTicketsAmount": "SL ticket issued",
-      "ticketConsumedAmount": "SL Tickets for consumption",
-      "consumedRevenue": "Dt consumption",
+      "releasedTicketsAmount": "Quantity ticket issued",
+      "ticketConsumedAmount": "Quantity Tickets for consumption",
       "differences": "Increase or decrease",
       "summary": "Synthetic",
       "chooseZone": "Choose the area",
@@ -452,7 +451,13 @@
       "detailRewardReport": "Details of the reward report",
       "rewardAuthorizationReport": "Reward authorization report",
       "rewardPaidAmount": "Amount of reward paid",
-      "detailedReportTallyingReturnedTickets": "Detailed report on tallying returned tickets"
+      "detailedReportTallyingReturnedTickets": "Detailed report on tallying returned tickets",
+      "ticketPeriodReport": "Quick ticket period report",
+      "releasedAmount": "Release amount",
+      "lottery.consumed": "Consumed",
+      "ticketCompareReleased": "Release comparison rate",
+      "consumedRevenue": "Consumed revenue",
+      "diffRevenueFromLastPeriod": "Increase or decrease in revenue compared to the previous period"
     },
     "com": {
       "redundant": "Excess",
@@ -501,6 +506,12 @@
       "enterEncodedBallotCountForCounting": "Enter the coding vote to perform tally.",
       "enterEncodeTicket": "Enter the coded ticket number",
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Find the number of delivery notes, plans, interpretation."
+    },
+    "message": {
+      "confirmRejectionOfCountingResults": "Confirm Rejection of Counting Results",
+      "areYouSureConfirmApprovalOfCountingResults": "Are you sure you want to reject the counting results of Coded Vote #{{codeNumber}}?",
+      "confirmApprovalOfCountingResults": "Confirm Approval of Counting Results",
+      "areYouSureConfirmRejectionOfCountingResults": "Are you sure you want to approve the counting results of Coded Vote #{{codeNumber}}?"
     }
   }
 }

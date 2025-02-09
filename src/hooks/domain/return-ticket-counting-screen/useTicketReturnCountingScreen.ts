@@ -37,7 +37,7 @@ const useGetDetailedReportTallyingReturnedTickets = (params?: {codeNumber?: stri
     return useQuery({
         queryKey: [ReturnTicketCountingScreenQueryKeys.getDetailedReportTallyingReturnedTickets, params],
         queryFn: () => ReturnTicketCountingScreenRepo.getDetailedReportTallyingReturnedTickets(params),
-       enabled: !!params.codeNumber
+      // enabled: !!params.codeNumber
     });
 };
 const usePerform = () => {

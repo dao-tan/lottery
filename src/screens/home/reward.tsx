@@ -171,9 +171,9 @@ const RewardScreen = () => {
         }
     };
 
-    useEffect(() => {
-        checkForUpdates();
-    }, []);
+    // useEffect(() => {
+    //     checkForUpdates();
+    // }, []);
 
     const filteredOptions = filterOptionsBasedOnPermissions({
         options: options,  // Array of options

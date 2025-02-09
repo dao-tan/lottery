@@ -120,4 +120,6 @@ export const enum Paths {
   TicketReturnCountingByAgencyReportScreen = "TicketReturnCountingByAgencyReportScreen",
   //Báo cáo chi tiết Kiểm đếm vé trả lại
   DetailedReportTallyingReturnedTickets = "DetailedReportTallyingReturnedTickets",
+  //Báo cáo tiêu thụ kỳ vé
+  TicketPeriodReport = "TicketPeriodReport",
 }

@@ -84,3 +84,46 @@ export interface TicketConsumptionResultSummaryReportRes {
     ticketPeriodId?: string;
     rewardDate: string;
 }
+export interface TicketPeriodConsumedReportRes {
+    agencyId: string;
+    agencyName: string;
+    zoneId: string;
+    zoneName: string;
+    newStockOutQuantity: number;
+    newReturnedQuantity: number;
+    newConsumedQuantity: number;
+    newConsumedAmount: number;
+    newConsumedPercent: number;
+    oldReturnedQuantity: number;
+    oldConsumedQuantity: number;
+    oldConsumedAmount: number;
+    oldConsumedPercent: number;
+    oldStockOutQuantity: number;
+    consumedDiffQuantity: number;
+    consumedDiffPercent: number;
+    consumedDiffAmount: number
+    ticketPeriodId?: string;
+    rewardDate?: string;
+    ticketTypePrice?: number;
+    orderIndex?: number;
+    details?: TicketPeriodConsumedReportRes[];
+}
+
+export interface ReturnedTicketZonePeriodReportRes {
+    agencyId: string;
+    agencyName: string;
+    zoneId: string;
+    zoneName: string;
+    newStockOutQuantity: number;
+    newReturnedQuantity: number;
+    newConsumedQuantity: number;
+    newConsumedAmount: number;
+    consumedPercent: number;
+    oldConsumedAmount: number;
+    diffAmount: number;
+    ticketPeriodId?: string;
+    rewardDate?: string;
+    ticketTypePrice?: number;
+    orderIndex?: number;
+    details?: ReturnedTicketZonePeriodReportRes[];
+}

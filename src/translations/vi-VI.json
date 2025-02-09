@@ -429,7 +429,6 @@
       "increaseDecreaseBetweenPeriods": "Tăng giảm so với kỳ trước",
       "releasedTicketsAmount": "SL vé phát hành",
       "ticketConsumedAmount": "SL vé tiêu thụ",
-      "consumedRevenue": "DT tiêu thụ",
       "differences": "Tăng giảm",
       "summary": "Tổng hợp",
       "chooseZone": "Chọn khu vực",
@@ -455,7 +454,14 @@
       "detailRewardReport": "Báo cáo chi tiết trả thưởng",
       "rewardAuthorizationReport": "Báo cáo ủy quyền trả thưởng",
       "rewardPaidAmount": "Số tiền đã chi trả thưởng",
-      "detailedReportTallyingReturnedTickets": "Báo cáo chi tiết Kiểm đếm vé trả lại"
+      "detailedReportTallyingReturnedTickets": "Báo cáo chi tiết Kiểm đếm vé trả lại",
+      "ticketPeriodReport": "Báo cáo nhanh kỳ vé",
+      "releasedAmount": "Số lượng phát hành",
+      "consumed": "Tiêu thụ",
+      "ticketCompareReleased": "Tỉ lệ so phát hành",
+      "consumedRevenue": "Doanh thu tiêu thụ",
+      "diffRevenueFromLastPeriod": "Tăng giảm doanh thu so với kỳ trước",
+      "ticketReturnAmount": "Số lượng vé trả lại"
     },
     "com": {
       "redundant": "Thừa",
@@ -507,6 +513,12 @@
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
       "enterEncodeTicket": "Nhập số phiếu mã hóa",
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải."
+    },
+    "message": {
+      "confirmRejectionOfCountingResults": "Xác nhận Từ chối kết quả kiểm đếm",
+      "areYouSureConfirmApprovalOfCountingResults": "Bạn có chắc muốn từ chối kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
+      "confirmApprovalOfCountingResults": "Xác nhận Phê duyệt kết quả kiểm đếm",
+      "areYouSureConfirmRejectionOfCountingResults": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?"
     }
   }
 }

@@ -4,7 +4,6 @@ import {
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
-    ArrowRightIcon,
     Box,
     Button,
     ButtonText,
@@ -372,8 +371,7 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
             ticketPrintingPlanRes.isUsed = res.isUsed
             ticketPrintingPlanRes.details = res.details ?? [];
             ticketPrintingPlanRes.details.forEach((e) => {
-                if(e.sampleTicketImage !== null)
-                {
+                if (e.sampleTicketImage !== null) {
                     setImage([e.sampleTicketImage]);
                 }
             })
@@ -682,78 +680,78 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                                         setSelectedTicketPeriodEdit(e);
                                                         setShowActionSheetQuantity(true);
                                                     }}> */}
-                                                        <VStack className="gap-2">
-                                                            <HStack space="sm" reversed={false} >
-                                                                <Text>{t('lottery.rewardDate')}: </Text>
-                                                                <Text>{e.rewardDate ? moment(e.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
+                                                    <VStack className="gap-2">
+                                                        <HStack space="sm" reversed={false} >
+                                                            <Text>{t('lottery.rewardDate')}: </Text>
+                                                            <Text>{e.rewardDate ? moment(e.rewardDate).format('DD/MM/YYYY') : 'Invalid Date'}</Text>
+                                                        </HStack>
+                                                        <Text
+                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                        >
+                                                            {t('lottery.ticketPeriod')}:  {e.ticketPeriodId}
+                                                        </Text>
+                                                        <Text
+                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                        >
+                                                            {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(e.ticketQuantity ?? 0)}
+                                                        </Text>
+                                                        <HStack className="justify-between items-center">
+                                                            <HStack className="flex-1 items-center gap-3">
+                                                                <Text>{t('lottery.ticketDeliveryDate')}:</Text>
                                                             </HStack>
-                                                            <Text
-                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                            >
-                                                                {t('lottery.ticketPeriod')}:  {e.ticketPeriodId}
-                                                            </Text>
-                                                            <Text
-                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                            >
-                                                                {t('lottery.numberOfPrintingOrders')}: {new Intl.NumberFormat('de-DE').format(e.ticketQuantity ?? 0)}
-                                                            </Text>
-                                                            <HStack className="justify-between items-center">
-                                                                <HStack className="flex-1 items-center gap-3">
-                                                                    <Text>{t('lottery.ticketDeliveryDate')}:</Text>
-                                                                </HStack>
-                                                                <HStack className="flex-1 items-center gap-3">
-                                                                    <Pressable onPress={showCalendar3}>
-                                                                        <CmInput
-                                                                            className="w-48"
-                                                                            defaultValue={e.deliveryDate}
-                                                                            label=""
-                                                                            handleKeyPress={handleKeyPress}
-                                                                            errors={errors}
-                                                                            validationSchema={customerCreateSchema}
-                                                                            handleInPutPress={() => showCalendar3()}
-                                                                            type="datepicker" />
-                                                                    </Pressable>
-                                                                    {
-                                                                        isCalendarVisible3 && (
-                                                                            <CalendarPicker visible={isCalendarVisible3} onClose={function (): void {
-                                                                                setCalendarVisible3(false)
-                                                                            }} onDateSelect={function (date: string): void {
-                                                                                // const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === e.ticketPeriodId);
-                                                                                setValue('deliveryDate', date)
-                                                                                ticketPrintingPlanRes.details[index].deliveryDate = date;
-                                                                                selectedTicketPeriods[index].deliveryDate = date;
-                                                                                setCalendarVisible3(false)
-                                                                            }} />
-                                                                        )
-                                                                    }
-                                                                </HStack>
-                                                            </HStack>
-                                                            <HStack className="justify-between items-center">
-                                                                <HStack className="flex-1 items-center gap-3">
-                                                                    <Text>{t('lottery.setOfPrintedNumber')}:</Text>
-                                                                </HStack>
-                                                                <HStack className="flex-1 items-center gap-3">
+                                                            <HStack className="flex-1 items-center gap-3">
+                                                                <Pressable onPress={showCalendar3}>
                                                                     <CmInput
                                                                         className="w-48"
-                                                                        defaultValue={e.setOfPrintedNumberName}
+                                                                        defaultValue={e.deliveryDate}
                                                                         label=""
-                                                                        type="select"
-                                                                        onInputChange={function (value: string): void {
-                                                                            // const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === selectedTicketPeriodEdit.ticketPeriodId);
-                                                                            ticketPrintingPlanRes.details[index].setOfPrintedNumberId = value;
-                                                                            selectedTicketPeriods[index].setOfPrintedNumberId = value;
-                                                                        }}
-                                                                        validationSchema={customerCreateSchema}
-                                                                        options={setOfPrintedNumbers?.map((e) => ({
-                                                                            label: e.name,
-                                                                            value: e.setOfPrintedNumberId ?? "",
-                                                                        }))}
                                                                         handleKeyPress={handleKeyPress}
                                                                         errors={errors}
-                                                                    />
-                                                                </HStack>
+                                                                        validationSchema={customerCreateSchema}
+                                                                        handleInPutPress={() => showCalendar3()}
+                                                                        type="datepicker" />
+                                                                </Pressable>
+                                                                {
+                                                                    isCalendarVisible3 && (
+                                                                        <CalendarPicker visible={isCalendarVisible3} onClose={function (): void {
+                                                                            setCalendarVisible3(false)
+                                                                        }} onDateSelect={function (date: string): void {
+                                                                            // const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === e.ticketPeriodId);
+                                                                            setValue('deliveryDate', date)
+                                                                            ticketPrintingPlanRes.details[index].deliveryDate = date;
+                                                                            selectedTicketPeriods[index].deliveryDate = date;
+                                                                            setCalendarVisible3(false)
+                                                                        }} />
+                                                                    )
+                                                                }
                                                             </HStack>
-                                                        </VStack>
+                                                        </HStack>
+                                                        <HStack className="justify-between items-center">
+                                                            <HStack className="flex-1 items-center gap-3">
+                                                                <Text>{t('lottery.setOfPrintedNumber')}:</Text>
+                                                            </HStack>
+                                                            <HStack className="flex-1 items-center gap-3">
+                                                                <CmInput
+                                                                    className="w-48"
+                                                                    defaultValue={e.setOfPrintedNumberName}
+                                                                    label=""
+                                                                    type="select"
+                                                                    onInputChange={function (value: string): void {
+                                                                        // const index = ticketPrintingPlanRes.details?.findIndex(u => u.ticketPeriodId === selectedTicketPeriodEdit.ticketPeriodId);
+                                                                        ticketPrintingPlanRes.details[index].setOfPrintedNumberId = value;
+                                                                        selectedTicketPeriods[index].setOfPrintedNumberId = value;
+                                                                    }}
+                                                                    validationSchema={customerCreateSchema}
+                                                                    options={setOfPrintedNumbers?.map((e) => ({
+                                                                        label: e.name,
+                                                                        value: e.setOfPrintedNumberId ?? "",
+                                                                    }))}
+                                                                    handleKeyPress={handleKeyPress}
+                                                                    errors={errors}
+                                                                />
+                                                            </HStack>
+                                                        </HStack>
+                                                    </VStack>
                                                     {/* </Pressable> */}
                                                 </HStack>
                                                 {/* <Pressable onPress={() => {

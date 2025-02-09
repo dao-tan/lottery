@@ -124,6 +124,7 @@ import TicketRewardDetailReportScreen from "@/src/screens/ticket-reward-detail-r
 import RewardAuthorizationReport from "../src/screens/reward-authorization-report/reward-authorization-report";
 import TicketReturnCountingByAgencyReportScreen from "../src/screens/ticket-return-counting-by-agency-report/TicketReturnCountingByAgencyReport";
 import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-report-tallying-returned-tickets/DetailedReportTallyingReturnedTickets";
+import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriodReport";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -313,7 +314,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnCountingByAgencyReportScreen} component={TicketReturnCountingByAgencyReportScreen} />
                                         {/* Báo cáo chi tiết Kiểm đếm vé trả lại */}
                                         <Stack.Screen name={Paths.DetailedReportTallyingReturnedTickets} component={DetailedReportTallyingReturnedTickets} />
-
+                                        {/* Báo cáo tiêu thụ kỳ vé */}
+                                        <Stack.Screen name={Paths.TicketPeriodReport} component={TicketPeriodReport} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
@@ -325,52 +327,3 @@ function MainAppComponent() {
         </QueryClientProvider >
     );
 }
-// import * as React from 'react';
-// import { Text, View } from 'react-native';
-// import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
-//
-// import { SafeAreaView } from 'react-native-safe-area-context';
-
-
-// function HomeScreen() {
-//     return (
-//         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-//             <Text>Homssssse!</Text>
-//         </View>
-//     );
-// }
-
-// function SettingsScreen() {
-//     return (
-//         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-//             <Text>Settings!</Text>
-//         </View>
-//     );
-// }
-
-//
-
-// export default function App() {
-//     return (
-//         <SafeAreaView
-//             style={{
-//                 flex: 1,
-//             }}>
-//             <NavigationIndependentTree>
-//                 <NavigationContainer>
-//                     <Tab.Navigator
-//                         screenOptions={{
-//                             tabBarLabelStyle: { fontSize: 12 },
-//                             tabBarItemStyle: { width: 100 },
-//                             tabBarStyle: { backgroundColor: 'powderblue' },
-//                         }}
-//                     >
-//                         <Tab.Screen name="Home" component={HomeScreen} />
-//                         <Tab.Screen name="Settings" component={SettingsScreen} />
-//                     </Tab.Navigator>
-//                 </NavigationContainer>
-//             </NavigationIndependentTree>
-//         </SafeAreaView>
-
-//     );
-// }

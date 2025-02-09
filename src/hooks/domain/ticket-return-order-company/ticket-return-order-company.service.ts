@@ -2,7 +2,7 @@ import { tap } from "lodash";
 import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq, TicketReturnAtZoneByPeriodReportRes, TicketConsumptionResultSummaryReportRes } from "./types";
+import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq, TicketReturnAtZoneByPeriodReportRes, TicketConsumptionResultSummaryReportRes, TicketPeriodConsumedReportRes, ReturnedTicketZonePeriodReportRes } from "./types";
 import { ReturnOrderParams } from "../ticket-return-order-agency/types";
 import { PaymentOrderUpdateWorkflowRequestReq } from "../paymen-order/types";
 
@@ -33,7 +33,22 @@ export const TicketReturnOrderCompanyService = {
             params: params
         }))).data.data;
     },
+  async getReturnedTicketZonePeriodReport(query : {
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+  }) {
+        console.log('aaaaaa');
+        return (await (apiClient.get<Response<ReturnedTicketZonePeriodReportRes[]>>(`api/company-ticket-return-orders/returned-ticket-zone-period-report`, {
+            params: query
+        }))).data.data;
+    },
     async getTicketConsumptionResultSummaryReport(query : {ticketPeriodId: string}){
         return (await apiClient.get<Response<TicketConsumptionResultSummaryReportRes>>(`/api/company-ticket-return-orders/ticket-consumption-result-summary-report`, {params: {...query}})).data.data;
+    },
+      async getTicketPeriodConsumedReport(query : {
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+    }) {
+        return (await apiClient.get<Response<TicketPeriodConsumedReportRes[]>>(`api/company-ticket-return-orders/ticket-period-consumed-report`, {
+            params: query
+        })).data.data;
     }
 };

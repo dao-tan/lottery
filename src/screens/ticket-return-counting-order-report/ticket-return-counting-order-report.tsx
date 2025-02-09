@@ -8,7 +8,7 @@ import { RootStackParamList } from "@/src/navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 import { t } from "i18next";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { View, Pressable, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
 import { ReturnOrderReportParams, TicketReturnCounting2stOrderReportRes } from "../../hooks/domain/ticket-return-counting-2st-order/types";
 import { useTicketReturnCounting2stOrder } from "../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
@@ -31,14 +31,13 @@ const TicketReturnCounting2ndOrderScreen = () => {
     const { data: res, error, isLoading, isError, refetch } = useGetReportDetailQuery(
         localParams,
     );
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
 
     const handleSearch = async () => {
         await refetch();
     };
 
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -117,20 +116,13 @@ const TicketReturnCounting2ndOrderScreen = () => {
                                 return (
                                     <Pressable key={index}>
                                         <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                            <Text
-                                                className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2}
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.agency')}: {item.agencyName}
-                                            </Text>
                                             <HStack className="items-center">
                                                 <Text
                                                     className="text-typography-900 text-base font-medium text-md"
                                                     numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.ticketCounter')}: {item.performName}
+                                                    {t('lottery.ticketCounter')}: {item.performFullName}
                                                 </Text>
                                             </HStack>
 

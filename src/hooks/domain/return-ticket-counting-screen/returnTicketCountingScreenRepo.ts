@@ -20,12 +20,11 @@ export const ReturnTicketCountingScreenRepo = {
         var data = (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/return-ticket-counting-screen`, { params })).data.data;
         return data;
     },
- async getDetailedReportTallyingReturnedTickets(params?: {codeNumber?: string,ticketPeriodId?: string, statusId?: string, performerId?: string})
-    {
-     return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/return-ticket-counting-screen/detailed-reports`, {
-         params
-     })).data.data;
-    },
+async getDetailedReportTallyingReturnedTickets(params?: {codeNumber?: string, ticketPeriodId?: string, statusId?: string, performerId?: string}) {
+    return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(
+        `api/return-ticket-counting-screen/detailed-reports`, { params }
+    )).data.data;
+},
 
     async getReportDetails(params?: { codeNumber?: string }) {
         return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/return-ticket-counting-screen/reports`, { params })).data.data;

@@ -12,19 +12,13 @@ import {
     VStack,
 } from "../../components/ui";
 import {
+    AreaChart,
     BarChart2Icon,
-    BarChart3,
-    BarChart3Icon,
     BarChartBigIcon,
-    BookMarkedIcon,
-    ClipboardCheck,
-    FileDownIcon,
     FilePieChartIcon,
     FileText,
     LucideIcon,
     PieChartIcon,
-    PrinterIcon,
-    TruckIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -76,19 +70,28 @@ const ReportScreen = () => {
             path: Paths.TicketConsumptionResultSummaryReportScreen,
             link: "/ticket-consumption-result-summary-report"
         },
+        //Báo cáo nhanh kỳ vé
+        {
+            icon: FileText,
+            label: t('lottery.ticketPeriodReport'),
+            path: Paths.TicketPeriodReport,
+            link: "/ticket-period-report"
+        },
     ];
     const options2 = [
+        //Báo cáo chi tiết trả thưởng
         {
             icon: FilePieChartIcon,
             label: t('lottery.detailRewardReport'),
             path: Paths.TicketRewardDetailReportScreen,
-            link: "/ticket-reward-detail"
+            link: "/detail-reward-report"
         },
+        //Báo cáo ủy quyền trả thưởng
         {
-            icon: FilePieChartIcon,
+            icon: AreaChart,
             label: t('lottery.rewardAuthorizationReport'),
             path: Paths.RewardAuthorizationReport,
-            link: "/reward-authorization"
+            link: "/authorize-reward-report"
         },
     ];
 

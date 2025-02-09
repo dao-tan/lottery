@@ -147,9 +147,8 @@ const useDelete = () => {
 
 const useGetReportDetailQuery = (params?: ReturnOrderReportParams) => {
   return useQuery({
-    // enabled: !!params?.ticketPeriodId,
     queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails, params],
-    queryFn: () => TicketReturnCounting2stOrderRepo.getReportDetail(params),
+      queryFn: () => TicketReturnCounting2stOrderRepo.getReportDetail(params),
   });
 };
 

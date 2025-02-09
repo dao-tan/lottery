@@ -124,7 +124,9 @@ export type RootStackParamList = {
     //Báo cáo Bảng kê chi tiết vé trả lại
     [Paths.TicketReturnCountingByAgencyReportScreen]: undefined;
   //Báo cáo chi tiết Kiểm đếm vé trả lại
-    [Paths.DetailedReportTallyingReturnedTickets]: undefined;
+  [Paths.DetailedReportTallyingReturnedTickets]: undefined;
+  //Báo cáo tiêu thụ kỳ vé
+  [Paths.TicketPeriodReport]: undefined;
 
 };
 
