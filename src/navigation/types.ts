@@ -128,6 +128,10 @@ export type RootStackParamList = {
   //Báo cáo tiêu thụ kỳ vé
   [Paths.TicketPeriodReport]: undefined;
 
+  // Phiếu tổng hợp vé trúng đã kiểm đếm
+  [Paths.AggregateCountedTicketOrderScreen] : undefined;
+  [Paths.DetailAggregateCountedTicketOrderScreen] : { id: string };
+
 };
 
 

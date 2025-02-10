@@ -461,7 +461,8 @@
       "ticketCompareReleased": "Tỉ lệ so phát hành",
       "consumedRevenue": "Doanh thu tiêu thụ",
       "diffRevenueFromLastPeriod": "Tăng giảm doanh thu so với kỳ trước",
-      "ticketReturnAmount": "Số lượng vé trả lại"
+      "ticketReturnAmount": "Số lượng vé trả lại",
+      "aggregateCountedTicketOrder": "Phiếu tổng hợp vé trúng đã kiểm đếm"
     },
     "com": {
       "redundant": "Thừa",
@@ -518,7 +519,9 @@
       "confirmRejectionOfCountingResults": "Xác nhận Từ chối kết quả kiểm đếm",
       "areYouSureConfirmApprovalOfCountingResults": "Bạn có chắc muốn từ chối kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
       "confirmApprovalOfCountingResults": "Xác nhận Phê duyệt kết quả kiểm đếm",
-      "areYouSureConfirmRejectionOfCountingResults": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?"
+      "areYouSureConfirmRejectionOfCountingResults": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
+      "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
+      "searchByTotalVotes": "Tìm theo số phiếu tổng hợp"
     }
   }
 }

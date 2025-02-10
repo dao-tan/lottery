@@ -125,6 +125,14 @@ const RewardScreen = () => {
             path: Paths.TicketsNotEligiblePrizeOrderScreen,
             link: "/tickets-not-eligible-prize-order"
         },
+
+        {
+            icon: MonitorCheckIcon,
+            label: "Phiếu tổng hợp \nvé trúng đã kiểm đếm",
+            path: Paths.AggregateCountedTicketOrderScreen,
+            link: "/aggregate-counted-ticket-orders"
+
+        }
     ];
 
     const options3 = [

@@ -125,6 +125,8 @@ import RewardAuthorizationReport from "../src/screens/reward-authorization-repor
 import TicketReturnCountingByAgencyReportScreen from "../src/screens/ticket-return-counting-by-agency-report/TicketReturnCountingByAgencyReport";
 import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-report-tallying-returned-tickets/DetailedReportTallyingReturnedTickets";
 import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriodReport";
+import AggregateCountedTicketOrderScreen
+    from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -316,6 +318,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.DetailedReportTallyingReturnedTickets} component={DetailedReportTallyingReturnedTickets} />
                                         {/* Báo cáo tiêu thụ kỳ vé */}
                                         <Stack.Screen name={Paths.TicketPeriodReport} component={TicketPeriodReport} />
+                                        {/* Phiếu tổng hợp vé trúng đã kiểm đếm */}
+                                        <Stack.Screen component={AggregateCountedTicketOrderScreen} name={Paths.AggregateCountedTicketOrderScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
