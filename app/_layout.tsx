@@ -111,8 +111,6 @@ import TicketNonConsumedResultByTicketPeriodReportScreen
 import TicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/TicketRewardCountingScreen";
 import EditTicketRewardCountingScreen from "@/src/screens/ticket-reward-counting-screen/EditTicketRewardCountingScreen";
 import { SignUp } from "../src/screens/auth/signup";
-import TicketCountingScreenReportScreen
-    from "@/src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
 import TicketReturnAtZoneReportScreen from "@/src/screens/ticket-at-zone-report/ticket-at-zone-report-screen";
 import TicketDistributionPlanReportScreen from "@/src/screens/ticket-distribution-plan-report/ticket-distribution-plan-report-screen";
 import TicketReturnByZoneReportScreen from "@/src/screens/ticket-return-by-zone-report/ticket-return-by-zone-report";
@@ -127,6 +125,7 @@ import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-repor
 import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriodReport";
 import AggregateCountedTicketOrderScreen
     from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
+import TicketCountingScreenReportScreen from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
