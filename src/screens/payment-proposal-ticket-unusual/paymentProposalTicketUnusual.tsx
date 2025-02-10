@@ -22,6 +22,9 @@ import {
     ActionsheetItem,
     ActionsheetItemText,
     ChevronRightIcon,
+    Fab,
+    FabIcon,
+    AddIcon,
 
 } from "../../components/ui";
 
@@ -83,11 +86,10 @@ const PaymentProposalTicketUnusualScreen = () => {
     });
 
     const navigate = () => {
-        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreatePaymentProposalTicketUnusualScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.PaymentProposalTicketUnusualDetailScreen, { id });
-        //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
     };
     const [refreshing, setRefreshing] = useState(false);
     const debouncedSearch = debounce((text: string) => {
@@ -206,14 +208,14 @@ const PaymentProposalTicketUnusualScreen = () => {
                 )
                 }
             </VStack>
-            {/* <Fab
+            <Fab
                 size="lg"
                 className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab> */}
+            </Fab>
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">

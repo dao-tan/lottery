@@ -462,7 +462,11 @@
       "consumedRevenue": "Doanh thu tiêu thụ",
       "diffRevenueFromLastPeriod": "Tăng giảm doanh thu so với kỳ trước",
       "ticketReturnAmount": "Số lượng vé trả lại",
-      "aggregateCountedTicketOrder": "Phiếu tổng hợp vé trúng đã kiểm đếm"
+      "aggregateCountedTicketOrder": "Phiếu tổng hợp vé trúng đã kiểm đếm",
+      "addPaymentProposalTicketUnusual": "Tạo mới Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
+      "unusualTicketDetail": "Chi tiết vé",
+      "unit": "Đơn vị",
+      "getReturnTicketCountingResultDetail":"Lấy dữ liệu kiểm đếm"
     },
     "com": {
       "redundant": "Thừa",
@@ -521,7 +525,9 @@
       "confirmApprovalOfCountingResults": "Xác nhận Phê duyệt kết quả kiểm đếm",
       "areYouSureConfirmRejectionOfCountingResults": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
-      "searchByTotalVotes": "Tìm theo số phiếu tổng hợp"
+      "searchByTotalVotes": "Tìm theo số phiếu tổng hợp",
+      "countedDateIsAlreadyExisted":"Ngày kiểm đếm đã được khai báo",
+      "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống."
     }
   }
 }
