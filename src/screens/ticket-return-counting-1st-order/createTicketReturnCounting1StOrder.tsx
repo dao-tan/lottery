@@ -513,7 +513,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                                 {...register(`ticketReturnCounting1stOrderIsBoardOfSupervisorMembers.${index}.userId` as const)}
                                                 className="flex-1"
                                                 control={control}
-                                                label="Ông/Bà"
+                                                label={`${index + 1}.` + ' ' + 'Ông/Bà'}
                                                 type="select"
                                                 handleKeyPress={handleKeyPress}
                                                 errors={errors}
@@ -547,7 +547,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                             <HStack className="flex-1" reversed={true}>
                                                 {index !== 0 && (
                                                     <Button onPress={() => onRemoveSuperiorMember(field.id)} className="bg-red-600">
-                                                        <ButtonText>{t('remove')}</ButtonText>
+                                                        <ButtonText>{t('com.remove')}</ButtonText>
                                                     </Button>
                                                 )}
                                             </HStack>
@@ -584,7 +584,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                                 {...register(`ticketReturnCounting1stOrderMembers.${index}.userId` as const)}
                                                 className="flex-1"
                                                 control={control}
-                                                label="Ông/Bà"
+                                                label={`${index + 1}.` + ' ' + 'Ông/Bà'}
                                                 type="select"
                                                 handleKeyPress={handleKeyPress}
                                                 errors={errors}
@@ -618,7 +618,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                             <HStack className="flex-1" reversed={true}>
                                                 {index !== 0 && (
                                                     <Button onPress={() => onRemoveMember(field.id)} className="bg-red-600">
-                                                        <ButtonText>{t('remove')}</ButtonText>
+                                                        <ButtonText>{t('com.remove')}</ButtonText>
                                                     </Button>
                                                 )}
 

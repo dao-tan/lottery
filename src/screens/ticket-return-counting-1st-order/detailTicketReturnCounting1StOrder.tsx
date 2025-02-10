@@ -64,7 +64,6 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
         useGetByIdTicketReturnCounting1StOrderQuery,
         useUpdateTicketReturnCounting1StOrderMutation,
         useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation,
-        useDeleteTicketReturnCounting1StOrderMutation,
         useConfirmTicketReturnCounting1StOrderMutation
     } = useTicketReturnCounting1StOrder();
 
@@ -80,6 +79,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useUpdateTicketReturnCounting1StOrderMutation();
     const [isRecall, setIsRecall] = React.useState(false);
+    const [confirmedTicketReturnCounting1StOrderMemberId, setConfirmedTicketReturnCounting1StOrderMemberId] = useState<string>(null);
     const { mutateAsync: updateProcessAsync } = useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation();
     const { mutateAsync: confirmAsync } = useConfirmTicketReturnCounting1StOrderMutation();
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -198,12 +198,18 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
         }
     }
 
-    async function onPressConfirm(ticketReturnCounting1stOrderId: string, ticketReturnCounting1stOrderMemberId: string) {
-        try {
-            await confirmAsync({ id: ticketReturnCounting1stOrderId, body: { ticketReturnCounting1stOrderMemberId } });
-            //  await refetch()
-        } catch (e) {
+    async function onPressConfirm(ticketReturnCounting1stOrderMemberId: string) {
+        setConfirmedTicketReturnCounting1StOrderMemberId(ticketReturnCounting1stOrderMemberId);
+        setIsDialogOpen(true);
+    }
 
+    const onMemberConfirmed = async () => {
+        try {
+            await confirmAsync({ id: res.ticketReturnCounting1stOrderId, body: { ticketReturnCounting1stOrderMemberId: confirmedTicketReturnCounting1StOrderMemberId } });
+
+            setIsDialogOpen(false);
+        } catch (e) {
+            setIsDialogOpen(false);
         }
     }
 
@@ -463,7 +469,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                     <HStack className="gap-3">
                                                         {(!r.isConfirmed && r.userId === userRes.id) && (
                                                             <VStack className="flex-1 gap-3">
-                                                                <Button onPress={() => onPressConfirm(res.ticketReturnCounting1stOrderId, r.ticketReturnCounting1stOrderMemberId)} className="w-full bg-primary">
+                                                                <Button onPress={() => onPressConfirm(r.ticketReturnCounting1stOrderMemberId)} className="w-full bg-primary">
                                                                     <ButtonText className="font-medium">{t('com.confirm')}</ButtonText>
                                                                 </Button>
                                                             </VStack>
@@ -595,6 +601,29 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                 }
             </VStack>
 
+
+            <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)}>
+                <AlertDialogBackdrop />
+                <AlertDialogContent className="p-4">
+                    <AlertDialogHeader>
+                        <Heading>{t('lottery.confirmRequest')}</Heading>
+                        <AlertDialogCloseButton>
+                            <Icon as={CloseIcon} />
+                        </AlertDialogCloseButton>
+                    </AlertDialogHeader>
+                    <AlertDialogBody>
+                        <Text className="mb-6">{t('lottery.confirmTicketReturnAndRetrievalRecordFromAgent')}</Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                        <Button variant="outline" action="secondary" onPress={() => setIsDialogOpen(false)}>
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button action="primary" onPress={() => onMemberConfirmed()}>
+                            <ButtonText className="text-white">{t('com.confirm')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
 
             <AlertDialog isOpen={isRecall} onClose={() => setIsRecall(false)}>
                 <AlertDialogBackdrop />

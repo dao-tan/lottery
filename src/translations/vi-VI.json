@@ -464,10 +464,11 @@
       "ticketReturnAmount": "Số lượng vé trả lại",
       "aggregateCountedTicketOrder": "Phiếu tổng hợp vé trúng đã kiểm đếm",
       "confirmRequest": "Xác nhận yêu cầu",
-      "confirmTicketReturnAndRetrievalRecordFromAgent": "Xác nhận biên bản thu hồi vé trả lại từ đại lý?\nThao tác xác nhận không thể hoàn tác. Ông(Bà) có chắc muốn xác nhận biên bản thu hồi này?"
+      "confirmTicketReturnAndRetrievalRecordFromAgent": "Xác nhận biên bản thu hồi vé trả lại từ đại lý?\nThao tác xác nhận không thể hoàn tác.\nÔng(Bà) có chắc muốn xác nhận biên bản thu hồi này?"
     },
     "com": {
       "redundant": "Thừa",
+      "remove": "Xóa",
       "lack": "Thiếu",
       "countingTime": "Lần đếm",
       "performer": "Người thực hiện",
