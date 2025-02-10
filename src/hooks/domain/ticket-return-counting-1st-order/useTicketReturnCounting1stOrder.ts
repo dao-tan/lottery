@@ -3,6 +3,7 @@ import {
     TicketReturnCounting1stOrderRepo
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/ticketReturnCounting1stOrderRepo";
 import {
+    TicketReturnCounting1stOrderCreateReq,
     TicketReturnCounting1stOrderUpdateReq,
     TicketReturnCounting1stOrderUpdateWorkflowRequestReq
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
@@ -32,6 +33,19 @@ const useGetByIdTicketReturnCounting1StOrderQuery = (id: string) => {
         queryFn: () => TicketReturnCounting1stOrderRepo.getById(id),
     });
 };
+
+const useCreateTicketReturnCounting1StOrderMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ body }: { body: TicketReturnCounting1stOrderCreateReq }) =>
+            TicketReturnCounting1stOrderRepo.create(body),
+        onSuccess: (_, {  }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
+            });
+        },
+    });
+}
 
 const useUpdateTicketReturnCounting1StOrderMutation = () => {
         const client = useQueryClient();
@@ -97,6 +111,7 @@ export const useTicketReturnCounting1StOrder = () => {
     return {
         useGetAllTicketReturnCounting1StOrderQuery,
         useGetByIdTicketReturnCounting1StOrderQuery,
+        useCreateTicketReturnCounting1StOrderMutation,
         useUpdateTicketReturnCounting1StOrderMutation,
         useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation,
         useConfirmTicketReturnCounting1StOrderMutation,

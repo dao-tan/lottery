@@ -51,7 +51,7 @@ import {
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import { PrinterIcon } from "lucide-react-native";
+import {Edit, PrinterIcon} from "lucide-react-native";
 import moment from "moment";
 import React, { Fragment, useCallback, useState } from 'react';
 import { ActivityIndicator, RefreshControl } from "react-native";
@@ -216,12 +216,12 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                         rightComponent={
                             res?.statusId === "TICKET_RETURN_COUNTING_1ST_STATUS_DONE"
                                 ? null
-                                : null
-                            // res?.ticketReturnCounting1stOrderId != null ? (
-                            //     <Pressable onPress={() => navigateToEdit(res.ticketReturnCounting1stOrderId)}>
-                            //         <Icon as={Edit} className="text-primary" size='xl'/>
-                            //     </Pressable>
-                            // ) : null
+                                :
+                            res?.ticketReturnCounting1stOrderId != null ? (
+                                <Pressable onPress={() => navigateToEdit(res.ticketReturnCounting1stOrderId)}>
+                                    <Icon as={Edit} className="text-primary" size='xl'/>
+                                </Pressable>
+                            ) : null
                         }
                     />
 

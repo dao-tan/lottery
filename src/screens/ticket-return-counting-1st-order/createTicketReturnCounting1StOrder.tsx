@@ -1,47 +1,32 @@
-﻿import React, { Fragment, useState } from 'react';
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { Actions, RootStackParamList } from "@/src/navigation/types";
-import { Paths } from "@/src/navigation/paths";
-import { undefined, z } from "zod";
-import { t } from "i18next";
-import { useUser } from "@/src/hooks";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+﻿import React, {Fragment, useEffect, useState} from 'react';
+import {RouteProp, useNavigation} from "@react-navigation/native";
+import {Actions, RootStackParamList} from "@/src/navigation/types";
+import {Paths} from "@/src/navigation/paths";
+import {z} from "zod";
+import {t} from "i18next";
+import {useUser} from "@/src/hooks";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import {Box, Button, ButtonText, Divider, HStack, Icon, Pressable, ScrollView, Text, View, VStack} from "@common-ui";
+import MobileHeader from "@/src/components/ui/header/header";
+import {ActivityIndicator, Keyboard, RefreshControl} from "react-native";
+import Refresh from "@/src/components/ui/error/error";
+import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
+import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
+import {useFieldArray, useForm} from "react-hook-form";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {useCommonCode} from "@/src/hooks/domain/common-code/use-common-code";
+import {useTicketType} from "@/src/hooks/domain/ticket-type/use-ticket-type";
+import moment from "moment";
+import CalendarPicker from "@/src/components/system/calendar/calendar";
+import {CirclePlus} from "lucide-react-native";
+import {
+    useTicketReturnCounting1StOrder
+} from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
 import {
     TicketReturnCounting1stOrderCreateReq,
     TicketReturnCounting1stOrderUpdateReq
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
-import {
-    Box,
-    Button,
-    ButtonText, Divider,
-    FormControl,
-    FormControlLabel,
-    FormControlLabelText,
-    HStack, Icon,
-    Input,
-    InputField, Pressable,
-    ScrollView,
-    Text,
-    Textarea,
-    TextareaInput,
-    View,
-    VStack
-} from "@common-ui";
-import MobileHeader from "@/src/components/ui/header/header";
-import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
-import Refresh from "@/src/components/ui/error/error";
-import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
-import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import { useAgency } from "@/src/hooks/domain/agency/use-agency";
-import { useFieldArray, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
-import { usePrizeStructure } from "@/src/hooks/domain/prize-structure/use-prize-structure";
-import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
-import moment from "moment";
-import CalendarPicker from "@/src/components/system/calendar/calendar";
-import { CirclePlus, PrinterIcon } from "lucide-react-native";
 
 const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnCounting1stOrder> }) => {
 
@@ -146,10 +131,19 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     });
 
 
+
     // @ ------------------ Hooks ------------------ @ //
 
 
     // @ ------------------ Queries & Mutations ------------------ @ //
+
+    const { useCreateTicketReturnCounting1StOrderMutation, useUpdateTicketReturnCounting1StOrderMutation, useGetByIdTicketReturnCounting1StOrderQuery } = useTicketReturnCounting1StOrder();
+    const {
+        mutateAsync: createTicketReturn1StOrderAsync
+    } = useCreateTicketReturnCounting1StOrderMutation();
+    const {
+        mutateAsync: updateTicketReturnOrder1StAsync
+    } = useUpdateTicketReturnCounting1StOrderMutation();
 
     const { useGetAllUserQuery } = useUser(); // use users
     const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: userError, refetch: getAllUser } = useGetAllUserQuery(); // use query to retrieve users
@@ -163,6 +157,9 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     const { useTicketTypeByIdQuery, useGetAllTicketTypeQuery } = useTicketType()
     const { data: listOfItemTypeVtt } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const { data: ticketTypes } = useGetAllTicketTypeQuery();
+
+    const { data: res, isSuccess: isDetailSuccess } =
+        action === Actions.Edit ? useGetByIdTicketReturnCounting1StOrderQuery(route.params?.id!) : { data: null, };
 
     // @ ------------------ Queries & Mutations ------------------ @ //
 
@@ -194,40 +191,39 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
 
 
     const onSubmit = async () => {
-        // const payload = {...getValues()}
+        const payload = {...getValues()} as TicketReturnCounting1stOrderCreateReq;
 
-        // if (!ticketReturnOrderCreateReq.businessAgencyMemberName || !ticketReturnOrderCreateReq.businessAgencyId || !ticketReturnOrderCreateReq.ticketPeriodId || !ticketReturnOrderCreateReq.ticketReturnOrderDate || !ticketReturnOrderCreateReq.quantity) { alert(t('lottery.pleaseEnterFullRequired')); return; }
-        // if (action == Actions.New) {
-        //     setIsLoading(true);
-        //     try {
-        //         await createTicketReturnOrderAsync({ body: ticketReturnOrderCreateReq })
-        //         setIsLoading(false);
-        //         setIsDialogOpen(true);
-        //         reset();
-        //     } catch (error) {
-        //         if (error == "error.ticketReturnOrderIdExist") {
-        //             setIsDialogOpenError(true);
-        //             console.log(error);
-        //         }
-        //         setIsLoading(false);
-        //     }
-        // }
-        // if (action == Actions.Edit) {
-        //     setIsLoading(true);
-        //     ticketReturnOrderUpdateReq = ticketReturnOrderCreateReq as CompanyTicketReturnOrderUpdateReq;
-        //     if (!ticketReturnOrderUpdateReq.ticketReturnOrderId) { alert(t('Mã không tồn tại')); return; }
-        //     try {
-        //         console.log('update', ticketReturnOrderUpdateReq);
-        //         await updateTicketReturnOrderAsync({ id: ticketReturnOrderUpdateReq.ticketReturnOrderId!, body: ticketReturnOrderUpdateReq })
-        //         setIsLoading(false);
-        //         setIsDialogOpen(true);
-        //         //refetch();
-        //     } catch (error) {
-        //         console.error('Error updating order:', error);
-        //         setIsLoading(false);
-        //
-        //     }
-        // }
+        if (!payload.ticketReturnCounting1stOrderDate || !payload.zoneId || !payload.ticketTypePriceId || !payload.ticketPeriodId) { alert(t('lottery.pleaseEnterFullRequired')); return; }
+
+        if (action == Actions.New) {
+            setIsLoading(true);
+            try {
+                await createTicketReturn1StOrderAsync({ body: payload })
+                setIsLoading(false);
+                setIsDialogOpen(true);
+                reset();
+            } catch (error) {
+                if (error == "error.ticketReturnOrderIdExist") {
+                    setIsDialogOpenError(true);
+                    console.log(error);
+                }
+                setIsLoading(false);
+            }
+        }
+        if (action == Actions.Edit) {
+            setIsLoading(true);
+            if (!payload.ticketReturnCounting1stOrderId) { alert(t('Mã không tồn tại')); return; }
+            try {
+                await updateTicketReturnOrder1StAsync({ id: payload.ticketReturnCounting1stOrderId!, body: payload as TicketReturnCounting1stOrderUpdateReq })
+                setIsLoading(false);
+                setIsDialogOpen(true);
+                //refetch();
+            } catch (error) {
+                console.error('Error updating order:', error);
+                setIsLoading(false);
+
+            }
+        }
 
     };
 
@@ -270,6 +266,28 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
         }
     }
     // @ ------------------ Functions & Callback functions ------------------ @ //
+
+
+    // @ ------------------ Use Effects ------------------ @ //
+    useEffect(() => {
+        if (isDetailSuccess && res && action == Actions.Edit) {
+            reset({
+                ticketReturnCounting1stOrderId: res.ticketReturnCounting1stOrderId || '',
+                ticketReturnCounting1stOrderDate: res?.ticketReturnCounting1stOrderDate || '',
+                statusId: res?.statusId || '',
+                zoneId: res?.zoneId || '',
+                ticketTypeId: res?.ticketTypeId || '',
+                ticketTypePriceId: res?.ticketTypePriceId || '',
+                ticketPeriodId: res.ticketPeriodId || '',
+                rewardDate: res?.ticketPeriod.rewardDate ? new Date(res?.ticketPeriod.rewardDate).toLocaleDateString('vi-VN') : '',
+                isUsed: res?.isUsed || true,
+                requestId: res?.requestId || '',
+                ticketReturnCounting1stOrderDetails: res?.ticketReturnCounting1stOrderDetails,
+                ticketReturnCounting1stOrderMembers: res?.ticketReturnCounting1stOrderMembers
+            });
+        }
+    }, [isDetailSuccess]);
+    // @ ------------------ Use Effects ------------------ @ //
 
 
 
