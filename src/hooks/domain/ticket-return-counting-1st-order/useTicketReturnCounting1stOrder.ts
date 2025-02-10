@@ -63,6 +63,22 @@ const useUpdateTicketReturnCounting1StOrderMutation = () => {
     });
 }
 
+const useDeleteTicketReturnCounting1StOrderMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id }: { id: string}) =>
+            TicketReturnCounting1stOrderRepo.delete(id),
+        onSuccess: (_, { id }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+            });
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
+            });
+        },
+    });
+}
+
 const useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation = () => {
     const client = useQueryClient();
     return useMutation({
@@ -113,6 +129,7 @@ export const useTicketReturnCounting1StOrder = () => {
         useGetByIdTicketReturnCounting1StOrderQuery,
         useCreateTicketReturnCounting1StOrderMutation,
         useUpdateTicketReturnCounting1StOrderMutation,
+        useDeleteTicketReturnCounting1StOrderMutation,
         useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation,
         useConfirmTicketReturnCounting1StOrderMutation,
         useGetDetailByZoneQuery,

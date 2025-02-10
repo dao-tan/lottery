@@ -25,6 +25,8 @@ import {
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
 import {
     TicketReturnCounting1stOrderCreateReq,
+    TicketReturnCounting1stOrderMemberCreateReq,
+    TicketReturnCounting1stOrderMemberUpdateReq,
     TicketReturnCounting1stOrderUpdateReq
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
 
@@ -102,7 +104,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     const { control, handleSubmit, setValue, formState: { errors, isValid }, reset, getValues, getFieldState, register } = useForm<SchemaType>({
         resolver: zodResolver(schema),
         defaultValues: {
-            ticketTypeId: 'ITEM_TYPE_VTT',
+            ticketTypeId: null,
             statusId: 'TICKET_RETURN_COUNTING_1ST_STATUS_NEW',
             isUsed: true,
             ticketReturnCounting1stOrderIsBoardOfSupervisorMembers: [],
@@ -156,6 +158,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
 
     const { useTicketTypeByIdQuery, useGetAllTicketTypeQuery } = useTicketType()
     const { data: listOfItemTypeVtt } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    const { data: listOfTicketType } = useGetAllTicketTypeQuery()
     const { data: ticketTypes } = useGetAllTicketTypeQuery();
 
     const { data: res, isSuccess: isDetailSuccess } =
@@ -193,9 +196,16 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     const onSubmit = async () => {
         const payload = {...getValues()} as TicketReturnCounting1stOrderCreateReq;
 
+
         if (!payload.ticketReturnCounting1stOrderDate || !payload.zoneId || !payload.ticketTypePriceId || !payload.ticketPeriodId) { alert(t('lottery.pleaseEnterFullRequired')); return; }
 
         if (action == Actions.New) {
+
+            payload.ticketReturnCounting1stOrderMembers = [
+                ...payload.ticketReturnCounting1stOrderMembers,
+                ...getValues().ticketReturnCounting1stOrderIsBoardOfSupervisorMembers as TicketReturnCounting1stOrderMemberCreateReq[]
+            ];
+
             setIsLoading(true);
             try {
                 await createTicketReturn1StOrderAsync({ body: payload })
@@ -211,6 +221,17 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
             }
         }
         if (action == Actions.Edit) {
+            payload.ticketReturnCounting1stOrderMembers = [
+                ...payload.ticketReturnCounting1stOrderMembers.map(t => ({
+                    ...t,
+                    ticketReturnCounting1stOrderId: payload.ticketReturnCounting1stOrderId
+                })),
+                ...(getValues().ticketReturnCounting1stOrderIsBoardOfSupervisorMembers as TicketReturnCounting1stOrderMemberUpdateReq[]).map(t => ({
+                    ...t,
+                    ticketReturnCounting1stOrderId: payload.ticketReturnCounting1stOrderId
+                }))
+            ];
+
             setIsLoading(true);
             if (!payload.ticketReturnCounting1stOrderId) { alert(t('Mã không tồn tại')); return; }
             try {
@@ -283,7 +304,8 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                 isUsed: res?.isUsed || true,
                 requestId: res?.requestId || '',
                 ticketReturnCounting1stOrderDetails: res?.ticketReturnCounting1stOrderDetails,
-                ticketReturnCounting1stOrderMembers: res?.ticketReturnCounting1stOrderMembers
+                ticketReturnCounting1stOrderMembers: res?.ticketReturnCounting1stOrderMembers.filter(t => !t.isBoardOfSupervisor),
+                ticketReturnCounting1stOrderIsBoardOfSupervisorMembers: res?.ticketReturnCounting1stOrderMembers.filter(t => t.isBoardOfSupervisor)
             });
         }
     }, [isDetailSuccess]);
@@ -374,6 +396,10 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                         control={control}
                                         label="lottery.ticketType"
                                         type="select"
+                                        options={listOfTicketType?.map(val => ({
+                                            value: val.ticketTypeId,
+                                            label: t(val.ticketTypeName)
+                                        }))}
                                         handleKeyPress={handleKeyPress}
                                         errors={errors}
                                         isReadOnly={true}
@@ -397,6 +423,11 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                         }))}
                                         validationSchema={schema}
                                         onInputChange={function (value: string): void {
+                                            const ticketTypePrice = listOfTicketType.flatMap(t => t.ticketTypePrices).find(pr => pr.ticketTypePriceId === value);
+
+                                            if (ticketTypePrice) {
+                                                setValue('ticketTypeId', ticketTypePrice.ticketTypeId);
+                                            }
                                         }}
                                     />
                                 </HStack>
