@@ -126,6 +126,7 @@ import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriod
 import AggregateCountedTicketOrderScreen
     from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
 import TicketCountingScreenReportScreen from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
+import CreateTicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/create-ticket-distribution-plan";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -264,6 +265,7 @@ function MainAppComponent() {
 
 
                                         {/* Kế hoạch phân phối vé xổ số truyền thống */}
+                                        <Stack.Screen component={CreateTicketDistributionPlanScreen} name={Paths.CreateTicketDistributionPlanScreen} />
                                         <Stack.Screen component={TicketDistributionPlanScreen} name={Paths.TicketDistributionPlanScreen} />
                                         <Stack.Screen component={DetailTicketDistributionPlanScreen} name={Paths.DetailTicketDistributionPlanScreen} />
 

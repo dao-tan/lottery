@@ -462,7 +462,8 @@
       "consumedRevenue": "Doanh thu tiêu thụ",
       "diffRevenueFromLastPeriod": "Tăng giảm doanh thu so với kỳ trước",
       "ticketReturnAmount": "Số lượng vé trả lại",
-      "aggregateCountedTicketOrder": "Phiếu tổng hợp vé trúng đã kiểm đếm"
+      "aggregateCountedTicketOrder": "Phiếu tổng hợp vé trúng đã kiểm đếm",
+      "addDistributionPlan": "Tạo kế hoạch phân phối vé xổ số truyền thống"
     },
     "com": {
       "redundant": "Thừa",
