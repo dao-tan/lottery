@@ -1,4 +1,4 @@
-﻿import {useQuery} from "@tanstack/react-query";
+﻿import {useMutation, useQuery} from "@tanstack/react-query";
 import {TicketComparisonRepo} from "@/src/hooks/domain/ticket-comparison/ticketComparisonRepo";
 
 const enum TicketComparisonQueryKey {
@@ -14,6 +14,12 @@ const useGetCompareReport = (params?: {ticketPeriodId?: string, startDate?: stri
     });
 }
 
+const useManualCompare = () => {
+    return useMutation({
+        mutationFn: (body: { ticketPeriodId: string, rewardDate: string, ticketCharacters: string, ticketNumber: string }) => TicketComparisonRepo.manualCompare(body),
+    });
+}
+
 
 const useGetCompareReportByUserCreated = (params?: {ticketPeriodId?: string, userId?: string, startDate?: string, endDate?: string}) => {
     return useQuery({
@@ -24,5 +30,6 @@ const useGetCompareReportByUserCreated = (params?: {ticketPeriodId?: string, use
 
 export const useTicketComparison = () => ({
     useGetCompareReport,
-    useGetCompareReportByUserCreated
+    useGetCompareReportByUserCreated,
+    useManualCompare
 })
