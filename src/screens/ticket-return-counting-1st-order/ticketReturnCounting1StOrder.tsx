@@ -31,7 +31,7 @@ import React, { useState } from 'react';
 import { getDefaultDates } from "@/src/common/time/time";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { RootStackParamList } from "@/src/navigation/types";
+import {Actions, RootStackParamList} from "@/src/navigation/types";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -107,7 +107,7 @@ const TicketReturnCounting1StOrder = () => {
     if (error) console.log(error);
 
     const navigate = () => {
-        // navigation.navigate(Paths.CreateTicketReturnOrderCompanyScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreateTicketReturnCounting1stOrder, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailTicketReturnCounting1stOrder, { id });
@@ -253,14 +253,14 @@ const TicketReturnCounting1StOrder = () => {
                 )
                 }
             </VStack>
-            {/* <Fab
+            <Fab
                 size="lg"
                 className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab> */}
+            </Fab>
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">

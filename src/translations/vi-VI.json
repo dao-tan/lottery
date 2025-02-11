@@ -481,10 +481,13 @@
       "addDistributionPlan": "Tạo kế hoạch phân phối vé xổ số truyền thống",
       "totalTTExpenditureIsSpentUQ": "Tổng số chi TT được chi UQ",
       "amountToBePaid": "Số tiền phải chi",
-      "quantityReceive*": "SL nhận"
+      "quantityReceive*": "SL nhận",
+      "confirmRequest": "Xác nhận yêu cầu",
+      "confirmTicketReturnAndRetrievalRecordFromAgent": "Xác nhận biên bản thu hồi vé trả lại từ đại lý?\nThao tác xác nhận không thể hoàn tác.\nÔng(Bà) có chắc muốn xác nhận biên bản thu hồi này?"
     },
     "com": {
       "redundant": "Thừa",
+      "remove": "Xóa",
       "lack": "Thiếu",
       "countingTime": "Lần đếm",
       "performer": "Người thực hiện",
