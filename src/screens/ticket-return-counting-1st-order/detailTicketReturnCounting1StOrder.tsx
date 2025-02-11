@@ -1,11 +1,11 @@
 ﻿import * as SunmiPrinterLibrary from "@/src";
-import { CmActivity } from "@/src/components/system/activity/activity";
-import { CmDocument } from "@/src/components/system/document/document";
+import {CmActivity} from "@/src/components/system/activity/activity";
+import {CmDocument} from "@/src/components/system/document/document";
 import CmProcess from "@/src/components/system/system-approval-list/cm-process";
 import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl';
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
-import { useUser } from "@/src/hooks";
+import {useUser} from "@/src/hooks";
 import {
     TicketReturnCounting1stOrderUpdateReq,
     TicketReturnCounting1stOrderUpdateWorkflowRequestReq
@@ -13,8 +13,8 @@ import {
 import {
     useTicketReturnCounting1StOrder
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
-import { Paths } from "@/src/navigation/paths";
-import { Actions, RootStackParamList } from "@/src/navigation/types";
+import {Paths} from "@/src/navigation/paths";
+import {Actions, RootStackParamList} from "@/src/navigation/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -48,13 +48,13 @@ import {
     View,
     VStack
 } from "@common-ui";
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { t } from "i18next";
-import { PrinterIcon } from "lucide-react-native";
+import {RouteProp, useNavigation} from "@react-navigation/native";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {t} from "i18next";
+import {Edit, PrinterIcon} from "lucide-react-native";
 import moment from "moment";
-import React, { Fragment, useCallback, useState } from 'react';
-import { ActivityIndicator, RefreshControl } from "react-native";
+import React, {Fragment, useCallback, useState} from 'react';
+import {ActivityIndicator, RefreshControl} from "react-native";
 
 const DetailTicketReturnCounting1StOrder = ({ route }: {
     route: RouteProp<RootStackParamList, Paths.DetailTicketReturnCounting1stOrder>
@@ -79,6 +79,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useUpdateTicketReturnCounting1StOrderMutation();
     const [isRecall, setIsRecall] = React.useState(false);
+    const [confirmedTicketReturnCounting1StOrderMemberId, setConfirmedTicketReturnCounting1StOrderMemberId] = useState<string>(null);
     const { mutateAsync: updateProcessAsync } = useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation();
     const { mutateAsync: confirmAsync } = useConfirmTicketReturnCounting1StOrderMutation();
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -190,7 +191,6 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
             console.log(req);
 
             await mutateAsync({ id: req.ticketReturnCounting1stOrderId!, body: req });
-            setIsDialogOpen(false);
             if (isRecall) setIsRecall(false)
         } catch (e) {
             alert('Vui lòng thử lại sau');
@@ -198,12 +198,18 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
         }
     }
 
-    async function onPressConfirm(ticketReturnCounting1stOrderId: string, ticketReturnCounting1stOrderMemberId: string) {
-        try {
-            await confirmAsync({ id: ticketReturnCounting1stOrderId, body: { ticketReturnCounting1stOrderMemberId } });
-            //  await refetch()
-        } catch (e) {
+    async function onPressConfirm(ticketReturnCounting1stOrderMemberId: string) {
+        setConfirmedTicketReturnCounting1StOrderMemberId(ticketReturnCounting1stOrderMemberId);
+        setIsDialogOpen(true);
+    }
 
+    const onMemberConfirmed = async () => {
+        try {
+            await confirmAsync({ id: res.ticketReturnCounting1stOrderId, body: { ticketReturnCounting1stOrderMemberId: confirmedTicketReturnCounting1StOrderMemberId } });
+
+            setIsDialogOpen(false);
+        } catch (e) {
+            setIsDialogOpen(false);
         }
     }
 
@@ -216,12 +222,12 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                         rightComponent={
                             res?.statusId === "TICKET_RETURN_COUNTING_1ST_STATUS_DONE"
                                 ? null
-                                : null
-                            // res?.ticketReturnCounting1stOrderId != null ? (
-                            //     <Pressable onPress={() => navigateToEdit(res.ticketReturnCounting1stOrderId)}>
-                            //         <Icon as={Edit} className="text-primary" size='xl'/>
-                            //     </Pressable>
-                            // ) : null
+                                :
+                            res?.ticketReturnCounting1stOrderId != null ? (
+                                <Pressable onPress={() => navigateToEdit(res.ticketReturnCounting1stOrderId)}>
+                                    <Icon as={Edit} className="text-primary" size='xl'/>
+                                </Pressable>
+                            ) : null
                         }
                     />
 
@@ -431,7 +437,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                             <Divider />
 
                                             {res.ticketReturnCounting1stOrderMembers.filter(t => t.isBoardOfSupervisor).map((r, index) => (
-                                                <Fragment key={index}>
+                                                <Fragment key={r.ticketReturnCounting1stOrderMemberId}>
                                                     <HStack className="gap-3">
                                                         <VStack className="flex-1 gap-3">
                                                             <Text
@@ -463,7 +469,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                     <HStack className="gap-3">
                                                         {(!r.isConfirmed && r.userId === userRes.id) && (
                                                             <VStack className="flex-1 gap-3">
-                                                                <Button onPress={() => onPressConfirm(res.ticketReturnCounting1stOrderId, r.ticketReturnCounting1stOrderMemberId)} className="w-full bg-primary">
+                                                                <Button onPress={() => onPressConfirm(r.ticketReturnCounting1stOrderMemberId)} className="w-full bg-primary">
                                                                     <ButtonText className="font-medium">{t('com.confirm')}</ButtonText>
                                                                 </Button>
                                                             </VStack>
@@ -504,7 +510,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                             <Divider />
 
                                             {res.ticketReturnCounting1stOrderMembers.filter(t => !t.isBoardOfSupervisor).map(r => (
-                                                <Fragment key={r.ticketReturnCounting1stOrderId}>
+                                                <Fragment key={r.ticketReturnCounting1stOrderMemberId}>
                                                     <HStack className="gap-3">
                                                         <VStack className="flex-1 gap-3">
                                                             <Text
@@ -558,6 +564,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 </VStack>
                                                             )
                                                         }
+
                                                     </HStack>
 
 
@@ -593,6 +600,31 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                 )
                 }
             </VStack>
+
+
+            <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)}>
+                <AlertDialogBackdrop />
+                <AlertDialogContent className="p-4">
+                    <AlertDialogHeader>
+                        <Heading>{t('lottery.confirmRequest')}</Heading>
+                        <AlertDialogCloseButton>
+                            <Icon as={CloseIcon} />
+                        </AlertDialogCloseButton>
+                    </AlertDialogHeader>
+                    <AlertDialogBody>
+                        <Text className="mb-6">{t('lottery.confirmTicketReturnAndRetrievalRecordFromAgent')}</Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                        <Button variant="outline" action="secondary" onPress={() => setIsDialogOpen(false)}>
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button action="primary" onPress={() => onMemberConfirmed()}>
+                            <ButtonText className="text-white">{t('com.confirm')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+
             <AlertDialog isOpen={isRecall} onClose={() => setIsRecall(false)}>
                 <AlertDialogBackdrop />
                 <AlertDialogContent className="p-4">

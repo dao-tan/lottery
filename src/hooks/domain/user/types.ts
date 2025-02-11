@@ -70,10 +70,14 @@ export interface UserRes {
     jobTitleId?: string ;
     reportToUserId?: string ;
     jobTitleName?: string ;
-    isSale?: boolean
+    isSale?: boolean;
+department?:DepartmentRes
+}
+export interface DepartmentRes {
+    departmentName?: string | null;
+    departmentId?: string | null;
 
 }
-
 export interface UserReq {
     id: string;
     userName: string;

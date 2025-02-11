@@ -6,7 +6,8 @@ const enum TicketTransferExpertiseKey {
   allTicketTransferExpertise = 'getAllTicketTransferExpertise',
   ticketTransferExpertiseById = 'getTicketTransferExpertiseById',
   detailsFromTicketRewardedWorkOrderDetailTickets = 'getDetailsFromTicketRewardedWorkOrderDetailTickets',
-  
+  getTransferExpertiseReports = 'getTransferExpertiseReports',
+
 }
 
 const useTicketTransferExpertiseByIdQuery = (id: string) => {
@@ -24,7 +25,7 @@ const useGetAllTicketTransferExpertiseQuery = (param: SearchParam) => {
 };
 const useGetDetailsFromTicketRewardedWorkOrderDetailTickets = (params:{ticketTypePriceId?: string| null, startDate?: string| null, endDate?:string| null} )=>{
   return useQuery({
-    enabled:!!params.ticketTypePriceId && !!params.startDate && !!params.endDate, 
+    enabled:!!params.ticketTypePriceId && !!params.startDate && !!params.endDate,
     queryKey: [TicketTransferExpertiseKey.detailsFromTicketRewardedWorkOrderDetailTickets, params],
     queryFn: () => TicketTransferExpertiseOrderService.getDetailsFromTicketRewardedWorkOrderDetailTickets(params),
   });
@@ -113,7 +114,13 @@ const useCreateTicketTransferExpertiseMutation = () => {
     },
   });
 };
-
+const useGetTransferExpertiseReports = (params?: {start?: string, end?: string, ticketTypePriceId?: string}) => {
+  return useQuery({
+    queryKey: [TicketTransferExpertiseKey.getTransferExpertiseReports,params],
+    queryFn: () => TicketTransferExpertiseOrderService.getTransferExpertiseReports(params),
+    enabled: !!params.ticketTypePriceId && !!params.start && !!params.end,
+  });
+};
 export const useTicketTransferExpertise = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketTransferExpertiseKey[]) =>
@@ -127,6 +134,7 @@ export const useTicketTransferExpertise = () => {
     useUpdateWorkflowRequestMutation,
     useUpdateTicketTransferExpertiseMutation,
     useCreateTicketTransferExpertiseMutation,
-    useGetDetailsFromTicketRewardedWorkOrderDetailTickets
+    useGetDetailsFromTicketRewardedWorkOrderDetailTickets,
+    useGetTransferExpertiseReports
   };
 };

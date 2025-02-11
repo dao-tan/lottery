@@ -8,7 +8,7 @@ import { SearchTicketRewardWordOrderParam, TicketRewardedWorkOrderCreateReq, Tic
 const enum TicketRewardWorkOrderKey {
   getAllTicketRewardWordOrder = 'getAllTicketRewardWordOrder',
   getTicketRewardWordOrderById = 'getTicketRewardWordOrderById',
-}
+getTotalRewardReport = 'getTotalRewardReport'}
 
 const useTicketRewardWordOrderByIdQuery = (id: string,) => {
   return useQuery({
@@ -127,6 +127,13 @@ const useCreateTicketRewardWorkOrderMutation = () => {
     },
   });
 };
+const useGetTotalRewardReport = (params?: {ticketTypePriceId?: string, startDate?: string, endDate?: string}) => {
+  return useQuery({
+    queryKey: [TicketRewardWorkOrderKey.getTotalRewardReport,params],
+    queryFn: () => TicketRewardWorkOrderService.getTotalRewardReport(params),
+    enabled: !!params.ticketTypePriceId && !!params.startDate && !!params.endDate,
+  });
+};
 export const useTicketRewardWorkOrder = () => {
    const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketRewardWorkOrderKey[]) =>
@@ -140,6 +147,8 @@ export const useTicketRewardWorkOrder = () => {
     useUpdateWorkflowRequestMutation,
   useUpdateTicketRewardWorkOrderMutation,
   useCreateTicketRewardWorkOrderMutation,
- useUpdateStatusMutation
+    useUpdateStatusMutation,
+     useGetTotalRewardReport
+
   };
 };

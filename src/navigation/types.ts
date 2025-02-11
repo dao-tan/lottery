@@ -84,6 +84,7 @@ export type RootStackParamList = {
   // Kế hoạch phân phối vé xổ số truyền thống
   [Paths.TicketDistributionPlanScreen]: undefined;
   [Paths.DetailTicketDistributionPlanScreen]: { id: string };
+  [Paths.CreateTicketDistributionPlanScreen]: { action: Actions, id?: string };
   // Phiếu nhập kho vé
   [Paths.TicketPrintingStockInScreen]: undefined;
   [Paths.DetailTicketPrintingStockInScreen]: { id: string };
@@ -133,7 +134,14 @@ export type RootStackParamList = {
   // Phiếu tổng hợp vé trúng đã kiểm đếm
   [Paths.AggregateCountedTicketOrderScreen] : undefined;
   [Paths.DetailAggregateCountedTicketOrderScreen] : { id: string };
-
+  //Báo cáo tiêu thụ kỳ vé
+  [Paths.TicketPeriodReport]: undefined;
+  //Báo cáo tổng hợp trả thưởng
+  [Paths.TotalRewardReport]: undefined;
+  //Báo cáo vé trúng thưởng bàn giao thẩm định
+  [Paths.TicketRewardTransferAppriseReport]: undefined;
+  //Báo cáo tổng hợp vé trúng thưởng nhập kho
+  [Paths.TotalTicketStockInReport]: undefined;
 };
 
 

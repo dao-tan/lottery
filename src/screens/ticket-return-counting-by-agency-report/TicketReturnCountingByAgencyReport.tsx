@@ -191,7 +191,7 @@ const TicketReturnCountingByAgencyReportScreen = () => {
                 )
                 }
                 <Footer>
-                    {(res && res.length) && <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                    {(res && res.length) && <VStack className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-1" space="sm">
                         <Text className="text-slate-800 font-semibold text-lg"
                         >
                             {t('lottery.total')}

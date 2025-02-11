@@ -1,7 +1,7 @@
 import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { PrizeStructureRes, PrizeStructureUpdateReq } from "./types";
+import { PrizeStructureRes, PrizeStructureTotalRewardReportRes, PrizeStructureUpdateReq } from "./types";
 
 
 export const PrizeStructureService = {
@@ -23,5 +23,5 @@ export const PrizeStructureService = {
        },
     async    getByTicketTypePriceId(ticketTypePriceId: string) {
         return (await apiClient.get<Response<PrizeStructureRes>>(`/api/prize-structures/ticket-type/${ticketTypePriceId}`)).data.data
-    }
+    },
 };

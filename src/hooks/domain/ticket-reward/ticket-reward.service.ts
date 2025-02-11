@@ -1,7 +1,7 @@
 ﻿
 import {AuthorizedOfficerReportRes, RewardDetailReportRes, TicketPeriodRewardRes, TicketRewardCheckManualRewardReq, TicketRewardRes} from './types';
 import {Response} from "../../response.types"; // Import your models
-import { apiClient } from '../../../services/instance';
+import { apiClient } from '@/src/services/instance';
 
 export const TicketRewardService ={
 
@@ -15,7 +15,6 @@ export const TicketRewardService ={
     },
 
     async checkAdvancedRewardByTicketId(ticketId: string) {
-        console.log('kjkjj',ticketId);
 
         return (await apiClient.get<Response<TicketRewardRes>>(`/api/ticket-rewards/${encodeURIComponent(ticketId)}/prizes/advanced`)).data.data;
     },
