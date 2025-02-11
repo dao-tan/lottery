@@ -131,6 +131,12 @@ export type RootStackParamList = {
   // Phiếu tổng hợp vé trúng đã kiểm đếm
   [Paths.AggregateCountedTicketOrderScreen] : undefined;
   [Paths.DetailAggregateCountedTicketOrderScreen] : { id: string };
+  //Báo cáo tiêu thụ kỳ vé
+  [Paths.TicketPeriodReport]: undefined;
+  //Báo cáo tổng hợp trả thưởng
+  [Paths.TotalRewardReport]: undefined;
+  //Báo cáo vé trúng thưởng bàn giao thẩm định
+  [Paths.TicketRewardTransferAppriseReport]: undefined;
 
 };
 

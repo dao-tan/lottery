@@ -59,14 +59,27 @@ export const isNullOrWhiteSpace = (str: string| null) => {
     }
 
 
-export const toDotNumberUnit = (value: number) => {
-    if (value === null || value === undefined) {
+// export const toDotNumberUnit = (value: number) => {
+//     if (value === null || value === undefined) {
+//         return value;
+//     }
+
+//     const isNegative = value < 0;
+//     let nbr = Number((Math.abs(value) + '').replace(/,/g, ""));
+//     let formattedNumber = (nbr + '').replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+
+//     return isNegative ? `-${formattedNumber}` : formattedNumber;
+// };
+export const toDotNumberUnit = (value: number | null | undefined) => {
+    if (value == null || isNaN(value)) {
         return value;
     }
 
     const isNegative = value < 0;
-    let nbr = Number((Math.abs(value) + '').replace(/,/g, ""));
-    let formattedNumber = (nbr + '').replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+    const nbr = Math.abs(value);
+
+    // Định dạng số với dấu chấm phân cách hàng nghìn
+    const formattedNumber = nbr.toLocaleString("de-DE"); // "de-DE" dùng dấu chấm thay vì dấu phẩy
 
     return isNegative ? `-${formattedNumber}` : formattedNumber;
 };

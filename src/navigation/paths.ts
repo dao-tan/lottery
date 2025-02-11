@@ -118,7 +118,7 @@ export const enum Paths {
   TicketReturnCountingByAgencyReportScreen = "TicketReturnCountingByAgencyReportScreen",
   //Báo cáo chi tiết Kiểm đếm vé trả lại
   DetailedReportTallyingReturnedTickets = "DetailedReportTallyingReturnedTickets",
-  //Báo cáo tiêu thụ kỳ vé
+  //Báo cáo nhanh kỳ vé
   TicketPeriodReport = "TicketPeriodReport",
   DetailTicketPrintingStockInScreen ='DetailTicketPrintingStockInScreen',
   PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen",
@@ -126,6 +126,10 @@ export const enum Paths {
   // Phiếu tổng hợp vé trúng đã kiểm đếm
   AggregateCountedTicketOrderScreen = "AggregateCountedTicketOrderScreen",
   DetailAggregateCountedTicketOrderScreen = "DetailAggregateCountedTicketOrderScreen",
-
-
+  //Báo cáo tiêu thụ kỳ vé
+TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
+  //Báo cáo tổng hợp trả thưởng
+  TotalRewardReport = "TotalRewardReport",
+  //Báo cáo vé trúng thưởng bàn giao thẩm định
+  TicketRewardTransferAppriseReport = "TicketRewardTransferAppriseReport",
 }

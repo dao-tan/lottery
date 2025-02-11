@@ -1,0 +1,399 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
+import MobileHeader from "@/src/components/ui/header/header";
+import { t } from "i18next";
+import { ActivityIndicator, FlatList } from "react-native";
+import Refresh from "@/src/components/ui/error/error";
+import CmInput from "@/src/components/ui/cm-input/cm-input";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { Footer } from '@expo/html-elements';
+import { FilterIcon } from 'lucide-react-native';
+import { chain, debounce, sumBy } from 'lodash';
+import { useTicketReturnOrderCompany } from '../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company';
+import { TicketPeriodConsumedReportRes } from '../../hooks/domain/ticket-return-order-company/types';
+import { toDotNumberUnit } from '../../common/util/util';
+import { useAddress } from '../../hooks/domain/address/use-address';
+import { useAgency } from '../../hooks/domain/agency/use-agency';
+import { useTicketType } from '../../hooks/domain/ticket-type/use-ticket-type';
+import { usePrizeStructure } from '../../hooks/domain/prize-structure/use-prize-structure';
+import { getDefaultDates } from '../../common/time/time';
+import { PrizeStructureTotalRewardReportRes } from '../../hooks/domain/prize-structure/types';
+import { useTicketRewardWorkOrder } from '../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order';
+import { startOfDay } from 'date-fns';
+const sortOrder = [
+    'REWARD_TYPE_8',
+    'REWARD_TYPE_7',
+    'REWARD_TYPE_6',
+    'REWARD_TYPE_5',
+    'REWARD_TYPE_4',
+    'REWARD_TYPE_3',
+    'REWARD_TYPE_2',
+    'REWARD_TYPE_1',
+    'REWARD_TYPE_DB',
+    'REWARD_TYPE_PDB',
+    'REWARD_TYPE_KK'
+];
+const TotalRewardReport = () => {
+    const { startOfMonth, endOfMonth } = getDefaultDates();
+    const [showActionsheet, setShowActionsheet] = useState(false)
+    const handleClose = () => setShowActionsheet(false);
+    // @ ------------------ States ------------------ @ //
+    const [refreshing, setRefreshing] = useState(false);
+    const [params, setParams] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string }>(
+        {
+            ticketTypePriceId: null,
+            startDate: startOfMonth,
+            endDate: endOfMonth,
+        }
+    );
+    const [localParams, setLocalParams] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string }>({
+        ticketTypePriceId: null,
+        startDate: startOfMonth,
+        endDate: endOfMonth,
+    });
+    // @ ------------------ Queries & Mutations ------------------ @ //
+    const { useGetTotalRewardReport } = useTicketRewardWorkOrder();
+    const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetTotalRewardReport(
+        params,
+    );
+    const { useTicketTypeByIdQuery } = useTicketType();
+    const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    // @ ------------------ Queries & Mutations ------------------ @ //
+
+
+
+    // @ ------------------ Hooks ------------------ @ //
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
+    }, []);
+
+
+    // @ ------------------ Functions & Callback functions ------------------ @ //
+    const handleFilter = () => {
+        setParams(localParams);
+        setShowActionsheet(false);
+    };
+    const [tableData, setTableData] = useState<PrizeStructureTotalRewardReportRes[]>([]);
+
+
+    useEffect(() => {
+        if (ticketTypePrices || isGetByTicketTypeIdSuccess) {
+            setLocalParams((prev) => ({ ...prev, ticketTypePriceId: ticketTypePrices[0]?.ticketTypePriceId }));
+            setParams((prev) => ({ ...prev, ticketTypePriceId: ticketTypePrices[0]?.ticketTypePriceId }));
+
+        }
+    }, [isGetByTicketTypeIdSuccess, ticketTypePrices])
+    useEffect(() => {
+        if (res && getReportSuccess) {
+            const dataSort = [...res].filter(item => item.ticketQuantity && item.ticketAmount)
+                .sort((a, b) => {
+                    const indexA = sortOrder.indexOf(a.rewardTypeId);
+                    const indexB = sortOrder.indexOf(b.rewardTypeId);
+                    if (a.rewardTypeId === null) return 1;
+                    if (b.rewardTypeId === null) return -1;
+                    return indexA - indexB;
+                });
+            setTableData(dataSort);
+        }
+    }, [getReportSuccess, res]);
+    const totalPrice = () => {
+        if (!tableData) return;
+        return tableData.reduce(
+            (total, data) => total + (data.ticketExpenseAmount || 0),
+            0
+        );
+    }
+    const rewardScale = (price: number): number => {
+        let total = totalPrice();
+        return (price * 100) / total;
+    }
+    const renderSummaryItem = ({ item, index }: { item: PrizeStructureTotalRewardReportRes; index: number }) => (
+        <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
+            {/* <Text className="text-slate-800 font-semibold text-lg"
+            >
+                {index + 1}. {item?.prizeName}
+            </Text> */}
+            <Text
+                className="font-medium text-typography-900 text-lg"
+            >
+                {t('lottery.prizeStructureDetail')}
+            </Text>
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.prize')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                        className='text-typography-900 font-bold italic underline'
+                    >
+                        {item?.prizeName ?? '_'}
+                    </Text>
+                </VStack>
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.value(d)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.prizePrice ? toDotNumberUnit(item?.prizePrice) : '_'}
+                    </Text>
+                </VStack>
+            </HStack>
+            <Text
+                className="font-medium text-typography-900 text-lg"
+            >
+                {t('lottery.ticketRewardByOrder')}
+            </Text>
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.quantity(ticket)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                        className='text-typography-900 font-bold'
+                    >
+                        {item?.ticketQuantity ? toDotNumberUnit(item?.ticketQuantity) : '_'}
+                    </Text>
+                </VStack>
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.value(d)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.ticketAmount ? toDotNumberUnit(item?.ticketAmount) : '_'}
+                    </Text>
+                </VStack>
+            </HStack>
+            <Text
+                className="font-medium text-typography-900 text-lg"
+            >
+                {t('lottery.ticketRewardNotMeetCondition')}
+            </Text>
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.quantity(ticket)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.ticketQuantityNotEligable ? toDotNumberUnit(item?.ticketQuantityNotEligable) : '_'}
+                    </Text>
+                </VStack>
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.value(d)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.ticketNotEligableAmount ? toDotNumberUnit(item?.ticketNotEligableAmount) : '_'}
+                    </Text>
+                </VStack>
+            </HStack>
+            <Text
+                className="font-medium text-typography-900 text-lg"
+            >
+                {t('lottery.ticketRewardRealExpense')}
+            </Text>
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.quantity(ticket)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.ticketQuantityExpense ? toDotNumberUnit(item?.ticketQuantityExpense) : '_'}
+                    </Text>
+                </VStack>
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.value(d)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.ticketExpenseAmount ? toDotNumberUnit(item?.ticketExpenseAmount) : '_'}
+                    </Text>
+                </VStack>
+            </HStack>
+            <HStack className="flex-1 gap-2">
+                <Text
+                    className="font-medium text-slate-800"
+                >
+                    {t('lottery.ticketRewardRealExpense')}(%):
+                </Text>
+                <Text
+                    numberOfLines={1}
+                    ellipsizeMode="tail"
+                    className='text-typography-900 font-bold'
+                >
+                    {item.ticketExpenseAmount ? rewardScale(item.ticketExpenseAmount).toFixed(1) : '_'}
+                </Text>
+            </HStack>
+            <HStack className="flex-1 gap-2">
+                <Text
+                    className="font-medium text-slate-800"
+                >
+                    {t('lottery.prizeWinnerPersonalIncomeTax')}:
+                </Text>
+                <Text
+                    numberOfLines={1}
+                    ellipsizeMode="tail"
+                    className='text-typography-900 font-bold'
+                >
+                    {item?.winnerPersonalIncomeTax ? toDotNumberUnit(item?.winnerPersonalIncomeTax) : '_'}
+                </Text>
+            </HStack>
+        </VStack>
+    )
+
+    return (
+        <View className="h-full w-full bg-background-0">
+            <VStack className="pb-2 self-center"
+                space="xl">
+                <MobileHeader title={t('lottery.totalRewardReport')}
+                    rightComponent={
+                        <Pressable onPress={() => setShowActionsheet(true)
+                        }>
+                            <Icon as={FilterIcon} className="text-primary" size='xl' />
+                        </Pressable>
+                    }
+                />
+                <HStack space="md" className="items-center w-full px-4">
+                    <CmInput
+                        className="flex-1"
+                        type="datepicker"
+                        inputText={localParams.startDate ?? ''}
+                        onInputChange={function (value: string): void {
+                            // localParams.startDate = value;
+                            setParams((prev) => ({ ...prev, startDate: value }));
+                        }}
+                    />
+                    <CmInput
+                        className="flex-1"
+                        inputText={localParams.endDate ?? ''}
+                        type="datepicker"
+                        placeholder={t("lottery.toDate")}
+                        onInputChange={function (value: string): void {
+                            // localParams.endDate = value;
+                            setParams((prev) => ({ ...prev, endDate: value }));
+                        }}
+                    />
+                </HStack>
+
+                {isLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                    res && <FlatList
+                        data={tableData}
+                        renderItem={renderSummaryItem}
+                        keyExtractor={(item, index) => `${index}`}
+                        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+                    >
+
+                    </FlatList>
+                )}
+
+            </VStack>
+
+            {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
+                <ActionsheetBackdrop />
+                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+                    <ActionsheetDragIndicatorWrapper>
+                        <ActionsheetDragIndicator />
+                    </ActionsheetDragIndicatorWrapper>
+                    <VStack className=" w-full">
+                        <HStack
+                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+                            space="md"
+                        >
+                            <HStack className="items-center" space="xl">
+                                <Pressable
+                                    onPress={() => {
+
+                                        setShowActionsheet(false)
+                                    }}
+                                >
+                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                                </Pressable>
+                                <Text className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
+                            </HStack>
+                            <Text onPress={() => {
+                                setLocalParams((prevParams) => ({
+                                    ...prevParams,
+                                    startDate: startOfMonth,
+                                    endDate: endOfMonth,
+
+                                }));
+                            }}>{t("lottery.reset")}</Text>
+                        </HStack>
+                    </VStack>
+                    <VStack className="py-5 gap-2">
+                        <HStack className="w-full justify-between gap-5 pb-3">
+                            <CmInput
+                                className="flex-1"
+                                label={t("lottery.faceValue")}
+                                type="select"
+                                onInputChange={function (value: string): void {
+                                    setParams(prev => ({
+                                        ...prev,
+                                        ticketPeriodId: value
+                                    }));
+                                }}
+                                defaultValue={params.ticketTypePriceId}
+                                options={ticketTypePrices?.map((e) => ({
+                                    label: e.name ?? '',
+                                    value: e.ticketTypePriceId ?? "",
+                                }))} />
+                        </HStack>
+
+                    </VStack>
+                    <Button
+                        className="w-full mx-10 mt-10  "
+                        size="md"
+                        variant="solid"
+                        onPress={handleFilter}
+                    >
+                        <ButtonText>{t('lottery.choose')}</ButtonText>
+                    </Button>
+                </ActionsheetContent>
+            </Actionsheet>}
+
+        </View>
+    );
+};
+
+export default TotalRewardReport;

@@ -15,10 +15,18 @@ import {
     AreaChart,
     BarChart2Icon,
     BarChartBigIcon,
+    BarChartHorizontalIcon,
+    CandlestickChartIcon,
     FilePieChartIcon,
     FileText,
+    GanttChartSquareIcon,
+    LucideAreaChart,
+    LucideCandlestickChart,
+    LucideFileBarChart2,
     LucideIcon,
+    LucidePieChart,
     PieChartIcon,
+    ScatterChartIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -65,20 +73,34 @@ const ReportScreen = () => {
         },
         //Báo cáo tổng hợp kết quả tiêu thụ vé
         {
-            icon: FileText,
+            icon: LucideCandlestickChart,
             label: t('lottery.ticketConsumptionResultSummaryReport'),
             path: Paths.TicketConsumptionResultSummaryReportScreen,
             link: "/ticket-consumption-result-summary-report"
         },
         //Báo cáo nhanh kỳ vé
         {
-            icon: FileText,
+            icon: LucideFileBarChart2,
             label: t('lottery.ticketPeriodReport'),
             path: Paths.TicketPeriodReport,
             link: "/ticket-period-report"
         },
+        //Báo cáo tiêu thụ kỳ vé
+        {
+            icon: GanttChartSquareIcon,
+            label: t('lottery.ticketPeriodConsumedReport'),
+            path: Paths.TicketPeriodConsumedReport,
+            link: "/ticket-period-consumed-report"
+        },
     ];
     const options2 = [
+        //Báo cáo tổng hợp trả thưởng
+        {
+            icon: ScatterChartIcon,
+            label: t('lottery.totalRewardReport'),
+            path: Paths.TotalRewardReport,
+            link: "/total-reward-report"
+        },
         //Báo cáo chi tiết trả thưởng
         {
             icon: FilePieChartIcon,
@@ -92,6 +114,13 @@ const ReportScreen = () => {
             label: t('lottery.rewardAuthorizationReport'),
             path: Paths.RewardAuthorizationReport,
             link: "/authorize-reward-report"
+        },
+        //Báo cáo vé trúng thưởng bàn giao thẩm định
+        {
+            icon: BarChartHorizontalIcon,
+            label: t('lottery.ticketRewardTransferAppriseReport'),
+            path: Paths.TicketRewardTransferAppriseReport,
+            link: "/ticket-transfer-apprise-report"
         },
     ];
 

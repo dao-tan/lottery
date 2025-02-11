@@ -6,7 +6,6 @@ import { ActivityIndicator, FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import { formatCurrency } from "@/src/common/util/currency-format";
 import {
     useTicketReturnCountingScreen
 } from "@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen";
@@ -28,11 +27,7 @@ interface ReturnedTicketZonePeriodReportGroup extends ReturnedTicketZonePeriodRe
 }
 const TicketPeriodReport = () => {
     const [showActionsheet, setShowActionsheet] = useState(false)
-    const { useCommonCodeById } = useCommonCode();
-    const { data: statuses, refetch: getZone } = useCommonCodeById('CODE_NUMBER_STATUS')
     const handleClose = () => setShowActionsheet(false);
-    const { useGetAllUserQuery } = useUser();
-    const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: userError, refetch: getAllUser } = useGetAllUserQuery();
     // @ ------------------ States ------------------ @ //
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<{ ticketPeriodId?: string, agencyId?: string, provinceId?: string }>(
@@ -115,13 +110,12 @@ const TicketPeriodReport = () => {
             setTableData(transformedData);
         }
     }, [getReportSuccess, res]);
-    // useEffect(() => {
-    //     if (ticketPeriods) {
-    //         setLocalParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
-    //         setLocalParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
-
-    //     }
-    // }, [ticketPeriods])
+    useEffect(() => {
+        if (ticketPeriods) {
+            setLocalParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
+            setParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
+        }
+    }, [ticketPeriods])
     const useReportTotals = (tableData) => {
         if (!tableData) return;
         const totalNewStockOutQuantity = useMemo(() => {
@@ -165,36 +159,27 @@ const TicketPeriodReport = () => {
             totalDiffAmount,
         };
     };
-    const debouncedSetTextSearch = useCallback(
-        debounce((value) => {
-            setParams(prev => ({
-                ...prev,
-                codeNumber: value
-            }));
-        }, 300), // 300ms debounce
-        []
-    );
     const renderSummaryItem = ({ item, index }: { item: ReturnedTicketZonePeriodReportGroup; index: number }) => (
-        <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-3" space="sm">
+        <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
             <Text className="text-slate-800 font-semibold text-lg"
             >
                 {item?.zoneName}
             </Text>
             {
                 item.child?.map((e, i) => (
-                    <VStack key={i} className='gap-3'>
+                    <VStack key={i} className='gap-2'>
                         <Text
-                            className="font-medium text-typography-900 italic"
+                            className="font-medium text-typography-900 italic text-lg"
                         >
-                            {i + 1}. {e?.agencyName}(Mã: {e?.agencyId})
+                            {i + 1}. {e?.agencyName}({t('com.code')}: {e?.agencyId})
                         </Text>
                         <Text
                             className="font-medium text-typography-900"
                         >
                             {t('lottery.thisPeriod')}
                         </Text>
-                        <HStack className="gap-3">
-                            <VStack className="flex-1 gap-3">
+                        <HStack className="gap-2">
+                            <VStack className="flex-1 gap-2">
                                 <Text
                                     className="font-medium text-slate-500"
                                 >
@@ -207,7 +192,7 @@ const TicketPeriodReport = () => {
                                     {item?.newStockOutQuantity ? toDotNumberUnit(item?.newStockOutQuantity) : '_'}
                                 </Text>
                             </VStack>
-                            <VStack className="flex-1 gap-3">
+                            <VStack className="flex-1 gap-2">
                                 <Text
                                     className="font-medium text-slate-500"
                                 >
@@ -222,8 +207,8 @@ const TicketPeriodReport = () => {
                             </VStack>
 
                         </HStack>
-                        <HStack className="gap-3">
-                            <VStack className="flex-1 gap-3">
+                        <HStack className="gap-2">
+                            <VStack className="flex-1 gap-2">
                                 <Text
                                     className="font-medium text-slate-500"
                                 >
@@ -236,7 +221,7 @@ const TicketPeriodReport = () => {
                                     {item?.newConsumedQuantity ? toDotNumberUnit(item?.newConsumedQuantity) : '_'}
                                 </Text>
                             </VStack>
-                            <VStack className="flex-1 gap-3">
+                            <VStack className="flex-1 gap-2">
                                 <Text
                                     className="font-medium text-slate-500"
                                 >
@@ -250,7 +235,7 @@ const TicketPeriodReport = () => {
                                 </Text>
                             </VStack>
                         </HStack>
-                        <VStack className="flex-1 gap-3">
+                        <VStack className="flex-1 gap-2">
                             <Text
                                 className="font-medium text-slate-500"
                             >
@@ -268,7 +253,7 @@ const TicketPeriodReport = () => {
                         >
                             {t('lottery.prevPeriod')}
                         </Text>
-                        <VStack className="flex-1 gap-3">
+                        <VStack className="flex-1 gap-2">
                             <Text
                                 className="font-medium text-slate-500"
                             >
@@ -281,7 +266,7 @@ const TicketPeriodReport = () => {
                                 {item?.oldConsumedAmount ? toDotNumberUnit(item?.oldConsumedAmount) : '_'}
                             </Text>
                         </VStack>
-                        <HStack className="flex-1 gap-3">
+                        <HStack className="flex-1 gap-2">
                             <Text
                                 className="font-medium text-slate-500"
                             >
@@ -307,7 +292,7 @@ const TicketPeriodReport = () => {
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center"
                 space="xl">
-                <MobileHeader title={t('lottery.detailedReportTallyingReturnedTickets')}
+                <MobileHeader title={t('lottery.ticketPeriodReport')}
                     rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
@@ -333,7 +318,7 @@ const TicketPeriodReport = () => {
                         }))} />
 
                 </HStack>
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res && <FlatList
                         data={tableData}
                         renderItem={renderSummaryItem}
@@ -363,7 +348,7 @@ const TicketPeriodReport = () => {
                                         ellipsizeMode="tail"
                                         className='font-bold'
                                     >
-                                        {totals.totalNewStockOutQuantity ? formatCurrency(totals.totalNewStockOutQuantity) : '_'}
+                                        {totals.totalNewStockOutQuantity ? toDotNumberUnit(totals.totalNewStockOutQuantity) : '_'}
                                     </Text>
                                 </VStack>
                                 <VStack className="flex-1 gap-1">
@@ -377,7 +362,7 @@ const TicketPeriodReport = () => {
                                         ellipsizeMode="tail"
                                         className='font-bold'
                                     >
-                                        {totals.totalNewReturnedQuantity ? formatCurrency(totals.totalNewReturnedQuantity) : '_'}
+                                        {totals.totalNewReturnedQuantity ? toDotNumberUnit(totals.totalNewReturnedQuantity) : '_'}
                                     </Text>
                                 </VStack>
 
@@ -394,7 +379,7 @@ const TicketPeriodReport = () => {
                                         ellipsizeMode="tail"
                                         className='font-bold'
                                     >
-                                        {totals.totalNewConsumedQuantity ? formatCurrency(totals.totalNewConsumedQuantity) : '_'}
+                                        {totals.totalNewConsumedQuantity ? toDotNumberUnit(totals.totalNewConsumedQuantity) : '_'}
                                     </Text>
                                 </VStack>
                                 <VStack className="flex-1 gap-1">
@@ -408,7 +393,7 @@ const TicketPeriodReport = () => {
                                         ellipsizeMode="tail"
                                         className='font-bold'
                                     >
-                                        {totals.totalNewConsumedAmount ? formatCurrency(totals.totalNewConsumedAmount) : '_'}
+                                        {totals.totalNewConsumedAmount ? toDotNumberUnit(totals.totalNewConsumedAmount) : '_'}
                                     </Text>
                                 </VStack>
                             </HStack>
@@ -424,7 +409,7 @@ const TicketPeriodReport = () => {
                                         ellipsizeMode="tail"
                                         className='font-bold'
                                     >
-                                        {totals.totalConsumedPercent ? formatCurrency(totals.totalConsumedPercent) : '_'}
+                                        {totals.totalConsumedPercent ? toDotNumberUnit(totals.totalConsumedPercent) : '_'}
                                     </Text>
                                 </VStack>
                                 <VStack className="flex-1 gap-1">
@@ -453,7 +438,7 @@ const TicketPeriodReport = () => {
                                     ellipsizeMode="tail"
                                     className='font-bold'
                                 >
-                                    {totals.totalDiffAmount ? formatCurrency(totals.totalDiffAmount) : '_'}
+                                    {totals.totalDiffAmount ? toDotNumberUnit(totals.totalDiffAmount) : '_'}
                                 </Text>
 
                             </VStack>
@@ -494,14 +479,13 @@ const TicketPeriodReport = () => {
                             }}>{t("lottery.reset")}</Text>
                         </HStack>
                     </VStack>
-                    <VStack className="py-5 gap-3">
+                    <VStack className="py-5 gap-2">
                         <HStack className="w-full justify-between gap-5 pb-3">
                             <CmInput
                                 isReadOnly={isLoading}
                                 className="flex-1"
                                 type="select"
                                 onInputChange={function (value: string): void {
-                                    localParams.provinceId = value;
                                     setLocalParams((prev) => ({ ...prev, provinceId: value }));
                                 }}
                                 defaultValue={params.provinceId}
@@ -520,7 +504,6 @@ const TicketPeriodReport = () => {
                                 placeholder={t("lottery.selectAgency")}
                                 defaultValue={params.agencyId}
                                 onInputChange={function (value: string): void {
-                                    localParams.agencyId = value;
                                     setLocalParams((prev) => ({ ...prev, agencyId: value }));
                                 }}
                                 options={agencies?.map((e) => ({

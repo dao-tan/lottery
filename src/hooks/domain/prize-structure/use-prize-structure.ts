@@ -5,7 +5,8 @@ import {PrizeStructureUpdateReq} from './types';
 
 const enum PrizeStructureQueryKey {
   getAllPrizeStructure = 'getAllPrizeStructure',
-    getByIdPrizeStructure = 'getByIdPrizeStructure',
+  getByIdPrizeStructure = 'getByIdPrizeStructure',
+    getByTicketTypePriceIdQuery = 'getByTicketTypePriceIdQuery'
 }
 const useGetAllPrizeStructureQuery = (textSearch?: string,isUsed?: boolean, statusId?: string) => {
   return useQuery({
@@ -21,7 +22,7 @@ const usePrizeStructureByIdQuery = (ticketTypePriceId: string) => {
 };
 const getByTicketTypePriceIdQuery = (ticketTypePriceId: string) => {
   return useQuery({
-    queryKey: [PrizeStructureQueryKey.getByIdPrizeStructure,ticketTypePriceId],
+    queryKey: [PrizeStructureQueryKey.getByTicketTypePriceIdQuery,ticketTypePriceId],
     queryFn: () => PrizeStructureService.getByTicketTypePriceId(ticketTypePriceId),
   });
 };

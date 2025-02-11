@@ -50,5 +50,6 @@ export const TicketReturnOrderCompanyService = {
         return (await apiClient.get<Response<TicketPeriodConsumedReportRes[]>>(`api/company-ticket-return-orders/ticket-period-consumed-report`, {
             params: query
         })).data.data;
-    }
+      }
+
 };

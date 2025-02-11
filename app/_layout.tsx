@@ -125,7 +125,10 @@ import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-repor
 import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriodReport";
 import AggregateCountedTicketOrderScreen
     from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
-import TicketCountingScreenReportScreen from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
+import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
+import TicketPeriodConsumedReport from "../src/screens/ticket-period-consumed-report/TicketPeriodConsumedReport";
+import TotalRewardReport from "../src/screens/total-reward-report/TotalRewardReport";
+import TicketRewardTransferAppriseReport from "../src/screens/ticket-reward-transfer-apprise-report/TicketRewardTransferAppriseReport";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -150,11 +153,13 @@ export const ThemeContext = React.createContext<ThemeContextType>({
     toggleColorMode: () => { },
 });
 // export default MainAppComponent;
-Sentry.init({
-    dsn: "https://288ee0afb1a0bbcbe260d9ac91824952@o4507099450572800.ingest.us.sentry.io/4508646962888704",
-    tracesSampleRate: 1.0,
-    profilesSampleRate: 1.0,
-});
+if (!__DEV__) {
+    Sentry.init({
+        dsn: "https://288ee0afb1a0bbcbe260d9ac91824952@o4507099450572800.ingest.us.sentry.io/4508646962888704",
+        tracesSampleRate: 1.0,
+        profilesSampleRate: 1.0,
+    });
+}
 export default Sentry.wrap(MainAppComponent);
 function MainAppComponent() {
     //throw new Error("My first Sentry error!");
@@ -315,10 +320,17 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnCountingByAgencyReportScreen} component={TicketReturnCountingByAgencyReportScreen} />
                                         {/* Báo cáo chi tiết Kiểm đếm vé trả lại */}
                                         <Stack.Screen name={Paths.DetailedReportTallyingReturnedTickets} component={DetailedReportTallyingReturnedTickets} />
-                                        {/* Báo cáo tiêu thụ kỳ vé */}
+                                        {/* Báo cáo nhanh kỳ vé */}
                                         <Stack.Screen name={Paths.TicketPeriodReport} component={TicketPeriodReport} />
                                         {/* Phiếu tổng hợp vé trúng đã kiểm đếm */}
                                         <Stack.Screen component={AggregateCountedTicketOrderScreen} name={Paths.AggregateCountedTicketOrderScreen} />
+                                        {/* Báo cáo tiêu thụ kỳ vé */}
+                                        <Stack.Screen name={Paths.TicketPeriodConsumedReport} component={TicketPeriodConsumedReport} />
+                                        {/* Báo cáo tổng hợp trả thưởng */}
+                                        <Stack.Screen name={Paths.TotalRewardReport} component={TotalRewardReport} />
+                                        {/*Báo cáo vé trúng thưởng bàn giao thẩm định */}
+                                        <Stack.Screen name={Paths.TicketRewardTransferAppriseReport} component={TicketRewardTransferAppriseReport} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
