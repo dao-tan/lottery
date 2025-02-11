@@ -138,6 +138,11 @@ const TicketRewardCountingScreen = () => {
     if (isScannerOpen) {
         return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
 
+            setParams(prevState => ({
+                ...prevState,
+                rewardOrderId: e
+            }))
+            onPressTextSearch(e);
         }} onClose={() => setScannerOpen(false)} />)
     }
 
@@ -154,11 +159,12 @@ const TicketRewardCountingScreen = () => {
                 </Box>
                 <HStack space="md" className="items-center w-full px-4">
                     <Input size="xl"
-                        className="text-center  border-border-100"
+                        className="text-center border-border-100"
                         style={{ flex: 3 }}
                     >
                         <InputField
                             placeholder={t("lottery.scanQrCodeOrEnterStatementCodeToSearch")}
+                            defaultValue={params.rewardOrderId}
                             onChangeText={onPressTextSearch}
                         />
                         <InputSlot className="pr-3">

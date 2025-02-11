@@ -61,7 +61,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     maxLength
 }) => {
     const { t } = useTranslation();
-    const itemsPerPage = 12; // Số item mỗi trang
+    const itemsPerPage = 7; // Số item mỗi trang
     const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
     // Phân trang option
@@ -79,7 +79,6 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     }, [currentPage, filteredOptions]);
 
     const totalPages = Math.ceil(filteredOptions.length / itemsPerPage);
-
     const handlePageChange = (direction: "next" | "prev") => {
         if (direction === "next" && currentPage < totalPages) {
             setCurrentPage((prev) => prev + 1);

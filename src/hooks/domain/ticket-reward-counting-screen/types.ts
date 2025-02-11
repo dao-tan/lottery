@@ -5,12 +5,14 @@ export interface TicketCountingScreenRes {
     ticketRewardedWorkOrderDetailId?: string;
     prizeStructureDetailId: string;
     defectiveQuantity?: number;
+    ticketQuantity?: number;
     prizePrice: number;
     prizeName?: string;
     ticketCountingBigPrizeScreens: TicketCountingBigPrizeScreenRes[];
     ticketCountingBigPrizeScreenValidDefects: TicketCountingBigPrizeScreenValidDefectRes[];
     ticketCountingBigPrizeScreenInvalidDefects: TicketCountingBigPrizeScreenInvalidDefectRes[];
-    ticketCountingSmallPrizeScreen: TicketCountingSmallPrizeScreenRes;
+    ticketCountingSmallPrizeScreen?: TicketCountingSmallPrizeScreenRes;
+    ticketCountingSmallPrizeScreens?: TicketCountingSmallPrizeScreenRes;
     ticketCountingBigPrizeScreenSummary: TicketCountingBigPrizeScreenSummaryRes;
     ticketCountingSmallPrizeScreenValidDefects: TicketCountingSmallPrizeScreenValidDefectRes[];
     ticketCountingSmallPrizeScreenInvalidDefects: TicketCountingSmallPrizeScreenInvalidDefectRes[];

@@ -525,7 +525,15 @@
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
       "searchByTotalVotes": "Tìm theo số phiếu tổng hợp",
       "ticketNotFound": "Không tìm thấy vé",
-      "ticketsNotMatchReward": "Vé không trùng khớp giải trúng"
+      "ticketsNotMatchReward": "Vé không trùng khớp giải trúng",
+      "scannedTicket": "Vé đã quét",
+      "ticketNotFoundInSystem": "Thông tin vé chưa được khai báo trên hệ thống.",
+      "overduePrizeTicket": "Vé đã quá thời hạn lĩnh thưởng. Vui lòng liên hệ công ty để được hỗ trợ.",
+      "ticketNotMatchPrizeResult": "Vé không trùng khớp với kết quả mở thưởng, chúc bạn may mắn lần sau.",
+      "ticketNotApproachToRewardDateYet": "Vé chưa đến kỳ mở thưởng.",
+      "ticketHasRewardedAlready": "Vé đã được trả thưởng. Vui lòng liên hệ công ty để được hỗ trợ.",
+      "rewardNotDeclareInPrizeStructure":"Giải trúng {{amount}} VNĐ chưa được khai báo trên hệ thống. Vui lòng liên hệ công ty để được hỗ trợ",
+      "invalidPrizeValueSelectMatchingPrize": "Giá trị giải không hợp lệ, hãy chọn giải có cùng giá trị."
     }
   }
 }

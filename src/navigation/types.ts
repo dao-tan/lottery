@@ -141,4 +141,5 @@ export type RootScreenProps<
 export const enum Actions {
   New = 'New',
   Edit = 'Edit',
+  View = 'View'
 }

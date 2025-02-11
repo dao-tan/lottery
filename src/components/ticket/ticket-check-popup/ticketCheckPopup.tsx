@@ -28,17 +28,17 @@ import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-rewar
 import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
 
 type TicketPopupTypes = {
-    isOpen: boolean;
-    onClosed?: Function;
-    onChecked?: (data: TicketRewardRes) => void;
+    isOpen: boolean,
+    onClosed?: Function,
+    onChecked?: (data: TicketRewardRes) => void
 }
 
 
 function TicketCheckPopup({
-                         isOpen,
-                         onChecked,
-                         onClosed,
-                     }: TicketPopupTypes) {
+                              isOpen,
+                              onChecked,
+                              onClosed,
+                          }: TicketPopupTypes) {
 
     // States
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -49,9 +49,9 @@ function TicketCheckPopup({
         userGetAllTicketPeriod
     } = useTicketPeriod();
 
-    const { useManualCompare } = useTicketComparison();
+    const {useManualCompare} = useTicketComparison();
 
-    const { useCheckAdvancedRewardByTicketIdQuery } = useTicketReward();
+    const {useCheckAdvancedRewardByTicketIdQuery} = useTicketReward();
     const {
         data: ticketRewardRes,
         isLoading: isLoadingCheckAdvanced
@@ -61,13 +61,13 @@ function TicketCheckPopup({
         mutateAsync: manualCompareAsync
     } = useManualCompare();
 
-    const { data: listOfTicketPeriods } = userGetAllTicketPeriod();
+    const {data: listOfTicketPeriods} = userGetAllTicketPeriod();
 
     const {
         useCommonCodeById
     } = useCommonCode();
 
-    const { data: listOfCharacters } = useCommonCodeById('TICKET_CHARACTER')
+    const {data: listOfCharacters} = useCommonCodeById('TICKET_CHARACTER')
 
     const ticketSchema = z.object({
         ticketPeriodId: z
@@ -94,7 +94,7 @@ function TicketCheckPopup({
 
     const {
         control,
-        formState: { errors },
+        formState: {errors},
         handleSubmit,
         setValue,
         getValues,
@@ -110,6 +110,7 @@ function TicketCheckPopup({
     });
 
 
+
     const handleCancel = () => {
         if (onClosed) onClosed();
     };
@@ -118,8 +119,7 @@ function TicketCheckPopup({
 
         const ticketPeriodMatched = listOfTicketPeriods.find(tp => tp.ticketPeriodId === getValues('ticketPeriodId'));
 
-        if (!ticketPeriodMatched)
-        {
+        if (!ticketPeriodMatched) {
             return
         }
 
@@ -139,8 +139,7 @@ function TicketCheckPopup({
             });
             setIsLoadingTicketCheck(false);
 
-            if (!resp)
-            {
+            if (!resp) {
                 alert(
                     t('message.ticketNotFound')
                 )
@@ -148,8 +147,7 @@ function TicketCheckPopup({
             }
 
             setTicketId(resp.ticketId);
-        }catch (e)
-        {
+        } catch (e) {
             alert(
                 t('message.ticketNotFound')
             )
@@ -157,14 +155,17 @@ function TicketCheckPopup({
     }
 
     useEffect(() => {
-        if (!ticketRewardRes)
-        {
+        if (!ticketRewardRes) {
+            reset();
             return;
         }
 
-        if (onChecked)
-        {
+        if (onChecked) {
             onChecked(ticketRewardRes);
+        }
+
+        return () => {
+            reset()
         }
 
     }, [ticketRewardRes]);
@@ -180,7 +181,7 @@ function TicketCheckPopup({
             onClose={handleCancel}
             finalFocusRef={ref}
             size="lg">
-            <ModalBackdrop />
+            <ModalBackdrop/>
             <ModalContent>
                 <ModalHeader>
                     <Heading size="md" className="text-typography-950">
@@ -207,8 +208,7 @@ function TicketCheckPopup({
                             onInputChange={(value: string) => {
                                 const ticketPeriodMatched = listOfTicketPeriods.find(tp => tp.ticketPeriodId === value);
 
-                                if (!ticketPeriodMatched)
-                                {
+                                if (!ticketPeriodMatched) {
                                     return
                                 }
 
@@ -285,7 +285,8 @@ function TicketCheckPopup({
                         onPress={() => handleConfirm()}
                         disabled={isLoading}
                     >
-                        {!isLoading ? <ButtonText>{t('lottery.confirm')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                        {!isLoading ? <ButtonText>{t('lottery.confirm')}</ButtonText> :
+                            <ActivityIndicator className="items-center" size="small"/>}
                     </Button>
                 </ModalFooter>
             </ModalContent>
