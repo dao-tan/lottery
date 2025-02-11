@@ -117,6 +117,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
         setValue('requestByDepartmentName', createReq.requestByDepartmentName)
     }, [currentUser])
 
+    const [isConfirmDelete, setIsConfirmDelete] = useState(false);
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -124,6 +125,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
     const { useTicketTypeByIdQuery } = useTicketType();
     const { data: ticketTypes,isLoading: isLoadingTicketType, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    const [detailToDelete, setDetailToDelete ] = useState<PaymentProposalTicketUnusualDetailRes | null>(null);
 
     useEffect(() => {
         if (action === Actions.New && ticketTypes && ticketTypes.length > 0) {
@@ -175,6 +177,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     }, [res, isDetailSuccess])
 
     const [isTicketCheckPopupOpen, setTicketCheckPopupOpen] = useState(false);
+
     const { mutateAsync: update, isSuccess: isUpdateSuccess, } = usePaymentProposalTicketUnusualUpdateMutation();
     const { mutateAsync: create, isSuccess: isCreateSuccess, isError: isCreateError, error: createError } = usePaymentProposalTicketUnusualCreateMutation();
     const { getByTicketTypePriceIdQuery } = usePrizeStructure();
@@ -199,8 +202,6 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             isNullOrWhiteSpace(createReq.paymentProposalTicketUnusualDate) ||
             isNullOrWhiteSpace(createReq.startDate) || isNullOrWhiteSpace(createReq.endDate) ||
             isNullOrWhiteSpace(createReq.ticketTypePriceId)) {
-                console.log('lỗi');
-                
                 setError({ title: 'lottery.error', message: 'lottery.pleaseEnterFullRequired' });
                 setIsDialogOpenError(true);
             return;
@@ -285,6 +286,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
 
     const [showActionSheet, setShowActionSheet] = React.useState(false)
     const handleClose = () => {
+        setIsConfirmDelete(false);
         setShowActionSheet(false);
         setIsDialogOpenError(false);
     }
@@ -605,7 +607,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                 {tabIndex == 1 && (
                     prizeStructureIsLoading ? <ActivityIndicator className="items-center" size="small" /> :
                         <ScrollView >
-                            <VStack className=" rounded-lg p-4  gap-5 m-3" space="sm">
+                            <VStack className=" rounded-lg p-3  gap-2 " space="sm">
                                 <HStack className="flex justify-end items-center">
                                     <HStack className="gap-2">
                                         <Button
@@ -629,23 +631,22 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                 <Divider />
                                 {
                                     createReq?.paymentProposalTicketUnusualDetails?.map((e, index) => (
-                                        <VStack key={index} className="flex-1 gap-3">
+                                        <VStack key={index} className="flex-1 gap-2">
                                             <ScrollView className="flex-1">
-                                                <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between m-3" space="sm">
-                                                    <VStack className="gap-4 py-4">
+                                                <VStack className="border border-border-300 rounded-lg px-4  justify-between " space="sm">
+                                                    <VStack className="gap-2 py-3">
                                                         <HStack className="justify-between ">
                                                             <Pressable onPress={() => {
-                                                                setCreateReq((prev) => ({
-                                                                    ...prev,
-                                                                    paymentProposalTicketUnusualDetails: createReq.paymentProposalTicketUnusualDetails.filter(item => (item.ticketNumber + item.ticketCharacters) !== (e.ticketNumber + e.ticketCharacters))
-                                                                }))
+                                                                setIsConfirmDelete(true);
+                                                                setDetailToDelete(e);
+                                         
                                                             }}>
                                                                 <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
 
                                                             </Pressable>
                                                         </HStack>
-                                                        <HStack className="gap-3">
-                                                            <VStack className="flex-1 gap-3">
+                                                        <HStack className="gap-2">
+                                                            <VStack className="flex-1 gap-2">
                                                                 <Text
                                                                     className="font-medium text-slate-500"
                                                                 >
@@ -659,7 +660,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                                 </Text>
                                                             </VStack>
                                             
-                                                            <VStack className="flex-1 gap-3">
+                                                            <VStack className="flex-1 gap-2">
                                                                 <Text
                                                                     className="font-medium text-slate-500"
                                                                 >
@@ -673,8 +674,8 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                                 </Text>
                                                             </VStack>
                                                         </HStack>
-                                                        <HStack className="gap-3">
-                                                            <VStack className="flex-1 gap-3">
+                                                        <HStack className="gap-2">
+                                                            <VStack className="flex-1 gap-2">
                                                                 <Text
                                                                     className="font-medium text-slate-500"
                                                                 >
@@ -688,7 +689,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                                 </Text>
                                                             </VStack>
 
-                                                            <VStack className="flex-1 gap-3">
+                                                            <VStack className="flex-1 gap-2">
                                                                 <Text
                                                                     className="font-medium text-slate-500"
                                                                 >
@@ -702,8 +703,8 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                                 </Text>
                                                             </VStack>
                                                         </HStack>
-                                                        <HStack className="gap-3">
-                                                            <VStack className="flex-1 gap-3">
+                                                        <HStack className="gap-2">
+                                                            <VStack className="flex-1 gap-2">
                                                                 <Text
                                                                     className="font-medium text-slate-500"
                                                                 >
@@ -717,7 +718,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                                 </Text>
                                                             </VStack>
                                                         </HStack>
-                                                        <Text className="text-md font-medium text-typography-900">
+                                                        <Text className="font-medium text-slate-500">
                                                             {t('lottery.ticketCurrentStatus')}
                                                         </Text>
                                                         <CmInput className='text-black text-xl' defaultValue={e.content ?? ''}
@@ -735,6 +736,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                             </VStack>
                         </ScrollView>
                 )}
+
             </VStack>
             <Footer className="pt-2 bg-white border-t border-border-300">
                 <Button
@@ -784,17 +786,31 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
+
             {isTicketCheckPopupOpen && (
                 <TicketCheckPopup
                     isOpen={isTicketCheckPopupOpen}
                     onClosed={closeTicketCheckPopup}
                     onChecked={(ticket) => {
+                        closeTicketCheckPopup();
                         const data: TicketRes = {...ticket.ticketDecode, hashTicketId: null}
                         setTicketIdForAdd(data.ticketId);
                         _handleCheckTicketInDetail$(data.ticketId, data)
                     }}
                 />
             )}
+            <CustomAlertDialog
+                isOpen={isConfirmDelete}
+                onClose={handleClose}
+                title={t('lottery.deleteTicketNumberFromPaymentProposalTicketUnusual')}
+                description={t('lottery.sureToDelete')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+                onConfirm={()=>   setCreateReq((prev) => ({
+                    ...prev,
+                    paymentProposalTicketUnusualDetails: createReq.paymentProposalTicketUnusualDetails.filter(item => (item.ticketNumber + item.ticketCharacters) !== (detailToDelete.ticketNumber + detailToDelete.ticketCharacters))
+                }))}
+            />
         </View>
     );
 };

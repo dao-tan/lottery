@@ -25,15 +25,12 @@ import {
     Pressable,
     ScrollView,
     Text,
-    Toast,
-    ToastTitle,
     TrashIcon,
     VStack,
-    View,
-    useToast
+    View
 } from "@common-ui";
 import { t } from "i18next";
-import React, { useCallback, useState } from "react";
+import React, { useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -43,8 +40,7 @@ import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Edit, SendIcon } from "lucide-react-native";
 import moment from "moment/moment";
-import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
-import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
+import { toDotNumberUnit } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
 import { CmDocument } from "../../components/system/document/document";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
@@ -52,14 +48,10 @@ import SystemApprovalListPopup from "../../components/system/system-approval-lis
 import Refresh from "../../components/ui/error/error";
 import { PaymentProposalTicketUnusualDetailRes, PaymentProposalTicketUnusualUpdateReq } from "../../hooks/domain/payment-proposal-ticket-unusual/types";
 import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
-import { TicketRewardedOrderDetailRes, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
-import * as SunmiPrinterLibrary from '../../index';
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
-    const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const [isShare, setIsShare] = useState(false);
     const { usePaymentProposalTicketUnusualByIdQuery, usePaymentProposalTicketUnusualUpdateMutation, usePaymentProposalTicketUnusualUpdateWorkFlowMutation } = usePaymentProposalTicketUnusual();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = usePaymentProposalTicketUnusualByIdQuery(route.params.id);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -67,7 +59,6 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.CreatePaymentProposalTicketUnusualScreen, { action: Actions.Edit, id });
     };
-    const toast = useToast()
     const [refreshing, setRefreshing] = React.useState(false);
     const [isDelete, setIsDelete] = React.useState(false);
     const [isRecall, setIsRecall] = React.useState(false);
@@ -87,6 +78,9 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
             alert('Lỗi khởi tạo quy trình duyệt, vui lòng thử lại sau');
             console.log(e);
         }
+    }
+    const handleClose = () => {
+        setShowActionsheet(false)
     }
     const handleUpdateStatus = async (status: string) => {
         const prizeStructureUpdateReq = res as PaymentProposalTicketUnusualUpdateReq;
@@ -123,266 +117,13 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
             await refetch();
         }, 2000);
     }, []);
-    const navigateToPaymentOrder = async (id: string) => {
-        if (!id) return;
-        navigation.navigate(Paths.DetailPaymentOrderScreen, { id });
-    }
-    const navigateToBankTransferRequest = async (id: string) => {
-        if (!id) return;
-        navigation.navigate(Paths.BankTransferRequestDetailScreen, { id });
-    }
+
     const [showActionsheet, setShowActionsheet] = React.useState(false)
-    const handleClose = () => setShowActionsheet(false)
-    const handleTotalQuantity = (ticketRewardedOrderDetails: TicketRewardedOrderDetailRes[]) => {
-        return ticketRewardedOrderDetails.reduce((sum, item) => sum + (item.ticketQuantity || 0), 0);
-    };
-
-    const onPressPrintTable = useCallback(async (res: TicketRewardedOrderRes) => {
-        try {
-            setIsLoadingPrint(true);
-            await onPressPrepare();
-            // Print the image (center-aligned)
-            SunmiPrinterLibrary.setAlignment('center');
-            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
-            SunmiPrinterLibrary.lineWrap(1);
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            await SunmiPrinterLibrary.printHR('line')
-            SunmiPrinterLibrary.printText('BẢNG KÊ VÉ TRÚNG');
-            await SunmiPrinterLibrary.printHR('line')
-            SunmiPrinterLibrary.setFontSize(25);
-            SunmiPrinterLibrary.setTextStyle('bold', false);
-            const widths = [30, 27]
-            SunmiPrinterLibrary.printColumnsString(
-                ['Mã bảng kê:', res?.ticketRewardedOrderId ?? '',],
-                widths,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Ngày bảng kê:', !res?.ticketRewardedOrderDate ? '' :
-                    moment(res?.ticketRewardedOrderDate).format('DD/MM/YYYY')
-                    ,],
-                widths,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Mệnh giá:', res?.ticketTypePriceName ?? '',],
-                widths,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Khách hàng:', res?.businessAgencyName ? res.businessAgencyName.toString() : res.customerName?.toString() ?? '',],
-                widths,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Người giao:', res?.businessAgencyMemberName ?? '_',],
-                widths,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.setFontSize(23);
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
-                widths,
-                ['left', 'right']
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Tổng tiền(đồng):', new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
-                widths,
-                ['left', 'right']
-            )
-            SunmiPrinterLibrary.setFontSize(25);
-            SunmiPrinterLibrary.setTextStyle('bold', false);
-            SunmiPrinterLibrary.lineWrap(1)
-            SunmiPrinterLibrary.printQRCode(res?.ticketRewardedOrderId ?? '', 8, 'middle')
-            await SunmiPrinterLibrary.printHR('line');
-            SunmiPrinterLibrary.printColumnsString(
-                [moment().format('DD/MM/yyyy'), moment().format('HH:mm')],
-                widths,
-                ['left', 'left',],
-
-            )
-            SunmiPrinterLibrary.lineWrap(3)
-            SunmiPrinterLibrary.cutPaper()
-            setIsLoadingPrint(false);
-        } catch (error) {
-            setIsLoadingPrint(false);
-            console.warn(error)
-        }
-    }, [toast])
-    const onPressPrepare = useCallback(async () => {
-        try {
-            toast.show({
-                placement: "top right",
-                render: ({ id }) => {
-                    return (
-                        <Toast nativeID={id}>
-                            <ToastTitle>{`Vui lòng chờ!`}</ToastTitle>
-                        </Toast>
-                    );
-                },
-            });
-            const isPrepared: boolean = await SunmiPrinterLibrary.prepare()
-            console.log(`isPrepared is ${isPrepared} `)
-            // const {
-            //     serialNumber,
-            //     printerVersion,
-            //     serviceVersion,
-            //     printerModal,
-            //     paperWidth,
-            //     pixelWidth,
-            // } = await SunmiPrinterLibrary.getPrinterInfo()
-            // console.log(`serialNumber is ${ serialNumber } `)
-            // console.log(`printerVersion is ${ printerVersion } `)
-            // console.log(`serviceVersion is ${ serviceVersion } `)
-            // console.log(`printerModal is ${ printerModal } `)
-            // console.log(`paperWidth is ${ paperWidth } `)
-            // console.log(`pixelWidth is ${ pixelWidth } `)
-
-            // const printedLength = await SunmiPrinterLibrary.getPrintedLength()
-            // console.log(`printedLength is ${ printedLength } `)
-
-            // const { value, description } = await SunmiPrinterLibrary.getPrinterState()
-            // console.log(`getPrinterState is(${ value }, ${ description }).`)
-        } catch (error) {
-            console.warn(error)
-            toast.show({
-                placement: "top right",
-                render: ({ id }) => {
-                    return (
-                        <Toast nativeID={id} action="error">
-                            <ToastTitle>{`Vui lòng thử lại`}</ToastTitle>
-                        </Toast>
-                    );
-                },
-            });
-        }
-    }, [toast])
-
-    const printTable = useCallback(async (res: TicketRewardedOrderRes) => {
-        try {
-            setIsLoadingPrint(true);
-            await onPressPrepare();
-            const config = new ReadingConfig()
-            config.unit = ['đồng']
-            const result = doReadNumber(config, res?.totalAmount?.toString() ?? '0')
-            // Print the image (center-aligned)
-            SunmiPrinterLibrary.setAlignment('center');
-            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
-            SunmiPrinterLibrary.lineWrap(1);
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printText('BẢNG KÊ VÉ XỔ SỐ\nTRUYỀN THỐNG TRÚNG THƯỞNG');
-            SunmiPrinterLibrary.lineWrap(1);
-            SunmiPrinterLibrary.setFontSize(25);
-            SunmiPrinterLibrary.setTextStyle('bold', false);
-            const widthsInforQrCode = [30, 27]
-            SunmiPrinterLibrary.printColumnsString(
-                ['Mã bảng kê:', res?.ticketRewardedOrderId ?? '',],
-                widthsInforQrCode,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Ngày bảng kê:', !res?.ticketRewardedOrderDate ? '' : new Date(res?.ticketRewardedOrderDate!).toLocaleDateString('vi-VN'),],
-                widthsInforQrCode,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Mệnh giá:', res?.ticketTypePriceName ?? '',],
-                widthsInforQrCode,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Khách hàng:', res?.businessAgencyName ? res.businessAgencyName.toString() : res.customerName?.toString() ?? '',],
-                widthsInforQrCode,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Người giao:', res?.businessAgencyMemberName ?? '_',],
-                widthsInforQrCode,
-                ['left', 'right'],
-
-            )
-            SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
-                widthsInforQrCode,
-                ['left', 'right']
-            )
-            SunmiPrinterLibrary.lineWrap(1);
-            SunmiPrinterLibrary.setFontSize(23);
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            const widths = [6, 15, 10, 10]
-            SunmiPrinterLibrary.printColumnsString(
-                ['STT', 'Giải(đồng)', 'SL', 'Tổng'],
-                widths,
-                ['center', 'center', 'center', 'center'],
-            )
-            SunmiPrinterLibrary.setTextStyle('bold', false);
-            await SunmiPrinterLibrary.printHR('line')
-            for (const [index, ticket] of res.ticketRewardedOrderDetails.entries()) {
-                SunmiPrinterLibrary.printColumnsString(
-                    [(index + 1).toString(), new Intl.NumberFormat('vi-VN').format(ticket.prizePrice ?? 0), new Intl.NumberFormat('vi-VN').format(ticket.ticketQuantity ?? 0), new Intl.NumberFormat('vi-VN').format((ticket.ticketQuantity ?? 0) * (ticket.prizePrice ?? 0))],
-                    widths,
-                    ['center', 'left', 'left', 'right'],
-                );
-                await SunmiPrinterLibrary.printHR('line');
-            }
-            const widthsTotal = [23, 40];
-            SunmiPrinterLibrary.setTextStyle('bold', true);
-            SunmiPrinterLibrary.printColumnsString(
-                ['Tổng tiền:', new Intl.NumberFormat('vi-VN').format(res.totalAmount ?? 0)],
-                widthsTotal,
-                ['left', 'right']
-            )
-            SunmiPrinterLibrary.setTextStyle('bold', false);
-            const widthsMoneyText = [50];
-            SunmiPrinterLibrary.printColumnsString(
-                [result],
-                widthsMoneyText,
-                ['left',]
-            )
-            // Tổng cộng
-            SunmiPrinterLibrary.lineWrap(1)
-            SunmiPrinterLibrary.printQRCode(res?.ticketRewardedOrderId ?? '', 8, 'middle')
-            await SunmiPrinterLibrary.printHR('line');
-            const widthsBottom = [30, 27];
-            SunmiPrinterLibrary.printColumnsString(
-                [
-                    moment().format('DD/MM/yyyy'), moment().format('HH:mm')],
-                widthsBottom,
-                ['left', 'left',],
-
-            )
-            SunmiPrinterLibrary.lineWrap(3)
-            SunmiPrinterLibrary.cutPaper()
-            setIsLoadingPrint(false);
-        } catch (error) {
-            setIsLoadingPrint(false);
-            console.warn(error)
-        }
-    }, [toast])
 
 
-    const handleMoney = (totalAmount: number) => {
-        const config = new ReadingConfig()
-        config.unit = ['đồng']
-        return doReadNumber(config, totalAmount?.toString() ?? '0')
-    }
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="flex-1 gap-3">
+            <VStack className="flex-1 gap-2">
                 <Box>
                     <MobileHeader
                         title={t('lottery.paymentProposalTicketUnusual')}
@@ -442,9 +183,9 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                                 console.log(value, 'QUY TRINH');
 
                                             }} /> : null}
-                                    <HStack className="gap-3">
+                                    <HStack className="gap-2">
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -458,7 +199,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -468,26 +209,26 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {res.paymentProposalTicketUnusualDate ? moment(res.paymentProposalTicketUnusualDate).format('DD/MM/YYYY HH:mm') : '_'}
+                                                {res.paymentProposalTicketUnusualDate ? moment(res.paymentProposalTicketUnusualDate).format('DD/MM/YYYY ') : '_'}
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
                                                 {t('lottery.countingDate')}
                                             </Text>
                                             <Text
-                                                numberOfLines={1} // Limit to 2 lines
+                                                numberOfLines={2} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {(res?.startDate? moment(res.startDate).format('DD/MM/YYYY') : '-') +' - '+ (res?.endDate? moment(res.endDate).format('DD/MM/YYYY HH:mm') : '-')}
+                                                {(res?.startDate? moment(res.startDate).format('DD/MM/YYYY') : '-') +' - '+ (res?.endDate? moment(res.endDate).format('DD/MM/YYYY') : '-')}
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -498,8 +239,8 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
 
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -513,7 +254,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -527,8 +268,8 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -542,7 +283,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -557,7 +298,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                         </VStack>
                                     </HStack>
 
-                                    <VStack className="gap-3">
+                                    <VStack className="gap-2">
                                         <Text
                                             className="font-medium text-slate-500"
                                         >
@@ -581,7 +322,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                     )
                 )}
                 {tabIndex == 1 && (
-                    <VStack className="flex-1 gap-3">
+                    <VStack className="flex-1 gap-2">
                         <ScrollView className="flex-1" refreshControl={
                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                         }>
@@ -791,9 +532,9 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
 
 const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnusualDetailRes, index: number }) => {
     return (
-        <VStack className="gap-4 py-4">
-            <HStack className="gap-3">
-                <VStack className="flex-1 gap-3">
+        <VStack className="gap-2 py-4">
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
                     <Text
                         className="font-medium text-slate-500"
                     >
@@ -807,7 +548,7 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnu
                     </Text>
                 </VStack>
 
-                <VStack className="flex-1 gap-3">
+                <VStack className="flex-1 gap-2">
                     <Text
                         className="font-medium text-slate-500"
                     >
@@ -821,37 +562,8 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnu
                     </Text>
                 </VStack>
             </HStack>
-            <HStack className="gap-3">
-                <VStack className="flex-1 gap-3">
-                    <Text
-                        className="font-medium text-slate-500"
-                    >
-                        {t('lottery.prize(d)')}
-                    </Text>
-                    <Text
-                        numberOfLines={1} // Limit to 2 lines
-                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                    >
-                        {toDotNumberUnit(ticket.prizePrice)?? '_'}
-                    </Text>
-                </VStack>
-
-                <VStack className="flex-1 gap-3">
-                    <Text
-                        className="font-medium text-slate-500"
-                    >
-                        {t('lottery.symbol')}
-                    </Text>
-                    <Text
-                        numberOfLines={1} // Limit to 2 lines
-                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                    >
-                        {ticket.ticketPeriodId ?? '_'}
-                    </Text>
-                </VStack>
-            </HStack>
-            <HStack className="gap-3">
-                <VStack className="flex-1 gap-3">
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
                     <Text
                         className="font-medium text-slate-500"
                     >
@@ -865,7 +577,7 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnu
                     </Text>
                 </VStack>
 
-                <VStack className="flex-1 gap-3">
+                <VStack className="flex-1 gap-2">
                     <Text
                         className="font-medium text-slate-500"
                     >
@@ -879,8 +591,8 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnu
                     </Text>
                 </VStack>
             </HStack>
-            <HStack className="gap-3">
-                <VStack className="flex-1 gap-3">
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
                     <Text
                         className="font-medium text-slate-500"
                     >
@@ -901,6 +613,7 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnu
             <Text className="text-md text-typography-900">
                 {ticket.content}
             </Text>
+
         </VStack>
     );
 };

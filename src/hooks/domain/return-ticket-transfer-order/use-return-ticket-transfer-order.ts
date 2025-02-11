@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ReturnTicketTransferOrderService } from './return-ticket-transfer-order.service';
+import { ReturnTicketTransferStorageOrderReq, ReturnTicketTransferStorageOrderWorkflowUpdateReq } from './type';
 
 const enum ReturnTicketTransferOrderKey {
   getAllReturnTicketTransferOrder = 'getAllReturnTicketTransferOrder',
@@ -21,103 +22,65 @@ const useGetAllReturnTicketTransferOrderQuery = (param: { textSearch?: string, s
     queryFn: () => ReturnTicketTransferOrderService.getAll(param),
   });
 };
+const useReturnTicketTransferOrderUpdateMutation = () => {
+  const client = useQueryClient();
+return useMutation({
+ mutationFn: ({ id, body }: { id: string , body:ReturnTicketTransferStorageOrderReq}) =>
+  ReturnTicketTransferOrderService.update(id, body),
+  onSuccess: (_, { id }) => {
+   client.invalidateQueries({
+     queryKey: [ReturnTicketTransferOrderKey.getByIdreturnTicketTransferOrder, id],
+   });
+   client.invalidateQueries({
+     queryKey: [ReturnTicketTransferOrderKey.getAllReturnTicketTransferOrder],
+   });
 
+ },
+});
+};
+const useReturnTicketTransferOrderCreateMutation = () => {
+ const client = useQueryClient();
+return useMutation({
+ mutationFn: async (req: ReturnTicketTransferStorageOrderReq) => {
+   try {
+     const response = await ReturnTicketTransferOrderService.create(req);
+     return response;
+   } catch (error:any) {
+     console.log(error);
+     if (error.response?.data?.errors) {
+       const errorMessage = error.response.data.errors[0].key;
+       throw errorMessage;
+     }
+     throw new Error("An unexpected error occurred");
+   }
+ },
+ onError: (error: any) => {
+  // console.error("Error creating ticket reward order:", error.message);
+ },
+  onSuccess: () => {
+    client.invalidateQueries({
+     queryKey: [ReturnTicketTransferOrderKey.getAllReturnTicketTransferOrder],
+   });
+ },
+});
+};
 
+const useReturnTicketTransferOrderUpdateWorkFlowMutation = () => {
+     const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string , body:ReturnTicketTransferStorageOrderWorkflowUpdateReq}) =>
+      ReturnTicketTransferOrderService.updateWorkflow(id, body),
+     onSuccess: (_, { id }) => {
+      client.invalidateQueries({
+        queryKey: [ReturnTicketTransferOrderKey.getByIdreturnTicketTransferOrder, id],
+      });
+      client.invalidateQueries({
+        queryKey: [ReturnTicketTransferOrderKey.getAllReturnTicketTransferOrder],
+      });
 
-
-
-// const useGetDetailsFromTicketRewardedWorkOrderDetailTickets = (params:{ticketTypePriceId?: string| null, startDate?: string| null, endDate?:string| null} )=>{
-//   return useQuery({
-//     enabled:!!params.ticketTypePriceId && !!params.startDate && !!params.endDate, 
-//     queryKey: [TicketTransferExpertiseKey.detailsFromTicketRewardedWorkOrderDetailTickets, params],
-//     queryFn: () => TicketTransferExpertiseOrderService.getDetailsFromTicketRewardedWorkOrderDetailTickets(params),
-//   });
-// }
-// const useUpdateWorkflowRequestMutation = () => {
-//   const client = useQueryClient();
-//   return useMutation({
-//     mutationFn: async ({ id, request }: { id: string, request: TicketTransferExpertiseOrderUpdateWorkflowRequestReq }) => {
-//       try {
-//         const response = await TicketTransferExpertiseOrderService.updateWorkflowRequest(id, request);
-//         return response;
-//       } catch (error: any) {
-//         if (error.response?.data?.errors) {
-//           const errorMessage = error.response.data.errors[0].key;
-//           throw errorMessage;
-//         }
-//         throw new Error("An unexpected error occurred");
-//       }
-//     },
-//     onSuccess: (_, { id }) => {
-//       client.invalidateQueries({
-//         queryKey: [TicketTransferExpertiseKey.ticketTransferExpertiseById, id],
-//       });
-//       client.invalidateQueries({
-//         queryKey: [TicketTransferExpertiseKey.allTicketTransferExpertise],
-//       });
-//     },
-//   });
-// };
-
-// const useUpdateTicketTransferExpertiseMutation = () => {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     // Mutation function: Updates the bank transfer request
-//     mutationFn: async ({ id, req }: { id: string, req: TicketTransferExpertiseOrderUpdateReq }) => {
-//       try {
-//         const response = await TicketTransferExpertiseOrderService.update(id, req);
-//         return response;
-//       } catch (error: any) {
-//         console.error("Error during update:", error);
-//         if (error.response?.data?.errors) {
-//           const errorMessage = error.response.data.errors[0].key;
-//           throw errorMessage;
-//         }
-//         throw new Error("An unexpected error occurred while updating the request");
-//       }
-//     },
-//     onSuccess: (_, { id }) => {
-//       queryClient.invalidateQueries({
-//         queryKey: [TicketTransferExpertiseKey.ticketTransferExpertiseById, id],
-//       });
-//       queryClient.invalidateQueries({
-//         queryKey: [TicketTransferExpertiseKey.allTicketTransferExpertise],
-//       });
-//     },
-//     onError: (error: any) => {
-//       console.error("Failed to update bank transfer request:", error.message || error);
-//     },
-//   });
-// };
-
-// const useCreateTicketTransferExpertiseMutation = () => {
-//   const client = useQueryClient();
-//   return useMutation({
-//     mutationFn: async (req: TicketTransferExpertiseOrderCreateReq) => {
-//       try {
-//         const response = await TicketTransferExpertiseOrderService.create(req);
-//         return response;
-//       } catch (error: any) {
-//         console.log(error);
-//         if (error.response?.data?.errors) {
-//           const errorMessage = error.response.data.errors[0].key;
-//           throw errorMessage;
-//         }
-//         throw new Error("An unexpected error occurred");
-//       }
-//     },
-//     onError: (error: any) => {
-//       // console.error("Error creating ticket reward order:", error.message);
-//     },
-//     onSuccess: () => {
-//       client.invalidateQueries({
-//         queryKey: [TicketTransferExpertiseKey.allTicketTransferExpertise],
-//       });
-//     },
-//   });
-// };
-
+    },
+  });
+};
 export const useReturnTicketTransferOrder = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: ReturnTicketTransferOrderKey[]) =>
@@ -128,6 +91,9 @@ export const useReturnTicketTransferOrder = () => {
     invalidateQuery,
     useGetByIdReturnTicketTransferOrderQuery,
     useGetAllReturnTicketTransferOrderQuery,
+    useReturnTicketTransferOrderUpdateMutation,
+    useReturnTicketTransferOrderCreateMutation,
+    useReturnTicketTransferOrderUpdateWorkFlowMutation
     // useUpdateWorkflowRequestMutation,
     // useUpdateReturnTicketTransferOrderMutation,
     // useCreateReturnTicketTransferOrderMutation,

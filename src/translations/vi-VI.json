@@ -487,7 +487,12 @@
       "addPaymentProposalTicketUnusual": "Tạo mới Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
       "unusualTicketDetail": "Chi tiết vé",
       "unit": "Đơn vị",
-      "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm"
+      "getReturnTicketCountingResultDetail":"Lấy dữ liệu kiểm đếm",
+      "getTicketInformation": "Lấy thông tin vé",
+      "coversTicketsQuantity": "SL bao vé trả lại",
+      "quantityTicket": "Số lượng vé",
+      "deleteTicketNumberFromPaymentProposalTicketUnusual": "Xóa số vé khỏi phiếu",
+      "sureToDelete": "Bạn có chắc muốn xóa "
     },
     "com": {
       "redundant": "Thừa",
