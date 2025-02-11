@@ -153,7 +153,7 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
             );
             return {
                 ticketDistributionPlanDetailId : null,
-                ticketDistributionPlanId: null,
+                ticketDistributionPlanId: ticketDistributionPlanRes.ticketDistributionPlanId,
                 statusId: "TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_NEW",
                 statusName: null,
                 statusColor: null,
@@ -166,7 +166,7 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                 remark: null
             };
         });
-        ticketDistributionPlanRes.ticketDistributionPlanDetails = selectedBusinessAgencies;
+        ticketDistributionPlanRes.ticketDistributionPlanDetails = newSelectedBusinessAgencies;
         setSelectedBusinessAgencies(newSelectedBusinessAgencies);
         setShowActionSheet(false);
     };
