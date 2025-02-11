@@ -125,7 +125,7 @@ import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-repor
 import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriodReport";
 import AggregateCountedTicketOrderScreen
     from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
-import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
+import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 import TicketPeriodConsumedReport from "../src/screens/ticket-period-consumed-report/TicketPeriodConsumedReport";
 import TotalRewardReport from "../src/screens/total-reward-report/TotalRewardReport";
 import TicketRewardTransferAppriseReport from "../src/screens/ticket-reward-transfer-apprise-report/TicketRewardTransferAppriseReport";
@@ -133,6 +133,7 @@ import CreateTicketDistributionPlanScreen from "@/src/screens/ticket-distributio
 import TotalTicketStockInReport from "../src/screens/total-ticket-stock-in-report/TotalTicketStockInReport";
 import { CreatePaymentProposalTicketUnusualScreen } from "@/src/screens/payment-proposal-ticket-unusual/create-payment-proposal-ticket-unusual";
 import { CreateTicketReturnDeliveryScreen } from "@/src/screens/ticket-return-delivery/create-ticket-return-delivery";
+import CreateTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/create-ticket-printing-stock-in";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -281,6 +282,7 @@ function MainAppComponent() {
                                         {/* Kế hoạch nhập kho vé */}
                                         <Stack.Screen component={TicketPrintingStockInScreen} name={Paths.TicketPrintingStockInScreen} />
                                         <Stack.Screen component={DetailTicketPrintingStockInScreen} name={Paths.DetailTicketPrintingStockInScreen} />
+                                        <Stack.Screen component={CreateTicketPrintingStockInScreen} name={Paths.CreateTicketPrintingStockInScreen} />
 
                                         {/* Báo cáo so cùi */}
                                         <Stack.Screen component={TicketStubCompareReportScreen} name={Paths.TicketStubCompareReportScreen} />

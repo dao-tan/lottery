@@ -42,14 +42,14 @@ import { useTicketPrintingStockIn } from "@/src/hooks/domain/ticket-printing-sto
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { SendIcon } from "lucide-react-native";
+import { Edit, SendIcon } from "lucide-react-native";
 import { CmActivity } from "../../components/system/activity/activity";
 import { CmDocument } from "../../components/system/document/document";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
 import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
-import { RootStackParamList } from "../../navigation/types";
+import { Actions, RootStackParamList } from "../../navigation/types";
 import * as SunmiPrinterLibrary from './../../../src/index';
 const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingStockInScreen> }) => {
     const { useTicketPrintingStockInByIdQuery, useTicketPrintingStockInUpdateMutation, useUpdateWorkflowRequestMutation } = useTicketPrintingStockIn();
@@ -60,12 +60,9 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
     const [isRecall, setIsRecall] = React.useState(false);
     const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
     const [tabIndex, setTabIndex] = React.useState(0);
-    // const navigateToEdit = (id: string) => {
-
-    //     navigation.navigate(Paths.CreateTicketPrintingPlanScreen, { action: Actions.Edit, id: id });
-
-
-    // };
+    const navigateToEdit = (id: string) => {
+        navigation.navigate(Paths.CreateTicketPrintingStockInScreen, { action: Actions.Edit, id: id });
+    };
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const [refreshing, setRefreshing] = React.useState(false);
     const toast = useToast()
@@ -158,16 +155,16 @@ const DetailTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                 <Box>
                     <MobileHeader
                         title={t('lottery.ticketPrintingStockInDetail')}
-                    // rightComponent={
-                    //     res?.statusId === "TICKET_PRINTING_STOCKIN_STATUS_APPROVED"
-                    //         ? null
-                    //         :
-                    //         res?.ticketPrintingStockInId != null ? (
-                    //             <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockInId)}>
-                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
-                    //             </Pressable>
-                    //         ) : null
-                    // }
+                    rightComponent={
+                        res?.statusId === "TICKET_PRINTING_STOCKIN_STATUS_APPROVED"
+                            ? null
+                            :
+                            res?.ticketPrintingStockInId != null ? (
+                                <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockInId)}>
+                                    <Icon as={Edit} className="text-blue-500" size='xl' />
+                                </Pressable>
+                            ) : null
+                    }
                     />
 
                 </Box>

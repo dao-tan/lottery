@@ -8,7 +8,7 @@ export interface TicketPrintingStockInRes {
     ticketPrintingPlanId: string;
     ticketPrintingPlanDetailId?: string;
     ticketQuantity?: number;
-    deliveryById: string;
+    // deliveryById: string;
     deliveryByName?: string;
     stockOutId?: string;
     ticketPeriodId?: string;
@@ -19,11 +19,11 @@ export interface TicketPrintingStockInRes {
     stockInQuantity?: number;
     price?: number;
     totalAmount?: number;
-    qrDeliveryById: string;
+    // qrDeliveryById: string;
     qrDeliveryByName?: string;
     qrDeliveryByPhone?: string;
     qrDeliveryByEmail?: string;
-    qrReceivedById: string;
+    // qrReceivedById: string;
     qrReceivedByName?: string;
     qrReceivedByPhone?: string;
     qrReceivedByEmail?: string;
