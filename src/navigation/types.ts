@@ -138,7 +138,8 @@ export type RootStackParamList = {
   [Paths.TotalRewardReport]: undefined;
   //Báo cáo vé trúng thưởng bàn giao thẩm định
   [Paths.TicketRewardTransferAppriseReport]: undefined;
-
+  //Báo cáo tổng hợp vé trúng thưởng nhập kho
+  [Paths.TotalTicketStockInReport]: undefined;
 };
 
 

@@ -477,7 +477,9 @@
       "prizeWinnerPersonalIncomeTax": "Thuế thu nhập cá nhân người trúng thưởng",
       "ticketRewardTransferAppriseReport": "Báo cáo vé trúng thưởng bàn giao thẩm định",
       "ticketReturnByZoneAfterCountingReport": "Báo cáo vé trả lại thu hồi tại các khu vực (sau kiểm đếm)",
-      "addDistributionPlan": "Tạo kế hoạch phân phối vé xổ số truyền thống"
+      "addDistributionPlan": "Tạo kế hoạch phân phối vé xổ số truyền thống",
+      "totalTTExpenditureIsSpentUQ": "Tổng số chi TT được chi UQ",
+      "amountToBePaid": "Số tiền phải chi"
     },
     "com": {
       "redundant": "Thừa",

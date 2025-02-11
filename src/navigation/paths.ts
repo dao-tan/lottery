@@ -133,4 +133,6 @@ TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
   TotalRewardReport = "TotalRewardReport",
   //Báo cáo vé trúng thưởng bàn giao thẩm định
   TicketRewardTransferAppriseReport = "TicketRewardTransferAppriseReport",
+  //Báo cáo tổng hợp vé trúng thưởng nhập kho
+  TotalTicketStockInReport  = "TotalTicketStockInReport",
 }

@@ -130,6 +130,7 @@ import TicketPeriodConsumedReport from "../src/screens/ticket-period-consumed-re
 import TotalRewardReport from "../src/screens/total-reward-report/TotalRewardReport";
 import TicketRewardTransferAppriseReport from "../src/screens/ticket-reward-transfer-apprise-report/TicketRewardTransferAppriseReport";
 import CreateTicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/create-ticket-distribution-plan";
+import TotalTicketStockInReport from "../src/screens/total-ticket-stock-in-report/TotalTicketStockInReport";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -332,6 +333,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TotalRewardReport} component={TotalRewardReport} />
                                         {/*Báo cáo vé trúng thưởng bàn giao thẩm định */}
                                         <Stack.Screen name={Paths.TicketRewardTransferAppriseReport} component={TicketRewardTransferAppriseReport} />
+                                        {/*Báo cáo tổng hợp vé trúng thưởng nhập kho */}
+                                        <Stack.Screen name={Paths.TotalTicketStockInReport} component={TotalTicketStockInReport} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >
