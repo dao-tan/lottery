@@ -402,12 +402,13 @@
       "countingTicketReward": "Kiểm đếm vé trúng",
       "scanTicketQr": "Quét vé QR Code",
       "addTicket": "Thêm vé",
+      "addRow": "Thêm dòng",
       "technicalErrorTicket*": "Vé SKT",
       "character": "Ký tự",
       "chooseWinningPrize": "chọn Giải trúng",
-      "ticketCountingScreenValidDefects": "Vé SKT đảm bảo điều kiện lĩnh thưởng",
+      "ticketCountingScreenValidDefects": "Vé có yếu tố bất thường đảm bảo điều kiện lĩnh thưởng",
       "ticketCharacterAndSerial": "Ký hiệu và số Seri",
-      "ticketCountingScreenInvalidDefects": "Vé SKT không đảm bảo điều kiện lĩnh thưởng",
+      "ticketCountingScreenInvalidDefects": "Vé SKT không đủ điều kiện lĩnh thưởng",
       "inspectQuantity": "Số lượng kiểm đếm",
       "winningNumber": "Lô trúng",
       "winningTicketNumber": "Số trúng",
@@ -479,7 +480,8 @@
       "ticketReturnByZoneAfterCountingReport": "Báo cáo vé trả lại thu hồi tại các khu vực (sau kiểm đếm)",
       "addDistributionPlan": "Tạo kế hoạch phân phối vé xổ số truyền thống",
       "totalTTExpenditureIsSpentUQ": "Tổng số chi TT được chi UQ",
-      "amountToBePaid": "Số tiền phải chi"
+      "amountToBePaid": "Số tiền phải chi",
+      "quantityReceive*": "SL nhận"
     },
     "com": {
       "redundant": "Thừa",
@@ -538,7 +540,9 @@
       "confirmApprovalOfCountingResults": "Xác nhận Phê duyệt kết quả kiểm đếm",
       "areYouSureConfirmRejectionOfCountingResults": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
-      "searchByTotalVotes": "Tìm theo số phiếu tổng hợp"
+      "searchByTotalVotes": "Tìm theo số phiếu tổng hợp",
+      "ticketNotFound": "Không tìm thấy vé",
+      "ticketsNotMatchReward": "Vé không trùng khớp giải trúng"
     }
   }
 }
