@@ -8,13 +8,13 @@ import MobileHeader from "@/src/components/ui/header/header";
 import { TicketDistributionPlanDetailRes, TicketDistributionPlanUpdateReq, TicketDistributionPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-distribution-plan/types";
 import { useTicketDistributionPlan } from "@/src/hooks/domain/ticket-distribution-plan/use-ticket-distribution-plan";
 import { Paths } from "@/src/navigation/paths";
-import { RootStackParamList } from "@/src/navigation/types";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { Footer } from "@expo/html-elements";
 import { RouteProp } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 import { t } from "i18next";
-import { ArrowRightIcon, SendIcon, TrashIcon } from "lucide-react-native";
+import { ArrowRightIcon, Edit, SendIcon, TrashIcon } from "lucide-react-native";
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import {
@@ -69,12 +69,12 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
         ticketQuantityTotalPrevious: number,
         details: TicketDistributionPlanDetailRes[]
     }[]>([]);
-    // const navigateToEdit = (id: string) => {
+    const navigateToEdit = (id: string) => {
 
-    //     navigation.navigate(Paths.CreateTicketPrintingPlanScreen, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.CreateTicketDistributionPlanScreen, { action: Actions.Edit, id: id });
 
 
-    // };
+    };
     const [ticketPeriodIdPrevious, setTicketPeriodIdPrevious] = useState<string>(null);
     const mapTicketDistributionPlan = (data: TicketDistributionPlanDetailRes[]) => {
         const groupedDataMap = data.reduce((acc, curr) => {
@@ -220,16 +220,16 @@ const DetailTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                 <Box>
                     <MobileHeader
                         title={t('lottery.ticketDistributionPlanDetail')}
-                    // rightComponent={
-                    //     res?.statusId === "TICKET_PRINTING_PLAN_STATUS_DONE"
-                    //         ? null
-                    //         :
-                    //         res?.ticketDistributionPlanId != null ? (
-                    //             <Pressable onPress={() => navigateToEdit(res.ticketDistributionPlanId)}>
-                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
-                    //             </Pressable>
-                    //         ) : null
-                    // }
+                        rightComponent={
+                            res?.statusId === "TICKET_DISTRIBUTION_PLAN_STATUS_DONE"
+                                ? null
+                                :
+                                res?.ticketDistributionPlanId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res.ticketDistributionPlanId)}>
+                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                    </Pressable>
+                                ) : null
+                        }
                     />
 
                 </Box>

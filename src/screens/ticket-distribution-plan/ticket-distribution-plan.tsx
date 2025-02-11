@@ -22,13 +22,16 @@ import {
     ButtonText,
     ActionsheetItem,
     ActionsheetItemText,
-    ChevronRightIcon
+    ChevronRightIcon,
+    Fab,
+    FabIcon,
+    AddIcon
 } from "../../components/ui";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { Paths } from "@/src/navigation/paths";
-import { RootStackParamList } from "@/src/navigation/types";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
@@ -93,9 +96,9 @@ const TicketDistributionPlanScreen = () => {
         resolver: zodResolver(userSchema),
     });
 
-    // const navigate = () => {
-    //     navigation.navigate(Paths.CreateTicketPrintingPlanScreen, { action: Actions.New });
-    // };
+    const navigate = () => {
+        navigation.navigate(Paths.CreateTicketDistributionPlanScreen, { action: Actions.New });
+    };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailTicketDistributionPlanScreen, { id });
     };
@@ -206,14 +209,14 @@ const TicketDistributionPlanScreen = () => {
                 )
                 }
             </VStack>
-            {/* <Fab
+            <Fab
                 size="lg"
                 className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab> */}
+            </Fab>
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
