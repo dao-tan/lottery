@@ -462,7 +462,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
-                                                {t('lottery.ticketRewardOrderDate')}
+                                                {t('lottery.recommendedDate')}
                                             </Text>
                                             <Text
                                                 numberOfLines={1} // Limit to 2 lines
@@ -477,13 +477,13 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
-                                                {t('lottery.faceValue')}
+                                                {t('lottery.countingDate')}
                                             </Text>
                                             <Text
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {res?.ticketTypePriceName ?? '_'}
+                                                {(res?.startDate? moment(res.startDate).format('DD/MM/YYYY') : '-') +' - '+ (res?.endDate? moment(res.endDate).format('DD/MM/YYYY HH:mm') : '-')}
                                             </Text>
                                         </VStack>
 
@@ -496,6 +496,64 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
 
                                             <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />
 
+                                        </VStack>
+                                    </HStack>
+                                    <HStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.ticketType')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res.ticketTypeName?? '_'}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.faceValue')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.ticketTypePriceName ?? '_'}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+                                    <HStack className="gap-3">
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.proponent')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res.requestByName?? '_'}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.unit')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.requestByDepartmentName ?? '_'}
+                                            </Text>
                                         </VStack>
                                     </HStack>
 
@@ -529,7 +587,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                         }>
                             <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between m-3" space="sm">
                                 <Text className="text-slate-800 font-medium text-lg">
-                                    {t('lottery.winningPrize')} ({t("lottery.vnd")})
+                                    {t('lottery.unusualTicketDetail')} 
                                 </Text>
                                 <Divider />
                                 {res?.paymentProposalTicketUnusualDetails.map((ticket, index) => (
@@ -733,51 +791,114 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
 
 const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnusualDetailRes, index: number }) => {
     return (
-        <VStack className="gap-7 py-4">
-            <HStack className="justify-between ">
-                <Text className="text-md font-medium text-typography-900">
-                    {t('lottery.prize(d)')}
-                </Text>
-                <Text className="text-md text-typography-900">
-                    {toDotNumberUnit(ticket.prizePrice)}
-                </Text>
+        <VStack className="gap-4 py-4">
+            <HStack className="gap-3">
+                <VStack className="flex-1 gap-3">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.prize(d)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {toDotNumberUnit(ticket.prizePrice)?? '_'}
+                    </Text>
+                </VStack>
+
+                <VStack className="flex-1 gap-3">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.symbol')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {ticket.ticketPeriodId ?? '_'}
+                    </Text>
+                </VStack>
             </HStack>
-            <HStack className="justify-between ">
-                <Text className="text-md font-medium text-typography-900">
-                    {t('lottery.symbol')}
-                </Text>
-                <Text className="text-md  text-typography-900">
-                    {ticket.ticketPeriodId}
-                </Text>
+            <HStack className="gap-3">
+                <VStack className="flex-1 gap-3">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.prize(d)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {toDotNumberUnit(ticket.prizePrice)?? '_'}
+                    </Text>
+                </VStack>
+
+                <VStack className="flex-1 gap-3">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.symbol')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {ticket.ticketPeriodId ?? '_'}
+                    </Text>
+                </VStack>
             </HStack>
-            <HStack className="justify-between ">
-                <Text className="text-md font-medium text-typography-900">
-                    {t('lottery.rewardDate')}
-                </Text>
-                <Text className="text-md  text-typography-900">
-                    {ticket.rewardDate ? moment(ticket.rewardDate).format('DD/MM/yyyy') : '_'}
-                </Text>
+            <HStack className="gap-3">
+                <VStack className="flex-1 gap-3">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.rewardDate')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {ticket.rewardDate ? moment(ticket.rewardDate).format('DD/MM/yyyy') : '_'}
+                    </Text>
+                </VStack>
+
+                <VStack className="flex-1 gap-3">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.ticketNumber')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {ticket.ticketNumber}
+                    </Text>
+                </VStack>
             </HStack>
-            <HStack className="justify-between ">
-                <Text className="text-md font-medium text-typography-900">
-                    {t('lottery.ticketNumber')}
-                </Text>
-                <Text className="text-md text-typography-900">
-                    {ticket.ticketNumber}
-                </Text>
+            <HStack className="gap-3">
+                <VStack className="flex-1 gap-3">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.serial')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {ticket.ticketCharacters}
+                    </Text>
+                </VStack>
             </HStack>
-            <HStack className="justify-between ">
-                <Text className="text-md font-medium text-typography-900">
-                    {t('lottery.serial')}
-                </Text>
-                <Text className="text-md text-typography-900">
-                    {ticket.ticketCharacters}
-                </Text>
-            </HStack>
-            <Text className="text-md font-medium text-typography-900">
+          
+            <Text className="text-md font-medium text-typography-900 text-slate-500">
                 {t('lottery.ticketCurrentStatus')}
             </Text>
-            <Text className="text-md  text-typography-900">
+            <Text className="text-md text-typography-900">
                 {ticket.content}
             </Text>
         </VStack>

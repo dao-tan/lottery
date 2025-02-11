@@ -66,7 +66,11 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { PaymentProposalTicketUnusualCreateReq, PaymentProposalTicketUnusualDetailRes, PaymentProposalTicketUnusualRes, PaymentProposalTicketUnusualUpdateReq } from "@/src/hooks/domain/payment-proposal-ticket-unusual/types";
 import moment from "moment";
 import { usePaymentProposalTicketUnusual } from "@/src/hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
-import { toDotNumberUnit } from "@/src/common/util/util";
+import { isNullOrWhiteSpace, toDotNumberUnit } from "@/src/common/util/util";
+import TicketCheckPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
+import { TicketRes } from "@/src/hooks/domain/lottery-tickets/types";
+import { set } from "lodash";
+import CmInput from "@/src/components/ui/cm-input/cm-input";
 
 const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreatePaymentProposalTicketUnusualScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -105,12 +109,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     });
     const { useGetCurrentUserQuery } = useUser();
     const { data: currentUser, } = useGetCurrentUserQuery();
-    const [requestByName, setRequestByName] = useState<string>('');
-    const [requestByDepartmentName, setRequestByDepartmentName] = useState<string>('');
-
     useEffect(() => {
-        console.log(currentUser);
-
         createReq.requestById = currentUser.id
         createReq.requestByName = currentUser?.fullName
         createReq.requestByDepartmentName = currentUser?.department?.departmentName;
@@ -121,17 +120,10 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [customer, setCustomer] = useState('');
-    const [customerType, setCustomerType] = useState('AGENCY');
-    const [receivedDepartmentName, setReceivedDepartmentName] = useState('');
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
-    const { useGetAllAgencyQuery } = useAgency();
-    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, refetch: getAllAgency } = useGetAllAgencyQuery({ isUsed: true });
     const { useTicketTypeByIdQuery } = useTicketType();
-    const { useGetAllUserQuery } = useUser();
-    const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, refetch: getAllUser } = useGetAllUserQuery();
-    const { data: ticketTypes, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    const { data: ticketTypes,isLoading: isLoadingTicketType, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
 
     useEffect(() => {
         if (action === Actions.New && ticketTypes && ticketTypes.length > 0) {
@@ -149,16 +141,21 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             ticketTypeName: 'Vé số truyền thống',
         },
     });
-    const [ticketId, setTicketId] = useState<string | null>(null);
     const [url, setUrl] = useState<string | null>(null);
     type LoginSchemaType = z.infer<typeof paymentProposalTicketUnusualCreateSchema>;
     const [selectedRewards, setSelectedRewards] = useState<TicketRewardedOrderDetailReq[]>([]);
 
-    const { useGetAllPaymentProposalTicketUnusualQuery, usePaymentProposalTicketUnusualUpdateMutation, usePaymentProposalTicketUnusualCreateMutation, usePaymentProposalTicketUnusualByIdQuery, useGetDetails } = usePaymentProposalTicketUnusual();
+    const { useGetAllPaymentProposalTicketUnusualQuery,useIsTicketInAnotherDetail, usePaymentProposalTicketUnusualUpdateMutation, usePaymentProposalTicketUnusualCreateMutation, usePaymentProposalTicketUnusualByIdQuery, useGetDetails } = usePaymentProposalTicketUnusual();
     const { data: details, isSuccess: isGetDetailSuccess, isLoading: isGetDetailLoading, refetch: getDetail } = useGetDetails(createReq.startDate, createReq.endDate);
 
+
+    const [ticketIdForAdd, setTicketIdForAdd] = useState<string | null>(null);
+    const { data: isTicketInAnotherDetail, refetch: checkIsTicketInAnotherDetail, isSuccess: isDetailTicketSuccess } = useIsTicketInAnotherDetail(createReq.paymentProposalTicketUnusualId, ticketIdForAdd);
+    const { useCheckAdvancedRewardByTicketIdQuery } = useTicketReward();
+    const { data: ticketRewardRes, isLoading: isLoadingCheckAdvanced, refetch: checkAdvancedRewardByTicketIdQuery} = useCheckAdvancedRewardByTicketIdQuery({id: ticketIdForAdd});
+
     // const { data: customerTypes, isLoading: isCustomerTypeLoading, isError: isCustomerTypeError, isSuccess: isCustomerTypeSuccess, refetch: getAllCustomerType } = useGetAllCustomerTypeQuery();
-    const { data: res, isSuccess: isDetailSuccess, refetch: getTicketRewardOrderById } =
+    const { data: res, isSuccess: isDetailSuccess, refetch: getPaymentProposalTicketUnusualByIdQuery } =
         action === Actions.Edit ? usePaymentProposalTicketUnusualByIdQuery(route.params?.id!) : { data: null, };
     useEffect(() => {
         if (isDetailSuccess && res && action == Actions.Edit) {
@@ -177,42 +174,37 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
         }
     }, [res, isDetailSuccess])
 
-
+    const [isTicketCheckPopupOpen, setTicketCheckPopupOpen] = useState(false);
     const { mutateAsync: update, isSuccess: isUpdateSuccess, } = usePaymentProposalTicketUnusualUpdateMutation();
     const { mutateAsync: create, isSuccess: isCreateSuccess, isError: isCreateError, error: createError } = usePaymentProposalTicketUnusualCreateMutation();
     const { getByTicketTypePriceIdQuery } = usePrizeStructure();
     const [ticketTypePriceId, setTicketTypePrizeId] = useState<string>('');
     const { data: prizeStructureByIdRes, error: prizeStructureByIdIsError, isLoading: prizeStructureIsLoading, isSuccess: typePrizeSuccess, refetch: getPrizeStructure } = getByTicketTypePriceIdQuery(ticketTypePriceId);
     const [values, setValues] = React.useState<string[]>([])
-    const [listOfScannedTickets, setListOfScannedTickets] = React.useState<string[]>([])
     const toast = useToast();
     const [showSelected, setShowSelected] = useState(false);
-    const prizeStructureDetails = showSelected
-        ? prizeStructureByIdRes?.prizeStructureDetails.filter((e) =>
-            values.includes(e.prizeStructureDetailId)
-        )
-        : prizeStructureByIdRes?.prizeStructureDetails;
+
     const [error, setError] = useState<{
         message: string;
         title: string;
     }>(null);
+    const onAddTicket = () =>{
+        return setTicketCheckPopupOpen(true);
+    }
+    const closeTicketCheckPopup = () => {
+        setTicketCheckPopupOpen(false);
+    };
     const onSubmit = async (data: LoginSchemaType) => {
-        // if (createReq.customerTypeId === "AGENCY") {
-        //     if (!createReq.businessAgencyId || !createReq.businessAgencyMemberName) {
-        //         alert(t('lottery.pleaseEnterFullRequired'));
-        //         return;
-        //     }
-        // }
-
-        // if (createReq.customerTypeId === "CUSTOMER") {
-        //     if (!createReq.customerName || !createReq.citizenIdNumber || !createReq.customerAddress || !createReq.customerAddress) {
-        //         alert(t('lottery.pleaseEnterFullRequired'));
-        //         return;
-        //     }
-        // }
-        // setIsLoading(true);
-        // calculateTotal();
-        // createReq.ticketRewardedOrderDetails = [...selectedRewards]
+        if (
+            isNullOrWhiteSpace(createReq.paymentProposalTicketUnusualDate) ||
+            isNullOrWhiteSpace(createReq.startDate) || isNullOrWhiteSpace(createReq.endDate) ||
+            isNullOrWhiteSpace(createReq.ticketTypePriceId)) {
+                console.log('lỗi');
+                
+                setError({ title: 'lottery.error', message: 'lottery.pleaseEnterFullRequired' });
+                setIsDialogOpenError(true);
+            return;
+        }
 
         if (action == Actions.New) {
             console.log(createReq);
@@ -230,7 +222,6 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             }
         }
         if (action == Actions.Edit && createReq.paymentProposalTicketUnusualId != null) {
-            console.log(createReq);
             const paymentProposalTicketUnusualUpdateReq: PaymentProposalTicketUnusualUpdateReq = createReq
             try {
                 setIsLoading(true);
@@ -238,9 +229,11 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                 setIsLoading(false);
 
             } catch (error) {
-                console.error('Error updating order:', error);
-                setIsLoading(false);
-
+                if (error) {
+                    setError({ title: 'lottery.error', message: error });
+                    setIsDialogOpenError(true);
+                    setIsLoading(false);
+                }
             }
         }
 
@@ -315,31 +308,64 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             setIsDialogOpen(true);
         }
     }, [isUpdateSuccess]);
-
-    const handleActionSheet = async () => {
+    const _handleCheckTicketReward$ = async (ticket: TicketRes, rewardDate: string, isManual: boolean = false) => {
         try {
-            const ticketTypePriceId = createReq.ticketTypePriceId;
-            if (!ticketTypePriceId) {
-                toast.show({
-                    placement: "top right",
-                    render: ({ id }) => {
-                        return (
-                            <Toast nativeID={id} action="success">
-                                <ToastTitle>{t('lottery.pleaseChooseTicketType')}</ToastTitle>
-                            </Toast>
-                        );
-                    },
-                });
+            const response = await checkAdvancedRewardByTicketIdQuery();
+            const { data } = response;
+            if (!data.rewardDetails.length) {
                 return;
             }
-            setTicketTypePrizeId(ticketTypePriceId);
-            setShowActionSheet(true);
-            await getPrizeStructure();
-
+            if (data.rewardDetails.length) {
+                const newTicket = {
+                    prizePrice: data.rewardDetails[0].prizePrice,
+                    ticketPeriodId: data.ticketDecode.ticketPeriodId,
+                    rewardDate: data.ticketDecode.rewardDate,
+                    prizeStructureDetailId: data.rewardDetails[0].prizeStructureDetailId,
+                    ticketNumber: data.ticketDecode.ticketNumber,
+                    ticketCharacters: data.ticketDecode.ticketCharacters,
+                    content: '',
+                    paymentProposalTicketUnusualDetailId: null,
+                    paymentProposalTicketUnusualId: createReq.paymentProposalTicketUnusualId,
+                    prizeName: data.rewardDetails[0].prizeName,
+                    ticketId: data.ticketDecode.ticketId,
+                };
+                if (!createReq.paymentProposalTicketUnusualDetails.find((item) => item.ticketNumber === newTicket.ticketNumber)) {
+                    setCreateReq((prev) => ({
+                        ...prev,
+                        paymentProposalTicketUnusualDetails: [newTicket, ...prev.paymentProposalTicketUnusualDetails],
+                    }));
+                } else {
+                    toast.show({
+                        placement: "top right",
+                        render: ({ id }) => (
+                            <Toast nativeID={id}>
+                                <ToastTitle>{t("message.ticketWasAdded")}</ToastTitle>
+                            </Toast>
+                        ),
+                    });
+                }
+            }
         } catch (error) {
-            console.error("Error in handleActionSheet:", error);
+            console.error('Error checking ticket reward:', error);
         }
     };
+    const _handleCheckTicketInDetail$ = async (ticketId: string, data: TicketRes) => {
+        try {
+            const res = await checkIsTicketInAnotherDetail();
+            if (!res.data == false) {
+                throw new Error("error");
+            }
+            await _handleCheckTicketReward$(data, data.rewardDate, true);
+        } catch (error) {
+            console.error('Error in _handleCheckTicketInDetail:', error);
+        }
+    }
+     useEffect(() => {
+        if (isDetailTicketSuccess && isTicketInAnotherDetail) {
+            setIsDialogOpen(true);
+        }
+    }, [isDetailTicketSuccess, isTicketInAnotherDetail]);
+
     const handleSaveCheckBox = () => {
         const selectedItems = prizeStructureByIdRes?.prizeStructureDetails.filter((item) =>
             values.includes(item.prizeStructureDetailId)
@@ -372,11 +398,6 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const showCountingEndDateCalendar = () => {
         setCountingEndDateCalendarVisible(true);
     };
-
-    const filterQuantity = (prizeStructureDetailId: string) => {
-        return selectedRewards.find(d => d.prizeStructureDetailId === prizeStructureDetailId)?.ticketQuantity;
-
-    }
 
     const onScanTicket = (urlScan: string) => {
         // let result = '';
@@ -432,9 +453,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
         }} onClose={() => setScannerOpen(false)} />)
     }
     const onRefresh = React.useCallback(() => {
-        getAllAgency();
-        // getAllCustomerType();
-        getAllUser();
+        getPaymentProposalTicketUnusualByIdQuery();
         getTicketType();
     }, []);
 
@@ -451,7 +470,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
-                        {isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                        {isLoadingTicketType ? <ActivityIndicator className="items-center" size="small" /> :
                             (
                                 <ScrollView showsVerticalScrollIndicator={false}
                                     contentContainerStyle={{
@@ -586,15 +605,15 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                 {tabIndex == 1 && (
                     prizeStructureIsLoading ? <ActivityIndicator className="items-center" size="small" /> :
                         <ScrollView >
-                            <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
-                                <HStack className="flex justify-between items-center">
+                            <VStack className=" rounded-lg p-4  gap-5 m-3" space="sm">
+                                <HStack className="flex justify-end items-center">
                                     <HStack className="gap-2">
                                         <Button
                                             size="md"
                                             variant="solid"
-                                            onPress={handleActionSheet}
+                                            onPress={onAddTicket}
                                         >
-                                            <ButtonText>{t('lottery.addTicket')}</ButtonText>
+                                            <ButtonText >{t('lottery.addTicket')}</ButtonText>
                                         </Button>
                                         <Button
                                             size="md"
@@ -613,8 +632,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                         <VStack key={index} className="flex-1 gap-3">
                                             <ScrollView className="flex-1">
                                                 <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between m-3" space="sm">
-                                                    <Divider />
-                                                    <VStack className="gap-7 py-4">
+                                                    <VStack className="gap-4 py-4">
                                                         <HStack className="justify-between ">
                                                             <Pressable onPress={() => {
                                                                 setCreateReq((prev) => ({
@@ -625,53 +643,89 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                                 <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
 
                                                             </Pressable>
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {t('lottery.prize(d)')}
-                                                            </Text>
-                                                            <Text className="text-md text-typography-900">
-                                                                {toDotNumberUnit(e.prizePrice)}
-                                                            </Text>
                                                         </HStack>
-                                                        <HStack className="justify-between ">
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {t('lottery.symbol')}
-                                                            </Text>
-                                                            <Text className="text-md  text-typography-900">
-                                                                {e.ticketPeriodId}
-                                                            </Text>
+                                                        <HStack className="gap-3">
+                                                            <VStack className="flex-1 gap-3">
+                                                                <Text
+                                                                    className="font-medium text-slate-500"
+                                                                >
+                                                                    {t('lottery.prize(d)')}
+                                                                </Text>
+                                                                <Text
+                                                                    numberOfLines={1} // Limit to 2 lines
+                                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                >
+                                                                    {toDotNumberUnit(e.prizePrice)}
+                                                                </Text>
+                                                            </VStack>
+                                            
+                                                            <VStack className="flex-1 gap-3">
+                                                                <Text
+                                                                    className="font-medium text-slate-500"
+                                                                >
+                                                                    {t('lottery.symbol')}
+                                                                </Text>
+                                                                <Text
+                                                                    numberOfLines={1} // Limit to 2 lines
+                                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                >
+                                                                    {e.ticketPeriodId ?? '_'}
+                                                                </Text>
+                                                            </VStack>
                                                         </HStack>
-                                                        <HStack className="justify-between ">
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {t('lottery.rewardDate')}
-                                                            </Text>
-                                                            <Text className="text-md  text-typography-900">
-                                                                {e.rewardDate ? moment(e.rewardDate).format('DD/MM/yyyy') : '_'}
-                                                            </Text>
+                                                        <HStack className="gap-3">
+                                                            <VStack className="flex-1 gap-3">
+                                                                <Text
+                                                                    className="font-medium text-slate-500"
+                                                                >
+                                                                    {t('lottery.rewardDate')}
+                                                                </Text>
+                                                                <Text
+                                                                    numberOfLines={1} // Limit to 2 lines
+                                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                >
+                                                                    {e.rewardDate ? moment(e.rewardDate).format('DD/MM/yyyy') : '_'}
+                                                                </Text>
+                                                            </VStack>
+
+                                                            <VStack className="flex-1 gap-3">
+                                                                <Text
+                                                                    className="font-medium text-slate-500"
+                                                                >
+                                                                    {t('lottery.ticketNumber')}
+                                                                </Text>
+                                                                <Text
+                                                                    numberOfLines={1} // Limit to 2 lines
+                                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                >
+                                                                    {e.ticketNumber}
+                                                                </Text>
+                                                            </VStack>
                                                         </HStack>
-                                                        <HStack className="justify-between ">
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {t('lottery.ticketNumber')}
-                                                            </Text>
-                                                            <Text className="text-md text-typography-900">
-                                                                {e.ticketNumber}
-                                                            </Text>
-                                                        </HStack>
-                                                        <HStack className="justify-between ">
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {t('lottery.serial')}
-                                                            </Text>
-                                                            <Text className="text-md text-typography-900">
-                                                                {e.ticketCharacters}
-                                                            </Text>
+                                                        <HStack className="gap-3">
+                                                            <VStack className="flex-1 gap-3">
+                                                                <Text
+                                                                    className="font-medium text-slate-500"
+                                                                >
+                                                                    {t('lottery.serial')}
+                                                                </Text>
+                                                                <Text
+                                                                    numberOfLines={1} // Limit to 2 lines
+                                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                                >
+                                                                    {e.ticketCharacters}
+                                                                </Text>
+                                                            </VStack>
                                                         </HStack>
                                                         <Text className="text-md font-medium text-typography-900">
                                                             {t('lottery.ticketCurrentStatus')}
                                                         </Text>
-                                                        <Text className="text-md  text-typography-900">
-                                                            {e.content}
-                                                        </Text>
+                                                        <CmInput className='text-black text-xl' defaultValue={e.content ?? ''}
+                                                            onInputChange={(value) => {
+                                                                e.content = value;
+                                                            }}
+                                                        />
                                                     </VStack>
-                                                    <Divider />
                                                 </VStack>
                                             </ScrollView>
 
@@ -693,272 +747,6 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                     {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
                 </Button>
             </Footer>
-            <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
-                <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-
-                    {/* <Box className="px-4 py-2">
-                        <Button onPress={handleClose} variant="outline" className="self-end">
-                            <ButtonText>{t('lottery.close')}</ButtonText>
-                        </Button>
-                    </Box> */}
-
-                    <Box className=" w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-                                        setShowActionSheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
-                            </HStack>
-                            <HStack className="items-center">
-                                <Checkbox
-                                    size="md"
-                                    isInvalid={false}
-                                    isDisabled={false}
-                                    isChecked={showSelected}
-                                    onChange={(value) => setShowSelected(value)}
-                                    value=""
-                                >
-                                    <CheckboxIndicator>
-                                        <CheckboxIcon as={CheckIcon} />
-                                    </CheckboxIndicator>
-                                    <CheckboxLabel>{t('lottery.showSelected')}</CheckboxLabel>
-                                </Checkbox>
-                            </HStack>
-                        </HStack>
-                    </Box>
-                    {/* <ScrollView className="w-full" scrollEnabled={true}>
-                        {
-                            prizeStructureDetails?.map((e, index) => (
-                                <VStack>
-                                    <Text>{e.prizeName}</Text>
-                                    <Checkbox
-                                        size="md"
-                                        isInvalid={false}
-                                        isChecked={values.includes(e.prizeStructureDetailId)}
-                                        isDisabled={false}
-                                        value={''}
-                                        onChange={(value) => {
-                                            if (!values.includes(e.prizeStructureDetailId)) {
-                                                setValues([...values, e.prizeStructureDetailId]);
-                                                setSelectedRewards((prevState) => [
-                                                    ...prevState,
-                                                    {
-                                                        prizeStructureDetailId: e.prizeStructureDetailId,
-                                                        ticketQuantity: 0,
-                                                        prizePrice: e.prizePrice ?? 0,
-                                                        prizeName: e.prizeName ?? '',
-                                                    },
-                                                ]);
-                                            } else {
-                                                setValues((prev) =>
-                                                    prev.filter((item) => item !== e.prizeStructureDetailId)
-                                                );
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.filter(
-                                                        (item) => item.prizeStructureDetailId !== e.prizeStructureDetailId
-                                                    )
-                                                );
-                                            }
-                                        }}
-                                    >
-                                        <CheckboxIndicator>
-                                            <CheckboxIcon as={CheckIcon} />
-                                        </CheckboxIndicator>
-                                    </Checkbox>
-                                </VStack>
-
-
-                            ))
-                        }
-                    </ScrollView> */}
-                    <ScrollView className="w-full" scrollEnabled={true}>
-                        {prizeStructureDetails?.map((e, index) => (
-                            <VStack key={index} className="p-2 gap-5">
-                                <HStack className="justify-between items-center">
-
-                                    <HStack className="flex-1">
-                                        <Pressable onPress={() => {
-                                            if (!values.includes(e.prizeStructureDetailId)) {
-                                                setValues([...values, e.prizeStructureDetailId]);
-                                                setSelectedRewards((prevState) => [
-                                                    ...prevState,
-                                                    {
-                                                        prizeStructureDetailId: e.prizeStructureDetailId,
-                                                        ticketQuantity: null,
-                                                        prizePrice: e.prizePrice ?? 0,
-                                                        prizeName: e.prizeName ?? '',
-                                                    },
-                                                ]);
-                                            } else {
-                                                setValues((prev) =>
-                                                    prev.filter((item) => item !== e.prizeStructureDetailId)
-                                                );
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.filter(
-                                                        (item) => item.prizeStructureDetailId !== e.prizeStructureDetailId
-                                                    )
-                                                );
-                                            }
-                                        }}>
-                                            <HStack className="gap-3">
-                                                <Checkbox
-                                                    size="md"
-                                                    isInvalid={false}
-                                                    isChecked={values.includes(e.prizeStructureDetailId)}
-                                                    isDisabled={false}
-                                                    value={''}
-                                                    onChange={(value) => {
-                                                        if (!values.includes(e.prizeStructureDetailId)) {
-                                                            setValues([...values, e.prizeStructureDetailId]);
-                                                            setSelectedRewards((prevState) => [
-                                                                ...prevState,
-                                                                {
-                                                                    prizeStructureDetailId: e.prizeStructureDetailId,
-                                                                    ticketQuantity: null,
-                                                                    prizePrice: e.prizePrice ?? 0,
-                                                                    prizeName: e.prizeName ?? '',
-                                                                },
-                                                            ]);
-                                                        } else {
-                                                            setValues((prev) =>
-                                                                prev.filter((item) => item !== e.prizeStructureDetailId)
-                                                            );
-                                                            setSelectedRewards((prevState) =>
-                                                                prevState.filter(
-                                                                    (item) => item.prizeStructureDetailId !== e.prizeStructureDetailId
-                                                                )
-                                                            );
-                                                        }
-                                                    }}
-                                                >
-                                                    <CheckboxIndicator>
-                                                        <CheckboxIcon as={CheckIcon} />
-                                                    </CheckboxIndicator>
-                                                </Checkbox>
-                                                <VStack>
-                                                    <Text className="text-base text-typography-900">
-                                                        {new Intl.NumberFormat('de-DE').format(e.prizePrice ?? 0)}
-                                                    </Text>
-                                                    <Text size="sm">{e.prizeName || ''}</Text>
-                                                </VStack>
-                                            </HStack>
-                                        </Pressable>
-                                    </HStack>
-                                    <HStack className="flex-1 gap-2 items-center">
-                                        {/* <Pressable
-                                            onPress={() => {
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.map((item) =>
-                                                        item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                            ? {
-                                                                ...item,
-                                                                ticketQuantity: Math.max((item.ticketQuantity ?? 0) - 1, 0), // Không cho giảm dưới 0
-                                                            }
-                                                            : item
-                                                    )
-                                                );
-                                            }}
-                                        >
-                                            <Icon as={CircleMinus} className="text-typography-500 w-7 h-7" />
-                                        </Pressable>
-
-                                        <TextInput
-                                            style={{
-                                                width: 100,
-                                                height: 35,
-                                                borderWidth: 1,
-                                                borderColor: values.includes(e.prizeStructureDetailId)
-                                                    ? 'gray'
-                                                    : 'lightgray',
-                                                borderRadius: 4,
-                                                paddingLeft: 10,
-                                                paddingRight: 10,
-                                                backgroundColor: values.includes(e.prizeStructureDetailId)
-                                                    ? 'white'
-                                                    : '#f0f0f0',
-                                            }}
-                                            value={
-                                                filterQuantity(e.prizeStructureDetailId)
-                                            }
-                                            editable={values.includes(e.prizeStructureDetailId)}
-                                            onChangeText={(text) => {
-                                                const value = parseInt(text, 10);
-                                                if (!text) {
-                                                    setSelectedRewards((prevState) =>
-                                                        prevState.map((item) =>
-                                                            item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                                ? { ...item, ticketQuantity: 0 }
-                                                                : item
-                                                        )
-                                                    );
-                                                    return;
-                                                }
-                                                if (!isNaN(value)) {
-                                                    setSelectedRewards((prevState) =>
-                                                        prevState.map((item) =>
-                                                            item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                                ? { ...item, ticketQuantity: value }
-                                                                : item
-                                                        )
-                                                    );
-                                                }
-                                            }}
-                                            keyboardType="numeric"
-
-                                        />
-                                        <Pressable
-                                            onPress={() => {
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.map((item) =>
-                                                        item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                            ? { ...item, ticketQuantity: (item.ticketQuantity ?? 0) + 1 }
-                                                            : item
-                                                    )
-                                                );
-                                            }}
-                                        >
-                                            <Icon as={CirclePlus} className="text-typography-500 w-7 h-7" />
-                                        </Pressable> */}
-                                        <CurrencyInput isDisabled={values.includes(e.prizeStructureDetailId)} className="w-full" value={
-                                            filterQuantity(e.prizeStructureDetailId) ?? 0
-                                        } onChange={(value) => {
-                                            setSelectedRewards((prevState) =>
-                                                prevState.map((item) =>
-                                                    item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                        ? { ...item, ticketQuantity: value }
-                                                        : item
-                                                )
-                                            );
-                                        }} />
-                                    </HStack>
-                                </HStack>
-                                <Divider />
-                            </VStack>
-                        ))}
-                    </ScrollView>
-
-                    <Button
-                        className="w-full mx-3 mt-4"
-                        size="md"
-                        variant="solid"
-                        onPress={handleSaveCheckBox}
-                    >
-                        <ButtonText>{t('lottery.choose')}({values.length})</ButtonText>
-                    </Button>
-                </ActionsheetContent>
-            </Actionsheet>
             <CalendarPicker visible={isRecommendedDateCalendarVisible} onClose={function (): void {
                 setRecommendedDateCalendarVisible(false)
             }} onDateSelect={function (date: string): void {
@@ -996,6 +784,17 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
+            {isTicketCheckPopupOpen && (
+                <TicketCheckPopup
+                    isOpen={isTicketCheckPopupOpen}
+                    onClosed={closeTicketCheckPopup}
+                    onChecked={(ticket) => {
+                        const data: TicketRes = {...ticket.ticketDecode, hashTicketId: null}
+                        setTicketIdForAdd(data.ticketId);
+                        _handleCheckTicketInDetail$(data.ticketId, data)
+                    }}
+                />
+            )}
         </View>
     );
 };
