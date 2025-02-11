@@ -35,7 +35,7 @@ import {
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RootStackParamList } from "../../navigation/types";
+import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
@@ -110,7 +110,7 @@ const TicketReturnDeliveryScreen = () => {
     });
 
     const navigate = () => {
-        // navigation.navigate(Paths.TicketTransferExpertiseOrderCreateScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreateTicketReturnDeliveryScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.TicketReturnDeliveryDetailScreen, { id });
@@ -245,7 +245,7 @@ const TicketReturnDeliveryScreen = () => {
             </VStack>
             <Fab
                 size="lg"
-                className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
+                className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >

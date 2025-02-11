@@ -131,6 +131,8 @@ import TotalRewardReport from "../src/screens/total-reward-report/TotalRewardRep
 import TicketRewardTransferAppriseReport from "../src/screens/ticket-reward-transfer-apprise-report/TicketRewardTransferAppriseReport";
 import CreateTicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/create-ticket-distribution-plan";
 import TotalTicketStockInReport from "../src/screens/total-ticket-stock-in-report/TotalTicketStockInReport";
+import { CreatePaymentProposalTicketUnusualScreen } from "@/src/screens/payment-proposal-ticket-unusual/create-payment-proposal-ticket-unusual";
+import { CreateTicketReturnDeliveryScreen } from "@/src/screens/ticket-return-delivery/create-ticket-return-delivery";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -262,6 +264,7 @@ function MainAppComponent() {
                                         <Stack.Screen component={DetailTicketPrintingPlanScreen} name={Paths.DetailTicketPrintingPlanScreen} />
                                         <Stack.Screen component={CreateTicketPrintingPlanScreen} name={Paths.CreateTicketPrintingPlanScreen} />
                                         {/*Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường*/}
+                                        <Stack.Screen component={CreatePaymentProposalTicketUnusualScreen} name={Paths.CreatePaymentProposalTicketUnusualScreen} />
                                         <Stack.Screen component={PaymentProposalTicketUnusualScreen} name={Paths.PaymentProposalTicketUnusualScreen} />
                                         <Stack.Screen component={PaymentProposalTicketUnusualDetailScreen} name={Paths.PaymentProposalTicketUnusualDetailScreen} />
 
@@ -290,6 +293,7 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnCountingCurrentAgencyReportScreen} component={TicketReturnCountingCurrentAgencyReportScreen} />
 
                                         {/* Phiếu bàn giao vé trả lại nhập kho lưu trữ */}
+                                        <Stack.Screen component={CreateTicketReturnDeliveryScreen} name={Paths.CreateTicketReturnDeliveryScreen} />
                                         <Stack.Screen component={TicketReturnDeliveryScreen} name={Paths.TicketReturnDeliveryScreen} />
                                         <Stack.Screen component={TicketReturnDeliveryDetailScreen} name={Paths.TicketReturnDeliveryDetailScreen} />
 

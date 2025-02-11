@@ -41,7 +41,7 @@ import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/C
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { SendIcon } from "lucide-react-native";
+import { Edit, SendIcon } from "lucide-react-native";
 import moment from "moment/moment";
 import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
 import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
@@ -55,7 +55,7 @@ import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-prop
 import { TicketRewardedOrderDetailRes, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
 import * as SunmiPrinterLibrary from '../../index';
 import { Paths } from "../../navigation/paths";
-import { RootStackParamList } from "../../navigation/types";
+import { Actions, RootStackParamList } from "../../navigation/types";
 const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
@@ -65,7 +65,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = usePaymentProposalTicketUnusualUpdateMutation();
     const navigateToEdit = (id: string) => {
-
+        navigation.navigate(Paths.CreatePaymentProposalTicketUnusualScreen, { action: Actions.Edit, id });
     };
     const toast = useToast()
     const [refreshing, setRefreshing] = React.useState(false);
@@ -387,7 +387,14 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                     <MobileHeader
                         title={t('lottery.paymentProposalTicketUnusual')}
                         rightComponent={
-                            null
+                            res?.statusId === "PAYMENT_PROPOSAL_TICKET_UNUSUAL_STATUS_DONE"
+                                ? null
+                                :
+                                res?.paymentProposalTicketUnusualId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res.paymentProposalTicketUnusualId)}>
+                                        <Icon as={Edit} className="text-primary" size='xl' />
+                                    </Pressable>
+                                ) : null
                         }
                     />
 

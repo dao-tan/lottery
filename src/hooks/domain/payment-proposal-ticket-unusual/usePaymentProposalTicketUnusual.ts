@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { RewardOrderParams } from '../ticket-reward-order/types';
-import { PaymentProposalTicketUnusualParams, PaymentProposalTicketUnusualUpdateReq, PaymentProposalTicketUnusualWorkflowUpdateReq } from './types';
+import { PaymentProposalTicketUnusualCreateReq, PaymentProposalTicketUnusualParams, PaymentProposalTicketUnusualUpdateReq, PaymentProposalTicketUnusualWorkflowUpdateReq } from './types';
 import { PaymentProposalTicketUnusualRepository } from './paymentProposalTicketUnusualRepo';
 
 
@@ -9,6 +9,7 @@ import { PaymentProposalTicketUnusualRepository } from './paymentProposalTicketU
 const enum PaymentProposalTicketUnusualQueryKey {
   getAllPaymentProposalTicketUnusual = 'getAllPaymentProposalTicketUnusual',
   getByIdPaymentProposalTicketUnusual = 'getByIdPaymentProposalTicketUnusual',
+  getDetail = 'getDetail',
 }
 export { PaymentProposalTicketUnusualQueryKey as TicketRewardOrderQueryKey };
 
@@ -57,6 +58,39 @@ const usePaymentProposalTicketUnusualUpdateWorkFlowMutation = () => {
     },
   });
 };
+const usePaymentProposalTicketUnusualCreateMutation = () => {
+    const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (req: PaymentProposalTicketUnusualCreateReq) => {
+      try {
+        const response = await PaymentProposalTicketUnusualRepository.create(req);
+        return response;
+      } catch (error:any) {
+        console.log(error);
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+    onError: (error: any) => {
+     // console.error("Error creating ticket reward order:", error.message);
+    },
+     onSuccess: () => {
+       client.invalidateQueries({
+        queryKey: [PaymentProposalTicketUnusualQueryKey.getAllPaymentProposalTicketUnusual],
+      });
+    },
+  });
+};
+const useGetDetails = (startDate?: string| null, endDate?:string| null )=>{
+  return useQuery({
+    enabled:!!startDate && !!endDate, 
+    queryKey: [PaymentProposalTicketUnusualQueryKey.getDetail, startDate,endDate],
+    queryFn: () => PaymentProposalTicketUnusualRepository.getDetail(startDate, endDate),
+  });
+}
 export const usePaymentProposalTicketUnusual = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: PaymentProposalTicketUnusualQueryKey[]) =>
@@ -69,6 +103,8 @@ export const usePaymentProposalTicketUnusual = () => {
     useGetAllPaymentProposalTicketUnusualQuery,
     usePaymentProposalTicketUnusualByIdQuery,
     usePaymentProposalTicketUnusualUpdateMutation,
-    usePaymentProposalTicketUnusualUpdateWorkFlowMutation
+    usePaymentProposalTicketUnusualUpdateWorkFlowMutation,
+    usePaymentProposalTicketUnusualCreateMutation,
+    useGetDetails
   };
 };

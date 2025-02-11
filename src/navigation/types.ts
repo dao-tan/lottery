@@ -73,6 +73,7 @@ export type RootStackParamList = {
   [Paths.DetailTicketPrintingPlanScreen]: { id: string };
   [Paths.CreateTicketPrintingPlanScreen]: { action: Actions, id?: string };
   //Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường
+  [Paths.CreatePaymentProposalTicketUnusualScreen]: { action: Actions, id?: string };
   [Paths.PaymentProposalTicketUnusualScreen]: undefined;
   [Paths.PaymentProposalTicketUnusualDetailScreen]: { id: string };
 
@@ -98,6 +99,7 @@ export type RootStackParamList = {
   [Paths.TicketReturnCountingCurrentAgencyReportScreen]: undefined
 
   // Phiếu bàn giao vé trả lại nhập kho lưu trữ
+  [Paths.CreateTicketReturnDeliveryScreen]: { action: Actions, id?: string };
   [Paths.TicketReturnDeliveryScreen]: undefined;
   [Paths.TicketReturnDeliveryDetailScreen]: { id: string };
   // Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết (đại lý)

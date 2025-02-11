@@ -1,25 +1,25 @@
-﻿import React, {Fragment, useEffect, useState} from 'react';
-import {RouteProp, useNavigation} from "@react-navigation/native";
-import {Actions, RootStackParamList} from "@/src/navigation/types";
-import {Paths} from "@/src/navigation/paths";
-import {z} from "zod";
-import {t} from "i18next";
-import {useUser} from "@/src/hooks";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import {Box, Button, ButtonText, Divider, HStack, Icon, Pressable, ScrollView, Text, View, VStack} from "@common-ui";
+﻿import React, { Fragment, useEffect, useState } from 'react';
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
+import { Paths } from "@/src/navigation/paths";
+import { z } from "zod";
+import { t } from "i18next";
+import { useUser } from "@/src/hooks";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { Box, Button, ButtonText, Divider, HStack, Icon, Pressable, ScrollView, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import {ActivityIndicator, Keyboard, RefreshControl} from "react-native";
+import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import {useFieldArray, useForm} from "react-hook-form";
-import {zodResolver} from "@hookform/resolvers/zod";
-import {useCommonCode} from "@/src/hooks/domain/common-code/use-common-code";
-import {useTicketType} from "@/src/hooks/domain/ticket-type/use-ticket-type";
+import { useFieldArray, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
+import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
 import moment from "moment";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
-import {CirclePlus} from "lucide-react-native";
+import { CirclePlus } from "lucide-react-native";
 import {
     useTicketReturnCounting1StOrder
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
@@ -109,7 +109,8 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
             isUsed: true,
             ticketReturnCounting1stOrderIsBoardOfSupervisorMembers: [],
             ticketReturnCounting1stOrderMembers: [],
-            ticketReturnCounting1stOrderDetails: []
+            ticketReturnCounting1stOrderDetails: [],
+            ticketReturnCounting1stOrderDate: new Date().toISOString(),
         },
     }); // use form
     const {
@@ -194,7 +195,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
 
 
     const onSubmit = async () => {
-        const payload = {...getValues()} as TicketReturnCounting1stOrderCreateReq;
+        const payload = { ...getValues() } as TicketReturnCounting1stOrderCreateReq;
 
 
         if (!payload.ticketReturnCounting1stOrderDate || !payload.zoneId || !payload.ticketTypePriceId || !payload.ticketPeriodId) { alert(t('lottery.pleaseEnterFullRequired')); return; }

@@ -483,7 +483,11 @@
       "amountToBePaid": "Số tiền phải chi",
       "quantityReceive*": "SL nhận",
       "confirmRequest": "Xác nhận yêu cầu",
-      "confirmTicketReturnAndRetrievalRecordFromAgent": "Xác nhận biên bản thu hồi vé trả lại từ đại lý?\nThao tác xác nhận không thể hoàn tác.\nÔng(Bà) có chắc muốn xác nhận biên bản thu hồi này?"
+      "confirmTicketReturnAndRetrievalRecordFromAgent": "Xác nhận biên bản thu hồi vé trả lại từ đại lý?\nThao tác xác nhận không thể hoàn tác.\nÔng(Bà) có chắc muốn xác nhận biên bản thu hồi này?",
+      "addPaymentProposalTicketUnusual": "Tạo mới Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
+      "unusualTicketDetail": "Chi tiết vé",
+      "unit": "Đơn vị",
+      "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm"
     },
     "com": {
       "redundant": "Thừa",
@@ -545,7 +549,9 @@
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
       "searchByTotalVotes": "Tìm theo số phiếu tổng hợp",
       "ticketNotFound": "Không tìm thấy vé",
-      "ticketsNotMatchReward": "Vé không trùng khớp giải trúng"
+      "ticketsNotMatchReward": "Vé không trùng khớp giải trúng",
+      "countedDateIsAlreadyExisted": "Ngày kiểm đếm đã được khai báo",
+      "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống."
     }
   }
 }
