@@ -79,8 +79,8 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
         endDate: z.string().min(1, t("lottery.required"),),
         description: z.string(),
         ticketTypeName: z.string(),
-        requestByName : z.string(),
-        requestByDepartmentName : z.string(),
+        requestByName: z.string(),
+        requestByDepartmentName: z.string(),
         ticketTypePriceName: z.string(),
     });
     const [createReq, setCreateReq] = React.useState<PaymentProposalTicketUnusualRes>({
@@ -109,13 +109,15 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const [requestByDepartmentName, setRequestByDepartmentName] = useState<string>('');
 
     useEffect(() => {
+        console.log(currentUser);
+
         createReq.requestById = currentUser.id
         createReq.requestByName = currentUser?.fullName
         createReq.requestByDepartmentName = currentUser?.department?.departmentName;
         setValue('requestByName', createReq.requestByName)
         setValue('requestByDepartmentName', createReq.requestByDepartmentName)
-    },[currentUser])
-    
+    }, [currentUser])
+
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -130,9 +132,9 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const { useGetAllUserQuery } = useUser();
     const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, refetch: getAllUser } = useGetAllUserQuery();
     const { data: ticketTypes, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
-    
+
     useEffect(() => {
-        if(action === Actions.New && ticketTypes && ticketTypes.length > 0){
+        if (action === Actions.New && ticketTypes && ticketTypes.length > 0) {
             createReq.ticketTypePriceId = ticketTypes[0]?.ticketTypePriceId;
             setValue('ticketTypePriceName', ticketTypes[0]?.name)
         }
@@ -161,19 +163,19 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     useEffect(() => {
         if (isDetailSuccess && res && action == Actions.Edit) {
             reset({
-                paymentProposalTicketUnusualId: res.paymentProposalTicketUnusualId??'',
-                startDate: res.startDate??'',
-                endDate: res.endDate??'',
-                paymentProposalTicketUnusualDate: res.paymentProposalTicketUnusualDate??'',
-                description: res.description??'',
-                requestByDepartmentName: res.requestByDepartmentName??'',
-                requestByName: res.requestByName??'',
-                ticketTypeName: res.ticketTypeName??'',
-                ticketTypePriceName: res.ticketTypePriceName??'',
+                paymentProposalTicketUnusualId: res.paymentProposalTicketUnusualId ?? '',
+                startDate: res.startDate ?? '',
+                endDate: res.endDate ?? '',
+                paymentProposalTicketUnusualDate: res.paymentProposalTicketUnusualDate ?? '',
+                description: res.description ?? '',
+                requestByDepartmentName: res.requestByDepartmentName ?? '',
+                requestByName: res.requestByName ?? '',
+                ticketTypeName: res.ticketTypeName ?? '',
+                ticketTypePriceName: res.ticketTypePriceName ?? '',
             });
             setCreateReq(res);
         }
-    }, [res,isDetailSuccess])
+    }, [res, isDetailSuccess])
 
 
     const { mutateAsync: update, isSuccess: isUpdateSuccess, } = usePaymentProposalTicketUnusualUpdateMutation();
@@ -190,7 +192,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             values.includes(e.prizeStructureDetailId)
         )
         : prizeStructureByIdRes?.prizeStructureDetails;
-    const [ error, setError ] = useState<{
+    const [error, setError] = useState<{
         message: string;
         title: string;
     }>(null);
@@ -214,14 +216,14 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
 
         if (action == Actions.New) {
             console.log(createReq);
-            const paymentProposalTicketUnusualCreateReq : PaymentProposalTicketUnusualCreateReq = createReq
+            const paymentProposalTicketUnusualCreateReq: PaymentProposalTicketUnusualCreateReq = createReq
             try {
                 setIsLoading(true)
                 await create(paymentProposalTicketUnusualCreateReq)
                 setIsLoading(false);
             } catch (error) {
                 if (error) {
-                    setError({title: 'lottery.error', message: error});
+                    setError({ title: 'lottery.error', message: error });
                     setIsDialogOpenError(true);
                     setIsLoading(false);
                 }
@@ -262,7 +264,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             }
         });
         await getDetail();
-        if (details && details.length !=0) {
+        if (details && details.length != 0) {
             details.forEach((item) => {
                 if (!Array.from(detailData).some(detail => detail.prizePrice === item.prizePrice && detail.ticketNumber === item.ticketNumber && detail.ticketCharacters === item.ticketCharacters && detail.ticketPeriodId === item.ticketPeriodId)) {
                     detailData.add({
@@ -301,7 +303,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
         setIsDialogOpen(false);
         navigation.goBack();
     }
-    
+
     useEffect(() => {
         if (isCreateSuccess) {
             setIsDialogOpen(true);
@@ -370,12 +372,12 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const showCountingEndDateCalendar = () => {
         setCountingEndDateCalendarVisible(true);
     };
-    
+
     const filterQuantity = (prizeStructureDetailId: string) => {
         return selectedRewards.find(d => d.prizeStructureDetailId === prizeStructureDetailId)?.ticketQuantity;
 
     }
-    
+
     const onScanTicket = (urlScan: string) => {
         // let result = '';
         // const url = urlScan;
@@ -449,134 +451,134 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                 />
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
-                        { isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                         (
-                            <ScrollView showsVerticalScrollIndicator={false}
-                                contentContainerStyle={{
-                                    paddingBottom: 160,
-                                    flexGrow: 1,
-                                }}>
-                                <VStack className="gap-4 p-4 w-full">
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="paymentProposalTicketUnusualId"
-                                        control={control}
-                                        placeholder="lottery.autoGenerateCode"
-                                        label="lottery.voteNumber"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={isLoading || action == Actions.Edit}
-                                        validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            createReq.paymentProposalTicketUnusualId = value
-                                        }}
-                                    />
-                                    <Pressable onPress={showRecommendedDateCalendar}>
+                        {isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                            (
+                                <ScrollView showsVerticalScrollIndicator={false}
+                                    contentContainerStyle={{
+                                        paddingBottom: 160,
+                                        flexGrow: 1,
+                                    }}>
+                                    <VStack className="gap-4 p-4 w-full">
                                         <CmFormInput
                                             className="w-full"
-                                            name="paymentProposalTicketUnusualDate"
+                                            name="paymentProposalTicketUnusualId"
                                             control={control}
-                                            label="lottery.recommendedDate"
+                                            placeholder="lottery.autoGenerateCode"
+                                            label="lottery.voteNumber"
                                             handleKeyPress={handleKeyPress}
                                             errors={errors}
-                                            isReadOnly={true}
+                                            isReadOnly={isLoading || action == Actions.Edit}
                                             validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showRecommendedDateCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <Pressable onPress={showCountingStartDateCalendar}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="startDate"
-                                            control={control}
-                                            label="lottery.countingDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCountingStartDateCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <Pressable onPress={showCountingEndDateCalendar}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="endDate"
-                                            control={control}
-                                            label="lottery.countingDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCountingEndDateCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
-
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="ticketTypeName"
-                                        control={control}
-                                        label="lottery.ticketType"
-                                        type="text"
-                                        isReadOnly={true}
-                                        validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="ticketTypePriceName"
-                                        control={control}
-                                        label="lottery.faceValue"
-                                        isReadOnly={Actions.Edit == action}
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                        type="select"
-                                        isRequired={true}
-                                        options={ticketTypes?.map((e) => ({
-                                            label: e.name ?? '',
-                                            value: e.ticketTypePriceId ?? "",
-                                        }))}
-                                    />
-
-                                    <CmFormInput
-                                        isReadOnly={true}
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="requestByName"
-                                        control={control}
-                                        label="lottery.proponent"
-                                        type="text"
-                                        validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                        defaultValue= {createReq.requestByName}
-                                    />
-                                    <CmFormInput
-                                        isReadOnly={true}
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="requestByDepartmentName"
-                                        control={control}
-                                        label="lottery.unit"
-                                        type="text"
-                                        validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                        defaultValue= {createReq.requestByDepartmentName}
-                                        
-                                    />
-                                    <Text className="text-lg text-black font-medium">
-                                        {t('lottery.note')}
-                                    </Text>
-                                    <Textarea size="lg" isReadOnly={isLoading}>
-                                        <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
-                                            onChangeText={(value) => {
-                                                createReq.description = value;
-
+                                            onInputChange={function (value: string): void {
+                                                createReq.paymentProposalTicketUnusualId = value
                                             }}
                                         />
-                                    </Textarea>
-                                </VStack>
+                                        <Pressable onPress={showRecommendedDateCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="paymentProposalTicketUnusualDate"
+                                                control={control}
+                                                label="lottery.recommendedDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showRecommendedDateCalendar()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <Pressable onPress={showCountingStartDateCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="startDate"
+                                                control={control}
+                                                label="lottery.countingDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCountingStartDateCalendar()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <Pressable onPress={showCountingEndDateCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="endDate"
+                                                control={control}
+                                                label="lottery.countingDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCountingEndDateCalendar()}
+                                                type="datepicker" />
+                                        </Pressable>
 
-                            </ScrollView>
-                        )}
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="ticketTypeName"
+                                            control={control}
+                                            label="lottery.ticketType"
+                                            type="text"
+                                            isReadOnly={true}
+                                            validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketTypePriceName"
+                                            control={control}
+                                            label="lottery.faceValue"
+                                            isReadOnly={Actions.Edit == action}
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                            type="select"
+                                            isRequired={true}
+                                            options={ticketTypes?.map((e) => ({
+                                                label: e.name ?? '',
+                                                value: e.ticketTypePriceId ?? "",
+                                            }))}
+                                        />
+
+                                        <CmFormInput
+                                            isReadOnly={true}
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="requestByName"
+                                            control={control}
+                                            label="lottery.proponent"
+                                            type="text"
+                                            validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                            defaultValue={createReq.requestByName}
+                                        />
+                                        <CmFormInput
+                                            isReadOnly={true}
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="requestByDepartmentName"
+                                            control={control}
+                                            label="lottery.unit"
+                                            type="text"
+                                            validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                            defaultValue={createReq.requestByDepartmentName}
+
+                                        />
+                                        <Text className="text-lg text-black font-medium">
+                                            {t('lottery.note')}
+                                        </Text>
+                                        <Textarea size="lg" isReadOnly={isLoading}>
+                                            <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
+                                                onChangeText={(value) => {
+                                                    createReq.description = value;
+
+                                                }}
+                                            />
+                                        </Textarea>
+                                    </VStack>
+
+                                </ScrollView>
+                            )}
 
                     </VStack>
                 )}
@@ -612,67 +614,67 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                             <ScrollView className="flex-1">
                                                 <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between m-3" space="sm">
                                                     <Divider />
-                                                        <VStack className="gap-7 py-4">
-                                                            <HStack className="justify-between ">
-                                                                <Pressable onPress={() => {
-                                                                    setCreateReq((prev) => ({
-                                                                        ...prev,
-                                                                        paymentProposalTicketUnusualDetails : createReq.paymentProposalTicketUnusualDetails.filter(item => (item.ticketNumber + item.ticketCharacters) !== (e.ticketNumber + e.ticketCharacters))
-                                                                    }))
-                                                                }}>
-                                                                    <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
+                                                    <VStack className="gap-7 py-4">
+                                                        <HStack className="justify-between ">
+                                                            <Pressable onPress={() => {
+                                                                setCreateReq((prev) => ({
+                                                                    ...prev,
+                                                                    paymentProposalTicketUnusualDetails: createReq.paymentProposalTicketUnusualDetails.filter(item => (item.ticketNumber + item.ticketCharacters) !== (e.ticketNumber + e.ticketCharacters))
+                                                                }))
+                                                            }}>
+                                                                <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
 
-                                                                </Pressable>
-                                                                <Text className="text-md font-medium text-typography-900">
-                                                                    {t('lottery.prize(d)')}
-                                                                </Text>
-                                                                <Text className="text-md text-typography-900">
-                                                                    {toDotNumberUnit(e.prizePrice)}
-                                                                </Text>
-                                                            </HStack>
-                                                            <HStack className="justify-between ">
-                                                                <Text className="text-md font-medium text-typography-900">
-                                                                    {t('lottery.symbol')}
-                                                                </Text>
-                                                                <Text className="text-md  text-typography-900">
-                                                                    {e.ticketPeriodId}
-                                                                </Text>
-                                                            </HStack>
-                                                            <HStack className="justify-between ">
-                                                                <Text className="text-md font-medium text-typography-900">
-                                                                    {t('lottery.rewardDate')}
-                                                                </Text>
-                                                                <Text className="text-md  text-typography-900">
-                                                                    {e.rewardDate ? moment(e.rewardDate).format('DD/MM/yyyy') : '_'}
-                                                                </Text>
-                                                            </HStack>
-                                                            <HStack className="justify-between ">
-                                                                <Text className="text-md font-medium text-typography-900">
-                                                                    {t('lottery.ticketNumber')}
-                                                                </Text>
-                                                                <Text className="text-md text-typography-900">
-                                                                    {e.ticketNumber}
-                                                                </Text>
-                                                            </HStack>
-                                                            <HStack className="justify-between ">
-                                                                <Text className="text-md font-medium text-typography-900">
-                                                                    {t('lottery.serial')}
-                                                                </Text>
-                                                                <Text className="text-md text-typography-900">
-                                                                    {e.ticketCharacters}
-                                                                </Text>
-                                                            </HStack>
+                                                            </Pressable>
                                                             <Text className="text-md font-medium text-typography-900">
-                                                                {t('lottery.ticketCurrentStatus')}
+                                                                {t('lottery.prize(d)')}
+                                                            </Text>
+                                                            <Text className="text-md text-typography-900">
+                                                                {toDotNumberUnit(e.prizePrice)}
+                                                            </Text>
+                                                        </HStack>
+                                                        <HStack className="justify-between ">
+                                                            <Text className="text-md font-medium text-typography-900">
+                                                                {t('lottery.symbol')}
                                                             </Text>
                                                             <Text className="text-md  text-typography-900">
-                                                                {e.content}
+                                                                {e.ticketPeriodId}
                                                             </Text>
-                                                        </VStack>
+                                                        </HStack>
+                                                        <HStack className="justify-between ">
+                                                            <Text className="text-md font-medium text-typography-900">
+                                                                {t('lottery.rewardDate')}
+                                                            </Text>
+                                                            <Text className="text-md  text-typography-900">
+                                                                {e.rewardDate ? moment(e.rewardDate).format('DD/MM/yyyy') : '_'}
+                                                            </Text>
+                                                        </HStack>
+                                                        <HStack className="justify-between ">
+                                                            <Text className="text-md font-medium text-typography-900">
+                                                                {t('lottery.ticketNumber')}
+                                                            </Text>
+                                                            <Text className="text-md text-typography-900">
+                                                                {e.ticketNumber}
+                                                            </Text>
+                                                        </HStack>
+                                                        <HStack className="justify-between ">
+                                                            <Text className="text-md font-medium text-typography-900">
+                                                                {t('lottery.serial')}
+                                                            </Text>
+                                                            <Text className="text-md text-typography-900">
+                                                                {e.ticketCharacters}
+                                                            </Text>
+                                                        </HStack>
+                                                        <Text className="text-md font-medium text-typography-900">
+                                                            {t('lottery.ticketCurrentStatus')}
+                                                        </Text>
+                                                        <Text className="text-md  text-typography-900">
+                                                            {e.content}
+                                                        </Text>
+                                                    </VStack>
                                                     <Divider />
                                                 </VStack>
                                             </ScrollView>
-                    
+
                                         </VStack>
                                     ))
                                 }
