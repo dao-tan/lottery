@@ -125,7 +125,7 @@ import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-repor
 import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriodReport";
 import AggregateCountedTicketOrderScreen
     from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
-import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
+import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 import TicketPeriodConsumedReport from "../src/screens/ticket-period-consumed-report/TicketPeriodConsumedReport";
 import TotalRewardReport from "../src/screens/total-reward-report/TotalRewardReport";
 import TicketRewardTransferAppriseReport from "../src/screens/ticket-reward-transfer-apprise-report/TicketRewardTransferAppriseReport";

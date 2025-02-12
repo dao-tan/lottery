@@ -1,16 +1,4 @@
 import {
-    Text,
-    VStack,
-    ScrollView,
-    Box,
-    View,
-    Divider,
-    Heading,
-    Icon,
-    Pressable,
-    Button,
-    ButtonText,
-    TrashIcon,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -18,47 +6,51 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
     CloseIcon,
-    useToast
+    Divider,
+    Heading,
+    Icon,
+    Pressable,
+    ScrollView,
+    Text,
+    TrashIcon,
+    View,
+    VStack
 } from "../../components/ui";
 
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { t } from "i18next";
+import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
-import { t } from "i18next";
-import MobileHeader from "../../components/ui/header/header";
-import { RouteProp, useNavigation } from "@react-navigation/native";
-import { Paths } from "../../navigation/paths";
-import { RootStackParamList } from "../../navigation/types";
-import { PrinterIcon, SendIcon } from "lucide-react-native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import CmProcess from "../../components/system/system-approval-list/cm-process";
-import Refresh from "../../components/ui/error/error";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
-import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
+import MobileHeader from "../../components/ui/header/header";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
 
 // import { useTicketReturnDelivery } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 // import { TicketReturnDeliveryDetailRes, TicketReturnDeliveryRes, TicketReturnDeliveryUpdateReq, TicketReturnDeliveryUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { HStack } from '@/src/components/ui/hstack';
-import { Footer } from "@expo/html-elements";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
+import { ReturnTicketTransferStorageOrderItemDetailIRes, ReturnTicketTransferStorageOrderReq, ReturnTicketTransferStorageOrderWorkflowUpdateReq } from "@/src/hooks/domain/return-ticket-transfer-order/type";
 import { useReturnTicketTransferOrder } from "@/src/hooks/domain/return-ticket-transfer-order/use-return-ticket-transfer-order";
-import { ReturnTicketTransferStorageOrderItemDetailIRes } from "@/src/hooks/domain/return-ticket-transfer-order/type";
+import { Footer } from "@expo/html-elements";
 import { flattenDeep, uniq } from "lodash";
 import moment from "moment";
-interface TableChildrendData {
-    prizeStructureDetailId: string | null;
-    prizePrice: number;
-    quantity: number | null;
-}
-
 export interface GroupedPackageViewGrouped {
     id: string;
     name: string;
     totalTickets: number | null;
     packages: GroupedPackageView[];
 }
-
 export interface GroupedPackageView {
     rowSpan: number;
     id: string; // ID nguoi
@@ -81,9 +73,12 @@ export interface GroupedPackageView {
 const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-
+    
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const { useGetByIdReturnTicketTransferOrderQuery } = useReturnTicketTransferOrder();
+    const { useGetByIdReturnTicketTransferOrderQuery, useReturnTicketTransferOrderUpdateMutation, useReturnTicketTransferOrderUpdateWorkFlowMutation } = useReturnTicketTransferOrder();
+    const { mutateAsync } = useReturnTicketTransferOrderUpdateMutation();
+    const { mutateAsync: updateProcess } = useReturnTicketTransferOrderUpdateWorkFlowMutation();
+
     const { data: res, isLoading, isError, refetch } = useGetByIdReturnTicketTransferOrderQuery(route.params.id);
 
     const [total, setTotal] = useState<{ codeNumber: number | null, packageCode: number | null, countedQuantity: number | null }>({ codeNumber: null, packageCode: null, countedQuantity: null });
@@ -125,13 +120,15 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
     }
 
     const groupByPackageCode = (data: ReturnTicketTransferStorageOrderItemDetailIRes[], chunkSize: number): GroupedPackageView[] => {
-        // let totalTickets = 0
         const grouped = data.reduce((acc, curr) => {
             const { packageCodes, countedQuantity, codeNumber, performerId, performerName, ticketReturnCounting2stOrderDetailId,
                 returnTicketTransferStorageOrderDetailId,
                 returnTicketTransferStorageOrderId,
                 ticketReturnOrderId } = curr;
-
+    
+            if (!packageCodes || !performerId) {
+                return acc;
+            }
             for (let index = 0; index < packageCodes.length; index++) {
                 const packageCode = packageCodes[index];
                 if (!acc[`${performerId}:${packageCode}`]) {
@@ -149,7 +146,6 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                         returnTicketTransferStorageOrderId: returnTicketTransferStorageOrderId
                     };
                 }
-
                 acc[`${performerId}:${packageCode}`].details.push(codeNumber);
                 acc[`${performerId}:${packageCode}`].codeNumberPerBag = acc[`${performerId}:${packageCode}`].details.length;
                 acc[`${performerId}:${packageCode}`].ticketPerCodeNumber = acc[`${performerId}:${packageCode}`].details.map(e => ({
@@ -158,9 +154,10 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                     ticketReturnCounting2stOrderDetailId: data.find(t => t.codeNumber == e)?.ticketReturnCounting2stOrderDetailId ?? 0
                 })).filter(e => e.codeNumber !== null);
             }
-            // totalTickets += countedQuantity || 0;
-            acc[`${performerId}:${packageCodes[0]}`].ticketPerBag += countedQuantity || 0;
-
+    
+            if (acc[`${performerId}:${packageCodes[0]}`] && acc[`${performerId}:${packageCodes[0]}`].ticketPerBag != null) {
+                acc[`${performerId}:${packageCodes[0]}`].ticketPerBag += countedQuantity ?? 0;
+            }
             return acc;
         }, {});
 
@@ -236,87 +233,46 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
             await refetch();
         }, 2000);
     }, []);
-
-
-    //
-    const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
-    const [totalChildQuantity, setTotalChildQuantity] = useState<number>(0);
-    const [totalChildValue, setTotalChildValue] = useState<number>(0);
-
-    const [totalDetailQuantity, settotalDetailQuantity] = useState<number>(0);
-    const [totalDetailValue, settotalDetailValue] = useState<number>(0);
-
-    const calculateChild = (data: TableChildrendData[]) => {
-        const totalQuantity = data.reduce((acc, item) => {
-            return acc + (item.quantity ?? 0);
-        }, 0);
-        const totalValue = data.reduce((acc, item) => {
-            return acc + (item.prizePrice * (item.quantity ?? 0));
-        }, 0);
-        setTotalChildQuantity(totalQuantity);
-        setTotalChildValue(totalValue);
-    }
-
-    // const calculateDetail = (data: TicketReturnDeliveryDetailRes[]) => {
-    //     const totalQuantity = data.reduce((acc, item) => {
-    //         return acc + (item.quantity ?? 0);
-    //     }, 0);
-    //     const totalValue = data.reduce((acc, item) => {
-    //         return acc + (item.prizePrice * (item.quantity ?? 0));
-    //     }, 0);
-    //     settotalDetailQuantity(totalQuantity);
-    //     settotalDetailValue(totalValue);
-    // }
-
-    // const { mutateAsync } = useUpdateTicketReturnDeliveryMutation();
-    // const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
-    const toast = useToast()
     const [refreshing, setRefreshing] = useState(false);
     const [isDelete, setIsDelete] = useState(false);
     const [isRecall, setIsRecall] = useState(false);
 
-
-    const onPressDetail = (childDatas: TableChildrendData[]) => {
-        calculateChild(childDatas);
-        setChildrendData(childDatas)
-        setModalVisible(true);
-    }
     const handleUpdateWorkflow = async (requestId?: string) => {
-        // const req = {
-        //     requestId
-        // } as TicketReturnDeliveryUpdateWorkflowRequestReq;
-        // if (!res?.ticketTransferExpertiseOrderId) {
-        //     alert('Mã phiếu chưa hợp lệ');
-        //     return;
-        // };
-        // try {
-        //     await updateProcess({ id: res?.ticketTransferExpertiseOrderId!, request: req });
-        //     setIsDialogOpen(false);
-        // } catch (e) {
-        //     alert('Quy trình duyệt chưa được cập nhật');
-        //     console.log(e);
-        // }
+        const req = {
+            requestId
+        } as ReturnTicketTransferStorageOrderWorkflowUpdateReq;
+        if (!res?.returnTicketTransferStorageOrderId) {
+            alert('Mã phiếu chưa hợp lệ');
+            return;
+        };
+        try {
+            await updateProcess({ id: res?.returnTicketTransferStorageOrderId!, body: req });
+            setIsDialogOpen(false);
+        } catch (e) {
+            alert('Quy trình duyệt chưa được cập nhật');
+            console.log(e);
+        }
     }
     const handleRecall = async () => {
-        // const req = {
-        //     requestId: null
-        // } as TicketReturnDeliveryUpdateWorkflowRequestReq;
-        // if (!res?.ticketTransferExpertiseOrderId) {
-        //     alert('Mã phiếu chưa hợp lệ');
-        //     return;
-        // };
-        // try {
-        //     await updateProcess({ id: res?.ticketTransferExpertiseOrderId!, request: req });
-        //     // setIsDialogOpen(false);
-        //     setIsRecall(false)
-        // } catch (e) {
-        //     alert('Quy trình duyệt chưa được cập nhật');
-        //     console.log(e);
-        // }
+        const req = {
+            requestId: null
+        } as ReturnTicketTransferStorageOrderWorkflowUpdateReq;
+        if (!res?.returnTicketTransferStorageOrderId) {
+            alert('Mã phiếu chưa hợp lệ');
+            return;
+        };
+        try {
+            await updateProcess({ id: res?.returnTicketTransferStorageOrderId!, body: req });
+            // setIsDialogOpen(false);
+            setIsRecall(false)
+        } catch (e) {
+            alert('Quy trình duyệt chưa được cập nhật');
+            console.log(e);
+        }
     }
     const handleUpdateStatus = async (status: string) => {
         // const req = res as TicketReturnDeliveryUpdateReq;
-        // req.statusId = status ?? 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW';
+        // req.statusId = status ?? 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_NEW';
         // console.log(req);
         // if (!req.ticketTransferExpertiseOrderId) {
         //     alert('Lỗi dữ liệu, vui lòng thử lại sau');
@@ -331,115 +287,19 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
         // }
     }
     const handleDelete = async () => {
-        // const req = res as TicketReturnDeliveryUpdateReq;
-        // req.isUsed = false;
-        // if (!req.ticketTransferExpertiseOrderId) {
-        //     alert('Lỗi dữ liệu, vui lòng thử lại sau');
-        // }
-        // await mutateAsync({ id: req.ticketTransferExpertiseOrderId!, req: req });
-        // navigation.goBack();
+        const req = res as ReturnTicketTransferStorageOrderReq;
+        req.isUsed = false;
+        if (!req.returnTicketTransferStorageOrderId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        await mutateAsync({ id: req.returnTicketTransferStorageOrderId!, body: req });
+        navigation.goBack();
     }
-    const [modalVisible, setModalVisible] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    // const onPressPrintTable = useCallback(async (res: TicketReturnDeliveryRes) => {
-    //     try {
-    //         setIsLoadingPrint(true);
-    //         await onPressPrepare();
-    //         SunmiPrinterLibrary.setTextStyle('bold', true);
-    //         SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước'); // Bold company name
-    //         SunmiPrinterLibrary.lineWrap(1);
-    //         SunmiPrinterLibrary.setTextStyle('bold', true);
-    //         SunmiPrinterLibrary.printText('Phiếu thanh toán')
-    //         SunmiPrinterLibrary.lineWrap(1)
-    //         SunmiPrinterLibrary.setTextStyle('bold', false);
-    //         // const {
-    //         //     serialNumber,
-    //         //     printerVersion,
-    //         //     serviceVersion,
-    //         //     printerModal,
-    //         //     paperWidth,
-    //         //     pixelWidth,
-    //         // } = await SunmiPrinterLibrary.getPrinterInfo()
-
-    //         const widths = [30, 25]
-    //         SunmiPrinterLibrary.printColumnsString(
-    //             ['Mã phiếu:', res?.ticketTransferExpertiseOrderId ?? '',],
-    //             widths,
-    //             ['left', 'left'],
-
-    //         )
-    //         SunmiPrinterLibrary.printColumnsString(
-    //             ['Ngày lập:', !res?.bankTransferRequestOrderDate ? '' : new Date(res?.paymentOrderDate!).toLocaleDateString('vi-VN'),],
-    //             widths,
-    //             ['left', 'left'],
-
-    //         )
-
-    //         SunmiPrinterLibrary.printColumnsString(
-    //             ['Khách hàng:', res.businessAgencyName,],
-    //             widths,
-    //             ['left', 'left'],
-
-    //         )
-    //         SunmiPrinterLibrary.printColumnsString(
-    //             ['NV ủy quyền:', res?.businessAgencyMemberName ?? '',],
-    //             widths,
-    //             ['left', 'left'],
-
-    //         )
-    //         SunmiPrinterLibrary.lineWrap(1)
-    //         SunmiPrinterLibrary.printQRCode(res?.ticketTransferExpertiseOrderId ?? '', 8, 'middle')
-    //         SunmiPrinterLibrary.lineWrap(3)
-    //         SunmiPrinterLibrary.cutPaper()
-    //         setIsLoadingPrint(false);
-    //     } catch (error) {
-    //         setIsLoadingPrint(false);
-    //         console.warn(error)
-    //     }
-    // }, [toast])
 
 
-    // const onPressPrepare = async () => {
-    //     const isPrepared: boolean = await SunmiPrinterLibrary.prepare()
-    //     toast.show({
-    //         placement: "top right",
-    //         render: ({ id }) => {
-    //             return (
-    //                 <Toast nativeID={id}>
-    //                     <ToastTitle>{`Vui lòng chờ!`}</ToastTitle>
-    //                 </Toast>
-    //             );
-    //         },
-    //     });
-    //     console.log(`isPrepared is ${isPrepared}`)
-    //     const {
-    //         serialNumber,
-    //         printerVersion,
-    //         serviceVersion,
-    //         printerModal,
-    //         paperWidth,
-    //         pixelWidth,
-    //     } = await SunmiPrinterLibrary.getPrinterInfo()
-    //     console.log(`serialNumber is ${serialNumber}`)
-    //     console.log(`printerVersion is ${printerVersion}`)
-    //     console.log(`serviceVersion is ${serviceVersion}`)
-    //     console.log(`printerModal is ${printerModal}`)
-    //     console.log(`paperWidth is ${paperWidth}`)
-    //     console.log(`pixelWidth is ${pixelWidth}`)
-
-    //     const printedLength = await SunmiPrinterLibrary.getPrintedLength()
-    //     console.log(`printedLength is ${printedLength}`)
-
-    //     const { value, description } = await SunmiPrinterLibrary.getPrinterState()
-    //     console.log(`getPrinterState is (${value}, ${description}).`)
-
-    // }
-
-    const navigateToPaymentProposalTicketUnusualDetail = (id: string) => {
-
-    };
     const navigateToEdit = (id: string) => {
-        // navigation.navigate(Paths.TicketReturnDeliveryCreateScreen, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.CreateTicketReturnDeliveryScreen, { action: Actions.Edit, id: id });
     };
 
 
@@ -450,33 +310,27 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                     {/* HEADER */}
                     <MobileHeader
                         title={t('lottery.ticketReturnDeliveryDetail')}
-                    // ẨN NÚT SỬA
-                    // rightComponent={
-                    //     res?.statusId === "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"
-                    //         ? null
-                    //         :
-                    //         res?.returnTicketTransferStorageOrderId != null ? (
-                    //             <Pressable onPress={() => navigateToEdit(res?.returnTicketTransferStorageOrderId!)}>
-                    //                 <Icon as={Edit} className="text-blue-500" size='xl' />
-                    //             </Pressable>
-                    //         ) : null
-                    // }
+                    rightComponent={
+                        res?.statusId === "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE"
+                            ? null
+                            :
+                            res?.returnTicketTransferStorageOrderId != null ? (
+                                <Pressable onPress={() => navigateToEdit(res?.returnTicketTransferStorageOrderId!)}>
+                                    <Icon as={Edit} className="text-blue-500" size='xl' />
+                                </Pressable>
+                            ) : null
+                    }
                     />
 
                 </Box>
-                <SegmentedControl
+                <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.handoverInformation'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={
+                        setTabIndex}
                 />
                 {tabIndex == 0 && (
-                    <VStack>
+                    <VStack className="flex-1">
                         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                             <VStack className="h-full">
                                 <ScrollView className="flex-1" refreshControl={
@@ -502,11 +356,11 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                                             res?.requestId != null ?
                                                 <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
                                                     if (value == 'DONE') {
-                                                        handleUpdateStatus('TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE');
+                                                        handleUpdateStatus('RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE');
                                                         return;
                                                     }
                                                     if (value == 'RETURN') {
-                                                        handleUpdateStatus('TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW');
+                                                        handleUpdateStatus('RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_NEW');
                                                         return;
                                                     }
                                                     console.log(value, 'QUY TRINH');
@@ -565,8 +419,8 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                                                 <HStack space="md" reversed={false} >
                                                     <Box
                                                         // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                        className={`border border-border-300 rounded-lg  py-2 px-5 ${res.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_NEW'
-                                                            ? "bg-primary-500" : res.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
+                                                        className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_NEW'
+                                                            ? "bg-primary-500" : res?.statusId === 'RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE' ? "bg-green-600" : ""
                                                             }`}
                                                     >
                                                         <Text className='text-typography-0'>
@@ -707,59 +561,54 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                                     <View className="pt-4  bg-white border-t border-border-300">
                                         {
                                             <HStack className="justify-evenly items-center">
-                                                {/* Nút Delete */}
-                                                {
-                                                    res?.statusId === "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE"
-                                                        ? null
-                                                        : (
+                                            {
+                                                res?.statusId === "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE"
+                                                    ? null
+                                                    : (
+                                                        <Pressable onPress={() => setIsDelete(true)}>
                                                             <VStack className="gap-2 items-center">
-                                                                <Pressable onPress={() => setIsDelete(true)}>
-                                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                                </Pressable>
+                                                                <Icon as={TrashIcon} className="text-red-600" size='md' />
                                                                 <Text className="text-sm text-red-600">
                                                                     {t('lottery.delete')}
                                                                 </Text>
                                                             </VStack>
-                                                        )
-                                                }
-
-                                                {/* Nút Send for Approval hoặc Recall Request */}
-                                                {
-                                                    !res?.requestId
-                                                        ? (
-                                                            <Pressable onPress={() => setIsDialogOpen(true)}>
-                                                                <VStack className="gap-2 items-center">
-                                                                    <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                    <Text>
-                                                                        {t('lottery.sendForApproval')}
-                                                                    </Text>
-                                                                </VStack>
-                                                            </Pressable>
-
-                                                        )
-                                                        : (
-                                                            res.statusId != "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
-                                                                <VStack className="gap-2 items-center">
-                                                                    <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                    <Text>
-                                                                        {t('lottery.recallRequest')}
-                                                                    </Text>
-                                                                </VStack>
-                                                            </Pressable> : null
-                                                        )
-                                                }
-                                            </HStack>
-
-
+                                                        </Pressable>
+                                                    )
+                                            }
+                                            {
+                                                !res?.requestId
+                                                    ? (
+                                                        <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                            <VStack className="gap-2 items-center">
+                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                <Text>
+                                                                    {t('lottery.sendForApproval')}
+                                                                </Text>
+                                                            </VStack>
+                                                        </Pressable>
+                    
+                                                    )
+                                                    : (
+                                                        res.statusId != "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE" ?<Pressable onPress={() => setIsRecall(true)}>
+                                                            <VStack className="gap-2 items-center">
+                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                <Text>
+                                                                    {t('lottery.recallRequest')}
+                                                                </Text>
+                                                            </VStack>
+                                                        </Pressable>
+                                                        : null
+                    
+                                                    )
+                                            }
+                                        </HStack>
                                         }
                                     </View>
                                 }
                             </VStack>
                         )}
-
                     </VStack>
                 )}
-
                 {tabIndex == 1 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
                         res?.returnTicketTransferStorageOrderId ?
@@ -776,7 +625,7 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                                                     <Divider></Divider>
                                                     {Array.isArray(data.packages) && data.packages.length > 0 ? (
                                                         data.packages.map((p, i) => (
-                                                            <VStack className="gap-4" key={p.returnTicketTransferStorageOrderDetailId}>
+                                                            <VStack className="gap-4" key={i}>
                                                                 <Text className="font-medium">{t('lottery.envelopeCode')}: {p?.packageCode}</Text>
                                                                 <Text className="font-medium">{t('lottery.quantityCoupons')}: {new Intl.NumberFormat('vi-VN').format(p?.codeNumberPerBag)} </Text>
                                                                 <Text className="font-medium">{t('lottery.couponCodeDetails')} {prefix ? '( ' + prefix + "... )" : null} :</Text>
