@@ -10,7 +10,7 @@
     "lottery": {
       "checkTicket": "Kiểm tra kết quả trúng thưởng",
       "success": "Thành công",
-      "shareFeedback": "Ghi nhận góaddp ý",
+      "shareFeedback": "Ghi nhận góp ý",
       "description": "Mô tả",
       "login": "Đăng nhập",
       "loginToUse": "Đăng nhập để sử dụng ứng dụng",
@@ -365,6 +365,8 @@
       "returnTicketZone": "Điểm trả ế",
       "returnerName": "Tên người trả",
       "countingDate": "Ngày kiểm đếm",
+      "countingDateStart": "Ngày bắt đầu kiểm đếm",
+      "countingDateEnd": "Ngày kết thúc kiểm đếm",
       "returnTicketCountingResult": "Phiếu TH KĐ lần 2 vé KTTH",
       "returnTicketCountingResultDetail": "Kết quả kiểm đếm số lượng vé ế",
       "departmentOfFinance": "Sở Tài chính",
@@ -488,14 +490,15 @@
       "unusualTicketDetail": "Chi tiết vé",
       "unit": "Đơn vị",
       "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm",
-      "detailView": "Xem chi tiết",
       "getTicketInformation": "Lấy thông tin vé",
       "coversTicketsQuantity": "SL bao vé trả lại",
       "quantityTicket": "Số lượng vé",
       "deleteTicketNumberFromPaymentProposalTicketUnusual": "Xóa số vé khỏi phiếu",
       "sureToDelete": "Bạn có chắc muốn xóa",
       "ticketNotRewarded": "Vé không trúng giải",
-      "ticketWasAdded": "Vé đã được thêm"
+      "ticketWasAdded": "Vé đã được thêm",
+      "newReturnTicketCountingResult": "Tạo mới phiếu tổng hợp kiểm đếm lần 2 vé KTTH",
+      "detailView": "Xem chi tiết"
     },
     "com": {
       "redundant": "Thừa",
@@ -562,7 +565,10 @@
       "countedDateIsAlreadyExisted": "Ngày kiểm đếm đã được khai báo",
       "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống.",
       "ticketAddedToAnotherPaymentProposal": "Vé đã được khai báo ở phiếu đề nghị trả thưởng khác",
-      "checkTicketInformation": "Vui lòng kiểm tra thông tin vé"
+      "checkTicketInformation": "Vui lòng kiểm tra thông tin vé",
+      "pleaseSelect": "Vui lòng chọn {{text}}",
+      "getReturnTicketCountingResultDetailSuccess": "Lấy dữ liệu Kết quả kiểm đếm số lượng vé ế thành công",
+      "saveError": "Lỗi lưu dữ liệu"
     }
   }
 }
