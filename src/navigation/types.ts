@@ -59,6 +59,8 @@ export type RootStackParamList = {
 
   [Paths.ReturnCountingTicketResultScreen]: undefined //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
   [Paths.DetailReturnCountingTicketResultScreen]: { id: string };
+  [Paths.CreateReturnCountingTicketResultScreen]: { id?: string, action: Actions };
+
 
   [Paths.ReturnTicketCountingScreen]: undefined //Màn hình kiểm đếm vé trả lại
 

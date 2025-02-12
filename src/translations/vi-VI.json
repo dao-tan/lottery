@@ -365,6 +365,8 @@
       "returnTicketZone": "Điểm trả ế",
       "returnerName": "Tên người trả",
       "countingDate": "Ngày kiểm đếm",
+      "countingDateStart": "Ngày bắt đầu kiểm đếm",
+      "countingDateEnd": "Ngày kết thúc kiểm đếm",
       "returnTicketCountingResult": "Phiếu TH KĐ lần 2 vé KTTH",
       "returnTicketCountingResultDetail": "Kết quả kiểm đếm số lượng vé ế",
       "departmentOfFinance": "Sở Tài chính",
@@ -487,7 +489,8 @@
       "addPaymentProposalTicketUnusual": "Tạo mới Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
       "unusualTicketDetail": "Chi tiết vé",
       "unit": "Đơn vị",
-      "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm"
+      "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm",
+      "newReturnTicketCountingResult": "Tạo mới phiếu tổng hợp kiểm đếm lần 2 vé KTTH"
     },
     "com": {
       "redundant": "Thừa",
@@ -551,7 +554,10 @@
       "ticketNotFound": "Không tìm thấy vé",
       "ticketsNotMatchReward": "Vé không trùng khớp giải trúng",
       "countedDateIsAlreadyExisted": "Ngày kiểm đếm đã được khai báo",
-      "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống."
+      "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống.",
+      "pleaseSelect":"Vui lòng chọn {{text}}",
+      "getReturnTicketCountingResultDetailSuccess":"Lấy dữ liệu Kết quả kiểm đếm số lượng vé ế thành công",
+      "saveError": "Lỗi lưu dữ liệu"
     }
   }
 }

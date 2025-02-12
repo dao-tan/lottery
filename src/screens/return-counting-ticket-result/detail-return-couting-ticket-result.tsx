@@ -10,7 +10,7 @@ import { useUser } from "@/src/hooks";
 import { ReturnTicketCountingResultApproveReq, ReturnTicketCountingResultCreateReq, ReturnTicketCountingResultMemberRes } from "@/src/hooks/domain/return-counting-ticket-result/types";
 import { useReturnCountingTicket } from "@/src/hooks/domain/return-counting-ticket-result/useReturnCountingTicketResult";
 import { Paths } from "@/src/navigation/paths";
-import { RootStackParamList } from "@/src/navigation/types";
+import {Actions,RootStackParamList} from "@/src/navigation/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -47,7 +47,7 @@ import {
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import { BadgeCheckIcon } from "lucide-react-native";
+import {BadgeCheckIcon, Edit} from "lucide-react-native";
 import moment from "moment";
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, RefreshControl } from "react-native";
@@ -197,7 +197,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
             approvedDate: new Date().toISOString(),
             returnTicketCountingResultMemberId: returnTicketCountingResultMemberId
         }
-        console.log(1);
+        console.log(req);
 
         await confirmAsync({ body: req });
         setMemberId('');
@@ -209,6 +209,10 @@ const DetailReturnCountingTicketResult = ({ route }: {
         return res?.returnTicketCountingResultDetails?.reduce((acc, curr) => acc + curr.quantity, 0);
     }
 
+    const navigateToEdit = (returnTicketCountingResultId: string) => {
+        navigation.navigate(Paths.CreateReturnCountingTicketResultScreen, { action: Actions.Edit, id:returnTicketCountingResultId });
+    }
+
     return (
         <View className="flex-1 h-full w-full bg-background-0">
             <VStack className="gap-3 h-full w-full">
@@ -218,12 +222,12 @@ const DetailReturnCountingTicketResult = ({ route }: {
                         rightComponent={
                             res?.statusId === "RETURN_TICKET_COUNTING_RESULT_STATUS_DONE"
                                 ? null
-                                : null
-                            // res?.returnTicketCountingResultId != null ? (
-                            //     <Pressable onPress={() => navigateToEdit(res.returnTicketCountingResultId)}>
-                            //         <Icon as={Edit} className="text-primary" size='xl'/>
-                            //     </Pressable>
-                            // ) : null
+                                :
+                            res?.returnTicketCountingResultId != null ? (
+                                <Pressable onPress={() => navigateToEdit(res.returnTicketCountingResultId)}>
+                                    <Icon as={Edit} className="text-primary" size='xl'/>
+                                </Pressable>
+                            ) : null
                         }
                     />
 
@@ -390,23 +394,6 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     </Text>
                                                 </VStack>
                                             </HStack>
-                                            <HStack className="gap-3">
-                                                <VStack className="flex-1 gap-3">
-                                                    <Text
-                                                        className="font-medium text-slate-500"
-                                                    >
-                                                        {t('lottery.description')}
-                                                    </Text>
-                                                    <Text
-                                                        numberOfLines={1} // Limit to 2 lines
-                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                    >
-                                                        {res?.remark ?? '_'}
-                                                    </Text>
-                                                </VStack>
-
-                                            </HStack>
-
                                             <VStack className="gap-3">
                                                 <Text
                                                     className="font-medium text-slate-500"
@@ -636,12 +623,11 @@ const RenderMemberSection = ({ type, label, getMemberByType, onOpenConfirmDialog
             </Text>
             <HStack className="flex gap-3 items-center">
 
-                <Text >{member.userName}</Text>
+                <Text>{member.userName}</Text>
                 {!member.isApproved && member?.userId === currentUserId && (
                     <Button className="w-24"
                         onPress={() => {
-                            onOpenConfirmDialog(member.returnTicketCountingResultMemberId)
-                                ;
+                            onOpenConfirmDialog(member.returnTicketCountingResultMemberId);
                         }}
                     >
                         <Icon
