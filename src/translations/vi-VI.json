@@ -487,7 +487,9 @@
       "addPaymentProposalTicketUnusual": "Tạo mới Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
       "unusualTicketDetail": "Chi tiết vé",
       "unit": "Đơn vị",
-      "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm"
+      "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm",
+      "addTicketPrintingStockIn": "Tạo mới phiếu nhập kho",
+      "importData": "Nhập dữ liệu"
     },
     "com": {
       "redundant": "Thừa",

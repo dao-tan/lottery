@@ -42,15 +42,22 @@ export interface TicketPrintingStockInReq {
     stockZoneId: string;
     statusId: string;
     ticketPrintingPlanId: string;
-    ticketPrintingPlanDetailId: null
-    deliveryById: string;
+    ticketPrintingPlanDetailId?: string;
+    // deliveryById: string;
+    deliveryByName?: string;
     stockOutId?: string;
     printingQuantity?: number;
     stockInQuantity?: number;
     price?: number;
     totalAmount?: number;
-    qrDeliveryById: string;
-    qrReceivedById: string;
+    // qrDeliveryById: string;
+    qrDeliveryByName?: string;
+    qrDeliveryByPhone?: string;
+    qrDeliveryByEmail?: string;
+    // qrReceivedById: string;
+    qrReceivedByName?: string;
+    qrReceivedByPhone?: string;
+    qrReceivedByEmail?: string;
     remark?: string;
     isUsed: boolean;
 }
