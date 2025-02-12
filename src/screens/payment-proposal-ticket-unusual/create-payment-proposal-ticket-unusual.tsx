@@ -14,13 +14,8 @@ import {
     CheckIcon,
     ChevronLeftIcon,
     Divider,
-    FormControl,
-    FormControlLabel,
-    FormControlLabelText,
     HStack,
     Icon,
-    Input,
-    InputField,
     Pressable,
     ScrollView,
     Text,
@@ -46,20 +41,15 @@ import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/C
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { QrCodeIcon } from "lucide-react-native";
 import CalendarPicker from "../../components/system/calendar/calendar";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
-import Refresh from "../../components/ui/error/error";
 import { useUser } from "../../hooks";
-import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import { usePrizeStructure } from "../../hooks/domain/prize-structure/use-prize-structure";
-import { TicketRewardedOrderDetailReq, TicketRewardedOrderReq } from "../../hooks/domain/ticket-reward-order/types";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
-import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-reward";
+import { TicketRewardedOrderDetailReq } from "../../hooks/domain/ticket-reward-order/types";
 import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";

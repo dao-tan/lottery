@@ -18,7 +18,7 @@ import {
     Pressable,
     ScrollView,
     Text,
-    VStack,
+    VStack, Image
 } from "../../components/ui";
 import {
     BarChart2Icon,

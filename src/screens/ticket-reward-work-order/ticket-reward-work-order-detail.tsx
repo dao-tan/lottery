@@ -1,6 +1,6 @@
 import { t } from "i18next";
 import moment from "moment/moment";
-import React, { useCallback, useState } from "react";
+import React, { Fragment, useCallback, useState } from "react";
 import { ActivityIndicator, RefreshControl } from "react-native";
 import {
     AlertDialog,
@@ -66,9 +66,9 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
     };
 
     const toast = useToast()
-    const [refreshing, setRefreshing] = React.useState(false);
-    const [isDelete, setIsDelete] = React.useState(false);
-    const [isRecall, setIsRecall] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
+    const [isDelete, setIsDelete] = useState(false);
+    const [isRecall, setIsRecall] = useState(false);
     const handleUpdateWorkflow = async (requestId?: string) => {
         const req = {
             requestId
@@ -131,7 +131,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
         navigation.goBack();
     }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -254,11 +254,11 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
         console.log(`getPrinterState is (${value}, ${description}).`)
 
     }
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const [tabIndex, setTabIndex] = useState(0);
 
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="flex-1 gap-3">
+            <VStack className="flex-1 gap-2">
                 <Box>
                     <MobileHeader
                         title={t('lottery.ticketRewardedWorkOrder')}
@@ -321,9 +321,9 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                 console.log(value, 'QUY TRINH');
 
                                             }} /> : null}
-                                    <HStack className="gap-3">
+                                    <HStack className="gap-2">
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -337,7 +337,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -351,8 +351,8 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -365,7 +365,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                 {res?.zoneName ?? '_'}
                                             </Text>
                                         </VStack>
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -386,9 +386,9 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             {res.statusName && <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />}
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
+                                    <HStack className="gap-2">
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -402,7 +402,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -416,8 +416,8 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -431,7 +431,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -446,8 +446,8 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                         </VStack>
                                     </HStack>
 
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -461,7 +461,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -475,7 +475,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <VStack className="gap-3">
+                                    <VStack className="gap-2">
                                         <Text
                                             className="font-medium text-slate-500"
                                         >
@@ -498,12 +498,12 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                 }
 
                 {tabIndex == 1 &&
-                    <VStack className="flex-1 gap-3">
+                    <VStack className="flex-1 gap-2">
                         <ScrollView className="flex-1" refreshControl={
                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                         }>
                             {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                                <VStack className="flex-1 gap-3">
+                                <VStack className="flex-1 gap-2">
                                     <ScrollView className="flex-1" refreshControl={
                                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                     }>
@@ -513,10 +513,10 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             </Text>
                                             <Divider />
                                             {res?.details.map((ticket, index) => (
-                                                <React.Fragment key={index}>
+                                                <Fragment key={index}>
                                                     <WinningPrizeItem ticket={ticket} index={index} />
                                                     <Divider />
-                                                </React.Fragment>
+                                                </Fragment>
                                             ))}
                                         </VStack>
                                     </ScrollView>
@@ -524,7 +524,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                 </VStack>
                             )}
                         </ScrollView>
-                        <HStack className="text-lg px-4 pt-4 justify-between bg-white border-t border-border-300 fixed bottom-0 left-0 right-0">
+                        <HStack className="text-lg px-4 pt-4 justify-between bg-white border-t border-border-300 rounded-lg pb-0 gap-1">
                             <Text className="text-slate-800 font-semibold">
                                 {t('lottery.total')}
                             </Text>
@@ -598,7 +598,7 @@ const DetailTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
             </VStack >
             <Footer>
                 {
-                    <View className="pt-4  bg-white border-t border-border-300">
+                    <View className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-1">
                         {
                             <HStack className="justify-evenly items-center">
                                 {
@@ -798,6 +798,7 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
             key={statusId}
             placement="top"
             offset={5}
+            isOpen={false}
             disabledKeys={statusId == 'TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED' ? ['TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED', 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING'] : [statusId]}
             trigger={({ ...triggerProps }) => (
                 <Button className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'TICKET_REWARDED_WORK_ORDER_STATUS_NEW'
@@ -813,7 +814,7 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
                 </Button>
             )}
         >
-            <MenuItem
+            {/* <MenuItem
                 onPress={() => statusId == 'TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING' ? null : onStatusChange('TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING')}
                 key="TICKET_REWARDED_WORK_ORDER_STATUS_PROCESSING"
             >
@@ -824,7 +825,7 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
                 key="TICKET_REWARDED_WORK_ORDER_STATUS_APPROVED"
             >
                 <MenuItemLabel size="xl">{t('com.approval')}</MenuItemLabel>
-            </MenuItem>
+            </MenuItem> */}
         </Menu>
     );
 };

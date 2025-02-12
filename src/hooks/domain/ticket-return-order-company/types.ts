@@ -48,8 +48,8 @@ export interface CompanyTicketReturnOrderUpdateReq {
     statusId: string | null;
 }
 export interface TicketReturnAtZoneByPeriodReportRes {
-    agencyId: string;
-    agencyName: string;
+    agencyId: string ;
+    agencyName : string ;
     zoneId: string;
     zoneName: string;
 
@@ -66,6 +66,7 @@ export interface TicketReturnAtZoneByPeriodReportRes {
     oldTicketReturnAmount: number;
     oldTTicketPeriodId: string;
 
+    orderIndex?: number;
     details?: TicketReturnAtZoneByPeriodReportRes[];
 }
 export interface TicketConsumptionResultSummaryReportRes {

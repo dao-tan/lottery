@@ -12,7 +12,14 @@ const useGetUserOfDepartmentQuery = (id: string) =>
         queryFn: () => DepartmentRepo.getUserOfDepartment(id),
     });
 
+const useGetDepartmentQuery = () =>
+    useQuery({
+        queryKey: [DepartmentQueryKey.get],
+        queryFn: () => DepartmentRepo.get(),
+    });
+
 
 export const useDepartment = () => ({
-    useGetUserOfDepartmentQuery
+    useGetUserOfDepartmentQuery,
+    useGetDepartmentQuery
 })

@@ -7,8 +7,17 @@ import {
   SlidersHorizontal,
   PrinterIcon,
   PieChartIcon,
+  HomeIcon,
 } from "lucide-react-native";
-import { Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText } from "../../components/ui";
+import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerContent,
+  DrawerHeader,
+  DrawerCloseButton,
+  DrawerBody,
+  DrawerFooter, Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText, HStack, ImageBackground, Icon
+} from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
 import React from "react";
@@ -23,6 +32,12 @@ import * as Updates from 'expo-updates';
 
 
 const bottomTabs = [
+  // {
+  //   icon: HomeIcon,
+  //   label: t('lottery.home'),
+  //   screen: <Home />,
+  //   permission: null, // Requires `nav.rewardControl` permission
+  // },
   {
     icon: SlidersHorizontal,
     label: t('lottery.reward'),
@@ -64,10 +79,11 @@ const bottomTabs = [
 ];
 
 const BottomTab = () => {
-  const [activeTab, setActiveTab] = React.useState(t('lottery.reward'));
+  const [activeTab, setActiveTab] = useState(t('lottery.reward'));
   const { useGetMenuPage } = useMenuPage();
   const { data: menuPermissions, isLoading } = useGetMenuPage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [showDrawer, setShowDrawer] = useState(false)
 
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -105,8 +121,15 @@ const BottomTab = () => {
   return (
     <Box className="flex-1">
       <StatusBar />
+      <Image
+        source={require("@/assets/images/banner.jpg")}
+        className="w-full fixed"
+      // alt="Radial Gradient"
+      // resizeMode="contain"
+      />
       <Box className="flex-1">{activeScreen}</Box>
-      <Box className="p-4 -mt-4 items-center w-full flex border-t border-outline-50">
+      <Box className="p-4 items-center w-full flex border-t border-outline-50">
+
         <MobileBottomTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}
@@ -145,7 +168,38 @@ const BottomTab = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Box>
+
+      <Drawer
+        isOpen={showDrawer}
+        onClose={() => {
+          setShowDrawer(false)
+        }}
+        size="sm"
+        anchor="left"
+      >
+        <DrawerBackdrop />
+        <DrawerContent>
+          <DrawerHeader>
+            <Heading size="3xl">Heading</Heading>
+          </DrawerHeader>
+          <DrawerBody>
+            <Text size="2xl" className="text-typography-800">
+              This is a sentence.
+            </Text>
+          </DrawerBody>
+          <DrawerFooter>
+            <Button
+              onPress={() => {
+                setShowDrawer(false)
+              }}
+              className="flex-1"
+            >
+              <ButtonText>Button</ButtonText>
+            </Button>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+    </Box >
   );
 };
 export default BottomTab;

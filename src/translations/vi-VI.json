@@ -10,7 +10,7 @@
     "lottery": {
       "checkTicket": "Kiểm tra kết quả trúng thưởng",
       "success": "Thành công",
-      "shareFeedback": "Ghi nhận góp ý",
+      "shareFeedback": "Ghi nhận góaddp ý",
       "description": "Mô tả",
       "login": "Đăng nhập",
       "loginToUse": "Đăng nhập để sử dụng ứng dụng",
@@ -487,7 +487,8 @@
       "addPaymentProposalTicketUnusual": "Tạo mới Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
       "unusualTicketDetail": "Chi tiết vé",
       "unit": "Đơn vị",
-      "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm"
+      "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm",
+      "detailView": "Xem chi tiết"
     },
     "com": {
       "redundant": "Thừa",
@@ -539,7 +540,8 @@
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
       "enterEncodeTicket": "Nhập số phiếu mã hóa",
-      "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải."
+      "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
+      "ticketReturnCounting1stOrder": "BB thu hồi vé trả lại từ đại lý"
     },
     "message": {
       "confirmRejectionOfCountingResults": "Xác nhận Từ chối kết quả kiểm đếm",

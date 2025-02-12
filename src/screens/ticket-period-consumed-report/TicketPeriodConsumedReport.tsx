@@ -234,7 +234,6 @@ const TicketPeriodConsumedReport = () => {
                                     {item?.newReturnedQuantity ? toDotNumberUnit(item?.newReturnedQuantity) : '_'}
                                 </Text>
                             </VStack>
-
                         </HStack>
                         <HStack className="gap-2">
                             <VStack className="flex-1 gap-2">
