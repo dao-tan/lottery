@@ -492,7 +492,9 @@
       "coversTicketsQuantity": "SL bao vé trả lại",
       "quantityTicket": "Số lượng vé",
       "deleteTicketNumberFromPaymentProposalTicketUnusual": "Xóa số vé khỏi phiếu",
-      "sureToDelete": "Bạn có chắc muốn xóa "
+      "sureToDelete": "Bạn có chắc muốn xóa",
+      "ticketNotRewarded": "Vé không trúng giải",
+      "ticketWasAdded":"Vé đã được thêm"
     },
     "com": {
       "redundant": "Thừa",
@@ -556,7 +558,9 @@
       "ticketNotFound": "Không tìm thấy vé",
       "ticketsNotMatchReward": "Vé không trùng khớp giải trúng",
       "countedDateIsAlreadyExisted": "Ngày kiểm đếm đã được khai báo",
-      "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống."
+      "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống.",
+      "ticketAddedToAnotherPaymentProposal": "Vé đã được khai báo ở phiếu đề nghị trả thưởng khác",
+      "checkTicketInformation": "Vui lòng kiểm tra thông tin vé"
     }
   }
 }

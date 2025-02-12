@@ -71,6 +71,7 @@ import TicketCheckPopup from "@/src/components/ticket/ticket-check-popup/ticketC
 import { TicketRes } from "@/src/hooks/domain/lottery-tickets/types";
 import { set } from "lodash";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
+import { AxiosError } from "axios";
 
 const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreatePaymentProposalTicketUnusualScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -116,6 +117,8 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
         setValue('requestByName', createReq.requestByName)
         setValue('requestByDepartmentName', createReq.requestByDepartmentName)
     }, [currentUser])
+    //TicketRes
+    const [ticketForAdd, setTicketForAdd] = useState<TicketRes>(null);
 
     const [isConfirmDelete, setIsConfirmDelete] = useState(false);
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
@@ -152,9 +155,12 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
 
 
     const [ticketIdForAdd, setTicketIdForAdd] = useState<string | null>(null);
-    const { data: isTicketInAnotherDetail, refetch: checkIsTicketInAnotherDetail, isSuccess: isDetailTicketSuccess } = useIsTicketInAnotherDetail(createReq.paymentProposalTicketUnusualId, ticketIdForAdd);
+    const [ticketIdAdvanceReward, setTicketIdAdvanceReward] = useState<string | null>(null);
+
+
+    const { data: isTicketInAnotherDetail, refetch: checkIsTicketInAnotherDetail, isSuccess: isDetailTicketSuccess, error: errorTicketInAnotherDetail, isError:isDetailTicketError } = useIsTicketInAnotherDetail(createReq.paymentProposalTicketUnusualId, ticketIdForAdd);
     const { useCheckAdvancedRewardByTicketIdQuery } = useTicketReward();
-    const { data: ticketRewardRes, isLoading: isLoadingCheckAdvanced, refetch: checkAdvancedRewardByTicketIdQuery} = useCheckAdvancedRewardByTicketIdQuery({id: ticketIdForAdd});
+    const { data: ticketRewardRes, isLoading: isLoadingCheckAdvanced, isSuccess: isCheckTicketRewardSuccess, refetch: checkAdvancedRewardByTicketIdQuery} = useCheckAdvancedRewardByTicketIdQuery({id: ticketIdAdvanceReward});
 
     // const { data: customerTypes, isLoading: isCustomerTypeLoading, isError: isCustomerTypeError, isSuccess: isCustomerTypeSuccess, refetch: getAllCustomerType } = useGetAllCustomerTypeQuery();
     const { data: res, isSuccess: isDetailSuccess, refetch: getPaymentProposalTicketUnusualByIdQuery } =
@@ -315,6 +321,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             const response = await checkAdvancedRewardByTicketIdQuery();
             const { data } = response;
             if (!data.rewardDetails.length) {
+                console.log("ve da duoc them");
                 return;
             }
             if (data.rewardDetails.length) {
@@ -351,17 +358,85 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             console.error('Error checking ticket reward:', error);
         }
     };
-    const _handleCheckTicketInDetail$ = async (ticketId: string, data: TicketRes) => {
-        try {
-            const res = await checkIsTicketInAnotherDetail();
-            if (!res.data == false) {
-                throw new Error("error");
+    useEffect(() => {
+            if(ticketIdForAdd){
+                if (errorTicketInAnotherDetail) {
+                    const axiosErr = errorTicketInAnotherDetail as AxiosError; 
+                    if (axiosErr.response)
+                    {
+                        const data = axiosErr.response.data as Record<any, any>;
+                        const errors = data['errors'] as {key: string, description?: string}[];
+                        console.log(errors);
+                        setError({ title: errors[0].key, message: errors[0].description });
+                        setIsDialogOpenError(true);
+                        setTicketForAdd(null);
+                        return;
+                    }
+                }else{
+                    if (isTicketInAnotherDetail == false ) {
+                        setTicketIdAdvanceReward(ticketIdForAdd);
+                    }
+                }
             }
-            await _handleCheckTicketReward$(data, data.rewardDate, true);
-        } catch (error) {
-            console.error('Error in _handleCheckTicketInDetail:', error);
+            
+                
+        
+        
+    }, [ticketIdForAdd,errorTicketInAnotherDetail, isDetailTicketSuccess]);
+
+    useEffect(() => {
+        console.log(1);
+        if(ticketIdAdvanceReward){
+            if(ticketRewardRes!= null){
+                const data  = ticketRewardRes;
+                console.log(data);
+                if (!data.rewardDetails.length) {
+                    toast.show({
+                        placement: "top right",
+                        render: ({ id }) => (
+                            <Toast nativeID={id}>
+                                <ToastTitle>{t("lottery.ticketNotRewarded")}</ToastTitle>
+                            </Toast>
+                        ),
+                    });
+                    return;
+                }
+                if (data.rewardDetails.length) {
+                    const newTicket = {
+                        prizePrice: data.rewardDetails[0].prizePrice,
+                        ticketPeriodId: data.ticketDecode.ticketPeriodId,
+                        rewardDate: data.ticketDecode.rewardDate,
+                        prizeStructureDetailId: data.rewardDetails[0].prizeStructureDetailId,
+                        ticketNumber: data.ticketDecode.ticketNumber,
+                        ticketCharacters: data.ticketDecode.ticketCharacters,
+                        content: '',
+                        paymentProposalTicketUnusualDetailId: null,
+                        paymentProposalTicketUnusualId: createReq.paymentProposalTicketUnusualId,
+                        prizeName: data.rewardDetails[0].prizeName,
+                        ticketId: data.ticketDecode.ticketId,
+                    };
+                    console.log(createReq.paymentProposalTicketUnusualDetails);
+                    if (!createReq.paymentProposalTicketUnusualDetails.find((item) => item.ticketNumber === newTicket.ticketNumber)) {
+                        setCreateReq((prev) => ({
+                            ...prev,
+                            paymentProposalTicketUnusualDetails: [newTicket, ...prev.paymentProposalTicketUnusualDetails],
+                        }));
+                    } else {
+                        toast.show({
+                            placement: "top right",
+                            render: ({ id }) => (
+                                <Toast nativeID={id}>
+                                    <ToastTitle>{t("lottery.ticketWasAdded")}</ToastTitle>
+                                </Toast>
+                            ),
+                        });
+                    }
+                }
+            }
         }
-    }
+    }, [ticketIdAdvanceReward])
+
+
      useEffect(() => {
         if (isDetailTicketSuccess && isTicketInAnotherDetail) {
             setIsDialogOpen(true);
@@ -795,7 +870,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                         closeTicketCheckPopup();
                         const data: TicketRes = {...ticket.ticketDecode, hashTicketId: null}
                         setTicketIdForAdd(data.ticketId);
-                        _handleCheckTicketInDetail$(data.ticketId, data)
+                        setTicketForAdd(data);
                     }}
                 />
             )}

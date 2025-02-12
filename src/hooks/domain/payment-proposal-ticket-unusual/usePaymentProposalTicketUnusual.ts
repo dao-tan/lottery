@@ -94,9 +94,9 @@ const useGetDetails = (startDate?: string| null, endDate?:string| null )=>{
 }
 const useIsTicketInAnotherDetail = (id: string, ticketId: string) => {
   return useQuery({
-    queryKey: [PaymentProposalTicketUnusualQueryKey.isTicketInAnotherDetail],
+    queryKey: [PaymentProposalTicketUnusualQueryKey.isTicketInAnotherDetail, id, ticketId],
     queryFn: () => PaymentProposalTicketUnusualRepository.isTicketInAnotherDetail(id, ticketId),
-    enabled: !!id && !!ticketId,
+    enabled: !!ticketId,
   });
 }
 export const usePaymentProposalTicketUnusual = () => {
