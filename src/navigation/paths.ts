@@ -52,7 +52,6 @@ export const enum Paths {
   DetailTicketReturnCounting2stOrderScreen = "DetailTicketReturnCounting2stOrderScreen",
   ReturnCountingTicketResultScreen = "ReturnCountingTicketResultScreen", //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
   DetailReturnCountingTicketResultScreen = "DetailReturnCountingTicketResultScreen",
-  CreateReturnCountingTicketResultScreen = "CreateReturnCountingTicketResultScreen",
 
   ReturnTicketCountingScreen = "ReturnTicketCountingScreen", //Màn hình kiểm đếm vé trả lại
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết

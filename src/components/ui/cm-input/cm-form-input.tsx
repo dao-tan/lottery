@@ -31,7 +31,7 @@ interface CmFormInputProps {
     children?: any;
     isReadOnly?: boolean;
     inputText?: string | null;
-    type?: string | "datepicker" | "text" | "textarea" | "select";
+    type?: string | "datepicker" | "text" | "textarea";
     keyboardType?: KeyboardTypeOptions
     isRequired?: boolean;
     options?: { label: string; value: string }[];

@@ -24,7 +24,6 @@ const useGetByIdReturnCountingTicket = (returnTicketCountedResultId: string) => 
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.getById, returnTicketCountedResultId],
         queryFn: () => ReturnCountingTicketResultRepo.getById(returnTicketCountedResultId),
-        enabled: !!returnTicketCountedResultId
     });
 };
 
@@ -95,7 +94,6 @@ const useGetDetailsReturnCountingTicket = (returnTicketCountedResultId: string, 
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails, returnTicketCountedResultId, countingStartDate, countingEndDate, ticketPeriodId],
         queryFn: () => ReturnCountingTicketResultRepo.getDetails(returnTicketCountedResultId, countingStartDate, countingEndDate, ticketPeriodId),
-        enabled: false
     });
 };
 
