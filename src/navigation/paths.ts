@@ -85,6 +85,7 @@ export const enum Paths {
   //Bảng kê vé không đủ điều kiện lĩnh thưởng
   TicketsNotEligiblePrizeOrderScreen = "TicketsNotEligiblePrizeOrderScreen",
   TicketsNotEligiblePrizeOrderDetailScreen = "TicketsNotEligiblePrizeOrderDetailScreen",
+  TicketsNotEligiblePrizeOrderCreateScreen = "TicketsNotEligiblePrizeOrderCreateScreen",
 
   // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
   TicketReturnCountingCurrentAgencyReportScreen = "TicketReturnCountingCurrentAgencyReportScreen",

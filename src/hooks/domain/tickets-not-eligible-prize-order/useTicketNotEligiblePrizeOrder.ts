@@ -141,7 +141,7 @@ export const useTicketNotEligiblePrizeOrder = () => {
   return {
     invalidateQuery,
     useTicketsNotEligiblePrizeOrderByIdQuery,
- useGetAllTicketsNotEligiblePrizeOrderQuery,
+    useGetAllTicketsNotEligiblePrizeOrderQuery,
     useTicketsNotEligiblePrizeOrderUpdateWorkflowRequestMutation,
     useTicketsNotEligiblePrizeOrderUpdateStatusMutation,
     useTicketsNotEligiblePrizeOrderUpdateMutation,

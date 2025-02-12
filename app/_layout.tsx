@@ -96,7 +96,7 @@ import TicketStubCompareReportScreen from "@/src/screens/ticket-stub-compare-rep
 import TicketStubCompareReportCreatedByUserScreen
     from "@/src/screens/ticket-stub-compare-report-created-by-user/ticketStubCompareReportCreatedByUserScreen";
 import TicketsNotEligiblePrizeOrderScreen from "../src/screens/tickets-not-eligible-prize-order/tickets-not-eligible-prize-order";
-import TicketsNotEligiblePrizeOrderDetailScreen from "../src/screens/tickets-not-eligible-prize-order/ticket-transfer-expertise-order-detail";
+import TicketsNotEligiblePrizeOrderDetailScreen from "@/src/screens/tickets-not-eligible-prize-order/ticket-transfer-expertise-order-detail";
 import TicketReturnCountingCurrentAgencyReportScreen
     from "@/src/screens/ticket-return-counting-current-agency-report/TicketReturnCountingCurrentAgencyReportScreen";
 import ReturnCountingTicketResultScreen from "@/src/screens/return-counting-ticket-result/return-couting-ticket-result";
@@ -125,7 +125,7 @@ import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-repor
 import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriodReport";
 import AggregateCountedTicketOrderScreen
     from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
-import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
+import TicketCountingScreenReportScreen from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 import TicketPeriodConsumedReport from "../src/screens/ticket-period-consumed-report/TicketPeriodConsumedReport";
 import TotalRewardReport from "../src/screens/total-reward-report/TotalRewardReport";
 import TicketRewardTransferAppriseReport from "../src/screens/ticket-reward-transfer-apprise-report/TicketRewardTransferAppriseReport";
@@ -133,6 +133,7 @@ import CreateTicketDistributionPlanScreen from "@/src/screens/ticket-distributio
 import TotalTicketStockInReport from "../src/screens/total-ticket-stock-in-report/TotalTicketStockInReport";
 import { CreatePaymentProposalTicketUnusualScreen } from "@/src/screens/payment-proposal-ticket-unusual/create-payment-proposal-ticket-unusual";
 import { CreateTicketReturnDeliveryScreen } from "@/src/screens/ticket-return-delivery/create-ticket-return-delivery";
+import { TicketsNotEligiblePrizeOrderCreateScreen } from "@/src/screens/tickets-not-eligible-prize-order/create-ticket-transfer-expertise-order";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -288,6 +289,8 @@ function MainAppComponent() {
                                         {/* Bảng kê vé không đủ điều kiện lĩnh thưởng */}
                                         <Stack.Screen component={TicketsNotEligiblePrizeOrderScreen} name={Paths.TicketsNotEligiblePrizeOrderScreen} />
                                         <Stack.Screen component={TicketsNotEligiblePrizeOrderDetailScreen} name={Paths.TicketsNotEligiblePrizeOrderDetailScreen} />
+                                        <Stack.Screen component={TicketsNotEligiblePrizeOrderCreateScreen} name={Paths.TicketsNotEligiblePrizeOrderCreateScreen} />
+                                        
 
                                         {/* Báo cáo Bảng kê chi tiết vé trả lại (đại lý) */}
                                         <Stack.Screen name={Paths.TicketReturnCountingCurrentAgencyReportScreen} component={TicketReturnCountingCurrentAgencyReportScreen} />

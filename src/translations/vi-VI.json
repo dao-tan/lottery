@@ -513,6 +513,7 @@
       "areYouSureYouWantToResetPassword": "Bạn có chắc chắn muốn đặt lại mật khẩu không?",
       "passwordWillResetAndSendToEmail": "Mật khẩu sẽ được đặt lại và gửi vào email của người dùng",
       "confirm": "Xác nhận",
+      "confirmed": "Xác nhận",
       "itemType": "Loại vé",
       "parValue": "Mệnh giá (đồng)",
       "role": "Quyền",

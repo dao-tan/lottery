@@ -19,7 +19,10 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     CloseIcon,
-    useToast
+    useToast,
+    MenuItem,
+    MenuItemLabel,
+    Menu
 } from "../../components/ui";
 
 import React, { useCallback, useState } from "react";
@@ -30,7 +33,7 @@ import MobileHeader from "../../components/ui/header/header";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { PrinterIcon } from "lucide-react-native";
+import { Edit, PrinterIcon } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import Refresh from "../../components/ui/error/error";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
@@ -44,13 +47,15 @@ import { useTicketNotEligiblePrizeOrder } from "../../hooks/domain/tickets-not-e
 import { TicketsNotEligiblePrizeOrderUpdateStatusReq } from "../../hooks/domain/tickets-not-eligible-prize-order/type";
 import moment from "moment";
 import { isNullOrWhiteSpace, toDotNumberUnit } from "../../common/util/util";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 
 const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
 
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const { useTicketsNotEligiblePrizeOrderByIdQuery } = useTicketNotEligiblePrizeOrder();
+    const { useTicketsNotEligiblePrizeOrderByIdQuery, useTicketsNotEligiblePrizeOrderUpdateStatusMutation } = useTicketNotEligiblePrizeOrder();
+
     const { data: res, isLoading, isError, isSuccess, refetch } = useTicketsNotEligiblePrizeOrderByIdQuery(route.params.id);
     // const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);
     // const mapDataToTable = (data: TicketTransferExpertiseOrderDetailRes[]) => {
@@ -74,7 +79,7 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
 
 
 
-    // const { mutateAsync } = useUpdateTicketTransferExpertiseMutation();
+    const { mutateAsync:updateStatusMutateAsync  } = useTicketsNotEligiblePrizeOrderUpdateStatusMutation();
     // const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
     const toast = useToast()
     const [refreshing, setRefreshing] = useState(false);
@@ -133,7 +138,7 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
         }
         try {
-            //await mutateAsync({ id: res.ticketsNotEligiblePrizeOrderId!, req: req });
+            await updateStatusMutateAsync({ id: res.ticketsNotEligiblePrizeOrderId!, request:{statusId: req.statusId}});
             setIsDialogOpen(false);
             if (isRecall) setIsRecall(false)
         } catch (e) {
@@ -158,7 +163,7 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
 
     };
     const navigateToEdit = (id: string) => {
-        navigation.navigate(Paths.TicketTransferExpertiseOrderCreateScreen, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.TicketsNotEligiblePrizeOrderCreateScreen, { action: Actions.Edit, id: id });
     };
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -186,29 +191,23 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
                     {/* HEADER */}
                     <MobileHeader
                         title={t('lottery.ticketsNotEligiblePrizeOrderDetail')}
-                    // rightComponent={
-                    //     res?.statusId === "TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_DONE"
-                    //         ? null
-                    //         :
-                    //         res?.ticketsNotEligiblePrizeOrderId != null ? (
-                    //             <Pressable onPress={() => navigateToEdit(res?.ticketsNotEligiblePrizeOrderId!)}>
-                    //                 <Icon as={Edit} className="text-primary" size='xl' />
-                    //             </Pressable>
-                    //         ) : null
-                    // }
+                    rightComponent={
+                        res?.statusId === "TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_DONE"
+                            ? null
+                            :
+                            res?.ticketsNotEligiblePrizeOrderId != null ? (
+                                <Pressable onPress={() => navigateToEdit(res?.ticketsNotEligiblePrizeOrderId!)}>
+                                    <Icon as={Edit} className="text-primary" size='xl' />
+                                </Pressable>
+                            ) : null
+                    }
                     />
 
                 </Box>
-                <SegmentedControl
-                    values={[t('lottery.detail'), t('lottery.handoverInformation'), t('lottery.document'), t('lottery.diary')]}
+                <CustomSegmentedControl
+                    values={[t('lottery.general'), t('lottery.unusualTicketDetail')]}
                     selectedIndex={tabIndex}
-                    onChange={(event) => {
-                        setTabIndex(event.nativeEvent.selectedSegmentIndex)
-                    }}
-                    style={{
-                        height: 40,
-                        margin: 10,
-                    }}
+                    onChange={setTabIndex}
                 />
                 {tabIndex == 0 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
@@ -296,7 +295,8 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
                                             >
                                                 {t('lottery.status')}
                                             </Text>
-                                            <HStack space="md" reversed={false} >
+                                            <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />
+                                            {/* <HStack space="md" reversed={false} >
                                                 <Box
                                                     // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${res?.statusId === 'TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_NEW'
@@ -307,7 +307,7 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
                                                         {t(res?.statusName ?? '_')}
                                                     </Text>
                                                 </Box>
-                                            </HStack>
+                                            </HStack> */}
                                         </VStack>
                                     </HStack>
                                     <HStack className="gap-3">
@@ -598,7 +598,52 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
         </View >
 
     );
-
+    
 };
-
+const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
+    return (
+        <Menu
+            key={statusId}
+            placement="top"
+            offset={5}
+            disabledKeys={[statusId]}
+            trigger={({ ...triggerProps }) => (
+                <Button
+                    className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_NEW'
+                        ? 'bg-gray-700'
+                        : statusId === 'TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_CONFIRMED'
+                            ? 'bg-cyan-700'
+                            : statusId === 'TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_DONE'
+                                ? 'bg-green-600'
+                                : ''
+                        }`}
+                    {...triggerProps}
+                >
+                    <ButtonText className="text-typography-0">{t(statusName)}</ButtonText>
+                </Button>
+            )}
+        >
+            <MenuItem
+                onPress={() => onStatusChange('TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_NEW')}
+                key="TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_NEW"
+            >
+                <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
+            </MenuItem>
+            <MenuItem
+                onPress={() => onStatusChange('TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_CONFIRMED')}
+                key="TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_CONFIRMED"
+            >
+                <MenuItemLabel size="xl">{t('com.approval')}</MenuItemLabel>
+            </MenuItem>
+            <MenuItem
+                onPress={() => onStatusChange('TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_DONE')}
+                key="TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_DONE"
+            >
+                <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
+            </MenuItem>
+        </Menu>
+    );
+    
+    
+};
 export default TicketsNotEligiblePrizeOrderDetailScreen;
