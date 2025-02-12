@@ -135,6 +135,8 @@ import { CreateTicketReturnDeliveryScreen } from "@/src/screens/ticket-return-de
 import CreateReturnCountingTicketResult
     from "@/src/screens/return-counting-ticket-result/create-return-counting-ticket-result";
 import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-counting-2st-order/createTicketReturnCounting2stOrder";
+import TicketCountingScreenReportScreen
+    from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
