@@ -1037,9 +1037,9 @@ const SmallScreenStrategyView = ({
 
                                             <VStack className='gap-1.5'>
                                                 <CmInput
-                                                    value={validDefect.description}
+                                                    inputText={validDefect.description}
                                                     className='flex-1'
-                                                    label={t('lottery.ticketCurrentStatus')} onChange={(value) => onValidDescriptionChange(index, value)}></CmInput>
+                                                    label={t('lottery.ticketCurrentStatus')} onInputChange={(value) => onValidDescriptionChange(index, value)}></CmInput>
                                             </VStack>
                                         </VStack>
                                     ))
