@@ -259,9 +259,9 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.CreateReturnCountingTicketResultScreen} component={CreateReturnCountingTicketResult} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
 
                                         {/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
-                                        <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} />
+                                        {/* <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} /> */}
                                         {/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
-                                        <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} />
+                                        {/* <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} /> */}
                                         <Stack.Screen name={Paths.ReturnTicketCountingScreen} component={ReturnTicketCountingScreen} />{/*Màn hình kiểm đếm vé trả lại*/}
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />

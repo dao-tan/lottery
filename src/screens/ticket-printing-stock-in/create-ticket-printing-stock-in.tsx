@@ -82,8 +82,9 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
         ticketTypeName: z.string(),//Loại vé
         ticketTypePriceName: z.string(),//Tên mệnh giá vé
         printingQuantity: z.string(),//SL theo chứng từ
-        stockInQuantity: z.number(),//SL theo thực nhận
-        price: z.number(),//Đơn giá
+        stockInQuantity: z.string(),//SL theo thực nhận
+        ticketPrintingPlanDetailId: z.string(),////Kế hoạch in vé chi tiet
+        price: z.string(),//Đơn giá
         totalAmount: z.string(),//Thành tiền
         qrDeliveryByName: z.string().min(1, t("lottery.required"),),//Người gửi
         qrDeliveryByPhone: z.string().min(1, t("lottery.required"),),//Số điện thoại
@@ -203,8 +204,9 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                 ticketTypeName: res.ticketTypeName,
                 ticketTypePriceName: res.ticketTypePriceName,
                 printingQuantity: res.printingQuantity.toString(),
-                stockInQuantity: res.stockInQuantity,
-                price: res.price,
+                stockInQuantity: res.stockInQuantity.toString(),
+                ticketPrintingPlanDetailId: res.ticketPrintingPlanDetailId.toString(),
+                price: res.price.toString(),
                 totalAmount: res.totalAmount.toString(),
                 qrDeliveryByName: res.qrDeliveryByName,
                 qrDeliveryByPhone: res.qrDeliveryByPhone,
@@ -232,6 +234,7 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
             ticketPrintingStockInRes.ticketTypePriceName = res.ticketTypePriceName;
             ticketPrintingStockInRes.printingQuantity = res.printingQuantity;
             ticketPrintingStockInRes.stockInQuantity = res.stockInQuantity;
+            ticketPrintingStockInRes.ticketPrintingPlanDetailId = res.ticketPrintingPlanDetailId;
             ticketPrintingStockInRes.price = res.price;
             ticketPrintingStockInRes.totalAmount = res.totalAmount;
             ticketPrintingStockInRes.qrDeliveryByName = res.qrDeliveryByName;
