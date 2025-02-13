@@ -96,7 +96,7 @@ import TicketStubCompareReportScreen from "@/src/screens/ticket-stub-compare-rep
 import TicketStubCompareReportCreatedByUserScreen
     from "@/src/screens/ticket-stub-compare-report-created-by-user/ticketStubCompareReportCreatedByUserScreen";
 import TicketsNotEligiblePrizeOrderScreen from "../src/screens/tickets-not-eligible-prize-order/tickets-not-eligible-prize-order";
-import TicketsNotEligiblePrizeOrderDetailScreen from "../src/screens/tickets-not-eligible-prize-order/ticket-transfer-expertise-order-detail";
+import TicketsNotEligiblePrizeOrderDetailScreen from "@/src/screens/tickets-not-eligible-prize-order/ticket-transfer-expertise-order-detail";
 import TicketReturnCountingCurrentAgencyReportScreen
     from "@/src/screens/ticket-return-counting-current-agency-report/TicketReturnCountingCurrentAgencyReportScreen";
 import ReturnCountingTicketResultScreen from "@/src/screens/return-counting-ticket-result/return-couting-ticket-result";
@@ -137,6 +137,7 @@ import CreateReturnCountingTicketResult
 import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-counting-2st-order/createTicketReturnCounting2stOrder";
 import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
 
+import { TicketsNotEligiblePrizeOrderCreateScreen } from "@/src/screens/tickets-not-eligible-prize-order/create-ticket-transfer-expertise-order";
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -300,6 +301,8 @@ function MainAppComponent() {
                                         {/* Bảng kê vé không đủ điều kiện lĩnh thưởng */}
                                         <Stack.Screen component={TicketsNotEligiblePrizeOrderScreen} name={Paths.TicketsNotEligiblePrizeOrderScreen} />
                                         <Stack.Screen component={TicketsNotEligiblePrizeOrderDetailScreen} name={Paths.TicketsNotEligiblePrizeOrderDetailScreen} />
+                                        <Stack.Screen component={TicketsNotEligiblePrizeOrderCreateScreen} name={Paths.TicketsNotEligiblePrizeOrderCreateScreen} />
+
 
                                         {/* Báo cáo Bảng kê chi tiết vé trả lại (đại lý) */}
                                         <Stack.Screen name={Paths.TicketReturnCountingCurrentAgencyReportScreen} component={TicketReturnCountingCurrentAgencyReportScreen} />
