@@ -25,6 +25,7 @@ export * from './keyboard-avoiding-view';
 export * from './link';
 export * from './menu';
 export * from './modal';
+export * from './drawer';
 export * from './popover';
 export * from './pressable';
 export * from './progress';

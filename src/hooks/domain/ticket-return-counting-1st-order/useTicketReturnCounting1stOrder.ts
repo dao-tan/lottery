@@ -17,9 +17,15 @@ const enum TicketReturnCounting1stOrderQueryKeys {
 }
 
 const useGetAllTicketReturnCounting1StOrderQuery = (params?: {
-    codeNumber?: string, status?: string, ticketPeriodId?: string,
-    hasTransferOrder?: boolean, startDate?: string, endDate?: string, exceptTransferOrderId?:string
-}) => {
+        textSearch?: string;
+        startDate?: string;
+        endDate?: string;
+        statusId?: string;
+        zoneId?: string;
+        ticketPeriodId?: string;
+        agencyId?: string;
+        hasTicketReturnCounting2ndOrderDetail?: boolean;
+    }) => {
     return useQuery({
         queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll, params],
         queryFn: () => TicketReturnCounting1stOrderRepo.getAll(params),

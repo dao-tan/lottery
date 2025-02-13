@@ -10,7 +10,7 @@ import {
     FormControlLabelText
 } from '../form-control';
 import { Input, InputField, InputSlot } from '../input';
-import { KeyboardTypeOptions } from 'react-native';
+import { Keyboard, KeyboardTypeOptions } from 'react-native';
 import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
 import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput } from '../../ui'
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
@@ -31,7 +31,7 @@ interface CmFormInputProps {
     children?: any;
     isReadOnly?: boolean;
     inputText?: string | null;
-    type?: string | "datepicker" | "text" | "textarea";
+    type?: string | "datepicker" | "text" | "textarea" | "select";
     keyboardType?: KeyboardTypeOptions
     isRequired?: boolean;
     options?: { label: string; value: string }[];
@@ -87,6 +87,9 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
         if (direction === "prev" && currentPage > 1) {
             setCurrentPage((prev) => prev - 1);
         }
+    };
+    const handleKeyPressOff = () => {
+        Keyboard.dismiss();
     };
 
     function renderComponentsByType(onChange: (...event: any[]) => void, onBlur: any, value: any, ...props: any) {
@@ -167,7 +170,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                 placeholder={t(placeholder)}
                                 onChangeText={onChange}
                                 onBlur={onBlur}
-                                onSubmitEditing={handleKeyPress}
+                                onSubmitEditing={handleKeyPressOff}
                                 returnKeyType="done"
                                 readOnly={true}
                             />
@@ -189,7 +192,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                             keyboardType={keyboardType}
                             placeholder={t(placeholder)}
                             onBlur={onBlur}
-                            onSubmitEditing={handleKeyPress}
+                            onSubmitEditing={handleKeyPressOff}
                             returnKeyType="done"
                             maxLength={maxLength}
                             onPress={handleInPutPress}
@@ -214,7 +217,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                             keyboardType={keyboardType}
                             placeholder={t(placeholder)}
                             onBlur={onBlur}
-                            onSubmitEditing={handleKeyPress}
+                            onSubmitEditing={handleKeyPressOff}
                             returnKeyType="done"
                             maxLength={maxLength}
                             onPress={handleInPutPress}

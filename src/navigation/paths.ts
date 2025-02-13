@@ -47,11 +47,14 @@ export const enum Paths {
 
   // Vé ế
   ReturnTicketCountingScreenAccounting = "ReturnTicketCountingScreenAccounting",
-  TicketReturnCounting2stOrderScreen = "TicketReturnCounting2stOrderScreen", //Biên bản mã hoá vé trả lại thu hồi
+  //Biên bản mã hoá vé trả lại thu hồi
+  TicketReturnCounting2stOrderScreen = "TicketReturnCounting2stOrderScreen",
   CreateTicketReturnCounting2stOrderScreen = "CreateTicketReturnCounting2stOrderScreen",
   DetailTicketReturnCounting2stOrderScreen = "DetailTicketReturnCounting2stOrderScreen",
-  ReturnCountingTicketResultScreen = "ReturnCountingTicketResultScreen", //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
+  //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
+  ReturnCountingTicketResultScreen = "ReturnCountingTicketResultScreen",
   DetailReturnCountingTicketResultScreen = "DetailReturnCountingTicketResultScreen",
+  CreateReturnCountingTicketResultScreen = "CreateReturnCountingTicketResultScreen",
 
   ReturnTicketCountingScreen = "ReturnTicketCountingScreen", //Màn hình kiểm đếm vé trả lại
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết

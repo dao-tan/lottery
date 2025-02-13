@@ -134,6 +134,10 @@ import TotalTicketStockInReport from "../src/screens/total-ticket-stock-in-repor
 import { CreatePaymentProposalTicketUnusualScreen } from "@/src/screens/payment-proposal-ticket-unusual/create-payment-proposal-ticket-unusual";
 import { CreateTicketReturnDeliveryScreen } from "@/src/screens/ticket-return-delivery/create-ticket-return-delivery";
 import CreateTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/create-ticket-printing-stock-in";
+import CreateReturnCountingTicketResult
+    from "@/src/screens/return-counting-ticket-result/create-return-counting-ticket-result";
+import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-counting-2st-order/createTicketReturnCounting2stOrder";
+
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -246,10 +250,18 @@ function MainAppComponent() {
 
                                         {/* VE E */}
                                         <Stack.Screen name={Paths.ReturnTicketCountingScreenAccounting} component={ReturnTicketCountingScreenAccounting} />
+                                        { /*Biên bản mã hoá vé trả lại thu hồi */}
                                         <Stack.Screen name={Paths.TicketReturnCounting2stOrderScreen} component={TicketReturnCounting2stOrderScreen} />
+                                        <Stack.Screen name={Paths.CreateTicketReturnCounting2stOrderScreen} component={CreateTicketReturnCounting2StOrder} />
                                         <Stack.Screen name={Paths.DetailTicketReturnCounting2stOrderScreen} component={DetailTicketReturnCounting2StOrder} />
                                         <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
                                         <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
+                                        <Stack.Screen name={Paths.CreateReturnCountingTicketResultScreen} component={CreateReturnCountingTicketResult} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
+
+                                        {/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
+                                        <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} />
+                                        {/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
+                                        <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} />
                                         <Stack.Screen name={Paths.ReturnTicketCountingScreen} component={ReturnTicketCountingScreen} />{/*Màn hình kiểm đếm vé trả lại*/}
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />

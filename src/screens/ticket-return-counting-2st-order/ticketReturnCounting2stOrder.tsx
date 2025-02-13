@@ -6,12 +6,15 @@
     ActionsheetDragIndicatorWrapper,
     ActionsheetItem,
     ActionsheetItemText,
+    AddIcon,
     Box,
     Button,
     ButtonText,
     ChevronLeftIcon,
     ChevronRightIcon,
     Divider,
+    Fab,
+    FabIcon,
     HStack,
     Icon,
     Input,
@@ -28,7 +31,7 @@ import React, { useState } from 'react';
 import { getDefaultDates } from "@/src/common/time/time";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { RootStackParamList } from "@/src/navigation/types";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, Pressable } from "react-native";
@@ -74,7 +77,7 @@ const TicketReturnCounting2stOrderScreen = () => {
     if (error) console.log(error);
 
     const navigate = () => {
-        // navigation.navigate(Paths.CreateTicketReturnOrderCompanyScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreateTicketReturnCounting2stOrderScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailTicketReturnCounting2stOrderScreen, { id });
@@ -218,14 +221,14 @@ const TicketReturnCounting2stOrderScreen = () => {
                 )
                 }
             </VStack>
-            {/* <Fab
+            <Fab
                 size="lg"
                 className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab> */}
+            </Fab>
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">

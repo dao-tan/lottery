@@ -2,6 +2,7 @@
 import {TicketReturnCounting2stOrderRepo} from "./ticketReturnCounting2stOrderRepo";
 import {
     ReturnOrderReportParams,
+    TicketReturnCounting2stOrderReq,
     TicketReturnCounting2stOrderStatusReq,
     TicketReturnCounting2stOrderUpdateWorkflowRequestReq
 } from "./types";
@@ -166,6 +167,33 @@ const useGetByIdQuery = (id: string) => {
         queryFn: () => TicketReturnCounting2stOrderRepo.getById(id),
     });
 }
+const useCreateTicketReturnCounting2StOrderMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ body }: { body: TicketReturnCounting2stOrderReq }) =>
+            TicketReturnCounting2stOrderRepo.add(body),
+        onSuccess: (_, {  }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllTicketReturnCounting2stOrder],
+            });
+        },
+    });
+}
+const useUpdateTicketReturnCounting2StOrderMutation = () => {
+        const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, body }: { id: string, body: TicketReturnCounting2stOrderReq }) =>
+            TicketReturnCounting2stOrderRepo.update(body, id),
+        onSuccess: (_, { id }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getTicketReturnCounting2stById, id],
+            });
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllTicketReturnCounting2stOrder],
+            });
+        },
+    });
+}
 
 export const useTicketReturnCounting2stOrder = () => ({
     useGetAllTicketReturnCounting2stOrder,
@@ -176,7 +204,10 @@ export const useTicketReturnCounting2stOrder = () => ({
     useGetReportDetailQuery,
     useGetNonConsumedResultReport,
     useGetNonConsumedResultByTicketPeriodReport,
-    useDelete
+    useDelete,
+    useCreateTicketReturnCounting2StOrderMutation,
+    useUpdateTicketReturnCounting2StOrderMutation,
+
     // useGetReportDetails,
     // useGetByAgencyReport,
     // usePerform,

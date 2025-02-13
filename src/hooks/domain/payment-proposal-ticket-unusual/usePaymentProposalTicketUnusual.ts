@@ -10,6 +10,7 @@ const enum PaymentProposalTicketUnusualQueryKey {
   getAllPaymentProposalTicketUnusual = 'getAllPaymentProposalTicketUnusual',
   getByIdPaymentProposalTicketUnusual = 'getByIdPaymentProposalTicketUnusual',
   getDetail = 'getDetail',
+  isTicketInAnotherDetail = 'isTicketInAnotherDetail',
 }
 export { PaymentProposalTicketUnusualQueryKey as TicketRewardOrderQueryKey };
 
@@ -91,6 +92,13 @@ const useGetDetails = (startDate?: string| null, endDate?:string| null )=>{
     queryFn: () => PaymentProposalTicketUnusualRepository.getDetail(startDate, endDate),
   });
 }
+const useIsTicketInAnotherDetail = (id: string, ticketId: string) => {
+  return useQuery({
+    queryKey: [PaymentProposalTicketUnusualQueryKey.isTicketInAnotherDetail, id, ticketId],
+    queryFn: () => PaymentProposalTicketUnusualRepository.isTicketInAnotherDetail(id, ticketId),
+    enabled: !!ticketId,
+  });
+}
 export const usePaymentProposalTicketUnusual = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: PaymentProposalTicketUnusualQueryKey[]) =>
@@ -105,6 +113,7 @@ export const usePaymentProposalTicketUnusual = () => {
     usePaymentProposalTicketUnusualUpdateMutation,
     usePaymentProposalTicketUnusualUpdateWorkFlowMutation,
     usePaymentProposalTicketUnusualCreateMutation,
-    useGetDetails
+    useGetDetails,
+    useIsTicketInAnotherDetail
   };
 };

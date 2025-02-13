@@ -1,11 +1,9 @@
 
 import { useEffect, useState } from "react";
-import { useToast } from "@/src/components/ui/toast";
 import { HStack } from "@/src/components/ui/hstack";
 import { VStack } from "@/src/components/ui/vstack";
 import { Heading } from "@/src/components/ui/heading";
 import { Text } from "@/src/components/ui/text";
-import { LinkText } from "@/src/components/ui/link";
 import { Image } from "@/src/components/ui/image";
 import {
   FormControl,
@@ -17,23 +15,14 @@ import {
 } from "@/src/components/ui/form-control";
 import { Input, InputField, InputIcon, InputSlot } from "@/src/components/ui/input";
 import {
-  AddIcon,
-  ArrowLeftIcon,
-  SearchIcon,
   CloseIcon,
-  EyeIcon,
-  EyeOffIcon,
-  GlobeIcon,
   MailIcon,
-  Icon,
 } from "@/src/components/ui/icon";
-import { WebView } from 'react-native-webview';
 import { Button, ButtonText, ButtonIcon } from "@/src/components/ui/button";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, Box, CalendarIcon, CheckCircleIcon, LanguagesIcon, QrCodeIcon } from "lucide-react-native";
-import { GoogleIcon } from "../../../../assets/icon/google";
+import { AlertTriangle, CalendarIcon, CheckCircleIcon, QrCodeIcon } from "lucide-react-native";
 import { AuthLayout } from "../layout";
 import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
 import { CommonActions, useNavigation } from '@react-navigation/native';
@@ -41,17 +30,13 @@ import { RootStackParamList } from "../../../navigation/types";
 import React from "react";
 import { Paths } from "../../../navigation/paths";
 import { useAuth } from "../../../hooks/domain/authenticate/use-auth";
-import i18next, { t } from "i18next";
+import { t } from "i18next";
 import { getItem, removeItem, setItem } from "../../../common/local_storage";
 import { API_URL, getApiUrl } from "../../../services/instance";
-import CmInput from "../../../components/ui/cm-input/cm-input";
 import { debounce } from "lodash";
-import { Menu, MenuItem, MenuItemLabel, Spinner, Switch } from "../../../components/ui";
 import { useI18n } from "../../../hooks";
-import { TouchableOpacity, View } from "react-native";
 import { SupportedLanguages } from "../../../hooks/language/schema";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
-import MobileHeader from "@/src/components/ui/header/header";
 
 
 const loginSchema = z.object({
@@ -148,21 +133,21 @@ function LoginWithOTP() {
     debouncedSearch(text);
   };
   const navigateTicketChecking = (id: string) => {
-          navigation.navigate(Paths.TicketChecking, { id });
-          //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
-      };
-  const changeLanguage =  async (lang : SupportedLanguages) => {
+    navigation.navigate(Paths.TicketChecking, { id });
+    //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
+  };
+  const changeLanguage = async (lang: SupportedLanguages) => {
     await useI18n().changeLanguage(lang);
     setLoading(true)
-    setTimeout(()=>  setLoading(false),100)
-   
+    setTimeout(() => setLoading(false), 100)
+
   }
   if (isScannerOpen) {
-  
+
     return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
       navigateTicketChecking(e.split('/').pop())
     }} onClose={() => setScannerOpen(false)} />)
-}
+  }
   return (
     <VStack className="">
       <Image
@@ -182,9 +167,9 @@ function LoginWithOTP() {
               <Text className="text-xl text-primary"> | </Text>
               <Text onPress={() => changeLanguage(SupportedLanguages.EN_EN)} className="text-xl text-primary">English</Text>
             </HStack>
-            
+
           </HStack>
-          
+
           <Text>{t('lottery.loginToUse')}
           </Text>
           <VStack space="xl" className="w-full">
@@ -307,14 +292,14 @@ function LoginWithOTP() {
               )
             }
             <Button variant="link" className="w-full border border-primary" onPress={navigationToFeedbackScreen}>
-                  <ButtonIcon className="mr-2 text-primary" as={MailIcon} />
-                  <ButtonText className="text-primary">{t('lottery.shareFeedback')}</ButtonText>
+              <ButtonIcon className="mr-2 text-primary" as={MailIcon} />
+              <ButtonText className="text-primary">{t('lottery.shareFeedback')}</ButtonText>
             </Button>
             <Button variant="link" className="w-full border border-primary" onPress={() => setScannerOpen(true)}>
-                  <ButtonIcon className="mr-2 text-primary" as={QrCodeIcon} />
-                  <ButtonText className="text-primary">{t('lottery.checkTicket')}</ButtonText>
+              <ButtonIcon className="mr-2 text-primary" as={QrCodeIcon} />
+              <ButtonText className="text-primary">{t('lottery.checkTicket')}</ButtonText>
             </Button>
-            
+
           </VStack>
 
         </VStack>
@@ -324,9 +309,9 @@ function LoginWithOTP() {
 }
 export const SignIn = () => {
   return (
-   
-        <LoginWithOTP />
-     
+
+    <LoginWithOTP />
+
 
   );
 };

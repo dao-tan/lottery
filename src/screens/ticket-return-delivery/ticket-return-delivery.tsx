@@ -48,7 +48,6 @@ import { debounce } from 'lodash';
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
-import { useTicketTransferExpertise } from "../../hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import { SearchParam } from "../../hooks/domain/ticket-transfer-expertise-order/type";
 import moment from "moment";
 import { useReturnTicketTransferOrder } from "@/src/hooks/domain/return-ticket-transfer-order/use-return-ticket-transfer-order";
@@ -69,46 +68,19 @@ const TicketReturnDeliveryScreen = () => {
     );
 
 
-    //
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => setShowActionsheet(false);
     const handleCloseStatus = () => setShowActionsheetStatus(false);
-    const { useGetAllTicketTransferExpertiseQuery } = useTicketTransferExpertise();
     const [localParams, setLocalParams] = useState<SearchParam>({
         textSearch: null,
         startDate: moment().weekday(1).startOf('day').toISOString(),
         endDate: moment().weekday(7).endOf('day').toISOString(),
         statusId: null,
     });
-    // const [params, setParams] = useState<SearchParam>({
-    //     textSearch: null,
-    //     startDate: moment().weekday(1).startOf('day').toISOString(),
-    //     endDate: moment().weekday(7).endOf('day').toISOString(),
-    //     statusId: null,
-    // });
-    // const { data: res, error, isLoading, isError, refetch } = useGetAllTicketTransferExpertiseQuery(
-    //     params,
-    // );
+
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
-
-    const {
-        control,
-        formState: { errors },
-        handleSubmit,
-        reset,
-    } = useForm<userSchemaDetails>({
-        resolver: zodResolver(userSchema),
-    });
-
     const navigate = () => {
         navigation.navigate(Paths.CreateTicketReturnDeliveryScreen, { action: Actions.New });
     };

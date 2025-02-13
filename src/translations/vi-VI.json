@@ -365,6 +365,8 @@
       "returnTicketZone": "Điểm trả ế",
       "returnerName": "Tên người trả",
       "countingDate": "Ngày kiểm đếm",
+      "countingDateStart": "Ngày bắt đầu kiểm đếm",
+      "countingDateEnd": "Ngày kết thúc kiểm đếm",
       "returnTicketCountingResult": "Phiếu TH KĐ lần 2 vé KTTH",
       "returnTicketCountingResultDetail": "Kết quả kiểm đếm số lượng vé ế",
       "departmentOfFinance": "Sở Tài chính",
@@ -489,7 +491,16 @@
       "unit": "Đơn vị",
       "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm",
       "addTicketPrintingStockIn": "Tạo mới phiếu nhập kho",
-      "importData": "Nhập dữ liệu"
+      "importData": "Nhập dữ liệu",
+      "getTicketInformation": "Lấy thông tin vé",
+      "coversTicketsQuantity": "SL bao vé trả lại",
+      "quantityTicket": "Số lượng vé",
+      "deleteTicketNumberFromPaymentProposalTicketUnusual": "Xóa số vé khỏi phiếu",
+      "sureToDelete": "Bạn có chắc muốn xóa",
+      "ticketNotRewarded": "Vé không trúng giải",
+      "ticketWasAdded": "Vé đã được thêm",
+      "newReturnTicketCountingResult": "Tạo mới phiếu tổng hợp kiểm đếm lần 2 vé KTTH",
+      "detailView": "Xem chi tiết"
     },
     "com": {
       "redundant": "Thừa",
@@ -541,7 +552,8 @@
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
       "enterEncodeTicket": "Nhập số phiếu mã hóa",
-      "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải."
+      "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
+      "ticketReturnCounting1stOrder": "BB thu hồi vé trả lại từ đại lý"
     },
     "message": {
       "confirmRejectionOfCountingResults": "Xác nhận Từ chối kết quả kiểm đếm",
@@ -553,7 +565,12 @@
       "ticketNotFound": "Không tìm thấy vé",
       "ticketsNotMatchReward": "Vé không trùng khớp giải trúng",
       "countedDateIsAlreadyExisted": "Ngày kiểm đếm đã được khai báo",
-      "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống."
+      "paymentProposalTicketUnusualExisted": "Số phiếu đã được khai báo trên hệ thống.",
+      "ticketAddedToAnotherPaymentProposal": "Vé đã được khai báo ở phiếu đề nghị trả thưởng khác",
+      "checkTicketInformation": "Vui lòng kiểm tra thông tin vé",
+      "pleaseSelect": "Vui lòng chọn {{text}}",
+      "getReturnTicketCountingResultDetailSuccess": "Lấy dữ liệu Kết quả kiểm đếm số lượng vé ế thành công",
+      "saveError": "Lỗi lưu dữ liệu"
     }
   }
 }
