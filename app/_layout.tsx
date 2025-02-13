@@ -138,6 +138,9 @@ import CreateReturnCountingTicketResult
 import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-counting-2st-order/createTicketReturnCounting2stOrder";
 import { TicketsNotEligiblePrizeOrderCreateScreen } from "@/src/screens/tickets-not-eligible-prize-order/create-ticket-transfer-expertise-order";
 import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
+import CreateTicketPrintingStockOut from "@/src/screens/ticket-printing-stock-out/createTicketPrintingStockOutScreen";
+
+
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -280,6 +283,7 @@ function MainAppComponent() {
                                         {/* Phiếu giao nhận */}
                                         <Stack.Screen component={TicketPrintingStockOutScreen} name={Paths.TicketPrintingStockOut} />
                                         <Stack.Screen component={DetailTicketPrintingStockOutScreen} name={Paths.DetailTicketPrintingStockOut} />
+                                        <Stack.Screen component={CreateTicketPrintingStockOut} name={Paths.CreateTicketPrintingStockOut} />
 
 
                                         {/* Kế hoạch phân phối vé xổ số truyền thống */}

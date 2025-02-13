@@ -83,6 +83,7 @@ export type RootStackParamList = {
   // Phiếu giao nhận
   [Paths.TicketPrintingStockOut]: undefined;
   [Paths.DetailTicketPrintingStockOut]: { id: string };
+  [Paths.CreateTicketPrintingStockOut]: { action: Actions, id?: string };
   // Kế hoạch phân phối vé xổ số truyền thống
   [Paths.TicketDistributionPlanScreen]: undefined;
   [Paths.DetailTicketDistributionPlanScreen]: { id: string };

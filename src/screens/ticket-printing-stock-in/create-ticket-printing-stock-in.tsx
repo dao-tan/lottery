@@ -170,6 +170,7 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
     const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<LoginSchemaType>({
         resolver: zodResolver(customerCreateSchema),
         defaultValues: {
+            ticketPrintingStockInDate: new Date().toISOString(),
         },
     });
     type LoginSchemaType = z.infer<typeof customerCreateSchema>;

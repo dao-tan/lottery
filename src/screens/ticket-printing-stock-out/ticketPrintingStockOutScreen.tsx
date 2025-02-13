@@ -13,12 +13,15 @@ import {
     ActionsheetDragIndicatorWrapper,
     ActionsheetItem,
     ActionsheetItemText,
+    AddIcon,
     Box,
     Button,
     ButtonText,
     ChevronLeftIcon,
     ChevronRightIcon,
     Divider,
+    Fab,
+    FabIcon,
     HStack,
     Icon,
     Input,
@@ -101,7 +104,7 @@ const TicketPrintingStockOutScreen = () => {
     const handleCloseStatus = () => setShowActionSheetStatus(false);
 
     const navigate = () => {
-        navigation.navigate(Paths.CreateTicketPrintingPlanScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreateTicketPrintingStockOut, { action: Actions.New });
     };
 
     const navigateDetail = (id: string) => {
@@ -222,14 +225,14 @@ const TicketPrintingStockOutScreen = () => {
                 )
                 }
             </VStack>
-            {/*<Fab*/}
-            {/*    size="lg"*/}
-            {/*    className="bg-primary hover:bg-primary-700 active:bg-primary-800"*/}
-            {/*    placement="bottom right"*/}
-            {/*    onPress={navigate}*/}
-            {/*>*/}
-            {/*    <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />*/}
-            {/*</Fab>*/}
+            <Fab
+               size="lg"
+               className="bg-primary hover:bg-primary-700 active:bg-primary-800"
+               placement="bottom right"
+               onPress={navigate}
+            >
+               <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
+            </Fab>
             {showActionSheet && <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">

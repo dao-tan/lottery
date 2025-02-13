@@ -503,7 +503,8 @@
       "detailView": "Xem chi tiết",
       "updateTheApplication": "Cập nhật ứng dụng?",
       "newUpdateAvailable": "Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?",
-      "theApplicationIsBeingUpdated": "Ứng dụng đang được cập nhật"
+      "theApplicationIsBeingUpdated": "Ứng dụng đang được cập nhật",
+      "ticketTree": "Cây vé"
     },
     "com": {
       "redundant": "Thừa",

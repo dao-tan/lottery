@@ -13,7 +13,7 @@ import {
 } from "@/src/hooks/domain/ticket-printing-stock-out/types";
 import { useTicketPrintingStockOut } from "@/src/hooks/domain/ticket-printing-stock-out/useTicketPrintingStockOut";
 import { Paths } from "@/src/navigation/paths";
-import { RootStackParamList } from "@/src/navigation/types";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -48,7 +48,7 @@ import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
 import { uniq } from "lodash";
-import { SendIcon, TrashIcon } from "lucide-react-native";
+import { Edit, SendIcon, TrashIcon } from "lucide-react-native";
 import moment from "moment";
 import React, { useState } from 'react';
 import { ActivityIndicator, RefreshControl } from "react-native";
@@ -129,7 +129,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
 
     const navigateToEdit = (id: string) => {
 
-        // navigation.navigate(Paths.CreateTicketPrintingPlanScreen, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.CreateTicketPrintingStockOut, { action: Actions.Edit, id: id });
     };
 
     const handleClose = () => setShowActionsheet(false)
@@ -181,15 +181,14 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                     <MobileHeader
                         title={t('lottery.ticketPrintingStockOut')}
                         rightComponent={
-                            null
-                            // res?.statusId === "TICKET_PRINTING_STOCK_OUT_STATUS_DONE"
-                            //     ? null
-                            //     :
-                            //     res?.ticketPrintingStockOutId != null ? (
-                            //         <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockOutId)}>
-                            //             <Icon as={Edit} className="text-primary" size='xl' />
-                            //         </Pressable>
-                            //     ) : null
+                            res?.statusId === "TICKET_PRINTING_STOCK_OUT_STATUS_DONE"
+                                ? null
+                                :
+                                res?.ticketPrintingStockOutId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockOutId)}>
+                                        <Icon as={Edit} className="text-primary" size='xl' />
+                                    </Pressable>
+                                ) : null
                         }
                     />
 
