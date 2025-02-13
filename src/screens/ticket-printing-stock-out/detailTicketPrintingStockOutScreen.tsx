@@ -165,7 +165,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
         await mutateAsync({ id: updateReq.ticketPrintingStockOutId!, body: updateReq });
         navigation.goBack();
     }
-
+    const [isDelete, setIsDelete] = React.useState(false);
     const joinPrefixNumber = (rowNumber: number, numberIndex: number, details: TicketPrintingStockOutDetailRes[]) => {
         return details.flatMap(t => t.prefixNumbers.filter(t => t.rowNumber === rowNumber).filter(t => t.numberIndex === numberIndex).flatMap(t => t.numberPrefixDetails).join(', '))
     }
@@ -568,14 +568,19 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                     {/* Nút Delete */}
                                     {
                                         (
-                                            <VStack className="gap-2 items-center">
-                                                <Pressable onPress={() => handleDelete()}>
-                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                </Pressable>
-                                                <Text className="text-sm text-red-600">
-                                                    {t('lottery.delete')}
-                                                </Text>
-                                            </VStack>
+                                            <Pressable onPress={() => setIsDelete(true)} className=''>
+                                                <VStack className="gap-2 items-center" >
+
+                                                    <Pressable >
+                                                        <Icon as={TrashIcon} className="text-red-600"
+                                                            size='md' />
+                                                    </Pressable>
+                                                    <Text onPress={() => setIsDelete(true)} className="text-sm text-red-600">
+                                                        {t('lottery.delete')}
+                                                    </Text>
+
+                                                </VStack>
+                                            </Pressable>
                                         )
                                     }
 
@@ -640,6 +645,28 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                             <ButtonText>{t('lottery.cancel')}</ButtonText>
                         </Button>
                         <Button action="negative" onPress={() => handleUpdateWorkflow()}>
+                            <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+            <AlertDialog isOpen={isDelete} onClose={() => setIsDelete(false)}>
+                <AlertDialogBackdrop />
+                <AlertDialogContent className="p-4">
+                    <AlertDialogHeader>
+                        <Heading>{t('lottery.deleteRecord')}</Heading>
+                        <AlertDialogCloseButton>
+                            <Icon as={CloseIcon} />
+                        </AlertDialogCloseButton>
+                    </AlertDialogHeader>
+                    <AlertDialogBody className="" contentContainerClassName="">
+                        <Text className="mb-6">{t('lottery.doYouWantToSaveChange')}</Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                        <Button variant="outline" action="secondary" onPress={() => setIsDelete(false)}>
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button action="negative" onPress={() => handleDelete()}>
                             <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
                         </Button>
                     </AlertDialogFooter>
