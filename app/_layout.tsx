@@ -137,6 +137,7 @@ import CreateTicketPrintingStockInScreen from "@/src/screens/ticket-printing-sto
 import CreateReturnCountingTicketResult
     from "@/src/screens/return-counting-ticket-result/create-return-counting-ticket-result";
 import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-counting-2st-order/createTicketReturnCounting2stOrder";
+import CreateTicketPrintingStockOut from "@/src/screens/ticket-printing-stock-out/createTicketPrintingStockOutScreen";
 
 
 export const queryClient = new QueryClient({
@@ -284,6 +285,7 @@ function MainAppComponent() {
                                         {/* Phiếu giao nhận */}
                                         <Stack.Screen component={TicketPrintingStockOutScreen} name={Paths.TicketPrintingStockOut} />
                                         <Stack.Screen component={DetailTicketPrintingStockOutScreen} name={Paths.DetailTicketPrintingStockOut} />
+                                        <Stack.Screen component={CreateTicketPrintingStockOut} name={Paths.CreateTicketPrintingStockOut} />
 
 
                                         {/* Kế hoạch phân phối vé xổ số truyền thống */}

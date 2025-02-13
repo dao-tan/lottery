@@ -500,7 +500,8 @@
       "ticketNotRewarded": "Vé không trúng giải",
       "ticketWasAdded": "Vé đã được thêm",
       "newReturnTicketCountingResult": "Tạo mới phiếu tổng hợp kiểm đếm lần 2 vé KTTH",
-      "detailView": "Xem chi tiết"
+      "detailView": "Xem chi tiết",
+      "ticketTree": "Cây vé"
     },
     "com": {
       "redundant": "Thừa",
