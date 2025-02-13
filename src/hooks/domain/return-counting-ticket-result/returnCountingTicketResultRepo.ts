@@ -22,6 +22,8 @@ export const ReturnCountingTicketResultRepo = {
     },
 
     async add(req: ReturnTicketCountingResultCreateReq) {
+        console.log(req);
+
         return (await apiClient.post<Response<ReturnTicketCountingResultRes>>('api/return-ticket-counting-results', req)).data.data;
     },
 

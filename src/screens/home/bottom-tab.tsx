@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StatusBar, Platform } from "react-native";
+import { StatusBar, Platform, ActivityIndicator } from "react-native";
 import {
   Plus,
   MessageCircle,
@@ -81,9 +81,10 @@ const bottomTabs = [
 const BottomTab = () => {
   const [activeTab, setActiveTab] = useState(t('lottery.reward'));
   const { useGetMenuPage } = useMenuPage();
-  const { data: menuPermissions, isLoading } = useGetMenuPage();
+  const { data: menuPermissions, isLoading, isSuccess: isGetMenuSuccess } = useGetMenuPage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false)
+  const [isLoadingUpdate, setIsLoadingUpdate] = useState(false);
 
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -111,6 +112,7 @@ const BottomTab = () => {
         }
       }
     } catch (e) {
+      setIsDialogOpen(false);
       console.error('Error checking for updates:', e);
     }
   };
@@ -118,14 +120,26 @@ const BottomTab = () => {
   useEffect(() => {
     checkForUpdates();
   }, []);
+  const handleUpdate = async () => {
+    try {
+      setIsLoadingUpdate(true)
+      await Updates.fetchUpdateAsync();
+      await Updates.reloadAsync();
+      setIsDialogOpen(false);
+      setIsLoadingUpdate(false)
+    } catch (e) {
+      setIsDialogOpen(false);
+      setIsLoadingUpdate(false)
+    }
+  }
   return (
     <Box className="flex-1">
       <StatusBar />
       <Image
         source={require("@/assets/images/banner.jpg")}
-        className="w-full fixed"
-      // alt="Radial Gradient"
-      // resizeMode="contain"
+        className="w-full"
+        alt="Radial Gradient"
+        resizeMode="contain"
       />
       <Box className="flex-1">{activeScreen}</Box>
       <Box className="p-4 items-center w-full flex border-t border-outline-50">
@@ -141,13 +155,14 @@ const BottomTab = () => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <Heading className="text-typography-950 font-semibold" size="md">
-              Cập nhật ứng dụng?
+              {t("lottery.updateTheApplication")}
             </Heading>
           </AlertDialogHeader>
           <AlertDialogBody className="mt-3 mb-4">
             <Text size="sm">
-              Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?
+              {!isLoadingUpdate ? t("lottery.newUpdateAvailable") : t("lottery.theApplicationIsBeingUpdated")}
             </Text>
+
           </AlertDialogBody>
           <AlertDialogFooter className="">
             <Button
@@ -155,50 +170,20 @@ const BottomTab = () => {
               action="secondary"
               onPress={() => setIsDialogOpen(false)}
               size="sm"
+              disabled={isLoadingUpdate}
             >
-              <ButtonText>{t('lottery.cancel')}</ButtonText>
+              {!isLoadingUpdate ? <ButtonText>{t('lottery.cancel')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
             </Button>
-            <Button size="sm" onPress={async () => {
-              await Updates.fetchUpdateAsync();
-              await Updates.reloadAsync();
-              setIsDialogOpen(false);
+            <Button size="sm" disabled={isLoadingUpdate} onPress={() => {
+              handleUpdate();
             }}>
-              <ButtonText>{t('lottery.update')}</ButtonText>
+              {/* <ButtonText>{t('lottery.update')}</ButtonText> */}
+              {!isLoadingUpdate ? <ButtonText>{t('lottery.update')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-
-      <Drawer
-        isOpen={showDrawer}
-        onClose={() => {
-          setShowDrawer(false)
-        }}
-        size="sm"
-        anchor="left"
-      >
-        <DrawerBackdrop />
-        <DrawerContent>
-          <DrawerHeader>
-            <Heading size="3xl">Heading</Heading>
-          </DrawerHeader>
-          <DrawerBody>
-            <Text size="2xl" className="text-typography-800">
-              This is a sentence.
-            </Text>
-          </DrawerBody>
-          <DrawerFooter>
-            <Button
-              onPress={() => {
-                setShowDrawer(false)
-              }}
-              className="flex-1"
-            >
-              <ButtonText>Button</ButtonText>
-            </Button>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
     </Box >
   );
 };

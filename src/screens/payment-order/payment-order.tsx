@@ -39,7 +39,7 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import React from "react";
 import { ActivityIndicator, Pressable } from "react-native";
 import { t } from "i18next";
@@ -101,7 +101,7 @@ const PaymentOrderScreen = () => {
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailPaymentOrderScreen, { id });
     };
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const debouncedSearch = debounce((text: string) => {
         params.textSearch = text;
         refetch();
@@ -116,12 +116,12 @@ const PaymentOrderScreen = () => {
         setShowActionsheet(false);
     };
 
-    const onRefresh = React.useCallback(() => {
-        // setRefreshing(true);
-        // setTimeout(async () => {
-        //     setRefreshing(false);
-        //     await refetch();
-        // }, 2000);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
     }, []);
 
     if (isScannerOpen) {

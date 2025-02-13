@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import {
     Avatar,
     AvatarFallbackText,
@@ -7,6 +7,7 @@ import {
     HStack,
     Icon,
     Pressable,
+    RefreshControl,
     ScrollView,
     Text,
     VStack,
@@ -30,10 +31,9 @@ import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 
 const ReleasePlanManagementSubsystem = () => {
     const { useGetMenuPage } = useMenuPage();
-    const { data: menuPermissions, isLoading } = useGetMenuPage();
+    const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
         //Kế hoạch in vé xổ số truyền thống
 
@@ -72,6 +72,14 @@ const ReleasePlanManagementSubsystem = () => {
         menuPermissions: menuPermissions,  // Array of menu permission data,
         menu: 'nav.releasePlanManagementSubsystem' // Menu key
     });
+    const [refreshing, setRefreshing] = useState(false);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await getMenu();
+        }, 2000);
+    }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <HStack className="justify-between items-center" >
@@ -91,7 +99,9 @@ const ReleasePlanManagementSubsystem = () => {
                     </VStack>
                 </HStack>
             </HStack>
-            <ScrollView >
+            <ScrollView refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
                 <VStack className="gap-5">
                     {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
                 </VStack>

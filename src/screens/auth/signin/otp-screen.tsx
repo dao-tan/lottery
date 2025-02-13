@@ -45,7 +45,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
     const [validated, setValidated] = useState({
         otpValid: true,
     });
-    const [otp, setOtp] = useState<string>('000000');
+    const [otp, setOtp] = useState<string>(null);
     const {
         control,
         formState: { errors },
@@ -165,7 +165,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                         isInvalid={!!errors.phoneNumber || !validated.otpValid || isInvalid}
                     >
                         <Controller
-                            defaultValue="000000"
+                            defaultValue=""
                             name="phoneNumber"
                             control={control}
                             rules={{

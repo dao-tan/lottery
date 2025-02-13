@@ -10,7 +10,7 @@ import { useUser } from "@/src/hooks";
 import { ReturnTicketCountingResultApproveReq, ReturnTicketCountingResultCreateReq, ReturnTicketCountingResultMemberRes } from "@/src/hooks/domain/return-counting-ticket-result/types";
 import { useReturnCountingTicket } from "@/src/hooks/domain/return-counting-ticket-result/useReturnCountingTicketResult";
 import { Paths } from "@/src/navigation/paths";
-import {Actions,RootStackParamList} from "@/src/navigation/types";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -47,7 +47,7 @@ import {
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import {BadgeCheckIcon, Edit} from "lucide-react-native";
+import { BadgeCheckIcon, Edit } from "lucide-react-native";
 import moment from "moment";
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, RefreshControl } from "react-native";
@@ -77,9 +77,6 @@ const DetailReturnCountingTicketResult = ({ route }: {
     const { mutateAsync: deleteMutateAsync } = useDeleteReturnCountingTicket();
     const { mutateAsync: confirmAsync } = useApproveReturnCountingTicket();
     const [tabIndex, setTabIndex] = React.useState(0);
-    // const navigateToEdit = (id: string) => {
-    //     navigation.navigate(Paths.CreateReturnTicketCountingResultScreen, { action: Actions.Edit, id: id });
-    // };
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
     const handleCloseSuccessDialog = () => {
         setIsDialogOpen(false);
@@ -210,12 +207,12 @@ const DetailReturnCountingTicketResult = ({ route }: {
     }
 
     const navigateToEdit = (returnTicketCountingResultId: string) => {
-        navigation.navigate(Paths.CreateReturnCountingTicketResultScreen, { action: Actions.Edit, id:returnTicketCountingResultId });
+        navigation.navigate(Paths.CreateReturnCountingTicketResultScreen, { action: Actions.Edit, id: returnTicketCountingResultId });
     }
 
     return (
         <View className="flex-1 h-full w-full bg-background-0">
-            <VStack className="gap-3 h-full w-full">
+            <VStack className="gap-2 h-full w-full">
                 <Box className="">
                     <MobileHeader
                         title={t('lottery.returnTicketCountingResult') + ' #' + res?.returnTicketCountingResultId}
@@ -223,11 +220,11 @@ const DetailReturnCountingTicketResult = ({ route }: {
                             res?.statusId === "RETURN_TICKET_COUNTING_RESULT_STATUS_DONE"
                                 ? null
                                 :
-                            res?.returnTicketCountingResultId != null ? (
-                                <Pressable onPress={() => navigateToEdit(res.returnTicketCountingResultId)}>
-                                    <Icon as={Edit} className="text-primary" size='xl'/>
-                                </Pressable>
-                            ) : null
+                                res?.returnTicketCountingResultId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res.returnTicketCountingResultId)}>
+                                        <Icon as={Edit} className="text-primary" size='xl' />
+                                    </Pressable>
+                                ) : null
                         }
                     />
 
@@ -282,8 +279,8 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                             console.log(value, 'QUY TRINH');
 
                                                         }} /> : null} */}
-                                            <HStack className="gap-3">
-                                                <VStack className="flex-1 gap-3">
+                                            <HStack className="gap-2">
+                                                <VStack className="flex-1 gap-2">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -297,7 +294,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     </Text>
                                                 </VStack>
 
-                                                <VStack className="flex-1 gap-3">
+                                                <VStack className="flex-1 gap-2">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -311,9 +308,9 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     </Text>
                                                 </VStack>
                                             </HStack>
-                                            <HStack className="gap-3">
+                                            <HStack className="gap-2">
 
-                                                <VStack className="flex-1 gap-3">
+                                                <VStack className="flex-1 gap-2">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -335,8 +332,8 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     </HStack>
                                                 </VStack>
                                             </HStack>
-                                            <HStack className="gap-3">
-                                                <VStack className="flex-1 gap-3">
+                                            <HStack className="gap-2">
+                                                <VStack className="flex-1 gap-2">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -350,7 +347,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     </Text>
                                                 </VStack>
 
-                                                <VStack className="flex-1 gap-3">
+                                                <VStack className="flex-1 gap-2">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -365,8 +362,8 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                 </VStack>
                                             </HStack>
 
-                                            <HStack className="gap-3">
-                                                <VStack className="flex-1 gap-3">
+                                            <HStack className="gap-2">
+                                                <VStack className="flex-1 gap-2">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -380,7 +377,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     </Text>
                                                 </VStack>
 
-                                                <VStack className="flex-1 gap-3">
+                                                <VStack className="flex-1 gap-2">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -394,7 +391,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     </Text>
                                                 </VStack>
                                             </HStack>
-                                            <VStack className="gap-3">
+                                            <VStack className="gap-2">
                                                 <Text
                                                     className="font-medium text-slate-500"
                                                 >
@@ -407,55 +404,38 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     {res.remark ? res.remark : '_'}
                                                 </Text>
                                             </VStack>
-                                            <VStack className="flex-1 gap-3">
+                                            <VStack className="flex-1 gap-2">
                                                 <Text className="font-medium text-slate-500">
                                                     {t('lottery.tunSupervisorCouncil')}
                                                 </Text>
-                                                <Text
-                                                    numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-
-                                                    <VStack className="flex flex-1 gap-3 flex-wrap">
-                                                        <RenderMemberSection
-                                                            type={'STT'}
-                                                            label={'lottery.departmentOfFinance'}
-                                                            onOpenConfirmDialog={handleOpenApproveDialog}
-                                                            getMemberByType={getMemberByType}
-                                                            currentUserId={userRes.id!}
-                                                        >
-                                                        </RenderMemberSection>
-                                                        <RenderMemberSection
-                                                            type={'STP'}
-                                                            label={'lottery.departmentOfJustice'}
-                                                            onOpenConfirmDialog={handleOpenApproveDialog}
-                                                            getMemberByType={getMemberByType}
-                                                            currentUserId={userRes.id!}
-                                                        >
-                                                        </RenderMemberSection>
-                                                        <RenderMemberSection
-                                                            type={'TTT'}
-                                                            label={'lottery.provincialInspector'}
-                                                            onOpenConfirmDialog={handleOpenApproveDialog}
-                                                            getMemberByType={getMemberByType}
-                                                            currentUserId={userRes.id!}
-                                                        >
-                                                        </RenderMemberSection>
-                                                        <RenderMemberSection
-                                                            type={'MTTQT'}
-                                                            label={'lottery.provincialFatherlandFront'}
-                                                            onOpenConfirmDialog={handleOpenApproveDialog}
-                                                            getMemberByType={getMemberByType}
-                                                            currentUserId={userRes.id!}
-
-                                                        >
-                                                        </RenderMemberSection>
-
-                                                    </VStack>
-
-
-
-                                                </Text>
+                                                <RenderMemberSection
+                                                    type={'STT'}
+                                                    label={'lottery.departmentOfFinance'}
+                                                    onOpenConfirmDialog={handleOpenApproveDialog}
+                                                    getMemberByType={getMemberByType}
+                                                    currentUserId={userRes.id!}
+                                                />
+                                                <RenderMemberSection
+                                                    type={'STP'}
+                                                    label={'lottery.departmentOfJustice'}
+                                                    onOpenConfirmDialog={handleOpenApproveDialog}
+                                                    getMemberByType={getMemberByType}
+                                                    currentUserId={userRes.id!}
+                                                />
+                                                <RenderMemberSection
+                                                    type={'TTT'}
+                                                    label={'lottery.provincialInspector'}
+                                                    onOpenConfirmDialog={handleOpenApproveDialog}
+                                                    getMemberByType={getMemberByType}
+                                                    currentUserId={userRes.id!}
+                                                />
+                                                <RenderMemberSection
+                                                    type={'MTTQT'}
+                                                    label={'lottery.provincialFatherlandFront'}
+                                                    onOpenConfirmDialog={handleOpenApproveDialog}
+                                                    getMemberByType={getMemberByType}
+                                                    currentUserId={userRes.id!}
+                                                />
                                             </VStack>
                                         </VStack>
                                     </ScrollView>
@@ -463,25 +443,19 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                         res?.statusId === "RETURN_TICKET_COUNTING_RESULT_STATUS_DONE"
                                             ? null
                                             : <View className="pt-4  bg-white border-t border-border-300">
-
                                                 <HStack className="justify-evenly items-center flex">
                                                     {/* Nút Delete */}
                                                     {
-                                                        (
-                                                            <Pressable onPress={() => setIsDelete(true)} className='flex-1'>
-                                                                <VStack className="gap-2 items-center" >
+                                                        <Pressable onPress={() => setIsDelete(true)}>
+                                                            <VStack className="gap-2 items-center" >
+                                                                <Icon as={TrashIcon} className="text-red-600"
+                                                                    size='md' />
+                                                                <Text onPress={() => setIsDelete(true)} className="text-sm text-red-600">
+                                                                    {t('lottery.delete')}
+                                                                </Text>
 
-                                                                    <Pressable >
-                                                                        <Icon as={TrashIcon} className="text-red-600"
-                                                                            size='md' />
-                                                                    </Pressable>
-                                                                    <Text onPress={() => setIsDelete(true)} className="text-sm text-red-600">
-                                                                        {t('lottery.delete')}
-                                                                    </Text>
-
-                                                                </VStack>
-                                                            </Pressable>
-                                                        )
+                                                            </VStack>
+                                                        </Pressable>
                                                     }
                                                 </HStack>
 
@@ -570,9 +544,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
                 cancelText={t('lottery.close')}
                 onCancel={() => handleCloseApproveDialog}
                 onConfirm={() => handleConfirm(memberId)}
-            >
-            </CustomAlertDialog>
-
+            />
             <AlertDialog isOpen={isDelete} onClose={() => setIsDelete(false)}>
                 <AlertDialogBackdrop />
                 <AlertDialogContent className="p-4">
@@ -621,7 +593,7 @@ const RenderMemberSection = ({ type, label, getMemberByType, onOpenConfirmDialog
             <Text className="flex flex-1  text-slate-500 ">
                 {t(label)}
             </Text>
-            <HStack className="flex gap-3 items-center">
+            <HStack className="flex gap-2 items-center">
 
                 <Text>{member.userName}</Text>
                 {!member.isApproved && member?.userId === currentUserId && (

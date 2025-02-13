@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import {
     Avatar,
     AvatarFallbackText,
@@ -7,6 +7,7 @@ import {
     HStack,
     Icon,
     Pressable,
+    RefreshControl,
     ScrollView,
     Text,
     VStack,
@@ -37,7 +38,7 @@ const ReportScreen = () => {
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const { useGetMenuPage } = useMenuPage();
-    const { data: menuPermissions, isLoading } = useGetMenuPage();
+    const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const options = [
         //Báo cáo nhanh vé trả lại thu hồi tại các khu vực
         {
@@ -137,6 +138,14 @@ const ReportScreen = () => {
         menuPermissions: menuPermissions,  // Array of menu permission data,
         menu: "nav.reports" // Menu key
     });
+    const [refreshing, setRefreshing] = useState(false);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await getMenu();
+        }, 2000);
+    }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <HStack className="justify-between items-center" >
@@ -156,7 +165,9 @@ const ReportScreen = () => {
                     </VStack>
                 </HStack>
             </HStack>
-            <ScrollView >
+            <ScrollView refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
                 <VStack className="gap-5">
                     {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
                     {filteredOptions2.length > 0 && <DashboardOptions options={filteredOptions2} />}

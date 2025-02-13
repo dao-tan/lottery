@@ -254,15 +254,12 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnCounting2stOrderScreen} component={TicketReturnCounting2stOrderScreen} />
                                         <Stack.Screen name={Paths.CreateTicketReturnCounting2stOrderScreen} component={CreateTicketReturnCounting2StOrder} />
                                         <Stack.Screen name={Paths.DetailTicketReturnCounting2stOrderScreen} component={DetailTicketReturnCounting2StOrder} />
-                                        <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
-                                        <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
-                                        <Stack.Screen name={Paths.CreateReturnCountingTicketResultScreen} component={CreateReturnCountingTicketResult} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
-
-                                        {/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
+                                        {/* Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế) */}
                                         <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} />
-                                        {/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
                                         <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} />
-                                        <Stack.Screen name={Paths.ReturnTicketCountingScreen} component={ReturnTicketCountingScreen} />{/*Màn hình kiểm đếm vé trả lại*/}
+                                        <Stack.Screen name={Paths.CreateReturnCountingTicketResultScreen} component={CreateReturnCountingTicketResult} />
+                                        {/* Màn hình kiểm đếm vé trả lại* */}
+                                        <Stack.Screen name={Paths.ReturnTicketCountingScreen} component={ReturnTicketCountingScreen} />
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />
                                         <Stack.Screen name={Paths.TicketReturnCounting1stOrder} component={TicketReturnCounting1StOrder} />

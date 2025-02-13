@@ -1,9 +1,9 @@
-﻿import React, {useEffect, useState} from 'react';
-import {useReturnCountingTicket} from "@/src/hooks/domain/return-counting-ticket-result/useReturnCountingTicketResult";
-import {useUser} from "@/src/hooks";
-import {RouteProp, useNavigation} from "@react-navigation/native";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {Actions, RootStackParamList} from "@/src/navigation/types";
+﻿import React, { useEffect, useState } from 'react';
+import { useReturnCountingTicket } from "@/src/hooks/domain/return-counting-ticket-result/useReturnCountingTicketResult";
+import { useUser } from "@/src/hooks";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -17,6 +17,7 @@ import {
     ButtonText,
     Divider,
     HStack,
+    Pressable,
     ScrollView,
     Text,
     Toast,
@@ -31,33 +32,30 @@ import {
     ReturnTicketCountingResultUpdateReq
 } from "@/src/hooks/domain/return-counting-ticket-result/types";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
+import { t } from "i18next";
 import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
-import {ActivityIndicator, Keyboard, RefreshControl} from "react-native";
+import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
-import {isNullOrWhiteSpace, toDotNumberUnit} from "@/src/common/util/util";
+import { isNullOrWhiteSpace, toDotNumberUnit } from "@/src/common/util/util";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import {Paths} from "@/src/navigation/paths";
-import {z} from "zod";
-import {useFieldArray, useForm} from "react-hook-form";
-import {zodResolver} from "@hookform/resolvers/zod";
+import { Paths } from "@/src/navigation/paths";
+import { z } from "zod";
+import { useFieldArray, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
-import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import {useTicketType} from "@/src/hooks/domain/ticket-type/use-ticket-type";
+import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import {cloneDeep} from "lodash";
+import { cloneDeep } from "lodash";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
 import CurencyInput from "@/src/components/system/curency-input/curency-input";
-import {AxiosError} from "axios";
+import { AxiosError } from "axios";
 
 function CreateReturnCountingTicketResult({ route }: {
     route: RouteProp<RootStackParamList, Paths.CreateReturnCountingTicketResultScreen>
 }) {
     const action = route.params.action;
     const [tabIndex, setTabIndex] = React.useState(0);
-    const handleCloseSuccessDialog = () => {
-        setIsDialogOpen(false);
-    }
     const handleCloseErrorDialog = () => {
         setIsErrorDialogOpen(false);
     }
@@ -105,8 +103,7 @@ function CreateReturnCountingTicketResult({ route }: {
 
     type Schema = z.infer<typeof returnCountingTicketResultReqSchema>;
 
-    const { control, handleSubmit, setValue, formState: { errors, isValid }, reset, getValues, register
-
+    const { control, setValue, formState: { errors }, reset, getValues
     } = useForm<Schema>({
         resolver: zodResolver(returnCountingTicketResultReqSchema),
         defaultValues: {
@@ -119,7 +116,7 @@ function CreateReturnCountingTicketResult({ route }: {
             ticketTypeName: null,
             ticketTypePriceName: null,
             remark: null,
-            isUsed: null,
+            isUsed: true,
             returnTicketCountingResultDetails: [],
             returnTicketCountingResultMembers: [
                 {
@@ -162,7 +159,7 @@ function CreateReturnCountingTicketResult({ route }: {
         },
     });
 
-    const { fields, append, remove } = useFieldArray({
+    const { fields } = useFieldArray({
         control,
         name: "returnTicketCountingResultDetails",
     });
@@ -176,7 +173,6 @@ function CreateReturnCountingTicketResult({ route }: {
 
     const {
         data: res,
-        error,
         isLoading,
         isError,
         refetch
@@ -184,7 +180,8 @@ function CreateReturnCountingTicketResult({ route }: {
 
 
     const params = getValues();
-    const { data: details, refetch: refetchDetails } = useGetDetailsReturnCountingTicket(params.returnTicketCountingResultId, params.countingDateStart, params.countingDateEnd, params.ticketPeriodId);
+    const { refetch: refetchDetails } = useGetDetailsReturnCountingTicket(params.returnTicketCountingResultId, params.countingDateStart, params.countingDateEnd, params.ticketPeriodId);
+
 
     const {
         mutateAsync: addAsync
@@ -194,7 +191,7 @@ function CreateReturnCountingTicketResult({ route }: {
         mutateAsync: updateAsync
     } = useUpdateReturnCountingTicket();
 
-    const { useGetCurrentUserQuery, useGetAllUserQuery } = useUser();
+    const { useGetAllUserQuery } = useUser();
     const { data: users } = useGetAllUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const {
@@ -218,8 +215,7 @@ function CreateReturnCountingTicketResult({ route }: {
 
     // use Effect
     useEffect(() => {
-        if (!res)
-        {
+        if (!res) {
             return;
         }
 
@@ -234,34 +230,8 @@ function CreateReturnCountingTicketResult({ route }: {
 
     }, [res])
 
-
-    // const handleUpdateStatus = async (status: string) => {
-    //     const req = res as ReturnTicketCountingResultReq;
-    //     req.statusId = status ?? 'RETURN_TICKET_COUNTING_RESULT_STATUS_NEW';
-    //     console.log(req);
-    //     if (!req.returnTicketCountingResultId) {
-    //         alert('Mã bảng kê chưa có');
-    //     }
-    //     try {
-
-    //         await updateStatus({ returnTicketCountingResultDetailId: req.returnTicketCountingResultId!, body: req });
-    //         setIsDialogOpen(false);
-    //         if (isRecall) setIsRecall(false)
-    //     } catch (e) {
-    //         alert('Vui lòng thử lại sau');
-    //         refetch();
-
-    //     }
-    // }
-
-    // const totalQuantity = () => {
-    //     return res.details.map(e => e.ticketReturnQuantity).reduce((a, b) => a + b, 0);
-    // }
-
-
     const getLabelByType = (type: string) => {
-        switch (type)
-        {
+        switch (type) {
             case 'STT':
                 return 'lottery.departmentOfFinance'
 
@@ -285,8 +255,7 @@ function CreateReturnCountingTicketResult({ route }: {
     const onTicketPeriodChange = (value: string) => {
         const ticketPeriod = listOfTicketPeriods?.find(tp => tp.ticketPeriodId === value);
 
-        if (!ticketPeriod)
-        {
+        if (!ticketPeriod) {
             return;
         }
 
@@ -294,8 +263,7 @@ function CreateReturnCountingTicketResult({ route }: {
 
         const ticketType = listOfTicketTypes.find(t => t.ticketTypeId === ticketPeriod.ticketTypeId);
 
-        if (!ticketType)
-        {
+        if (!ticketType) {
             return;
         }
 
@@ -303,23 +271,23 @@ function CreateReturnCountingTicketResult({ route }: {
 
         setValue('ticketTypeName', ticketType.ticketTypeName);
 
-        if (!ticketTypePrice)
-        {
+        if (!ticketTypePrice) {
             return;
         }
 
         setValue('ticketTypePriceName', ticketTypePrice.name);
     }
-
+    const handleCloseDialog = () => {
+        setIsDialogOpen(false);
+        navigation.goBack();
+    }
     const handleSave = async () => {
-        if (action === Actions.Edit)
-        {
+        if (action === Actions.Edit) {
             const payload = {
                 ...getValues()
             } as ReturnTicketCountingResultUpdateReq;
 
-            if (!payload.countingDateStart || !payload.countingDateEnd)
-            {
+            if (!payload.countingDateStart || !payload.countingDateEnd) {
                 alert(t('lottery.pleaseEnterFullRequired'));
 
                 return;
@@ -333,14 +301,12 @@ function CreateReturnCountingTicketResult({ route }: {
 
                 setIsProcessing(false);
                 setIsDialogOpen(true);
-            } catch (err)
-            {
+            } catch (err) {
                 const axiosErr = (err as AxiosError);
-
-                if (axiosErr.response)
-                {
+                setIsProcessing(false);
+                if (axiosErr.response) {
                     const data = axiosErr.response.data as Record<any, any>;
-                    const errors = data['errors'] as {key: string, description?: string}[];
+                    const errors = data['errors'] as { key: string, description?: string }[];
                     toast.show({
                         placement: "top right",
                         render: ({ id }) => {
@@ -354,19 +320,13 @@ function CreateReturnCountingTicketResult({ route }: {
                     return;
                 }
             }
-
             setIsProcessing(false);
-
-
-            navigation.navigate(Paths.DetailReturnCountingTicketResultScreen, { id: res?.returnTicketCountingResultId });
-        } else if (action === Actions.New)
-        {
+        } else if (action === Actions.New) {
             const payload = {
                 ...getValues()
             } as ReturnTicketCountingResultCreateReq;
 
-            if (!payload.countingDateStart || !payload.countingDateEnd)
-            {
+            if (!payload.countingDateStart || !payload.countingDateEnd) {
                 alert(t('lottery.pleaseEnterFullRequired'));
 
                 return;
@@ -377,19 +337,15 @@ function CreateReturnCountingTicketResult({ route }: {
                 const resp = await addAsync({
                     body: payload
                 });
-
                 setIsProcessing(false);
                 setIsDialogOpen(true);
-
-                navigation.navigate(Paths.DetailReturnCountingTicketResultScreen, { id: resp?.returnTicketCountingResultId });
-            } catch (err)
-            {
+            } catch (err) {
                 const axiosErr = (err as AxiosError);
 
-                if (axiosErr.response)
-                {
+                if (axiosErr.response) {
+                    setIsProcessing(false);
                     const data = axiosErr.response.data as Record<any, any>;
-                    const errors = data['errors'] as {key: string, description?: string}[];
+                    const errors = data['errors'] as { key: string, description?: string }[];
                     toast.show({
                         placement: "top right",
                         render: ({ id }) => {
@@ -403,8 +359,6 @@ function CreateReturnCountingTicketResult({ route }: {
                     return;
                 }
             }
-
-            setIsProcessing(false);
 
         }
 
@@ -417,8 +371,7 @@ function CreateReturnCountingTicketResult({ route }: {
     function onMemberChange(type: string, value: string): void {
         const user = users.find(u => u.id === value);
 
-        if (!user)
-        {
+        if (!user) {
             return;
         }
 
@@ -426,8 +379,7 @@ function CreateReturnCountingTicketResult({ route }: {
 
         const memberOfTypeIndex = newMembers.findIndex(m => m.type === type);
 
-        if (memberOfTypeIndex === -1)
-        {
+        if (memberOfTypeIndex === -1) {
             return;
         }
 
@@ -447,11 +399,11 @@ function CreateReturnCountingTicketResult({ route }: {
     };
 
     const showCalendar = (type: 'start' | 'end') => {
-        if (type === 'start')
-        {
+        console.log(type);
+
+        if (type === 'start') {
             setCalendarStartVisible(true);
-        } else if (type === 'end')
-        {
+        } else if (type === 'end') {
             setCalendarEndVisible(true)
         }
 
@@ -507,13 +459,13 @@ function CreateReturnCountingTicketResult({ route }: {
 
     return (
         <View className="flex-1 h-full w-full bg-background-0">
-            <VStack className="gap-3 h-full w-full">
+            <VStack className="gap-2 h-full w-full">
                 <Box className="">
                     <MobileHeader
                         title={
-                        action === Actions.New ? (t('lottery.newReturnTicketCountingResult')) : (t('lottery.returnTicketCountingResult') + ' #' + res?.returnTicketCountingResultId)
+                            action === Actions.New ? (t('lottery.newReturnTicketCountingResult')) : (t('lottery.returnTicketCountingResult') + ' #' + res?.returnTicketCountingResultId)
 
-                    }
+                        }
                     />
 
                 </Box>
@@ -567,12 +519,13 @@ function CreateReturnCountingTicketResult({ route }: {
                                                             console.log(value, 'QUY TRINH');
 
                                                         }} /> : null} */}
-                                            <HStack className="gap-3">
-                                                <CmFormInput isReadOnly={action === Actions.Edit}
-                                                             placeholder="lottery.autoGenerateCode"
-                                                             name='returnTicketCountingResultId' className="flex-1 ios:pb-20 android:pb-10" control={control} label={t('lottery.applicationNumber')}/>
+                                            <HStack className="gap-2">
+                                                <CmFormInput isReadOnly={true}
+                                                    placeholder="lottery.autoGenerateCode"
+                                                    isRequired={true}
+                                                    name='returnTicketCountingResultId' className="flex-1 ios:pb-20 android:pb-10" control={control} label={t('lottery.applicationNumber')} />
 
-                                                <VStack className="flex-1 gap-3">
+                                                <VStack className="flex-1 gap-2">
                                                     <Text
                                                         className="font-medium text-slate-500"
                                                     >
@@ -583,7 +536,7 @@ function CreateReturnCountingTicketResult({ route }: {
                                                             className={`border border-border-300 rounded-lg  py-2 px-5 ${getValues('statusId') === 'RETURN_TICKET_COUNTING_RESULT_STATUS_NEW'
                                                                 ? "bg-gray-700" : getValues('statusId') === 'RETURN_TICKET_COUNTING_RESULT_STATUS_DONE' ? "bg-green-600"
                                                                     : ""
-                                                            }`}
+                                                                }`}
                                                         >
                                                             <Text className='text-typography-0'>
                                                                 {
@@ -594,7 +547,7 @@ function CreateReturnCountingTicketResult({ route }: {
                                                     </HStack>
                                                 </VStack>
                                             </HStack>
-                                            <HStack className="gap-3">
+                                            <Pressable onPress={() => showCalendar('start')}>
                                                 <CmFormInput
                                                     className="flex-1 ios:pb-20 android:pb-10"
                                                     name="countingDateStart"
@@ -605,151 +558,141 @@ function CreateReturnCountingTicketResult({ route }: {
                                                     isReadOnly={true}
                                                     validationSchema={returnCountingTicketResultReqSchema}
                                                     isRequired={true}
-                                                    handleInPutPress={() => showCalendar('start')}
                                                     type="datepicker" />
-
+                                            </Pressable>
+                                            <Pressable onPress={() => showCalendar('end')}>
                                                 <CmFormInput name='countingDateEnd'
-                                                             type='datepicker'
-                                                             className="flex-1 ios:pb-20 android:pb-10"
-                                                             control={control}
-                                                             handleKeyPress={handleKeyPress}
-                                                             errors={errors}
-                                                             isReadOnly={true}
-                                                             validationSchema={returnCountingTicketResultReqSchema}
-                                                             isRequired={true}
-                                                             handleInPutPress={() => showCalendar('end')}
-                                                             label={t('lottery.countingDateEnd')} />
-                                            </HStack>
+                                                    type='datepicker'
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    control={control}
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    isReadOnly={true}
+                                                    validationSchema={returnCountingTicketResultReqSchema}
+                                                    isRequired={true}
+                                                    label={t('lottery.countingDateEnd')} />
+                                            </Pressable>
 
-                                            <HStack className="gap-3">
+
+                                            <HStack className="gap-2">
                                                 <CmFormInput name='ticketPeriodId'
-                                                             type='select'
-                                                             className="flex-1 ios:pb-20 android:pb-10"
-                                                             control={control}
-                                                             label={t('lottery.ticketPeriod')}
-                                                             options={listOfTicketPeriods?.map(tp => ({
-                                                                 label: tp.ticketPeriodId,
-                                                                 value: tp.ticketPeriodId
-                                                             }))}
-                                                             onInputChange={onTicketPeriodChange}
+                                                    type='select'
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    control={control}
+                                                    label={t('lottery.ticketPeriod')}
+                                                    options={listOfTicketPeriods?.map(tp => ({
+                                                        label: tp.ticketPeriodId,
+                                                        value: tp.ticketPeriodId
+                                                    }))}
+                                                    onInputChange={onTicketPeriodChange}
                                                 />
 
                                                 <CmFormInput name='rewardDate'
-                                                             type='datepicker'
-                                                             className="flex-1 ios:pb-20 android:pb-10"
-                                                             control={control}
-                                                             isReadOnly={true}
-                                                             label={t('lottery.rewardDate')}
+                                                    type='datepicker'
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    control={control}
+                                                    isReadOnly={true}
+                                                    label={t('lottery.rewardDate')}
                                                 />
                                             </HStack>
 
-                                            <HStack className="gap-3">
+                                            <HStack className="gap-2">
                                                 <CmFormInput name='ticketTypePriceName'
-                                                             className="flex-1 ios:pb-20 android:pb-10"
-                                                             control={control}
-                                                             isReadOnly={true}
-                                                             label={t('lottery.faceValue')}
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    control={control}
+                                                    isReadOnly={true}
+                                                    label={t('lottery.faceValue')}
                                                 />
 
                                                 <CmFormInput name='ticketTypeName'
-                                                             className="flex-1 ios:pb-20 android:pb-10"
-                                                             control={control}
-                                                             isReadOnly={true}
-                                                             label={t('lottery.ticketType')}
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    control={control}
+                                                    isReadOnly={true}
+                                                    label={t('lottery.ticketType')}
                                                 />
                                             </HStack>
 
-                                            <HStack className="gap-3">
+                                            <HStack className="gap-2">
                                                 <CmFormInput name='remark'
-                                                             type='textarea'
-                                                             className="flex-1 ios:pb-20 android:pb-10"
-                                                             control={control}
-                                                             label={t('lottery.note')}
+                                                    type='textarea'
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    control={control}
+                                                    label={t('lottery.note')}
                                                 />
                                             </HStack>
 
 
-                                            <VStack className="flex-1 gap-3">
+                                            <VStack className="flex-1 gap-2">
                                                 <Text className="font-medium text-slate-500">
                                                     {t('lottery.tunSupervisorCouncil')}
                                                 </Text>
-                                                <Text
-                                                    numberOfLines={1} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
 
-                                                    <VStack className="flex flex-1 gap-3 flex-wrap">
-                                                        <CmInput
-                                                            isReadOnly={false}
-                                                            inputText={getMemberByType(
-                                                                'STT',
-                                                                getValues('returnTicketCountingResultMembers') as ReturnTicketCountingResultMemberRes[]
-                                                            )?.userName}
-                                                            className="flex-1 ios:pb-20 android:pb-10"
-                                                            type='select'
-                                                            label={t(getLabelByType('STT'))}
-                                                            options={users?.map(u => ({
-                                                                label: u.fullName,
-                                                                value: u.id
-                                                            }))}
+                                                <CmInput
+                                                    isReadOnly={false}
+                                                    inputText={getMemberByType(
+                                                        'STT',
+                                                        getValues('returnTicketCountingResultMembers') as ReturnTicketCountingResultMemberRes[]
+                                                    )?.userName}
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    type='select'
+                                                    label={t(getLabelByType('STT'))}
+                                                    options={users?.map(u => ({
+                                                        label: u.fullName,
+                                                        value: u.id
+                                                    }))}
 
-                                                            onInputChange={(value) => onMemberChange('STT', value)}
-                                                        />
+                                                    onInputChange={(value) => onMemberChange('STT', value)}
+                                                />
+                                                <CmInput
+                                                    isReadOnly={false}
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    type='select'
+                                                    inputText={getMemberByType(
+                                                        'STP',
+                                                        getValues('returnTicketCountingResultMembers') as ReturnTicketCountingResultMemberRes[]
+                                                    )?.userName}
+                                                    label={t(getLabelByType('STP'))}
+                                                    options={users?.map(u => ({
+                                                        label: u.fullName,
+                                                        value: u.id
+                                                    }))}
 
-                                                        <CmInput
-                                                            isReadOnly={false}
-                                                            className="flex-1 ios:pb-20 android:pb-10"
-                                                            type='select'
-                                                            inputText={getMemberByType(
-                                                                'STP',
-                                                                getValues('returnTicketCountingResultMembers') as ReturnTicketCountingResultMemberRes[]
-                                                            )?.userName}
-                                                            label={t(getLabelByType('STP'))}
-                                                            options={users?.map(u => ({
-                                                                label: u.fullName,
-                                                                value: u.id
-                                                            }))}
+                                                    onInputChange={(value) => onMemberChange('STP', value)}
+                                                />
 
-                                                            onInputChange={(value) => onMemberChange('STP', value)}
-                                                        />
+                                                <CmInput
+                                                    isReadOnly={false}
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    type='select'
+                                                    inputText={getMemberByType(
+                                                        'TTT',
+                                                        getValues('returnTicketCountingResultMembers') as ReturnTicketCountingResultMemberRes[]
+                                                    )?.userName}
+                                                    label={t(getLabelByType('TTT'))}
+                                                    options={users?.map(u => ({
+                                                        label: u.fullName,
+                                                        value: u.id
+                                                    }))}
 
-                                                        <CmInput
-                                                            isReadOnly={false}
-                                                            className="flex-1 ios:pb-20 android:pb-10"
-                                                            type='select'
-                                                            inputText={getMemberByType(
-                                                                'TTT',
-                                                                getValues('returnTicketCountingResultMembers') as ReturnTicketCountingResultMemberRes[]
-                                                            )?.userName}
-                                                            label={t(getLabelByType('TTT'))}
-                                                            options={users?.map(u => ({
-                                                                label: u.fullName,
-                                                                value: u.id
-                                                            }))}
+                                                    onInputChange={(value) => onMemberChange('TTT', value)}
+                                                />
 
-                                                            onInputChange={(value) => onMemberChange('TTT', value)}
-                                                        />
+                                                <CmInput
+                                                    isReadOnly={false}
+                                                    className="flex-1 ios:pb-20 android:pb-10"
+                                                    type='select'
+                                                    inputText={getMemberByType(
+                                                        'MTTQT',
+                                                        getValues('returnTicketCountingResultMembers') as ReturnTicketCountingResultMemberRes[]
+                                                    )?.userName}
+                                                    label={t(getLabelByType('MTTQT'))}
+                                                    options={users?.map(u => ({
+                                                        label: u.fullName,
+                                                        value: u.id
+                                                    }))}
 
-                                                        <CmInput
-                                                            isReadOnly={false}
-                                                            className="flex-1 ios:pb-20 android:pb-10"
-                                                            type='select'
-                                                            inputText={getMemberByType(
-                                                                'MTTQT',
-                                                                getValues('returnTicketCountingResultMembers') as ReturnTicketCountingResultMemberRes[]
-                                                            )?.userName}
-                                                            label={t(getLabelByType('MTTQT'))}
-                                                            options={users?.map(u => ({
-                                                                label: u.fullName,
-                                                                value: u.id
-                                                            }))}
-
-                                                            onInputChange={(value) => onMemberChange('MTTQT', value)}
-                                                        />
-                                                    </VStack>
-
-
-                                                </Text>
+                                                    onInputChange={(value) => onMemberChange('MTTQT', value)}
+                                                />
                                             </VStack>
                                         </VStack>
                                     </ScrollView>
@@ -774,47 +717,45 @@ function CreateReturnCountingTicketResult({ route }: {
                                     <ScrollView>
                                         <VStack
                                         >
-                                            { fields?.map((r, index) => (
+                                            {fields?.map((r, index) => (
                                                 <VStack key={index} className="border border-border-300 rounded-md p-3 justify-between mx-3 my-2">
                                                     <Text className="text-slate-800"
                                                     ><Text className="font-medium text-slate-800">{t('lottery.countingUser')}:</Text> {r.countedByName}</Text>
 
                                                     <VStack className='gap-2 pt-2'>
                                                         <Text className="text-slate-800 font-medium">
-                                                            { t('lottery.actualCountedAmount') }
+                                                            {t('lottery.actualCountedAmount')}
                                                         </Text>
                                                         <CurencyInput
                                                             value={r.quantity}
                                                             onChange={(value) => {
                                                                 const newDetails = getValues('returnTicketCountingResultDetails');
-
                                                                 const newDetail = cloneDeep(newDetails[index]);
                                                                 newDetails[index] = {
                                                                     ...newDetail,
                                                                     quantity: value
                                                                 }
-
                                                                 setValue('returnTicketCountingResultDetails', newDetails);
                                                             }} />
                                                     </VStack>
 
                                                     <CmInput className='w-full pt-2'
-                                                             label={t('lottery.note')}
-                                                             inputText={r.remark}
-                                                             onInputChange={(value) => {
-                                                                 const newDetails = getValues('returnTicketCountingResultDetails');
+                                                        label={t('lottery.note')}
+                                                        inputText={r.remark}
+                                                        onInputChange={(value) => {
+                                                            const newDetails = getValues('returnTicketCountingResultDetails');
 
-                                                                 const newDetail = cloneDeep(newDetails[index]);
-                                                                 newDetails[index] = {
-                                                                     ...newDetail,
-                                                                     remark: value
-                                                                 }
+                                                            const newDetail = cloneDeep(newDetails[index]);
+                                                            newDetails[index] = {
+                                                                ...newDetail,
+                                                                remark: value
+                                                            }
 
-                                                                 setValue('returnTicketCountingResultDetails', newDetails);
-                                                             }}
+                                                            setValue('returnTicketCountingResultDetails', newDetails);
+                                                        }}
                                                     ></CmInput>
                                                 </VStack>
-                                            )) }
+                                            ))}
                                         </VStack>
                                     </ScrollView>
                                 </VStack>
@@ -828,11 +769,11 @@ function CreateReturnCountingTicketResult({ route }: {
             </VStack >
             <CustomAlertDialog
                 isOpen={isSuccessDialogOpen}
-                onClose={handleCloseSuccessDialog}
+                onClose={handleCloseDialog}
                 title={t('lottery.savedSuccessfully')}
                 description={t('lottery.dataSuccessfully')}
                 cancelText={t('lottery.close')}
-                onCancel={() => handleCloseSuccessDialog}
+                onCancel={() => handleCloseDialog}
             />
 
             <CustomAlertDialog

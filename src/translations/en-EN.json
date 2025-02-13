@@ -484,7 +484,10 @@
       "unusualTicketDetail": "Ticket details",
       "unit": "Unit",
       "getReturnTicketCountingResultDetail": "Get tally data",
-      "detailView": "View details"
+      "detailView": "View details",
+      "updateTheApplication": "Update the application?",
+      "newUpdateAvailable": "A new update is available. Do you want to update now?",
+      "theApplicationIsBeingUpdated": "The application is being updated"
     },
     "com": {
       "redundant": "Excess",

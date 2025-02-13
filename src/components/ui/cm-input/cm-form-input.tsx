@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import {
@@ -16,6 +16,7 @@ import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea,
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
 import { Pressable } from 'react-native-gesture-handler';
 import moment from 'moment';
+import { normalizeString } from '../../../common/util/util';
 
 interface CmFormInputProps {
     name: string;
@@ -61,18 +62,18 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     maxLength
 }) => {
     const { t } = useTranslation();
-    const itemsPerPage = 12; // Số item mỗi trang
+    const itemsPerPage = 7; // Số item mỗi trang
     const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
     // Phân trang option
 
-    const filteredOptions = React.useMemo(() => {
+    const filteredOptions = useMemo(() => {
         if (!searchTerm.trim()) return options;
         return options.filter((option) =>
             option.label.toLowerCase().includes(searchTerm.toLowerCase())
         );
     }, [searchTerm, options]);
-    const paginatedOptions = React.useMemo(() => {
+    const paginatedOptions = useMemo(() => {
         const startIndex = (currentPage - 1) * itemsPerPage;
         const endIndex = startIndex + itemsPerPage;
         return filteredOptions.slice(startIndex, endIndex);
