@@ -21,6 +21,7 @@ import {
   AlertDialogBody,
   AlertDialogFooter,
   ButtonIcon,
+  RefreshControl,
 } from "@common-ui";
 import {
   Blinds,
@@ -39,13 +40,17 @@ import { CommonActions, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { UserRes } from "../../hooks/domain/user/types";
 import { t } from "i18next";
 import { removeItem } from "../../common/local_storage";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
+import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 
 const MobileProfilePage = () => {
+  const { useGetMenuPage } = useMenuPage();
+  const { data: menuPermissions, refetch: getMenu } = useGetMenuPage();
+
   const [isScannerOpen, setScannerOpen] = useState(false);
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
     useState(false);
@@ -57,7 +62,6 @@ const MobileProfilePage = () => {
   const handleLogout = () => {
     removeItem('tokenUser');
     setOpenLogoutAlertDialog(false);
-    // navigation.navigate(Paths.SignIn);
     navigation.dispatch(
       CommonActions.reset({
         index: 0,
@@ -73,19 +77,22 @@ const MobileProfilePage = () => {
       navigateTicketChecking(e.split('/').pop())
     }} onClose={() => setScannerOpen(false)} />)
   }
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    setTimeout(async () => {
+      setRefreshing(false);
+      await getMenu();
+    }, 2000);
+  }, []);
   return (
-    <ScrollView
-    //  style={{ display: isActive ? "flex" : "none" }}
+    <ScrollView refreshControl={
+      <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+    }
     >
       <VStack className="p-4" space="lg">
-        <Heading className="mb-1">{t("lottery.profile")}</Heading>
-
         {userRes != null ? <ProfileCard userDetailRes={userRes} /> : null}
         <Divider className="my-2" />
-        {/* <HostingSection />
-        <Divider className="my-2" />
-        <SupportSection />
-        <Divider className="my-2" /> */}
         <LogoutButton
           openLogoutAlertDialog={openLogoutAlertDialog}
           setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}

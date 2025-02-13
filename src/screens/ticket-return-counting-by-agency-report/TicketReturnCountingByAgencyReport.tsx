@@ -165,21 +165,23 @@ const TicketReturnCountingByAgencyReportScreen = () => {
                                             {t('lottery.accordingRewardOrder')}: {formatCurrency(item.ticketReturnQuantity)}
                                         </Text>
 
-                                        <Text
-                                            className="text-typography-900 text-base"
-                                            numberOfLines={2} // Limit to 2 lines
-                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                        >
-                                            {t('com.redundant')}: {item.surplusQuantity ? formatCurrency(item.surplusQuantity) : '_'}
-                                        </Text>
+                                        <HStack className='gap-2'>
+                                            <Text
+                                                className="text-typography-900 text-base flex-1"
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {t('com.redundant')}: {item.surplusQuantity ? formatCurrency(item.surplusQuantity) : '_'}
+                                            </Text>
 
-                                        <Text
-                                            className="text-typography-900 text-base"
-                                            numberOfLines={2} // Limit to 2 lines
-                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                        >
-                                            {t('com.lack')}: {item.missingQuantity ? formatCurrency(item.missingQuantity) : '_'}
-                                        </Text>
+                                            <Text
+                                                className="text-typography-900 text-base flex-1"
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {t('com.lack')}: {item.missingQuantity ? formatCurrency(item.missingQuantity) : '_'}
+                                            </Text>
+                                        </HStack>
 
                                     </VStack>
                                 );
@@ -190,14 +192,12 @@ const TicketReturnCountingByAgencyReportScreen = () => {
                     </ScrollView>
                 )
                 }
-                <Footer>
-                    {(res && res.length) && <VStack className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-1" space="sm">
+                {(res && res.length > 0) && <Footer>
+                    <VStack className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-3" space="sm">
                         <Text className="text-slate-800 font-semibold text-lg"
                         >
                             {t('lottery.total')}
                         </Text>
-
-
                         <Text
                             className="text-typography-900 text-base font-medium"
                             numberOfLines={2} // Limit to 2 lines
@@ -221,8 +221,7 @@ const TicketReturnCountingByAgencyReportScreen = () => {
                             {t('com.lack')}: {totalMissingQuantity(res) ? formatCurrency(totalMissingQuantity(res)) : '_'}
                         </Text>
                     </VStack>
-                    }
-                </Footer>
+                </Footer>}
             </VStack>
 
         </View>

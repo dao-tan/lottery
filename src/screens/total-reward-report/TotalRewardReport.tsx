@@ -275,7 +275,7 @@ const TotalRewardReport = () => {
 
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="pb-2 self-center"
+            <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
                 <MobileHeader title={t('lottery.totalRewardReport')}
                     rightComponent={

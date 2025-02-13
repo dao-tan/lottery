@@ -79,7 +79,7 @@ const bottomTabs = [
 ];
 
 const BottomTab = () => {
-  const [activeTab, setActiveTab] = useState(t('lottery.reward'));
+
   const { useGetMenuPage } = useMenuPage();
   const { data: menuPermissions, isLoading, isSuccess: isGetMenuSuccess } = useGetMenuPage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -97,7 +97,9 @@ const BottomTab = () => {
       !tab.permission || // Include if no specific permission is required
       menuPermissions?.some((permission) => permission.title === tab.permission)
   );
-
+  const [activeTab, setActiveTab] = useState(
+    filteredTabs.length > 0 ? filteredTabs[0].label : t('lottery.profile')
+  );
   const activeScreen = filteredTabs.find((tab) => tab.label === activeTab)?.screen;
 
   const checkForUpdates = async () => {
@@ -120,6 +122,9 @@ const BottomTab = () => {
   useEffect(() => {
     checkForUpdates();
   }, []);
+  // useEffect(() => {
+  //   if (isGetMenuSuccess && filteredTabs.length > 0) setActiveTab(filteredTabs[0].label)
+  // }, [filteredTabs, isGetMenuSuccess]);
   const handleUpdate = async () => {
     try {
       setIsLoadingUpdate(true)

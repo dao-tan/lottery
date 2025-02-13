@@ -137,248 +137,134 @@ const TicketNonConsumedResultReport = () => {
                         <VStack className="gap-5 px-4">
                             {listOfData.map((item, index) => {
                                 return (
-                                    <Pressable key={index} onPress={null}>
-                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                            <HStack className="justify-between" space="md" reversed={false}>
-                                                <Text
-                                                    className="text-typography-900 text-md font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {t('lottery.agency')}: {item.businessAgencyName}
-                                                </Text>
-                                            </HStack>
+                                    <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                        <HStack className="justify-between" space="md" reversed={false}>
+                                            <Text
+                                                className="text-typography-900 text-md font-medium"
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >{index + 1}. {item.businessAgencyName}
+                                            </Text>
+                                        </HStack>
 
-                                            <HStack className="justify-between" space="md" reversed={false}>
-                                                <Text
-                                                    className="text-typography-900 text-md "
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {t('lottery.quantityForRewardOrder')}: {item.ticketReturnQuantity ? toDotNumberUnit(item.ticketReturnQuantity) : '_'}
-                                                </Text>
-                                            </HStack>
+                                        <HStack className="justify-between" space="md" reversed={false}>
+                                            <Text
+                                                className="text-typography-900 text-md "
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {t('lottery.quantityForRewardOrder')}: {item.ticketReturnQuantity ? toDotNumberUnit(item.ticketReturnQuantity) : '_'}
+                                            </Text>
+                                        </HStack>
 
 
 
-                                            <HStack className="justify-between" space="md" reversed={false}>
-                                                <Text
-                                                    className="text-typography-900 text-md flex-1"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {t('com.redundant')}: {item.surplusQuantity ? toDotNumberUnit(item.surplusQuantity) : '_'}
-                                                </Text>
+                                        <HStack className="justify-between" space="md" reversed={false}>
+                                            <Text
+                                                className="text-typography-900 text-md flex-1"
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {t('com.redundant')}: {item.surplusQuantity ? toDotNumberUnit(item.surplusQuantity) : '_'}
+                                            </Text>
 
 
-                                                <Text
-                                                    className="text-typography-900 text-md flex-1"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {t('lottery.lack')}: {item.missingQuantity ? toDotNumberUnit(item.missingQuantity) : '_'}
-                                                </Text>
+                                            <Text
+                                                className="text-typography-900 text-md flex-1"
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {t('lottery.lack')}: {item.missingQuantity ? toDotNumberUnit(item.missingQuantity) : '_'}
+                                            </Text>
 
-                                                <Text
-                                                    className="text-typography-900 text-md flex-1"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {t('lottery.realCheck')}: {item.countedQuantity ? toDotNumberUnit(item.countedQuantity) : '_'}
-                                                </Text>
-                                            </HStack>
+                                            <Text
+                                                className="text-typography-900 text-md flex-1"
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {t('lottery.realCheck')}: {item.countedQuantity ? toDotNumberUnit(item.countedQuantity) : '_'}
+                                            </Text>
+                                        </HStack>
 
-                                        </VStack>
-                                    </Pressable>
+                                    </VStack>
                                 );
                             })}
                         </VStack>
                     </ScrollView>
                 )
                 }
-                <Footer>
-                    <View className="p-4  bg-white border-t border-border-300">
-                        {
-                            <VStack className='gap-3'>
-                                <HStack className="justify-between" space="md" reversed={false}>
-                                    <Text
-                                        className="text-typography-900 text-md "
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {t('lottery.quantityForRewardOrder')}:
-                                    </Text>
-                                    <Text
-                                        className="text-typography-900 text-md "
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {toDotNumberUnit(handleSumTotalRewardOrder().totalRewardOrder || 0)}
-                                    </Text>
-                                </HStack>
-                                <HStack className="justify-between" space="md" reversed={false}>
-                                    <Text
-                                        className="text-typography-900 text-md "
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {t('lottery.realCheck')}:
-                                    </Text>
-                                    <Text
-                                        className="text-typography-900 text-md "
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {toDotNumberUnit(handleSumTotalRewardOrder().totalRealCheck || 0)}
-                                    </Text>
-                                </HStack>
-                                <HStack className="justify-between" space="md" reversed={false}>
-                                    <Text
-                                        className="text-typography-900 text-md "
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {t('lottery.redundant')}:
-                                    </Text>
-                                    <Text
-                                        className="text-typography-900 text-md "
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {toDotNumberUnit(handleSumTotalRewardOrder().totalRedundant || 0)}
-                                    </Text>
-                                </HStack>
-                                <HStack className="justify-between" space="md" reversed={false}>
-                                    <Text
-                                        className="text-typography-900 text-md "
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {t('lottery.lack')}:
-                                    </Text>
-                                    <Text
-                                        className="text-typography-900 text-md "
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {toDotNumberUnit(handleSumTotalRewardOrder().totalLack || 0)}
-                                    </Text>
-                                </HStack>
-                            </VStack>
-
-                        }</View>
-                </Footer>
+                {
+                    (listOfData && isSuccess) && <Footer>
+                        <VStack className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-3" space="sm">
+                            <HStack className="justify-between" space="md" reversed={false}>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.quantityForRewardOrder')}:
+                                </Text>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {toDotNumberUnit(handleSumTotalRewardOrder().totalRewardOrder || 0)}
+                                </Text>
+                            </HStack>
+                            <HStack className="justify-between" space="md" reversed={false}>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.realCheck')}:
+                                </Text>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {toDotNumberUnit(handleSumTotalRewardOrder().totalRealCheck || 0)}
+                                </Text>
+                            </HStack>
+                            <HStack className="justify-between" space="md" reversed={false}>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.redundant')}:
+                                </Text>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {toDotNumberUnit(handleSumTotalRewardOrder().totalRedundant || 0)}
+                                </Text>
+                            </HStack>
+                            <HStack className="justify-between" space="md" reversed={false}>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.lack')}:
+                                </Text>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {toDotNumberUnit(handleSumTotalRewardOrder().totalLack || 0)}
+                                </Text>
+                            </HStack>
+                        </VStack>
+                    </Footer>
+                }
             </VStack>
         </View>
-        // <View className="h-full w-full bg-background-0">
-        //     <VStack className="pb-2 self-center mb-2 md:mb-2"
-        //         space="xl">
-        //         <Box>
-        //             <MobileHeader title={t('lottery.ticketRewardOrder')} rightComponent={
-        //                 <Pressable onPress={() => setShowActionsheet(true)
-        //                 }>
-        //                     <Icon as={FilterIcon} className="text-primary" size='xl' />
-        //                 </Pressable>
-        //             } />
-
-        //         </Box>
-
-
-        //         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-        //             <ScrollView refreshControl={
-        //                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        //             }>
-        //                 <VStack className="gap-5 px-4">
-        //                     {listOfData.map((item, index) => {
-        //                         return (
-        //                             <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-        //                                 <Text
-        //                                     className="text-typography-900 text-base font-medium"
-        //                                     numberOfLines={2} // Limit to 2 lines
-        //                                     ellipsizeMode="tail" // Add "..." at the end if truncated
-        //                                 >
-        //                                     {t('lottery.agency')}: {item.businessAgencyName}
-        //                                 </Text>
-        //                                 <Text
-        //                                     className="text-md"
-        //                                     numberOfLines={1} // Single line with ellipses
-        //                                     ellipsizeMode="tail"
-        //                                 >
-        //                                     {t('lottery.quantityForRewardOrder')}: {toDotNumberUnit(item.ticketReturnQuantity)}
-        //                                 </Text>
-        //                                 <Text
-        //                                     className="text-md"
-        //                                     numberOfLines={1} // Single line with ellipses
-        //                                     ellipsizeMode="tail"
-        //                                 >
-        //                                     {t('lottery.realCheck')}: {toDotNumberUnit(item.countedQuantity)}
-        //                                 </Text>
-        //                                 <Text
-        //                                     className="text-md"
-        //                                     numberOfLines={1} // Single line with ellipses
-        //                                     ellipsizeMode="tail"
-        //                                 >
-        //                                     {t('com.redundant')}: {item.surplusQuantity ? toDotNumberUnit(item.surplusQuantity) : '_'}
-        //                                 </Text>
-        //                                 <Text
-        //                                     className="text-md"
-        //                                     numberOfLines={1} // Single line with ellipses
-        //                                     ellipsizeMode="tail"
-        //                                 >
-        //                                     {t('lottery.lack')}: {item.missingQuantity ? toDotNumberUnit(item.missingQuantity) : '_'}
-        //                                 </Text>
-        //                             </VStack>
-        //                         );
-        //                     })}
-        //                 </VStack>
-
-        //             </ScrollView>
-        //         )
-        //         }
-        //     </VStack>
-        //     {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={() => setShowActionsheet(false)}>
-        //         <ActionsheetBackdrop />
-        //         <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
-        //             <ActionsheetDragIndicatorWrapper>
-        //                 <ActionsheetDragIndicator />
-        //             </ActionsheetDragIndicatorWrapper>
-        //             <Box className=" w-full">
-        //                 <HStack
-        //                     className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-        //                     space="md"
-        //                 >
-        //                     <HStack className="items-center" space="xl">
-        //                         <Pressable
-        //                             onPress={() => {
-
-        //                                 setShowActionsheet(false)
-        //                             }}
-        //                         >
-        //                             <Icon as={ChevronLeftIcon} className="text-slate-900" />
-        //                         </Pressable>
-        //                         <Text onPress={() => {
-
-        //                         }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
-        //                     </HStack>
-        //                     <Text onPress={() => {
-
-        //                     }}>{t("lottery.reset")}</Text>
-        //                 </HStack>
-        //             </Box>
-
-
-        //             <Button
-        //                 className="w-full mx-10 mt-10  "
-        //                 size="md"
-        //                 variant="solid"
-        //             >
-        //                 <ButtonText>{t('lottery.choose')}</ButtonText>
-        //             </Button>
-        //         </ActionsheetContent>
-        //     </Actionsheet>}
-
-
-        // </View>
     );
 };
 

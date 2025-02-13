@@ -32,20 +32,20 @@ const AgencyScreen = () => {
     const options = [
         {
             icon: BookCheckIcon,
-            label: "Thông tin\nđại lý",
+            label: t("lottery.agencyInfo"),
             path: Paths.AgencyInfoScreen,
             link: "/agency-info"
         },
         {
             icon: ClipboardCheck,
-            label: "Bảng kê\nvé trúng",
+            label: t("lottery.ticketRewardOrder"),
             path: Paths.TicketRewardOrderAgencyScreen,
             link: "/ticket-reward-orders-agency"
 
         },
         {
             icon: SquareArrowDownLeft,
-            label: t('Bảng kê\nvé ế'),
+            label: t("lottery.ticketReturnOrder"),
             path: Paths.TicketReturnOrderAgencyScreen,
             link: "/agency-ticket-return-order"
         },
@@ -54,14 +54,14 @@ const AgencyScreen = () => {
     const options2 = [
         {
             icon: BarChartIcon,
-            label: "Báo cáo Bảng kê chi tiết vé trả lại",
+            label: t("lottery.ticketReturnCountingByAgencyReport"),
             path: Paths.TicketReturnCountingCurrentAgencyReportScreen,
             link: '/ticket-return-counting-current-agency-report'
         },
 
         {
             icon: PieChartIcon,
-            label: "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết",
+            label: t("lottery.agencyTraditionalTicketNonConsumedResultReport"),
             path: Paths.TicketNonConsumedResultByTicketPeriodReportScreen,
             link: '/ticket-non-consumpted-result-by-ticket-period-report'
 

@@ -503,10 +503,8 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                                                             <Pressable onPress={() => setIsDelete(true)} className='flex-1'>
                                                                 <VStack className="gap-2 items-center" >
 
-                                                                    <Pressable >
-                                                                        <Icon as={TrashIcon} className="text-red-600"
-                                                                            size='md' />
-                                                                    </Pressable>
+                                                                    <Icon as={TrashIcon} className="text-red-600"
+                                                                        size='md' />
                                                                     <Text onPress={() => setIsDelete(true)} className="text-sm text-red-600">
                                                                         {t('lottery.delete')}
                                                                     </Text>

@@ -171,6 +171,9 @@ const DetailedReportTallyingReturnedTickets = () => {
                         {formatCurrency(item.countedQuantity)}
                     </Text>
                 </VStack>
+                <HStack>
+
+                </HStack>
                 <VStack className="flex-1 gap-3">
                     <Text
                         className="font-medium text-slate-500"
