@@ -126,13 +126,13 @@ const RewardScreen = () => {
             link: "/tickets-not-eligible-prize-order"
         },
         //Phiếu tổng hợp vé trúng đã kiểm đếm
-        {
-            icon: MonitorCheckIcon,
-            label: t('lottery.aggregateCountedTicketOrder'),
-            path: Paths.AggregateCountedTicketOrderScreen,
-            link: "/aggregate-counted-ticket-orders"
+        // {
+        //     icon: MonitorCheckIcon,
+        //     label: t('lottery.aggregateCountedTicketOrder'),
+        //     path: Paths.AggregateCountedTicketOrderScreen,
+        //     link: "/aggregate-counted-ticket-orders"
 
-        }
+        // }
     ];
 
     const options3 = [

@@ -490,6 +490,8 @@
       "unusualTicketDetail": "Chi tiết vé",
       "unit": "Đơn vị",
       "getReturnTicketCountingResultDetail": "Lấy dữ liệu kiểm đếm",
+      "addTicketPrintingStockIn": "Tạo mới phiếu nhập kho",
+      "importData": "Nhập dữ liệu",
       "getTicketInformation": "Lấy thông tin vé",
       "coversTicketsQuantity": "SL bao vé trả lại",
       "quantityTicket": "Số lượng vé",

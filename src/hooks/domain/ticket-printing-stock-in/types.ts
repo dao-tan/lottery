@@ -8,7 +8,7 @@ export interface TicketPrintingStockInRes {
     ticketPrintingPlanId: string;
     ticketPrintingPlanDetailId?: string;
     ticketQuantity?: number;
-    deliveryById: string;
+    // deliveryById: string;
     deliveryByName?: string;
     stockOutId?: string;
     ticketPeriodId?: string;
@@ -19,11 +19,11 @@ export interface TicketPrintingStockInRes {
     stockInQuantity?: number;
     price?: number;
     totalAmount?: number;
-    qrDeliveryById: string;
+    // qrDeliveryById: string;
     qrDeliveryByName?: string;
     qrDeliveryByPhone?: string;
     qrDeliveryByEmail?: string;
-    qrReceivedById: string;
+    // qrReceivedById: string;
     qrReceivedByName?: string;
     qrReceivedByPhone?: string;
     qrReceivedByEmail?: string;
@@ -42,15 +42,22 @@ export interface TicketPrintingStockInReq {
     stockZoneId: string;
     statusId: string;
     ticketPrintingPlanId: string;
-    ticketPrintingPlanDetailId: null
-    deliveryById: string;
+    ticketPrintingPlanDetailId?: string;
+    // deliveryById: string;
+    deliveryByName?: string;
     stockOutId?: string;
     printingQuantity?: number;
     stockInQuantity?: number;
     price?: number;
     totalAmount?: number;
-    qrDeliveryById: string;
-    qrReceivedById: string;
+    // qrDeliveryById: string;
+    qrDeliveryByName?: string;
+    qrDeliveryByPhone?: string;
+    qrDeliveryByEmail?: string;
+    // qrReceivedById: string;
+    qrReceivedByName?: string;
+    qrReceivedByPhone?: string;
+    qrReceivedByEmail?: string;
     remark?: string;
     isUsed: boolean;
 }

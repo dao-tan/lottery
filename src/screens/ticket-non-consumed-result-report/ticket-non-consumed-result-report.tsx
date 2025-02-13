@@ -151,27 +151,19 @@ const TicketNonConsumedResultReport = () => {
 
                                             <HStack className="justify-between" space="md" reversed={false}>
                                                 <Text
-                                                    className="text-typography-900 text-md font-semibold"
+                                                    className="text-typography-900 text-md "
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {t('lottery.quantityForRewardOrder')}: {toDotNumberUnit(item.ticketReturnQuantity)}
+                                                    {t('lottery.quantityForRewardOrder')}: {item.ticketReturnQuantity ? toDotNumberUnit(item.ticketReturnQuantity) : '_'}
                                                 </Text>
                                             </HStack>
 
-                                            <HStack className="justify-between" space="md" reversed={false}>
-                                                <Text
-                                                    className="text-typography-900 text-md font-semibold"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {t('lottery.realCheck')}: {toDotNumberUnit(item.countedQuantity)}
-                                                </Text>
-                                            </HStack>
+
 
                                             <HStack className="justify-between" space="md" reversed={false}>
                                                 <Text
-                                                    className="text-typography-900 text-md font-semibold"
+                                                    className="text-typography-900 text-md flex-1"
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
@@ -180,14 +172,20 @@ const TicketNonConsumedResultReport = () => {
 
 
                                                 <Text
-                                                    className="text-typography-900 text-md font-semibold"
+                                                    className="text-typography-900 text-md flex-1"
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
                                                     {t('lottery.lack')}: {item.missingQuantity ? toDotNumberUnit(item.missingQuantity) : '_'}
                                                 </Text>
 
-                                                <Box></Box>
+                                                <Text
+                                                    className="text-typography-900 text-md flex-1"
+                                                    numberOfLines={2} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {t('lottery.realCheck')}: {item.countedQuantity ? toDotNumberUnit(item.countedQuantity) : '_'}
+                                                </Text>
                                             </HStack>
 
                                         </VStack>
@@ -204,14 +202,14 @@ const TicketNonConsumedResultReport = () => {
                             <VStack className='gap-3'>
                                 <HStack className="justify-between" space="md" reversed={false}>
                                     <Text
-                                        className="text-typography-900 text-md font-semibold"
+                                        className="text-typography-900 text-md "
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
                                         {t('lottery.quantityForRewardOrder')}:
                                     </Text>
                                     <Text
-                                        className="text-typography-900 text-md font-semibold"
+                                        className="text-typography-900 text-md "
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
@@ -220,14 +218,14 @@ const TicketNonConsumedResultReport = () => {
                                 </HStack>
                                 <HStack className="justify-between" space="md" reversed={false}>
                                     <Text
-                                        className="text-typography-900 text-md font-semibold"
+                                        className="text-typography-900 text-md "
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
                                         {t('lottery.realCheck')}:
                                     </Text>
                                     <Text
-                                        className="text-typography-900 text-md font-semibold"
+                                        className="text-typography-900 text-md "
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
@@ -236,14 +234,14 @@ const TicketNonConsumedResultReport = () => {
                                 </HStack>
                                 <HStack className="justify-between" space="md" reversed={false}>
                                     <Text
-                                        className="text-typography-900 text-md font-semibold"
+                                        className="text-typography-900 text-md "
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
                                         {t('lottery.redundant')}:
                                     </Text>
                                     <Text
-                                        className="text-typography-900 text-md font-semibold"
+                                        className="text-typography-900 text-md "
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
@@ -252,14 +250,14 @@ const TicketNonConsumedResultReport = () => {
                                 </HStack>
                                 <HStack className="justify-between" space="md" reversed={false}>
                                     <Text
-                                        className="text-typography-900 text-md font-semibold"
+                                        className="text-typography-900 text-md "
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
                                         {t('lottery.lack')}:
                                     </Text>
                                     <Text
-                                        className="text-typography-900 text-md font-semibold"
+                                        className="text-typography-900 text-md "
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
