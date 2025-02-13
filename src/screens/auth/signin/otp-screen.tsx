@@ -30,6 +30,8 @@ import MobileHeader from "../../../components/ui/header/header";
 import CustomAlertDialog from "../../../components/ui/custom_dialog/custom_dialog";
 import { t } from "i18next";
 import { setItem } from "../../../common/local_storage";
+import { OtpInput } from "../../../common/otp-input";
+import { styles } from "../../../common/otp-input/OtpInput.styles";
 
 const loginOTPSchema = z.object({
     phoneNumber: z.string().min(6, "Phone is required",)
@@ -45,7 +47,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
     const [validated, setValidated] = useState({
         otpValid: true,
     });
-    const [otp, setOtp] = useState<string>(null);
+    const [otp, setOtp] = useState<string>('');
     const {
         control,
         formState: { errors },
@@ -161,7 +163,28 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                         <Text>{t('lottery.orEmail')}:</Text>
                         <Text className="text-red-500"> {emailData?.data.data} </Text>
                     </HStack>
-                    <FormControl
+                    <OtpInput
+                        numberOfDigits={6}
+                        focusColor="dodgerblue"
+                        autoFocus={false}
+                        hideStick={true}
+                        placeholder="******"
+                        blurOnFilled={true}
+                        disabled={false}
+                        type="numeric"
+                        secureTextEntry={false}
+                        focusStickBlinkingDuration={500}
+                        onFocus={() => console.log("Focused")}
+                        onBlur={() => console.log("Blurred")}
+                        onTextChange={(text) => {
+                            setOtp(text);
+                        }}
+                        onFilled={(text) => console.log(`OTP is ${text}`)}
+                        textInputProps={{
+                            accessibilityLabel: "One-Time Password",
+                        }}
+                    />
+                    {/* <FormControl
                         isInvalid={!!errors.phoneNumber || !validated.otpValid || isInvalid}
                     >
                         <Controller
@@ -202,11 +225,20 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                                 }
                             </FormControlErrorText>
                         </FormControlError>
-                    </FormControl>
-
-                    <Button className="w-full" onPress={handleLoginOtp} isDisabled={loading}>
+                    </FormControl> */}
+                    <Text className="text-red-600">
+                        {
+                            isInvalid ? t('lottery.required') : ((!validated.otpValid) ? t('lottery.otpCodeNotValid') : '')
+                        }
+                    </Text>
+                    <Button
+                        className={`w-full ${loading || otp.length < 6 ? "bg-gray-400" : "bg-primary"}`}
+                        onPress={handleLoginOtp}
+                        isDisabled={loading || otp.length < 6}
+                    >
                         <ButtonText className="font-medium">{t('lottery.confirm')}</ButtonText>
                     </Button>
+
                     <HStack>
                         <Text>{t('lottery.didNotReceiveOTP')}? </Text>
                         {timeLeft > 0 && isSuccess && <Text className="text-red-500 ml-2">

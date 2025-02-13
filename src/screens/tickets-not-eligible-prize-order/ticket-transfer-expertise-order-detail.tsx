@@ -39,10 +39,8 @@ import Refresh from "../../components/ui/error/error";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
 import { CmDocument } from "../../components/system/document/document";
 import { CmActivity } from "../../components/system/activity/activity";
-
 import { HStack } from '@/src/components/ui/hstack';
 import { Footer } from "@expo/html-elements";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { useTicketNotEligiblePrizeOrder } from "../../hooks/domain/tickets-not-eligible-prize-order/useTicketNotEligiblePrizeOrder";
 import { TicketsNotEligiblePrizeOrderUpdateStatusReq } from "../../hooks/domain/tickets-not-eligible-prize-order/type";
 import moment from "moment";
@@ -55,47 +53,11 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
 
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useTicketsNotEligiblePrizeOrderByIdQuery, useTicketsNotEligiblePrizeOrderUpdateStatusMutation } = useTicketNotEligiblePrizeOrder();
-
     const { data: res, isLoading, isError, isSuccess, refetch } = useTicketsNotEligiblePrizeOrderByIdQuery(route.params.id);
-    // const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);
-    // const mapDataToTable = (data: TicketTransferExpertiseOrderDetailRes[]) => {
-    //     const groupedDataMap = data.reduce((acc, item) => {
-    //         if (!acc[item.ticketPeriodId]) {
-    //             acc[item.ticketPeriodId] = {
-    //                 ticketPeriodId: item.ticketPeriodId,
-    //                 rewardDate: item.rewardDate,
-    //                 details: []
-    //             };
-    //         }
-    //         acc[item.ticketPeriodId].details.push({
-    //             prizeStructureDetailId: item.prizeStructureDetailId,
-    //             prizePrice: item.prizePrice,
-    //             quantity: item.quantity
-    //         });
-    //         return acc;
-    //     }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] } });
-    //     setGroupedData(Object.values(groupedDataMap));
-    // };
-
-
-
-    const { mutateAsync:updateStatusMutateAsync  } = useTicketsNotEligiblePrizeOrderUpdateStatusMutation();
-    // const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
-    const toast = useToast()
+    const { mutateAsync: updateStatusMutateAsync } = useTicketsNotEligiblePrizeOrderUpdateStatusMutation();
     const [refreshing, setRefreshing] = useState(false);
     const [isDelete, setIsDelete] = useState(false);
     const [isRecall, setIsRecall] = useState(false);
-
-    // useEffect(() => {
-    //     console.log(res);
-
-    //     if (res && res.ticketTransferExpertiseOrderDetails) {
-    //         mapDataToTable(res.ticketTransferExpertiseOrderDetails);
-    //         calculateDetail(res?.ticketTransferExpertiseOrderDetails ?? []);
-    //         console.log(res, groupedData, 'RES');
-
-    //     }
-    // }, [res]);
 
     const handleUpdateWorkflow = async (requestId?: string) => {
         // const req = {
@@ -138,7 +100,7 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
         }
         try {
-            await updateStatusMutateAsync({ id: res.ticketsNotEligiblePrizeOrderId!, request:{statusId: req.statusId}});
+            await updateStatusMutateAsync({ id: res.ticketsNotEligiblePrizeOrderId!, request: { statusId: req.statusId } });
             setIsDialogOpen(false);
             if (isRecall) setIsRecall(false)
         } catch (e) {
@@ -191,16 +153,16 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
                     {/* HEADER */}
                     <MobileHeader
                         title={t('lottery.ticketsNotEligiblePrizeOrderDetail')}
-                    rightComponent={
-                        res?.statusId === "TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_DONE"
-                            ? null
-                            :
-                            res?.ticketsNotEligiblePrizeOrderId != null ? (
-                                <Pressable onPress={() => navigateToEdit(res?.ticketsNotEligiblePrizeOrderId!)}>
-                                    <Icon as={Edit} className="text-primary" size='xl' />
-                                </Pressable>
-                            ) : null
-                    }
+                        rightComponent={
+                            res?.statusId === "TICKETS_NOT_ELIGIBLE_PRIZE_ORDER_STATUS_DONE"
+                                ? null
+                                :
+                                res?.ticketsNotEligiblePrizeOrderId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res?.ticketsNotEligiblePrizeOrderId!)}>
+                                        <Icon as={Edit} className="text-primary" size='xl' />
+                                    </Pressable>
+                                ) : null
+                        }
                     />
 
                 </Box>
@@ -598,7 +560,7 @@ const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<
         </View >
 
     );
-    
+
 };
 const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
     return (
@@ -643,7 +605,7 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
             </MenuItem>
         </Menu>
     );
-    
-    
+
+
 };
 export default TicketsNotEligiblePrizeOrderDetailScreen;

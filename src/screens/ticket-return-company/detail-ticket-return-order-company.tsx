@@ -542,14 +542,15 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                     {/* Nút Delete */}
                                     {
                                         (
-                                            <VStack className="gap-2 items-center">
-                                                <Pressable onPress={() => handleDelete()}>
+                                            <Pressable onPress={() => handleDelete()}>
+
+                                                <VStack className="gap-2 items-center">
                                                     <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                </Pressable>
-                                                <Text className="text-sm text-red-600">
-                                                    {t('lottery.delete')}
-                                                </Text>
-                                            </VStack>
+                                                    <Text className="text-sm text-red-600">
+                                                        {t('lottery.delete')}
+                                                    </Text>
+                                                </VStack>
+                                            </Pressable>
                                         )
                                     }
 
@@ -557,24 +558,28 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                     {
                                         !res?.requestId
                                             ? (
-                                                <VStack className="gap-2 items-center">
-                                                    <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                <Pressable onPress={() => setIsDialogOpen(true)}>
+
+                                                    <VStack className="gap-2 items-center">
                                                         <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                    </Pressable>
-                                                    <Text>
-                                                        {t('lottery.sendForApproval')}
-                                                    </Text>
-                                                </VStack>
+                                                        <Text>
+                                                            {t('lottery.sendForApproval')}
+                                                        </Text>
+                                                    </VStack>
+                                                </Pressable>
+
                                             )
                                             : (
-                                                <VStack className="gap-2 items-center">
-                                                    <Pressable onPress={() => setIsRecall(true)}>
+                                                <Pressable onPress={() => setIsRecall(true)}>
+
+                                                    <VStack className="gap-2 items-center">
                                                         <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                    </Pressable>
-                                                    <Text>
-                                                        {t('lottery.recallRequest')}
-                                                    </Text>
-                                                </VStack>
+                                                        <Text>
+                                                            {t('lottery.recallRequest')}
+                                                        </Text>
+                                                    </VStack>
+                                                </Pressable>
+
                                             )
                                     }
                                 </HStack>

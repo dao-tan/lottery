@@ -291,10 +291,10 @@ function LoginWithOTP() {
                 </HStack>
               )
             }
-            <Button variant="link" className="w-full border border-primary" onPress={navigationToFeedbackScreen}>
+            {/* <Button variant="link" className="w-full border border-primary" onPress={navigationToFeedbackScreen}>
               <ButtonIcon className="mr-2 text-primary" as={MailIcon} />
               <ButtonText className="text-primary">{t('lottery.shareFeedback')}</ButtonText>
-            </Button>
+            </Button> */}
             <Button variant="link" className="w-full border border-primary" onPress={() => setScannerOpen(true)}>
               <ButtonIcon className="mr-2 text-primary" as={QrCodeIcon} />
               <ButtonText className="text-primary">{t('lottery.checkTicket')}</ButtonText>

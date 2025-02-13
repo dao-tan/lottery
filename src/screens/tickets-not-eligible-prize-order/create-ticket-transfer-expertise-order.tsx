@@ -38,7 +38,6 @@ import MobileHeader from "../../components/ui/header/header";
 
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import CalendarPicker from "../../components/system/calendar/calendar";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
@@ -46,19 +45,10 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
 import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
-import { CmSelectType } from "../../hooks/domain/common-code/types";
-import CurrencyInput from "../../components/system/curency-input/curency-input";
-import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
-import moment from 'moment'
 import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
 import { useUser } from "@/src/hooks";
-import Refresh from '../../components/ui/error/error';
-import { TicketRewardedWorkOrderDetailTicketRes } from '../../hooks/domain/ticket-transfer-expertise-order/type';
-import { cloneDeep, set } from "lodash";
-import { RefreshControl } from "react-native-gesture-handler";
 import { Footer } from "@expo/html-elements";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
 import { TicketsNotEligiblePrizeOrderCreateReq, TicketsNotEligiblePrizeOrderDetailRes, TicketsNotEligiblePrizeOrderRes, TicketsNotEligiblePrizeOrderUpdateReq } from "@/src/hooks/domain/tickets-not-eligible-prize-order/type";
 import { useTicketNotEligiblePrizeOrder } from "@/src/hooks/domain/tickets-not-eligible-prize-order/useTicketNotEligiblePrizeOrder";
@@ -67,7 +57,7 @@ import { TicketRewardedOrderDetailReq } from "@/src/hooks/domain/ticket-reward-o
 import { usePrizeStructure } from "@/src/hooks/domain/prize-structure/use-prize-structure";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
-interface TableChildrendData {
+interface TableChildrenData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
     quantity: number | null;
@@ -125,21 +115,10 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
     const { data: users } = useGetAllUserQuery({ activeFlag: 'Y' });
 
     const { useCreateTicketsNotEligiblePrizeOrderMutation,
-        useTicketsNotEligiblePrizeOrderUpdateMutation,  useTicketsNotEligiblePrizeOrderByIdQuery } = useTicketNotEligiblePrizeOrder();
+        useTicketsNotEligiblePrizeOrderUpdateMutation, useTicketsNotEligiblePrizeOrderByIdQuery } = useTicketNotEligiblePrizeOrder();
     const [tabIndex, setTabIndex] = React.useState(0);
-    const { data: paymentProposalTicketUnusual, isSuccess: isPaymentProposalTicketUnusualSuccess, isLoading: isPaymentProposalTicketUnusualLoading, refetch: getAllPaymentProposalTicketUnusual } = useGetAllPaymentProposalTicketUnusualQuery({ isUsed: true });
-
-
-  
     const toast = useToast();
-
-    const getComparedTicketData = async () => {
-
-
-    }
     const [refreshing, setRefreshing] = React.useState(false);
-    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);
-
     const { mutateAsync: create } = useCreateTicketsNotEligiblePrizeOrderMutation();
     const { mutateAsync: update } = useTicketsNotEligiblePrizeOrderUpdateMutation();
     const { data: res, isSuccess: isDetailSuccess, refetch: getById } =
@@ -150,7 +129,7 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
     const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError } = useGetAllAgencyQuery({ isUsed: true });
     const [totalChildQuantity, setTotalChildQuantity] = useState<number>(0);
     const [totalChildValue, setTotalChildValue] = useState<number>(0);
-    const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
+    const [childrenData, setChildrenData] = useState<TableChildrenData[]>([]);
     const [modalVisible, setModalVisible] = useState(false);
     const { getByTicketTypePriceIdQuery } = usePrizeStructure();
     const [values, setValues] = React.useState<string[]>([])
@@ -162,47 +141,44 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
     const [showSelected, setShowSelected] = useState(false);
     const [selectedRewards, setSelectedRewards] = useState<TicketRewardedOrderDetailReq[]>([]);
     const { data: prizeStructureByIdRes, error: prizeStructureByIdIsError, isLoading: prizeStructureIsLoading, isSuccess: typePrizeSuccess, refetch: getPrizeStructure } = getByTicketTypePriceIdQuery(ticketTypePriceId);
-    
+
     const prizeStructureDetails = showSelected
-    ? prizeStructureByIdRes?.prizeStructureDetails.filter((e) =>
-        values.includes(e.prizeStructureDetailId)
-    )
-    : prizeStructureByIdRes?.prizeStructureDetails;
+        ? prizeStructureByIdRes?.prizeStructureDetails.filter((e) =>
+            values.includes(e.prizeStructureDetailId)
+        )
+        : prizeStructureByIdRes?.prizeStructureDetails;
 
     const handleActionSheet = async () => {
-            try {
-                const ticketTypePriceId = createReq.ticketTypePriceId;
-                if (!ticketTypePriceId) {
-                    toast.show({
-                        placement: "top right",
-                        render: ({ id }) => {
-                            return (
-                                <Toast nativeID={id} action="success">
-                                    <ToastTitle>{t('lottery.pleaseChooseTicketType')}</ToastTitle>
-                                </Toast>
-                            );
-                        },
-                    });
-                    return;
-                }
-                setTicketTypePrizeId(ticketTypePriceId);
-                setShowActionSheet(true);
-                await getPrizeStructure();
-    
-            } catch (error) {
-                console.error("Error in handleActionSheet:", error);
+        try {
+            const ticketTypePriceId = createReq.ticketTypePriceId;
+            if (!ticketTypePriceId) {
+                toast.show({
+                    placement: "top right",
+                    render: ({ id }) => {
+                        return (
+                            <Toast nativeID={id} action="success">
+                                <ToastTitle>{t('lottery.pleaseChooseTicketType')}</ToastTitle>
+                            </Toast>
+                        );
+                    },
+                });
+                return;
             }
-        };
-    const sumColumn = (columnName: keyof TicketsNotEligiblePrizeOrderDetailRes) =>
-    {
-        if (!createReq.ticketsNotEligiblePrizeOrderDetails.length)
-        {
+            setTicketTypePrizeId(ticketTypePriceId);
+            setShowActionSheet(true);
+            await getPrizeStructure();
+
+        } catch (error) {
+            console.error("Error in handleActionSheet:", error);
+        }
+    };
+    const sumColumn = (columnName: keyof TicketsNotEligiblePrizeOrderDetailRes) => {
+        if (!createReq.ticketsNotEligiblePrizeOrderDetails.length) {
             return 0;
         }
 
         return createReq.ticketsNotEligiblePrizeOrderDetails.reduce((previousValue, currentValue) => {
-            if (Number.isNaN(currentValue[columnName]))
-            {
+            if (Number.isNaN(currentValue[columnName])) {
                 return previousValue;
             }
 
@@ -214,7 +190,7 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
             values.includes(item.prizeStructureDetailId)
         );
         selectedItems.forEach(item => {
-            const newDetail :TicketsNotEligiblePrizeOrderDetailRes = {
+            const newDetail: TicketsNotEligiblePrizeOrderDetailRes = {
                 ticketsNotEligiblePrizeOrderDetailId: null,
                 ticketsNotEligiblePrizeOrderId: null,
                 prizeStructureDetailId: item.prizeStructureDetailId,
@@ -224,11 +200,11 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
                 content: null,
                 ticketsNotEligiblePrizeOrder: null,
             }
-            createReq.ticketsNotEligiblePrizeOrderDetails = [...createReq.ticketsNotEligiblePrizeOrderDetails,newDetail]
+            createReq.ticketsNotEligiblePrizeOrderDetails = [...createReq.ticketsNotEligiblePrizeOrderDetails, newDetail]
         })
 
 
-        
+
         // const newSelectedRewards: TicketRewardedOrderDetailReq[] = selectedItems!.map((item) => {
         //     const existingReward = selectedRewards.find(
         //         (reward) => reward.prizeStructureDetailId === item.prizeStructureDetailId
@@ -249,7 +225,7 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
     const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<ticketTransferExpertiseSchemaType>({
         resolver: zodResolver(ticketTransferExpertiseCreateSchema),
         defaultValues: {
-           ticketTypeName: 'Vé số truyền thống',
+            ticketTypeName: 'Vé số truyền thống',
         },
     });
     const isNullOrWhiteSpace = (str: string | null) => {
@@ -262,18 +238,17 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
     type ticketTransferExpertiseSchemaType = z.infer<typeof ticketTransferExpertiseCreateSchema>;
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
     const onSubmit = async () => {
-        if(isNullOrWhiteSpace(createReq.ticketsNotEligiblePrizeOrderDate)
+        if (isNullOrWhiteSpace(createReq.ticketsNotEligiblePrizeOrderDate)
             || isNullOrWhiteSpace(createReq.ticketTypeId)
             || isNullOrWhiteSpace(createReq.ticketTypePriceId)
             || isNullOrWhiteSpace(createReq.payPrizeDate)
-            || isNullOrWhiteSpace(createReq.businessAgencyId))
-        {
+            || isNullOrWhiteSpace(createReq.businessAgencyId)) {
             alert(t('lottery.pleaseEnterFullRequired'));
-            return; 
+            return;
         }
         // check trường content của detail not null
         const isInvalid = createReq.ticketsNotEligiblePrizeOrderDetails.some(e => isNullOrWhiteSpace(e.content))
-        if(isInvalid){
+        if (isInvalid) {
             alert(t('lottery.pleaseEnterFullRequired'));
             return;
         }
@@ -322,7 +297,7 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
         setIsDialogOpen(false);
         navigation.goBack();
     }
-    const calculateChild = (data: TableChildrendData[]) => {
+    const calculateChild = (data: TableChildrenData[]) => {
         const totalQuantity = data.reduce((acc, item) => {
             return acc + (item.quantity ?? 0);
         }, 0);
@@ -332,9 +307,9 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
         setTotalChildQuantity(totalQuantity);
         setTotalChildValue(totalValue);
     }
-    const onPressDetail = (childDatas: TableChildrendData[]) => {
+    const onPressDetail = (childDatas: TableChildrenData[]) => {
         calculateChild(childDatas);
-        setChildrendData(childDatas)
+        setChildrenData(childDatas)
         setModalVisible(true);
     }
 
@@ -401,29 +376,6 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
         }
     }
 
-    const handleChoosePaymentOrder = (id: string) => {
-        // if (!paymentOder) return;
-        // var selectedOrder = paymentOder!.find(agency => agency.paymentOrderId === id);
-        // if (selectedOrder) {
-        //     // createReq.paymentOrderDate = selectedOrder.paymentOrderDate;
-        //     const createReqAmount = selectedOrder.paymentOrderDetails?.find((e) => e.totalIncomeExpenditureId == 'BANK_TRANSFER_REQUEST_ODER')?.amount;
-        //     createReq.totalAmount = createReqAmount ?? null;
-        //     createReq.businessAgencyId = selectedOrder.businessAgencyId ?? '';
-        //     onChooseAgency();
-        //     createReq.businessAgencyMemberId = selectedOrder.businessAgencyMemberId;
-        //     setValue('paymentOrderDate', selectedOrder?.paymentOrderDate ? new Date(selectedOrder!.paymentOrderDate).toLocaleDateString('vi-VN') : '');
-        //     setValue('requestByType', selectedOrder.customerTypeName ?? '');
-        //     setValue('businessAgency', selectedOrder.businessAgencyName ?? '');
-        //     setValue('businessAgencyMember', selectedOrder.businessAgencyMemberName ?? '');
-
-        // } else {
-        //     createReq.totalAmount = null;
-        //     createReq.businessAgencyId = '';
-        //     createReq.businessAgencyMemberId = null;
-        // }
-
-    }
-
 
     return (
         <View className="h-full w-full bg-background-0">
@@ -441,7 +393,7 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
                     <View className="h-full w-full bg-background-0">
                         <VStack className="flex-1">
                             <VStack className="h-full w-full bg-background-0">
-                                {isLoading || isPaymentProposalTicketUnusualLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                                     <ScrollView showsVerticalScrollIndicator={false}
                                         contentContainerStyle={{
                                             paddingBottom: 160,
@@ -593,7 +545,7 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
                     </View>
                 )}
                 {tabIndex == 1 && (
-                    (isLoading || isPaymentProposalTicketUnusualLoading) ? <ActivityIndicator className="items-center" size="small" /> :
+                    (isLoading) ? <ActivityIndicator className="items-center" size="small" /> :
                         <View className="flex-1 w-full bg-background-0">
                             <VStack className="flex-1 border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
                                 <HStack className="flex justify-between items-center">
@@ -616,83 +568,83 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
                                 </HStack>
                                 <Divider />
                                 <ScrollView>
-                                <View className="w-full flex flex-1">
-                                {
-                                    createReq?.ticketsNotEligiblePrizeOrderDetails.map((e, index) => (
-                                        <VStack key={index} className=" gap-5 w-full">
-                                            <VStack className="flex flex-1 justify-between gap-4 w-full">
-                                                <HStack className=" flex-1 w-full items-center gap-3">
-                                                    <Pressable onPress={() => {
-                                                        const updatedDetails = createReq.ticketsNotEligiblePrizeOrderDetails.filter((item, idx) => idx !== index);
-                                                        setCreateReq({
-                                                            ...createReq,
-                                                            ticketsNotEligiblePrizeOrderDetails: updatedDetails
-                                                        });
-                                                    }}>
-                                                        <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
+                                    <View className="w-full flex flex-1">
+                                        {
+                                            createReq?.ticketsNotEligiblePrizeOrderDetails.map((e, index) => (
+                                                <VStack key={index} className=" gap-5 w-full">
+                                                    <VStack className="flex flex-1 justify-between gap-4 w-full">
+                                                        <HStack className=" flex-1 w-full items-center gap-3">
+                                                            <Pressable onPress={() => {
+                                                                const updatedDetails = createReq.ticketsNotEligiblePrizeOrderDetails.filter((item, idx) => idx !== index);
+                                                                setCreateReq({
+                                                                    ...createReq,
+                                                                    ticketsNotEligiblePrizeOrderDetails: updatedDetails
+                                                                });
+                                                            }}>
+                                                                <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
 
-                                                    </Pressable>
-                                                    <HStack>
-                                                        <VStack className="gap-2 w-full flex-1">
-                                                            <Text className="text-md font-medium text-typography-900">
-                                                                {t("lottery.prize(d)")}
-                                                            </Text>
-                                                            <Text className="text-sm">
-                                                                {new Intl.NumberFormat('de-DE').format(e?.prizeStructureDetail?.prizePrice ?? 0)}
-                                                            </Text>
-                                                        </VStack>
-                                                        <VStack className="flex flex-1">
-                                                            <Text className="text-md font-medium text-typography-900">{t('com.total(VND)')} </Text>
-                                                            <Text className="flex-1 text-md font-medium text-typography-900 break-words">
-                                                                {new Intl.NumberFormat('de-DE').format((e.ticketQuantity ?? 0) * e?.prizeStructureDetail?.prizePrice)}
-                                                            </Text>
-                                                        </VStack>
-                                                    </HStack>
-                                                    
-                                                </HStack>
-                                                <HStack className="flex-1 items-center gap-3">
-                                                    <VStack className="gap-2 flex-1">
-                                                        <Text className="text-md font-medium text-typography-900">
-                                                            {t("lottery.qtyByAgency")}
-                                                        </Text>
-                                                        <CmInput className="w-full flex-1" defaultValue={e.ticketQuantity?.toString()} onInputChange={(value) => {
-                                                            const updatedDetails = createReq.ticketsNotEligiblePrizeOrderDetails.map((item, idx) => {
-                                                                if (idx === index) {
-                                                                    return {
-                                                                        ...item,
-                                                                        ticketQuantity: Number(value),
-                                                                        totalAmount: Number(value) * (item.prizeStructureDetail?.prizePrice ?? 0),
-                                                                    };
-                                                                }
-                                                                return item;
-                                                            });
-                                                            setCreateReq({
-                                                                ...createReq,
-                                                                ticketsNotEligiblePrizeOrderDetails: updatedDetails,
-                                                            });
-                                                        }} />
+                                                            </Pressable>
+                                                            <HStack>
+                                                                <VStack className="gap-2 w-full flex-1">
+                                                                    <Text className="text-md font-medium text-typography-900">
+                                                                        {t("lottery.prize(d)")}
+                                                                    </Text>
+                                                                    <Text className="text-sm">
+                                                                        {new Intl.NumberFormat('de-DE').format(e?.prizeStructureDetail?.prizePrice ?? 0)}
+                                                                    </Text>
+                                                                </VStack>
+                                                                <VStack className="flex flex-1">
+                                                                    <Text className="text-md font-medium text-typography-900">{t('com.total(VND)')} </Text>
+                                                                    <Text className="flex-1 text-md font-medium text-typography-900 break-words">
+                                                                        {new Intl.NumberFormat('de-DE').format((e.ticketQuantity ?? 0) * e?.prizeStructureDetail?.prizePrice)}
+                                                                    </Text>
+                                                                </VStack>
+                                                            </HStack>
+
+                                                        </HStack>
+                                                        <HStack className="flex-1 items-center gap-3">
+                                                            <VStack className="gap-2 flex-1">
+                                                                <Text className="text-md font-medium text-typography-900">
+                                                                    {t("lottery.qtyByAgency")}
+                                                                </Text>
+                                                                <CmInput className="w-full flex-1" defaultValue={e.ticketQuantity?.toString()} onInputChange={(value) => {
+                                                                    const updatedDetails = createReq.ticketsNotEligiblePrizeOrderDetails.map((item, idx) => {
+                                                                        if (idx === index) {
+                                                                            return {
+                                                                                ...item,
+                                                                                ticketQuantity: Number(value),
+                                                                                totalAmount: Number(value) * (item.prizeStructureDetail?.prizePrice ?? 0),
+                                                                            };
+                                                                        }
+                                                                        return item;
+                                                                    });
+                                                                    setCreateReq({
+                                                                        ...createReq,
+                                                                        ticketsNotEligiblePrizeOrderDetails: updatedDetails,
+                                                                    });
+                                                                }} />
+                                                            </VStack>
+                                                        </HStack>
+                                                        <HStack className="flex-1 items-center gap-3">
+                                                            <VStack className="gap-2 flex-1">
+                                                                <Text className="text-md font-medium text-typography-900">
+                                                                    {t("lottery.ticketContent")}
+                                                                </Text>
+                                                                <Textarea size="lg" isReadOnly={isLoading}>
+                                                                    <TextareaInput className='text-black text-xl' defaultValue={e.content ?? ''}
+                                                                        onChangeText={(value) => {
+                                                                            e.content = value;
+                                                                        }}
+                                                                    />
+                                                                </Textarea>
+                                                            </VStack>
+                                                        </HStack>
                                                     </VStack>
-                                                </HStack>
-                                                <HStack className="flex-1 items-center gap-3">
-                                                    <VStack className="gap-2 flex-1">
-                                                        <Text className="text-md font-medium text-typography-900">
-                                                            {t("lottery.ticketContent")}
-                                                        </Text>
-                                                        <Textarea size="lg" isReadOnly={isLoading}>
-                                                            <TextareaInput className='text-black text-xl' defaultValue={e.content ?? ''}
-                                                                onChangeText={(value) => {
-                                                                    e.content = value;
-                                                                }}
-                                                            />
-                                                        </Textarea>
-                                                    </VStack>
-                                                </HStack>
-                                            </VStack>
-                                            <Divider className="my-2" />
-                                        </VStack>
-                                    ))
-                                }
-                                </View>
+                                                    <Divider className="my-2" />
+                                                </VStack>
+                                            ))
+                                        }
+                                    </View>
                                 </ScrollView>
                             </VStack>
                             <Footer>
@@ -869,9 +821,9 @@ const TicketsNotEligiblePrizeOrderCreateScreen = ({ route }: { route: RouteProp<
                                                 </HStack>
                                             </HStack>
                                         </Pressable>
-                                    </HStack> 
+                                    </HStack>
                                     {/* <HStack className="flex-1 gap-2 items-center">
-                                    
+
                                         <CurrencyInput isDisabled={values.includes(e.prizeStructureDetailId)} className="w-full" value={
                                             filterQuantity(e.prizeStructureDetailId) ?? 0
                                         } onChange={(value) => {
