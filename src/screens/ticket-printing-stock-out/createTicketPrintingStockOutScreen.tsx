@@ -252,8 +252,11 @@ const CreateTicketPrintingStockOut = ({ route }: { route: RouteProp<RootStackPar
             ticketPrintingStockOutRes.createdUserName = res.createdUserName
             ticketPrintingStockOutRes.createDate = res.createDate
             ticketPrintingStockOutRes.details = res.details ?? []
+            HandleBusinessAgency(ticketPrintingStockOutRes.businessAgencyId);
+            handleRewardDate(ticketPrintingStockOutRes.ticketDistributionPlanId);
+            handleDeliveryBy(ticketPrintingStockOutRes.deliveryById);
+            handleReceiver(ticketPrintingStockOutRes.receiveById);
         }
-
     }, [isDetailSuccess]);
 
     const HandleBusinessAgency = (businessAgencyId: string) => {
@@ -361,7 +364,7 @@ const CreateTicketPrintingStockOut = ({ route }: { route: RouteProp<RootStackPar
                     <MobileHeader title={t('lottery.addTicketPrintingStockIn')} />
                 </Box>
                 <CustomSegmentedControl
-                    values={[t('lottery.detail'), t('lottery.summary'), t('lottery.ticketTree')]}
+                    values={[t('lottery.detail'), t('lottery.summary')]}
                     selectedIndex={tabIndex}
                     onChange={
                         setTabIndex}
