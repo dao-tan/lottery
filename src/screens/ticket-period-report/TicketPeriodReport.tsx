@@ -48,11 +48,11 @@ const TicketPeriodReport = () => {
     const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading } = useGetAllAgencyQuery({ isUsed: true });
 
     // @ ------------------ Queries & Mutations ------------------ @ //
-    const { useGetReturnedTicketZonePeriodReport, useExportExcelReturnedTicketZonePeriodReport } = useTicketReturnOrderCompany();
+    const { useGetReturnedTicketZonePeriodReport, useExportExcelReturnedTicketZonePeriodReportQuery } = useTicketReturnOrderCompany();
     const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetReturnedTicketZonePeriodReport(
         params,
     );
-    const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportExcelReturnedTicketZonePeriodReport(
+    const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportExcelReturnedTicketZonePeriodReportQuery(
         params,
     );
     const { userGetAllTicketPeriod } = useTicketPeriod();
