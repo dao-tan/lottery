@@ -507,7 +507,10 @@
       "ticketTree": "Cây vé",
       "theFileIsBeingCreated": "Tệp tin đang được khởi tạo, vui lòng đợi trong giây lát",
       "download": "Tải xuống",
-      "exportExcel": "Xuất Excel"
+      "exportExcel": "Xuất Excel",
+      "moneyType": "Danh mục loại tiền",
+      "moneyTypeList": "Loại tiền",
+      "displayOrder": "Thứ tự hiển thị"
     },
     "com": {
       "redundant": "Thừa",
@@ -582,7 +585,9 @@
       "saveError": "Lỗi lưu dữ liệu",
       "failedFindingTemplate": "Không tìm thấy mẫu in hoặc mẫu in lỗi",
       "noData": "Không tìm thấy dữ liệu",
-      "unknownError": "Chưa xác định, vui lòng thử lại sau"
+      "unknownError": "Vui lòng thử lại sau",
+      "moneyTypeValueAlreadyInSystem": "Giá trị đã được khai báo trong hệ thống",
+      "moneyTypeValueAlreadyExist": "Giá trị đã tồn tại"
     }
   }
 }

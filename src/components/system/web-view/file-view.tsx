@@ -24,7 +24,7 @@ export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths
             if (await Sharing.isAvailableAsync()) {
                 await Sharing.shareAsync(uri);
             } else {
-                alert("Sharing is not available on this device");
+                alert("Tính năng chia sẻ không khả dụng trên thiết bị này");
             }
         } catch (error) {
             alert("Tải không thành công");
@@ -37,7 +37,7 @@ export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths
                 <Box>
                     <MobileHeader title={route.params.title} />
                 </Box>
-                <WebView className="p-0 m-0" source={{ uri: `${url}` }} />
+                <WebView className="w-full p-0 m-0" source={{ uri: `${url}` }} />
                 <Button
                     className="m-3  bg-primary"
                     size="md"

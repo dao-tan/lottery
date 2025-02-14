@@ -149,7 +149,10 @@ export type RootStackParamList = {
   //Báo cáo tổng hợp vé trúng thưởng nhập kho
   [Paths.TotalTicketStockInReport]: undefined;
   //File view
-  [Paths.FileView]: { url: string, title:string };
+  [Paths.FileView]: { url: string, title: string };
+  //Danh mục loại tiền
+    [Paths.MoneyType]: undefined;
+
 };
 
 

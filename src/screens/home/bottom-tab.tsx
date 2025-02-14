@@ -8,6 +8,7 @@ import {
   PrinterIcon,
   PieChartIcon,
   HomeIcon,
+  FolderIcon,
 } from "lucide-react-native";
 import {
   Drawer,
@@ -29,6 +30,7 @@ import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
 import ReportScreen from "./report-screen";
 import * as Updates from 'expo-updates';
+import BudgetScreen from "./budget";
 
 
 const bottomTabs = [
@@ -68,6 +70,12 @@ const bottomTabs = [
     label: t('lottery.report'),
     screen: <ReportScreen />,//tu them vao
     permission: 'nav.reports', // Always visible
+  },
+  {
+    icon: FolderIcon,
+    label: t('lottery.moneyType'),
+    screen: <BudgetScreen />,//tu them vao
+    permission: 'Ngân quỹ', // Always visible
   },
   {
     icon: User,

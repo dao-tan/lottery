@@ -145,4 +145,6 @@ TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
   TotalTicketStockInReport = "TotalTicketStockInReport",
   //View File
   FileView = "FileView",
+  //Danh mục loại tiền
+  MoneyType="MoneyType"
 }
