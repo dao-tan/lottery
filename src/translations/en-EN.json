@@ -489,7 +489,8 @@
       "newUpdateAvailable": "A new update is available. Do you want to update now?",
       "theApplicationIsBeingUpdated": "The application is being updated",
       "theFileIsBeingCreated": "The file is being created, please wait a moment",
-      "download": "Download"
+      "download": "Download",
+      "exportExcel": "Export Excel"
     },
     "com": {
       "redundant": "Excess",

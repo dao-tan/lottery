@@ -506,7 +506,8 @@
       "theApplicationIsBeingUpdated": "Ứng dụng đang được cập nhật",
       "ticketTree": "Cây vé",
       "theFileIsBeingCreated": "Tệp tin đang được khởi tạo, vui lòng đợi trong giây lát",
-      "download": "Tải xuống"
+      "download": "Tải xuống",
+      "exportExcel": "Xuất Excel"
     },
     "com": {
       "redundant": "Thừa",

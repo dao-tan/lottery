@@ -14,24 +14,19 @@ import { Paths } from "../../../navigation/paths";
 import MobileHeader from "../../ui/header/header";
 import * as FileSystem from "expo-file-system";
 import * as Sharing from "expo-sharing";
-import { ActivityIndicator } from "react-native/Libraries/Components/ActivityIndicator/ActivityIndicator";
 export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths.FileView> }) => {
     const url = route.params.url;
-    const [isDownload, setIsDownload] = useState(false);
     const downloadFile = async () => {
         try {
-            setIsDownload(true);
             const fileName = url.split('/').pop(); // Lấy tên file từ URL
             const fileUri = FileSystem.documentDirectory + fileName;
             const { uri } = await FileSystem.downloadAsync(url, fileUri);
-            setIsDownload(false);
             if (await Sharing.isAvailableAsync()) {
                 await Sharing.shareAsync(uri);
             } else {
                 alert("Sharing is not available on this device");
             }
         } catch (error) {
-            setIsDownload(false);
             alert("Tải không thành công");
         }
     };
@@ -48,9 +43,8 @@ export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths
                     size="md"
                     variant="solid"
                     onPress={downloadFile}
-                    disabled={isDownload}
                 >
-                    {!isDownload ? <ButtonText>{t('lottery.download')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                    <ButtonText>{t('lottery.download')}</ButtonText>
                 </Button>
             </VStack>
         </View>

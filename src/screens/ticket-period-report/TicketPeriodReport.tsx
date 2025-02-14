@@ -361,7 +361,7 @@ const TicketPeriodReport = () => {
                 <Footer>
                     {(res && res.length) && (
                         <VStack
-                            className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-1"
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
                             space="sm">
                             <Text className="text-slate-800 font-semibold text-lg">
                                 {t('lottery.total')}
@@ -478,7 +478,7 @@ const TicketPeriodReport = () => {
                                     {<VStack className="gap-2 items-center">
                                         {!isExportLoading ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
                                         <Text className="text-md">
-                                            {!isExportLoading ? t('lottery.share') : t('lottery.theFileIsBeingCreated')}
+                                            {!isExportLoading ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
                                         </Text>
                                     </VStack>}
                                 </Pressable>
