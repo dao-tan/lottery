@@ -6,7 +6,8 @@ const enum TicketDistributionPlanQueryKey {
     getLists = "getLists",
     getDetails = "getDetails",
     update = "update",
-    getReport = "getReport"
+    getReport = "getReport",
+    exportReportExcelTicketDistributionPlan = "exportReportExcelTicketDistributionPlan",
 }
 
 const useGetAllTicketDistributionPlanQuery = (params?: SearchParam) => {
@@ -97,6 +98,24 @@ const useGetReportTicketDistributionPlanQuery = (params) => {
         queryFn: () => TicketDistributionPlanService.getReport(params),
     });
 }
+// Báo cáo kế hoạch phân phối vé xổ số truyền thống
+const useExportReportExcelTicketDistributionPlanQuery = (params?: { zoneId?: string }) => {
+    return useQuery({
+        queryKey: [TicketDistributionPlanQueryKey.exportReportExcelTicketDistributionPlan, params],
+        queryFn: () =>{
+            try {
+            const response =   TicketDistributionPlanService.exportReportExcel(params)
+            return response;
+            } catch (error:any) {
+            if (error.response?.data?.errors) {
+                const errorMessage = error.response.data.errors[0].key;
+                throw errorMessage;
+            }
+            throw new Error("An unexpected error occurred");
+            }
+        }, 
+    });
+};
 export const useTicketDistributionPlan = () => {
     const client = useQueryClient();
     const invalidateQuery = (queryKeys: TicketDistributionPlanQueryKey[]) =>
@@ -111,6 +130,7 @@ export const useTicketDistributionPlan = () => {
         useTicketDistributionPlanUpdateMutation,
         useTicketDistributionPlanCreateMutation,
         useUpdateWorkflowRequestMutation,
-        useGetReportTicketDistributionPlanQuery
+        useGetReportTicketDistributionPlanQuery,
+        useExportReportExcelTicketDistributionPlanQuery
     };
   };

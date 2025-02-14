@@ -14,6 +14,7 @@ const enum TicketReturnCounting1stOrderQueryKeys {
     getDetailByZone = "getDetailByZone",
     getByIdOrQuantity = "getByIdOrQuantity",
     getReportByZone = "getReportByZone",
+    exportReportExcelTicketReturnCounting1StOrder = "exportReportExcelTicketReturnCounting1StOrder",
 }
 
 const useGetAllTicketReturnCounting1StOrderQuery = (params?: {
@@ -129,6 +130,24 @@ const useGetDataQuickReportByZone = () => {
         queryFn: () => TicketReturnCounting1stOrderRepo.getDataQuickReportByZone(),
     });
 }
+// báo cáo nhanh vé trả lại thu hồi tại các khu vực
+const useExportReportExcelTicketReturnCounting1StOrderQuery = (params?: { zoneId?: string }) => {
+    return useQuery({
+        queryKey: [TicketReturnCounting1stOrderQueryKeys.exportReportExcelTicketReturnCounting1StOrder, params],
+        queryFn:  () => {
+            try {
+            const response =   TicketReturnCounting1stOrderRepo.exportReportExcel(params)
+            return response;
+            } catch (error:any) {
+            if (error.response?.data?.errors) {
+                const errorMessage = error.response.data.errors[0].key;
+                throw errorMessage;
+            }
+            throw new Error("An unexpected error occurred");
+            }
+        },
+    });
+};
 export const useTicketReturnCounting1StOrder = () => {
     return {
         useGetAllTicketReturnCounting1StOrderQuery,
@@ -139,6 +158,7 @@ export const useTicketReturnCounting1StOrder = () => {
         useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation,
         useConfirmTicketReturnCounting1StOrderMutation,
         useGetDetailByZoneQuery,
-        useGetDataQuickReportByZone
+        useGetDataQuickReportByZone,
+        useExportReportExcelTicketReturnCounting1StOrderQuery
     }
 }
