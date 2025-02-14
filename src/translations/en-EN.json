@@ -487,7 +487,10 @@
       "detailView": "View details",
       "updateTheApplication": "Update the application?",
       "newUpdateAvailable": "A new update is available. Do you want to update now?",
-      "theApplicationIsBeingUpdated": "The application is being updated"
+      "theApplicationIsBeingUpdated": "The application is being updated",
+      "theFileIsBeingCreated": "The file is being created, please wait a moment",
+      "download": "Download",
+      "exportExcel": "Export Excel"
     },
     "com": {
       "redundant": "Excess",
@@ -541,7 +544,10 @@
       "confirmRejectionOfCountingResults": "Confirm Rejection of Counting Results",
       "areYouSureConfirmApprovalOfCountingResults": "Are you sure you want to reject the counting results of Coded Vote #{{codeNumber}}?",
       "confirmApprovalOfCountingResults": "Confirm Approval of Counting Results",
-      "areYouSureConfirmRejectionOfCountingResults": "Are you sure you want to approve the counting results of Coded Vote #{{codeNumber}}?"
+      "areYouSureConfirmRejectionOfCountingResults": "Are you sure you want to approve the counting results of Coded Vote #{{codeNumber}}?",
+      "failedFindingTemplate": "Không tìm thấy mẫu in hoặc mẫu in lỗi",
+      "noData": "Không tìm thấy dữ liệu",
+      "unknownError": "Chưa xác định, vui lòng thử lại sau"
     }
   }
 }

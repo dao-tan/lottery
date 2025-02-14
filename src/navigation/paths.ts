@@ -71,7 +71,7 @@ export const enum Paths {
   TicketPrintingStockOut = "TicketPrintingStockOut",
   DetailTicketPrintingStockOut = "DetailTicketPrintingStockOut",
   CreateTicketPrintingStockOut = "CreateTicketPrintingStockOut",
-  
+
   //Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết
   TicketReturnCounting2ndOrderReportScreen = "TicketReturnCounting2ndOrderReportScreen",
   PaymentProposalTicketUnusualScreen = "PaymentProposalTicketUnusualScreen",
@@ -142,5 +142,7 @@ TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
   //Báo cáo vé trúng thưởng bàn giao thẩm định
   TicketRewardTransferAppriseReport = "TicketRewardTransferAppriseReport",
   //Báo cáo tổng hợp vé trúng thưởng nhập kho
-  TotalTicketStockInReport  = "TotalTicketStockInReport",
+  TotalTicketStockInReport = "TotalTicketStockInReport",
+  //View File
+  FileView = "FileView",
 }

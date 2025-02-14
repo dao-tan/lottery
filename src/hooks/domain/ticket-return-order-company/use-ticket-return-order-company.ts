@@ -13,7 +13,8 @@ const enum TicketReturnOrderQueryKey {
   getReturnAtZoneReport = 'getReturnAtZoneReport',
   getTicketConsumptionResultSummaryReport = 'getTicketConsumptionResultSummaryReport',
   getTicketPeriodConsumedReport = 'getTicketPeriodConsumedReport',
-  useGetReturnedTicketZonePeriodReport = 'useGetReturnedTicketZonePeriodReport'
+  useGetReturnedTicketZonePeriodReport = 'useGetReturnedTicketZonePeriodReport',
+  exportExcelReturnedTicketZonePeriodReport ='exportExcelReturnedTicketZonePeriodReport'
 }
 
 const useGetAllTicketReturnOrderCompanyQuery = (params?: ReturnOrderParams) => {
@@ -129,6 +130,28 @@ const useGetReturnedTicketZonePeriodReport = (query: {
     enabled: !!query.ticketPeriodId,
   });
 };
+const useExportExcelReturnedTicketZonePeriodReport = (query: {
+    ticketPeriodId?: string, agencyId?: string, provinceId?: string
+}) => {
+    return useQuery({
+        queryKey: [TicketReturnOrderQueryKey.exportExcelReturnedTicketZonePeriodReport, query],
+        queryFn: async () => {
+           try {
+      const response = await TicketReturnOrderCompanyService.exportExcelReturnedTicketZonePeriodReport(query);
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+
 export const useTicketReturnOrderCompany = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketReturnOrderQueryKey[]) =>
@@ -146,6 +169,7 @@ export const useTicketReturnOrderCompany = () => {
     useGetReturnAtZoneReportReturnAtZoneReport,
     useGetTicketConsumptionResultSummaryReport,
     useGetTicketPeriodConsumedReport,
-    useGetReturnedTicketZonePeriodReport
+    useGetReturnedTicketZonePeriodReport,
+    useExportExcelReturnedTicketZonePeriodReport
   };
 };

@@ -1,26 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import {
-    useTicketReturnCountingScreen
-} from "@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen";
-import { TicketReturnCounting2stOrderDetailReturnCountingScreenRes } from "@/src/hooks/domain/return-ticket-counting-screen/types";
 import { Footer } from '@expo/html-elements';
-import { FilterIcon } from 'lucide-react-native';
-import moment from 'moment';
-import { useUser } from '../../hooks';
-import { useCommonCode } from '../../hooks/domain/common-code/use-common-code';
-import { chain, debounce, sumBy } from 'lodash';
+import { FileIcon, FilterIcon } from 'lucide-react-native';
+import { chain, sumBy } from 'lodash';
 import { useTicketReturnOrderCompany } from '../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company';
 import { ReturnedTicketZonePeriodReportRes } from '../../hooks/domain/ticket-return-order-company/types';
 import { toDotNumberUnit } from '../../common/util/util';
 import { useAddress } from '../../hooks/domain/address/use-address';
 import { useAgency } from '../../hooks/domain/agency/use-agency';
+import { RootStackParamList } from '../../navigation/types';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from 'expo-router';
+import { Paths } from '../../navigation/paths';
+import { AxiosError } from 'axios';
 interface ReturnedTicketZonePeriodReportGroup extends ReturnedTicketZonePeriodReportRes {
     isHeader: boolean;
     child?: ReturnedTicketZonePeriodReportRes[];
@@ -48,8 +46,11 @@ const TicketPeriodReport = () => {
     const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading } = useGetAllAgencyQuery({ isUsed: true });
 
     // @ ------------------ Queries & Mutations ------------------ @ //
-    const { useGetReturnedTicketZonePeriodReport } = useTicketReturnOrderCompany();
+    const { useGetReturnedTicketZonePeriodReport, useExportExcelReturnedTicketZonePeriodReport } = useTicketReturnOrderCompany();
     const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetReturnedTicketZonePeriodReport(
+        params,
+    );
+    const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportExcelReturnedTicketZonePeriodReport(
         params,
     );
     const { userGetAllTicketPeriod } = useTicketPeriod();
@@ -159,6 +160,36 @@ const TicketPeriodReport = () => {
             totalDiffAmount,
         };
     };
+    const totals = useReportTotals(res || []);
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const navigateToFile = async () => {
+        const res = await exportExcel();
+        if (res.data) {
+            navigation.navigate(Paths.FileView, {
+                url: res.data,
+                title: t('lottery.ticketPeriodReport')
+            });
+            return;
+        }
+        // Bắt lỗi từ res.error hoặc res.failureReason
+        const errorKey = (res.error || res.failureReason) as unknown as String;
+        if (errorKey) {
+            switch (errorKey) {
+                case "error.failedFindingTemplate":
+                    alert(t('message.failedFindingTemplate'));
+                    break;
+                case "error.noData":
+                    alert(t('message.noData'));
+                    break;
+                default:
+                    alert(t('message.unknownError'));
+                    break;
+            }
+        }
+
+    };
+
+
     const renderSummaryItem = ({ item, index }: { item: ReturnedTicketZonePeriodReportGroup; index: number }) => (
         <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
             <Text className="text-slate-800 font-semibold text-lg"
@@ -286,7 +317,6 @@ const TicketPeriodReport = () => {
 
         </VStack>
     )
-    const totals = useReportTotals(res || []);
 
     return (
         <View className="h-full w-full bg-background-0">
@@ -331,7 +361,7 @@ const TicketPeriodReport = () => {
                 <Footer>
                     {(res && res.length) && (
                         <VStack
-                            className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-1"
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
                             space="sm">
                             <Text className="text-slate-800 font-semibold text-lg">
                                 {t('lottery.total')}
@@ -442,6 +472,18 @@ const TicketPeriodReport = () => {
                                 </Text>
 
                             </VStack>
+
+                            <HStack className="justify-evenly items-center">
+                                <Pressable onPress={() => navigateToFile()}>
+                                    {<VStack className="gap-2 items-center">
+                                        {!isExportLoading ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        <Text className="text-md">
+                                            {!isExportLoading ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>
+                            </HStack>
+
                         </VStack>
                     )}
                 </Footer>

@@ -148,6 +148,8 @@ export type RootStackParamList = {
   [Paths.TicketRewardTransferAppriseReport]: undefined;
   //Báo cáo tổng hợp vé trúng thưởng nhập kho
   [Paths.TotalTicketStockInReport]: undefined;
+  //File view
+  [Paths.FileView]: { url: string, title:string };
 };
 
 
