@@ -3,6 +3,7 @@ import { Response } from "@/src/hooks/response.types";
 import {
     TicketReturnCounting2stOrderDetailReturnCountingScreenRes} from "@/src/hooks/domain/return-ticket-counting-screen/types";
 import { NonConsumedResultReportRes, TicketReturnCounting2stOrderDetailRes, TicketReturnCounting2stOrderReq, TicketReturnCounting2stOrderRes, TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
+import { TicketReturnReportByZoneRes } from "../ticket-return-counting-1st-order/types";
 
 export const TicketReturnCounting2stOrderRepo = {
     async get(params?: { starDate?: string, endDate?: string, status?: string, textSearch?: string, zone?: string, isUsed?: boolean }) {
@@ -107,5 +108,8 @@ export const TicketReturnCounting2stOrderRepo = {
     },
     async exportReportByYearExcel(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
         return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-year-excel`, { params })).data.data;
+    },
+    async getDetailByZone(params?: { zoneId: string, agencyId: string, startDate: string, endDate: string }) {
+        return (await apiClient.get<Response<TicketReturnReportByZoneRes[]>>(`api/ticket-return-counting-2st-orders/details-by-zone`, { params })).data.data;
     },
 };

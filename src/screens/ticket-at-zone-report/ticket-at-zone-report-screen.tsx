@@ -1,13 +1,19 @@
 import { toDotNumberUnit } from "@/src/common/util/util";
-import { HStack, Text, VStack } from "@/src/components/ui";
+import { HStack, Text, VStack, Icon } from "@/src/components/ui";
 import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { TicketReturnQuickReportByZoneRes } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
 import { useTicketReturnCounting1StOrder } from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
+import { Paths } from '../../navigation/paths';
+import { RootStackParamList } from "@/src/navigation/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useNavigation } from "expo-router";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from "react-native";
+import { Footer } from '@expo/html-elements';
+import { FileIcon, FilterIcon, ViewIcon } from 'lucide-react-native';
 
 export interface Totals {
     totalCurrentQuantity: number;
@@ -46,7 +52,8 @@ const TicketReturnAtZoneReportScreen = () => {
     const [totalDistributedTicketQuantityPrevious, setTotalDistributedTicketQuantityPrevious] = useState<number | null>(null);
 
    
-    const { useGetDataQuickReportByZone } = useTicketReturnCounting1StOrder();
+    const { useGetDataQuickReportByZone, useExportReportExcelTicketReturnCounting1StOrderQuery } = useTicketReturnCounting1StOrder();
+    const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportReportExcelTicketReturnCounting1StOrderQuery();
     const { data: res, error, isLoading, isError, refetch } = useGetDataQuickReportByZone( );
     const [refreshing, setRefreshing] = React.useState(false);
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -63,7 +70,7 @@ const TicketReturnAtZoneReportScreen = () => {
             calculateTotals(res);
         }
     }, [res]);
-
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
     const calculateTotals = (data: TicketReturnQuickReportByZoneRes[]) => {
         totals.totalCurrentQuantity = 0;
@@ -130,7 +137,31 @@ const TicketReturnAtZoneReportScreen = () => {
         });
     }
 
-
+    const navigateToFile = async () => {
+        const res = await exportExcel();
+        if (res.data) {
+            navigation.navigate(Paths.FileView, {
+                url: res.data,
+                title: t('lottery.ticketReturnCountingOrderReport')
+            });
+            return;
+        }
+        // Bắt lỗi từ res.error hoặc res.failureReason
+        const errorKey = (res.error || res.failureReason) as unknown as String;
+        if (errorKey) {
+            switch (errorKey) {
+                case "error.failedFindingTemplate":
+                    alert(t('message.failedFindingTemplate'));
+                    break;
+                case "error.noData":
+                    alert(t('message.noData'));
+                    break;
+                default:
+                    alert(t('message.unknownError'));
+                    break;
+            }
+        }
+    };
 
     return (
         <View className="h-full w-full bg-background-0">
@@ -323,6 +354,24 @@ const TicketReturnAtZoneReportScreen = () => {
                     </ScrollView>
                 )
                 }
+                <Footer>
+                    {(res && res.length) && (
+                        <VStack
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                            space="sm">
+                            <HStack className="justify-evenly items-center">
+                                <Pressable onPress={() => navigateToFile()}>
+                                    {<VStack className="gap-2 items-center">
+                                        {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        <Text className="text-md">
+                                            {!isExportLoading || isExportError ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>
+                            </HStack>
+                        </VStack>
+                    )}
+                </Footer>
             </VStack>
 
         </View>

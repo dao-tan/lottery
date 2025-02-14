@@ -25,7 +25,8 @@ const enum TicketReturnCounting2stOrderQueryKeys {
     exportReportByQuarterPdf = 'exportReportByQuarterPdf',
     exportReportByQuarterExcel = 'exportReportByQuarterExcel',
     exportReportByYearPdf = 'exportReportByYearPdf',
-    exportReportByYearExcel = 'exportReportByYearExcel'
+    exportReportByYearExcel = 'exportReportByYearExcel',
+    getDetailByZone = "getDetailByZone"
 }
 
 
@@ -204,6 +205,12 @@ const useUpdateTicketReturnCounting2StOrderMutation = () => {
         },
     });
 }
+const useGetDetailByZoneQuery = (params?: { zoneId: string, agencyId: string, startDate: string, endDate: string }) => {
+    return useQuery({
+        queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetailByZone, params],
+        queryFn: () => TicketReturnCounting2stOrderRepo.getDetailByZone(params),
+    });
+};
 // Báo cáo số liệu vé trả lại theo khu vực
 const useExportReportByZoneExcelTicketReturnCounting2StOrderQuery = (params?: { zoneId: string, agencyId: string, startDate: string, endDate: string }) => {
     return useQuery({
@@ -423,7 +430,8 @@ export const useTicketReturnCounting2stOrder = () => ({
     useExportReportByQuarterPdfPdfQuery,
     useExportReportByQuarterExcelExcelQuery,
     useExportReportByYearPdfPdfQuery,
-    useExportReportByYearExcelExcelQuery
+    useExportReportByYearExcelExcelQuery,
+    useGetDetailByZoneQuery
     // useGetReportDetails,
     // useGetByAgencyReport,
     // usePerform,
