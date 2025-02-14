@@ -14,8 +14,10 @@ import { useAddress } from "@/src/hooks/domain/address/use-address";
 import { useTicketReturnOrderCompany } from "@/src/hooks/domain/ticket-return-order-company/use-ticket-return-order-company";
 import { TicketReturnAtZoneByPeriodReportRes } from "@/src/hooks/domain/ticket-return-order-company/types";
 import { chain, sumBy } from "lodash";
-import { ChevronRight } from "lucide-react-native";
+import { ChevronRight, FileIcon } from "lucide-react-native";
 import { toDotNumberUnit } from "../../common/util/util";
+import { Paths } from "@/src/navigation/paths";
+import { Footer } from "@expo/html-elements";
 interface TicketReturnAtZoneByPeriodReportGroup extends TicketReturnAtZoneByPeriodReportRes {
     isHeader: boolean;
     child?: TicketReturnAtZoneByPeriodReportRes[];
@@ -29,7 +31,10 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
         agencyId: null,
     });
     const [tableData, setTableData] = useState<TicketReturnAtZoneByPeriodReportGroup[]>([]);
-    const { useGetReturnAtZoneReportReturnAtZoneReport } = useTicketReturnOrderCompany();
+    const { useGetReturnAtZoneReportReturnAtZoneReport, useExportExcelReturnAtZoneReportQuery } = useTicketReturnOrderCompany();
+    const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportExcelReturnAtZoneReportQuery(
+        localParams,
+    );
     const { data: res, error, isLoading, isError, refetch } = useGetReturnAtZoneReportReturnAtZoneReport(
         localParams,
     );
@@ -94,6 +99,31 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
         setChildData(childDatas)
         setModalVisible(true);
     }
+    const navigateToFile = async () => {
+        const res = await exportExcel();
+        if (res.data) {
+            navigation.navigate(Paths.FileView, {
+                url: res.data,
+                title: t('lottery.ticketReturnAtZoneByTicketPeriodReport')
+            });
+            return;
+        }
+        // Bắt lỗi từ res.error hoặc res.failureReason
+        const errorKey = (res.error || res.failureReason) as unknown as String;
+        if (errorKey) {
+            switch (errorKey) {
+                case "error.failedFindingTemplate":
+                    alert(t('message.failedFindingTemplate'));
+                    break;
+                case "error.noData":
+                    alert(t('message.noData'));
+                    break;
+                default:
+                    alert(t('message.unknownError'));
+                    break;
+            }
+        }
+    };
     const totalNewRewardedOrderReturnAmount = () => {
         return tableData.map(e => e.newRewardedOrderReturnAmount).reduce((a, b) => a + b, 0)
     }
@@ -496,6 +526,24 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
 
                     </ActionsheetContent>
                 </Actionsheet>
+                <Footer>
+                    {(res && res.length) && (
+                        <VStack
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                            space="sm">
+                            <HStack className="justify-evenly items-center">
+                                <Pressable onPress={() => navigateToFile()}>
+                                    {<VStack className="gap-2 items-center">
+                                        {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        <Text className="text-md">
+                                            {!isExportLoading || isExportError ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>
+                            </HStack>
+                        </VStack>
+                    )}
+                </Footer>
             </VStack>
         </View>
 

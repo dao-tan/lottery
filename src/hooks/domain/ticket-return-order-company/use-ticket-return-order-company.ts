@@ -216,7 +216,7 @@ const useExportPdfReturnedTicketZonePeriodReportQuery = (params : {ticketPeriodI
         retry: false, // Không retry nếu lỗi
     });
 };
-// Báo cáo tiêu thụ kỳ vé
+// Báo cáo tiêu thụ kỳ vé xuất excel
 const useExportExcelTicketPeriodConsumedReportQuery = (params : {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
   return useQuery({
       queryKey: [TicketReturnOrderQueryKey.exportExcelTicketPeriodConsumedReport, params],

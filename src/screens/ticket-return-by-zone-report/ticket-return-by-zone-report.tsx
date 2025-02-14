@@ -92,7 +92,7 @@ const TicketReturnByZoneReportScreen = () => {
         if (res.data) {
             navigation.navigate(Paths.FileView, {
                 url: res.data,
-                title: t('lottery.ticketPeriodReport')
+                title: t('lottery.ticketReturnByZoneReport')
             });
             return;
         }
