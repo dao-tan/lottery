@@ -42,7 +42,7 @@ PODS:
     - ZXingObjC/PDF417
   - ExpoDocumentPicker (13.0.2):
     - ExpoModulesCore
-  - ExpoFileSystem (18.0.7):
+  - ExpoFileSystem (18.0.10):
     - ExpoModulesCore
   - ExpoFont (13.0.3):
     - ExpoModulesCore
@@ -2389,7 +2389,7 @@ SPEC CHECKSUMS:
   ExpoAsset: 6cc988c426b5fc997859cc0f8f6728d1376bf53f
   ExpoCamera: f21bbd3ed3d4ca56774520a33de63b3d2cd5a6ce
   ExpoDocumentPicker: 2dcad7f93b938922cd6ebee90e9f36048b45ef82
-  ExpoFileSystem: a0a5c44d3d3e8a2aa54fe7c70c7690df03cf4dd8
+  ExpoFileSystem: dfca98dde30460788cb9f6f51f177888fa021934
   ExpoFont: 8b14db1afebf62e9774613a082e402985f4e747c
   ExpoHead: c2695f9e8d685d6fa76e7a42006b0b3420cf2d50
   ExpoImage: 3099001359e4414d60addd7c3e00a5d949df41e0

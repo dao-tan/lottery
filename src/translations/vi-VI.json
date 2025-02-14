@@ -504,7 +504,9 @@
       "updateTheApplication": "Cập nhật ứng dụng?",
       "newUpdateAvailable": "Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?",
       "theApplicationIsBeingUpdated": "Ứng dụng đang được cập nhật",
-      "ticketTree": "Cây vé"
+      "ticketTree": "Cây vé",
+      "theFileIsBeingCreated": "Tệp tin đang được khởi tạo, vui lòng đợi trong giây lát",
+      "download": "Tải xuống"
     },
     "com": {
       "redundant": "Thừa",
@@ -576,7 +578,10 @@
       "checkTicketInformation": "Vui lòng kiểm tra thông tin vé",
       "pleaseSelect": "Vui lòng chọn {{text}}",
       "getReturnTicketCountingResultDetailSuccess": "Lấy dữ liệu Kết quả kiểm đếm số lượng vé ế thành công",
-      "saveError": "Lỗi lưu dữ liệu"
+      "saveError": "Lỗi lưu dữ liệu",
+      "failedFindingTemplate": "Không tìm thấy mẫu in hoặc mẫu in lỗi",
+      "noData": "Không tìm thấy dữ liệu",
+      "unknownError": "Chưa xác định, vui lòng thử lại sau"
     }
   }
 }

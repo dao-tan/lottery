@@ -139,6 +139,7 @@ import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-cou
 import { TicketsNotEligiblePrizeOrderCreateScreen } from "@/src/screens/tickets-not-eligible-prize-order/create-ticket-transfer-expertise-order";
 import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
 import CreateTicketPrintingStockOut from "@/src/screens/ticket-printing-stock-out/createTicketPrintingStockOutScreen";
+import { FileView } from "../src/components/system/web-view/file-view";
 
 
 export const queryClient = new QueryClient({
@@ -355,6 +356,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketRewardTransferAppriseReport} component={TicketRewardTransferAppriseReport} />
                                         {/*Báo cáo tổng hợp vé trúng thưởng nhập kho */}
                                         <Stack.Screen name={Paths.TotalTicketStockInReport} component={TotalTicketStockInReport} />
+                                        {/*File View*/}
+                                        <Stack.Screen name={Paths.FileView} component={FileView} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

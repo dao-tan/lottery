@@ -104,10 +104,10 @@ const MobileProfilePage = () => {
         >
           <ButtonText>{t("lottery.deleteAccount")}</ButtonText>
         </Button>
-        <Button variant="link" className="w-full border border-primary" onPress={() => setScannerOpen(true)}>
+        {/* <Button variant="link" className="w-full border border-primary" onPress={() => setScannerOpen(true)}>
           <ButtonIcon className="mr-2 text-primary" as={QrCodeIcon} />
           <ButtonText className="text-primary">{t('lottery.checkTicket')}</ButtonText>
-        </Button>
+        </Button> */}
 
       </VStack>
       <LogoutAlertDialog

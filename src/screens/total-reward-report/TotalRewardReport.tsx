@@ -5,12 +5,18 @@ import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import { FilterIcon } from 'lucide-react-native';
+import { FileIcon, FilterIcon } from 'lucide-react-native';
 import { toDotNumberUnit } from '../../common/util/util';
 import { useTicketType } from '../../hooks/domain/ticket-type/use-ticket-type';
 import { getDefaultDates } from '../../common/time/time';
 import { PrizeStructureTotalRewardReportRes } from '../../hooks/domain/prize-structure/types';
 import { useTicketRewardWorkOrder } from '../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order';
+import { FileView } from '../../components/system/web-view/file-view';
+import { Footer } from '@expo/html-elements';
+import { RootStackParamList } from '../../navigation/types';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from 'expo-router';
+import { Paths } from '../../navigation/paths';
 const sortOrder = [
     'REWARD_TYPE_8',
     'REWARD_TYPE_7',
@@ -273,6 +279,7 @@ const TotalRewardReport = () => {
         </VStack>
     )
 
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -317,9 +324,23 @@ const TotalRewardReport = () => {
 
                     </FlatList>
                 )}
-
+                {/* <Footer>
+                    <View className="pt-4  bg-white border-t border-border-300">
+                        {
+                            <HStack className="justify-evenly items-center">
+                                <Pressable onPress={() => navigateToFile('https://uat.quantri.xosobinhphuoc.vn/Exports/BC_Nhanh1739499392468.xlsx')}>
+                                    {<VStack className="gap-2 items-center">
+                                        <Icon as={FileIcon} size='md' />
+                                        <Text className="text-sm">
+                                            {t('lottery.share')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>
+                            </HStack>
+                        }
+                    </View>
+                </Footer> */}
             </VStack>
-
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
@@ -381,6 +402,7 @@ const TotalRewardReport = () => {
                         <ButtonText>{t('lottery.choose')}</ButtonText>
                     </Button>
                 </ActionsheetContent>
+
             </Actionsheet>}
 
         </View>

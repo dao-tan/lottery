@@ -219,7 +219,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                     >
                         <VStack className="w-full gap-3">
 
-                            {/* <FormControl
+                            <FormControl
                                 isInvalid={!!errors.otp || !validated.otpValid}
                             >
                                 <Controller
@@ -259,9 +259,9 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                                         }
                                     </FormControlErrorText>
                                 </FormControlError>
-                            </FormControl> */}
+                            </FormControl>
 
-                            <OtpInput
+                            {/* <OtpInput
                                 numberOfDigits={6}
                                 focusColor="dodgerblue"
                                 autoFocus={false}
@@ -281,7 +281,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                                 textInputProps={{
                                     accessibilityLabel: "One-Time Password",
                                 }}
-                            />
+                            /> */}
                             <Text className="text-red-600">
                                 {
                                     ((!validated.otpValid) && t('lottery.otpCodeNotValid'))

@@ -50,6 +50,12 @@ export const TicketReturnOrderCompanyService = {
         return (await apiClient.get<Response<TicketPeriodConsumedReportRes[]>>(`api/company-ticket-return-orders/ticket-period-consumed-report`, {
             params: query
         })).data.data;
-      }
-
+      },
+  async  exportExcelReturnedTicketZonePeriodReport(query : {
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+    }) {
+        return (await apiClient.get<Response<string>>(`api/company-ticket-return-orders/export-returned-ticket-zone-period-report`, {
+            params: query
+        })).data.data;
+    }
 };

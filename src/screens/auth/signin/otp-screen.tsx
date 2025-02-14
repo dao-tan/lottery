@@ -163,7 +163,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                         <Text>{t('lottery.orEmail')}:</Text>
                         <Text className="text-red-500"> {emailData?.data.data} </Text>
                     </HStack>
-                    <OtpInput
+                    {/* <OtpInput
                         numberOfDigits={6}
                         focusColor="dodgerblue"
                         autoFocus={false}
@@ -183,8 +183,8 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                         textInputProps={{
                             accessibilityLabel: "One-Time Password",
                         }}
-                    />
-                    {/* <FormControl
+                    /> */}
+                    <FormControl
                         isInvalid={!!errors.phoneNumber || !validated.otpValid || isInvalid}
                     >
                         <Controller
@@ -225,16 +225,18 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                                 }
                             </FormControlErrorText>
                         </FormControlError>
-                    </FormControl> */}
+                    </FormControl>
                     <Text className="text-red-600">
                         {
                             isInvalid ? t('lottery.required') : ((!validated.otpValid) ? t('lottery.otpCodeNotValid') : '')
                         }
                     </Text>
                     <Button
-                        className={`w-full ${loading || otp.length < 6 ? "bg-gray-400" : "bg-primary"}`}
+                        className={`w-full
+                             ${loading || otp.length < 6 ? "bg-gray-400" :
+                                "bg-primary"}`}
                         onPress={handleLoginOtp}
-                        isDisabled={loading || otp.length < 6}
+                        isDisabled={loading}
                     >
                         <ButtonText className="font-medium">{t('lottery.confirm')}</ButtonText>
                     </Button>
