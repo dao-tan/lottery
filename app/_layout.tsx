@@ -137,9 +137,9 @@ import CreateReturnCountingTicketResult
     from "@/src/screens/return-counting-ticket-result/create-return-counting-ticket-result";
 import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-counting-2st-order/createTicketReturnCounting2stOrder";
 import { TicketsNotEligiblePrizeOrderCreateScreen } from "@/src/screens/tickets-not-eligible-prize-order/create-ticket-transfer-expertise-order";
-import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 import CreateTicketPrintingStockOut from "@/src/screens/ticket-printing-stock-out/createTicketPrintingStockOutScreen";
 import { FileView } from "../src/components/system/web-view/file-view";
+import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
 
 
 export const queryClient = new QueryClient({

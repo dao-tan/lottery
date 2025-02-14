@@ -32,8 +32,6 @@ export const AuthService = {
     }
   },
   async isCheckPhoneUser(phoneNumber: string) {
-   console.log('kkkkk');
-
     return (await apiClient.get<Response<boolean>>(`/api/login-otp/${phoneNumber}`)).data.data;
   },
 async isCheckDomain(domain: string) {
