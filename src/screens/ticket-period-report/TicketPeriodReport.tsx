@@ -7,7 +7,7 @@ import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { Footer } from '@expo/html-elements';
-import { FileIcon, FilterIcon } from 'lucide-react-native';
+import { FileIcon, FilterIcon, ViewIcon } from 'lucide-react-native';
 import { chain, sumBy } from 'lodash';
 import { useTicketReturnOrderCompany } from '../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company';
 import { ReturnedTicketZonePeriodReportRes } from '../../hooks/domain/ticket-return-order-company/types';
@@ -25,7 +25,9 @@ interface ReturnedTicketZonePeriodReportGroup extends ReturnedTicketZonePeriodRe
 }
 const TicketPeriodReport = () => {
     const [showActionsheet, setShowActionsheet] = useState(false)
-    const handleClose = () => setShowActionsheet(false);
+    const [showTotal, setShowTotal] = useState(false)
+
+    const handleClose = () => { setShowActionsheet(false); setShowTotal(false) };
     // @ ------------------ States ------------------ @ //
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<{ ticketPeriodId?: string, agencyId?: string, provinceId?: string }>(
@@ -186,7 +188,6 @@ const TicketPeriodReport = () => {
                     break;
             }
         }
-
     };
 
 
@@ -346,7 +347,14 @@ const TicketPeriodReport = () => {
                             label: e.ticketPeriodId ?? '',
                             value: e.ticketPeriodId ?? "",
                         }))} />
-
+                    <Button
+                        className="mt-5"
+                        size="md"
+                        variant="solid"
+                        onPress={() => setShowTotal(true)}
+                    >
+                        <ButtonText>{t('lottery.total')}</ButtonText>
+                    </Button>
                 </HStack>
                 {isLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res && <FlatList
@@ -363,127 +371,16 @@ const TicketPeriodReport = () => {
                         <VStack
                             className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
                             space="sm">
-                            <Text className="text-slate-800 font-semibold text-lg">
-                                {t('lottery.total')}
-                            </Text>
-                            <HStack>
-                                <VStack className="flex-1 gap-1">
-                                    <Text
-                                        className="font-medium text-slate-500"
-                                    >
-                                        {t('lottery.releasedAmount')}
-                                    </Text>
-                                    <Text
-                                        numberOfLines={1}
-                                        ellipsizeMode="tail"
-                                        className='font-bold'
-                                    >
-                                        {totals.totalNewStockOutQuantity ? toDotNumberUnit(totals.totalNewStockOutQuantity) : '_'}
-                                    </Text>
-                                </VStack>
-                                <VStack className="flex-1 gap-1">
-                                    <Text
-                                        className="font-medium text-slate-500"
-                                    >
-                                        {t('lottery.ticketReturnAmount')}
-                                    </Text>
-                                    <Text
-                                        numberOfLines={1}
-                                        ellipsizeMode="tail"
-                                        className='font-bold'
-                                    >
-                                        {totals.totalNewReturnedQuantity ? toDotNumberUnit(totals.totalNewReturnedQuantity) : '_'}
-                                    </Text>
-                                </VStack>
-
-                            </HStack>
-                            <HStack className="gap-1 justify-end">
-                                <VStack className="flex-1 gap-1">
-                                    <Text
-                                        className="font-medium text-slate-500"
-                                    >
-                                        {t('lottery.quantity(ticket)')}
-                                    </Text>
-                                    <Text
-                                        numberOfLines={1}
-                                        ellipsizeMode="tail"
-                                        className='font-bold'
-                                    >
-                                        {totals.totalNewConsumedQuantity ? toDotNumberUnit(totals.totalNewConsumedQuantity) : '_'}
-                                    </Text>
-                                </VStack>
-                                <VStack className="flex-1 gap-1">
-                                    <Text
-                                        className="font-medium text-slate-500"
-                                    >
-                                        {t('lottery.intoMoney')}
-                                    </Text>
-                                    <Text
-                                        numberOfLines={1}
-                                        ellipsizeMode="tail"
-                                        className='font-bold'
-                                    >
-                                        {totals.totalNewConsumedAmount ? toDotNumberUnit(totals.totalNewConsumedAmount) : '_'}
-                                    </Text>
-                                </VStack>
-                            </HStack>
-                            <HStack className="gap-1 justify-end">
-                                <VStack className="flex-1 gap-1">
-                                    <Text
-                                        className="font-medium text-slate-500"
-                                    >
-                                        {t('lottery.ticketCompareReleased')}
-                                    </Text>
-                                    <Text
-                                        numberOfLines={1}
-                                        ellipsizeMode="tail"
-                                        className='font-bold'
-                                    >
-                                        {totals.totalConsumedPercent ? toDotNumberUnit(totals.totalConsumedPercent) : '_'}
-                                    </Text>
-                                </VStack>
-                                <VStack className="flex-1 gap-1">
-                                    <Text
-                                        className="font-medium text-slate-500"
-                                    >
-                                        {t('lottery.consumedRevenue')}
-                                    </Text>
-                                    <Text
-                                        numberOfLines={1}
-                                        ellipsizeMode="tail"
-                                        className='font-bold'
-                                    >
-                                        {totals?.totalOldConsumedAmount ? toDotNumberUnit(totals?.totalOldConsumedAmount) : '_'}
-                                    </Text>
-                                </VStack>
-                            </HStack>
-                            <VStack className="gap-1">
-                                <Text
-                                    className="font-medium text-slate-500"
-                                >
-                                    {t('lottery.diffRevenueFromLastPeriod')}
-                                </Text>
-                                <Text
-                                    numberOfLines={1}
-                                    ellipsizeMode="tail"
-                                    className='font-bold'
-                                >
-                                    {totals.totalDiffAmount ? toDotNumberUnit(totals.totalDiffAmount) : '_'}
-                                </Text>
-
-                            </VStack>
-
                             <HStack className="justify-evenly items-center">
                                 <Pressable onPress={() => navigateToFile()}>
                                     {<VStack className="gap-2 items-center">
-                                        {!isExportLoading ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
                                         <Text className="text-md">
-                                            {!isExportLoading ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
+                                            {!isExportLoading || isExportError ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
                                         </Text>
                                     </VStack>}
                                 </Pressable>
                             </HStack>
-
                         </VStack>
                     )}
                 </Footer>
@@ -565,7 +462,142 @@ const TicketPeriodReport = () => {
                     </Button>
                 </ActionsheetContent>
             </Actionsheet>}
+            {showTotal && <Actionsheet isOpen={showTotal} onClose={handleClose}>
+                <ActionsheetBackdrop />
+                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+                    <ActionsheetDragIndicatorWrapper>
+                        <ActionsheetDragIndicator />
+                    </ActionsheetDragIndicatorWrapper>
+                    <VStack className=" w-full gap-3 my-3">
+                        <HStack
+                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+                            space="md"
+                        >
+                            <HStack className="items-center" space="xl">
+                                <Pressable
+                                    onPress={handleClose}
+                                >
+                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                                </Pressable>
+                            </HStack>
 
+                        </HStack>
+                    </VStack>
+                    <HStack>
+                        <VStack className="flex-1 gap-1">
+                            <Text
+                                className="font-medium text-slate-500"
+                            >
+                                {t('lottery.releasedAmount')}
+                            </Text>
+                            <Text
+                                numberOfLines={1}
+                                ellipsizeMode="tail"
+                                className='font-bold'
+                            >
+                                {totals.totalNewStockOutQuantity ? toDotNumberUnit(totals.totalNewStockOutQuantity) : '_'}
+                            </Text>
+                        </VStack>
+                        <VStack className="flex-1 gap-1">
+                            <Text
+                                className="font-medium text-slate-500"
+                            >
+                                {t('lottery.ticketReturnAmount')}
+                            </Text>
+                            <Text
+                                numberOfLines={1}
+                                ellipsizeMode="tail"
+                                className='font-bold'
+                            >
+                                {totals.totalNewReturnedQuantity ? toDotNumberUnit(totals.totalNewReturnedQuantity) : '_'}
+                            </Text>
+                        </VStack>
+
+                    </HStack>
+                    <HStack className="gap-1 justify-end">
+                        <VStack className="flex-1 gap-1">
+                            <Text
+                                className="font-medium text-slate-500"
+                            >
+                                {t('lottery.quantity(ticket)')}
+                            </Text>
+                            <Text
+                                numberOfLines={1}
+                                ellipsizeMode="tail"
+                                className='font-bold'
+                            >
+                                {totals.totalNewConsumedQuantity ? toDotNumberUnit(totals.totalNewConsumedQuantity) : '_'}
+                            </Text>
+                        </VStack>
+                        <VStack className="flex-1 gap-1">
+                            <Text
+                                className="font-medium text-slate-500"
+                            >
+                                {t('lottery.intoMoney')}
+                            </Text>
+                            <Text
+                                numberOfLines={1}
+                                ellipsizeMode="tail"
+                                className='font-bold'
+                            >
+                                {totals.totalNewConsumedAmount ? toDotNumberUnit(totals.totalNewConsumedAmount) : '_'}
+                            </Text>
+                        </VStack>
+                    </HStack>
+                    <HStack className="gap-1 justify-end">
+                        <VStack className="flex-1 gap-1">
+                            <Text
+                                className="font-medium text-slate-500"
+                            >
+                                {t('lottery.ticketCompareReleased')}
+                            </Text>
+                            <Text
+                                numberOfLines={1}
+                                ellipsizeMode="tail"
+                                className='font-bold'
+                            >
+                                {totals.totalConsumedPercent ? toDotNumberUnit(totals.totalConsumedPercent) : '_'}
+                            </Text>
+                        </VStack>
+                        <VStack className="flex-1 gap-1">
+                            <Text
+                                className="font-medium text-slate-500"
+                            >
+                                {t('lottery.consumedRevenue')}
+                            </Text>
+                            <Text
+                                numberOfLines={1}
+                                ellipsizeMode="tail"
+                                className='font-bold'
+                            >
+                                {totals?.totalOldConsumedAmount ? toDotNumberUnit(totals?.totalOldConsumedAmount) : '_'}
+                            </Text>
+                        </VStack>
+                    </HStack>
+                    <HStack className="gap-1">
+                        <Text
+                            className="font-medium text-slate-500"
+                        >
+                            {t('lottery.diffRevenueFromLastPeriod')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                            className='font-bold'
+                        >
+                            {totals.totalDiffAmount ? toDotNumberUnit(totals.totalDiffAmount) : '_'}
+                        </Text>
+                    </HStack>
+                    <Button
+                        className="w-full mx-10 mt-10  "
+                        size="md"
+                        variant="solid"
+                        onPress={() => setShowTotal(false)}
+                    >
+                        <ButtonText>{t('lottery.close')}</ButtonText>
+                    </Button>
+                </ActionsheetContent>
+            </Actionsheet>}
         </View>
     );
 };
