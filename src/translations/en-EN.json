@@ -538,7 +538,8 @@
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Enter the coding vote to perform tally.",
       "enterEncodeTicket": "Enter the coded ticket number",
-      "searchByDeliveryNoteNumberPlanNumberExplanation": "Find the number of delivery notes, plans, interpretation."
+      "searchByDeliveryNoteNumberPlanNumberExplanation": "Find the number of delivery notes, plans, interpretation.",
+      "findByMoneyType": "Find by money type"
     },
     "message": {
       "confirmRejectionOfCountingResults": "Confirm Rejection of Counting Results",

@@ -31,23 +31,15 @@ const MoneyType = () => {
         orderIndex: null
     };
 
-    const [params, setParams] = useState<{ codeNumber?: string, ticketPeriodId?: string, statusId?: string, performerId?: string }>(
+    const [params, setParams] = useState<{ moneyTypeId?: string, moneyTypeName?: string }>(
         {
-            codeNumber: null,
-            ticketPeriodId: null,
-            statusId: null,
-            performerId: null,
+            moneyTypeId: null,
+            moneyTypeName: null
         }
     );
-    const [localParams, setLocalParams] = useState<{ codeNumber?: string, ticketPeriodId?: string, statusId?: string, performerId?: string }>({
-        codeNumber: null,
-        ticketPeriodId: null,
-        statusId: null,
-        performerId: null,
-    });
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetAllMoneyType, useUpdateMoneyTypeMutation, useCreateMoneyTypeMutation } = useMoneyType()
-    const { data: res, error, isLoading, isError, refetch } = useGetAllMoneyType();
+    const { data: res, error, isLoading, isError, refetch } = useGetAllMoneyType(params);
     const { mutateAsync: create } = useCreateMoneyTypeMutation();
     const { mutateAsync: update } = useUpdateMoneyTypeMutation();
     const onRefresh = useCallback(() => {
@@ -60,11 +52,12 @@ const MoneyType = () => {
 
     const debouncedSetTextSearch = useCallback(
         debounce((value) => {
+            console.log(value);
             setParams(prev => ({
                 ...prev,
-                codeNumber: value
+                moneyTypeName: value
             }));
-        }, 300), // 300ms debounce
+        }, 1000), // 300ms debounce
         []
     );
     const onSubmitUpdate = async (moneyTypeId?: string) => {
@@ -196,7 +189,7 @@ const MoneyType = () => {
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
-                        placeholder={t("placeholder.enterEncodedBallotCountForCounting")}
+                        placeholder={t("placeholder.findByMoneyType")}
                         onInputChange={function (value: string): void {
                             debouncedSetTextSearch(value);
                         }}

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { MoneyTypeRepo } from './MoneyTypeRepository';
 import { MoneyTypeReq } from './types';
+import { MoneyTypeRepo } from './moneyTypeRepository';
 
 
 
@@ -8,10 +8,10 @@ const enum MoneyTypeKey {
   getAllMoneyTypes = 'getAllMoneyTypes',
   getMoneyTypeById = 'getMoneyTypeById',
 }
-const useGetAllMoneyType = () => {
+const useGetAllMoneyType = (params?: { moneyTypeId?: string, moneyTypeName?: string}) => {
   return useQuery({
-    queryKey: [MoneyTypeKey.getAllMoneyTypes],
-    queryFn: () => MoneyTypeRepo.getAllMoneyTypes(),
+    queryKey: [MoneyTypeKey.getAllMoneyTypes, params],
+    queryFn: () => MoneyTypeRepo.getAllMoneyTypes(params),
   });
 };
 const useGetMoneyTypeById = (moneyTypeId: string) => {

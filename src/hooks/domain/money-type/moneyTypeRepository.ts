@@ -4,7 +4,9 @@ import { MoneyTypeReq, MoneyTypeRes } from "./types";
 
 
 export const MoneyTypeRepo = {
-     async getAllMoneyTypes(params?: { moneyTypeId?: string, moneyTypeName?: string}) {
+    async getAllMoneyTypes(params?: { moneyTypeId?: string, moneyTypeName?: string }) {
+        console.log(params);
+
         return (await apiClient.get<Response<MoneyTypeRes[]>>(`api/money-types`, {
             params: {...params}
         })).data.data;

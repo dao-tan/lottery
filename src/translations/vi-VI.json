@@ -510,7 +510,8 @@
       "exportExcel": "Xuất Excel",
       "moneyType": "Danh mục loại tiền",
       "moneyTypeList": "Loại tiền",
-      "displayOrder": "Thứ tự hiển thị"
+      "displayOrder": "Thứ tự hiển thị",
+      "cashDepositOrder": "Bảng kê nộp tiền"
     },
     "com": {
       "redundant": "Thừa",
@@ -565,7 +566,8 @@
       "enterEncodeTicket": "Nhập số phiếu mã hóa",
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
       "ticketReturnCounting1stOrder": "BB thu hồi vé trả lại từ đại lý",
-      "searchByTotalVotes": "Tìm theo số phiếu tổng hợp"
+      "searchByTotalVotes": "Tìm theo số phiếu tổng hợp",
+      "findByMoneyType": "Tìm theo loại tiền"
     },
     "message": {
       "confirmRejectionOfCountingResults": "Xác nhận Từ chối kết quả kiểm đếm",
@@ -587,7 +589,15 @@
       "noData": "Không tìm thấy dữ liệu",
       "unknownError": "Vui lòng thử lại sau",
       "moneyTypeValueAlreadyInSystem": "Giá trị đã được khai báo trong hệ thống",
-      "moneyTypeValueAlreadyExist": "Giá trị đã tồn tại"
+      "moneyTypeValueAlreadyExist": "Giá trị đã tồn tại",
+      "cashDepositOrderExisted": "Mã bảng kê nộp tiền đã tồn tại",
+      "cashDepositOrderExistedDes": "Mã bảng kê nộp tiền đã được khai báo trên hệ thống",
+      "errorAddCashDepositOrder": "Lỗi thêm bảng kê nộp tiền",
+      "cashDepositOrderNotFound": "Bảng kê nộp tiền không tồn tại",
+      "errorUpdateCashDepositOrder": "Lỗi cập nhật bảng kê nộp tiền",
+      "errorDeleteCashDepositOrder": "Lỗi xóa bảng kê nộp tiền",
+      "cashDepositOrderNotExist": "Bảng kê nộp tiền không tồn tại",
+      "cashDepositOrderStatusUpdateFailed": "Cập nhật trạng thái bảng kê nộp tiền thất bại"
     }
   }
 }
