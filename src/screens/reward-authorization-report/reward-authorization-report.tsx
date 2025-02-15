@@ -4,15 +4,11 @@ import { VStack, HStack, Text } from "@/src/components/ui";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { useTicketReward } from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
-import { RootStackParamList } from "@/src/navigation/types";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "expo-router";
 import { t } from "i18next";
 import React, { useCallback, useEffect, useState } from "react";
-import { View, ActivityIndicator, ScrollView, RefreshControl, Pressable } from "react-native";
+import { View, ActivityIndicator, RefreshControl } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
 
 const RewardAuthorizationReport = () => {

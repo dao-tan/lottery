@@ -511,7 +511,15 @@
       "moneyType": "Danh mục loại tiền",
       "moneyTypeList": "Loại tiền",
       "displayOrder": "Thứ tự hiển thị",
-      "cashDepositOrder": "Bảng kê nộp tiền"
+      "cashDepositOrder": "Bảng kê nộp tiền",
+      "budget": "Ngân quỹ",
+      "submitter": "Người nộp",
+      "cashTransferFundOrder": "Biên bản tổng hợp bàn giao tiền mặt vào quỹ",
+      "cash": "Tiền mặt",
+      "recordAccordingToCashStatement": "Ghi nhận theo B.kê TM",
+      "redundantAmount": "Tiền thừa (trả lại)",
+      "payForOther": "Lấy chi cho người khác",
+      "actualAmountPaidFund": "Tiền thực giao vào quỹ"
     },
     "com": {
       "redundant": "Thừa",

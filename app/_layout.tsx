@@ -141,6 +141,12 @@ import CreateTicketPrintingStockOut from "@/src/screens/ticket-printing-stock-ou
 import { FileView } from "../src/components/system/web-view/file-view";
 import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 import MoneyType from "../src/screens/money-type/MoneyType";
+import CashDepositOrder from "../src/screens/cash-deposit-order/cashDepositOrder";
+import DetailCashDepositOrder from "../src/screens/cash-deposit-order/cashDepositOrderDetail";
+import CashTransferFundOrder from "../src/screens/cash-transfer-fund-order/cashTransferFundOrder";
+import DetailCashTransferFundOrder from "../src/screens/cash-transfer-fund-order/cashTransferFundOrderDetail";
+import CreateCashTransferFundOrder from "../src/screens/cash-transfer-fund-order/createCashTransferFundOrder";
+import CreateCashDepositOrder from "../src/screens/cash-deposit-order/createCashDepositOrder";
 
 
 export const queryClient = new QueryClient({
@@ -361,7 +367,15 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.FileView} component={FileView} />
                                         {/*Danh mục loại tiền*/}
                                         <Stack.Screen name={Paths.MoneyType} component={MoneyType} />
+                                        {/*Danh mục loại tiền*/}
+                                        <Stack.Screen name={Paths.CashDepositOrder} component={CashDepositOrder} />
+                                        <Stack.Screen name={Paths.DetailCashDepositOrder} component={DetailCashDepositOrder} />
+                                        <Stack.Screen name={Paths.CreateCashDepositOrder} component={CreateCashDepositOrder} />
 
+                                        { /*Biên bản tổng hợp bàn giao tiền mặt vào quỹ*/}
+                                        <Stack.Screen name={Paths.CashTransferFundOrder} component={CashTransferFundOrder} />
+                                        <Stack.Screen name={Paths.DetailCashTransferFundOrder} component={DetailCashTransferFundOrder} />
+                                        <Stack.Screen name={Paths.CreateCashTransferFundOrder} component={CreateCashTransferFundOrder} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

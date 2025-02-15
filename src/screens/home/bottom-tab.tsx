@@ -73,7 +73,7 @@ const bottomTabs = [
   },
   {
     icon: FolderIcon,
-    label: t('lottery.moneyType'),
+    label: t('lottery.budget'),
     screen: <BudgetScreen />,//tu them vao
     permission: 'Ngân quỹ', // Always visible
   },

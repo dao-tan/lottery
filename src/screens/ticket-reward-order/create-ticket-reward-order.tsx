@@ -36,7 +36,7 @@ import {
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ActivityIndicator, Keyboard } from "react-native";
 import { z } from "zod";
@@ -46,7 +46,6 @@ import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/C
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { QrCodeIcon } from "lucide-react-native";
 import CalendarPicker from "../../components/system/calendar/calendar";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
@@ -66,7 +65,7 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { isNullOrWhiteSpace } from "../../common/util/util";
 
 const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const [tabIndex, setTabIndex] = useState(0);
     const action = route.params.action;
     const customerCreateSchema = z.object({
         ticketRewardedOrderId: z.string(),//MA BANG KE
@@ -94,7 +93,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const { useGetAllUserQuery } = useUser();
     const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, refetch: getAllUser } = useGetAllUserQuery();
     const { data: ticketTypes, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
-    const [ticketRewardedOrderReq, setTicketRewardedOrderReq] = React.useState<TicketRewardedOrderReq>({
+    const [ticketRewardedOrderReq, setTicketRewardedOrderReq] = useState<TicketRewardedOrderReq>({
         ticketRewardedOrderId: null,
         ticketRewardedOrderDate: new Date().toISOString(),
         statusId: 'TICKET_REWARD_ORDER_STATUS_NEW',
@@ -138,8 +137,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const { getByTicketTypePriceIdQuery } = usePrizeStructure();
     const [ticketTypePriceId, setTicketTypePrizeId] = useState<string>('');
     const { data: prizeStructureByIdRes, error: prizeStructureByIdIsError, isLoading: prizeStructureIsLoading, isSuccess: typePrizeSuccess, refetch: getPrizeStructure } = getByTicketTypePriceIdQuery(ticketTypePriceId);
-    const [values, setValues] = React.useState<string[]>([])
-    const [listOfScannedTickets, setListOfScannedTickets] = React.useState<string[]>([])
+    const [values, setValues] = useState<string[]>([])
+    const [listOfScannedTickets, setListOfScannedTickets] = useState<string[]>([])
     const toast = useToast();
     const [showSelected, setShowSelected] = useState(false);
     const prizeStructureDetails = showSelected
@@ -147,6 +146,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             values.includes(e.prizeStructureDetailId)
         )
         : prizeStructureByIdRes?.prizeStructureDetails;
+
     const onSubmit = async (data: LoginSchemaType) => {
         console.log(ticketRewardedOrderReq);
 
@@ -194,7 +194,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         }
 
     };
-    const [showActionSheet, setShowActionSheet] = React.useState(false)
+    const [showActionSheet, setShowActionSheet] = useState(false)
     const handleClose = () => {
         setShowActionSheet(false);
         setIsDialogOpenError(false);
@@ -558,7 +558,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             onScanTicket(e);
         }} onClose={() => setScannerOpen(false)} />)
     }
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         getAllAgency();
         getAllCustomerType();
         getAllUser();
@@ -1041,7 +1041,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                         </Pressable>
                                     </HStack>
                                     <HStack className="flex-1 gap-2 items-center">
-                                        <CurrencyInput isDisabled={values.includes(e.prizeStructureDetailId)} className="w-full" value={
+                                        <CurrencyInput isDisabled={!values.includes(e.prizeStructureDetailId)} className="w-full" value={
                                             filterQuantity(e.prizeStructureDetailId) ?? 0
                                         } onChange={(value) => {
                                             setSelectedRewards((prevState) =>

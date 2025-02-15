@@ -30,6 +30,7 @@ import {
     CircleDollarSignIcon,
     ClipboardPenIcon,
     CreditCardIcon,
+    FolderSyncIcon,
     LayoutDashboardIcon,
     LucideIcon,
     MonitorCheckIcon,
@@ -62,18 +63,18 @@ const BudgetScreen = () => {
             path: Paths.MoneyType,
             link: "/money-types"
         },
-        // {
-        //     icon: ReceiptIcon,
-        //     label: t('lottery.paymentOrder'),
-        //     path: Paths.PaymentOrderScreen,
-        //     link: "/payment-order"
-        // },
-        // {
-        //     icon: CreditCardIcon,
-        //     label: t('lottery.bankTransferRequestOrder'),
-        //     path: Paths.BankTransferRequestScreen,
-        //     link: "/bank-transfer-request-order"
-        // },
+        {
+            icon: ReceiptIcon,
+            label: t('lottery.cashDepositOrder'),
+            path: Paths.CashDepositOrder,
+            link: "/cash-deposit-orders"
+        },
+        {
+            icon: FolderSyncIcon,
+            label: t('lottery.cashTransferFundOrder'),
+            path: Paths.CashTransferFundOrder,
+            link: "/cash-transfer-fund-order"
+        },
         // {
         //     icon: TruckIcon,
         //     label: "Phiếu bàn\ngiao BKVT",

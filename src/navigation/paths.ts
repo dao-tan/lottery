@@ -146,5 +146,13 @@ TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
   //View File
   FileView = "FileView",
   //Danh mục loại tiền
-  MoneyType="MoneyType"
+  MoneyType = "MoneyType",
+  //Bảng kê nộp tiền
+  CashDepositOrder = "CashDepositOrder",
+  DetailCashDepositOrder = "DetailCashDepositOrder",
+  CreateCashDepositOrder = "CreateCashDepositOrder",
+  //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
+  CashTransferFundOrder = "CashTransferFundOrder",
+  DetailCashTransferFundOrder = "DetailCashTransferFundOrder",
+  CreateCashTransferFundOrder = "CreateCashTransferFundOrder",
 }

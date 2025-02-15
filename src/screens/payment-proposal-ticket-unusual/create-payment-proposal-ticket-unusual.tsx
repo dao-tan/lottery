@@ -62,6 +62,7 @@ import { TicketRes } from "@/src/hooks/domain/lottery-tickets/types";
 import { set } from "lodash";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { AxiosError } from "axios";
+import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-reward";
 
 const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreatePaymentProposalTicketUnusualScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -117,8 +118,8 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
     const { useTicketTypeByIdQuery } = useTicketType();
-    const { data: ticketTypes,isLoading: isLoadingTicketType, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
-    const [detailToDelete, setDetailToDelete ] = useState<PaymentProposalTicketUnusualDetailRes | null>(null);
+    const { data: ticketTypes, isLoading: isLoadingTicketType, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    const [detailToDelete, setDetailToDelete] = useState<PaymentProposalTicketUnusualDetailRes | null>(null);
 
     useEffect(() => {
         if (action === Actions.New && ticketTypes && ticketTypes.length > 0) {
@@ -140,7 +141,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     type LoginSchemaType = z.infer<typeof paymentProposalTicketUnusualCreateSchema>;
     const [selectedRewards, setSelectedRewards] = useState<TicketRewardedOrderDetailReq[]>([]);
 
-    const { useGetAllPaymentProposalTicketUnusualQuery,useIsTicketInAnotherDetail, usePaymentProposalTicketUnusualUpdateMutation, usePaymentProposalTicketUnusualCreateMutation, usePaymentProposalTicketUnusualByIdQuery, useGetDetails } = usePaymentProposalTicketUnusual();
+    const { useGetAllPaymentProposalTicketUnusualQuery, useIsTicketInAnotherDetail, usePaymentProposalTicketUnusualUpdateMutation, usePaymentProposalTicketUnusualCreateMutation, usePaymentProposalTicketUnusualByIdQuery, useGetDetails } = usePaymentProposalTicketUnusual();
     const { data: details, isSuccess: isGetDetailSuccess, isLoading: isGetDetailLoading, refetch: getDetail } = useGetDetails(createReq.startDate, createReq.endDate);
 
 
@@ -148,9 +149,9 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const [ticketIdAdvanceReward, setTicketIdAdvanceReward] = useState<string | null>(null);
 
 
-    const { data: isTicketInAnotherDetail, refetch: checkIsTicketInAnotherDetail, isSuccess: isDetailTicketSuccess, error: errorTicketInAnotherDetail, isError:isDetailTicketError } = useIsTicketInAnotherDetail(createReq.paymentProposalTicketUnusualId, ticketIdForAdd);
+    const { data: isTicketInAnotherDetail, refetch: checkIsTicketInAnotherDetail, isSuccess: isDetailTicketSuccess, error: errorTicketInAnotherDetail, isError: isDetailTicketError } = useIsTicketInAnotherDetail(createReq.paymentProposalTicketUnusualId, ticketIdForAdd);
     const { useCheckAdvancedRewardByTicketIdQuery } = useTicketReward();
-    const { data: ticketRewardRes, isLoading: isLoadingCheckAdvanced, isSuccess: isCheckTicketRewardSuccess, refetch: checkAdvancedRewardByTicketIdQuery} = useCheckAdvancedRewardByTicketIdQuery({id: ticketIdAdvanceReward});
+    const { data: ticketRewardRes, isLoading: isLoadingCheckAdvanced, isSuccess: isCheckTicketRewardSuccess, refetch: checkAdvancedRewardByTicketIdQuery } = useCheckAdvancedRewardByTicketIdQuery({ id: ticketIdAdvanceReward });
 
     // const { data: customerTypes, isLoading: isCustomerTypeLoading, isError: isCustomerTypeError, isSuccess: isCustomerTypeSuccess, refetch: getAllCustomerType } = useGetAllCustomerTypeQuery();
     const { data: res, isSuccess: isDetailSuccess, refetch: getPaymentProposalTicketUnusualByIdQuery } =
@@ -187,7 +188,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
         message: string;
         title: string;
     }>(null);
-    const onAddTicket = () =>{
+    const onAddTicket = () => {
         return setTicketCheckPopupOpen(true);
     }
     const closeTicketCheckPopup = () => {
@@ -198,8 +199,8 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             isNullOrWhiteSpace(createReq.paymentProposalTicketUnusualDate) ||
             isNullOrWhiteSpace(createReq.startDate) || isNullOrWhiteSpace(createReq.endDate) ||
             isNullOrWhiteSpace(createReq.ticketTypePriceId)) {
-                setError({ title: 'lottery.error', message: 'lottery.pleaseEnterFullRequired' });
-                setIsDialogOpenError(true);
+            setError({ title: 'lottery.error', message: 'lottery.pleaseEnterFullRequired' });
+            setIsDialogOpenError(true);
             return;
         }
 
@@ -349,36 +350,35 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
         }
     };
     useEffect(() => {
-            if(ticketIdForAdd){
-                if (errorTicketInAnotherDetail) {
-                    const axiosErr = errorTicketInAnotherDetail as AxiosError; 
-                    if (axiosErr.response)
-                    {
-                        const data = axiosErr.response.data as Record<any, any>;
-                        const errors = data['errors'] as {key: string, description?: string}[];
-                        console.log(errors);
-                        setError({ title: errors[0].key, message: errors[0].description });
-                        setIsDialogOpenError(true);
-                        setTicketForAdd(null);
-                        return;
-                    }
-                }else{
-                    if (isTicketInAnotherDetail == false ) {
-                        setTicketIdAdvanceReward(ticketIdForAdd);
-                    }
+        if (ticketIdForAdd) {
+            if (errorTicketInAnotherDetail) {
+                const axiosErr = errorTicketInAnotherDetail as AxiosError;
+                if (axiosErr.response) {
+                    const data = axiosErr.response.data as Record<any, any>;
+                    const errors = data['errors'] as { key: string, description?: string }[];
+                    console.log(errors);
+                    setError({ title: errors[0].key, message: errors[0].description });
+                    setIsDialogOpenError(true);
+                    setTicketForAdd(null);
+                    return;
+                }
+            } else {
+                if (isTicketInAnotherDetail == false) {
+                    setTicketIdAdvanceReward(ticketIdForAdd);
                 }
             }
-            
-                
-        
-        
-    }, [ticketIdForAdd,errorTicketInAnotherDetail, isDetailTicketSuccess]);
+        }
+
+
+
+
+    }, [ticketIdForAdd, errorTicketInAnotherDetail, isDetailTicketSuccess]);
 
     useEffect(() => {
         console.log(1);
-        if(ticketIdAdvanceReward){
-            if(ticketRewardRes!= null){
-                const data  = ticketRewardRes;
+        if (ticketIdAdvanceReward) {
+            if (ticketRewardRes != null) {
+                const data = ticketRewardRes;
                 console.log(data);
                 if (!data.rewardDetails.length) {
                     toast.show({
@@ -427,7 +427,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     }, [ticketIdAdvanceReward])
 
 
-     useEffect(() => {
+    useEffect(() => {
         if (isDetailTicketSuccess && isTicketInAnotherDetail) {
             setIsDialogOpen(true);
         }
@@ -704,7 +704,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                             <Pressable onPress={() => {
                                                                 setIsConfirmDelete(true);
                                                                 setDetailToDelete(e);
-                                         
+
                                                             }}>
                                                                 <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
 
@@ -724,7 +724,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                                     {toDotNumberUnit(e.prizePrice)}
                                                                 </Text>
                                                             </VStack>
-                                            
+
                                                             <VStack className="flex-1 gap-2">
                                                                 <Text
                                                                     className="font-medium text-slate-500"
@@ -858,7 +858,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                     onClosed={closeTicketCheckPopup}
                     onChecked={(ticket) => {
                         closeTicketCheckPopup();
-                        const data: TicketRes = {...ticket.ticketDecode, hashTicketId: null}
+                        const data: TicketRes = { ...ticket.ticketDecode, hashTicketId: null }
                         setTicketIdForAdd(data.ticketId);
                         setTicketForAdd(data);
                     }}
@@ -871,7 +871,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                 description={t('lottery.sureToDelete')}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
-                onConfirm={()=>   setCreateReq((prev) => ({
+                onConfirm={() => setCreateReq((prev) => ({
                     ...prev,
                     paymentProposalTicketUnusualDetails: createReq.paymentProposalTicketUnusualDetails.filter(item => (item.ticketNumber + item.ticketCharacters) !== (detailToDelete.ticketNumber + detailToDelete.ticketCharacters))
                 }))}

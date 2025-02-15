@@ -151,8 +151,15 @@ export type RootStackParamList = {
   //File view
   [Paths.FileView]: { url: string, title: string };
   //Danh mục loại tiền
-    [Paths.MoneyType]: undefined;
-
+  [Paths.MoneyType]: undefined;
+  //
+  [Paths.CashDepositOrder]:undefined;
+  [Paths.DetailCashDepositOrder]: { id: string };
+  [Paths.CreateCashDepositOrder]: { action: Actions, id?: string , type?:string , cashTransferFundOrderId?:string};
+  //
+ [Paths.CashTransferFundOrder]:undefined;
+  [Paths.DetailCashTransferFundOrder]: { id: string };
+[Paths.CreateCashTransferFundOrder]:{ action: Actions, id?: string};
 };
 
 

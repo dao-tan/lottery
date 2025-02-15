@@ -160,8 +160,6 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
     const { useTicketTypeByIdQuery, useGetAllTicketTypeQuery } = useTicketType()
     const { data: listOfItemTypeVtt } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const { data: listOfTicketType } = useGetAllTicketTypeQuery()
-    const { data: ticketTypes } = useGetAllTicketTypeQuery();
-
     const { data: res, isSuccess: isDetailSuccess } =
         action === Actions.Edit ? useGetByIdTicketReturnCounting1StOrderQuery(route.params?.id!) : { data: null, };
 
@@ -479,10 +477,6 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                     onInputChange={function (value: string): void {
                                     }}
                                     validationSchema={schema}
-                                    options={users?.map((e) => ({
-                                        label: e.fullName ?? "",
-                                        value: e.id ?? "",
-                                    }))}
                                     errors={errors}
                                 />
                             </VStack>
