@@ -233,7 +233,7 @@ const useExportReportByZoneExcelTicketReturnCounting2StOrderQuery = (params?: { 
         };
     
 // Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết in excel & Báo cáo Bảng kê chi tiết vé trả lại
-const useExportExcelTicketReturnCounting2StOrderQuery = (params?: { zoneId: string, agencyId: string, startDate: string, endDate: string }) => {
+const useExportExcelTicketReturnCounting2StOrderQuery = (params?: { zoneId?: string, agencyId?: string, ticketPeriodId?: string, startDate?: string, endDate?: string }) => {
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportExcelTicketReturnCounting2StOrder, params],
         queryFn: () => {

@@ -6,6 +6,15 @@
     Box,
     RefreshControl,
     View,
+    Button,
+    ButtonText,
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetDragIndicator,
+    Icon,
+    ChevronLeftIcon,
 } from '@common-ui';
 import React, { useCallback, useState } from 'react';
 import MobileHeader from "@/src/components/ui/header/header";
@@ -21,6 +30,11 @@ import { getDefaultDates } from '../../common/time/time';
 import { ReturnOrderReportParams, TicketReturnCounting2stOrderDetailRes } from '../../hooks/domain/ticket-return-counting-2st-order/types';
 import { Footer } from '@expo/html-elements';
 import { useTicketPeriod } from '../../hooks/domain/ticket-period/use-ticket-period';
+import { FileIcon } from 'lucide-react-native';
+import { RootStackParamList } from '../../navigation/types';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { useNavigation } from 'expo-router';
+import { Paths } from '../../navigation/paths';
 type GroupedResult = {
     businessAgencyId: string;
     businessAgencyName: string;
@@ -31,7 +45,9 @@ type GroupedResult = {
 };
 const TicketNonConsumedResultReport = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
+    const [showTotal, setShowTotal] = useState(false)
 
+    const handleClose = () => { setShowTotal(false) };
     const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({
         ticketPeriodId: null,
         startDate: startOfMonth,
@@ -46,13 +62,70 @@ const TicketNonConsumedResultReport = () => {
     // --------- USE STATES --------- //
 
     // --------- USE QUERIES, MUTATIONS --------- //
-    const { useGetNonConsumedResultReport } = useTicketReturnCounting2stOrder();
+    const { useGetNonConsumedResultReport, useExportReportByTicketPeriodExcelQuery, useExportReportByTicketPeriodPdfQuery } = useTicketReturnCounting2stOrder();
     const { data: listOfData, error, isLoading, isError, refetch, isSuccess } = useGetNonConsumedResultReport(
+        localParams,
+    );
+    const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportReportByTicketPeriodExcelQuery(
+        localParams,
+    );
+    const { refetch: exportPdf, isLoading: isExportPdfLoading, isSuccess: isExportPdfSuccess, isError: isExportPdfError } = useExportReportByTicketPeriodPdfQuery(
         localParams,
     );
     // --------- USE QUERIES, MUTATIONS --------- //
 
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const navigateToFile = async () => {
+        const res = await exportExcel();
+        if (res.data) {
+            navigation.navigate(Paths.FileView, {
+                url: res.data,
+                title: t('lottery.traditionalTicketNonConsumedResultReport')
+            });
+            return;
+        }
+        // Bắt lỗi từ res.error hoặc res.failureReason
+        const errorKey = (res.error || res.failureReason) as unknown as String;
+        if (errorKey) {
+            switch (errorKey) {
+                case "error.failedFindingTemplate":
+                    alert(t('message.failedFindingTemplate'));
+                    break;
+                case "error.noData":
+                    alert(t('message.noData'));
+                    break;
+                default:
+                    alert(t('message.unknownError'));
+                    break;
+            }
+        }
+    };
 
+    const navigateToFilePdf = async () => {
+        const res = await exportPdf();
+        if (res.data) {
+            navigation.navigate(Paths.FileView, {
+                url: res.data,
+                title: t('lottery.traditionalTicketNonConsumedResultReport')
+            });
+            return;
+        }
+        // Bắt lỗi từ res.error hoặc res.failureReason
+        const errorKey = (res.error || res.failureReason) as unknown as String;
+        if (errorKey) {
+            switch (errorKey) {
+                case "error.failedFindingTemplate":
+                    alert(t('message.failedFindingTemplate'));
+                    break;
+                case "error.noData":
+                    alert(t('message.noData'));
+                    break;
+                default:
+                    alert(t('message.unknownError'));
+                    break;
+            }
+        }
+    };
 
     // --------- USE CALLBACK --------- //
     const onRefresh = React.useCallback(() => {
@@ -110,6 +183,14 @@ const TicketNonConsumedResultReport = () => {
                             setLocalParams((prev) => ({ ...prev, ticketPeriodId: value }));
                         }}
                     />
+                    <Button
+                        className="mt-5"
+                        size="md"
+                        variant="solid"
+                        onPress={() => setShowTotal(true)}
+                    >
+                        <ButtonText>{t('lottery.total')}</ButtonText>
+                    </Button>
                 </HStack>
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
@@ -193,7 +274,33 @@ const TicketNonConsumedResultReport = () => {
                     </ScrollView>
                 )
                 }
-                {
+                <Footer>
+                    {(listOfData && listOfData.length) && (
+                        <VStack
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                            space="sm">
+                            <HStack className="justify-evenly items-center gap-3">
+                                {(!isExportPdfLoading) && <Pressable onPress={() => navigateToFile()}>
+                                    {<VStack className="gap-2 items-center">
+                                        {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        <Text className="text-md">
+                                            {!isExportLoading || isExportError ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>}
+                                {(!isExportLoading) && <Pressable onPress={() => navigateToFilePdf()}>
+                                    {<VStack className="gap-2 items-center">
+                                        { !isExportPdfLoading || isExportPdfError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        <Text className="text-md">
+                                            {!isExportPdfLoading || isExportPdfError ? t('lottery.exportPdf') : t('lottery.theFileIsBeingCreated')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>}
+                            </HStack>
+                        </VStack>
+                    )}
+                </Footer>
+                {/* {
                     (listOfData && isSuccess) && <Footer>
                         <VStack className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-3" space="sm">
                             <HStack className="justify-between" space="md" reversed={false}>
@@ -262,7 +369,104 @@ const TicketNonConsumedResultReport = () => {
                             </HStack>
                         </VStack>
                     </Footer>
-                }
+                } */}
+                {showTotal && <Actionsheet isOpen={showTotal} onClose={handleClose}>
+                    <ActionsheetBackdrop />
+                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+                        <ActionsheetDragIndicatorWrapper>
+                            <ActionsheetDragIndicator />
+                        </ActionsheetDragIndicatorWrapper>
+                        <VStack className=" w-full gap-3 my-3">
+                            <HStack
+                                className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+                                space="md"
+                            >
+                                <HStack className="items-center" space="xl">
+                                    <Pressable
+                                        onPress={handleClose}
+                                    >
+                                        <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                                    </Pressable>
+                                </HStack>
+
+                            </HStack>
+                        </VStack>
+                        <VStack className="px-4 pt-3 pb-0 justify-between gap-3" space="sm">
+                            <HStack className="justify-between" space="md" reversed={false}>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.quantityForRewardOrder')}:
+                                </Text>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {toDotNumberUnit(handleSumTotalRewardOrder().totalRewardOrder || 0)}
+                                </Text>
+                            </HStack>
+                            <HStack className="justify-between" space="md" reversed={false}>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.realCheck')}:
+                                </Text>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {toDotNumberUnit(handleSumTotalRewardOrder().totalRealCheck || 0)}
+                                </Text>
+                            </HStack>
+                            <HStack className="justify-between" space="md" reversed={false}>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.redundant')}:
+                                </Text>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {toDotNumberUnit(handleSumTotalRewardOrder().totalRedundant || 0)}
+                                </Text>
+                            </HStack>
+                            <HStack className="justify-between" space="md" reversed={false}>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {t('lottery.lack')}:
+                                </Text>
+                                <Text
+                                    className="text-typography-900 text-md "
+                                    numberOfLines={2} // Limit to 2 lines
+                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                >
+                                    {toDotNumberUnit(handleSumTotalRewardOrder().totalLack || 0)}
+                                </Text>
+                            </HStack>
+                        </VStack>
+                        <Button
+                            className="w-full mx-10 mt-10  "
+                            size="md"
+                            variant="solid"
+                            onPress={() => setShowTotal(false)}
+                        >
+                            <ButtonText>{t('lottery.close')}</ButtonText>
+                        </Button>
+                    </ActionsheetContent>
+                </Actionsheet>}
             </VStack>
         </View>
     );

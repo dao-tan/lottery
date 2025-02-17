@@ -508,6 +508,7 @@
       "theFileIsBeingCreated": "Tệp tin đang được khởi tạo, vui lòng đợi trong giây lát",
       "download": "Tải xuống",
       "exportExcel": "Xuất Excel",
+      "exportPdf": "Xuất PDF",
       "moneyType": "Danh mục loại tiền",
       "moneyTypeList": "Loại tiền",
       "displayOrder": "Thứ tự hiển thị",
