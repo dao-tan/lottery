@@ -1,5 +1,5 @@
 import { getDefaultDates } from "@/src/common/time/time";
-import { VStack, HStack, Text } from "@/src/components/ui";
+import { VStack, HStack, Text, Icon } from "@/src/components/ui";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
@@ -12,10 +12,13 @@ import React, { useCallback, useState } from "react";
 import { View, Pressable, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
 import { ReturnOrderReportParams, TicketReturnCounting2stOrderReportRes } from "../../hooks/domain/ticket-return-counting-2st-order/types";
 import { useTicketReturnCounting2stOrder } from "../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
+import { Paths } from "@/src/navigation/paths";
+import { Footer } from "@expo/html-elements";
+import { FileIcon } from "lucide-react-native";
 
 const TicketReturnCounting2ndOrderScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
-    const { useGetReportDetailQuery } = useTicketReturnCounting2stOrder();
+    const { useGetReportDetailQuery, useExportExcelTicketReturnCounting2StOrderQuery } = useTicketReturnCounting2stOrder();
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" });
     const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({
@@ -29,6 +32,9 @@ const TicketReturnCounting2ndOrderScreen = () => {
         endDate: endOfMonth,
     });
     const { data: res, error, isLoading, isError, refetch } = useGetReportDetailQuery(
+        localParams,
+    );
+    const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportExcelTicketReturnCounting2StOrderQuery(
         localParams,
     );
     const [refreshing, setRefreshing] = useState(false);
@@ -45,7 +51,32 @@ const TicketReturnCounting2ndOrderScreen = () => {
         }, 2000);
     }, []);
 
-
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const navigateToFile = async () => {
+        const res = await exportExcel();
+        if (res.data) {
+            navigation.navigate(Paths.FileView, {
+                url: res.data,
+                title: t('lottery.ticketReturnCountingOrderReport')
+            });
+            return;
+        }
+        // Bắt lỗi từ res.error hoặc res.failureReason
+        const errorKey = (res.error || res.failureReason) as unknown as String;
+        if (errorKey) {
+            switch (errorKey) {
+                case "error.failedFindingTemplate":
+                    alert(t('message.failedFindingTemplate'));
+                    break;
+                case "error.noData":
+                    alert(t('message.noData'));
+                    break;
+                default:
+                    alert(t('message.unknownError'));
+                    break;
+            }
+        }
+    };
 
     const calculateTotalCounted = (res: TicketReturnCounting2stOrderReportRes[] | undefined) => {
         if (!res || res.length === 0) {
@@ -122,7 +153,7 @@ const TicketReturnCounting2ndOrderScreen = () => {
                                                     numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.ticketCounter')}: {item.performFullName}
+                                                    {t('lottery.ticketCounter')}: {item.performName}
                                                 </Text>
                                             </HStack>
 
@@ -145,6 +176,24 @@ const TicketReturnCounting2ndOrderScreen = () => {
                         {t('lottery.total')}:  {new Intl.NumberFormat('de-DE').format(totalCounted ?? 0)}
                     </Text>
                 </HStack>
+                <Footer>
+                    {(res && res.length) && (
+                        <VStack
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                            space="sm">
+                            <HStack className="justify-evenly items-center">
+                                <Pressable onPress={() => navigateToFile()}>
+                                    {<VStack className="gap-2 items-center">
+                                        {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        <Text className="text-md">
+                                            {!isExportLoading || isExportError ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>
+                            </HStack>
+                        </VStack>
+                    )}
+                </Footer>
             </VStack>
             {/* <Fab
                 size="lg"

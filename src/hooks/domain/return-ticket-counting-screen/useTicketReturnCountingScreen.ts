@@ -14,7 +14,8 @@ const enum ReturnTicketCountingScreenQueryKeys {
     update = "update",
     getByAgencyReport = "getByAgencyReport",
     getByCurrentAgencyReport = "getByCurrentAgencyReport",
-    getDetailedReportTallyingReturnedTickets = 'getDetailedReportTallyingReturnedTickets'
+    getDetailedReportTallyingReturnedTickets = 'getDetailedReportTallyingReturnedTickets',
+    exportExcel = 'exportExcel'
 }
 
 
@@ -135,11 +136,28 @@ const useGetByCurrentAgencyReport = (params?: { ticketPeriodId?: string, agencyI
     });
 };
 
-const useExportExcel = (ids: string[]) => {
-    return useMutation({
-        mutationFn: ({ ids }: { ids: string[] }) =>
-            ReturnTicketCountingScreenRepo.exportExcel(ids)
-    });
+const useExportExcel = (ids: string[], params?: { ticketPeriodId: string }) => {
+    // return useMutation({
+    //     mutationFn: ({ ids }: { ids: string[] }) =>
+    //         ReturnTicketCountingScreenRepo.exportExcel(ids, params)
+    // });
+    return useQuery({
+        queryKey: [ReturnTicketCountingScreenQueryKeys.exportExcel, params],
+        queryFn: () =>  {
+             try {
+        const response = ReturnTicketCountingScreenRepo.exportExcel(ids, params)
+          return response;
+        } catch (error:any) {
+          if (error.response?.data?.errors) {
+            const errorMessage = error.response.data.errors[0].key;
+            throw errorMessage;
+          }
+          throw new Error("An unexpected error occurred");
+        }
+          },
+          enabled: false,
+          retry: false, // Không retry nếu lỗi
+      });
 };
 
 
