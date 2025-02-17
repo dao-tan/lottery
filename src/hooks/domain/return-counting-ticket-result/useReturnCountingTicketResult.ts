@@ -3,27 +3,24 @@ import { ReturnCountingTicketResultRepo } from "./returnCountingTicketResultRepo
 import { ReturnTicketCountingResultApproveReq, ReturnTicketCountingResultCreateReq, ReturnTicketCountingResultUpdateReq } from "./types";
 
 const enum TicketReturnCounting2stOrderQueryKeys {
-    getAll = "getAllReturnCountingTicket",
-    getById = "getByIdReturnCountingTicket",
-    add = "addReturnCountingTicket",
-    update = "updateReturnCountingTicket",
-    delete = "deleteReturnCountingTicket",
-    approve = "approveReturnCountingTicket",
-    getDetails = "getDetailsReturnCountingTicket",
+    getAllReturnCountingTicket = "getAllReturnCountingTicket",
+    getByIdReturnCountingTicket = "getByIdReturnCountingTicket",
+    getDetailsReturnCountingTicket = "getDetailsReturnCountingTicket",
     exportFileExcel = "exportFileExcelReturnCountingTicket"
 }
 
 const useGetAllReturnCountingTicket = (params?: { textSearch?: string, startDate?: string, endDate?: string, statusId?: string, ticketPeriodId?: string, isUsed?: boolean }) => {
     return useQuery({
-        queryKey: [TicketReturnCounting2stOrderQueryKeys.getAll, params],
+        queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllReturnCountingTicket, params],
         queryFn: () => ReturnCountingTicketResultRepo.getAll(params),
     });
 };
 
 const useGetByIdReturnCountingTicket = (returnTicketCountedResultId: string) => {
     return useQuery({
-        queryKey: [TicketReturnCounting2stOrderQueryKeys.getById, returnTicketCountedResultId],
+        queryKey: [TicketReturnCounting2stOrderQueryKeys.getByIdReturnCountingTicket, returnTicketCountedResultId],
         queryFn: () => ReturnCountingTicketResultRepo.getById(returnTicketCountedResultId),
+        enabled: !!returnTicketCountedResultId
     });
 };
 
@@ -34,10 +31,13 @@ const useAddReturnCountingTicket = () => {
             ReturnCountingTicketResultRepo.add(body),
         onSuccess: (_) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getById],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getByIdReturnCountingTicket],
             });
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetailsReturnCountingTicket],
+            });
+             client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllReturnCountingTicket],
             });
         },
     });
@@ -50,10 +50,10 @@ const useUpdateReturnCountingTicket = () => {
             ReturnCountingTicketResultRepo.update(id, body),
         onSuccess: (_) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getById],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getByIdReturnCountingTicket],
             });
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetailsReturnCountingTicket],
             });
         },
     });
@@ -65,7 +65,7 @@ const useDeleteReturnCountingTicket = () => {
         mutationFn: ({ id }: { id: string }) => ReturnCountingTicketResultRepo.delete(id),
         onSuccess: () => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getAll],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllReturnCountingTicket],
             });
         },
     });
@@ -81,10 +81,13 @@ const useApproveReturnCountingTicket = () => {
         },
         onSuccess: (_) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getById],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getByIdReturnCountingTicket],
             });
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails],
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetailsReturnCountingTicket],
+            });
+              client.invalidateQueries({
+                queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllReturnCountingTicket],
             });
         },
     });
@@ -92,8 +95,9 @@ const useApproveReturnCountingTicket = () => {
 
 const useGetDetailsReturnCountingTicket = (returnTicketCountedResultId: string, countingStartDate: string, countingEndDate: string, ticketPeriodId: string) => {
     return useQuery({
-        queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetails, returnTicketCountedResultId, countingStartDate, countingEndDate, ticketPeriodId],
+        queryKey: [TicketReturnCounting2stOrderQueryKeys.getDetailsReturnCountingTicket, returnTicketCountedResultId, countingStartDate, countingEndDate, ticketPeriodId],
         queryFn: () => ReturnCountingTicketResultRepo.getDetails(returnTicketCountedResultId, countingStartDate, countingEndDate, ticketPeriodId),
+        enabled: false
     });
 };
 

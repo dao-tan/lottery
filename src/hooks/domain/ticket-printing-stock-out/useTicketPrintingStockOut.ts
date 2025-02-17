@@ -1,7 +1,7 @@
 ﻿import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {TicketPrintingStockOutRepo} from "@/src/hooks/domain/ticket-printing-stock-out/ticketPrintingStockOutRepo";
 import {TicketPrintingPlanUpdateWorkflowRequestReq} from "@/src/hooks/domain/ticket-printing-plan/types";
-import {TicketPrintingStockOutUpdateReq} from "@/src/hooks/domain/ticket-printing-stock-out/types";
+import {TicketPrintingStockOutCreateReq, TicketPrintingStockOutUpdateReq} from "@/src/hooks/domain/ticket-printing-stock-out/types";
 
 const enum TicketPrintingStockOutQueryKey {
     getAll = "getAll",
@@ -71,12 +71,38 @@ const useTicketPrintingStockOutUpdateMutation = () => {
     });
 }
 
+const useTicketPrintingStockOutCreateMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: async ({ body }: { body: TicketPrintingStockOutCreateReq }) => {
+            try {
+                const response = await TicketPrintingStockOutRepo.create(body);
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
+        },
+        onError: (error: any) => {
+
+        },
+        onSuccess: () => {
+            client.invalidateQueries({
+                queryKey: [TicketPrintingStockOutQueryKey.getAll],
+            });
+        } ,
+    });
+};
 
 export const useTicketPrintingStockOut = () => {
     return {
         useGetAllTicketPrintingStockOutQuery,
         useGetByIdTicketPrintingStockOutQuery,
         useUpdateWorkflowRequestMutation,
-        useTicketPrintingStockOutUpdateMutation
+        useTicketPrintingStockOutUpdateMutation,
+        useTicketPrintingStockOutCreateMutation
     }
 }

@@ -171,6 +171,9 @@ const DetailedReportTallyingReturnedTickets = () => {
                         {formatCurrency(item.countedQuantity)}
                     </Text>
                 </VStack>
+                <HStack>
+
+                </HStack>
                 <VStack className="flex-1 gap-3">
                     <Text
                         className="font-medium text-slate-500"
@@ -246,34 +249,53 @@ const DetailedReportTallyingReturnedTickets = () => {
                     </FlatList>
                 )}
                 <Footer>
-                    {(res && res.length) && <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                        <Text className="text-slate-800 font-semibold text-lg"
+                    {(res && res.length) && <VStack className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-1" space="sm">
+
+                        <Text className="text-slate-800 font-bold text-lg"
                         >
                             {t('lottery.total')}
                         </Text>
-
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2}
-                            ellipsizeMode="tail"
-                        >
-                            {t('lottery.accordingRewardOrder')}: {formatCurrency(sumColumn(res, "countedQuantity"))}
-                        </Text>
-
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2}
-                            ellipsizeMode="tail"
-                        >
-                            {t('com.redundant')}: {formatCurrency(sumColumn(res, "surplusQuantity"))}
-                        </Text>
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2}
-                            ellipsizeMode="tail"
-                        >
-                            {t('com.lack')}: {formatCurrency(sumColumn(res, "missingQuantity"))}
-                        </Text>
+                        <HStack>
+                            <VStack className="flex-1 gap-1">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('lottery.accordingRewardOrder')}
+                                </Text>
+                                <Text
+                                    numberOfLines={1}
+                                    ellipsizeMode="tail"
+                                    className='font-bold'
+                                >
+                                    {formatCurrency(sumColumn(res, "countedQuantity"))}                                    </Text>
+                            </VStack>
+                            <VStack className="flex-1 gap-1">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('com.redundant')}
+                                </Text>
+                                <Text
+                                    numberOfLines={1}
+                                    ellipsizeMode="tail"
+                                    className='font-bold'
+                                >
+                                    {formatCurrency(sumColumn(res, "surplusQuantity"))}                                    </Text>
+                            </VStack>
+                            <VStack className="flex-1 gap-1">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('com.lack')}
+                                </Text>
+                                <Text
+                                    numberOfLines={1}
+                                    ellipsizeMode="tail"
+                                    className='font-bold'
+                                >
+                                    {formatCurrency(sumColumn(res, "missingQuantity"))}                                    </Text>
+                            </VStack>
+                        </HStack>
                     </VStack>
                     }
                 </Footer>

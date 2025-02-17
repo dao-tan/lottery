@@ -14,7 +14,10 @@ import { useAddress } from "@/src/hooks/domain/address/use-address";
 import { useTicketReturnOrderCompany } from "@/src/hooks/domain/ticket-return-order-company/use-ticket-return-order-company";
 import { TicketReturnAtZoneByPeriodReportRes } from "@/src/hooks/domain/ticket-return-order-company/types";
 import { chain, sumBy } from "lodash";
-import { ChevronRight } from "lucide-react-native";
+import { ChevronRight, FileIcon } from "lucide-react-native";
+import { toDotNumberUnit } from "../../common/util/util";
+import { Paths } from "@/src/navigation/paths";
+import { Footer } from "@expo/html-elements";
 interface TicketReturnAtZoneByPeriodReportGroup extends TicketReturnAtZoneByPeriodReportRes {
     isHeader: boolean;
     child?: TicketReturnAtZoneByPeriodReportRes[];
@@ -28,7 +31,10 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
         agencyId: null,
     });
     const [tableData, setTableData] = useState<TicketReturnAtZoneByPeriodReportGroup[]>([]);
-    const { useGetReturnAtZoneReportReturnAtZoneReport } = useTicketReturnOrderCompany();
+    const { useGetReturnAtZoneReportReturnAtZoneReport, useExportExcelReturnAtZoneReportQuery } = useTicketReturnOrderCompany();
+    const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportExcelReturnAtZoneReportQuery(
+        localParams,
+    );
     const { data: res, error, isLoading, isError, refetch } = useGetReturnAtZoneReportReturnAtZoneReport(
         localParams,
     );
@@ -93,6 +99,31 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
         setChildData(childDatas)
         setModalVisible(true);
     }
+    const navigateToFile = async () => {
+        const res = await exportExcel();
+        if (res.data) {
+            navigation.navigate(Paths.FileView, {
+                url: res.data,
+                title: t('lottery.ticketReturnAtZoneByTicketPeriodReport')
+            });
+            return;
+        }
+        // Bắt lỗi từ res.error hoặc res.failureReason
+        const errorKey = (res.error || res.failureReason) as unknown as String;
+        if (errorKey) {
+            switch (errorKey) {
+                case "error.failedFindingTemplate":
+                    alert(t('message.failedFindingTemplate'));
+                    break;
+                case "error.noData":
+                    alert(t('message.noData'));
+                    break;
+                default:
+                    alert(t('message.unknownError'));
+                    break;
+            }
+        }
+    };
     const totalNewRewardedOrderReturnAmount = () => {
         return tableData.map(e => e.newRewardedOrderReturnAmount).reduce((a, b) => a + b, 0)
     }
@@ -111,6 +142,116 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
     const totalTicketReturnDifference = () => {
         return tableData.map(e => e.ticketReturnDifference).reduce((a, b) => a + b, 0);
     }
+    const renderSummaryItem = ({ item, index }: { item: TicketReturnAtZoneByPeriodReportGroup; index: number }) => (
+        <VStack key={index} className="border border-border-300 rounded-lg m-2 justify-between gap-2" space="sm">
+            <VStack key={index} className="p-4 justify-between gap-2" space="sm">
+                <Text
+                    className="font-medium text-typography-900 italic text-lg"
+                >
+                    {index + 1}. {item?.zoneName}
+                </Text>
+                <Text
+                    className="font-medium text-typography-900"
+                >
+                    {t('lottery.thisPeriod')}
+                </Text>
+                <HStack className="gap-2">
+                    <VStack className="flex-1 gap-2">
+                        <Text
+                            className="font-medium text-slate-800"
+                        >
+                            {t('lottery.rewardedOrderReturnAmount')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                        >
+                            {item?.newRewardedOrderReturnAmount ? toDotNumberUnit(item?.newRewardedOrderReturnAmount) : '_'}
+                        </Text>
+                    </VStack>
+                    <VStack className="flex-1 gap-2">
+                        <Text
+                            className="font-medium text-slate-800"
+                        >
+                            {t('lottery.ticketReturnAmount')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                        >
+                            {item?.newTicketReturnAmount ? toDotNumberUnit(item?.newTicketReturnAmount) : '_'}
+                        </Text>
+                    </VStack>
+                </HStack>
+                <Text
+                    className="font-medium text-typography-900"
+                >
+                    {t('lottery.prevPeriod')}
+                </Text>
+                <HStack className="gap-2">
+                    <VStack className="flex-1 gap-2">
+                        <Text
+                            className="font-medium text-slate-800"
+                        >
+                            {t('lottery.rewardedOrderReturnAmount')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                        >
+                            {item?.oldRewardedOrderReturnAmount ? toDotNumberUnit(item?.oldRewardedOrderReturnAmount) : '_'}
+                        </Text>
+                    </VStack>
+                    <VStack className="flex-1 gap-2">
+                        <Text
+                            className="font-medium text-slate-800"
+                        >
+                            {t('lottery.increase/decrease')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                        >
+                            {item?.rewardedOrderReturnDifference ? toDotNumberUnit(item?.rewardedOrderReturnDifference) : '_'}
+                        </Text>
+                    </VStack>
+                </HStack>
+                <HStack className="gap-2">
+                    <VStack className="flex-1 gap-2">
+                        <Text
+                            className="font-medium text-slate-800"
+                        >
+                            {t('lottery.ticketReturnByNumberAmount')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                        >
+                            {item?.oldTicketReturnAmount ? toDotNumberUnit(item?.oldTicketReturnAmount) : '_'}
+                        </Text>
+                    </VStack>
+                    <VStack className="flex-1 gap-2">
+                        <Text
+                            className="font-medium text-slate-800"
+                        >
+                            {t('lottery.increase/decrease')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                        >
+                            {item?.ticketReturnDifference ? toDotNumberUnit(item?.ticketReturnDifference) : '_'}
+                        </Text>
+                    </VStack>
+                </HStack>
+                <Text onPress={() => showAgencies(item.child)} className="font-medium text-primary underline text-sm"
+                >
+                    {t('lottery.detailView')}
+                </Text>
+            </VStack>
+
+        </VStack>
+    )
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -177,188 +318,13 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
 
 
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    tableData && <ScrollView refreshControl={
-                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                    }>
-                        <VStack className="gap-5 px-4">
-                            {tableData.map((data, index) => {
-                                return (
-                                    <Pressable key={index} onPress={() => showAgencies(data.child)}>
-                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                            <Text
-                                                className="text-typography-900 text-base font-bold"
-                                                numberOfLines={2}
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.zone')}: {data.zoneName ?? "_"}
-                                            </Text>
-
-                                            <VStack>
-                                                <Text
-                                                    className="text-typography-900 text-base font-bold"
-                                                    numberOfLines={2}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {t('lottery.thisPeriod')}:
-                                                </Text>
-                                                <HStack className="mx-4 items-center">
-                                                    <Text
-                                                        className="text-typography-900 text-base font-medium"
-                                                        numberOfLines={2}
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        {t('lottery.rewardedOrderReturnAmount')}: {new Intl.NumberFormat('de-DE').format(data.newRewardedOrderReturnAmount) ?? 0}
-                                                    </Text>
-                                                </HStack>
-                                                <HStack className="mx-4 items-center">
-                                                    <Text
-                                                        className="text-typography-900 text-base font-medium"
-                                                        numberOfLines={2}
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        {t('lottery.ticketReturnByNumberAmount')}: {new Intl.NumberFormat('de-DE').format(data.newTicketReturnAmount) ?? 0}
-                                                    </Text>
-                                                </HStack>
-                                            </VStack>
-                                            <HStack className="flex justify-between items-center">
-                                                <Divider className="w-screen-60"></Divider>
-                                                <Icon className="h-30 w-30" as={ChevronRight}></Icon>
-                                            </HStack>
-                                            <VStack>
-                                                <Text className="text-typography-900 text-base font-bold">
-                                                    {t('lottery.prevPeriod')}:
-                                                </Text>
-
-                                                <HStack className="justify-between" space="md" reversed={false} >
-                                                    <Text className="mx-4 text-md text-black font-medium">
-                                                        {t('lottery.rewardedOrderReturnAmount')}: {new Intl.NumberFormat('de-DE').format(data.oldRewardedOrderReturnAmount) ?? 0}
-                                                    </Text>
-                                                </HStack>
-                                                <HStack className="justify-between" space="md" reversed={false} >
-                                                    <Text className="mx-4 text-typography-900 text-base font-medium">
-                                                        {t('lottery.increase/decrease')}: {new Intl.NumberFormat('de-DE').format(data.rewardedOrderReturnDifference) ?? 0}
-                                                    </Text>
-                                                </HStack>
-
-                                                <HStack className="justify-between" space="md" reversed={false} >
-                                                    <Text className="mx-4 text-md text-black font-medium">
-                                                        {t('lottery.ticketReturnByNumberAmount')}: {new Intl.NumberFormat('de-DE').format(data.oldTicketReturnAmount) ?? 0}
-                                                    </Text>
-                                                </HStack>
-
-                                                <HStack className="justify-between" space="md" reversed={false} >
-                                                    <Text className="mx-4 text-md text-black font-medium">
-                                                        {t('lottery.increase/decrease')}: {new Intl.NumberFormat('de-DE').format(data.ticketReturnDifference) ?? 0}
-                                                    </Text>
-                                                </HStack>
-                                            </VStack>
-                                        </VStack>
-                                    </Pressable>
-                                );
-                            })}
-                        </VStack>
-                        <Actionsheet
-                            isOpen={modalVisible}
-                            onClose={() => setModalVisible(false)}
-                            className="flex justify-end"
-                        >
-                            <ActionsheetBackdrop></ActionsheetBackdrop>
-                            <ActionsheetContent >
-                                <ActionsheetDragIndicatorWrapper>
-                                    <ActionsheetDragIndicator />
-                                </ActionsheetDragIndicatorWrapper>
-                                <View className="bg-white  p-2 rounded-lg w-full h-[80vh]">
-                                    <Text className="mx-auto font-semibold text-base">{childDatas[0]?.zoneName ?? ""}</Text>
-                                    <FlatList
-                                        data={childDatas}
-                                        keyExtractor={(item, index) => index.toString()}
-                                        renderItem={({ item, index }) => (
-                                            <Pressable key={index}>
-                                                <VStack className="my-4 border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                                    <Text
-                                                        className="text-typography-900 text-base font-bold"
-                                                        numberOfLines={2}
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        {t('lottery.agency')}: {item.agencyName ?? "_"}
-                                                    </Text>
-                                                    <Text
-                                                        className="text-typography-900 text-base font-bold"
-                                                        numberOfLines={2}
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        {t('lottery.agencyCode')}: {item.agencyId ?? "_"}
-                                                    </Text>
-                                                    <Divider></Divider>
-
-                                                    <VStack>
-                                                        <Text
-                                                            className="text-typography-900 text-base font-bold"
-                                                            numberOfLines={2}
-                                                            ellipsizeMode="tail"
-                                                        >
-                                                            {t('lottery.thisPeriod')}:
-                                                        </Text>
-                                                        <HStack className="mx-4 items-center">
-                                                            <Text
-                                                                className="text-typography-900 text-base font-medium"
-                                                                numberOfLines={2}
-                                                                ellipsizeMode="tail"
-                                                            >
-                                                                {t('lottery.rewardedOrderReturnAmount')}: {new Intl.NumberFormat('de-DE').format(item.newRewardedOrderReturnAmount) ?? 0}
-                                                            </Text>
-                                                        </HStack>
-                                                        <HStack className="mx-4 items-center">
-                                                            <Text
-                                                                className="text-typography-900 text-base font-medium"
-                                                                numberOfLines={2}
-                                                                ellipsizeMode="tail"
-                                                            >
-                                                                {t('lottery.ticketReturnByNumberAmount')}: {new Intl.NumberFormat('de-DE').format(item.newTicketReturnAmount) ?? 0}
-                                                            </Text>
-                                                        </HStack>
-                                                    </VStack>
-                                                    <Divider></Divider>
-                                                    <VStack>
-                                                        <Text className="text-typography-900 text-base font-bold">
-                                                            {t('lottery.prevPeriod')}:
-                                                        </Text>
-
-                                                        <HStack className="justify-between" space="md" reversed={false} >
-                                                            <Text className="mx-4 text-md text-black font-medium">
-                                                                {t('lottery.rewardedOrderReturnAmount')}: {new Intl.NumberFormat('de-DE').format(item.oldRewardedOrderReturnAmount) ?? 0}
-                                                            </Text>
-                                                        </HStack>
-                                                        <HStack className="justify-between" space="md" reversed={false} >
-                                                            <Text className="mx-4 text-typography-900 text-base font-medium">
-                                                                {t('lottery.increase/decrease')}: {new Intl.NumberFormat('de-DE').format(item.rewardedOrderReturnDifference) ?? 0}
-                                                            </Text>
-                                                        </HStack>
-
-                                                        <HStack className="justify-between" space="md" reversed={false} >
-                                                            <Text className="mx-4 text-md text-black font-medium">
-                                                                {t('lottery.ticketReturnByNumberAmount')}: {new Intl.NumberFormat('de-DE').format(item.oldTicketReturnAmount) ?? 0}
-                                                            </Text>
-                                                        </HStack>
-
-                                                        <HStack className="justify-between" space="md" reversed={false} >
-                                                            <Text className="mx-4 text-md text-black font-medium">
-                                                                {t('lottery.increase/decrease')}: {new Intl.NumberFormat('de-DE').format(item.ticketReturnDifference) ?? 0}
-                                                            </Text>
-                                                        </HStack>
-                                                    </VStack>
-                                                </VStack>
-                                            </Pressable>
-                                        )}
-                                    />
-                                    <Button className="mt-2" onPress={() => setModalVisible(false)}>
-                                        <Text className="text-white">Close</Text>
-                                    </Button>
-                                </View>
-
-                            </ActionsheetContent>
-                        </Actionsheet>
-                    </ScrollView>
+                    tableData && <FlatList
+                        data={tableData}
+                        renderItem={renderSummaryItem}
+                        keyExtractor={(item, index) => `${index}`}
+                        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+                    >
+                    </FlatList>
                 )
                 }
                 {/* Tổng cộng */}
@@ -432,6 +398,152 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
                         </View>
                     </ActionsheetContent>
                 </Actionsheet>
+                <Actionsheet
+                    isOpen={modalVisible}
+                    onClose={() => setModalVisible(false)}
+                    className="flex justify-end"
+                >
+                    <ActionsheetBackdrop></ActionsheetBackdrop>
+                    <ActionsheetContent >
+                        <ActionsheetDragIndicatorWrapper>
+                            <ActionsheetDragIndicator />
+                        </ActionsheetDragIndicatorWrapper>
+                        <View className="bg-white rounded-lg w-full h-[80vh]">
+                            <Text className="mx-auto font-semibold text-base">{childDatas.length > 0 ? childDatas[0]?.zoneName : ""}</Text>
+                            <FlatList
+                                data={childDatas}
+                                keyExtractor={(item, index) => index.toString()}
+                                renderItem={({ item, index }) => (
+                                    <VStack key={index} className="p-4 border border-border-300 rounded-lg justify-between my-2" space="sm">
+                                        <Text
+                                            className="font-medium text-typography-900 italic text-lg"
+                                        >
+                                            {index + 1}. {item?.agencyName}({item.agencyId})
+                                        </Text>
+                                        <Text
+                                            className="font-medium text-typography-900"
+                                        >
+                                            {t('lottery.thisPeriod')}
+                                        </Text>
+                                        <HStack className="gap-2">
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-800"
+                                                >
+                                                    {t('lottery.rewardedOrderReturnAmount')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {item?.newRewardedOrderReturnAmount ? toDotNumberUnit(item?.newRewardedOrderReturnAmount) : '_'}
+                                                </Text>
+                                            </VStack>
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-800"
+                                                >
+                                                    {t('lottery.ticketReturnAmount')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {item?.newTicketReturnAmount ? toDotNumberUnit(item?.newTicketReturnAmount) : '_'}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <Text
+                                            className="font-medium text-typography-900"
+                                        >
+                                            {t('lottery.prevPeriod')}
+                                        </Text>
+                                        <HStack className="gap-2">
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-800"
+                                                >
+                                                    {t('lottery.rewardedOrderReturnAmount')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {item?.oldRewardedOrderReturnAmount ? toDotNumberUnit(item?.oldRewardedOrderReturnAmount) : '_'}
+                                                </Text>
+                                            </VStack>
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-800"
+                                                >
+                                                    {t('lottery.increase/decrease')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {item?.rewardedOrderReturnDifference ? toDotNumberUnit(item?.rewardedOrderReturnDifference) : '_'}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <HStack className="gap-2">
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-800"
+                                                >
+                                                    {t('lottery.ticketReturnByNumberAmount')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {item?.oldTicketReturnAmount ? toDotNumberUnit(item?.oldTicketReturnAmount) : '_'}
+                                                </Text>
+                                            </VStack>
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-800"
+                                                >
+                                                    {t('lottery.increase/decrease')}
+                                                </Text>
+                                                <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {item?.ticketReturnDifference ? toDotNumberUnit(item?.ticketReturnDifference) : '_'}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+
+                                    </VStack>
+
+                                )}
+                            />
+                            <Button className="mt-2" onPress={() => setModalVisible(false)}>
+                                <Text className="text-white">Close</Text>
+                            </Button>
+                        </View>
+
+                    </ActionsheetContent>
+                </Actionsheet>
+                <Footer>
+                    {(res && res.length) && (
+                        <VStack
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                            space="sm">
+                            <HStack className="justify-evenly items-center">
+                                <Pressable onPress={() => navigateToFile()}>
+                                    {<VStack className="gap-2 items-center">
+                                        {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        <Text className="text-md">
+                                            {!isExportLoading || isExportError ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>
+                            </HStack>
+                        </VStack>
+                    )}
+                </Footer>
             </VStack>
         </View>
 

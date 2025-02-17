@@ -54,3 +54,18 @@ export interface PrizeStructureDetailUpdateReq {
     prizePrice: number;
     rewardTypeId: string | null;
 }
+export interface PrizeStructureTotalRewardReportRes {
+    prizeStructureDetailId: string;
+    prizeStructureId: string;
+    prizeName: string;
+    prizePrice: number;
+    rewardTypeId?: string;
+    ticketQuantity?: number;
+    ticketAmount?: number;
+    ticketQuantityNotEligable?: number;
+    ticketNotEligableAmount?: number;
+    ticketQuantityExpense?: number;
+    ticketExpenseAmount?: number;
+    winnerPersonalIncomeTax?: number;
+    proportionCompareToPrice?: number;
+}

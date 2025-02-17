@@ -101,6 +101,7 @@ export interface RewardOrderDeliverParams
         status?: string|null;
     zoneId?: string | null;
     isUsed?: boolean;
+    isTicketRewardedWorkOrder?: boolean;
 }
 export interface TicketRewardedOrderDeliveryUpdateStatusReq {
     statusId: string;

@@ -68,6 +68,7 @@ export interface AgencyRes {
     name: string;
     phoneNumber?: string;
     provinceCityId: string;
+    provinceCityName?: string;
     shortName?: string;
     street?: string;
     taxCode?: string;

@@ -12,10 +12,14 @@ export interface StubsCompareReportRes {
 
 export interface QuantityByPrizeStructureDetailRes {
     prizeStructureDetailId: string;
+    prizeStructureName?: string;
+    prizeStructureValue?: number;
     rewardTypeId?: string;
     quantity?: number;
+    totalPrice?: number;
+    prizePrice?: number;
+    prizeName?: string;
 }
-
 
 export interface StubsCompareByUserCreatedReportRes {
     createDate?: string;

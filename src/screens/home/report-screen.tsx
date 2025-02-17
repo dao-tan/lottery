@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import {
     Avatar,
     AvatarFallbackText,
@@ -7,6 +7,7 @@ import {
     HStack,
     Icon,
     Pressable,
+    RefreshControl,
     ScrollView,
     Text,
     VStack,
@@ -15,10 +16,14 @@ import {
     AreaChart,
     BarChart2Icon,
     BarChartBigIcon,
+    BarChartHorizontalIcon,
     FilePieChartIcon,
-    FileText,
+    GanttChartSquareIcon,
+    LucideCandlestickChart,
+    LucideFileBarChart2,
     LucideIcon,
     PieChartIcon,
+    ScatterChartIcon,
 } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
@@ -33,7 +38,7 @@ const ReportScreen = () => {
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const { useGetMenuPage } = useMenuPage();
-    const { data: menuPermissions, isLoading } = useGetMenuPage();
+    const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const options = [
         //Báo cáo nhanh vé trả lại thu hồi tại các khu vực
         {
@@ -65,20 +70,34 @@ const ReportScreen = () => {
         },
         //Báo cáo tổng hợp kết quả tiêu thụ vé
         {
-            icon: FileText,
+            icon: LucideCandlestickChart,
             label: t('lottery.ticketConsumptionResultSummaryReport'),
             path: Paths.TicketConsumptionResultSummaryReportScreen,
             link: "/ticket-consumption-result-summary-report"
         },
         //Báo cáo nhanh kỳ vé
         {
-            icon: FileText,
+            icon: LucideFileBarChart2,
             label: t('lottery.ticketPeriodReport'),
             path: Paths.TicketPeriodReport,
             link: "/ticket-period-report"
         },
+        //Báo cáo tiêu thụ kỳ vé
+        {
+            icon: GanttChartSquareIcon,
+            label: t('lottery.ticketPeriodConsumedReport'),
+            path: Paths.TicketPeriodConsumedReport,
+            link: "/ticket-period-consumed-report"
+        },
     ];
     const options2 = [
+        //Báo cáo tổng hợp trả thưởng
+        {
+            icon: ScatterChartIcon,
+            label: t('lottery.totalRewardReport'),
+            path: Paths.TotalRewardReport,
+            link: "/total-reward-report"
+        },
         //Báo cáo chi tiết trả thưởng
         {
             icon: FilePieChartIcon,
@@ -93,6 +112,20 @@ const ReportScreen = () => {
             path: Paths.RewardAuthorizationReport,
             link: "/authorize-reward-report"
         },
+        //Báo cáo vé trúng thưởng bàn giao thẩm định
+        {
+            icon: BarChartHorizontalIcon,
+            label: t('lottery.ticketRewardTransferAppriseReport'),
+            path: Paths.TicketRewardTransferAppriseReport,
+            link: "/ticket-transfer-apprise-report"
+        },
+        //Báo cáo tổng hợp vé trúng thưởng nhập kho
+        // {
+        //     icon: LucideBarChartHorizontalBig,
+        //     label: t('lottery.totalTicketRewardStockInReport'),
+        //     path: Paths.TotalTicketStockInReport,
+        //     link: "/total-ticket-stock-in-report"
+        // },
     ];
 
     const filteredOptions = filterOptionsBasedOnPermissions({
@@ -105,6 +138,14 @@ const ReportScreen = () => {
         menuPermissions: menuPermissions,  // Array of menu permission data,
         menu: "nav.reports" // Menu key
     });
+    const [refreshing, setRefreshing] = useState(false);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await getMenu();
+        }, 2000);
+    }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <HStack className="justify-between items-center" >
@@ -124,7 +165,9 @@ const ReportScreen = () => {
                     </VStack>
                 </HStack>
             </HStack>
-            <ScrollView >
+            <ScrollView refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
                 <VStack className="gap-5">
                     {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
                     {filteredOptions2.length > 0 && <DashboardOptions options={filteredOptions2} />}

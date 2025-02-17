@@ -31,7 +31,7 @@ export const AuthService = {
       throw new Error('Login failed'); // Rethrow the error to be caught in the query
     }
   },
- async isCheckPhoneUser(phoneNumber: string) {
+  async isCheckPhoneUser(phoneNumber: string) {
     return (await apiClient.get<Response<boolean>>(`/api/login-otp/${phoneNumber}`)).data.data;
   },
 async isCheckDomain(domain: string) {

@@ -37,5 +37,8 @@ export const TicketDistributionPlanService = {
             {
                 params: { ...param }
             })).data.data;
-    }
+    },
+    async exportReportExcel(params?: { ticketPeriodId?: string, zoneId?: string, agencyId?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-distribution-plans/export-report`, { params })).data.data;
+    },
 };

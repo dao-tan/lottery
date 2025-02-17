@@ -457,7 +457,40 @@
       "lottery.consumed": "Consumed",
       "ticketCompareReleased": "Release comparison rate",
       "consumedRevenue": "Consumed revenue",
-      "diffRevenueFromLastPeriod": "Increase or decrease in revenue compared to the previous period"
+      "diffRevenueFromLastPeriod": "Increase or decrease in revenue compared to the previous period",
+      "ticketReturnAmount": "Amount of returned tickets",
+      "aggregateCountedTicketOrder": "Aggregate counted winning tickets",
+      "ticketPeriodConsumedReport": "Ticket period consumption report",
+      "comparePreviousPeriod": "Compare previous period",
+      "increaseDecrease*": "Increase (+) decrease (-)",
+      "issuanceRatio": "Issuance Ratio (%)",
+      "ratio": "Ratio",
+      "totalRewardReport": "Summary compensation report",
+      "totalTicketRewardStockInReport": "Summary report of winning tickets in stock",
+      "prize": "Prize",
+      "ticketRewardByOrder": "Winning tickets according to list",
+      "ticketRewardNotMeetCondition": "Winning ticket is not eligible for payout",
+      "ticketRewardRealExpense": "Winning ticket actually pays the prize",
+      "prizeWinnerPersonalIncomeTax": "Winner's personal income tax",
+      "ticketRewardTransferAppriseReport": "Report of winning tickets handed over for appraisal",
+      "ticketReturnByZoneAfterCountingReport": "Report of returned tickets recovered in zones (after counting)",
+      "addDistributionPlan": "Create a traditional lottery ticket distribution plan",
+      "totalTTExpenditureIsSpentUQ": "Total number of TT expenses spent UQ",
+      "amountToBePaid": "Amount to BePaid",
+      "quantityReceive*": "Receive quantity",
+      "confirmRequest": "Confirm request",
+      "confirmTicketReturnAndRetrievalRecordFromAgent": "Confirm the return ticket recall record from the agent?\nThe confirmation operation cannot be undone.\nAre you sure you want to confirm this recall record?",
+      "addPaymentProposalTicketUnusual": "Create a new Payment Proposal for winning tickets with unusual elements",
+      "unusualTicketDetail": "Ticket details",
+      "unit": "Unit",
+      "getReturnTicketCountingResultDetail": "Get tally data",
+      "detailView": "View details",
+      "updateTheApplication": "Update the application?",
+      "newUpdateAvailable": "A new update is available. Do you want to update now?",
+      "theApplicationIsBeingUpdated": "The application is being updated",
+      "theFileIsBeingCreated": "The file is being created, please wait a moment",
+      "download": "Download",
+      "exportExcel": "Export Excel"
     },
     "com": {
       "redundant": "Excess",
@@ -505,13 +538,17 @@
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Enter the coding vote to perform tally.",
       "enterEncodeTicket": "Enter the coded ticket number",
-      "searchByDeliveryNoteNumberPlanNumberExplanation": "Find the number of delivery notes, plans, interpretation."
+      "searchByDeliveryNoteNumberPlanNumberExplanation": "Find the number of delivery notes, plans, interpretation.",
+      "findByMoneyType": "Find by money type"
     },
     "message": {
       "confirmRejectionOfCountingResults": "Confirm Rejection of Counting Results",
       "areYouSureConfirmApprovalOfCountingResults": "Are you sure you want to reject the counting results of Coded Vote #{{codeNumber}}?",
       "confirmApprovalOfCountingResults": "Confirm Approval of Counting Results",
-      "areYouSureConfirmRejectionOfCountingResults": "Are you sure you want to approve the counting results of Coded Vote #{{codeNumber}}?"
+      "areYouSureConfirmRejectionOfCountingResults": "Are you sure you want to approve the counting results of Coded Vote #{{codeNumber}}?",
+      "failedFindingTemplate": "Không tìm thấy mẫu in hoặc mẫu in lỗi",
+      "noData": "Không tìm thấy dữ liệu",
+      "unknownError": "Chưa xác định, vui lòng thử lại sau"
     }
   }
 }

@@ -39,6 +39,7 @@ import { ActivityIndicator, TouchableOpacity } from "react-native";
 import useCountdownTimer from "../../../../hooks/domain/timer/timer";
 import { useAuth } from "../../../../hooks/domain/authenticate/use-auth";
 import SystemApprovalReturnPopup from "../pop-up-approval-return";
+import { OtpInput } from "../../../../common/otp-input";
 interface CustomPopupOtpProps {
     item: RequestButtonRes,
     isOpen: boolean;
@@ -79,6 +80,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
     const [otp, setOtp] = useState<string>('');
     const { mutateAsync: invokeMutationAsync, } = useInvokeActionMutation();
     const [isOpenPopupApprovalReturn, setOpenPopupApprovalReturn] = useState(false);
+
     const handleResendOtp = async () => {
 
         try {
@@ -146,7 +148,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
         reset();
     }
     const handleConfirmOtp = async () => {
-        console.log(otp.length);
+        console.log(otp);
         if (otp.length < 6) {
             return;
         }
@@ -161,32 +163,9 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
         }
         try {
             setIsLoading(true)
-            // const data = await mutateLoginOtpAsync(req);
-            // await setItem('tokenUser', data.accessToken);
             if (item.buttonId === 'RETURN') {
-                var res = setOpenPopupApprovalReturn(true);
-                console.log(res);
-
-                // this.onShowPopupReturn().subscribe((e) => {
-                //     item.description = e;
-                //     this._request
-                //         .invokeAction(item.requestId, item.requestActionId, item)
-                //         .subscribe(() => {
-                //             this.dialogRef.close();
-                //         },
-                //             (response) => {
-                //                 this.isValid = true
-                //             });
-                // });
+                setOpenPopupApprovalReturn(true);
             } else {
-                // this._request
-                //     .invokeAction(item.requestId, item.requestActionId, item)
-                //     .subscribe(() => {
-                //         this.dialogRef.close();
-                //     },
-                //         (response) => {
-                //             this.isValid = true
-                //         });
                 await invokeMutationAsync({
                     req,
                     requestId: item.requestId,
@@ -197,7 +176,6 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
             setIsLoading(false);
             setValidated({ otpValid: true });
             reset();
-            //  navigation.navigate(Paths.Home);
         } catch (e) {
             console.log(e);
             setValidated({ otpValid: false });
@@ -283,10 +261,43 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                                 </FormControlError>
                             </FormControl>
 
+                            {/* <OtpInput
+                                numberOfDigits={6}
+                                focusColor="dodgerblue"
+                                autoFocus={false}
+                                hideStick={true}
+                                placeholder="******"
+                                blurOnFilled={true}
+                                disabled={false}
+                                type="numeric"
+                                secureTextEntry={false}
+                                focusStickBlinkingDuration={500}
+                                onFocus={() => console.log("Focused")}
+                                onBlur={() => console.log("Blurred")}
+                                onTextChange={(text) => {
+                                    setOtp(text);
+                                }}
+                                onFilled={(text) => console.log(`OTP is ${text}`)}
+                                textInputProps={{
+                                    accessibilityLabel: "One-Time Password",
+                                }}
+                            /> */}
+                            <Text className="text-red-600">
+                                {
+                                    ((!validated.otpValid) && t('lottery.otpCodeNotValid'))
+                                }
+                            </Text>
                             <Button className="w-full" onPress={handleConfirmOtp} isDisabled={isLoading}>
                                 {!isLoading ? <ButtonText>{t('lottery.confirm')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
 
                             </Button>
+                            {/* <Button
+                                className={`w-full ${isLoading || otp.length < 6 ? "bg-gray-400" : "bg-primary"}`}
+                                onPress={handleConfirmOtp}
+                                isDisabled={isLoading || otp.length < 6}
+                            >
+                                <ButtonText className="font-medium">{t('lottery.confirm')}</ButtonText>
+                            </Button> */}
                             <HStack>
                                 <Text>{t('lottery.didNotReceiveOTP')}? </Text>
                                 {timeLeft > 0 && isSuccess && <Text className="text-red-500 ml-2">
@@ -294,11 +305,10 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                                 </Text>}
                                 {(timeLeft === 0 || !isOtpSent) && (
                                     !sendOtpLoading ?
-                                        <TouchableOpacity onPress={handleResendOtp} disabled={sendOtpLoading}>
-                                            <Text className="text-red-500 ml-2 underline" disabled={sendOtpLoading}>
-                                                {t('lottery.senOtp')}
-                                            </Text>
-                                        </TouchableOpacity> : <ActivityIndicator className="items-center" size="small" />
+                                        <Text onPress={handleResendOtp} disabled={sendOtpLoading} className="text-red-500 ml-2 underline" >
+                                            {t('lottery.senOtp')}
+                                        </Text>
+                                        : <ActivityIndicator className="items-center" size="small" />
                                 )}
                             </HStack>
                         </VStack>

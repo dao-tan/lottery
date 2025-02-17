@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -18,7 +18,8 @@ import {
     Pressable,
     ScrollView,
     Text,
-    VStack,
+    VStack, Image,
+    RefreshControl
 } from "../../components/ui";
 import {
     BarChart2Icon,
@@ -50,10 +51,9 @@ import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permis
 
 const RewardScreen = () => {
     const { useGetMenuPage } = useMenuPage();
-    const { data: menuPermissions, isLoading } = useGetMenuPage();
+    const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
         {
             icon: BookCheckIcon,
@@ -125,14 +125,14 @@ const RewardScreen = () => {
             path: Paths.TicketsNotEligiblePrizeOrderScreen,
             link: "/tickets-not-eligible-prize-order"
         },
+        //Phiếu tổng hợp vé trúng đã kiểm đếm
+        // {
+        //     icon: MonitorCheckIcon,
+        //     label: t('lottery.aggregateCountedTicketOrder'),
+        //     path: Paths.AggregateCountedTicketOrderScreen,
+        //     link: "/aggregate-counted-ticket-orders"
 
-        {
-            icon: MonitorCheckIcon,
-            label: "Phiếu tổng hợp \nvé trúng đã kiểm đếm",
-            path: Paths.AggregateCountedTicketOrderScreen,
-            link: "/aggregate-counted-ticket-orders"
-
-        }
+        // }
     ];
 
     const options3 = [
@@ -162,27 +162,6 @@ const RewardScreen = () => {
 
     }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-
-    const checkForUpdates = async () => {
-        try {
-            if (!__DEV__) {
-                const update = await Updates.checkForUpdateAsync();
-                if (update.isAvailable) {
-                    setIsDialogOpen(true);
-
-                } else {
-                    console.log('Ứng dụng chưa có gì mới');
-                }
-            }
-        } catch (e) {
-            console.error('Error checking for updates:', e);
-        }
-    };
-
-    // useEffect(() => {
-    //     checkForUpdates();
-    // }, []);
-
     const filteredOptions = filterOptionsBasedOnPermissions({
         options: options,  // Array of options
         menuPermissions: menuPermissions,  // Array of menu permission data
@@ -198,6 +177,14 @@ const RewardScreen = () => {
         menuPermissions: menuPermissions,  // Array of menu permission data,
         menu: 'nav.rewardControl' // Menu key
     });
+    const [refreshing, setRefreshing] = useState(false);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await getMenu();
+        }, 2000);
+    }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <Pressable onPress={navigationToProfileDetail}>
@@ -219,7 +206,9 @@ const RewardScreen = () => {
                     </HStack>
                 </HStack>
             </Pressable>
-            <ScrollView >
+            <ScrollView refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
                 <VStack className="gap-5">
                     {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
                     {filteredOptions2.length > 0 && <DashboardOptions options={filteredOptions2} />}

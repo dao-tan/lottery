@@ -3,6 +3,7 @@ import { Response } from "@/src/hooks/response.types";
 import {
     TicketReturnCounting2stOrderDetailReturnCountingScreenRes} from "@/src/hooks/domain/return-ticket-counting-screen/types";
 import { NonConsumedResultReportRes, TicketReturnCounting2stOrderDetailRes, TicketReturnCounting2stOrderReq, TicketReturnCounting2stOrderRes, TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
+import { TicketReturnReportByZoneRes } from "../ticket-return-counting-1st-order/types";
 
 export const TicketReturnCounting2stOrderRepo = {
     async get(params?: { starDate?: string, endDate?: string, status?: string, textSearch?: string, zone?: string, isUsed?: boolean }) {
@@ -80,5 +81,35 @@ export const TicketReturnCounting2stOrderRepo = {
 
     async getNonConsumedResultByTicketPeriodReport(params?: { startDate?: string, endDate?: string }) {
         return (await apiClient.get<Response<NonConsumedResultReportRes[]>>(`api/ticket-return-counting-2st-orders/non-consumpted-result-report-by-ticket-period`, {params})).data.data;
-    }
+    },
+    async exportReportByZoneExcel(params?: { zoneId: string, agencyId: string, startDate: string, endDate: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-excel-report-by-zone`, { params })).data.data;
+    },
+    async exportReportByTicketPeriodPdf(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-ticket-period-pdf`, { params })).data.data;
+    },
+    async exportReportByTicketPeriodExcel(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-ticket-period-excel`, { params })).data.data;
+    },
+    async exportReportByMonthPdf(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-month-pdf`, { params })).data.data;
+    },
+    async exportReportByMonthExcel(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-month-excel`, { params })).data.data;
+    },
+    async exportReportByQuarterPdf(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-quarter-pdf`, { params })).data.data;
+    },
+    async exportReportByQuarterExcel(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-quarter-excel`, { params })).data.data;
+    },
+    async exportReportByYearPdf(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-year-pdf`, { params })).data.data;
+    },
+    async exportReportByYearExcel(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-year-excel`, { params })).data.data;
+    },
+    async getDetailByZone(params?: { zoneId: string, agencyId: string, startDate: string, endDate: string }) {
+        return (await apiClient.get<Response<TicketReturnReportByZoneRes[]>>(`api/ticket-return-counting-2st-orders/details-by-zone`, { params })).data.data;
+    },
 };

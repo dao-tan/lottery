@@ -1,5 +1,6 @@
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
+import { PrizeStructureTotalRewardReportRes } from "../prize-structure/types";
 import { SearchTicketRewardWordOrderParam, TicketRewardedWorkOrderCreateReq, TicketRewardedWorkOrderDetailRes, TicketRewardedWorkOrderRes, TicketRewardedWorkOrderUpdateReq, TicketRewardedWorkOrderUpdateStatusReq, TicketRewardedWorkOrderUpdateWorkflowRequestReq } from "./types";
 
 
@@ -44,5 +45,12 @@ export const TicketRewardWorkOrderService = {
     // Delete a ticket work order
    async delete(ticketRewardedWorkOrderId: string) {
         return (await apiClient.delete<Response>(`api/ticket-rewarded-work-orders/${encodeURIComponent(ticketRewardedWorkOrderId)}`)).data.data;
+   },
+     async getTotalRewardReport(params?: {ticketTypePriceId?: string, startDate?: string, endDate?: string})
+     {
+       var res = (await apiClient.get<Response<PrizeStructureTotalRewardReportRes[]>>(`api/ticket-rewarded-work-orders/total-reward-report`, { params })).data.data;
+    console.log(res[0].ticketQuantity);
+
+       return res;
     }
 };

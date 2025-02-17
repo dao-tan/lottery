@@ -1,55 +1,53 @@
 import {
-    HStack,
-    Text,
-    VStack,
-    ScrollView,
-    Input,
-    InputField,
-    InputSlot,
-    Box,
-    RefreshControl,
-    Icon,
     Actionsheet,
     ActionsheetBackdrop,
     ActionsheetContent,
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
-    ChevronLeftIcon,
-    Divider,
-    View,
-    Button,
-    ButtonText,
     ActionsheetItem,
     ActionsheetItemText,
+    AddIcon,
+    Box,
+    Button,
+    ButtonText,
+    ChevronLeftIcon,
     ChevronRightIcon,
-
+    Divider,
+    Fab,
+    FabIcon,
+    HStack,
+    Icon,
+    Input,
+    InputField,
+    InputSlot,
+    RefreshControl,
+    ScrollView,
+    Text,
+    View,
+    VStack,
 } from "../../components/ui";
 
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { t } from "i18next";
+import { debounce } from 'lodash';
 import {
     FilterIcon,
     QrCodeIcon,
 } from "lucide-react-native";
-import { z } from "zod";
-import { Actions, RootStackParamList } from "../../navigation/types";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
-import { Paths } from "../../navigation/paths";
-import { useCallback, useState } from "react";
-import React from "react";
+import moment from "moment";
+import React, { useCallback, useState } from "react";
 import { ActivityIndicator, Pressable } from "react-native";
-import { t } from "i18next";
-import MobileHeader from "../../components/ui/header/header";
-import { debounce } from 'lodash';
+import CmScannerQrCode from "../../components/system/scanner/scaner";
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
-import { getDefaultDates } from "../../common/time/time";
-import CmScannerQrCode from "../../components/system/scanner/scaner";
-import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
+import MobileHeader from "../../components/ui/header/header";
 import { PaymentProposalTicketUnusualParams } from "../../hooks/domain/payment-proposal-ticket-unusual/types";
-import moment from "moment";
+import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
 
 const PaymentProposalTicketUnusualScreen = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => setShowActionsheet(false);
@@ -74,20 +72,13 @@ const PaymentProposalTicketUnusualScreen = () => {
     );
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
+
 
     const navigate = () => {
-        navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.New });
+        navigation.navigate(Paths.CreatePaymentProposalTicketUnusualScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.PaymentProposalTicketUnusualDetailScreen, { id });
-        //  navigation.navigate(Paths.CreateTicketRewardOrderScreen, { action: Actions.Edit, id: id });
     };
     const [refreshing, setRefreshing] = useState(false);
     const debouncedSearch = debounce((text: string) => {
@@ -206,14 +197,14 @@ const PaymentProposalTicketUnusualScreen = () => {
                 )
                 }
             </VStack>
-            {/* <Fab
+            <Fab
                 size="lg"
                 className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab> */}
+            </Fab>
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">

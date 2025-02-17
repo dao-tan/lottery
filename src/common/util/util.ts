@@ -59,14 +59,57 @@ export const isNullOrWhiteSpace = (str: string| null) => {
     }
 
 
-export const toDotNumberUnit = (value: number) => {
-    if (value === null || value === undefined) {
+// export const toDotNumberUnit = (value: number) => {
+//     if (value === null || value === undefined) {
+//         return value;
+//     }
+
+//     const isNegative = value < 0;
+//     let nbr = Number((Math.abs(value) + '').replace(/,/g, ""));
+//     let formattedNumber = (nbr + '').replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+
+//     return isNegative ? `-${formattedNumber}` : formattedNumber;
+// };
+export const toDotNumberUnit = (value: number | null | undefined) => {
+    if (value == null || isNaN(value)) {
         return value;
     }
 
     const isNegative = value < 0;
-    let nbr = Number((Math.abs(value) + '').replace(/,/g, ""));
-    let formattedNumber = (nbr + '').replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+    const nbr = Math.abs(value);
+
+    // Định dạng số với dấu chấm phân cách hàng nghìn
+    const formattedNumber = nbr.toLocaleString("de-DE"); // "de-DE" dùng dấu chấm thay vì dấu phẩy
 
     return isNegative ? `-${formattedNumber}` : formattedNumber;
+};
+export const normalizeString = (str: string | null | undefined): string => {
+    if (!str) return "";
+
+    console.log("Input:", str);
+
+    const accentsMap = [
+        "aàảãáạăằẳẵắặâầẩẫấậ",
+        "AÀẢÃÁẠĂẰẲẴẮẶÂẦẨẪẤẬ",
+        "dđ", "DĐ",
+        "eèẻẽéẹêềểễếệ",
+        "EÈẺẼÉẸÊỀỂỄẾỆ",
+        "iìỉĩíị",
+        "IÌỈĨÍỊ",
+        "oòỏõóọôồổỗốộơờởỡớợ",
+        "OÒỎÕÓỌÔỒỔỖỐỘƠỜỞỠỚỢ",
+        "uùủũúụưừửữứự",
+        "UÙỦŨÚỤƯỪỬỮỨỰ",
+        "yỳỷỹýỵ",
+        "YỲỶỸÝỴ"
+    ];
+
+    for (let i = 0; i < accentsMap.length; i++) {
+        const re = new RegExp(`[${accentsMap[i].slice(1)}]`, 'g');
+        const char = accentsMap[i][0];
+        str = str.replace(re, char);
+    }
+
+    console.log("Output:", str);
+    return str.toUpperCase();
 };

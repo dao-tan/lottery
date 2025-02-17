@@ -54,7 +54,7 @@ export interface TicketDistributionPlanUpdateReq {
 
 export interface TicketDistributionPlanDetailRes {
     ticketDistributionPlanDetailId: string;
-    ticketDistributionPlanId: string;
+    ticketDistributionPlanId?: string;
     statusId: string;
     statusName: string;
     statusColor: string;
@@ -84,7 +84,7 @@ export interface TicketDistributionPlanDetailCreateReq {
 
 export interface TicketDistributionPlanDetailUpdateReq {
     ticketDistributionPlanDetailId?: string;
-    ticketDistributionPlanId: string;
+    ticketDistributionPlanId?: string;
     statusId: string;
     businessAgencyId: string;
     ticketTreeQuantity?: number;

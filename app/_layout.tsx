@@ -96,7 +96,7 @@ import TicketStubCompareReportScreen from "@/src/screens/ticket-stub-compare-rep
 import TicketStubCompareReportCreatedByUserScreen
     from "@/src/screens/ticket-stub-compare-report-created-by-user/ticketStubCompareReportCreatedByUserScreen";
 import TicketsNotEligiblePrizeOrderScreen from "../src/screens/tickets-not-eligible-prize-order/tickets-not-eligible-prize-order";
-import TicketsNotEligiblePrizeOrderDetailScreen from "../src/screens/tickets-not-eligible-prize-order/ticket-transfer-expertise-order-detail";
+import TicketsNotEligiblePrizeOrderDetailScreen from "@/src/screens/tickets-not-eligible-prize-order/ticket-transfer-expertise-order-detail";
 import TicketReturnCountingCurrentAgencyReportScreen
     from "@/src/screens/ticket-return-counting-current-agency-report/TicketReturnCountingCurrentAgencyReportScreen";
 import ReturnCountingTicketResultScreen from "@/src/screens/return-counting-ticket-result/return-couting-ticket-result";
@@ -125,7 +125,29 @@ import DetailedReportTallyingReturnedTickets from "../src/screens/detailed-repor
 import TicketPeriodReport from "../src/screens/ticket-period-report/TicketPeriodReport";
 import AggregateCountedTicketOrderScreen
     from "@/src/screens/aggregate-counted-ticket-order/aggregateCountedTicketOrderScreen";
-import TicketCountingScreenReportScreen from "@/src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
+import TicketPeriodConsumedReport from "../src/screens/ticket-period-consumed-report/TicketPeriodConsumedReport";
+import TotalRewardReport from "../src/screens/total-reward-report/TotalRewardReport";
+import TicketRewardTransferAppriseReport from "../src/screens/ticket-reward-transfer-apprise-report/TicketRewardTransferAppriseReport";
+import CreateTicketDistributionPlanScreen from "@/src/screens/ticket-distribution-plan/create-ticket-distribution-plan";
+import TotalTicketStockInReport from "../src/screens/total-ticket-stock-in-report/TotalTicketStockInReport";
+import { CreatePaymentProposalTicketUnusualScreen } from "@/src/screens/payment-proposal-ticket-unusual/create-payment-proposal-ticket-unusual";
+import { CreateTicketReturnDeliveryScreen } from "@/src/screens/ticket-return-delivery/create-ticket-return-delivery";
+import CreateTicketPrintingStockInScreen from "@/src/screens/ticket-printing-stock-in/create-ticket-printing-stock-in";
+import CreateReturnCountingTicketResult
+    from "@/src/screens/return-counting-ticket-result/create-return-counting-ticket-result";
+import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-counting-2st-order/createTicketReturnCounting2stOrder";
+import { TicketsNotEligiblePrizeOrderCreateScreen } from "@/src/screens/tickets-not-eligible-prize-order/create-ticket-transfer-expertise-order";
+import CreateTicketPrintingStockOut from "@/src/screens/ticket-printing-stock-out/createTicketPrintingStockOutScreen";
+import { FileView } from "../src/components/system/web-view/file-view";
+import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
+import MoneyType from "../src/screens/money-type/MoneyType";
+import CashDepositOrder from "../src/screens/cash-deposit-order/cashDepositOrder";
+import DetailCashDepositOrder from "../src/screens/cash-deposit-order/cashDepositOrderDetail";
+import CashTransferFundOrder from "../src/screens/cash-transfer-fund-order/cashTransferFundOrder";
+import DetailCashTransferFundOrder from "../src/screens/cash-transfer-fund-order/cashTransferFundOrderDetail";
+import CreateCashTransferFundOrder from "../src/screens/cash-transfer-fund-order/createCashTransferFundOrder";
+import CreateCashDepositOrder from "../src/screens/cash-deposit-order/createCashDepositOrder";
+
 
 export const queryClient = new QueryClient({
     defaultOptions: {
@@ -150,11 +172,13 @@ export const ThemeContext = React.createContext<ThemeContextType>({
     toggleColorMode: () => { },
 });
 // export default MainAppComponent;
-Sentry.init({
-    dsn: "https://288ee0afb1a0bbcbe260d9ac91824952@o4507099450572800.ingest.us.sentry.io/4508646962888704",
-    tracesSampleRate: 1.0,
-    profilesSampleRate: 1.0,
-});
+if (!__DEV__) {
+    Sentry.init({
+        dsn: "https://288ee0afb1a0bbcbe260d9ac91824952@o4507099450572800.ingest.us.sentry.io/4508646962888704",
+        tracesSampleRate: 1.0,
+        profilesSampleRate: 1.0,
+    });
+}
 export default Sentry.wrap(MainAppComponent);
 function MainAppComponent() {
     //throw new Error("My first Sentry error!");
@@ -236,11 +260,16 @@ function MainAppComponent() {
 
                                         {/* VE E */}
                                         <Stack.Screen name={Paths.ReturnTicketCountingScreenAccounting} component={ReturnTicketCountingScreenAccounting} />
+                                        { /*Biên bản mã hoá vé trả lại thu hồi */}
                                         <Stack.Screen name={Paths.TicketReturnCounting2stOrderScreen} component={TicketReturnCounting2stOrderScreen} />
+                                        <Stack.Screen name={Paths.CreateTicketReturnCounting2stOrderScreen} component={CreateTicketReturnCounting2StOrder} />
                                         <Stack.Screen name={Paths.DetailTicketReturnCounting2stOrderScreen} component={DetailTicketReturnCounting2StOrder} />
-                                        <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
-                                        <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} />{/*//Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)*/}
-                                        <Stack.Screen name={Paths.ReturnTicketCountingScreen} component={ReturnTicketCountingScreen} />{/*Màn hình kiểm đếm vé trả lại*/}
+                                        {/* Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế) */}
+                                        <Stack.Screen name={Paths.ReturnCountingTicketResultScreen} component={ReturnCountingTicketResultScreen} />
+                                        <Stack.Screen name={Paths.DetailReturnCountingTicketResultScreen} component={DetailReturnCountingTicketResult} />
+                                        <Stack.Screen name={Paths.CreateReturnCountingTicketResultScreen} component={CreateReturnCountingTicketResult} />
+                                        {/* Màn hình kiểm đếm vé trả lại* */}
+                                        <Stack.Screen name={Paths.ReturnTicketCountingScreen} component={ReturnTicketCountingScreen} />
                                         {/* Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết */}
                                         <Stack.Screen name={Paths.TicketNonConsumedResultReport} component={TicketNonConsumedResultReport} />
                                         <Stack.Screen name={Paths.TicketReturnCounting1stOrder} component={TicketReturnCounting1StOrder} />
@@ -255,21 +284,25 @@ function MainAppComponent() {
                                         <Stack.Screen component={DetailTicketPrintingPlanScreen} name={Paths.DetailTicketPrintingPlanScreen} />
                                         <Stack.Screen component={CreateTicketPrintingPlanScreen} name={Paths.CreateTicketPrintingPlanScreen} />
                                         {/*Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường*/}
+                                        <Stack.Screen component={CreatePaymentProposalTicketUnusualScreen} name={Paths.CreatePaymentProposalTicketUnusualScreen} />
                                         <Stack.Screen component={PaymentProposalTicketUnusualScreen} name={Paths.PaymentProposalTicketUnusualScreen} />
                                         <Stack.Screen component={PaymentProposalTicketUnusualDetailScreen} name={Paths.PaymentProposalTicketUnusualDetailScreen} />
 
                                         {/* Phiếu giao nhận */}
                                         <Stack.Screen component={TicketPrintingStockOutScreen} name={Paths.TicketPrintingStockOut} />
                                         <Stack.Screen component={DetailTicketPrintingStockOutScreen} name={Paths.DetailTicketPrintingStockOut} />
+                                        <Stack.Screen component={CreateTicketPrintingStockOut} name={Paths.CreateTicketPrintingStockOut} />
 
 
                                         {/* Kế hoạch phân phối vé xổ số truyền thống */}
+                                        <Stack.Screen component={CreateTicketDistributionPlanScreen} name={Paths.CreateTicketDistributionPlanScreen} />
                                         <Stack.Screen component={TicketDistributionPlanScreen} name={Paths.TicketDistributionPlanScreen} />
                                         <Stack.Screen component={DetailTicketDistributionPlanScreen} name={Paths.DetailTicketDistributionPlanScreen} />
 
                                         {/* Kế hoạch nhập kho vé */}
                                         <Stack.Screen component={TicketPrintingStockInScreen} name={Paths.TicketPrintingStockInScreen} />
                                         <Stack.Screen component={DetailTicketPrintingStockInScreen} name={Paths.DetailTicketPrintingStockInScreen} />
+                                        <Stack.Screen component={CreateTicketPrintingStockInScreen} name={Paths.CreateTicketPrintingStockInScreen} />
 
                                         {/* Báo cáo so cùi */}
                                         <Stack.Screen component={TicketStubCompareReportScreen} name={Paths.TicketStubCompareReportScreen} />
@@ -277,11 +310,14 @@ function MainAppComponent() {
                                         {/* Bảng kê vé không đủ điều kiện lĩnh thưởng */}
                                         <Stack.Screen component={TicketsNotEligiblePrizeOrderScreen} name={Paths.TicketsNotEligiblePrizeOrderScreen} />
                                         <Stack.Screen component={TicketsNotEligiblePrizeOrderDetailScreen} name={Paths.TicketsNotEligiblePrizeOrderDetailScreen} />
+                                        <Stack.Screen component={TicketsNotEligiblePrizeOrderCreateScreen} name={Paths.TicketsNotEligiblePrizeOrderCreateScreen} />
+
 
                                         {/* Báo cáo Bảng kê chi tiết vé trả lại (đại lý) */}
                                         <Stack.Screen name={Paths.TicketReturnCountingCurrentAgencyReportScreen} component={TicketReturnCountingCurrentAgencyReportScreen} />
 
                                         {/* Phiếu bàn giao vé trả lại nhập kho lưu trữ */}
+                                        <Stack.Screen component={CreateTicketReturnDeliveryScreen} name={Paths.CreateTicketReturnDeliveryScreen} />
                                         <Stack.Screen component={TicketReturnDeliveryScreen} name={Paths.TicketReturnDeliveryScreen} />
                                         <Stack.Screen component={TicketReturnDeliveryDetailScreen} name={Paths.TicketReturnDeliveryDetailScreen} />
 
@@ -315,10 +351,31 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnCountingByAgencyReportScreen} component={TicketReturnCountingByAgencyReportScreen} />
                                         {/* Báo cáo chi tiết Kiểm đếm vé trả lại */}
                                         <Stack.Screen name={Paths.DetailedReportTallyingReturnedTickets} component={DetailedReportTallyingReturnedTickets} />
-                                        {/* Báo cáo tiêu thụ kỳ vé */}
+                                        {/* Báo cáo nhanh kỳ vé */}
                                         <Stack.Screen name={Paths.TicketPeriodReport} component={TicketPeriodReport} />
                                         {/* Phiếu tổng hợp vé trúng đã kiểm đếm */}
                                         <Stack.Screen component={AggregateCountedTicketOrderScreen} name={Paths.AggregateCountedTicketOrderScreen} />
+                                        {/* Báo cáo tiêu thụ kỳ vé */}
+                                        <Stack.Screen name={Paths.TicketPeriodConsumedReport} component={TicketPeriodConsumedReport} />
+                                        {/* Báo cáo tổng hợp trả thưởng */}
+                                        <Stack.Screen name={Paths.TotalRewardReport} component={TotalRewardReport} />
+                                        {/*Báo cáo vé trúng thưởng bàn giao thẩm định */}
+                                        <Stack.Screen name={Paths.TicketRewardTransferAppriseReport} component={TicketRewardTransferAppriseReport} />
+                                        {/*Báo cáo tổng hợp vé trúng thưởng nhập kho */}
+                                        <Stack.Screen name={Paths.TotalTicketStockInReport} component={TotalTicketStockInReport} />
+                                        {/*File View*/}
+                                        <Stack.Screen name={Paths.FileView} component={FileView} />
+                                        {/*Danh mục loại tiền*/}
+                                        <Stack.Screen name={Paths.MoneyType} component={MoneyType} />
+                                        {/*Danh mục loại tiền*/}
+                                        <Stack.Screen name={Paths.CashDepositOrder} component={CashDepositOrder} />
+                                        <Stack.Screen name={Paths.DetailCashDepositOrder} component={DetailCashDepositOrder} />
+                                        <Stack.Screen name={Paths.CreateCashDepositOrder} component={CreateCashDepositOrder} />
+
+                                        { /*Biên bản tổng hợp bàn giao tiền mặt vào quỹ*/}
+                                        <Stack.Screen name={Paths.CashTransferFundOrder} component={CashTransferFundOrder} />
+                                        <Stack.Screen name={Paths.DetailCashTransferFundOrder} component={DetailCashTransferFundOrder} />
+                                        <Stack.Screen name={Paths.CreateCashTransferFundOrder} component={CreateCashTransferFundOrder} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

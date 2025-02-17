@@ -47,11 +47,14 @@ export const enum Paths {
 
   // Vé ế
   ReturnTicketCountingScreenAccounting = "ReturnTicketCountingScreenAccounting",
-  TicketReturnCounting2stOrderScreen = "TicketReturnCounting2stOrderScreen", //Biên bản mã hoá vé trả lại thu hồi
+  //Biên bản mã hoá vé trả lại thu hồi
+  TicketReturnCounting2stOrderScreen = "TicketReturnCounting2stOrderScreen",
   CreateTicketReturnCounting2stOrderScreen = "CreateTicketReturnCounting2stOrderScreen",
   DetailTicketReturnCounting2stOrderScreen = "DetailTicketReturnCounting2stOrderScreen",
-  ReturnCountingTicketResultScreen = "ReturnCountingTicketResultScreen", //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
+  //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
+  ReturnCountingTicketResultScreen = "ReturnCountingTicketResultScreen",
   DetailReturnCountingTicketResultScreen = "DetailReturnCountingTicketResultScreen",
+  CreateReturnCountingTicketResultScreen = "CreateReturnCountingTicketResultScreen",
 
   ReturnTicketCountingScreen = "ReturnTicketCountingScreen", //Màn hình kiểm đếm vé trả lại
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
@@ -67,15 +70,19 @@ export const enum Paths {
   // Phiếu giao nhận
   TicketPrintingStockOut = "TicketPrintingStockOut",
   DetailTicketPrintingStockOut = "DetailTicketPrintingStockOut",
+  CreateTicketPrintingStockOut = "CreateTicketPrintingStockOut",
 
   //Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết
   TicketReturnCounting2ndOrderReportScreen = "TicketReturnCounting2ndOrderReportScreen",
   PaymentProposalTicketUnusualScreen = "PaymentProposalTicketUnusualScreen",
+  CreatePaymentProposalTicketUnusualScreen = "CreatePaymentProposalTicketUnusualScreen",
   // Kế hoạch phân phối vé xổ số truyền thống
+  CreateTicketDistributionPlanScreen = 'CreateTicketDistributionPlanScreen',
   TicketDistributionPlanScreen = 'TicketDistributionPlanScreen',
   DetailTicketDistributionPlanScreen = 'DetailTicketDistributionPlanScreen',
   // Phiếu nhập kho vé
   TicketPrintingStockInScreen = 'TicketPrintingStockInScreen',
+  CreateTicketPrintingStockInScreen = "CreateTicketPrintingStockInScreen",
 
   // Báo cáo so cùi
   TicketStubCompareReportScreen = "TicketStubCompareReportScreen",
@@ -83,11 +90,13 @@ export const enum Paths {
   //Bảng kê vé không đủ điều kiện lĩnh thưởng
   TicketsNotEligiblePrizeOrderScreen = "TicketsNotEligiblePrizeOrderScreen",
   TicketsNotEligiblePrizeOrderDetailScreen = "TicketsNotEligiblePrizeOrderDetailScreen",
+  TicketsNotEligiblePrizeOrderCreateScreen = "TicketsNotEligiblePrizeOrderCreateScreen",
 
   // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
   TicketReturnCountingCurrentAgencyReportScreen = "TicketReturnCountingCurrentAgencyReportScreen",
 
   // Phiếu bàn giao vé trả lại nhập kho lưu trữ
+  CreateTicketReturnDeliveryScreen = "CreateTicketReturnDeliveryScreen",
   TicketReturnDeliveryScreen = "TicketReturnDeliveryScreen",
   TicketReturnDeliveryDetailScreen = "TicketReturnDeliveryDetailScreen",
 
@@ -118,7 +127,7 @@ export const enum Paths {
   TicketReturnCountingByAgencyReportScreen = "TicketReturnCountingByAgencyReportScreen",
   //Báo cáo chi tiết Kiểm đếm vé trả lại
   DetailedReportTallyingReturnedTickets = "DetailedReportTallyingReturnedTickets",
-  //Báo cáo tiêu thụ kỳ vé
+  //Báo cáo nhanh kỳ vé
   TicketPeriodReport = "TicketPeriodReport",
   DetailTicketPrintingStockInScreen ='DetailTicketPrintingStockInScreen',
   PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen",
@@ -126,6 +135,24 @@ export const enum Paths {
   // Phiếu tổng hợp vé trúng đã kiểm đếm
   AggregateCountedTicketOrderScreen = "AggregateCountedTicketOrderScreen",
   DetailAggregateCountedTicketOrderScreen = "DetailAggregateCountedTicketOrderScreen",
-
-
+  //Báo cáo tiêu thụ kỳ vé
+TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
+  //Báo cáo tổng hợp trả thưởng
+  TotalRewardReport = "TotalRewardReport",
+  //Báo cáo vé trúng thưởng bàn giao thẩm định
+  TicketRewardTransferAppriseReport = "TicketRewardTransferAppriseReport",
+  //Báo cáo tổng hợp vé trúng thưởng nhập kho
+  TotalTicketStockInReport = "TotalTicketStockInReport",
+  //View File
+  FileView = "FileView",
+  //Danh mục loại tiền
+  MoneyType = "MoneyType",
+  //Bảng kê nộp tiền
+  CashDepositOrder = "CashDepositOrder",
+  DetailCashDepositOrder = "DetailCashDepositOrder",
+  CreateCashDepositOrder = "CreateCashDepositOrder",
+  //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
+  CashTransferFundOrder = "CashTransferFundOrder",
+  DetailCashTransferFundOrder = "DetailCashTransferFundOrder",
+  CreateCashTransferFundOrder = "CreateCashTransferFundOrder",
 }

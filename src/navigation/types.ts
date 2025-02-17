@@ -59,6 +59,8 @@ export type RootStackParamList = {
 
   [Paths.ReturnCountingTicketResultScreen]: undefined //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
   [Paths.DetailReturnCountingTicketResultScreen]: { id: string };
+  [Paths.CreateReturnCountingTicketResultScreen]: { id?: string, action: Actions };
+
 
   [Paths.ReturnTicketCountingScreen]: undefined //Màn hình kiểm đếm vé trả lại
 
@@ -73,6 +75,7 @@ export type RootStackParamList = {
   [Paths.DetailTicketPrintingPlanScreen]: { id: string };
   [Paths.CreateTicketPrintingPlanScreen]: { action: Actions, id?: string };
   //Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường
+  [Paths.CreatePaymentProposalTicketUnusualScreen]: { action: Actions, id?: string };
   [Paths.PaymentProposalTicketUnusualScreen]: undefined;
   [Paths.PaymentProposalTicketUnusualDetailScreen]: { id: string };
 
@@ -80,23 +83,29 @@ export type RootStackParamList = {
   // Phiếu giao nhận
   [Paths.TicketPrintingStockOut]: undefined;
   [Paths.DetailTicketPrintingStockOut]: { id: string };
+  [Paths.CreateTicketPrintingStockOut]: { action: Actions, id?: string };
   // Kế hoạch phân phối vé xổ số truyền thống
   [Paths.TicketDistributionPlanScreen]: undefined;
   [Paths.DetailTicketDistributionPlanScreen]: { id: string };
+  [Paths.CreateTicketDistributionPlanScreen]: { action: Actions, id?: string };
   // Phiếu nhập kho vé
   [Paths.TicketPrintingStockInScreen]: undefined;
   [Paths.DetailTicketPrintingStockInScreen]: { id: string };
+  [Paths.CreateTicketPrintingStockInScreen]: { action: Actions, id?: string };
   //Báo cáo so cùi
   [Paths.TicketStubCompareReportScreen]: undefined;
   [Paths.TicketStubCompareReportCreatedByUserScreen]: undefined;
   //Bảng kê vé không đủ điều kiện lĩnh thưởng
   [Paths.TicketsNotEligiblePrizeOrderScreen]: undefined;
   [Paths.TicketsNotEligiblePrizeOrderDetailScreen]: { id: string };
+  [Paths.TicketsNotEligiblePrizeOrderCreateScreen]: { action: Actions, id?: string };
+
 
   // Báo cáo Bảng kê chi tiết vé trả lại (đại lý)
   [Paths.TicketReturnCountingCurrentAgencyReportScreen]: undefined
 
   // Phiếu bàn giao vé trả lại nhập kho lưu trữ
+  [Paths.CreateTicketReturnDeliveryScreen]: { action: Actions, id?: string };
   [Paths.TicketReturnDeliveryScreen]: undefined;
   [Paths.TicketReturnDeliveryDetailScreen]: { id: string };
   // Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết (đại lý)
@@ -131,7 +140,26 @@ export type RootStackParamList = {
   // Phiếu tổng hợp vé trúng đã kiểm đếm
   [Paths.AggregateCountedTicketOrderScreen] : undefined;
   [Paths.DetailAggregateCountedTicketOrderScreen] : { id: string };
-
+  //Báo cáo tiêu thụ kỳ vé
+  [Paths.TicketPeriodReport]: undefined;
+  //Báo cáo tổng hợp trả thưởng
+  [Paths.TotalRewardReport]: undefined;
+  //Báo cáo vé trúng thưởng bàn giao thẩm định
+  [Paths.TicketRewardTransferAppriseReport]: undefined;
+  //Báo cáo tổng hợp vé trúng thưởng nhập kho
+  [Paths.TotalTicketStockInReport]: undefined;
+  //File view
+  [Paths.FileView]: { url: string, title: string };
+  //Danh mục loại tiền
+  [Paths.MoneyType]: undefined;
+  //
+  [Paths.CashDepositOrder]:undefined;
+  [Paths.DetailCashDepositOrder]: { id: string };
+  [Paths.CreateCashDepositOrder]: { action: Actions, id?: string , type?:string , cashTransferFundOrderId?:string};
+  //
+ [Paths.CashTransferFundOrder]:undefined;
+  [Paths.DetailCashTransferFundOrder]: { id: string };
+[Paths.CreateCashTransferFundOrder]:{ action: Actions, id?: string};
 };
 
 

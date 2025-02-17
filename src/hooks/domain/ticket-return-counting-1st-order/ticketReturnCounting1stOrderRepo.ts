@@ -87,4 +87,7 @@ export const TicketReturnCounting1stOrderRepo = {
             }
         )).data.data;
     },
+    async exportReportExcel(params?: { zoneId?: string }) {
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-1st-orders/export-report-excel`, { params })).data.data;
+    },
 };

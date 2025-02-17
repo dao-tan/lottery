@@ -103,6 +103,7 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
         await mutateAsync({ id: ticketPrintingPlanUpdateReq.ticketPrintingPlanId!, body: ticketPrintingPlanUpdateReq });
         navigation.goBack();
     }
+    const [isDelete, setIsDelete] = React.useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
@@ -639,14 +640,19 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                     {/* Nút Delete */}
                                     {
                                         (
-                                            <VStack className="gap-2 items-center">
-                                                <Pressable onPress={() => handleDelete()}>
-                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                </Pressable>
-                                                <Text className="text-sm text-red-600">
-                                                    {t('lottery.delete')}
-                                                </Text>
-                                            </VStack>
+                                            <Pressable onPress={() => setIsDelete(true)} className=''>
+                                                <VStack className="gap-2 items-center" >
+
+                                                    <Pressable >
+                                                        <Icon as={TrashIcon} className="text-red-600"
+                                                            size='md' />
+                                                    </Pressable>
+                                                    <Text onPress={() => setIsDelete(true)} className="text-sm text-red-600">
+                                                        {t('lottery.delete')}
+                                                    </Text>
+
+                                                </VStack>
+                                            </Pressable>
                                         )
                                     }
 
@@ -711,6 +717,28 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                             <ButtonText>{t('lottery.cancel')}</ButtonText>
                         </Button>
                         <Button action="negative" onPress={() => handleUpdateWorkflow()}>
+                            <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+            <AlertDialog isOpen={isDelete} onClose={() => setIsDelete(false)}>
+                <AlertDialogBackdrop />
+                <AlertDialogContent className="p-4">
+                    <AlertDialogHeader>
+                        <Heading>{t('lottery.deleteRecord')}</Heading>
+                        <AlertDialogCloseButton>
+                            <Icon as={CloseIcon} />
+                        </AlertDialogCloseButton>
+                    </AlertDialogHeader>
+                    <AlertDialogBody className="" contentContainerClassName="">
+                        <Text className="mb-6">{t('lottery.doYouWantToSaveChange')}</Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                        <Button variant="outline" action="secondary" onPress={() => setIsDelete(false)}>
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button action="negative" onPress={() => handleDelete()}>
                             <ButtonText className="text-white">{t('lottery.save')}</ButtonText>
                         </Button>
                     </AlertDialogFooter>

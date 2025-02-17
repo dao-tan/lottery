@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import {
@@ -10,12 +10,13 @@ import {
     FormControlLabelText
 } from '../form-control';
 import { Input, InputField, InputSlot } from '../input';
-import { KeyboardTypeOptions } from 'react-native';
+import { Keyboard, KeyboardTypeOptions } from 'react-native';
 import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
 import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput } from '../../ui'
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
 import { Pressable } from 'react-native-gesture-handler';
 import moment from 'moment';
+import { normalizeString } from '../../../common/util/util';
 
 interface CmFormInputProps {
     name: string;
@@ -31,7 +32,7 @@ interface CmFormInputProps {
     children?: any;
     isReadOnly?: boolean;
     inputText?: string | null;
-    type?: string | "datepicker" | "text" | "textarea";
+    type?: string | "datepicker" | "text" | "textarea" | "select";
     keyboardType?: KeyboardTypeOptions
     isRequired?: boolean;
     options?: { label: string; value: string }[];
@@ -61,24 +62,25 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     maxLength
 }) => {
     const { t } = useTranslation();
-    const itemsPerPage = 7; // Số item mỗi trang
+    const itemsPerPage = 10; // Số item mỗi trang
     const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
     // Phân trang option
 
-    const filteredOptions = React.useMemo(() => {
+    const filteredOptions = useMemo(() => {
         if (!searchTerm.trim()) return options;
         return options.filter((option) =>
             option.label.toLowerCase().includes(searchTerm.toLowerCase())
         );
     }, [searchTerm, options]);
-    const paginatedOptions = React.useMemo(() => {
+    const paginatedOptions = useMemo(() => {
         const startIndex = (currentPage - 1) * itemsPerPage;
         const endIndex = startIndex + itemsPerPage;
         return filteredOptions.slice(startIndex, endIndex);
     }, [currentPage, filteredOptions]);
 
     const totalPages = Math.ceil(filteredOptions.length / itemsPerPage);
+
     const handlePageChange = (direction: "next" | "prev") => {
         if (direction === "next" && currentPage < totalPages) {
             setCurrentPage((prev) => prev + 1);
@@ -86,6 +88,9 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
         if (direction === "prev" && currentPage > 1) {
             setCurrentPage((prev) => prev - 1);
         }
+    };
+    const handleKeyPressOff = () => {
+        Keyboard.dismiss();
     };
 
     function renderComponentsByType(onChange: (...event: any[]) => void, onBlur: any, value: any, ...props: any) {
@@ -166,7 +171,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                 placeholder={t(placeholder)}
                                 onChangeText={onChange}
                                 onBlur={onBlur}
-                                onSubmitEditing={handleKeyPress}
+                                onSubmitEditing={handleKeyPressOff}
                                 returnKeyType="done"
                                 readOnly={true}
                             />
@@ -188,7 +193,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                             keyboardType={keyboardType}
                             placeholder={t(placeholder)}
                             onBlur={onBlur}
-                            onSubmitEditing={handleKeyPress}
+                            onSubmitEditing={handleKeyPressOff}
                             returnKeyType="done"
                             maxLength={maxLength}
                             onPress={handleInPutPress}
@@ -213,7 +218,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                             keyboardType={keyboardType}
                             placeholder={t(placeholder)}
                             onBlur={onBlur}
-                            onSubmitEditing={handleKeyPress}
+                            onSubmitEditing={handleKeyPressOff}
                             returnKeyType="done"
                             maxLength={maxLength}
                             onPress={handleInPutPress}

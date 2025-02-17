@@ -4,15 +4,11 @@ import { VStack, HStack, Text } from "@/src/components/ui";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { useTicketReward } from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
-import { RootStackParamList } from "@/src/navigation/types";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "expo-router";
 import { t } from "i18next";
 import React, { useCallback, useEffect, useState } from "react";
-import { View, ActivityIndicator, ScrollView, RefreshControl, Pressable } from "react-native";
+import { View, ActivityIndicator, RefreshControl } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
 
 const RewardAuthorizationReport = () => {
@@ -58,115 +54,103 @@ const RewardAuthorizationReport = () => {
     )?.name ?? '';
 
     const renderSummaryItem = ({ item, index }: { item: any; index: number }) => (
-        <VStack className="gap-5 px-4 py-2">
-            <Pressable key={index}>
-                <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                    <VStack className="border-b pb-2" space="md" reversed={false}>
-                        <HStack className="justify-between">
-                            <Text className="text-md text-black font-semibold">
-                                {t('com.code')}: {item.agencyId ?? ''}
-                            </Text>
-                            <Text className="text-md text-black font-semibold">
-                                {t('com.type')}: {item.customerTypeId === 'CUSTOMER' ? "Khách lẻ" : "Đại lý"}
-                            </Text>
-                        </HStack>
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2}
-                            ellipsizeMode="tail"
-                        >
-                            {t('lottery.fullName')}: {item.agencyName ?? item.customerName}
-                        </Text>
-                    </VStack>
-
-                    {/* Tổng số theo bảng kê */}
-                    <VStack className="border-b pb-2">
-                        <Text
-                            className="text-typography-900 text-base font-semibold text-md pb-2"
-                            numberOfLines={2}
-                            ellipsizeMode="tail"
-                        >
-                            {t('com.totalByOrder')}
-                        </Text>
-                        <VStack space="md" reversed={false} >
-                            <HStack className="justify-between flex-wrap">
-                                <Text className="text-md text-secondary-400 font-medium">
-                                    {t('lottery.quantity(ticket)')}:
-                                </Text>
-                                <Text className="text-md text-black font-semibold">
-                                    {toDotNumberUnit(item.ticketQuantity)}
-                                </Text>
-                            </HStack>
-                            <HStack className="justify-between flex-wrap">
-                                <Text className="text-md text-secondary-400 font-medium">
-                                    {t('lottery.value(d)')}:
-                                </Text>
-                                <Text className="text-md text-black font-semibold">
-                                    {toDotNumberUnit(item.prizePrice)}
-                                </Text>
-                            </HStack>
-                        </VStack>
-                    </VStack>
-
-                    {/* Vé SKT */}
-                    <VStack className="border-b pb-2">
-                        <Text
-                            className="text-typography-900 text-base font-semibold text-md pb-2"
-                            numberOfLines={2}
-                            ellipsizeMode="tail"
-                        >
-                            {t('lottery.technicalErrorTicket*')}
-                        </Text>
-                        <VStack space="md" reversed={false} >
-                            <HStack className="justify-between flex-wrap">
-                                <Text className="text-md text-secondary-400 font-medium">
-                                    {t('lottery.quantity(ticket)')}:
-                                </Text>
-                                <Text className="text-md text-black font-semibold">
-                                    {toDotNumberUnit(item.invalidTicketQuantity)}
-                                </Text>
-                            </HStack>
-                            <HStack className="justify-between flex-wrap">
-                                <Text className="text-md text-secondary-400 font-medium">
-                                    {t('lottery.value(d)')}:
-                                </Text>
-                                <Text className="text-md text-black font-semibold">
-                                    {toDotNumberUnit(item.invalidPrizePrice)}
-                                </Text>
-                            </HStack>
-                        </VStack>
-                    </VStack>
-
-                    {/* Trả thưởng trừ SKT */}
-                    <VStack>
-                        <Text
-                            className="text-typography-900 text-base font-semibold text-md pb-2"
-                            numberOfLines={2}
-                            ellipsizeMode="tail"
-                        >
-                            {t('lottery.rewardExceptSKT')}
-                        </Text>
-                        <VStack space="md" reversed={false} >
-                            <HStack className="justify-between flex-wrap">
-                                <Text className="text-md text-secondary-400 font-medium">
-                                    {t('lottery.quantity(ticket)')}:
-                                </Text>
-                                <Text className="text-md text-black font-semibold">
-                                    {toDotNumberUnit(item.ticketQuantity - item.invalidTicketQuantity)}
-                                </Text>
-                            </HStack>
-                            <HStack className="justify-between flex-wrap">
-                                <Text className="text-md text-secondary-400 font-medium">
-                                    {t('lottery.value(d)')}:
-                                </Text>
-                                <Text className="text-md text-black font-semibold">
-                                    {toDotNumberUnit(item.prizePrice - item.invalidPrizePrice)}
-                                </Text>
-                            </HStack>
-                        </VStack>
-                    </VStack>
+        <VStack key={index} className="gap-5 px-4 py-2">
+            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                <VStack className="border-b pb-2" space="md" reversed={false}>
+                    <Text
+                        className="font-medium text-typography-900 italic text-lg"
+                    >
+                        {index + 1}. {item.customerTypeId === 'CUSTOMER' ? "Khách lẻ" : "Đại lý"}: {item?.agencyName}({t('com.code')}: {item?.agencyId})
+                    </Text>
                 </VStack>
-            </Pressable>
+
+                {/* Tổng số theo bảng kê */}
+                <VStack className="gap-2">
+                    <Text
+                        className="text-typography-900 text-base font-semibold text-md"
+                        numberOfLines={2}
+                        ellipsizeMode="tail"
+                    >
+                        {t('com.totalByOrder')}
+                    </Text>
+                    <HStack space="md" >
+                        <VStack className="justify-between flex-1">
+                            <Text className="text-md text-secondary-400 font-medium">
+                                {t('lottery.quantity(ticket)')}:
+                            </Text>
+                            <Text className="text-md text-black font-semibold">
+                                {item.ticketQuantity ? toDotNumberUnit(item.ticketQuantity) : '_'}
+                            </Text>
+                        </VStack>
+                        <VStack className="justify-between flex-1">
+                            <Text className="text-md text-secondary-400 font-medium">
+                                {t('lottery.value(d)')}:
+                            </Text>
+                            <Text className="text-md text-black font-semibold">
+                                {item.prizePrice ? toDotNumberUnit(item.prizePrice) : '_'}
+                            </Text>
+                        </VStack>
+                    </HStack>
+                </VStack>
+
+                {/* Vé SKT */}
+                <VStack className="gap-2">
+                    <Text
+                        className="text-typography-900 text-base font-semibold text-md pb-2"
+                        numberOfLines={2}
+                        ellipsizeMode="tail"
+                    >
+                        {t('lottery.technicalErrorTicket*')}
+                    </Text>
+                    <HStack space="md" reversed={false} >
+                        <VStack className="justify-between flex-1">
+                            <Text className="text-md text-secondary-400 font-medium">
+                                {t('lottery.quantity(ticket)')}:
+                            </Text>
+                            <Text className="text-md text-black font-semibold">
+                                {item.invalidTicketQuantity ? toDotNumberUnit(item.invalidTicketQuantity) : '_'}
+                            </Text>
+                        </VStack>
+                        <VStack className="justify-between flex-1">
+                            <Text className="text-md text-secondary-400 font-medium">
+                                {t('lottery.value(d)')}:
+                            </Text>
+                            <Text className="text-md text-black font-semibold">
+                                {item.invalidPrizePrice ? toDotNumberUnit(item.invalidPrizePrice) : '_'}
+                            </Text>
+                        </VStack>
+                    </HStack>
+                </VStack>
+
+                {/* Trả thưởng trừ SKT */}
+                <VStack className="gap-2">
+                    <Text
+                        className="text-typography-900 text-base font-semibold text-md"
+                        numberOfLines={2}
+                        ellipsizeMode="tail"
+                    >
+                        {t('lottery.rewardExceptSKT')}
+                    </Text>
+                    <HStack space="md" reversed={false} >
+                        <VStack className="justify-between flex-1">
+                            <Text className="text-md text-secondary-400 font-medium">
+                                {t('lottery.quantity(ticket)')}:
+                            </Text>
+                            <Text className="text-md text-black font-semibold">
+                                {(item.invalidTicketQuantity && item.ticketQuantity) ? toDotNumberUnit(item.ticketQuantity - item.invalidTicketQuantity) : '_'}
+                            </Text>
+                        </VStack>
+                        <VStack className="justify-between flex-1">
+                            <Text className="text-md text-secondary-400 font-medium">
+                                {t('lottery.value(d)')}:
+                            </Text>
+                            <Text className="text-md text-black font-semibold">
+                                {(item.prizePrice && item.invalidPrizePrice) ? toDotNumberUnit(item.prizePrice - item.invalidPrizePrice) : '_'}
+                            </Text>
+                        </VStack>
+                    </HStack>
+                </VStack>
+            </VStack>
         </VStack>
     );
 

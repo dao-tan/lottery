@@ -13,7 +13,13 @@ const enum TicketReturnOrderQueryKey {
   getReturnAtZoneReport = 'getReturnAtZoneReport',
   getTicketConsumptionResultSummaryReport = 'getTicketConsumptionResultSummaryReport',
   getTicketPeriodConsumedReport = 'getTicketPeriodConsumedReport',
-  useGetReturnedTicketZonePeriodReport = 'useGetReturnedTicketZonePeriodReport'
+  useGetReturnedTicketZonePeriodReport = 'useGetReturnedTicketZonePeriodReport',
+  exportExcelReturnedTicketZonePeriodReport ='exportExcelReturnedTicketZonePeriodReport',
+  exportExcelReturnAtZoneReport = 'exportExcelReturnAtZoneReport',
+  exportPdfReturnedTicketZonePeriodReport = 'exportPdfReturnedTicketZonePeriodReport',
+  exportExcelTicketPeriodConsumedReport = 'exportExcelTicketPeriodConsumedReport',
+  exportExcelTicketConsumptionResultSummaryReport = 'exportExcelTicketConsumptionResultSummaryReport',
+  exportPdfTicketConsumptionResultSummaryReport = 'exportPdfTicketConsumptionResultSummaryReport',
 }
 
 const useGetAllTicketReturnOrderCompanyQuery = (params?: ReturnOrderParams) => {
@@ -129,6 +135,148 @@ const useGetReturnedTicketZonePeriodReport = (query: {
     enabled: !!query.ticketPeriodId,
   });
 };
+const useExportExcelReturnedTicketZonePeriodReport = (query: {
+    ticketPeriodId?: string, agencyId?: string, provinceId?: string
+}) => {
+    return useQuery({
+        queryKey: [TicketReturnOrderQueryKey.exportExcelReturnedTicketZonePeriodReport, query],
+        queryFn: async () => {
+           try {
+      const response = await TicketReturnOrderCompanyService.exportExcelReturnedTicketZonePeriodReport(query);
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+// Báo cáo theo dõi vé trả lại các khu vực theo kỳ vé
+const useExportExcelReturnAtZoneReportQuery = (params : { ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
+    return useQuery({
+        queryKey: [TicketReturnOrderQueryKey.exportExcelReturnAtZoneReport, params],
+        queryFn: () =>  {
+           try {
+      const response = TicketReturnOrderCompanyService.exportExcelReturnAtZoneReport(params)
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+// Báo cáo nhanh kỳ vé xuất excel
+const useExportExcelReturnedTicketZonePeriodReportQuery = (params : {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
+  return useQuery({
+      queryKey: [TicketReturnOrderQueryKey.exportExcelReturnedTicketZonePeriodReport, params],
+      queryFn: () =>  {
+           try {
+      const response = TicketReturnOrderCompanyService.exportExcelReturnedTicketZonePeriodReport(params)
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+// Báo cáo nhanh kỳ vé in pdf
+const useExportPdfReturnedTicketZonePeriodReportQuery = (params : {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
+  return useQuery({
+      queryKey: [TicketReturnOrderQueryKey.exportPdfReturnedTicketZonePeriodReport, params],
+      queryFn: () =>  {
+           try {
+      const response = TicketReturnOrderCompanyService.exportPdfReturnedTicketZonePeriodReport(params)
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+// Báo cáo tiêu thụ kỳ vé xuất excel
+const useExportExcelTicketPeriodConsumedReportQuery = (params : {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
+  return useQuery({
+      queryKey: [TicketReturnOrderQueryKey.exportExcelTicketPeriodConsumedReport, params],
+      queryFn: () =>  {
+           try {
+      const response = TicketReturnOrderCompanyService.exportExcelTicketPeriodConsumedReport(params)
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+// Báo cáo tổng hợp kết quả tiêu thụ vé excel
+const useExportExcelTicketConsumptionResultSummaryReportQuery = (params : {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
+  return useQuery({
+      queryKey: [TicketReturnOrderQueryKey.exportExcelTicketConsumptionResultSummaryReport, params],
+      queryFn: () =>  {
+           try {
+      const response = TicketReturnOrderCompanyService.exportExcelTicketConsumptionResultSummaryReport(params)
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+// Báo cáo tổng hợp kết quả tiêu thụ vé in pdf
+const useExportPdfTicketConsumptionResultSummaryReportQuery = (params : {ticketPeriodId?: string, agencyId?: string, provinceId?: string}) => {
+  return useQuery({
+      queryKey: [TicketReturnOrderQueryKey.exportPdfTicketConsumptionResultSummaryReport, params],
+      queryFn: () =>  {
+           try {
+      const response = TicketReturnOrderCompanyService.exportPdfTicketConsumptionResultSummaryReport(params)
+        return response;
+      } catch (error:any) {
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+
 export const useTicketReturnOrderCompany = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketReturnOrderQueryKey[]) =>
@@ -146,6 +294,13 @@ export const useTicketReturnOrderCompany = () => {
     useGetReturnAtZoneReportReturnAtZoneReport,
     useGetTicketConsumptionResultSummaryReport,
     useGetTicketPeriodConsumedReport,
-    useGetReturnedTicketZonePeriodReport
+    useGetReturnedTicketZonePeriodReport,
+    useExportExcelReturnedTicketZonePeriodReport,
+    useExportExcelReturnAtZoneReportQuery,
+    useExportExcelReturnedTicketZonePeriodReportQuery,
+    useExportPdfReturnedTicketZonePeriodReportQuery,
+    useExportExcelTicketPeriodConsumedReportQuery,
+    useExportExcelTicketConsumptionResultSummaryReportQuery,
+    useExportPdfTicketConsumptionResultSummaryReportQuery
   };
 };

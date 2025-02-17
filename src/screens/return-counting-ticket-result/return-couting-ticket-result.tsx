@@ -5,7 +5,7 @@ import MobileHeader from "@/src/components/ui/header/header";
 import { useReturnCountingTicket } from '@/src/hooks/domain/return-counting-ticket-result/useReturnCountingTicketResult';
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { Paths } from '@/src/navigation/paths';
-import { RootStackParamList } from "@/src/navigation/types";
+import {Actions, RootStackParamList} from "@/src/navigation/types";
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -13,13 +13,13 @@ import {
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
     ActionsheetItem,
-    ActionsheetItemText,
+    ActionsheetItemText, AddIcon,
     Box,
     Button,
     ButtonText,
     ChevronLeftIcon,
     ChevronRightIcon,
-    Divider,
+    Divider, Fab, FabIcon,
     HStack,
     Icon,
     Input,
@@ -70,8 +70,8 @@ const ReturnCountingTicketResultScreen = () => {
     const { data: ticketPeriods } = userGetAllTicketPeriod();
     // const { useCommonCodeById } = useCommonCode();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const navigate = () => {
-        // navigation.navigate(Paths.CreateTicketReturnOrderCompanyScreen, { action: Actions.New });
+    const onNew = () => {
+        navigation.navigate(Paths.CreateReturnCountingTicketResultScreen, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailReturnCountingTicketResultScreen, { id });
@@ -208,14 +208,14 @@ const ReturnCountingTicketResultScreen = () => {
                 )
                 }
             </VStack>
-            {/* <Fab
+            <Fab
                 size="lg"
-                className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800"
+                className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
-                onPress={navigate}
+                onPress={onNew}
             >
-                <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab> */}
+                <FabIcon onPress={onNew} as={AddIcon} className="h-4 w-4" />
+            </Fab>
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">

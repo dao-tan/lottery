@@ -1,4 +1,4 @@
-import React, { } from "react";
+import React, { useCallback, useState } from "react";
 import {
     HStack,
     Text,
@@ -10,6 +10,7 @@ import {
     AvatarImage,
     ScrollView,
     Box,
+    RefreshControl,
 } from "../../components/ui";
 import {
     ClipboardCheck,
@@ -37,7 +38,7 @@ import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 
 const TicketReturnScreen = () => {
     const { useGetMenuPage } = useMenuPage();
-    const { data: menuPermissions, isLoading } = useGetMenuPage();
+    const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
@@ -66,6 +67,13 @@ const TicketReturnScreen = () => {
         },
         //Màn hình kiểm đếm vé trả lại
         {
+            icon: Monitor,
+            label: t('lottery.returnTicketCountingScreen'),
+            path: Paths.ReturnTicketCountingScreen,
+            link: "/return-ticket-counting-screen"
+        },
+        //Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)
+        {
             icon: ClipboardTypeIcon,
             label: t('lottery.returnTicketCountingResult'),
             path: Paths.ReturnCountingTicketResultScreen,
@@ -79,12 +87,6 @@ const TicketReturnScreen = () => {
             link: "/ticket-return-deliveries"
         },
 
-        {
-            icon: Monitor,
-            label: t('lottery.returnTicketCountingScreen'),
-            path: Paths.ReturnTicketCountingScreen,
-            link: "/return-ticket-counting-screen"
-        },
     ];
     const options2 = [
         //Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết
@@ -137,6 +139,14 @@ const TicketReturnScreen = () => {
         menuPermissions: menuPermissions,  // Array of menu permission data,
         menu: 'nav.recoverUnsoldTicketsFromAgents' // Menu key
     });
+    const [refreshing, setRefreshing] = useState(false);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await getMenu();
+        }, 2000);
+    }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <HStack className="justify-between items-center" >
@@ -156,7 +166,9 @@ const TicketReturnScreen = () => {
                     </VStack>
                 </HStack>
             </HStack>
-            <ScrollView >
+            <ScrollView refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
                 <VStack className="gap-5">
                     {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
                     {filteredOptions2.length > 0 && <DashboardOptions options={filteredOptions2} />}

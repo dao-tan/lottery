@@ -107,7 +107,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
     const { useGetAllTicketRewardOrderDeliveryQuery, useTicketRewardOrderDeliveryByIdQuery } = useTicketRewardOrderDeliveryAgency();
-    const { data, isLoading: isTicketRewardOrderDeliveriesLoading, isError: isTicketRewardOrderDeliveriesError, isSuccess: isTicketRewardOrderDeliveriesSuccess } = useGetAllTicketRewardOrderDeliveryQuery({ status: 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE' });
+    const { data, isLoading: isTicketRewardOrderDeliveriesLoading, isError: isTicketRewardOrderDeliveriesError, isSuccess: isTicketRewardOrderDeliveriesSuccess } = useGetAllTicketRewardOrderDeliveryQuery({ status: 'TICKET_REWARDED_ORDER_DELIVERY_STATUS_DONE', isTicketRewardedWorkOrder: true });
     const [ticketRewardOrderDeliveries, setTicketRewardOrderDeliveries] = useState<TicketRewardedOrderDeliveryRes[]>();
     const { data: ticketRewardOrderDeliveryByIdRes, isSuccess: isTicketRewardOrderDeliverySuccess } = useTicketRewardOrderDeliveryByIdQuery(ticketRewardedOrderDeliveryId);
     const { useGetAllUserQuery } = useUser();
@@ -115,7 +115,6 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
     const { useTicketRewardWordOrderByIdQuery, useUpdateTicketRewardWorkOrderMutation, useCreateTicketRewardWorkOrderMutation } = useTicketRewardWorkOrder();
     const { data: res, isSuccess: isDetailSuccess } =
         action === Actions.Edit ? useTicketRewardWordOrderByIdQuery(route.params?.id!) : { data: null, };
-    const [searchText, setSearchText] = useState('');
     const [filteredUsers, setFilteredUsers] = useState(users);
     const { useGetUserOfDepartmentQuery } = useDepartment();
     const { data: departmentUsers, isSuccess: isUserDepartmentSuccess, isLoading: isUserDepartmentLoading, } = useGetUserOfDepartmentQuery("06");
@@ -308,7 +307,6 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
         );
     };
     const handleSearch = (text: string) => {
-        setSearchText(text);
         if (!users) return;
         const filtered = users!.filter((user) =>
             user?.fullName?.toLowerCase().includes(text.toLowerCase()) ||
@@ -433,7 +431,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                         className="w-full ios:pb-20 android:pb-10"
                                         name="deliveryByUserFullName"
                                         control={control}
-                                        label="lottery.shipper"
+                                        label={t("lottery.shipper")}
                                         type="select"
                                         isReadOnly={isLoading}
                                         isRequired={true}
@@ -479,7 +477,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             }}
                                         />
                                     </Textarea>
-                                    {/* <VStack className="gap-3">
+                                    {/* <VStack className="gap-2">
                                         <HStack className=" flex justify-between">
                                             <HStack>
                                                 <Text
@@ -549,7 +547,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 
                 {tabIndex == 1 && (
                     isTicketRewardOrderDeliveriesLoading || isUserDepartmentLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                        <VStack className="flex-1 gap-3">
+                        <VStack className="flex-1 gap-2">
                             <ScrollView >
                                 <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
                                     <HStack className="flex justify-between items-center">
@@ -567,7 +565,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             console.log('e', e);
 
                                             return (
-                                                <VStack key={index} className="gap-3 py-4">
+                                                <VStack key={index} className="gap-2">
                                                     <HStack className="justify-between ">
                                                         <VStack className="gap-2">
                                                             <Text className="text-md font-medium text-typography-900">
@@ -588,7 +586,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                                     </HStack>
                                                     <CmInput
                                                         className="w-full ios:pb-20 android:pb-10"
-                                                        label="lottery.shipper"
+                                                        label={t("lottery.shipper")}
                                                         type="select"
                                                         isReadOnly={isLoading}
                                                         isRequired={true}
@@ -676,7 +674,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                         ) : (
                             <VStack>
                                 {filteredUsers?.map((e, index) => (
-                                    <VStack className="gap-3 w-full" key={e.id || index}>
+                                    <VStack className="gap-2 w-full" key={e.id || index}>
                                         <Pressable onPress={() => {
                                             if (!values.includes(e.id)) {
                                                 setValues([...values, e.id]);
@@ -687,7 +685,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                                             }
                                         }}>
                                             <HStack>
-                                                <HStack className="gap-3">
+                                                <HStack className="gap-2">
                                                     <Checkbox
                                                         size="md"
                                                         isInvalid={false}

@@ -277,7 +277,7 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                     label="lottery.ticketRewardOrderCode"
                                     handleKeyPress={handleKeyPress}
                                     errors={errors}
-                                    isReadOnly={isLoading || action == Actions.Edit}
+                                    isReadOnly={true}
                                     validationSchema={customerCreateSchema}
                                     onInputChange={function (value: string): void {
                                         createReq.ticketRewardedOrderDeliveryId = value.trim()

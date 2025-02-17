@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StatusBar, Platform } from "react-native";
+import { StatusBar, Platform, ActivityIndicator } from "react-native";
 import {
   Plus,
   MessageCircle,
@@ -7,8 +7,18 @@ import {
   SlidersHorizontal,
   PrinterIcon,
   PieChartIcon,
+  HomeIcon,
+  FolderIcon,
 } from "lucide-react-native";
-import { Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText } from "../../components/ui";
+import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerContent,
+  DrawerHeader,
+  DrawerCloseButton,
+  DrawerBody,
+  DrawerFooter, Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText, HStack, ImageBackground, Icon
+} from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
 import React from "react";
@@ -20,9 +30,16 @@ import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
 import ReportScreen from "./report-screen";
 import * as Updates from 'expo-updates';
+import BudgetScreen from "./budget";
 
 
 const bottomTabs = [
+  // {
+  //   icon: HomeIcon,
+  //   label: t('lottery.home'),
+  //   screen: <Home />,
+  //   permission: null, // Requires `nav.rewardControl` permission
+  // },
   {
     icon: SlidersHorizontal,
     label: t('lottery.reward'),
@@ -55,6 +72,12 @@ const bottomTabs = [
     permission: 'nav.reports', // Always visible
   },
   {
+    icon: FolderIcon,
+    label: t('lottery.budget'),
+    screen: <BudgetScreen />,//tu them vao
+    permission: 'Ngân quỹ', // Always visible
+  },
+  {
     icon: User,
     label: t('lottery.another'),
     screen: <MobileProfilePage />,
@@ -64,10 +87,12 @@ const bottomTabs = [
 ];
 
 const BottomTab = () => {
-  const [activeTab, setActiveTab] = React.useState(t('lottery.reward'));
+
   const { useGetMenuPage } = useMenuPage();
-  const { data: menuPermissions, isLoading } = useGetMenuPage();
+  const { data: menuPermissions, isLoading, isSuccess: isGetMenuSuccess } = useGetMenuPage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [showDrawer, setShowDrawer] = useState(false)
+  const [isLoadingUpdate, setIsLoadingUpdate] = useState(false);
 
   useEffect(() => {
     if (Platform.OS === "web") {
@@ -80,7 +105,9 @@ const BottomTab = () => {
       !tab.permission || // Include if no specific permission is required
       menuPermissions?.some((permission) => permission.title === tab.permission)
   );
-
+  const [activeTab, setActiveTab] = useState(
+    filteredTabs.length > 0 ? filteredTabs[0].label : t('lottery.profile')
+  );
   const activeScreen = filteredTabs.find((tab) => tab.label === activeTab)?.screen;
 
   const checkForUpdates = async () => {
@@ -95,6 +122,7 @@ const BottomTab = () => {
         }
       }
     } catch (e) {
+      setIsDialogOpen(false);
       console.error('Error checking for updates:', e);
     }
   };
@@ -102,11 +130,33 @@ const BottomTab = () => {
   useEffect(() => {
     checkForUpdates();
   }, []);
+  // useEffect(() => {
+  //   if (isGetMenuSuccess && filteredTabs.length > 0) setActiveTab(filteredTabs[0].label)
+  // }, [filteredTabs, isGetMenuSuccess]);
+  const handleUpdate = async () => {
+    try {
+      setIsLoadingUpdate(true)
+      await Updates.fetchUpdateAsync();
+      await Updates.reloadAsync();
+      setIsDialogOpen(false);
+      setIsLoadingUpdate(false)
+    } catch (e) {
+      setIsDialogOpen(false);
+      setIsLoadingUpdate(false)
+    }
+  }
   return (
     <Box className="flex-1">
       <StatusBar />
+      <Image
+        source={require("@/assets/images/banner.jpg")}
+        className="w-full"
+        alt="Radial Gradient"
+        resizeMode="contain"
+      />
       <Box className="flex-1">{activeScreen}</Box>
-      <Box className="p-4 -mt-4 items-center w-full flex border-t border-outline-50">
+      <Box className="p-4 items-center w-full flex border-t border-outline-50">
+
         <MobileBottomTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}
@@ -118,13 +168,14 @@ const BottomTab = () => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <Heading className="text-typography-950 font-semibold" size="md">
-              Cập nhật ứng dụng?
+              {t("lottery.updateTheApplication")}
             </Heading>
           </AlertDialogHeader>
           <AlertDialogBody className="mt-3 mb-4">
             <Text size="sm">
-              Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?
+              {!isLoadingUpdate ? t("lottery.newUpdateAvailable") : t("lottery.theApplicationIsBeingUpdated")}
             </Text>
+
           </AlertDialogBody>
           <AlertDialogFooter className="">
             <Button
@@ -132,20 +183,21 @@ const BottomTab = () => {
               action="secondary"
               onPress={() => setIsDialogOpen(false)}
               size="sm"
+              disabled={isLoadingUpdate}
             >
-              <ButtonText>{t('lottery.cancel')}</ButtonText>
+              {!isLoadingUpdate ? <ButtonText>{t('lottery.cancel')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
             </Button>
-            <Button size="sm" onPress={async () => {
-              await Updates.fetchUpdateAsync();
-              await Updates.reloadAsync();
-              setIsDialogOpen(false);
+            <Button size="sm" disabled={isLoadingUpdate} onPress={() => {
+              handleUpdate();
             }}>
-              <ButtonText>{t('lottery.update')}</ButtonText>
+              {/* <ButtonText>{t('lottery.update')}</ButtonText> */}
+              {!isLoadingUpdate ? <ButtonText>{t('lottery.update')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Box>
+    </Box >
   );
 };
 export default BottomTab;

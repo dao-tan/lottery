@@ -36,7 +36,7 @@ import {
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ActivityIndicator, Keyboard } from "react-native";
 import { z } from "zod";
@@ -46,7 +46,6 @@ import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/C
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { QrCodeIcon } from "lucide-react-native";
 import CalendarPicker from "../../components/system/calendar/calendar";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
@@ -66,7 +65,7 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 import { isNullOrWhiteSpace } from "../../common/util/util";
 
 const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const [tabIndex, setTabIndex] = useState(0);
     const action = route.params.action;
     const customerCreateSchema = z.object({
         ticketRewardedOrderId: z.string(),//MA BANG KE
@@ -94,7 +93,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const { useGetAllUserQuery } = useUser();
     const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, refetch: getAllUser } = useGetAllUserQuery();
     const { data: ticketTypes, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
-    const [ticketRewardedOrderReq, setTicketRewardedOrderReq] = React.useState<TicketRewardedOrderReq>({
+    const [ticketRewardedOrderReq, setTicketRewardedOrderReq] = useState<TicketRewardedOrderReq>({
         ticketRewardedOrderId: null,
         ticketRewardedOrderDate: new Date().toISOString(),
         statusId: 'TICKET_REWARD_ORDER_STATUS_NEW',
@@ -138,8 +137,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
     const { getByTicketTypePriceIdQuery } = usePrizeStructure();
     const [ticketTypePriceId, setTicketTypePrizeId] = useState<string>('');
     const { data: prizeStructureByIdRes, error: prizeStructureByIdIsError, isLoading: prizeStructureIsLoading, isSuccess: typePrizeSuccess, refetch: getPrizeStructure } = getByTicketTypePriceIdQuery(ticketTypePriceId);
-    const [values, setValues] = React.useState<string[]>([])
-    const [listOfScannedTickets, setListOfScannedTickets] = React.useState<string[]>([])
+    const [values, setValues] = useState<string[]>([])
+    const [listOfScannedTickets, setListOfScannedTickets] = useState<string[]>([])
     const toast = useToast();
     const [showSelected, setShowSelected] = useState(false);
     const prizeStructureDetails = showSelected
@@ -147,6 +146,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             values.includes(e.prizeStructureDetailId)
         )
         : prizeStructureByIdRes?.prizeStructureDetails;
+
     const onSubmit = async (data: LoginSchemaType) => {
         console.log(ticketRewardedOrderReq);
 
@@ -194,7 +194,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
         }
 
     };
-    const [showActionSheet, setShowActionSheet] = React.useState(false)
+    const [showActionSheet, setShowActionSheet] = useState(false)
     const handleClose = () => {
         setShowActionSheet(false);
         setIsDialogOpenError(false);
@@ -558,7 +558,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             onScanTicket(e);
         }} onClose={() => setScannerOpen(false)} />)
     }
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         getAllAgency();
         getAllCustomerType();
         getAllUser();
@@ -594,7 +594,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                         label="lottery.ticketRewardOrderCode"
                                         handleKeyPress={handleKeyPress}
                                         errors={errors}
-                                        isReadOnly={isLoading || action == Actions.Edit}
+                                        isReadOnly={true}
                                         validationSchema={customerCreateSchema}
                                         onInputChange={function (value: string): void {
                                             ticketRewardedOrderReq.ticketRewardedOrderId = value
@@ -935,13 +935,6 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
-
-                    {/* <Box className="px-4 py-2">
-                        <Button onPress={handleClose} variant="outline" className="self-end">
-                            <ButtonText>{t('lottery.close')}</ButtonText>
-                        </Button>
-                    </Box> */}
-
                     <Box className=" w-full">
                         <HStack
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
@@ -974,51 +967,6 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                             </HStack>
                         </HStack>
                     </Box>
-                    {/* <ScrollView className="w-full" scrollEnabled={true}>
-                        {
-                            prizeStructureDetails?.map((e, index) => (
-                                <VStack>
-                                    <Text>{e.prizeName}</Text>
-                                    <Checkbox
-                                        size="md"
-                                        isInvalid={false}
-                                        isChecked={values.includes(e.prizeStructureDetailId)}
-                                        isDisabled={false}
-                                        value={''}
-                                        onChange={(value) => {
-                                            if (!values.includes(e.prizeStructureDetailId)) {
-                                                setValues([...values, e.prizeStructureDetailId]);
-                                                setSelectedRewards((prevState) => [
-                                                    ...prevState,
-                                                    {
-                                                        prizeStructureDetailId: e.prizeStructureDetailId,
-                                                        ticketQuantity: 0,
-                                                        prizePrice: e.prizePrice ?? 0,
-                                                        prizeName: e.prizeName ?? '',
-                                                    },
-                                                ]);
-                                            } else {
-                                                setValues((prev) =>
-                                                    prev.filter((item) => item !== e.prizeStructureDetailId)
-                                                );
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.filter(
-                                                        (item) => item.prizeStructureDetailId !== e.prizeStructureDetailId
-                                                    )
-                                                );
-                                            }
-                                        }}
-                                    >
-                                        <CheckboxIndicator>
-                                            <CheckboxIcon as={CheckIcon} />
-                                        </CheckboxIndicator>
-                                    </Checkbox>
-                                </VStack>
-
-
-                            ))
-                        }
-                    </ScrollView> */}
                     <ScrollView className="w-full" scrollEnabled={true}>
                         {prizeStructureDetails?.map((e, index) => (
                             <VStack key={index} className="p-2 gap-5">
@@ -1093,81 +1041,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                         </Pressable>
                                     </HStack>
                                     <HStack className="flex-1 gap-2 items-center">
-                                        {/* <Pressable
-                                            onPress={() => {
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.map((item) =>
-                                                        item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                            ? {
-                                                                ...item,
-                                                                ticketQuantity: Math.max((item.ticketQuantity ?? 0) - 1, 0), // Không cho giảm dưới 0
-                                                            }
-                                                            : item
-                                                    )
-                                                );
-                                            }}
-                                        >
-                                            <Icon as={CircleMinus} className="text-typography-500 w-7 h-7" />
-                                        </Pressable>
-
-                                        <TextInput
-                                            style={{
-                                                width: 100,
-                                                height: 35,
-                                                borderWidth: 1,
-                                                borderColor: values.includes(e.prizeStructureDetailId)
-                                                    ? 'gray'
-                                                    : 'lightgray',
-                                                borderRadius: 4,
-                                                paddingLeft: 10,
-                                                paddingRight: 10,
-                                                backgroundColor: values.includes(e.prizeStructureDetailId)
-                                                    ? 'white'
-                                                    : '#f0f0f0',
-                                            }}
-                                            value={
-                                                filterQuantity(e.prizeStructureDetailId)
-                                            }
-                                            editable={values.includes(e.prizeStructureDetailId)}
-                                            onChangeText={(text) => {
-                                                const value = parseInt(text, 10);
-                                                if (!text) {
-                                                    setSelectedRewards((prevState) =>
-                                                        prevState.map((item) =>
-                                                            item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                                ? { ...item, ticketQuantity: 0 }
-                                                                : item
-                                                        )
-                                                    );
-                                                    return;
-                                                }
-                                                if (!isNaN(value)) {
-                                                    setSelectedRewards((prevState) =>
-                                                        prevState.map((item) =>
-                                                            item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                                ? { ...item, ticketQuantity: value }
-                                                                : item
-                                                        )
-                                                    );
-                                                }
-                                            }}
-                                            keyboardType="numeric"
-
-                                        />
-                                        <Pressable
-                                            onPress={() => {
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.map((item) =>
-                                                        item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                            ? { ...item, ticketQuantity: (item.ticketQuantity ?? 0) + 1 }
-                                                            : item
-                                                    )
-                                                );
-                                            }}
-                                        >
-                                            <Icon as={CirclePlus} className="text-typography-500 w-7 h-7" />
-                                        </Pressable> */}
-                                        <CurrencyInput isDisabled={values.includes(e.prizeStructureDetailId)} className="w-full" value={
+                                        <CurrencyInput isDisabled={!values.includes(e.prizeStructureDetailId)} className="w-full" value={
                                             filterQuantity(e.prizeStructureDetailId) ?? 0
                                         } onChange={(value) => {
                                             setSelectedRewards((prevState) =>

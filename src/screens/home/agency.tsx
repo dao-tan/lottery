@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import {
     Avatar,
     AvatarFallbackText,
@@ -7,6 +7,7 @@ import {
     HStack,
     Icon,
     Pressable,
+    RefreshControl,
     ScrollView,
     Text,
     VStack,
@@ -24,27 +25,27 @@ import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permis
 
 const AgencyScreen = () => {
     const { useGetMenuPage } = useMenuPage();
-    const { data: menuPermissions, isLoading } = useGetMenuPage();
+    const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
         {
             icon: BookCheckIcon,
-            label: "Thông tin\nđại lý",
+            label: t("lottery.agencyInfo"),
             path: Paths.AgencyInfoScreen,
             link: "/agency-info"
         },
         {
             icon: ClipboardCheck,
-            label: "Bảng kê\nvé trúng",
+            label: t("lottery.ticketRewardOrder"),
             path: Paths.TicketRewardOrderAgencyScreen,
             link: "/ticket-reward-orders-agency"
 
         },
         {
             icon: SquareArrowDownLeft,
-            label: t('Bảng kê\nvé ế'),
+            label: t("lottery.ticketReturnOrder"),
             path: Paths.TicketReturnOrderAgencyScreen,
             link: "/agency-ticket-return-order"
         },
@@ -53,14 +54,14 @@ const AgencyScreen = () => {
     const options2 = [
         {
             icon: BarChartIcon,
-            label: "Báo cáo Bảng kê chi tiết vé trả lại",
+            label: t("lottery.ticketReturnCountingByAgencyReport"),
             path: Paths.TicketReturnCountingCurrentAgencyReportScreen,
             link: '/ticket-return-counting-current-agency-report'
         },
 
         {
             icon: PieChartIcon,
-            label: "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết",
+            label: t("lottery.agencyTraditionalTicketNonConsumedResultReport"),
             path: Paths.TicketNonConsumedResultByTicketPeriodReportScreen,
             link: '/ticket-non-consumpted-result-by-ticket-period-report'
 
@@ -76,6 +77,14 @@ const AgencyScreen = () => {
         menuPermissions: menuPermissions,  // Array of menu permission data
         menu: 'nav.agency' // Menu key
     });
+    const [refreshing, setRefreshing] = useState(false);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await getMenu();
+        }, 2000);
+    }, []);
     return (
         <VStack className="p-4 h-full gap-4">
             <HStack className="justify-between items-center" >
@@ -95,7 +104,9 @@ const AgencyScreen = () => {
                     </VStack>
                 </HStack>
             </HStack>
-            <ScrollView >
+            <ScrollView refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
                 <VStack className="gap-5">
                     {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
                     {filteredOptions2.length > 0 && <DashboardOptions options={filteredOptions2} />}

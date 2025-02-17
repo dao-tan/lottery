@@ -1,0 +1,562 @@
+﻿import {
+    Actionsheet,
+    ActionsheetBackdrop,
+    ActionsheetContent,
+    ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetItem,
+    ActionsheetItemText,
+    AlertDialog,
+    AlertDialogBackdrop,
+    AlertDialogBody,
+    AlertDialogCloseButton,
+    AlertDialogContent,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    Box,
+    Button,
+    ButtonText,
+    CloseIcon,
+    Divider,
+    HStack,
+    Heading,
+    Icon,
+    Menu,
+    MenuItem,
+    MenuItemLabel,
+    Pressable,
+    ScrollView,
+    Text,
+    Toast,
+    ToastTitle,
+    TrashIcon,
+    VStack,
+    View,
+    useToast
+} from "@common-ui";
+import { t } from "i18next";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
+import MobileHeader from "../../components/ui/header/header";
+
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import { Footer } from "@expo/html-elements";
+import { RouteProp, useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Edit } from "lucide-react-native";
+import moment from "moment/moment";
+import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
+import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
+import { CmActivity } from "../../components/system/activity/activity";
+import { CmDocument } from "../../components/system/document/document";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import Refresh from "../../components/ui/error/error";
+import { TicketRewardedOrderDetailRes, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
+import { Paths } from "../../navigation/paths";
+import { Actions, RootStackParamList } from "../../navigation/types";
+import * as SunmiPrinterLibrary from '../../index';
+import { CashDepositOrderStatusUpdateReq } from "../../hooks/domain/cash-deposit-order/types";
+import { useCashTransferFundOrder } from "../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder";
+import { CashTransferFundOrderDetailRes } from "../../hooks/domain/cash-transfer-fund-order/types";
+const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
+    const [tabIndex, setTabIndex] = useState(0);
+    const [isLoadingPrint, setIsLoadingPrint] = useState(false);
+    const [isShare, setIsShare] = useState(false);
+    const { useCashTransferFundOrderById, useUpdateStatusCashTransferFundOrder, useDeleteCashTransferFundOrder } = useCashTransferFundOrder();
+    const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashTransferFundOrderById(route.params.id);
+    // const { mutateAsync: exportHtmlFormAsync, } = useExportHtmlForm();
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const { mutateAsync: updateStatusAsync } = useUpdateStatusCashTransferFundOrder();
+    const { mutateAsync: deleteAsync } = useDeleteCashTransferFundOrder();
+    const navigateToEdit = (id: string) => {
+        navigation.navigate(Paths.CreateCashTransferFundOrder, { action: Actions.Edit, id: id });
+    };
+    const toast = useToast()
+    const [refreshing, setRefreshing] = useState(false);
+    const [isDelete, setIsDelete] = useState(false);
+    const [isRecall, setIsRecall] = useState(false);
+
+    const handleUpdateStatus = async (status: string) => {
+        const req = res as CashDepositOrderStatusUpdateReq;
+        req.statusId = status ?? 'CASH_TRANSFER_FUND_ORDER_STATUS_NEW';
+        if (!res.cashTransferFundOrderId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        try {
+            await updateStatusAsync({ id: res.cashTransferFundOrderId!, body: req });
+            setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false)
+        } catch (e) {
+            alert('Lỗi khởi tạo quy trình duyệt, vui lòng thử lại sau');
+            console.log(e);
+        }
+    }
+    const handleDelete = async () => {
+        if (!res.cashTransferFundOrderId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        await deleteAsync({ id: res.cashTransferFundOrderId! });
+        navigation.goBack();
+    }
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
+    }, []);
+    const navigateToEditCashDepositOrder = (id: string) => {
+        navigation.navigate(Paths.CreateCashDepositOrder, { action: Actions.Edit, id: id });
+    };
+    const navigateToCashDepositOder = (cashTransferFundOrderId: string) => {
+        navigation.navigate(Paths.CreateCashDepositOrder, { action: Actions.New, type: 'ADD-DETAIL', cashTransferFundOrderId: cashTransferFundOrderId });
+    };
+    return (
+        <View className="h-full w-full bg-background-0">
+            <VStack className="flex-1 gap-2">
+                <Box>
+                    <MobileHeader
+                        title={t('lottery.cashTransferFundOrder')}
+                        rightComponent={
+                            res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_DONE"
+                                ? null
+                                :
+                                res?.cashTransferFundOrderId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res?.cashTransferFundOrderId!)}>
+                                        <Icon as={Edit} className="text-primary" size='xl' />
+                                    </Pressable>
+                                ) : null
+                        }
+                    />
+
+                </Box>
+                <CustomSegmentedControl
+                    values={[
+                        t('lottery.detail'),
+                        t('lottery.cashDepositOrder'),
+                        t('lottery.document'),
+                        t('lottery.diary'),
+                    ]}
+                    selectedIndex={tabIndex}
+                    // tintColor="#0093D8" // Màu tab được chọn
+                    // backgroundColor="#F3F4F6" // Màu nền cho toàn bộ
+                    onChange={
+                        setTabIndex}
+                />
+                {tabIndex == 0 && (
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : !isSuccess ? null : (
+                        <VStack className="h-full flex-1">
+                            <ScrollView refreshControl={
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            }>
+                                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                                    <Text className="text-slate-800 font-semibold text-lg"
+                                    >
+                                        {t('lottery.general')}
+                                    </Text>
+                                    <Divider />
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.recordCode')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.cashTransferFundOrderId}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-2">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.recordDate')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {
+                                                    res?.cashTransferFundOrderDate ? moment(res?.cashTransferFundOrderDate).format('DD/MM/YYYY') : '_'
+                                                }
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.region')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.zoneName}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-2">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.status')}
+                                            </Text>
+                                            <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />
+                                        </VStack>
+                                    </HStack>
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.deliver')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.deliveredUserName ?? '_'}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-2">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.position')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.deliveredUserJobTitle ?? '_'}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.receiveBy')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.receivedUserName ?? '_'}
+                                            </Text>
+                                        </VStack>
+
+                                        <VStack className="flex-1 gap-2">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.position')}
+                                            </Text>
+                                            <Text
+                                                numberOfLines={2} // Limit to 2 lines
+                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                            >
+                                                {res?.receivedUserJobTitle ?? '_'}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+
+                                    <HStack className="gap-2">
+                                        <VStack>
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('lottery.description')}
+                                            </Text>
+                                            <Text
+                                            >
+                                                {res?.remark ?? ''}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+                                    <Text className="text-slate-800 font-semibold text-md italic"
+                                    >
+                                        {t('lottery.actualAmountPaidFund')}: {res.actualAmountPaidFund ? toDotNumberUnit(res.actualAmountPaidFund) : '_'}
+                                    </Text>
+                                </VStack>
+                                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                                    <Text className="text-slate-800 font-semibold text-lg"
+                                    >
+                                        {t('lottery.handoverInformation*')}
+                                    </Text>
+                                    <Divider />
+                                    {
+                                        res.details.map((item, index) => <VStack key={index} className="justify-between gap-5" space="sm">
+                                            <Text className="text-md font-medium text-typography-900">
+                                                {index + 1}. {t('lottery.rewardedOrder')}: {item.cashDepositOrderId ?? '_'}
+                                            </Text>
+                                            <HStack className="gap-2">
+                                                <VStack className="flex-1 gap-2">
+                                                    <Text
+                                                        className="font-medium text-slate-500"
+                                                    >
+                                                        {t('lottery.agencyName')}
+                                                    </Text>
+                                                    <Text
+                                                        numberOfLines={2} // Limit to 2 lines
+                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    >
+                                                        {item?.businessAgencyName ?? '_'}
+                                                    </Text>
+                                                </VStack>
+                                                <VStack className="flex-1 gap-2">
+                                                    <Text
+                                                        className="font-medium text-slate-500"
+                                                    >
+                                                        {t('lottery.cash')}
+                                                    </Text>
+                                                    <Text
+                                                        numberOfLines={2} // Limit to 2 lines
+                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    >
+                                                        {item.cashDepositTotalAmount ? toDotNumberUnit(item.cashDepositTotalAmount) : '_'}
+                                                    </Text>
+                                                </VStack>
+                                            </HStack>
+                                            <Text className="text-slate-800 font-semibold text-md italic"
+                                            >
+                                                {t('lottery.recordAccordingToCashStatement')}
+                                            </Text>
+                                            <HStack className="gap-2">
+                                                <VStack className="flex-1 gap-2">
+                                                    <Text
+                                                        className="font-medium text-slate-500"
+                                                    >
+                                                        {t('lottery.redundantAmount')}
+                                                    </Text>
+                                                    <Text
+                                                        numberOfLines={2}
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {item.redundantAmount ? toDotNumberUnit(item.redundantAmount) : '_'}
+                                                    </Text>
+                                                </VStack>
+                                                <VStack className="flex-1 gap-2">
+                                                    <Text
+                                                        className="font-medium text-slate-500"
+                                                    >
+                                                        {t('lottery.payForOther')}
+                                                    </Text>
+                                                    <Text
+                                                        numberOfLines={2}
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {item.paymentOther ? toDotNumberUnit(item.paymentOther) : '_'}
+                                                    </Text>
+                                                </VStack>
+                                            </HStack>
+                                            <Divider />
+                                        </VStack>)
+                                    }
+                                </VStack>
+                            </ScrollView>
+                        </VStack>
+                    )
+                )}
+                {tabIndex == 1 && (
+                    <VStack className="flex-1 gap-2">
+                        <Button
+                            className="mx-3"
+                            size="md"
+                            variant="solid"
+                            onPress={() => navigateToCashDepositOder(res.cashTransferFundOrderId)}
+                        >
+                            <ButtonText>{t('lottery.add')}</ButtonText>
+                        </Button>
+                        <FlatList
+                            data={res.details}
+                            renderItem={({ item, index }) => winningPrizeItem({ item, index, onNavigate: navigateToEditCashDepositOrder })}
+                            keyExtractor={(item, index) => `${index}`}
+                            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+                        />
+                        <HStack className="text-lg px-4 py-4 justify-between bg-white border-t border-border-300 fixed bottom-0 left-0 right-0">
+                            <Text className="text-slate-800 font-semibold">
+                                {t('lottery.total')}
+                            </Text>
+                            <Text className="text-slate-800 text-base font-semibold">
+                                {res.totalAmount ? toDotNumberUnit(res.totalAmount) : '_'}
+                            </Text>
+                        </HStack>
+                    </VStack>
+                )}
+
+
+
+                {tabIndex == 2 &&
+                    (
+                        isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                            res?.cashTransferFundOrderId ?
+                                <CmDocument pageId='PAGE_COLUMN_CONFIG_CASH_TRANSFER_FUND_ORDER' pageKey={res?.cashTransferFundOrderId ?? ''} />
+                                : null
+                        ))
+                }
+
+                {tabIndex == 3 && (
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                        res?.cashTransferFundOrderId ?
+                            <CmActivity pageId={"PAGE_COLUMN_CONFIG_CASH_TRANSFER_FUND_ORDER"} pageKey={res?.cashTransferFundOrderId ?? ''} />
+                            : null
+                    )
+
+                )
+                }
+
+            </VStack>
+            {(res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_DONE") && <Footer>
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : <View className="pt-4  bg-white border-t border-border-300">
+                    {
+                        <HStack className="justify-evenly items-center">
+                            {
+                                res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_DONE"
+                                    ? null
+                                    : (
+                                        <VStack className="gap-2 items-center">
+                                            <Pressable onPress={() => setIsDelete(true)}>
+                                                <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                            </Pressable>
+                                            <Text className="text-sm text-red-600">
+                                                {t('lottery.delete')}
+                                            </Text>
+                                        </VStack>
+                                    )
+                            }
+                        </HStack>
+                    }
+                </View>
+                }
+            </Footer>}
+        </View>
+
+    );
+
+};
+const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
+    return (
+        <Menu
+            key={statusId}
+            placement="top"
+            offset={5}
+            disabledKeys={[statusId]}
+            trigger={({ ...triggerProps }) => (
+                <Button
+                    className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_NEW'
+                        ? 'bg-gray-700'
+                        : statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED'
+                            ? 'bg-cyan-700'
+                            : statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE'
+                                ? 'bg-green-600'
+                                : ''
+                        }`}
+                    {...triggerProps}
+                >
+                    <ButtonText className="text-typography-0">{t(statusName)}</ButtonText>
+                </Button>
+            )}
+        >
+            <MenuItem
+                onPress={() => onStatusChange('CASH_TRANSFER_FUND_ORDER_STATUS_NEW')}
+                key="CASH_TRANSFER_FUND_ORDER_STATUS_NEW"
+            >
+                <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
+            </MenuItem>
+            <MenuItem
+                onPress={() => onStatusChange('CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED')}
+                key="CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED"
+            >
+                <MenuItemLabel size="xl">{t('com.approval')}</MenuItemLabel>
+            </MenuItem>
+        </Menu>
+    );
+};
+const winningPrizeItem = ({ item, index, onNavigate }: {
+    item: CashTransferFundOrderDetailRes,
+    index: number,
+    onNavigate: (id: string) => void
+}) => {
+    return (
+        <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+            <Text onPress={() => onNavigate(item.cashDepositOrderId)}
+                className="text-md font-medium text-blue-500 underline">
+                {index + 1}. {t('lottery.rewardedOrder')}: {item.cashDepositOrderId ?? '_'}
+            </Text>
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.ticketRewardOrderDate')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {
+                            item?.cashDepositOrderDate ? moment(item?.cashDepositOrderDate).format('DD/MM/YYYY') : '_'
+                        }
+                    </Text>
+                </VStack>
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.status')}
+                    </Text>
+                    {/* <StatusMenu statusName={item.statusName} statusId={item.statusId} onStatusChange={null} /> */}
+                    <Box className={`items-center border border-border-300 rounded-lg py-2 px-5 ${item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_NEW'
+                        ? 'bg-gray-700'
+                        : item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_APPROVED'
+                            ? 'bg-cyan-700'
+                            : item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_DONE'
+                                ? 'bg-green-600'
+                                : ''
+                        }`}>
+                        <Text className="text-typography-0">{t(item.statusName)}</Text>
+                    </Box>
+                </VStack>
+            </HStack>
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.customer')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {item?.businessAgencyName ?? '_'}
+                    </Text>
+                </VStack>
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-500"
+                    >
+                        {t('lottery.submitter')}
+                    </Text>
+                    <Text
+                        numberOfLines={1} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {item?.businessAgencyMemberName ?? '_'}
+                    </Text>
+                </VStack>
+            </HStack>
+        </VStack>
+    );
+};
+export default DetailCashTransferFundOrder;

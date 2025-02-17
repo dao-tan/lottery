@@ -4,6 +4,7 @@ import { apiClient } from "../../../services/instance"; // Adjust this line if y
 import { Response } from "../../response.types";
 import { SearchParam } from "../paymen-order/types";
 import { TicketRewardedWorkOrderDetailTicketRes, TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from "./type";
+import { StubsCompareReportRes } from "../ticket-comparison/types";
 
 
 export const TicketTransferExpertiseOrderService = {
@@ -38,6 +39,14 @@ export const TicketTransferExpertiseOrderService = {
     },
     async getDetailsFromTicketRewardedWorkOrderDetailTickets(params: {ticketTypePriceId?: string| null, startDate?: string|null, endDate?:string|null}){
         var res =(await apiClient.get<Response<TicketRewardedWorkOrderDetailTicketRes[]>>(`api/ticket-transfer-expertise-orders/details`, {params: { ...params }})).data.data;
+        return res;
+    },
+    async getTransferExpertiseReports(params: { start?: string, end?: string, ticketTypePriceId?: string }) {
+        var res = (await apiClient.get<Response<StubsCompareReportRes[]>>(`api/ticket-transfer-expertise-orders/transfer-experise-reports`, {
+            params: { ...params }
+        })).data.data;
+        console.log(res);
+
         return res;
     }
 };

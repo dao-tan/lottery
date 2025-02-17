@@ -56,7 +56,7 @@ import {
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import { SendIcon } from "lucide-react-native";
+import { Edit, SendIcon } from "lucide-react-native";
 import moment from "moment";
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, RefreshControl } from "react-native";
@@ -79,23 +79,19 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
         isError,
         refetch
     } = useGetByIdQuery(route.params.id);
-    const { useGetCurrentUserQuery } = useUser();
-    const { data: userRes } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [isRecall, setIsRecall] = React.useState(false);
-    const [isDelete, setIsDelete] = React.useState(false);
+    const [isRecall, setIsRecall] = useState(false);
+    const [isDelete, setIsDelete] = useState(false);
     const { mutateAsync: updateStatus } = useUpdateStatus();
     const { mutateAsync: updateProcessAsync } = useUpdateWorkFlow();
     const { mutateAsync: deleteById } = useDelete();
-    // const { mutateAsync: confirmAsync } = useConfirmTicketReturnCounting2stOrderMutation();
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const [tabIndex, setTabIndex] = useState(0);
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.CreateTicketReturnCounting2stOrderScreen, { action: Actions.Edit, id: id });
     };
-    const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const toast = useToast()
-    const [showActionsheet, setShowActionsheet] = React.useState(false)
+    const [showActionsheet, setShowActionsheet] = useState(false)
     const handleClose = () => setShowActionsheet(false)
 
 
@@ -129,7 +125,7 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
         navigation.goBack();
     }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -215,14 +211,11 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                     <MobileHeader
                         title={t('lottery.ticketReturnCounting2stOrder') + ' #' + res?.ticketReturnCounting2stOrderId}
                         rightComponent={
-                            res?.statusId === "TICKET_RETURN_COUNTING_2ST_STATUS_DONE"
-                                ? null
-                                : null
-                            // res?.ticketReturnCounting2stOrderId != null ? (
-                            //     <Pressable onPress={() => navigateToEdit(res.ticketReturnCounting2stOrderId)}>
-                            //         <Icon as={Edit} className="text-primary" size='xl'/>
-                            //     </Pressable>
-                            // ) : null
+                            res?.ticketReturnCounting2stOrderId != null ? (
+                                <Pressable onPress={() => navigateToEdit(res.ticketReturnCounting2stOrderId)}>
+                                    <Icon as={Edit} className="text-primary" size='xl' />
+                                </Pressable>
+                            ) : null
                         }
                     />
 
@@ -510,10 +503,8 @@ const DetailTicketReturnCounting2StOrder = ({ route }: {
                                                             <Pressable onPress={() => setIsDelete(true)} className='flex-1'>
                                                                 <VStack className="gap-2 items-center" >
 
-                                                                    <Pressable >
-                                                                        <Icon as={TrashIcon} className="text-red-600"
-                                                                            size='md' />
-                                                                    </Pressable>
+                                                                    <Icon as={TrashIcon} className="text-red-600"
+                                                                        size='md' />
                                                                     <Text onPress={() => setIsDelete(true)} className="text-sm text-red-600">
                                                                         {t('lottery.delete')}
                                                                     </Text>
