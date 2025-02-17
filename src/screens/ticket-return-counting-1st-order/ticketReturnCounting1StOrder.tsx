@@ -27,11 +27,11 @@
     View,
     VStack
 } from '@common-ui';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { getDefaultDates } from "@/src/common/time/time";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import {Actions, RootStackParamList} from "@/src/navigation/types";
+import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -112,7 +112,7 @@ const TicketReturnCounting1StOrder = () => {
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailTicketReturnCounting1stOrder, { id });
     };
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const debouncedSearch = debounce((text: string) => {
         params.textSearch = text;
         refetch();
@@ -126,7 +126,7 @@ const TicketReturnCounting1StOrder = () => {
         setParams(localParams);
         setShowActionsheet(false);
     };
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);

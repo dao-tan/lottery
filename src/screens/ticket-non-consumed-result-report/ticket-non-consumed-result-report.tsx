@@ -16,7 +16,7 @@
     Icon,
     ChevronLeftIcon,
 } from '@common-ui';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, Pressable } from "react-native";
@@ -50,14 +50,14 @@ const TicketNonConsumedResultReport = () => {
     const handleClose = () => { setShowTotal(false) };
     const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({
         ticketPeriodId: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: null,
+        endDate: null,
     }); const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod();
+    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isGetAllTicketPeriodSuccess } = userGetAllTicketPeriod();
     // --------- USE STATES --------- //
     const [textSearch, setTextSearch] = useState<string | null>(null);
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
 
     // --------- USE STATES --------- //
 
@@ -73,9 +73,14 @@ const TicketNonConsumedResultReport = () => {
         localParams,
     );
     // --------- USE QUERIES, MUTATIONS --------- //
-
+    useEffect(() => {
+        if (ticketPeriods || isGetAllTicketPeriodSuccess) {
+            setLocalParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
+        }
+    }, [isGetAllTicketPeriodSuccess, ticketPeriods])
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigateToFile = async () => {
+        console.log('lllll');
         const res = await exportExcel();
         if (res.data) {
             navigation.navigate(Paths.FileView, {
@@ -87,6 +92,7 @@ const TicketNonConsumedResultReport = () => {
         // Bắt lỗi từ res.error hoặc res.failureReason
         const errorKey = (res.error || res.failureReason) as unknown as String;
         if (errorKey) {
+            console.log(errorKey);
             switch (errorKey) {
                 case "error.failedFindingTemplate":
                     alert(t('message.failedFindingTemplate'));
@@ -113,6 +119,7 @@ const TicketNonConsumedResultReport = () => {
         // Bắt lỗi từ res.error hoặc res.failureReason
         const errorKey = (res.error || res.failureReason) as unknown as String;
         if (errorKey) {
+            console.log(errorKey);
             switch (errorKey) {
                 case "error.failedFindingTemplate":
                     alert(t('message.failedFindingTemplate'));
@@ -128,7 +135,7 @@ const TicketNonConsumedResultReport = () => {
     };
 
     // --------- USE CALLBACK --------- //
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -175,6 +182,7 @@ const TicketNonConsumedResultReport = () => {
                         className="flex-1"
                         label={t("lottery.ticketPeriod")}
                         type="select"
+                        defaultValue={localParams.ticketPeriodId}
                         options={ticketPeriods?.map((e) => ({
                             label: e.ticketPeriodId ?? "",
                             value: e.ticketPeriodId ?? "",
@@ -192,7 +200,7 @@ const TicketNonConsumedResultReport = () => {
                         <ButtonText>{t('lottery.total')}</ButtonText>
                     </Button>
                 </HStack>
-                <HStack space="md" className="items-center w-full px-4">
+                {/* <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
                         type="datepicker"
@@ -210,7 +218,7 @@ const TicketNonConsumedResultReport = () => {
                             setLocalParams((prev) => ({ ...prev, endDate: value }));
                         }}
                     />
-                </HStack>
+                </HStack> */}
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     listOfData && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -290,7 +298,7 @@ const TicketNonConsumedResultReport = () => {
                                 </Pressable>}
                                 {(!isExportLoading) && <Pressable onPress={() => navigateToFilePdf()}>
                                     {<VStack className="gap-2 items-center">
-                                        { !isExportPdfLoading || isExportPdfError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                        {!isExportPdfLoading || isExportPdfError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
                                         <Text className="text-md">
                                             {!isExportPdfLoading || isExportPdfError ? t('lottery.exportPdf') : t('lottery.theFileIsBeingCreated')}
                                         </Text>

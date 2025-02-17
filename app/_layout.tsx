@@ -139,7 +139,7 @@ import CreateTicketReturnCounting2StOrder from "../src/screens/ticket-return-cou
 import { TicketsNotEligiblePrizeOrderCreateScreen } from "@/src/screens/tickets-not-eligible-prize-order/create-ticket-transfer-expertise-order";
 import CreateTicketPrintingStockOut from "@/src/screens/ticket-printing-stock-out/createTicketPrintingStockOutScreen";
 import { FileView } from "../src/components/system/web-view/file-view";
-import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/TicketCountingScreenReportScreen";
+import TicketCountingScreenReportScreen from "../src/screens/ticket-counting-screen-report/ticketCountingScreenReportScreen";
 import MoneyType from "../src/screens/money-type/MoneyType";
 import CashDepositOrder from "../src/screens/cash-deposit-order/cashDepositOrder";
 import DetailCashDepositOrder from "../src/screens/cash-deposit-order/cashDepositOrderDetail";
