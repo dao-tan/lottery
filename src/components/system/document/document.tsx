@@ -14,6 +14,10 @@ import { API_URL } from "../../../services/instance";
 import { DocumentReq, FileReq } from "../../../hooks/domain/document/types";
 import uuid from 'react-native-uuid';
 import moment from "moment";
+import { Paths } from "../../../navigation/paths";
+import { RootStackParamList } from "../../../navigation/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { useNavigation } from "expo-router";
 //import { compressImage } from "./compress-file";
 
 interface CustomCmProcessProps {
@@ -32,19 +36,9 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
     const [isRefreshing, setIsRefreshing] = React.useState(false);
     const { useUploadFileCreateMutation } = useUploadFile();
     const { mutateAsync: uploadDocument, isSuccess: isUpdateSuccess, } = useUploadFileCreateMutation();
-
-    useEffect(() => {
-        if (pageId && pageKey) {
-            refetch();
-        }
-        if (isSuccess) {
-            console.log(files);
-
-        }
-    }, [isAddFileSuccess]);
     const [image, setImage] = useState<String[]>([]);
     const [fileReq, setFileReq] = useState<FileReq[]>([]);
-
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const requestCameraPermissions = async () => {
         const { status } = await ImagePicker.requestCameraPermissionsAsync();
         if (status !== 'granted') {
@@ -139,9 +133,15 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
         setShowAddLink(false);
         setShowActionSheet(false);
     }
+    const navigateToFile = async (url: string) => {
+        navigation.navigate(Paths.FileView, {
+            url: url,
+            title: ''
+        });
+
+    };
     return (
         <VStack className="h-full w-full bg-background-0">
-
             <VStack className="border border-border-300 rounded-lg p-4 gap-5 m-3" space="sm">
 
 
@@ -166,30 +166,32 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                     {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
 
                         files?.map((item, index) => (
-                            <VStack key={index} className="border border-border-300 rounded-lg px-4 py-4 my-2 justify-between">
-                                <HStack className="items-center gap-3 flex-wrap">
-                                    <Center className="bg-slate-100 h-[50px] w-[50px] border-border-100 rounded-md">
-                                        {item.fileType === "image/png" ? (
-                                            <Icon as={ImageIcon} className="text-slate-500" size="xl" />
-                                        )
-                                            : item.fileType === "link" ? (
-                                                <Icon as={LinkIcon} className="text-slate-500" size="xl" />
+                            <Pressable key={index} onPress={() => navigateToFile(API_URL + item.filePath)}>
+                                <VStack className="border border-border-300 rounded-lg px-4 py-4 my-2 justify-between">
+                                    <HStack className="items-center gap-3 flex-wrap">
+                                        <Center className="bg-slate-100 h-[50px] w-[50px] border-border-100 rounded-md">
+                                            {item.fileType === "image/png" ? (
+                                                <Icon as={ImageIcon} className="text-slate-500" size="xl" />
                                             )
-                                                : (
-                                                    <Icon as={FileArchive} className="text-slate-500" size="xl" />
-                                                )}
-                                    </Center>
-                                    <VStack className="flex-wrap items-start gap-2 flex-1">
-                                        <Text className="text-md font-medium text-typography-900" numberOfLines={1} // Limit to 2 lines
-                                            ellipsizeMode="tail" >
-                                            {item.fileName}
-                                        </Text>
-                                        <Text className="text-md text-gray-500">
-                                            {item.createDate ? moment(item.createDate).format('DD/MM/YYYY HH:mm') : '_'}
-                                        </Text>
-                                    </VStack>
-                                </HStack>
-                            </VStack>
+                                                : item.fileType === "link" ? (
+                                                    <Icon as={LinkIcon} className="text-slate-500" size="xl" />
+                                                )
+                                                    : (
+                                                        <Icon as={FileArchive} className="text-slate-500" size="xl" />
+                                                    )}
+                                        </Center>
+                                        <VStack className="flex-wrap items-start gap-2 flex-1">
+                                            <Text className="text-md font-medium text-typography-900" numberOfLines={1} // Limit to 2 lines
+                                                ellipsizeMode="tail" >
+                                                {item.fileName}
+                                            </Text>
+                                            <Text className="text-md text-gray-500">
+                                                {item.createDate ? moment(item.createDate).format('DD/MM/YYYY HH:mm') : '_'}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
+                                </VStack>
+                            </Pressable>
                         ))
                     )}
                 </ScrollView>

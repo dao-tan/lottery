@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StatusBar, Platform, ActivityIndicator } from "react-native";
+import { StatusBar, Platform, ActivityIndicator, PermissionsAndroid } from "react-native";
 import {
   Plus,
   MessageCircle,
@@ -31,6 +31,8 @@ import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
 import ReportScreen from "./report-screen";
 import * as Updates from 'expo-updates';
 import BudgetScreen from "./budget";
+// import DeviceInfo from 'react-native-device-info';
+// import messaging from '@react-native-firebase/messaging';
 
 
 const bottomTabs = [
@@ -87,13 +89,49 @@ const bottomTabs = [
 ];
 
 const BottomTab = () => {
-
   const { useGetMenuPage } = useMenuPage();
   const { data: menuPermissions, isLoading, isSuccess: isGetMenuSuccess } = useGetMenuPage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false)
   const [isLoadingUpdate, setIsLoadingUpdate] = useState(false);
+  // useEffect(() => {
+  //   const fetchUniqueId = async () => {
+  //     const id = await DeviceInfo.getUniqueId();
+  //     console.log(id);
+  //   };
 
+  //   fetchUniqueId();
+  // }, []);
+  // const requestUserPermission = async () => {
+  //   if (Platform.OS === 'android') {
+  //     // Chỉ yêu cầu quyền trên Android API 33+
+  //     if (Platform.Version >= 33) {
+  //       await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+  //     }
+  //   }
+
+  //   // Yêu cầu quyền thông báo trên cả iOS và Android
+  //   const authStatus = await messaging().requestPermission();
+  //   const enabled =
+  //     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+  //     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+  //   if (enabled) {
+  //     console.log('Authorization status:', authStatus);
+  //     try {
+  //       const token = await messaging().getToken();
+  //       console.log('FCM token:', token);
+  //     } catch (error) {
+  //       console.error('Lỗi lấy FCM token:', error);
+  //     }
+  //   } else {
+  //     console.log('Người dùng từ chối quyền thông báo.');
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   requestUserPermission();
+  // }, []);
   useEffect(() => {
     if (Platform.OS === "web") {
       document.body.style.overflow = "hidden";

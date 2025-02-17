@@ -37,6 +37,7 @@ export interface CashTransferFundOrderDetailRes {
     redundantAmount: number | null;
     paymentOther: number | null;
     remark: string | null;
+    paymentOtherReason: string | null;
     cashDepositOrderDetailRes: CashDepositOrderDetailRes[];
 }
 
@@ -61,6 +62,7 @@ export interface CashTransferFundOrderDetailCreateReq {
     redundantAmount?: number;
     paymentOther?: number;
     remark?: string;
+    paymentOtherReason?: string;
 }
 
 export interface CashTransferFundOrderUpdateReq {
@@ -84,6 +86,7 @@ export interface CashTransferFundOrderDetailUpdateReq {
     redundantAmount?: number;
     paymentOther?: number;
     remark?: string;
+    paymentOtherReason?: string;
 }
 export interface CashTransferFundOrderUpdateStatusReq {
     statusId: string;

@@ -519,7 +519,12 @@
       "recordAccordingToCashStatement": "Ghi nhận theo B.kê TM",
       "redundantAmount": "Tiền thừa (trả lại)",
       "payForOther": "Lấy chi cho người khác",
-      "actualAmountPaidFund": "Tiền thực giao vào quỹ"
+      "actualAmountPaidFund": "Tiền thực giao vào quỹ",
+      "edit": "Chỉnh sửa",
+      "payForAgency": "Lấy chi cho đại lý",
+      "moneyAmount": "Số tiền",
+      "pleaseTryAgain": "Vui lòng thử lại",
+      "openFile": "Mở file"
     },
     "com": {
       "redundant": "Thừa",
