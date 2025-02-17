@@ -140,6 +140,26 @@ const useAddMemberToAgencyMutation = () => {
     }
   });
 }
+const useDeleteAgencyMemberMutation = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async({
+      agencyId: id, businessAgencyMemberId
+    }: {
+      agencyId: string, businessAgencyMemberId: string
+    }) => {
+      return await AgencyService.deleteMember(id, businessAgencyMemberId);
+    },
+    onSuccess: (_, { agencyId: id }) => {
+      client.invalidateQueries({
+        queryKey: [AgencyKey.getAgencyById, id],
+      });
+      client.invalidateQueries({
+        queryKey: [AgencyKey.getCurrentUserAgency],
+      });
+    }
+  });
+}
 export const useAgency = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: AgencyKey[]) =>
@@ -151,7 +171,7 @@ export const useAgency = () => {
     useGetCurrentUserAgencyQuery,
     useGetAllAgencyQuery,
     useGetAgencyChildrenQuery,
-
+    useDeleteAgencyMemberMutation,
     useCreateAgencyMutation,
     useUpdateAgencyMutation,
     useGetAgencyByIdQuery,

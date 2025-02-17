@@ -4,12 +4,12 @@ import { Axios, AxiosError } from "axios";
 export const UploadService = {
     async upLoadFile(file: any) {
     const formData = new FormData();
-        formData.append('file', file);
-       return (await apiClient.post<Response<string>>(`/api/storage/upload`, formData,{
-        headers: {
-          "Content-Type": "multipart/form-data"
-        },
-      })).data.data
+    formData.append('file', file);
+    
+    
+    return (await apiClient.post<Response<string>>(`/api/storage/upload`, formData
+      , { headers: {"Content-Type": "multipart/form-data"},}
+       )).data.data
     }
 }
 

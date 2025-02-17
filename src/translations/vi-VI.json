@@ -611,7 +611,9 @@
       "errorUpdateCashDepositOrder": "Lỗi cập nhật bảng kê nộp tiền",
       "errorDeleteCashDepositOrder": "Lỗi xóa bảng kê nộp tiền",
       "cashDepositOrderNotExist": "Bảng kê nộp tiền không tồn tại",
-      "cashDepositOrderStatusUpdateFailed": "Cập nhật trạng thái bảng kê nộp tiền thất bại"
+      "cashDepositOrderStatusUpdateFailed": "Cập nhật trạng thái bảng kê nộp tiền thất bại",
+      "confirmDeleteAgencyMember":"Xác nhận xóa nhân viên đại lý",
+      "confirmDeleteAgencyMemberDes":"Bạn có chắc chắn muốn xóa nhân viên đại lý này không?"
     }
   }
 }
