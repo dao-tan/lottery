@@ -41,6 +41,10 @@ const useUserEditMutation = () => {
       client.invalidateQueries({
         queryKey: [UserQueryKey.getUser],
       });
+      client.invalidateQueries({
+        queryKey: [UserQueryKey.getAll],
+        exact: false,
+      });
     },
   });
 };
