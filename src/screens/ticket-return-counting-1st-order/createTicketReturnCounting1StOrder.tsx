@@ -330,16 +330,7 @@ const CreateTicketReturnCounting1StOrder = ({ route }: { route: RouteProp<RootSt
                                 flexGrow: 1,
                             }}>
 
-                            <VStack
-                                className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3"
-                                space="sm">
-                                <HStack className="justify-between">
-                                    <Text className="text-slate-800 font-semibold text-lg"
-                                    >
-                                        {t('lottery.general')}
-                                    </Text>
-                                </HStack>
-
+                            <VStack className="gap-4 p-4 w-full">
                                 <CmFormInput
                                     className="w-full"
                                     name="ticketReturnCounting1stOrderId"

@@ -35,7 +35,7 @@ const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
                 <Text
                     className="text-slate-900 bold"
                     size="xl"
-                    numberOfLines={1} // Limit text to 1 line
+                    numberOfLines={2} // Limit text to 1 line
                     ellipsizeMode="tail" // Show ellipsis when text overflows
                     style={{ flexShrink: 1 }} // Ensure text shrinks properly
                 >

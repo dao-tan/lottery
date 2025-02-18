@@ -338,20 +338,18 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                                 ticketRewardedOrderReq.ticketRewardedOrderId = value
                                             }}
                                         />
-                                        <Pressable onPress={showCalendar}>
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="ticketRewardedOrderDate"
-                                                control={control}
-                                                label="lottery.ticketRewardOrderDate"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={true}
-                                                validationSchema={customerCreateSchema}
-                                                isRequired={true}
-                                                handleInPutPress={() => showCalendar()}
-                                                type="datepicker" />
-                                        </Pressable>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketRewardedOrderDate"
+                                            control={control}
+                                            label="lottery.ticketRewardOrderDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar()}
+                                            type="datepicker" />
                                         <CmFormInput
                                             className="w-full"
                                             name="businessAgencyId"

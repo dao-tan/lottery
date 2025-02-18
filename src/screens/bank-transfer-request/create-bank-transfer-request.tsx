@@ -272,20 +272,18 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                         createReq.bankTransferRequestOrderId = value.trim();
                                     }}
                                 />
-                                <Pressable onPress={showCalendar}>
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="bankTransferRequestOrderDate"
-                                        control={control}
-                                        label="lottery.dateFounded"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={bankTransferRequestCreateSchema}
-                                        isRequired={true}
-                                        handleInPutPress={() => showCalendar()}
-                                        type="datepicker" />
-                                </Pressable>
+                                <CmFormInput
+                                    className="w-full"
+                                    name="bankTransferRequestOrderDate"
+                                    control={control}
+                                    label="lottery.dateFounded"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={true}
+                                    validationSchema={bankTransferRequestCreateSchema}
+                                    isRequired={true}
+                                    handleInPutPress={() => showCalendar()}
+                                    type="datepicker" />
 
                                 <CmFormInput
                                     className="w-full ios:pb-20 android:pb-10"
@@ -344,7 +342,7 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                             *
                                         </Text>
                                     </HStack>
-                                    <CurrencyInput label={t('lottery.paymentAmount')} value={createReq.totalAmount} isRequired={true} className="" onChange={(value) => {
+                                    <CurrencyInput label={t('lottery.paymentAmount')} value={createReq.totalAmount} isRequired={true} className="w-full" onChange={(value) => {
                                         setCreateReq((prev) => ({
                                             ...prev,
                                             totalAmount: value,

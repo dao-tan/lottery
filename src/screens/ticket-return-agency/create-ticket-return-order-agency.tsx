@@ -257,20 +257,18 @@ const CreateTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                     ticketReturnOrderCreateReq.ticketReturnOrderId = value.trim()
                                 }}
                             />
-                            <Pressable onPress={showCalendar}>
-                                <CmFormInput
-                                    className="w-full"
-                                    name="ticketReturnOrderDate"
-                                    control={control}
-                                    label="lottery.ticketRewardOrderDate"
-                                    handleKeyPress={handleKeyPress}
-                                    errors={errors}
-                                    isReadOnly={true}
-                                    validationSchema={customerCreateSchema}
-                                    isRequired={true}
-                                    handleInPutPress={() => showCalendar()}
-                                    type="datepicker" />
-                            </Pressable>
+                            <CmFormInput
+                                className="w-full"
+                                name="ticketReturnOrderDate"
+                                control={control}
+                                label="lottery.ticketRewardOrderDate"
+                                handleKeyPress={handleKeyPress}
+                                errors={errors}
+                                isReadOnly={true}
+                                validationSchema={customerCreateSchema}
+                                isRequired={true}
+                                handleInPutPress={() => showCalendar()}
+                                type="datepicker" />
                             <HStack className="gap-5">
                                 <CmFormInput
                                     isReadOnly={isLoading}

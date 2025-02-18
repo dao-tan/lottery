@@ -308,8 +308,8 @@ const CreateTicketPrintingStockOut = ({ route }: { route: RouteProp<RootStackPar
     }
 
     const onSubmit = async () => {
-        if (!ticketPrintingStockOutRes.deliveryById 
-            || !ticketPrintingStockOutRes.stockZoneId 
+        if (!ticketPrintingStockOutRes.deliveryById
+            || !ticketPrintingStockOutRes.stockZoneId
             || !ticketPrintingStockOutRes.businessAgencyId
             || !ticketPrintingStockOutRes.ticketDistributionPlanId
             || !ticketPrintingStockOutRes.ticketPrintingStockOutDate
@@ -440,20 +440,18 @@ const CreateTicketPrintingStockOut = ({ route }: { route: RouteProp<RootStackPar
                                             ticketPrintingStockOutRes.rewardDate = value
                                         }}
                                     />
-                                    <Pressable onPress={showCalendar}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="ticketPrintingStockOutDate"
-                                            control={control}
-                                            label="lottery.warehouseEntryDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
+                                    <CmFormInput
+                                        className="w-full"
+                                        name="ticketPrintingStockOutDate"
+                                        control={control}
+                                        label="lottery.warehouseEntryDate"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={customerCreateSchema}
+                                        isRequired={true}
+                                        handleInPutPress={() => showCalendar()}
+                                        type="datepicker" />
                                     <CmFormInput
                                         className="w-full ios:pb-20 android:pb-10"
                                         name="deliveryById"
@@ -675,7 +673,7 @@ const CreateTicketPrintingStockOut = ({ route }: { route: RouteProp<RootStackPar
                         )}
                     </VStack>
                 )}
-                </VStack>
+            </VStack>
             <Footer className="pt-2 bg-white border-t border-border-300">
                 <Button
                     className="m-3 bg-primary"

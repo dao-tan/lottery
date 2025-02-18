@@ -367,7 +367,7 @@
       "countingDate": "Ngày kiểm đếm",
       "countingDateStart": "Ngày bắt đầu kiểm đếm",
       "countingDateEnd": "Ngày kết thúc kiểm đếm",
-      "returnTicketCountingResult": "Phiếu TH KĐ lần 2 vé KTTH",
+      "returnTicketCountingResult": "Phiếu tổng hợp kiểm đếm lần 2 vé không tiêu thụ hết (vé ế)",
       "returnTicketCountingResultDetail": "Kết quả kiểm đếm số lượng vé ế",
       "departmentOfFinance": "Sở Tài chính",
       "departmentOfJustice": "Sở Tư pháp",
@@ -428,7 +428,7 @@
       "passwordSpecialChar": "Phải có ít nhất một ký tự đặc biệt",
       "deleteAccount": "Xóa tài khoản",
       "doYouWantToDeleteAccount": "Bạn có muốn xóa tài khoản không?",
-      "ticketAtZoneReport": "BC nhanh VTL thu hồi tại các KV",
+      "ticketAtZoneReport": "Báo cáo nhanh vé trả lại thu hồi tại các khu vực",
       "increaseDecreaseBetweenPeriods": "Tăng giảm so với kỳ trước",
       "releasedTicketsAmount": "SL vé phát hành",
       "ticketConsumedAmount": "SL vé tiêu thụ",
@@ -612,8 +612,8 @@
       "errorDeleteCashDepositOrder": "Lỗi xóa bảng kê nộp tiền",
       "cashDepositOrderNotExist": "Bảng kê nộp tiền không tồn tại",
       "cashDepositOrderStatusUpdateFailed": "Cập nhật trạng thái bảng kê nộp tiền thất bại",
-      "confirmDeleteAgencyMember":"Xác nhận xóa nhân viên đại lý",
-      "confirmDeleteAgencyMemberDes":"Bạn có chắc chắn muốn xóa nhân viên đại lý này không?"
+      "confirmDeleteAgencyMember": "Xác nhận xóa nhân viên đại lý",
+      "confirmDeleteAgencyMemberDes": "Bạn có chắc chắn muốn xóa nhân viên đại lý này không?"
     }
   }
 }

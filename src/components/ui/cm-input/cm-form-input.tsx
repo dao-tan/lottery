@@ -12,7 +12,7 @@ import {
 import { Input, InputField, InputSlot } from '../input';
 import { Keyboard, KeyboardTypeOptions } from 'react-native';
 import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
-import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput, Pressable} from '../../ui'
+import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput, Pressable } from '../../ui'
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
 import moment from 'moment';
 import { normalizeString } from '../../../common/util/util';
@@ -173,6 +173,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                 onSubmitEditing={handleKeyPressOff}
                                 returnKeyType="done"
                                 readOnly={true}
+                                onPress={handleInPutPress}
                             />
                             <InputSlot
                                 onPress={handleInPutPress}
@@ -180,7 +181,8 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                 <Icon className="mr-3" as={CalendarIcon} size="md" />
                             </InputSlot>
                         </Input>
-                    </Pressable >)
+                    </Pressable>
+                )
 
             case "text":
                 return (

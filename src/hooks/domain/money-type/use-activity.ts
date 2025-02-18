@@ -66,6 +66,29 @@ const useUpdateMoneyTypeMutation = () => {
     },
   });
 };
+const useDeleteMoneyTypeMutation = () => {
+    const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (moneyTypeId:string) => {
+      try {
+        const response = await MoneyTypeRepo.deleteMoneyType(moneyTypeId);
+        return response;
+      } catch (error:any) {
+        console.log(error);
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+     onSuccess: () => {
+       client.invalidateQueries({
+        queryKey: [MoneyTypeKey.getAllMoneyTypes],
+      });
+    },
+  });
+};
 export const useMoneyType = () => {
    const client = useQueryClient();
   const invalidateQuery = (queryKeys: MoneyTypeKey[]) =>
@@ -77,6 +100,7 @@ export const useMoneyType = () => {
     useGetMoneyTypeById,
     useGetAllMoneyType,
     useCreateMoneyTypeMutation,
-  useUpdateMoneyTypeMutation
+    useUpdateMoneyTypeMutation,
+  useDeleteMoneyTypeMutation
   };
 };

@@ -211,20 +211,18 @@ const CreateCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                     onInputChange={function (value: string): void {
                                     }}
                                 />
-                                <Pressable onPress={showCalendar}>
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="cashTransferFundOrderDate"
-                                        control={control}
-                                        label="lottery.rewardOrderDate"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={schema}
-                                        isRequired={true}
-                                        handleInPutPress={() => { }}
-                                        type="datepicker" />
-                                </Pressable>
+                                <CmFormInput
+                                    className="w-full"
+                                    name="cashTransferFundOrderDate"
+                                    control={control}
+                                    label="lottery.rewardOrderDate"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={true}
+                                    validationSchema={schema}
+                                    isRequired={true}
+                                    handleInPutPress={showCalendar}
+                                    type="datepicker" />
                                 <CmFormInput
                                     className="w-full ios:pb-20 android:pb-10"
                                     name="zoneId"

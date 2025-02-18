@@ -489,34 +489,30 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                             ticketPrintingPlanRes.ticketPrintingPlanId = value;
                                         }}
                                     />
-                                    <Pressable onPress={showCalendar}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="ticketPrintingPlanDate"
-                                            control={control}
-                                            label="lottery.planDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <Pressable onPress={showCalendar2}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="month"
-                                            control={control}
-                                            label="lottery.monthPrinting"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading || action == Actions.Edit}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar2()}
-                                            type="datepicker" />
-                                    </Pressable>
+                                    <CmFormInput
+                                        className="w-full"
+                                        name="ticketPrintingPlanDate"
+                                        control={control}
+                                        label="lottery.planDate"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={customerCreateSchema}
+                                        isRequired={true}
+                                        handleInPutPress={() => showCalendar()}
+                                        type="datepicker" />
+                                    <CmFormInput
+                                        className="w-full"
+                                        name="month"
+                                        control={control}
+                                        label="lottery.monthPrinting"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={isLoading || action == Actions.Edit}
+                                        validationSchema={customerCreateSchema}
+                                        isRequired={true}
+                                        handleInPutPress={() => showCalendar2()}
+                                        type="datepicker" />
                                     <CmFormInput
                                         className="w-full ios:pb-20 android:pb-10"
                                         name="contractNumber"

@@ -881,20 +881,18 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                             createReq.paymentOrderId = value
                                         }}
                                     />
-                                    <Pressable onPress={showCalendar}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="paymentOrderDate"
-                                            control={control}
-                                            label="lottery.dateFounded"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
+                                    <CmFormInput
+                                        className="w-full"
+                                        name="paymentOrderDate"
+                                        control={control}
+                                        label="lottery.dateFounded"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={customerCreateSchema}
+                                        isRequired={true}
+                                        handleInPutPress={showCalendar}
+                                        type="datepicker" />
 
                                     <CmFormInput
                                         className="w-full ios:pb-20 android:pb-10"

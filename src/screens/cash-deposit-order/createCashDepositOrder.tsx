@@ -262,16 +262,7 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
                                 paddingBottom: 160,
                                 flexGrow: 1,
                             }}>
-                            <VStack
-                                className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3"
-                                space="sm">
-                                <HStack className="justify-between">
-                                    <Text className="text-slate-800 font-semibold text-lg"
-                                    >
-                                        {t('lottery.general')}
-                                    </Text>
-                                </HStack>
-
+                            <VStack className="gap-4 p-4 w-full">
                                 <CmFormInput
                                     className="w-full"
                                     name="cashDepositOrderId"
@@ -286,20 +277,18 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
                                     onInputChange={function (value: string): void {
                                     }}
                                 />
-                                <Pressable onPress={showCalendar}>
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="cashDepositOrderDate"
-                                        control={control}
-                                        label="lottery.rewardOrderDate"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={schema}
-                                        isRequired={true}
-                                        handleInPutPress={() => { }}
-                                        type="datepicker" />
-                                </Pressable>
+                                <CmFormInput
+                                    className="w-full"
+                                    name="cashDepositOrderDate"
+                                    control={control}
+                                    label="lottery.rewardOrderDate"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={true}
+                                    validationSchema={schema}
+                                    isRequired={true}
+                                    handleInPutPress={showCalendar}
+                                    type="datepicker" />
                                 <CmFormInput
                                     className="w-full ios:pb-20 android:pb-10"
                                     name="businessAgencyId"

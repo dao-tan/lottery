@@ -23,15 +23,12 @@ import React from "react";
 import { Paths } from "../../../navigation/paths";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { Box, ScrollView } from "../../../components/ui";
-import { useI18n } from "../../../hooks";
 import { useAuth } from "../../../hooks/domain/authenticate/use-auth";
 import useCountdownTimer from "../../../hooks/domain/timer/timer";
 import MobileHeader from "../../../components/ui/header/header";
 import CustomAlertDialog from "../../../components/ui/custom_dialog/custom_dialog";
 import { t } from "i18next";
 import { setItem } from "../../../common/local_storage";
-import { OtpInput } from "../../../common/otp-input";
-import { styles } from "../../../common/otp-input/OtpInput.styles";
 
 const loginOTPSchema = z.object({
     phoneNumber: z.string().min(6, "Phone is required",)
@@ -232,9 +229,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                         }
                     </Text>
                     <Button
-                        className={`w-full
-                             ${loading || otp.length < 6 ? "bg-gray-400" :
-                                "bg-primary"}`}
+                        className={`w-full bg-primary`}
                         onPress={handleLoginOtp}
                         isDisabled={loading}
                     >

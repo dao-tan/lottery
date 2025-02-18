@@ -37,7 +37,7 @@ const DepartmentUser: React.FC<CalendarPickerProps> = ({
                 <HStack className="justify-between">
                     <HStack>
                         <Text
-                            className="font-medium text-slate-500"
+                            className="font-semibold text-md text-typography-900"
                         >
                             {t('lottery.receiveBy')}
                         </Text>

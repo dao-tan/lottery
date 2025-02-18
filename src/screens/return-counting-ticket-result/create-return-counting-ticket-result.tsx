@@ -547,33 +547,29 @@ function CreateReturnCountingTicketResult({ route }: {
                                                     </HStack>
                                                 </VStack>
                                             </HStack>
-                                            <Pressable onPress={() => showCalendar('start')}>
-                                                <CmFormInput
-                                                    className="flex-1 ios:pb-20 android:pb-10"
-                                                    name="countingDateStart"
-                                                    control={control}
-                                                    label="lottery.countingDateStart"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
-                                                    validationSchema={returnCountingTicketResultReqSchema}
-                                                    isRequired={true}
-                                                    type="datepicker" />
-                                            </Pressable>
-                                            <Pressable onPress={() => showCalendar('end')}>
-                                                <CmFormInput name='countingDateEnd'
-                                                    type='datepicker'
-                                                    className="flex-1 ios:pb-20 android:pb-10"
-                                                    control={control}
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
-                                                    validationSchema={returnCountingTicketResultReqSchema}
-                                                    isRequired={true}
-                                                    label={t('lottery.countingDateEnd')} />
-                                            </Pressable>
-
-
+                                            <CmFormInput
+                                                className="flex-1 ios:pb-20 android:pb-10"
+                                                name="countingDateStart"
+                                                control={control}
+                                                label="lottery.countingDateStart"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={returnCountingTicketResultReqSchema}
+                                                handleInPutPress={() => showCalendar('start')}
+                                                isRequired={true}
+                                                type="datepicker" />
+                                            <CmFormInput name='countingDateEnd'
+                                                type='datepicker'
+                                                className="flex-1 ios:pb-20 android:pb-10"
+                                                control={control}
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={returnCountingTicketResultReqSchema}
+                                                handleInPutPress={() => showCalendar('end')}
+                                                isRequired={true}
+                                                label={t('lottery.countingDateEnd')} />
                                             <HStack className="gap-2">
                                                 <CmFormInput name='ticketPeriodId'
                                                     type='select'

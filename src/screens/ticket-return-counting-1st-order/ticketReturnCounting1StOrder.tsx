@@ -27,7 +27,7 @@
     View,
     VStack
 } from '@common-ui';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { getDefaultDates } from "@/src/common/time/time";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -35,7 +35,7 @@ import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { debounce } from "lodash";
+import { debounce, orderBy } from "lodash";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, Pressable } from "react-native";
@@ -76,7 +76,7 @@ const TicketReturnCounting1StOrder = () => {
         zoneId: null,
         ticketPeriodId: null
     });
-    const { data: res, error, isLoading, isError, refetch } = useGetAllTicketReturnCounting1StOrderQuery(params);
+    const { data: res, error, isLoading, isError, refetch, isSuccess } = useGetAllTicketReturnCounting1StOrderQuery(params);
     const { useCommonCodeById } = useCommonCode();
     const { data: zones, refetch: getZone } = useCommonCodeById('ZONE');
 
@@ -133,7 +133,6 @@ const TicketReturnCounting1StOrder = () => {
             await refetch();
         }, 2000);
     }, []);
-
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"

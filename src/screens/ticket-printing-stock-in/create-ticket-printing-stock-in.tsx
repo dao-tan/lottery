@@ -381,20 +381,18 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                                             ticketPrintingStockInRes.ticketPrintingStockInId = value;
                                         }}
                                     />
-                                    <Pressable onPress={showCalendar}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="ticketPrintingStockInDate"
-                                            control={control}
-                                            label="lottery.warehouseEntryDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
+                                    <CmFormInput
+                                        className="w-full"
+                                        name="ticketPrintingStockInDate"
+                                        control={control}
+                                        label="lottery.warehouseEntryDate"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={customerCreateSchema}
+                                        isRequired={true}
+                                        handleInPutPress={() => showCalendar()}
+                                        type="datepicker" />
                                     <CmFormInput
                                         className="w-full ios:pb-20 android:pb-10"
                                         name="stockZoneId"

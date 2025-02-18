@@ -51,10 +51,10 @@ const TicketReturnAtZoneReportScreen = () => {
     const [totalDistributedTicketQuantityCurrent, setTotalDistributedTicketQuantityCurrent] = useState<number | null>(null);
     const [totalDistributedTicketQuantityPrevious, setTotalDistributedTicketQuantityPrevious] = useState<number | null>(null);
 
-   
+
     const { useGetDataQuickReportByZone, useExportReportExcelTicketReturnCounting1StOrderQuery } = useTicketReturnCounting1StOrder();
     const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportReportExcelTicketReturnCounting1StOrderQuery();
-    const { data: res, error, isLoading, isError, refetch } = useGetDataQuickReportByZone( );
+    const { data: res, error, isLoading, isError, refetch } = useGetDataQuickReportByZone();
     const [refreshing, setRefreshing] = React.useState(false);
     const [tabIndex, setTabIndex] = React.useState(0);
 
@@ -88,7 +88,7 @@ const TicketReturnAtZoneReportScreen = () => {
             totals.totalCurrentQuantity += item.ticketReturnCurrentQuantity || 0;
             totals.totalPreviousQuantity += item.ticketReturnPreviousQuantity || 0;
             totals.totalIncreaseDecreaseQuantity += item.increaseDecreaseQuantity || 0;
-            
+
             if (item.ticketCurrentPeriodId) {
                 setTicketCurrentPeriodId(item.ticketCurrentPeriodId);
             }
@@ -102,14 +102,14 @@ const TicketReturnAtZoneReportScreen = () => {
                 setTicketPrizePricePrevious(item.ticketPrizePricePrevious);
             }
             if (item.totalDistributedTicketQuantityCurrent) {
-               setTotalDistributedTicketQuantityCurrent(item.totalDistributedTicketQuantityCurrent);
+                setTotalDistributedTicketQuantityCurrent(item.totalDistributedTicketQuantityCurrent);
             }
             if (item.totalDistributedTicketQuantityPrevious) {
                 setTotalDistributedTicketQuantityPrevious(item.totalDistributedTicketQuantityPrevious);
             }
             totals.totalDistributedTicketIncreaseDecreaseQuantity = totalDistributedTicketQuantityCurrent - totalDistributedTicketQuantityPrevious;
-            
-            
+
+
             totals.numberTicketsCurrentSold = totalDistributedTicketQuantityCurrent - totals.totalCurrentQuantity;
             totals.numberTicketsPreviousSold = totalDistributedTicketQuantityPrevious - totals.totalPreviousQuantity;
             totals.totalNumberTicketsIncreaseDecreasePreviousSold = totals.numberTicketsCurrentSold - totals.numberTicketsPreviousSold;
@@ -166,74 +166,74 @@ const TicketReturnAtZoneReportScreen = () => {
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 w-full flex-1 self-center mb-2 md:mb-2"
-                >
-                <MobileHeader title={t('lottery.ticketReturnCountingOrderReport')} />
+            >
+                <MobileHeader title={t('lottery.ticketAtZoneReport')} />
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <CustomSegmentedControl
-                        values={[
-                            t('lottery.detail'),
-                            t('lottery.summary'),
-                        ]}
-                        selectedIndex={tabIndex}
-                        // tintColor="#0093D8" // Màu tab được chọn
-                        // backgroundColor="#F3F4F6" // Màu nền cho toàn bộ
-                        onChange={
-                            setTabIndex}
+                            values={[
+                                t('lottery.detail'),
+                                t('lottery.summary'),
+                            ]}
+                            selectedIndex={tabIndex}
+                            // tintColor="#0093D8" // Màu tab được chọn
+                            // backgroundColor="#F3F4F6" // Màu nền cho toàn bộ
+                            onChange={
+                                setTabIndex}
                         />
                         {tabIndex == 1 && (
                             <VStack className="gap-5 px-4 ">
                                 <VStack className=" border border-border-300 rounded-lg px-4 py-2 justify-between gap-3">
                                     <Text className="text-md text-black font-semibold">
-                                    {t('lottery.total')}
+                                        {t('lottery.total')}
                                     </Text>
                                     <VStack className="gap-2 pl-4">
-                                         <Text
-                                        className="text-typography-900   text-sm"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                        >
-                                            {t('lottery.thisPeriod')}: {toDotNumberUnit(totals.totalCurrentQuantity)}
-                                        </Text>
                                         <Text
-                                            className="text-typography-900   text-sm"
+                                            className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.prevPeriod')}: {toDotNumberUnit(totals.totalPreviousQuantity)}
+                                            {t('lottery.thisPeriod')}: {totals.totalCurrentQuantity ? toDotNumberUnit(totals.totalCurrentQuantity) : '_'}
                                         </Text>
                                         <Text
-                                            className="text-typography-900   text-sm"
+                                            className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.differences')}: {toDotNumberUnit(totals.totalIncreaseDecreaseQuantity)}
+                                            {t('lottery.prevPeriod')}: {totals.totalPreviousQuantity ? toDotNumberUnit(totals.totalPreviousQuantity) : '_'}
                                         </Text>
-                                   </VStack>
+                                        <Text
+                                            className="text-typography-900   "
+                                            numberOfLines={2}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {t('lottery.differences')}: {totals.totalIncreaseDecreaseQuantity ? toDotNumberUnit(totals.totalIncreaseDecreaseQuantity) : '_'}
+                                        </Text>
+                                    </VStack>
                                 </VStack>
                                 <VStack className=" border border-border-300 rounded-lg px-4 py-2 justify-between gap-3">
                                     <Text className="text-md text-black font-semibold">
-                                    {t('lottery.releasedTicketsAmount')}
+                                        {t('lottery.releasedTicketsAmount')}
                                     </Text>
                                     <VStack className="gap-2  pl-4">
                                         <Text
-                                        className="text-typography-900   text-sm"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
+                                            className="text-typography-900   "
+                                            numberOfLines={2}
+                                            ellipsizeMode="tail"
                                         >
                                             {t('lottery.thisPeriod')}: {toDotNumberUnit(totalDistributedTicketQuantityCurrent)}
                                         </Text>
                                         <Text
-                                            className="text-typography-900   text-sm"
+                                            className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
                                             {t('lottery.prevPeriod')}: {toDotNumberUnit(totalDistributedTicketQuantityPrevious)}
                                         </Text>
                                         <Text
-                                            className="text-typography-900   text-sm"
+                                            className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
@@ -243,114 +243,125 @@ const TicketReturnAtZoneReportScreen = () => {
                                 </VStack>
                                 <VStack className=" border border-border-300 rounded-lg px-4 py-2 justify-between gap-3">
                                     <Text className="text-md text-black font-semibold">
-                                    {t('lottery.ticketConsumedAmount')}
+                                        {t('lottery.ticketConsumedAmount')}
                                     </Text>
                                     <VStack className="gap-2  pl-4">
                                         <Text
-                                        className="text-typography-900   text-sm"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {t('lottery.thisPeriod')}: {toDotNumberUnit(totals.numberTicketsCurrentSold)}
-                                    </Text>
-                                    <Text
-                                        className="text-typography-900   text-sm"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {t('lottery.prevPeriod')}: {toDotNumberUnit(totals.numberTicketsPreviousSold)}
-                                    </Text>
-                                    <Text
-                                        className="text-typography-900   text-sm"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {t('lottery.differences')}: {toDotNumberUnit(totals.totalNumberTicketsIncreaseDecreasePreviousSold)}
-                                    </Text>
+                                            className="text-typography-900   "
+                                            numberOfLines={2}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {t('lottery.thisPeriod')}: {toDotNumberUnit(totals.numberTicketsCurrentSold)}
+                                        </Text>
+                                        <Text
+                                            className="text-typography-900   "
+                                            numberOfLines={2}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {t('lottery.prevPeriod')}: {toDotNumberUnit(totals.numberTicketsPreviousSold)}
+                                        </Text>
+                                        <Text
+                                            className="text-typography-900   "
+                                            numberOfLines={2}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {t('lottery.differences')}: {toDotNumberUnit(totals.totalNumberTicketsIncreaseDecreasePreviousSold)}
+                                        </Text>
                                     </VStack>
                                 </VStack>
-                                 <VStack className=" border border-border-300 rounded-lg px-4 py-2 justify-between gap-3">
+                                <VStack className=" border border-border-300 rounded-lg px-4 py-2 justify-between gap-3">
                                     <Text className="text-md text-black font-semibold">
-                                    {t('lottery.consumedRevenue')}
+                                        {t('lottery.consumedRevenue')}
                                     </Text>
                                     <VStack className="gap-2  pl-4">
                                         <Text
-                                        className="text-typography-900   text-sm"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {t('lottery.thisPeriod')}: {toDotNumberUnit(totals.consumptionCurrentRevenue)}
-                                    </Text>
-                                    <Text
-                                        className="text-typography-900   text-sm"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {t('lottery.prevPeriod')}: {toDotNumberUnit(totals.consumptionPreviousRevenue)}
-                                    </Text>
-                                    <Text
-                                        className="text-typography-900   text-sm"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {t('lottery.differences')}: {toDotNumberUnit(totals.totalConsumptionIncreaseDecreaseRevenue)}
-                                    </Text>
+                                            className="text-typography-900   "
+                                            numberOfLines={2}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {t('lottery.thisPeriod')}: {toDotNumberUnit(totals.consumptionCurrentRevenue)}
+                                        </Text>
+                                        <Text
+                                            className="text-typography-900   "
+                                            numberOfLines={2}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {t('lottery.prevPeriod')}: {toDotNumberUnit(totals.consumptionPreviousRevenue)}
+                                        </Text>
+                                        <Text
+                                            className="text-typography-900   "
+                                            numberOfLines={2}
+                                            ellipsizeMode="tail"
+                                        >
+                                            {t('lottery.differences')}: {toDotNumberUnit(totals.totalConsumptionIncreaseDecreaseRevenue)}
+                                        </Text>
                                     </VStack>
                                 </VStack>
                             </VStack>
                         )}
                         {tabIndex == 0 && (
                             <VStack className="gap-5 px-4">
-                            {res.map((item, index) => {
-                                return (
-                                    <Pressable key={index}>
-                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                            <Text
-                                                className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2}
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.zone')}: {item.zoneName}
-                                            </Text>
-                                            <HStack className="items-center gap-2">
+                                {res.map((item, index) => {
+                                    return (
+                                        <Pressable key={index}>
+                                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                                 <Text
-                                                    className="text-typography-900 text-base  text-md"
+                                                    className="text-typography-900 text-base font-medium"
                                                     numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.thisPeriod')}({ticketCurrentPeriodId}): {toDotNumberUnit(item.ticketReturnCurrentQuantity)}
+                                                    {t('lottery.zone')}: {item.zoneName}
                                                 </Text>
-                                                <Text
-                                                    className="text-typography-900 text-base  text-md"
-                                                    numberOfLines={2}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {t('lottery.prevPeriod')}({ticketPreviousPeriodId}): {toDotNumberUnit(item.ticketReturnPreviousQuantity)}
-                                                </Text>
-                                            </HStack>
-                                             <HStack className="items-center gap-2">
-                                                <Text
-                                                    className="text-typography-900 text-base  text-md"
-                                                    numberOfLines={2}
-                                                    ellipsizeMode="tail"
-                                                >
-                                                    {t('lottery.increaseDecreaseBetweenPeriods')}: {toDotNumberUnit(item.increaseDecreaseQuantity)}
-                                                </Text>
-                                            </HStack>
+                                                <HStack className="gap-2">
+                                                    <VStack className="flex-1 gap-2">
+                                                        <Text
+                                                            className="font-medium text-slate-800"
+                                                        >
+                                                            {t('lottery.thisPeriod')}({ticketCurrentPeriodId})
 
-                                            <HStack className="justify-between" space="md" reversed={false} >
-                                                <Text className="text-md text-black font-semibold">
-                                                    {/* {t('lottery.ticketActualCountedAmount')}:  {new Intl.NumberFormat('de-DE').format(item.countedQuantity ?? 0)} */}
-                                                </Text>
-                                            </HStack>
+                                                        </Text>
+                                                        <Text
+                                                            numberOfLines={1}
+                                                            ellipsizeMode="tail"
+                                                        >
+                                                            {item?.ticketReturnCurrentQuantity ? toDotNumberUnit(item?.ticketReturnCurrentQuantity) : '_'}
+                                                        </Text>
+                                                    </VStack>
+                                                    <VStack className="flex-1 gap-2">
+                                                        <Text
+                                                            className="font-medium text-slate-800"
+                                                        >
+                                                            {t('lottery.prevPeriod')}({ticketPreviousPeriodId})
+                                                        </Text>
+                                                        <Text
+                                                            numberOfLines={1}
+                                                            ellipsizeMode="tail"
+                                                        >
+                                                            {item?.ticketReturnPreviousQuantity ? toDotNumberUnit(item?.ticketReturnPreviousQuantity) : '_'}
+                                                        </Text>
+                                                    </VStack>
+                                                </HStack>
+                                                <HStack className="items-center gap-2">
+                                                    <Text
+                                                        className="font-medium text-slate-800"
+                                                    >
+                                                        {t('lottery.increaseDecreaseBetweenPeriods')}:
 
-                                        </VStack>
-                                    </Pressable>
-                                );
-                            })}
-                        </VStack>
+                                                    </Text>
+                                                    <Text
+                                                        numberOfLines={2}
+                                                        ellipsizeMode="tail"
+                                                    >
+                                                        {item?.increaseDecreaseQuantity ? toDotNumberUnit(item?.increaseDecreaseQuantity) : '_'}
+                                                    </Text>
+                                                </HStack>
+                                            </VStack>
+                                        </Pressable>
+                                    );
+                                })}
+                            </VStack>
                         )}
-                       
+
                     </ScrollView>
                 )
                 }

@@ -12,6 +12,7 @@ import { useMoneyType } from '../../hooks/domain/money-type/use-activity';
 import { MoneyTypeReq, MoneyTypeRes } from '../../hooks/domain/money-type/types';
 import { isNullOrWhiteSpace, toDotNumberUnit } from '../../common/util/util';
 import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
+import CurrencyInput from '../../components/system/curency-input/curency-input';
 
 const MoneyType = () => {
     const [typeError, setTypeError] = useState<string>(null);
@@ -38,10 +39,12 @@ const MoneyType = () => {
         }
     );
     // @ ------------------ Queries & Mutations ------------------ @ //
-    const { useGetAllMoneyType, useUpdateMoneyTypeMutation, useCreateMoneyTypeMutation } = useMoneyType()
+    const { useGetAllMoneyType, useUpdateMoneyTypeMutation, useCreateMoneyTypeMutation, useDeleteMoneyTypeMutation } = useMoneyType()
     const { data: res, error, isLoading, isError, refetch } = useGetAllMoneyType(params);
-    const { mutateAsync: create } = useCreateMoneyTypeMutation();
-    const { mutateAsync: update } = useUpdateMoneyTypeMutation();
+    const { mutateAsync: createAsync } = useCreateMoneyTypeMutation();
+    const { mutateAsync: updateAsync } = useUpdateMoneyTypeMutation();
+    const { mutateAsync: deleteAsync } = useDeleteMoneyTypeMutation();
+
     const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
@@ -68,7 +71,7 @@ const MoneyType = () => {
                 return;
             }
             setIsLoading(true);
-            await update({ moneyTypeId: moneyTypeId, req: req });
+            await updateAsync({ moneyTypeId: moneyTypeId, req: req });
             setIsDialogOpen(true)
         } catch (e) {
             setIsDialogOpen(false);
@@ -84,7 +87,7 @@ const MoneyType = () => {
                 return;
             }
             setIsLoading(true);
-            var res = await create(req);
+            var res = await createAsync(req);
             console.log(res);
             setIsDialogOpen(true)
         } catch (e) {
@@ -98,6 +101,16 @@ const MoneyType = () => {
                 setIsDialogOpenError(true);
                 setIsLoading(false);
             }
+        }
+    }
+    const onSubmitDelete = async (moneyTypeId: string) => {
+        try {
+
+            await deleteAsync(moneyTypeId);
+            setIsDialogOpen(true)
+        } catch (e) {
+            setIsDialogOpen(false);
+            setIsLoading(false);
         }
     }
     const renderSummaryItem = ({ item, index }: { item: MoneyTypeRes; index: number }) => (
@@ -258,6 +271,17 @@ const MoneyType = () => {
                                         }}
                                     />
                                 </HStack>
+                                <Button
+                                    className="w-full mx-3 mt-4 flex-1 bg-red-500"
+                                    size="md"
+                                    variant="solid"
+                                    onPress={
+                                        () => onSubmitDelete(moneyTypeSelected.moneyTypeId)
+                                    }
+                                    disabled={isDialogOpen}
+                                >
+                                    {!isDialogOpen ? <ButtonText>{t('lottery.delete')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                                </Button>
                             </VStack>
                         )}
                     </ScrollView>
@@ -318,11 +342,15 @@ const MoneyType = () => {
                                 }}
                             />
                             <HStack className="justify-between gap-3">
-                                <CmInput keyboardType='numeric' label={t('lottery.moneyType')} className='text-black text-xl flex-1'
+                                {/* <CmInput keyboardType='numeric' label={t('lottery.moneyType')} className='text-black text-xl flex-1'
                                     onInputChange={(value) => {
                                         req.value = parseInt(value);
                                     }}
-                                />
+                                /> */}
+
+                                <CurrencyInput className='text-black text-xl flex-1' label={t('lottery.moneyType')} onChange={function (value: number): void {
+                                    req.value = value;
+                                }} />
                                 <CmInput keyboardType='numeric' label={t('lottery.displayOrder')} className='text-black text-xl flex-1'
                                     onInputChange={(value) => {
                                         req.orderIndex = parseInt(value);

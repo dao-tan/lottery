@@ -559,34 +559,30 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                 createReq.paymentProposalTicketUnusualId = value
                                             }}
                                         />
-                                        <Pressable onPress={showRecommendedDateCalendar}>
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="paymentProposalTicketUnusualDate"
-                                                control={control}
-                                                label="lottery.recommendedDate"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={true}
-                                                validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                                isRequired={true}
-                                                handleInPutPress={() => showRecommendedDateCalendar()}
-                                                type="datepicker" />
-                                        </Pressable>
-                                        <Pressable onPress={showCountingStartDateCalendar}>
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="startDate"
-                                                control={control}
-                                                label="lottery.countingDate"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={true}
-                                                validationSchema={paymentProposalTicketUnusualCreateSchema}
-                                                isRequired={true}
-                                                handleInPutPress={() => showCountingStartDateCalendar()}
-                                                type="datepicker" />
-                                        </Pressable>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="paymentProposalTicketUnusualDate"
+                                            control={control}
+                                            label="lottery.recommendedDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showRecommendedDateCalendar()}
+                                            type="datepicker" />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="startDate"
+                                            control={control}
+                                            label="lottery.countingDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={paymentProposalTicketUnusualCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCountingStartDateCalendar()}
+                                            type="datepicker" />
                                         <Pressable onPress={showCountingEndDateCalendar}>
                                             <CmFormInput
                                                 className="w-full"

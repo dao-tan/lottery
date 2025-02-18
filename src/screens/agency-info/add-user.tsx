@@ -200,20 +200,19 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 >
                     <ScrollView>
                         <CmFormInput
-                        className=""
-                        name="fullName"
-                        control={control}
-                        isRequired={true}
-                        label="lottery.fullName"
-                        handleKeyPress={handleKeyPress}
-                        errors={errors}
-                        isReadOnly={isLoading}
-                        validationSchema={userReqSchema}
-                        onInputChange={function (value: string): void {
-                            userReq.fullName = value.trim()
-                        }}
-                    />
-                    <Pressable onPress={showCalendar}>
+                            className=""
+                            name="fullName"
+                            control={control}
+                            isRequired={true}
+                            label="lottery.fullName"
+                            handleKeyPress={handleKeyPress}
+                            errors={errors}
+                            isReadOnly={isLoading}
+                            validationSchema={userReqSchema}
+                            onInputChange={function (value: string): void {
+                                userReq.fullName = value.trim()
+                            }}
+                        />
                         <CmFormInput
                             className=""
                             name="birthdayValue"
@@ -229,61 +228,58 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                                 userReq.birthdayValue = value.trim()
                             }}
                         />
-                    </Pressable>
-
-
-                    <CmFormInput
-                        className=""
-                        name="phoneNumber"
-                        control={control}
-                        isRequired={true}
-                        label="lottery.phoneNumber"
-                        handleKeyPress={handleKeyPress}
-                        errors={errors}
-                        isReadOnly={isLoading}
-                        validationSchema={userReqSchema}
-                        onInputChange={function (value: string): void {
-                            userReq.phoneNumber = value.trim()
-                        }}
-                    />
-                    <CmFormInput
-                        className=""
-                        name="email"
-                        control={control}
-                        isRequired={true}
-                        label="lottery.email"
-                        handleKeyPress={handleKeyPress}
-                        errors={errors}
-                        isReadOnly={isLoading}
-                        validationSchema={userReqSchema}
-                        onInputChange={function (value: string): void {
-                            userReq.email = value.trim()
-                        }}
-                    />
-                    <CmFormInput
-                        className=""
-                        name="roleName"
-                        control={control}
-                        label="com.role"
-                        handleKeyPress={handleKeyPress}
-                        errors={errors}
-                        isReadOnly={true}
-                        validationSchema={userReqSchema}
-                        defaultValue={t('lottery.agency')}
-                    />
-                    <CmFormInput
-                        className=""
-                        name="address"
-                        control={control}
-                        label="lottery.address"
-                        handleKeyPress={handleKeyPress}
-                        errors={errors}
-                        isReadOnly={isLoading}
-                        validationSchema={userReqSchema}
-                        onInputChange={function (value: string): void {
-                            userReq.address = value.trim()
-                        }}
-                    />
+                        <CmFormInput
+                            className=""
+                            name="phoneNumber"
+                            control={control}
+                            isRequired={true}
+                            label="lottery.phoneNumber"
+                            handleKeyPress={handleKeyPress}
+                            errors={errors}
+                            isReadOnly={isLoading}
+                            validationSchema={userReqSchema}
+                            onInputChange={function (value: string): void {
+                                userReq.phoneNumber = value.trim()
+                            }}
+                        />
+                        <CmFormInput
+                            className=""
+                            name="email"
+                            control={control}
+                            isRequired={true}
+                            label="lottery.email"
+                            handleKeyPress={handleKeyPress}
+                            errors={errors}
+                            isReadOnly={isLoading}
+                            validationSchema={userReqSchema}
+                            onInputChange={function (value: string): void {
+                                userReq.email = value.trim()
+                            }}
+                        />
+                        <CmFormInput
+                            className=""
+                            name="roleName"
+                            control={control}
+                            label="com.role"
+                            handleKeyPress={handleKeyPress}
+                            errors={errors}
+                            isReadOnly={true}
+                            validationSchema={userReqSchema}
+                            defaultValue={t('lottery.agency')}
+                        />
+                        <CmFormInput
+                            className=""
+                            name="address"
+                            control={control}
+                            label="lottery.address"
+                            handleKeyPress={handleKeyPress}
+                            errors={errors}
+                            isReadOnly={isLoading}
+                            validationSchema={userReqSchema}
+                            onInputChange={function (value: string): void {
+                                userReq.address = value.trim()
+                            }}
+                        />
                     </ScrollView>
                 </VStack>
                 {

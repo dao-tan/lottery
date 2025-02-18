@@ -538,10 +538,10 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
                 <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
             </MenuItem>
             <MenuItem
-                onPress={() => onStatusChange('CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED')}
-                key="CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED"
+                onPress={() => onStatusChange('CASH_TRANSFER_FUND_ORDER_STATUS_DONE')}
+                key="CASH_TRANSFER_FUND_ORDER_STATUS_DONE"
             >
-                <MenuItemLabel size="xl">{t('com.approval')}</MenuItemLabel>
+                <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
             </MenuItem>
         </Menu>
     );

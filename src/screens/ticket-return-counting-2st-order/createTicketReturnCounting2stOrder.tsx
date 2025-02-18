@@ -1,4 +1,4 @@
-﻿import React, { Fragment, useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { Paths } from "@/src/navigation/paths";
@@ -6,15 +6,12 @@ import { z } from "zod";
 import { t } from "i18next";
 import { useUser } from "@/src/hooks";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import {
-    Box,
     Button,
-    ButtonText, Divider,
-    HStack, Icon,
+    ButtonText,
+
     Pressable,
     ScrollView,
-    Text,
     View,
     VStack
 } from "@common-ui";
@@ -23,13 +20,9 @@ import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
-import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
-import moment from "moment";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
-import { CirclePlus } from "lucide-react-native";
 import { useTicketReturnCounting2stOrder } from '../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder';
 import { useTicketReturnCounting1StOrder } from '../../hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder';
 import { useDepartment } from '../../hooks/domain/department/useDepartment';
@@ -266,20 +259,18 @@ const CreateTicketReturnCounting2StOrder = ({ route }: { route: RouteProp<RootSt
                                         // ticketReturnOrderCreateReq.ticketReturnOrderId = value.trim();
                                     }}
                                 />
-                                <Pressable onPress={showCalendar}>
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="ticketReturnCounting2stOrderDate"
-                                        control={control}
-                                        label="lottery.recordDate"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={schema}
-                                        isRequired={true}
-                                        handleInPutPress={() => { }}
-                                        type="datepicker" />
-                                </Pressable>
+                                <CmFormInput
+                                    className="w-full"
+                                    name="ticketReturnCounting2stOrderDate"
+                                    control={control}
+                                    label="lottery.recordDate"
+                                    handleKeyPress={handleKeyPress}
+                                    errors={errors}
+                                    isReadOnly={true}
+                                    validationSchema={schema}
+                                    isRequired={true}
+                                    handleInPutPress={showCalendar}
+                                    type="datepicker" />
                                 <CmFormInput
                                     className="w-full"
                                     name="ticketReturnCounting1stOrderId"
