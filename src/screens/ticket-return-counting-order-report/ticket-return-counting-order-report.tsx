@@ -171,12 +171,12 @@ const TicketReturnCounting2ndOrderScreen = () => {
                     </ScrollView>
                 )
                 }
-                <HStack className="justify-between items-center px-4" space="md" reversed={false} >
+                {res && res.length > 0 && (<HStack className="justify-between items-center px-4" space="md">
                     <Text className="text-md text-black font-semibold">
                         {t('lottery.total')}:  {new Intl.NumberFormat('de-DE').format(totalCounted ?? 0)}
                     </Text>
-                </HStack>
-                <Footer>
+                </HStack>)}
+                {(res && res.length > 0) && <Footer>
                     {(res && res.length) && (
                         <VStack
                             className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
@@ -193,7 +193,7 @@ const TicketReturnCounting2ndOrderScreen = () => {
                             </HStack>
                         </VStack>
                     )}
-                </Footer>
+                </Footer>}
             </VStack>
             {/* <Fab
                 size="lg"

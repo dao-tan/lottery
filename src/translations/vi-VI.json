@@ -246,14 +246,14 @@
       "share": "Chia sẻ",
       "returnTicketCountingScreenAccounting": "BC kiểm đếm VTL - Kế toán",
       "codeNumber": "Phiếu mã hoá",
-      "quantityForRewardOrder": "SL vé theo bảng kê",
+      "quantityForRewardOrder": "Số lượng vé ế theo bảng kê",
       "accordingRewardOrder": "Theo bảng kê",
       "actualQuantity*": "SL thực tế",
-      "traditionalTicketNonConsumedResultReport": "BCKQ kiểm đếm vé XSTT không tiêu thụ hết",
+      "traditionalTicketNonConsumedResultReport": "Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết",
       "realCheck": "Thực kiểm",
       "releasePlanManagementSubsystem": "Kế hoạch in",
       "ticketPrintingPlan": "Kế hoạch in vé xổ số truyền thống",
-      "ticketReturnCountingOrderReport": "BCTH kiểm đếm vé không tiêu thụ hết",
+      "ticketReturnCountingOrderReport": "Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết",
       "personalIncomeTax": "Thuế thu nhập cá nhân",
       "citizenCardIssuedPlace": "Nơi cấp",
       "citizenCardIssuedDate": "Ngày cấp",
@@ -373,7 +373,7 @@
       "departmentOfJustice": "Sở Tư pháp",
       "provincialInspector": "Thanh tra tỉnh",
       "provincialFatherlandFront": "Mặt trận Tổ quốc tỉnh",
-      "lottery.approveAt": "Đã xác nhận",
+      "approveAt": "Đã xác nhận",
       "confirmApproveReturnTicketCountingResult": "Xác nhận Phiếu tổng hợp kết quả kiểm đếm lần 2 vé không tiêu thụ hết",
       "confirmApproveReturnTicketCountingResultDescription": "Thao tác xác nhận không thể hoàn tác. Ông(Bà) có chắc muốn xác nhận phiếu tổng hợp này?",
       "tunSupervisorCouncil": "TUN Hội đồng Giám sát",
@@ -525,7 +525,19 @@
       "payForAgency": "Lấy chi cho đại lý",
       "moneyAmount": "Số tiền",
       "pleaseTryAgain": "Vui lòng thử lại",
-      "openFile": "Mở file"
+      "openFile": "Mở file",
+      "byTicketPeriodId": "Theo kỳ vé",
+      "byPerformDate": "Theo Ngày thực hiện",
+      "byMonth": "Theo tháng",
+      "byQuarter": "Theo quý",
+      "byYear": "Theo năm",
+      "thisYear": "Năm này",
+      "6Months": "6 tháng đầu",
+      "9Months": "9 tháng đầu",
+      "1stQuarter": "Quý 1",
+      "2ndQuarter": "Quý 2",
+      "3rdQuarter": "Quý 3",
+      "4thQuarter": "Quý 4"
     },
     "com": {
       "redundant": "Thừa",
@@ -613,7 +625,8 @@
       "cashDepositOrderNotExist": "Bảng kê nộp tiền không tồn tại",
       "cashDepositOrderStatusUpdateFailed": "Cập nhật trạng thái bảng kê nộp tiền thất bại",
       "confirmDeleteAgencyMember": "Xác nhận xóa nhân viên đại lý",
-      "confirmDeleteAgencyMemberDes": "Bạn có chắc chắn muốn xóa nhân viên đại lý này không?"
+      "confirmDeleteAgencyMemberDes": "Bạn có chắc chắn muốn xóa nhân viên đại lý này không?",
+      "thereIsNoDataToExportTheFile": "Chưa có dữ liệu để xuất file"
     }
   }
 }

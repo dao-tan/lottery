@@ -75,7 +75,8 @@ export const TicketReturnCounting2stOrderRepo = {
     async exportPdf(ticketReturnCounting2stOrderId: string) {
         return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/${encodeURIComponent(ticketReturnCounting2stOrderId)}/export-pdf`)).data.data;
     },
-   async getNonConsumedResultReport(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+    async getNonConsumedResultReport(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+       console.log('aaaa',params);
         return (await apiClient.get<Response<NonConsumedResultReportRes[]>>(`api/ticket-return-counting-2st-orders/non-consumpted-result-report`, {params})).data.data;
     },
 
@@ -89,6 +90,7 @@ export const TicketReturnCounting2stOrderRepo = {
         return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-ticket-period-pdf`, { params })).data.data;
     },
     async exportReportByTicketPeriodExcel(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {
+        console.log(params);
         return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export-report-by-ticket-period-excel`, { params })).data.data;
     },
     async exportReportByMonthPdf(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) {

@@ -342,29 +342,13 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                             *
                                         </Text>
                                     </HStack>
-                                    <CurrencyInput label={t('lottery.paymentAmount')} value={createReq.totalAmount} isRequired={true} className="w-full" onChange={(value) => {
+                                    <CurrencyInput isShowMoney={true} value={createReq.totalAmount} isRequired={true} className="w-full" onChange={(value) => {
                                         setCreateReq((prev) => ({
                                             ...prev,
                                             totalAmount: value,
                                         }))
                                     }} />
                                 </VStack>
-                                {/* <CmFormInput
-                                    className="w-full"
-                                    name="paymentAmount"
-                                    control={control}
-                                    label="lottery.paymentAmount"
-                                    handleKeyPress={handleKeyPress}
-                                    errors={errors}
-                                    isReadOnly={isLoading || action == Actions.Edit}
-                                    validationSchema={bankTransferRequestCreateSchema}
-                                    onInputChange={(value: string): void => {
-                                        const parsedValue = parseFloat(value); // Use parseFloat to convert to a number
-                                        createReq.totalAmount = isNaN(parsedValue) ? 0 : parsedValue; // Set to 0 if the input is invalid
-                                    }}
-
-                                    keyboardType="numeric"
-                                /> */}
                                 <CmFormInput
                                     className="w-full ios:pb-20 android:pb-10"
                                     name="requestByType"

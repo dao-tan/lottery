@@ -4,6 +4,7 @@ import { HStack, Input, View, Text, InputField, InputSlot, Icon, ButtonText, Too
 import { t } from 'i18next';
 import { Button, TextInput } from 'react-native';
 import { InfoIcon } from 'lucide-react-native';
+import { doReadNumber, ReadingConfig } from '../../../common/read-vietnamese-number';
 
 // interface CurrencyInputProps {
 //     value?: number;              // value passed from parent (currency amount)
@@ -60,6 +61,7 @@ interface CurrencyInputProps {
     isDisabled?: boolean;
     label?: string;      // optional label
     isRequired?: boolean;
+    isShowMoney?: boolean;
 }
 
 const CurrencyInput: React.FC<CurrencyInputProps> = ({
@@ -69,10 +71,11 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({
     placeholder = "",
     isDisabled,
     label,
-    isRequired = false
+    isRequired = false,
+    isShowMoney = false,
 }) => {
     const [inputValue, setInputValue] = useState<string>(formatCurrency(value));
-
+    let result: string;
     // Cập nhật input khi value từ props thay đổi
     useEffect(() => {
         setInputValue(formatCurrency(value));
@@ -85,9 +88,14 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({
         setInputValue(formatCurrency(numberValue)); // Cập nhật input
         onChange(numberValue); // Gửi giá trị mới lên component cha
     };
+    if (isShowMoney) {
+        const config = new ReadingConfig()
+        config.unit = ['đồng']
+        result = doReadNumber(config, value.toString())
+    }
 
     return (
-        <View className={className} style={{ marginBottom: 8 }}>
+        <View className={className}>
             {/* Hiển thị Label nếu có */}
             {label && (
                 <Text style={{ fontSize: 16, fontWeight: "500", marginBottom: 4 }}>
@@ -96,6 +104,7 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({
             )}
 
             <TextInput
+                maxLength={15}
                 editable={!isDisabled}
                 className={className}
                 value={inputValue}
@@ -110,6 +119,9 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({
                     borderRadius: 4
                 }}
             />
+            {inputValue && isShowMoney && result && <Text className='text-lg'>
+                <Text style={{ color: "red" }}>{result.charAt(0).toUpperCase() + result.slice(1)}</Text>
+            </Text>}
         </View>
     );
 };

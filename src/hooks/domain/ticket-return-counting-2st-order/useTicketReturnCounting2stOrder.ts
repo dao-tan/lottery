@@ -1,5 +1,5 @@
-﻿import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {TicketReturnCounting2stOrderRepo} from "./ticketReturnCounting2stOrderRepo";
+﻿import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { TicketReturnCounting2stOrderRepo } from "./ticketReturnCounting2stOrderRepo";
 import {
     ReturnOrderReportParams,
     TicketReturnCounting2stOrderReq,
@@ -14,8 +14,8 @@ const enum TicketReturnCounting2stOrderQueryKeys {
     getByAgencyReport = "getByAgencyReport",
     getAllTicketReturnCounting2stOrder = 'getAllTicketReturnCounting2stOrder',
     getTicketReturnCounting2stById = 'getTicketReturnCounting2stById',
-    getNonConsumedResultReport= 'getNonConsumedResultReport',
-    getNonConsumedResultByTicketPeriodReport= 'getNonConsumedResultByTicketPeriodReport',
+    getNonConsumedResultReport = 'getNonConsumedResultReport',
+    getNonConsumedResultByTicketPeriodReport = 'getNonConsumedResultByTicketPeriodReport',
     exportReportByZoneExcelTicketReturnCounting2StOrder = 'exportReportByZoneExcelTicketReturnCounting2StOrder',
     exportExcelTicketReturnCounting2StOrder = 'exportExcelTicketReturnCounting2StOrder',
     exportReportByTicketPeriodPdf = 'exportReportByTicketPeriodPdf',
@@ -158,10 +158,10 @@ const useDelete = () => {
 };
 
 const useGetReportDetailQuery = (params?: ReturnOrderReportParams) => {
-  return useQuery({
-    queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails, params],
-      queryFn: () => TicketReturnCounting2stOrderRepo.getReportDetail(params),
-  });
+    return useQuery({
+        queryKey: [TicketReturnCounting2stOrderQueryKeys.getReportDetails, params],
+        queryFn: () => TicketReturnCounting2stOrderRepo.getReportDetail(params),
+    });
 };
 
 const useGetAllQuery = (params) => {
@@ -183,7 +183,7 @@ const useCreateTicketReturnCounting2StOrderMutation = () => {
     return useMutation({
         mutationFn: ({ body }: { body: TicketReturnCounting2stOrderReq }) =>
             TicketReturnCounting2stOrderRepo.add(body),
-        onSuccess: (_, {  }) => {
+        onSuccess: (_, { }) => {
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting2stOrderQueryKeys.getAllTicketReturnCounting2stOrder],
             });
@@ -191,7 +191,7 @@ const useCreateTicketReturnCounting2StOrderMutation = () => {
     });
 }
 const useUpdateTicketReturnCounting2StOrderMutation = () => {
-        const client = useQueryClient();
+    const client = useQueryClient();
     return useMutation({
         mutationFn: ({ id, body }: { id: string, body: TicketReturnCounting2stOrderReq }) =>
             TicketReturnCounting2stOrderRepo.update(body, id),
@@ -216,37 +216,37 @@ const useExportReportByZoneExcelTicketReturnCounting2StOrderQuery = (params?: { 
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByZoneExcelTicketReturnCounting2StOrder, params],
         queryFn: () => {
-                   try {
-               const response =  TicketReturnCounting2stOrderRepo.exportReportByZoneExcel(params)
+            try {
+                const response = TicketReturnCounting2stOrderRepo.exportReportByZoneExcel(params)
                 return response;
-              } catch (error:any) {
+            } catch (error: any) {
                 if (error.response?.data?.errors) {
-                  const errorMessage = error.response.data.errors[0].key;
-                  throw errorMessage;
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
                 }
                 throw new Error("An unexpected error occurred");
-              }
-                },
-                enabled: false,
-                retry: false, // Không retry nếu lỗi
-            });
-        };
-    
+            }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+
 // Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết in excel & Báo cáo Bảng kê chi tiết vé trả lại
 const useExportExcelTicketReturnCounting2StOrderQuery = (params?: { zoneId?: string, agencyId?: string, ticketPeriodId?: string, startDate?: string, endDate?: string }) => {
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportExcelTicketReturnCounting2StOrder, params],
         queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportExcel(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+            try {
+                const response = TicketReturnCounting2stOrderRepo.exportExcel(params)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
         retry: false, // Không retry nếu lỗi
@@ -257,39 +257,38 @@ const useExportExcelTicketReturnCounting2StOrderQuery = (params?: { zoneId?: str
 const useExportReportByTicketPeriodPdfQuery = (params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) => {
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByTicketPeriodPdf, params],
-        queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportReportByTicketPeriodPdf(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+        queryFn: async () => {
+            try {
+                const response = await TicketReturnCounting2stOrderRepo.exportReportByTicketPeriodPdf(params)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
-        retry: false, // Không retry nếu lỗi
     });
 }
 const useExportReportByTicketPeriodExcelQuery = (params?: { ticketPeriodId?: string, startDate?: string, endDate?: string }) => {
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByTicketPeriodExcel, params],
-        queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportReportByTicketPeriodExcel(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+        queryFn: async () => {
+            try {
+                const response = await TicketReturnCounting2stOrderRepo.exportReportByTicketPeriodExcel(params)
+                return response;
+            } catch (error: any) {
+                console.log(error);
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
-        retry: false, // Không retry nếu lỗi
     });
 }
 //Theo Tháng
@@ -297,16 +296,16 @@ const useExportReportByMonthPdfQuery = (params?: { ticketPeriodId?: string, star
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByMonthPdf, params],
         queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportReportByMonthPdf(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+            try {
+                const response = TicketReturnCounting2stOrderRepo.exportReportByMonthPdf(params)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
         retry: false, // Không retry nếu lỗi
@@ -316,16 +315,16 @@ const useExportReportByMonthExcelQuery = (params?: { ticketPeriodId?: string, st
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByMonthExcel, params],
         queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportReportByMonthExcel(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+            try {
+                const response = TicketReturnCounting2stOrderRepo.exportReportByMonthExcel(params)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
         retry: false, // Không retry nếu lỗi
@@ -336,16 +335,16 @@ const useExportReportByQuarterPdfPdfQuery = (params?: { ticketPeriodId?: string,
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByQuarterPdf, params],
         queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportReportByQuarterPdf(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+            try {
+                const response = TicketReturnCounting2stOrderRepo.exportReportByQuarterPdf(params)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
         retry: false, // Không retry nếu lỗi
@@ -355,16 +354,16 @@ const useExportReportByQuarterExcelExcelQuery = (params?: { ticketPeriodId?: str
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByQuarterExcel, params],
         queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportReportByQuarterExcel(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+            try {
+                const response = TicketReturnCounting2stOrderRepo.exportReportByQuarterExcel(params)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
         retry: false, // Không retry nếu lỗi
@@ -375,16 +374,16 @@ const useExportReportByYearPdfPdfQuery = (params?: { ticketPeriodId?: string, st
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByYearPdf, params],
         queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportReportByYearPdf(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+            try {
+                const response = TicketReturnCounting2stOrderRepo.exportReportByYearPdf(params)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
         retry: false, // Không retry nếu lỗi
@@ -394,16 +393,16 @@ const useExportReportByYearExcelExcelQuery = (params?: { ticketPeriodId?: string
     return useQuery({
         queryKey: [TicketReturnCounting2stOrderQueryKeys.exportReportByYearExcel, params],
         queryFn: () => {
-           try {
-       const response =  TicketReturnCounting2stOrderRepo.exportReportByYearExcel(params)
-        return response;
-      } catch (error:any) {
-        if (error.response?.data?.errors) {
-          const errorMessage = error.response.data.errors[0].key;
-          throw errorMessage;
-        }
-        throw new Error("An unexpected error occurred");
-      }
+            try {
+                const response = TicketReturnCounting2stOrderRepo.exportReportByYearExcel(params)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
         },
         enabled: false,
         retry: false, // Không retry nếu lỗi

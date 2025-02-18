@@ -35,18 +35,30 @@ import { RootStackParamList } from '../../navigation/types';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from 'expo-router';
 import { Paths } from '../../navigation/paths';
-type GroupedResult = {
-    businessAgencyId: string;
-    businessAgencyName: string;
-    ticketReturnQuantity: number;
-    countedQuantity: number;
-    surplusQuantity: number;
-    missingQuantity: number;
-};
-const TicketNonConsumedResultReport = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
-    const [showTotal, setShowTotal] = useState(false)
+import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomerSegmentedControl';
+import moment from 'moment';
+import { CmSelectType } from '../../hooks/domain/common-code/types';
 
+const TicketNonConsumedResultReport = () => {
+    const [selectedMonth] = useState<string>((moment().month() + 1).toString());
+    const [selectedQuarter] = useState<string>(moment().quarter().toString());
+    const [selectedYear] = useState<string>(moment().year().toString());
+    const [listYears] = useState<CmSelectType[]>(Array.from({ length: 5 }, (_, i) => ({
+        id: (moment().year() - i).toString(),
+        name: `Năm ${(moment().year() - i).toString()}`,
+    })));
+    const [listMonths] = useState<CmSelectType[]>(Array.from({ length: 12 }, (_, i) => ({
+        id: (i + 1).toString(),
+        name: `Tháng ${(i + 1).toString()}`,
+    })));
+    const [listQuarters] = useState<CmSelectType[]>([
+        { id: '1', name: t('lottery.1stQuarter') },
+        { id: '2', name: t('lottery.2ndQuarter') },
+        { id: '3', name: t('lottery.3rdQuarter') },
+        { id: '4', name: t('lottery.4thQuarter') },
+    ]);
+    const [tabIndex, setTabIndex] = useState(0);
+    const [showTotal, setShowTotal] = useState(false)
     const handleClose = () => { setShowTotal(false) };
     const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({
         ticketPeriodId: null,
@@ -54,7 +66,7 @@ const TicketNonConsumedResultReport = () => {
         endDate: null,
     }); const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isGetAllTicketPeriodSuccess } = userGetAllTicketPeriod();
+    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isGetAllTicketPeriodSuccess, refetch: getAllTicketPeriod } = userGetAllTicketPeriod();
     // --------- USE STATES --------- //
     const [textSearch, setTextSearch] = useState<string | null>(null);
     const [refreshing, setRefreshing] = useState(false);
@@ -80,7 +92,6 @@ const TicketNonConsumedResultReport = () => {
     }, [isGetAllTicketPeriodSuccess, ticketPeriods])
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigateToFile = async () => {
-        console.log('lllll');
         const res = await exportExcel();
         if (res.data) {
             navigation.navigate(Paths.FileView, {
@@ -92,7 +103,7 @@ const TicketNonConsumedResultReport = () => {
         // Bắt lỗi từ res.error hoặc res.failureReason
         const errorKey = (res.error || res.failureReason) as unknown as String;
         if (errorKey) {
-            console.log(errorKey);
+            console.log(res.error.message);
             switch (errorKey) {
                 case "error.failedFindingTemplate":
                     alert(t('message.failedFindingTemplate'));
@@ -101,7 +112,7 @@ const TicketNonConsumedResultReport = () => {
                     alert(t('message.noData'));
                     break;
                 default:
-                    alert(t('message.unknownError'));
+                    alert(t('message.thereIsNoDataToExportTheFile'));
                     break;
             }
         }
@@ -128,7 +139,7 @@ const TicketNonConsumedResultReport = () => {
                     alert(t('message.noData'));
                     break;
                 default:
-                    alert(t('message.unknownError'));
+                    alert(t('message.thereIsNoDataToExportTheFile'));
                     break;
             }
         }
@@ -140,6 +151,7 @@ const TicketNonConsumedResultReport = () => {
         setTimeout(async () => {
             setRefreshing(false);
             await refetch();
+            await getAllTicketPeriod();
         }, 2000);
     }, []);
     // --------- USE CALLBACK --------- //
@@ -172,15 +184,95 @@ const TicketNonConsumedResultReport = () => {
             totalLack: 0,
         })
     }
+    const onChangeYearMonth = (selectedYear: string, selectedMonth: string) => {
+        if (!selectedYear || !selectedMonth || isNaN(Number(selectedYear)) || isNaN(Number(selectedMonth))) {
+            return;
+        }
+        const year = parseInt(selectedYear, 10);
+        const month = parseInt(selectedMonth, 10) - 1; // Moment.js months are 0-based
+        setLocalParams({
+            ticketPeriodId: null,
+            startDate: moment().year(year).month(month).startOf('month').toISOString(),
+            endDate: moment().year(year).month(month).endOf('month').toISOString(),
+        });
+    }
+    const onChangeYearQuarter = (selectedYear: string, selectedQuarter: string) => {
+        if (!selectedYear || !selectedQuarter || isNaN(Number(selectedYear)) || isNaN(Number(selectedQuarter))) {
+            return;
+        }
+
+        const year = parseInt(selectedYear, 10);
+        const quarter = parseInt(selectedQuarter, 10);
+        setLocalParams({
+            ticketPeriodId: null,
+            startDate: moment().year(year).month(quarter).startOf('quarter').toISOString(),
+            endDate: moment().year(year).month(quarter).endOf('quarter').toISOString(),
+        });
+    }
+    const onChangeYear = (selectedYear: string) => {
+        if (!selectedYear || isNaN(Number(selectedYear))) {
+            return;
+        }
+        const year = parseInt(selectedYear, 10);
+        setLocalParams({
+            ticketPeriodId: null,
+            startDate: moment().year(year).startOf('year').toISOString(),
+            endDate: moment().year(year).endOf('year').toISOString(),
+        });
+    }
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="pb-2 self-center mb-2 md:mb-2"
-                space="xl">
+            <VStack className="flex-1 gap-3">
                 <MobileHeader title={t('lottery.traditionalTicketNonConsumedResultReport')} />
-                <HStack space="md" className="items-center w-full px-4">
-                    <CmInput
-                        className="flex-1"
-                        label={t("lottery.ticketPeriod")}
+                <CustomSegmentedControl
+
+                    values={[t('lottery.byTicketPeriodId'), t('lottery.byMonth'), t('lottery.byQuarter'), t('lottery.byYear')]}
+                    selectedIndex={tabIndex}
+                    onChange={
+                        (index) => {
+                            setTabIndex(index);
+                            const year = moment().year();   // Lấy năm hiện tại
+                            const month = moment().month(); // Lấy tháng hiện tại (0-11, cần +1 nếu cần 1-12)
+                            if (index == 1) {
+                                setLocalParams({
+                                    ticketPeriodId: null,
+                                    startDate: moment().year(year).month(month).startOf('month').toISOString(),
+                                    endDate: moment().year(year).month(month).endOf('month').toISOString(),
+                                });
+                                return;
+                            }
+                            if (index == 0 && ticketPeriods) {
+                                setLocalParams((prev) => ({
+                                    ...prev,
+                                    startDate: null,
+                                    endDate: null,
+                                    ticketPeriodId: ticketPeriods[0]?.ticketPeriodId
+                                }));
+                                return;
+                            }
+                            if (index == 2) {
+                                setLocalParams((prev) => ({
+                                    ...prev,
+                                    startDate: moment().year(year).month(selectedQuarter).startOf('quarter').toISOString(),
+                                    endDate: moment().year(year).month(selectedQuarter).endOf('quarter').toISOString(),
+                                    ticketPeriodId: null
+                                }));
+                                return;
+                            }
+                            if (index == 3) {
+                                setLocalParams({
+                                    startDate: moment().year(year).month(selectedQuarter).startOf('year').toISOString(),
+                                    endDate: moment().year(year).month(selectedQuarter).endOf('year').toISOString(),
+                                    ticketPeriodId: null
+                                });
+                                return;
+                            }
+                        }}
+                />
+                <VStack className='w-full px-3'>
+                    {tabIndex == 0 && <CmInput
+                        className="w-full"
+                        // label={t("lottery.ticketPeriod")}
                         type="select"
                         defaultValue={localParams.ticketPeriodId}
                         options={ticketPeriods?.map((e) => ({
@@ -190,16 +282,74 @@ const TicketNonConsumedResultReport = () => {
                         onInputChange={function (value: string): void {
                             setLocalParams((prev) => ({ ...prev, ticketPeriodId: value }));
                         }}
-                    />
-                    <Button
-                        className="mt-5"
-                        size="md"
-                        variant="solid"
-                        onPress={() => setShowTotal(true)}
-                    >
-                        <ButtonText>{t('lottery.total')}</ButtonText>
-                    </Button>
-                </HStack>
+                    />}
+                    {tabIndex == 1 && <HStack className='w-full gap-2'>
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearMonth(value, selectedMonth);
+                            }}
+                        />
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedMonth}
+                            options={listMonths?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearMonth(selectedYear, value);
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 2 && <HStack className='w-full gap-2'>
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearQuarter(value, selectedMonth);
+                            }}
+                        />
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedQuarter}
+                            options={listQuarters?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearQuarter(selectedYear, value);
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 3 &&
+                        <CmInput
+                            className="w-full"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYear(value);
+                            }}
+                        />}
+
+                </VStack>
                 {/* <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
@@ -219,7 +369,7 @@ const TicketNonConsumedResultReport = () => {
                         }}
                     />
                 </HStack> */}
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isTicketPeriodError) ? <Refresh onPress={onRefresh} /> : (
                     listOfData && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
@@ -282,32 +432,39 @@ const TicketNonConsumedResultReport = () => {
                     </ScrollView>
                 )
                 }
-                <Footer>
-                    {(listOfData && listOfData.length) && (
-                        <VStack
-                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
-                            space="sm">
-                            <HStack className="justify-evenly items-center gap-3">
-                                {(!isExportPdfLoading) && <Pressable onPress={() => navigateToFile()}>
-                                    {<VStack className="gap-2 items-center">
-                                        {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
-                                        <Text className="text-md">
-                                            {!isExportLoading || isExportError ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
-                                        </Text>
-                                    </VStack>}
-                                </Pressable>}
-                                {(!isExportLoading) && <Pressable onPress={() => navigateToFilePdf()}>
-                                    {<VStack className="gap-2 items-center">
-                                        {!isExportPdfLoading || isExportPdfError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
-                                        <Text className="text-md">
-                                            {!isExportPdfLoading || isExportPdfError ? t('lottery.exportPdf') : t('lottery.theFileIsBeingCreated')}
-                                        </Text>
-                                    </VStack>}
-                                </Pressable>}
-                            </HStack>
-                        </VStack>
-                    )}
-                </Footer>
+                {(listOfData && listOfData.length) && <Footer>
+
+                    <VStack
+                        className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                        space="sm">
+                        <HStack className="justify-evenly items-center gap-3">
+                            {(!isExportPdfLoading) && <Pressable onPress={() => navigateToFile()}>
+                                {<VStack className="gap-2 items-center">
+                                    {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                    <Text className="text-md">
+                                        {!isExportLoading || isExportError ? t('lottery.exportExcel') : t('lottery.theFileIsBeingCreated')}
+                                    </Text>
+                                </VStack>}
+                            </Pressable>}
+                            {(!isExportLoading) && <Pressable onPress={() => navigateToFilePdf()}>
+                                {<VStack className="gap-2 items-center">
+                                    {!isExportPdfLoading || isExportPdfError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                    <Text className="text-md">
+                                        {!isExportPdfLoading || isExportPdfError ? t('lottery.exportPdf') : t('lottery.theFileIsBeingCreated')}
+                                    </Text>
+                                </VStack>}
+                            </Pressable>}
+
+                        </HStack>
+                        <Button
+                            size="md"
+                            variant="solid"
+                            onPress={() => setShowTotal(true)}
+                        >
+                            <ButtonText>{t('lottery.total')}</ButtonText>
+                        </Button>
+                    </VStack>
+                </Footer>}
                 {/* {
                     (listOfData && isSuccess) && <Footer>
                         <VStack className="border-t border-border-300 rounded-lg px-4 pt-3 pb-0 justify-between gap-3" space="sm">

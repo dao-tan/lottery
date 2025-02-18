@@ -40,7 +40,7 @@ const TicketReturnCountingByAgencyReportScreen = () => {
     const { data: res, error, isLoading, isError, refetch } = useGetByCurrentAgencyReport(params);
     const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
     const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportExcel(
-        [params.agencyId] , params,
+        [params.agencyId], params,
     );
     const navigateToFile = async () => {
         const res = await exportExcel();
@@ -69,7 +69,7 @@ const TicketReturnCountingByAgencyReportScreen = () => {
     };
 
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod();
+    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, refetch: getAllTicketPeriod } = userGetAllTicketPeriod();
     // @ ------------------ Queries & Mutations ------------------ @ //
 
 
@@ -80,6 +80,7 @@ const TicketReturnCountingByAgencyReportScreen = () => {
         setTimeout(async () => {
             setRefreshing(false);
             await refetch();
+            await getAllTicketPeriod();
         }, 2000);
     }, []);
 
@@ -144,16 +145,8 @@ const TicketReturnCountingByAgencyReportScreen = () => {
                             }));
                         }}
                     />
-                    <Button
-                        className="mt-5"
-                        size="md"
-                        variant="solid"
-                        onPress={() => setShowTotal(true)}
-                    >
-                        <ButtonText>{t('lottery.total')}</ButtonText>
-                    </Button>
                 </HStack>
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={onRefresh} /> : (
                     <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
@@ -246,6 +239,13 @@ const TicketReturnCountingByAgencyReportScreen = () => {
                                     </VStack>}
                                 </Pressable>
                             </HStack>
+                            <Button
+                                size="md"
+                                variant="solid"
+                                onPress={() => setShowTotal(true)}
+                            >
+                                <ButtonText>{t('lottery.total')}</ButtonText>
+                            </Button>
                         </VStack>
                     )}
                 </Footer>
@@ -301,10 +301,6 @@ const TicketReturnCountingByAgencyReportScreen = () => {
                             </HStack>
                         </VStack>
                         <VStack className="pt-3 pb-0 justify-between gap-3" space="sm">
-                            <Text className="text-slate-800 font-semibold text-lg"
-                            >
-                                {t('lottery.total')}
-                            </Text>
                             <Text
                                 className="text-typography-900 text-base font-medium"
                                 numberOfLines={2} // Limit to 2 lines

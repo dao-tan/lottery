@@ -111,6 +111,8 @@ const CmInput: React.FC<CmInputProps> = ({
             setCurrentPage((prev) => prev - 1);
         }
     };
+    console.log(defaultValue);
+
     return (
         <FormControl className={className}>
             {label &&
@@ -121,7 +123,9 @@ const CmInput: React.FC<CmInputProps> = ({
             {type === "select" ? (
                 <Select
                     onValueChange={(val) => handleChange(val)}
-                    selectedValue={options?.find((option) => option.value === defaultValue)?.label ?? value}
+                    selectedValue={options?.find((option) => {
+                        return option.value === defaultValue
+                    })?.label ?? value}
                 >
                     <SelectTrigger className="w-full justify-between" variant="outline" size="md">
                         <SelectInput placeholder={t(placeholder)} />
@@ -144,14 +148,14 @@ const CmInput: React.FC<CmInputProps> = ({
                                     ))}
                                     {
                                         options.length > 10 ? <HStack className='py-5 items-end gap-3'>
-                                            <Button
+                                            {currentPage > 1 && <Button
                                                 disabled={currentPage === 1}
                                                 onPress={() => handlePageChange("prev")}
                                                 className="flex-1 px-3 py-1 text-sm border rounded"
                                             >
                                                 <ButtonText> {t("lottery.previous")}</ButtonText>
 
-                                            </Button>
+                                            </Button>}
                                             <Button
                                                 disabled={currentPage === totalPages}
                                                 onPress={() => handlePageChange("next")}

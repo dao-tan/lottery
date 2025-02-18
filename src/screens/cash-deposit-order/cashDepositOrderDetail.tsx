@@ -27,8 +27,6 @@
     Pressable,
     ScrollView,
     Text,
-    Toast,
-    ToastTitle,
     TrashIcon,
     VStack,
     View,
@@ -45,16 +43,13 @@ import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Edit } from "lucide-react-native";
 import moment from "moment/moment";
-import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
-import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
+import { ReadingConfig } from "../../common/read-vietnamese-number";
+import { toDotNumberUnit } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
 import { CmDocument } from "../../components/system/document/document";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
 import Refresh from "../../components/ui/error/error";
-import { TicketRewardedOrderDetailRes, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import * as SunmiPrinterLibrary from '../../index';
 import { useCashDepositOrder } from "../../hooks/domain/cash-deposit-order/useCashDepositOrder";
 import { CashDepositOrderDetailRes, CashDepositOrderStatusUpdateReq } from "../../hooks/domain/cash-deposit-order/types";
 const DetailCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
