@@ -15,7 +15,7 @@ import {TicketRewardedWorkOrderDetailItemRes} from "@/src/hooks/domain/ticket-re
 
 
 export const TicketCountingScreenRepo = {
-    async getByCurrentUser(params?: { rewardOrderId?: string | null; hasPerformed?: boolean }) {
+    async getByCurrentUser(params?: { rewardOrderId?: string | null; hasPerformed?: boolean, isDone?: boolean }) {
         const response = await apiClient.get<Response<TicketRewardedWorkOrderDetailItemRes[]>>(
             'api/ticket-counting-screens/current-user',
             { params }
@@ -81,6 +81,15 @@ export const TicketCountingScreenRepo = {
         const response = await apiClient.put<Response<TicketCountingScreenRes>>(
             `api/ticket-counting-screens/${encodeURIComponent(ticketRewardedWorkOrderDetailId)}/counting-screens/${encodeURIComponent(ticketCountingScreenId)}`,
             req
+        );
+        return response.data.data;
+    },
+    async markComplete(
+        ticketRewardedWorkOrderDetailId: string
+    ) {
+        const response = await apiClient.patch<Response<TicketCountingScreenRes>>(
+            `api/ticket-counting-screens/${encodeURIComponent(ticketRewardedWorkOrderDetailId)}/completed`,
+            {}
         );
         return response.data.data;
     },

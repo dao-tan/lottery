@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Toast, ToastTitle, useToast } from "@/src/components/ui/toast";
 import { HStack } from "@/src/components/ui/hstack";
 import { VStack } from "@/src/components/ui/vstack";
@@ -12,23 +12,22 @@ import {
 } from "@/src/components/ui/form-control";
 import { Input, InputField } from "@/src/components/ui/input";
 import { Button, ButtonText } from "@/src/components/ui/button";
-import { useForm, Controller } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle } from "lucide-react-native";
 import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
 import { CommonActions, RouteProp, useNavigation } from '@react-navigation/native';
-import { RootStackParamList } from "../../../navigation/types";
-import React from "react";
-import { Paths } from "../../../navigation/paths";
+import { RootStackParamList } from "@/src/navigation/types";
+import { Paths } from "@/src/navigation/paths";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import { Box, ScrollView } from "../../../components/ui";
-import { useAuth } from "../../../hooks/domain/authenticate/use-auth";
+import { Box, ScrollView } from "@common-ui";
+import { useAuth } from "@/src/hooks/domain/authenticate/use-auth";
 import useCountdownTimer from "../../../hooks/domain/timer/timer";
 import MobileHeader from "../../../components/ui/header/header";
 import CustomAlertDialog from "../../../components/ui/custom_dialog/custom_dialog";
 import { t } from "i18next";
-import { setItem } from "../../../common/local_storage";
+import { setItem } from "@/src/common/local_storage";
 
 const loginOTPSchema = z.object({
     phoneNumber: z.string().min(6, "Phone is required",)
@@ -229,7 +228,8 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                         }
                     </Text>
                     <Button
-                        className={`w-full bg-primary`}
+                        className={`w-full
+                                bg-primary`}
                         onPress={handleLoginOtp}
                         isDisabled={loading}
                     >

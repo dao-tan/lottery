@@ -297,6 +297,7 @@
       "paymentProposalTicketUnusual": "Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
       "general*": "Chung",
       "prize(d)": "Giải thưởng (đồng)",
+      "amount(d)": "Thành tiền (đồng)",
       "symbol": "Ký hiệu",
       "ticketNumber": "Số dự thưởng",
       "serial": "Số seri",
@@ -580,12 +581,14 @@
       "symbol": "Ký hiệu",
       "amountReceived": "Số lượng nhận",
       "amountHasChecked*": "SL kiểm đếm",
+      "amountHasReceived*": "SL nhận",
       "technicalError": "Sai kĩ thuật",
       "total(VND)": "Thành tiền (đồng)",
       "character": "Ký tự",
       "code": "Mã",
       "type": "Loại",
-      "totalByOrder": "Tổng số theo Bảng kê"
+      "totalByOrder": "Tổng số theo Bảng kê",
+      "confirmCompletion": "Xác nhận hoàn thành"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
@@ -599,6 +602,8 @@
       "confirmRejectionOfCountingResults": "Xác nhận Từ chối kết quả kiểm đếm",
       "areYouSureConfirmApprovalOfCountingResults": "Bạn có chắc muốn từ chối kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
       "confirmApprovalOfCountingResults": "Xác nhận Phê duyệt kết quả kiểm đếm",
+      "confirmCompleted": "Xác nhận hoàn thành",
+      "areYouSureConfirmCompleted": "Bạn có chắc muốn xác nhận hoàn thành?",
       "areYouSureConfirmRejectionOfCountingResults": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
       "searchByTotalVotes": "Tìm theo số phiếu tổng hợp",
@@ -624,9 +629,17 @@
       "errorDeleteCashDepositOrder": "Lỗi xóa bảng kê nộp tiền",
       "cashDepositOrderNotExist": "Bảng kê nộp tiền không tồn tại",
       "cashDepositOrderStatusUpdateFailed": "Cập nhật trạng thái bảng kê nộp tiền thất bại",
+      "thereIsNoDataToExportTheFile": "Chưa có dữ liệu để xuất file",
       "confirmDeleteAgencyMember": "Xác nhận xóa nhân viên đại lý",
       "confirmDeleteAgencyMemberDes": "Bạn có chắc chắn muốn xóa nhân viên đại lý này không?",
-      "thereIsNoDataToExportTheFile": "Chưa có dữ liệu để xuất file"
+      "scannedTicket": "Vé đã quét",
+      "ticketNotFoundInSystem": "Thông tin vé chưa được khai báo trên hệ thống.",
+      "overduePrizeTicket": "Vé đã quá thời hạn lĩnh thưởng. Vui lòng liên hệ công ty để được hỗ trợ.",
+      "ticketNotMatchPrizeResult": "Vé không trùng khớp với kết quả mở thưởng, chúc bạn may mắn lần sau.",
+      "ticketNotApproachToRewardDateYet": "Vé chưa đến kỳ mở thưởng.",
+      "ticketHasRewardedAlready": "Vé đã được trả thưởng. Vui lòng liên hệ công ty để được hỗ trợ.",
+      "rewardNotDeclareInPrizeStructure": "Giải trúng {{amount}} VNĐ chưa được khai báo trên hệ thống. Vui lòng liên hệ công ty để được hỗ trợ",
+      "invalidPrizeValueSelectMatchingPrize": "Giá trị giải không hợp lệ, hãy chọn giải có cùng giá trị."
     }
   }
 }

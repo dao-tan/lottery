@@ -1,35 +1,35 @@
-﻿import React, { Fragment, useCallback, useMemo, useState } from 'react';
-import { Box, Divider, HStack, ScrollView, Text, View, VStack, } from "@common-ui";
-import { t } from "i18next";
+﻿import React, {Fragment, useCallback, useEffect, useState} from 'react';
+import {Box, Button, ButtonText, Divider, Fab, FabIcon, HStack, ScrollView, Text, View, VStack,} from "@common-ui";
+import {t} from "i18next";
 import {
     useTicketRewardCountingScreen
 } from "@/src/hooks/domain/ticket-reward-counting-screen/useTicketRewardCountingScreen";
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import {z} from "zod";
+import {useForm} from "react-hook-form";
+import {zodResolver} from "@hookform/resolvers/zod";
 import MobileHeader from "@/src/components/ui/header/header";
-import { ActivityIndicator, RefreshControl } from "react-native";
+import {ActivityIndicator, RefreshControl} from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
-import { orderBy } from "lodash";
-import { RouteProp } from "@react-navigation/native";
-import { RootStackParamList } from "@/src/navigation/types";
-import { Paths } from "@/src/navigation/paths";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import {
-    TicketCountingScreenRes,
-    TicketCountingSmallPrizeScreenRes
-} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
+import _, {cloneDeep, orderBy} from "lodash";
+import {RouteProp, useNavigation} from "@react-navigation/native";
+import {Actions, RootStackParamList} from "@/src/navigation/types";
+import {Paths} from "@/src/navigation/paths";
+import {TicketCountingScreenReq, TicketCountingScreenRes} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
-import { formatCurrency } from "@/src/common/util/currency-format";
-import moment from 'moment';
+import {formatCurrency} from "@/src/common/util/currency-format";
+import {Edit, Send} from "lucide-react-native";
+import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
+import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
+import SmallScreenStrategyView from "@/src/screens/ticket-reward-counting-screen/smallScreenView";
+import BigScreenStrategyView from "@/src/screens/ticket-reward-counting-screen/bigScreenView";
 
 const EditTicketRewardCountingDetailScreen = ({ route }: {
     route: RouteProp<RootStackParamList, Paths.EditTicketRewardCountingDetailScreen>
 }) => {
     // use query
-    const { useGetRewardedOrderDetailFromCountingScreen, useUpdateCountingScreenMutation } = useTicketRewardCountingScreen();
+    const { useGetRewardedOrderDetailFromCountingScreen, useUpdateCountingScreenMutation, useMarkCompleteMutation } = useTicketRewardCountingScreen();
     const { mutateAsync: updateCountingScreenAsync, isSuccess: isUpdateCountingScreenSuccess } = useUpdateCountingScreenMutation();
     const {
         data: res,
@@ -39,15 +39,38 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
         refetch
     } = useGetRewardedOrderDetailFromCountingScreen(route.params.id);
 
+    const {
+        mutateAsync: markCompleteAsync
+    } = useMarkCompleteMutation();
+
     // use state
+
     const [refreshing, setRefreshing] = React.useState(false);
     const [screenStrategy, setScreenStrategy] = useState<'small' | 'big' | undefined>();
     const [selectedCountingScreen, setSelectedCountingScreen] = useState<TicketCountingScreenRes>(null);
-    const [isOperating, setIsOperating] = useState(false);
-    const [isDialogOpen, setIsDialogOpen] = useState<boolean>();
-    const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
-    const [scannedTicketId, setScannedTicketId] = useState<string>();
+    const [defaultSelectedCountingScreen, setDefaultSelectedCountingScreen] = useState<TicketCountingScreenRes>(null);
 
+
+    const [isMutating, setIsMutating] = useState(false);
+    const [isDialogOpen, setIsDialogOpen] = useState<boolean>();
+    const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState<boolean>();
+    const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
+    const [ticketReward, setTicketReward] = useState<TicketRewardRes | null>(null);
+    const [scannedTicketId, setScannedTicketId] = useState<string>();
+    const [action, setAction] = useState<Actions>(Actions.View);
+    const [isConfirm, setIsConfirm] = useState<boolean>(false);
+
+
+    // use query
+    const {
+        useCheckAdvancedRewardByTicketIdQuery
+    } = useTicketReward();
+
+    const {data: ticketRewardScanned} = useCheckAdvancedRewardByTicketIdQuery({id: scannedTicketId})
+
+
+    // use navigate
+    const navigation = useNavigation();
 
     // use form
     const ticketRewardCountingSelectSchema = z.object({
@@ -82,10 +105,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
 
     // properties
-    const smallTicketLimitation = 200000;
+    const smallTicketLimitation = 100000;
     const isSmallStrategy = screenStrategy === "small";
-    const isBigStrategy = screenStrategy === "big";
-    const isNoneStrategy = !screenStrategy;
 
     // events & call back
     const onSelectChange = (value: string) => {
@@ -102,39 +123,121 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
         }
 
         setSelectedCountingScreen(ticketCountingScreen);
+        setDefaultSelectedCountingScreen(cloneDeep(ticketCountingScreen));
     }
 
-    const handleSave = async () => {
-        setIsOperating(true);
-
-        await updateCountingScreenAsync({
-            ticketRewardedWorkOrderDetailId: selectedCountingScreen.ticketRewardedWorkOrderDetailId,
-            ticketCountingScreenId: selectedCountingScreen.ticketCountingScreenId,
-            body: selectedCountingScreen
-        });
-        setIsOperating(false);
-        setIsDialogOpen(true);
-    }
 
     const handleCloseDialog = () => {
         setIsDialogOpen(false);
     }
 
+
     const handleClose = () => {
         setIsDialogOpen(false);
     };
 
+    const handleCloseConfirmDialog = () => {
+        setIsConfirmDialogOpen(false);
+    }
 
+
+    const handleCloseConfirm = () => {
+        setIsConfirmDialogOpen(false);
+    };
+
+    const handleConfirmDialog = () => {
+        setIsConfirmDialogOpen(false);
+        setIsConfirm(true);
+    }
+
+
+    useEffect(() => {
+        if (!ticketRewardScanned)
+        {
+            return;
+        }
+
+
+        setTicketReward({...ticketRewardScanned});
+    }, [ticketRewardScanned]);
+
+
+    useEffect(() => {
+        if (!isConfirm)
+        {
+            return;
+        }
+
+        const handleAsync = async () => {
+            try {
+                const resp = await markCompleteAsync({
+                    ticketRewardedWorkOrderDetailId: route.params.id
+                });
+
+                navigation.navigate(Paths.TicketRewardCountingScreen);
+            } catch (e) {
+
+            }
+        }
+
+        handleAsync();
+
+    }, [isConfirm]);
+
+
+
+
+
+    const onEdit = () => {
+        setAction(Actions.Edit);
+    }
+
+
+    const handleSave = async () => {
+        try {
+            const payload = {
+                ...selectedCountingScreen,
+                ticketCountingSmallPrizeScreens: cloneDeep(selectedCountingScreen.ticketCountingSmallPrizeScreen)
+            } as TicketCountingScreenReq;
+
+            payload.defectiveQuantity = _.sumBy(payload.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity) + _.sumBy(payload.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
+
+            setIsMutating(true);
+            await updateCountingScreenAsync({
+                ticketRewardedWorkOrderDetailId: selectedCountingScreen.ticketRewardedWorkOrderDetailId,
+                ticketCountingScreenId: selectedCountingScreen.ticketCountingScreenId,
+                body: payload,
+            });
+            setIsMutating(false);
+            setIsDialogOpen(true);
+            setAction(Actions.View);
+
+        } catch (err) {
+            setIsMutating(false);
+        }
+    }
+
+    const handleCancel = () => {
+        setSelectedCountingScreen({
+            ...defaultSelectedCountingScreen
+        })
+        setAction(Actions.View);
+    }
 
     if (isScannerOpen) {
         return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(url) => {
             let result = '';
-            const pathSegments = new URL(url).pathname.split('/');
 
-            if (pathSegments.length > 1) {
-                result = pathSegments[pathSegments.length - 1];
-            } else {
-                result = pathSegments[0];
+            try {
+                const pathSegments = new URL(url).pathname.split('/');
+
+                if (pathSegments.length > 1) {
+                    result = pathSegments[pathSegments.length - 1];
+                } else {
+                    result = pathSegments[0];
+                }
+            } catch (e) {
+
             }
 
             setScannedTicketId(result);
@@ -142,6 +245,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
         }} onClose={() => setScannerOpen(false)} />)
     }
+
 
     return (
         <View className="h-full w-full bg-background-0">
@@ -152,7 +256,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                     />
                 </Box>
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
+                {isMutating ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                     <Refresh onPress={refetch} /> : (
                         <VStack className="h-full flex-1">
                             <ScrollView refreshControl={
@@ -210,9 +314,29 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                 ellipsizeMode="tail" className="text-blue-600 text-base"
                                             >
                                                 <Text
-                                                    className='text-green-600'>{res.totalTicketQuantity == null ? '0' : Intl.NumberFormat('vi-VN').format(res.totalTicketQuantity)}</Text>
+                                                    className='text-green-600'>{(res?.totalTicketCountingBigPrizeScreen + res?.totalTicketCountingSmallPrizeScreen) == null ? '0' : formatCurrency((res?.totalTicketCountingBigPrizeScreen + res?.totalTicketCountingSmallPrizeScreen))}</Text>
                                             </Text>
                                         </VStack>
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('com.amountHasReceived*')}
+                                            </Text>
+
+                                            <Text
+                                                numberOfLines={1}
+                                                ellipsizeMode="tail" className="text-blue-600 text-base"
+                                            >
+                                                <Text
+                                                    className='text-green-600'>{(res?.totalTicketQuantity) == null ? '0' : formatCurrency((res?.totalTicketQuantity))}</Text>
+                                            </Text>
+                                        </VStack>
+
+                                    </HStack>
+
+                                    <HStack className="gap-3">
                                         <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
@@ -224,11 +348,10 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
                                                 <Text
-                                                    className='text-blue-600'>{res.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.spareTicketCount)}</Text>
+                                                    className='text-blue-600'>{res?.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.spareTicketCount)}</Text>
                                             </Text>
                                         </VStack>
-                                    </HStack>
-                                    <HStack className="gap-3">
+
                                         <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
@@ -240,11 +363,11 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
                                                 <Text
-                                                    className='text-red-600'>{res.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.missingTicketCount)}</Text>
+                                                    className='text-red-600'>{res?.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.missingTicketCount)}</Text>
                                             </Text>
                                         </VStack>
-
-
+                                    </HStack>
+                                    <HStack className="gap-3">
                                         <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
@@ -256,7 +379,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
                                                 <Text
-                                                    className='text-yellow-600'>{res.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.defectiveQuantity ?? 0)}</Text>
+                                                    className='text-yellow-600'>{res?.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.defectiveQuantity ?? 0)}</Text>
                                             </Text>
                                         </VStack>
                                     </HStack>
@@ -269,10 +392,10 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             label="lottery.chooseWinningPrize"
                                             type="select"
                                             isRequired={true}
-                                            isReadOnly={isLoading}
+                                            isReadOnly={isMutating}
                                             onInputChange={onSelectChange}
                                             validationSchema={ticketRewardCountingSelectSchema}
-                                            options={orderBy(res.ticketCountingScreens, x => x.prizePrice).map(e =>
+                                            options={orderBy(res?.ticketCountingScreens, x => x.prizePrice).map(e =>
                                             ({
                                                 label: `${formatCurrency(e.prizePrice)} đồng`,
                                                 value: e.ticketCountingScreenId
@@ -280,19 +403,30 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             errors={errors}
                                         />
                                     </HStack>
+
+
+                                    <Button onPress={() => setIsConfirmDialogOpen(true)} className={'bg-green-600'}>
+                                        <ButtonText>{t('com.confirmCompletion')}</ButtonText>
+                                    </Button>
                                 </VStack>
 
 
                                 {getValues('ticketCountingScreenId') ? (
                                     <>
                                         {isSmallStrategy ? (
-                                            <SmallScreenStrategyView key={getValues('ticketCountingScreenId')}
+                                            <SmallScreenStrategyView key={getValues('ticketCountingScreenId')} action={action}
                                                 ticketCountingScreen={selectedCountingScreen}
+                                                                     ticketId={scannedTicketId}
+                                                                     setTicketCountingScreen={setSelectedCountingScreen}
+                                                                     onScanner={setScannerOpen}
                                             />
                                         ) : (
                                             <BigScreenStrategyView
-                                                key={getValues('ticketCountingScreenId')}
+                                                key={getValues('ticketCountingScreenId')} action={action}
                                                 ticketCountingScreen={selectedCountingScreen}
+                                                ticketId={scannedTicketId}
+                                                setTicketCountingScreen={setSelectedCountingScreen}
+                                                onScanner={setScannerOpen}
                                             />
                                         )}
                                     </>
@@ -302,6 +436,46 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                     )}
             </VStack>
 
+            {
+                (selectedCountingScreen && action === Actions.View) && (
+                    <Fab
+                        size="lg"
+                        className="bg-primary hover:bg-primary-700 active:bg-primary-800"
+                        placement="bottom right"
+                        onPress={() => onEdit()}
+                    >
+                        <FabIcon onPress={() => onEdit()} as={Edit} className="h-4 w-4" />
+                    </Fab>
+                )
+
+            }
+
+            {
+                action !== Actions.View && (
+                    <HStack className="w-full">
+                        <Button
+                            className="m-3 flex-1"
+                            size="md"
+                            variant="solid"
+                            onPress={() => handleSave()}
+                            disabled={isMutating}
+                        >
+                            {!isMutating ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                        </Button>
+
+                        <Button
+                            className="m-3 flex-1"
+                            size="md"
+                            variant="outline"
+                            action="secondary"
+                            onPress={() => handleCancel()}
+                            disabled={isMutating}
+                        >
+                            {!isMutating ? <ButtonText>{t('lottery.cancel')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                        </Button>
+                    </HStack>
+                )
+            }
 
             <CustomAlertDialog
                 isOpen={isDialogOpen}
@@ -311,394 +485,23 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
+
+            <CustomAlertDialog
+                isOpen={isConfirmDialogOpen}
+                onClose={handleCloseConfirmDialog}
+                onConfirm={() => handleConfirmDialog()}
+                title={t('message.confirmCompleted')}
+                description={t('message.areYouSureConfirmCompleted')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleCloseConfirm}
+            />
         </View>
     );
 };
 
 
-const SmallScreenStrategyView = ({ ticketCountingScreen }: {
-    ticketCountingScreen: TicketCountingScreenRes,
-}) => {
-    // use state
-    const [showSelected, setShowSelected] = useState<boolean>();
-    const [values, setValues] = React.useState<string[]>([])
-    const [selectedSmallScreens, setSelectedSmallScreens] = useState<TicketCountingSmallPrizeScreenRes[]>([]);
 
 
 
-    // use memo
-
-    const anySelectSmallScreens = (data: TicketCountingSmallPrizeScreenRes[]) => data.length > 0;
-
-    const visibleDefectiveQuantityInput = useMemo(() => anySelectSmallScreens(selectedSmallScreens), [selectedSmallScreens]);
-
-
-    const joinTicket = (ticketPeriodId: string, ticketNumber: string, ticketCharacter: string) => {
-        return `${ticketPeriodId} ${ticketNumber} ${ticketCharacter}`
-    }
-
-
-    return (
-        <Fragment>
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.quantity) : '_'}</Text>
-                </Text>
-
-                <Divider />
-
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.redundantQuantity) : '_'}</Text>
-                </Text>
-
-                <Divider />
-
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.missingQuantity) : '_'}</Text>
-                </Text>
-
-                <Divider />
-
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.defectiveQuantity) : '_'}</Text>
-                </Text>
-            </VStack>
-
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text className="text-slate-800 font-semibold text-lg"
-                >
-                    {t('lottery.ticketCountingScreenValidDefects')}
-                </Text>
-
-                {
-                    ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects
-                        .map((validDefect, index) => (
-                            <VStack key={validDefect.ticketCountingSmallPrizeScreenValidDefectId} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.prize(d)')}: {validDefect.prizePrice ? formatCurrency(validDefect.prizePrice) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketCharacterAndSerial')}: {joinTicket(validDefect.ticketPeriodId, validDefect.ticketNumber, validDefect.ticketCharacter)}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketCurrentStatus')}: {validDefect.description}
-                                </Text>
-                            </VStack>
-                        ))
-                }
-            </VStack>
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text className="text-slate-800 font-semibold text-lg"
-                >
-                    {t('lottery.ticketCountingScreenInvalidDefects')}
-                </Text>
-
-                {
-                    ticketCountingScreen.ticketCountingSmallPrizeScreenInvalidDefects
-                        .map((invalidDefect, index) => (
-                            <VStack key={invalidDefect.ticketCountingSmallPrizeScreenInvalidDefectId} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.prize(d)')}: {invalidDefect.prizePrice ? formatCurrency(invalidDefect.prizePrice) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.quantity')}: {invalidDefect.quantity ? formatCurrency(invalidDefect.quantity) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('com.total(VND)')}: {invalidDefect.prizePrice ? formatCurrency(invalidDefect.prizePrice) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketContent')}: {invalidDefect.errorTicketTypeName}
-                                </Text>
-                            </VStack>
-                        ))
-                }
-            </VStack>
-        </Fragment>
-
-    )
-}
-
-const BigScreenStrategyView = ({ ticketCountingScreen }: {
-    ticketCountingScreen: TicketCountingScreenRes,
-}) => {
-    // use query
-    const { userGetAllTicketPeriod } = useTicketPeriod();
-
-    const {
-        data: ticketPeriods,
-        isLoading: isTicketPeriodLoading,
-        isError: isTicketPeriodError,
-        refetch
-    } = userGetAllTicketPeriod({ ticketPeriodStatusId: 'TICKET_PERIOD_STATUS_CONFIRMED' });
-
-
-    const joinTicket = (ticketPeriodId: string, ticketNumber: string, ticketCharacter: string) => {
-        return `${ticketPeriodId} ${ticketNumber} ${ticketCharacter}`
-    }
-
-
-    return (
-        <Fragment>
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.quantity) : '_'}</Text>
-                </Text>
-
-                <Divider />
-
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.redundantQuantity) : '_'}</Text>
-                </Text>
-
-                <Divider />
-
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.missingQuantity) : '_'}</Text>
-                </Text>
-
-                <Divider />
-
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.defectiveQuantity) : '_'}</Text>
-                </Text>
-            </VStack>
-
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text className="text-slate-800 font-semibold text-lg"
-                >
-                    {t('lottery.ticket')}
-                </Text>
-
-                {
-                    ticketCountingScreen.ticketCountingBigPrizeScreens
-                        .map((ticket, index) => (
-                            <VStack key={ticket.ticketCountingBigPrizeScreenId} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketPeriod')}: {ticket.ticketPeriodId}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.rewardDate')}: {ticket.rewardDate ? moment(ticket.rewardDate).format('DD/MM/yyyy') : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.winningNumber')}: {ticket.winningNumbers}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.winningTicketNumber')}: {ticket.ticketNumber}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.character')}: {ticket.ticketCharacters}
-                                </Text>
-
-                            </VStack>
-                        ))
-                }
-            </VStack>
-
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text className="text-slate-800 font-semibold text-lg"
-                >
-                    {t('lottery.ticketCountingScreenValidDefects')}
-                </Text>
-
-                {
-                    ticketCountingScreen.ticketCountingBigPrizeScreenValidDefects
-                        .map((validDefect, index) => (
-                            <VStack key={validDefect.ticketCountingBigPrizeScreenValidDefectId} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.prize(d)')}: {validDefect.prizePrice ? formatCurrency(validDefect.prizePrice) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketCharacterAndSerial')}: {joinTicket(validDefect.ticketPeriodId, validDefect.ticketNumber, validDefect.ticketCharacter)}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketCurrentStatus')}: {validDefect.description}
-                                </Text>
-                            </VStack>
-                        ))
-                }
-            </VStack>
-
-
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text className="text-slate-800 font-semibold text-lg"
-                >
-                    {t('lottery.ticketCountingScreenInvalidDefects')}
-                </Text>
-
-                {
-                    ticketCountingScreen.ticketCountingBigPrizeScreenInvalidDefects
-                        .map((invalidDefect, index) => (
-                            <VStack key={invalidDefect.ticketCountingBigPrizeScreenInvalidDefectId} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.prize(d)')}: {!!invalidDefect?.prizePrice ? formatCurrency(invalidDefect.prizePrice) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.quantity')}: {!!invalidDefect?.quantity ? formatCurrency(invalidDefect.quantity) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('com.total(VND)')}: {!!invalidDefect?.prizePrice ? formatCurrency(invalidDefect.prizePrice) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketContent')}: {invalidDefect.errorTicketTypeName}
-                                </Text>
-                            </VStack>
-                        ))
-                }
-            </VStack>
-        </Fragment>
-
-    )
-
-}
 
 export default EditTicketRewardCountingDetailScreen;
