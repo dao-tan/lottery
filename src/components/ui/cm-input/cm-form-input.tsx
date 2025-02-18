@@ -12,9 +12,8 @@ import {
 import { Input, InputField, InputSlot } from '../input';
 import { Keyboard, KeyboardTypeOptions } from 'react-native';
 import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
-import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput } from '../../ui'
+import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput, Pressable} from '../../ui'
 import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
-import { Pressable } from 'react-native-gesture-handler';
 import moment from 'moment';
 import { normalizeString } from '../../../common/util/util';
 

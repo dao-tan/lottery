@@ -1,25 +1,9 @@
 ﻿import {
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetItem,
-    ActionsheetItemText,
-    AlertDialog,
-    AlertDialogBackdrop,
-    AlertDialogBody,
-    AlertDialogCloseButton,
-    AlertDialogContent,
-    AlertDialogFooter,
-    AlertDialogHeader,
     Box,
     Button,
     ButtonText,
-    CloseIcon,
     Divider,
     HStack,
-    Heading,
     Icon,
     Menu,
     MenuItem,
@@ -27,16 +11,14 @@
     Pressable,
     ScrollView,
     Text,
-    Toast,
-    ToastTitle,
     TrashIcon,
     VStack,
     View,
     useToast
 } from "@common-ui";
 import { t } from "i18next";
-import React, { useCallback, useState } from "react";
-import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { ActivityIndicator, FlatList, Keyboard, KeyboardAvoidingView, Platform, RefreshControl, TouchableWithoutFeedback } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
 import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
@@ -45,26 +27,29 @@ import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Edit } from "lucide-react-native";
 import moment from "moment/moment";
-import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
-import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
+import { toDotNumberUnit } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
 import { CmDocument } from "../../components/system/document/document";
-import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
 import Refresh from "../../components/ui/error/error";
-import { TicketRewardedOrderDetailRes, TicketRewardedOrderRes } from "../../hooks/domain/ticket-reward-order/types";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import * as SunmiPrinterLibrary from '../../index';
-import { CashDepositOrderStatusUpdateReq } from "../../hooks/domain/cash-deposit-order/types";
+import { AgencyCashDepositOrderDetailRes, CashDepositOrderStatusUpdateReq } from "../../hooks/domain/cash-deposit-order/types";
 import { useCashTransferFundOrder } from "../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder";
-import { CashTransferFundOrderDetailRes } from "../../hooks/domain/cash-transfer-fund-order/types";
+import { CashTransferFundOrderDetailRes, CashTransferFundOrderUpdateReq, CashTransferFundOrderUpdateStatusReq } from "../../hooks/domain/cash-transfer-fund-order/types";
+import CurrencyInput from "../../components/system/curency-input/curency-input";
+import CmInput from "../../components/ui/cm-input/cm-input";
 const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
+    const [isLoadingEdit, setIsLoading] = useState<boolean>(false);
+    const [actualAmountPaidFund, setActualAmountPaidFund] = useState<number>(null);
     const [tabIndex, setTabIndex] = useState(0);
-    const [isLoadingPrint, setIsLoadingPrint] = useState(false);
+    const [cashTransferFundOrderDetail, setCashTransferFundOrderDetail] = useState<CashTransferFundOrderDetailRes[]>([]);
+    const [isEdit, setIsEdit] = useState(false);
     const [isShare, setIsShare] = useState(false);
-    const { useCashTransferFundOrderById, useUpdateStatusCashTransferFundOrder, useDeleteCashTransferFundOrder } = useCashTransferFundOrder();
+    const { useUpdateCashTransferFundOrder, useCashTransferFundOrderById, useUpdateStatusCashTransferFundOrder, useDeleteCashTransferFundOrder } = useCashTransferFundOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashTransferFundOrderById(route.params.id);
-    // const { mutateAsync: exportHtmlFormAsync, } = useExportHtmlForm();
+    const {
+        mutateAsync: updateAsync
+    } = useUpdateCashTransferFundOrder();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync: updateStatusAsync } = useUpdateStatusCashTransferFundOrder();
     const { mutateAsync: deleteAsync } = useDeleteCashTransferFundOrder();
@@ -75,9 +60,14 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
     const [refreshing, setRefreshing] = useState(false);
     const [isDelete, setIsDelete] = useState(false);
     const [isRecall, setIsRecall] = useState(false);
-
+    useEffect(() => {
+        if (isSuccess && res) {
+            setCashTransferFundOrderDetail(res.details ?? []);
+            setActualAmountPaidFund(res.actualAmountPaidFund)
+        }
+    }, [isSuccess, res]);
     const handleUpdateStatus = async (status: string) => {
-        const req = res as CashDepositOrderStatusUpdateReq;
+        const req = res as CashTransferFundOrderUpdateStatusReq;
         req.statusId = status ?? 'CASH_TRANSFER_FUND_ORDER_STATUS_NEW';
         if (!res.cashTransferFundOrderId) {
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
@@ -112,6 +102,42 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
     const navigateToCashDepositOder = (cashTransferFundOrderId: string) => {
         navigation.navigate(Paths.CreateCashDepositOrder, { action: Actions.New, type: 'ADD-DETAIL', cashTransferFundOrderId: cashTransferFundOrderId });
     };
+    const handleUpdate = async () => {
+        setIsLoading(true);
+        res.details = [...cashTransferFundOrderDetail];
+        res.actualAmountPaidFund = actualAmountPaidFundData;
+        const req = res as CashTransferFundOrderUpdateReq;
+        if (!req.cashTransferFundOrderId) { alert(t('Mã không tồn tại')); return; }
+        try {
+            await updateAsync({ id: req.cashTransferFundOrderId!, body: req })
+            setIsLoading(false);
+            setIsEdit(!isEdit)
+        } catch (e) {
+            setIsLoading(false);
+            alert(t('lottery.pleaseTryAgain'));
+        }
+
+    }
+
+    // Hàm tính tổng theo cột
+    const sumColumn = (columnName: keyof CashTransferFundOrderDetailRes) => {
+        if (!cashTransferFundOrderDetail.length) return 0;
+        return cashTransferFundOrderDetail.reduce((total, item) => {
+            const value = item[columnName];
+            return typeof value !== 'number' || Number.isNaN(value) || value === undefined ? total : total + value;
+        }, 0);
+    };
+
+    // Tính toán tổng số tiền và số tiền thực tế phải trả
+    const totalAmount = useMemo(() => {
+        if (!res) return 0; // Nếu res chưa có, trả về 0
+        return sumColumn("cashDepositTotalAmount") + res.advanceAmount;
+    }, [cashTransferFundOrderDetail, res]);
+
+    const actualAmountPaidFundData = useMemo(() => {
+        if (!res) return 0; // Nếu res chưa có, trả về 0
+        return totalAmount - sumColumn("paymentOther");
+    }, [res, cashTransferFundOrderDetail]);
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-2">
@@ -285,83 +311,121 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                     </HStack>
                                     <Text className="text-slate-800 font-semibold text-md italic"
                                     >
-                                        {t('lottery.actualAmountPaidFund')}: {res.actualAmountPaidFund ? toDotNumberUnit(res.actualAmountPaidFund) : '_'}
+                                        {t('lottery.actualAmountPaidFund')}(7=1-3): {actualAmountPaidFundData ? toDotNumberUnit(actualAmountPaidFundData) : '_'}
                                     </Text>
                                 </VStack>
                                 <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                                    <Text className="text-slate-800 font-semibold text-lg"
-                                    >
-                                        {t('lottery.handoverInformation*')}
-                                    </Text>
+                                    <HStack className="justify-between items-center">
+                                        <Text className="text-slate-800 font-semibold text-lg"
+                                        >
+                                            {t('lottery.handoverInformation*')}
+                                        </Text>
+                                        {cashTransferFundOrderDetail.length > 0 && <Button
+                                            className="m-3 w-30"
+                                            size="md"
+                                            variant="solid"
+                                            onPress={() =>
+                                                isEdit ? handleUpdate() :
+                                                    setIsEdit(!isEdit)
+                                            }
+                                            disabled={isLoadingEdit}
+                                        >
+
+                                            {<ButtonText>{isLoadingEdit ? <ActivityIndicator className="items-center" size="small" /> : isEdit ? t('lottery.save') : t('lottery.edit')}</ButtonText>}
+                                        </Button>}
+                                    </HStack>
                                     <Divider />
-                                    {
-                                        res.details.map((item, index) => <VStack key={index} className="justify-between gap-5" space="sm">
-                                            <Text className="text-md font-medium text-typography-900">
-                                                {index + 1}. {t('lottery.rewardedOrder')}: {item.cashDepositOrderId ?? '_'}
-                                            </Text>
-                                            <HStack className="gap-2">
-                                                <VStack className="flex-1 gap-2">
-                                                    <Text
-                                                        className="font-medium text-slate-500"
-                                                    >
-                                                        {t('lottery.agencyName')}
-                                                    </Text>
-                                                    <Text
-                                                        numberOfLines={2} // Limit to 2 lines
-                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                    >
-                                                        {item?.businessAgencyName ?? '_'}
-                                                    </Text>
-                                                </VStack>
-                                                <VStack className="flex-1 gap-2">
-                                                    <Text
-                                                        className="font-medium text-slate-500"
-                                                    >
-                                                        {t('lottery.cash')}
-                                                    </Text>
-                                                    <Text
-                                                        numberOfLines={2} // Limit to 2 lines
-                                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                    >
-                                                        {item.cashDepositTotalAmount ? toDotNumberUnit(item.cashDepositTotalAmount) : '_'}
-                                                    </Text>
-                                                </VStack>
-                                            </HStack>
-                                            <Text className="text-slate-800 font-semibold text-md italic"
+                                    <KeyboardAvoidingView
+                                        behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                        style={{ flex: 1 }}
+                                    >
+                                        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                                            <ScrollView
+                                                style={{ flex: 1 }}
+                                                contentContainerStyle={{ paddingBottom: 20 }} // Tránh nội dung bị cắt khi bàn phím mở lên
+                                                keyboardShouldPersistTaps="handled"
                                             >
-                                                {t('lottery.recordAccordingToCashStatement')}
-                                            </Text>
-                                            <HStack className="gap-2">
-                                                <VStack className="flex-1 gap-2">
-                                                    <Text
-                                                        className="font-medium text-slate-500"
-                                                    >
-                                                        {t('lottery.redundantAmount')}
-                                                    </Text>
-                                                    <Text
-                                                        numberOfLines={2}
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        {item.redundantAmount ? toDotNumberUnit(item.redundantAmount) : '_'}
-                                                    </Text>
-                                                </VStack>
-                                                <VStack className="flex-1 gap-2">
-                                                    <Text
-                                                        className="font-medium text-slate-500"
-                                                    >
-                                                        {t('lottery.payForOther')}
-                                                    </Text>
-                                                    <Text
-                                                        numberOfLines={2}
-                                                        ellipsizeMode="tail"
-                                                    >
-                                                        {item.paymentOther ? toDotNumberUnit(item.paymentOther) : '_'}
-                                                    </Text>
-                                                </VStack>
-                                            </HStack>
-                                            <Divider />
-                                        </VStack>)
-                                    }
+                                                {cashTransferFundOrderDetail.map((item, index) => (
+                                                    <VStack key={index} className="justify-between gap-5" space="sm">
+                                                        <Text className="text-md font-medium text-typography-900">
+                                                            {index + 1}. {t('lottery.rewardedOrder')}: {item.cashDepositOrderId ?? '_'}
+                                                        </Text>
+
+                                                        <HStack className="gap-2">
+                                                            <VStack className="flex-1 gap-2">
+                                                                <Text className="font-medium text-slate-500">
+                                                                    {t('lottery.agencyName')}
+                                                                </Text>
+                                                                <Text numberOfLines={2} ellipsizeMode="tail">
+                                                                    {item?.businessAgencyName ?? '_'}
+                                                                </Text>
+                                                            </VStack>
+                                                            <VStack className="flex-1 gap-2">
+                                                                <Text className="font-medium text-slate-500">
+                                                                    {t('lottery.cash')}(1)
+                                                                </Text>
+                                                                <Text numberOfLines={2} ellipsizeMode="tail">
+                                                                    {item.cashDepositTotalAmount ? toDotNumberUnit(item.cashDepositTotalAmount) : '_'}
+                                                                </Text>
+                                                            </VStack>
+                                                        </HStack>
+
+                                                        <Text className="text-slate-800 font-semibold text-md italic">
+                                                            {t('lottery.recordAccordingToCashStatement')}
+                                                        </Text>
+
+                                                        <HStack className="gap-2">
+                                                            <VStack className="flex-1 gap-2">
+                                                                <Text className="font-medium text-slate-500">
+                                                                    {t('lottery.payForAgency')}(2)
+                                                                </Text>
+                                                                {!isEdit ? (
+                                                                    <Text numberOfLines={2} ellipsizeMode="tail">
+                                                                        {item.paymentOtherReason ? item.paymentOtherReason : '_'}
+                                                                    </Text>
+                                                                ) : (
+                                                                    <CmInput
+                                                                        defaultValue={item.paymentOtherReason}
+                                                                        onInputChange={(value) => {
+                                                                            setCashTransferFundOrderDetail(prev => prev.map((order, i) => i === index ? { ...order, paymentOtherReason: value } : order
+                                                                            )
+                                                                            );
+
+                                                                        }} className={""} />
+                                                                )}
+                                                            </VStack>
+
+                                                            <VStack className="flex-1 gap-2">
+                                                                <Text className="font-medium text-slate-500">
+                                                                    {t('lottery.moneyAmount')}(3)
+                                                                </Text>
+                                                                {!isEdit ? (
+                                                                    <Text numberOfLines={2} ellipsizeMode="tail">
+                                                                        {item.paymentOther ? toDotNumberUnit(item.paymentOther) : '_'}
+                                                                    </Text>
+                                                                ) : (
+                                                                    <CurrencyInput
+                                                                        value={item.paymentOther}
+                                                                        onChange={(value) => {
+                                                                            // Tính lại tổng số tiền ngay lập tức
+                                                                            //   const totalAmount = sumColumn("cashDepositTotalAmount") + res.advanceAmount;
+                                                                            setCashTransferFundOrderDetail(prev =>
+                                                                                prev.map((order, i) =>
+                                                                                    i === index ? { ...order, paymentOther: value } : order
+                                                                                )
+                                                                            );
+
+                                                                        }}
+                                                                    />
+                                                                )}
+                                                            </VStack>
+                                                        </HStack>
+                                                        {index !== cashTransferFundOrderDetail.length - 1 && <Divider className="mb-5" />}
+                                                    </VStack>
+                                                ))}
+                                            </ScrollView>
+                                        </TouchableWithoutFeedback>
+                                    </KeyboardAvoidingView>
                                 </VStack>
                             </ScrollView>
                         </VStack>

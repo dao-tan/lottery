@@ -508,6 +508,7 @@
       "theFileIsBeingCreated": "Tệp tin đang được khởi tạo, vui lòng đợi trong giây lát",
       "download": "Tải xuống",
       "exportExcel": "Xuất Excel",
+      "exportPdf": "Xuất PDF",
       "moneyType": "Danh mục loại tiền",
       "moneyTypeList": "Loại tiền",
       "displayOrder": "Thứ tự hiển thị",
@@ -519,7 +520,12 @@
       "recordAccordingToCashStatement": "Ghi nhận theo B.kê TM",
       "redundantAmount": "Tiền thừa (trả lại)",
       "payForOther": "Lấy chi cho người khác",
-      "actualAmountPaidFund": "Tiền thực giao vào quỹ"
+      "actualAmountPaidFund": "Tiền thực giao vào quỹ",
+      "edit": "Chỉnh sửa",
+      "payForAgency": "Lấy chi cho đại lý",
+      "moneyAmount": "Số tiền",
+      "pleaseTryAgain": "Vui lòng thử lại",
+      "openFile": "Mở file"
     },
     "com": {
       "redundant": "Thừa",
@@ -605,7 +611,9 @@
       "errorUpdateCashDepositOrder": "Lỗi cập nhật bảng kê nộp tiền",
       "errorDeleteCashDepositOrder": "Lỗi xóa bảng kê nộp tiền",
       "cashDepositOrderNotExist": "Bảng kê nộp tiền không tồn tại",
-      "cashDepositOrderStatusUpdateFailed": "Cập nhật trạng thái bảng kê nộp tiền thất bại"
+      "cashDepositOrderStatusUpdateFailed": "Cập nhật trạng thái bảng kê nộp tiền thất bại",
+      "confirmDeleteAgencyMember":"Xác nhận xóa nhân viên đại lý",
+      "confirmDeleteAgencyMemberDes":"Bạn có chắc chắn muốn xóa nhân viên đại lý này không?",
       "scannedTicket": "Vé đã quét",
       "ticketNotFoundInSystem": "Thông tin vé chưa được khai báo trên hệ thống.",
       "overduePrizeTicket": "Vé đã quá thời hạn lĩnh thưởng. Vui lòng liên hệ công ty để được hỗ trợ.",

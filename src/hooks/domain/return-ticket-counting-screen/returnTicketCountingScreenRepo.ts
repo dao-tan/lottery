@@ -54,8 +54,8 @@ async getDetailedReportTallyingReturnedTickets(params?: {codeNumber?: string, ti
         return (await apiClient.get<Response<TicketReturnCountingByAgencyReportRes[]>>(`api/return-ticket-counting-screen/report-by-agency`, { params })).data.data;
     },
 
-    async exportExcel(ids: string[]) {
-        return (await apiClient.post<Response<string>>('api/return-ticket-counting-screen/export-excel', ids)).data.data;
+    async exportExcel(ids: string[], params: {ticketPeriodId: string}) {
+        return (await apiClient.post<Response<string>>('api/return-ticket-counting-screen/export-excel', ids, { params })).data.data;
     },
 
     async getByCurrentAgencyReport(params?: { ticketPeriodId?: string, agencyId?: string }) {

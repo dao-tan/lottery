@@ -2,7 +2,7 @@
 import { Response } from "@/src/hooks/response.types";
 import {
     TicketReturnCounting2stOrderDetailReturnCountingScreenRes} from "@/src/hooks/domain/return-ticket-counting-screen/types";
-import { NonConsumedResultReportRes, TicketReturnCounting2stOrderDetailRes, TicketReturnCounting2stOrderReq, TicketReturnCounting2stOrderRes, TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
+import { NonConsumedResultReportRes, TicketReturnCounting2stOrderDetailRes, TicketReturnCounting2stOrderReportRes, TicketReturnCounting2stOrderReq, TicketReturnCounting2stOrderRes, TicketReturnCounting2stOrderStatusReq, TicketReturnCounting2stOrderUpdateWorkflowRequestReq } from "./types";
 import { TicketReturnReportByZoneRes } from "../ticket-return-counting-1st-order/types";
 
 export const TicketReturnCounting2stOrderRepo = {
@@ -57,11 +57,11 @@ export const TicketReturnCounting2stOrderRepo = {
 
     async getReportDetail(params?: { ticketPeriodId?: string, starDate?: string, endDate?: string }) {
         console.log('CALL API', params);
-        return (await apiClient.get<Response<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>>(`api/ticket-return-counting-2st-orders/report`, { params })).data.data;
+        return (await apiClient.get<Response<TicketReturnCounting2stOrderReportRes[]>>(`api/ticket-return-counting-2st-orders/report`, { params })).data.data;
     },
 
     async exportExcel(params?: { ticketPeriodId?: string, starDate?: string, endDate?: string }) {
-        return await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export`, { params })
+        return (await apiClient.get<Response<string>>(`api/ticket-return-counting-2st-orders/export`, { params })).data.data
     },
 
     async exportReportExcel(params?: { ticketPeriodId?: string, starDate?: string, endDate?: string }) {

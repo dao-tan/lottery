@@ -295,12 +295,14 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
             base64: false,
 
         });
+            console.log('image', result);
+
         if (!result.canceled) {
             const originalUri = result.assets[0];
             // const compressedUri = await compressImage(originalUri.uri, { maxWidth: 800, quality: 0.7 });
             const file = {
                 uri: originalUri.uri, // URI từ file nén
-                name: originalUri.fileName || '', // Tên file
+                name: originalUri.fileName || `image_${Date.now()}.jpg`, // Set a default name if fileName is not available
                 type: 'image/jpeg', // MIME type
             };
             var res = await uploadDocument({ body: file });
@@ -319,14 +321,16 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
         });
         if (!result.canceled && result.assets.length > 0) {
             const originalUri = result.assets[0];
+            
             // const compressedUri = await compressImage(originalUri.uri, { maxWidth: 800, quality: 0.7 });
             const file = {
                 uri: originalUri, // URI từ file nén
-                name: originalUri.fileName || '', // Tên file
+                name: originalUri.fileName || `image_${Date.now()}.jpg`, // Tên file
                 type: 'image/jpeg', // MIME type
             };
             var res = await uploadDocument({ body: file });
             setImage([res]);
+            
         }
     };
     const pickFile = () => {

@@ -1,21 +1,18 @@
 import { isUndefinedOrWhiteSpace } from "@/src/common/util/util";
-import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, Text, VStack } from "@/src/components/ui";
+import CalendarPicker from "@/src/components/system/calendar/calendar";
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, Text, VStack, ScrollView } from "@/src/components/ui";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import { useUser } from "@/src/hooks";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { UserReq, UserRes } from "@/src/hooks/domain/user/types";
-import { Response } from "@/src/hooks/response.types";
 import { Actions } from "@/src/navigation/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
-import { set } from "lodash";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ActivityIndicator, Keyboard } from "react-native";
 import { z } from "zod";
-import moment from 'moment';
-import CalendarPicker from "@/src/components/system/calendar/calendar";
 interface AgencyAddMemberPopupProps {
     isShowActionSheet: boolean;
     agencyId: string;
@@ -56,7 +53,7 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
         phoneNumber: undefined,
         roleId: "AGENCY",
     });
-    const userReqSchema: z.ZodType<UserReq> = z.object({
+    const userReqSchema = z.object({
         id: z.string(),
         userName: z.string().min(1, t("lottery.required"),),
         activeFlag: z.enum(["Y", "N"]),
@@ -70,7 +67,7 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
         phoneNumber: z.string(),
         roleId: z.string(),
 
-    });
+    }) as z.ZodType<UserReq>;
     type AgencyReqSchema = z.infer<typeof userReqSchema>;
     const { control, handleSubmit, setValue, formState: { errors }, reset } = useForm<AgencyReqSchema>({
         resolver: zodResolver(userReqSchema),
@@ -201,7 +198,8 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                 <VStack
                     className="flex w-full gap-5 pt-5"
                 >
-                    <CmFormInput
+                    <ScrollView>
+                        <CmFormInput
                         className=""
                         name="fullName"
                         control={control}
@@ -286,6 +284,7 @@ const AgencyCreateEditMemberPopup = ({ isShowActionSheet, agencyId, action, user
                             userReq.address = value.trim()
                         }}
                     />
+                    </ScrollView>
                 </VStack>
                 {
                     !isLoading ?
