@@ -15,7 +15,7 @@ import {TicketRewardedWorkOrderDetailItemRes} from "@/src/hooks/domain/ticket-re
 
 
 export const TicketCountingScreenRepo = {
-    async getByCurrentUser(params?: { rewardOrderId?: string | null; hasPerformed?: boolean }) {
+    async getByCurrentUser(params?: { rewardOrderId?: string | null; hasPerformed?: boolean, isDone?: boolean }) {
         const response = await apiClient.get<Response<TicketRewardedWorkOrderDetailItemRes[]>>(
             'api/ticket-counting-screens/current-user',
             { params }

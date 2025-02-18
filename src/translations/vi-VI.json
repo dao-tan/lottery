@@ -297,6 +297,7 @@
       "paymentProposalTicketUnusual": "Phiếu đề nghị trả thưởng vé trúng có yếu tố bất thường",
       "general*": "Chung",
       "prize(d)": "Giải thưởng (đồng)",
+      "amount(d)": "Thành tiền (đồng)",
       "symbol": "Ký hiệu",
       "ticketNumber": "Số dự thưởng",
       "serial": "Số seri",

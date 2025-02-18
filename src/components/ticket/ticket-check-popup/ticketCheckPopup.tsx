@@ -113,6 +113,12 @@ function TicketCheckPopup({
 
     const handleCancel = () => {
         if (onClosed) onClosed();
+
+        reset();
+        // setValue('ticketPeriodId', null);
+        // setValue('rewardDate', null);
+        // setValue('ticketNumber', null);
+        // setValue('ticketCharacters', null);
     };
 
     const handleConfirm = async () => {
@@ -151,6 +157,8 @@ function TicketCheckPopup({
             alert(
                 t('message.ticketNotFound')
             )
+        } finally {
+            reset();
         }
     }
 

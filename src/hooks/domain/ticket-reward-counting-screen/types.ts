@@ -74,8 +74,6 @@ export interface TicketCountingBigPrizeScreenRes {
     ticketNumber?: string;
     ticketCharacters?: string;
     defectiveQuantity?: number;
-    ticketCountingBigPrizeScreenValidDefects: TicketCountingBigPrizeScreenValidDefectRes[];
-    ticketCountingBigPrizeScreenInvalidDefects: TicketCountingBigPrizeScreenInvalidDefectRes[];
 }
 
 export interface TicketCountingBigPrizeScreenValidDefectRes {

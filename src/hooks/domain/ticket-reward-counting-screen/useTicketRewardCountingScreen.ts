@@ -17,7 +17,7 @@ const enum TicketRewardCountingScreenQueryKey {
 }
 
 
-const useGetTicketCountingScreenByCurrentUserQuery = (params?: { rewardOrderId?: string | null; hasPerformed?: boolean }) => {
+const useGetTicketCountingScreenByCurrentUserQuery = (params?: { rewardOrderId?: string | null; hasPerformed?: boolean; isDone?:boolean }) => {
     return useQuery({
         queryKey: [TicketRewardCountingScreenQueryKey.getTicketCountingScreenByCurrentUser, params],
         queryFn: () => TicketCountingScreenRepo.getByCurrentUser(params),

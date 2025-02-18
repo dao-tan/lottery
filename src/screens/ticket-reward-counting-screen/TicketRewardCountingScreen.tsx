@@ -48,8 +48,9 @@ const TicketRewardCountingScreen = () => {
     const { data: userRes, } = useGetCurrentUserQuery();
 
     // use params
-    const [params, setParams] = useState<{ rewardOrderId?: string | null }>({
+    const [params, setParams] = useState<{ rewardOrderId?: string | null; isDone?: boolean }>({
         rewardOrderId: null,
+        isDone: false
     });
 
 

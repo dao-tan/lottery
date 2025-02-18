@@ -147,7 +147,7 @@ function TicketCountingScreenInvalidDefectPopup({
 
                         <CmInput
                             className="w-full ios:pb-20 android:pb-10"
-                            label={t("lottery.prize(d)")}
+                            label={t("lottery.amount(d)")}
                             type="text"
                             inputText={formatCurrency(invalidReq.totalPrice)}
                             isReadOnly={true}
