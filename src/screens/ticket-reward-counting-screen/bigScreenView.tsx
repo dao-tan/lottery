@@ -253,7 +253,7 @@ const BigScreenStrategyView = ({
             ticketCountingBigPrizeScreenValidDefects: newTicketCountingBigPrizeScreenValidDefects,
             ticketCountingBigPrizeScreenSummary: {
                 ...prevState.ticketCountingBigPrizeScreenSummary,
-                defectiveQuantity: newTicketCountingBigPrizeScreenValidDefects.length + _.sumBy(ticketCountingScreen.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity)
+                defectiveQuantity: _.sumBy(ticketCountingScreen.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity)
             }
         }))
 
@@ -485,34 +485,6 @@ const BigScreenStrategyView = ({
     }
 
 
-    const onQuantityChange = (value: number) => {
-        // const newState = {
-        //     ...ticketCountingScreen.ticketCountingBigPrizeScreenSummary,
-        //     quantity: value
-        // } as TicketCountingBigPrizeScreenRes
-        //
-        // const missingQuantity = ticketCountingScreen.ticketQuantity - newState.quantity;
-        //
-        //
-        // // if missing is negative, that means it is the redundant quantity.
-        // if (missingQuantity < 0)
-        // {
-        //     newState.redundantQuantity = Math.abs(missingQuantity);
-        //     newState.missingQuantity = 0;
-        //
-        // } else {
-        //     newState.redundantQuantity = 0;
-        //     newState.missingQuantity = missingQuantity;
-        // }
-        //
-        //
-        // setTicketCountingScreen(prevState => ({
-        //     ...prevState,
-        //     ticketCountingBigPrizeScreenSummary: {
-        //         ...newState
-        //     }
-        // }))
-    }
 
 
     const onInvalidQuantityChange = (index: number, value: number) => {
@@ -525,8 +497,6 @@ const BigScreenStrategyView = ({
         currentInvalidDefect.totalPrice = currentInvalidDefect.prizePrice * value;
 
         newState.ticketCountingBigPrizeScreenInvalidDefects[index] = cloneDeep(currentInvalidDefect);
-        // newState.defectiveQuantity = _.sumBy(newState.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity) + _.sumBy(newState.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
-
         newState.ticketCountingBigPrizeScreenSummary.defectiveQuantity = _.sumBy(newState.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
 
         setTicketCountingScreen(newState)
@@ -591,8 +561,6 @@ const BigScreenStrategyView = ({
         } as TicketCountingScreenRes;
 
         newState.ticketCountingBigPrizeScreenValidDefects = newState.ticketCountingBigPrizeScreenValidDefects.filter(t => t.ticketId !== ticketId);
-        newState.ticketCountingBigPrizeScreenSummary.quantity -=1;
-
 
         setTicketCountingScreen(prevState => ({
             ...prevState,
@@ -607,8 +575,12 @@ const BigScreenStrategyView = ({
 
 
         if (index !== -1) {
-            const quantity = newState.ticketCountingSmallPrizeScreen.defectiveQuantity;
+
+            console.log(newState.ticketCountingBigPrizeScreenSummary);
+
+            const quantity = newState.ticketCountingBigPrizeScreenInvalidDefects[index].quantity;
             newState.ticketCountingBigPrizeScreenInvalidDefects.splice(index, 1);
+
             newState.ticketCountingBigPrizeScreenSummary.defectiveQuantity -= quantity;
 
         }
@@ -886,7 +858,7 @@ const BigScreenStrategyView = ({
                     numberOfLines={2} // Limit to 2 lines
                     ellipsizeMode="tail" // Add "..." at the end if truncated
                 >
-                    {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreens?.length ? formatCurrency(sumBy(ticketCountingScreen.ticketCountingBigPrizeScreens, x => x.defectiveQuantity)) : '_'}</Text>
+                    {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity) : '_'}</Text>
                 </Text>
 
 

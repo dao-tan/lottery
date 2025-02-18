@@ -101,10 +101,26 @@ const useUpdateCountingScreenMutation = () => {
     })
 }
 
+const useMarkCompleteMutation = () => {
+    const client = useQueryClient();
+
+    return useMutation({
+        mutationFn: ({ ticketRewardedWorkOrderDetailId }: { ticketRewardedWorkOrderDetailId: string}) =>
+            TicketCountingScreenRepo.markComplete(ticketRewardedWorkOrderDetailId),
+        onSuccess: (_, { ticketRewardedWorkOrderDetailId }) => {
+            client.invalidateQueries({
+                queryKey: [TicketRewardCountingScreenQueryKey.getTicketRewardWorkOrderDetailFromCountingScreen, ticketRewardedWorkOrderDetailId],
+            });
+        },
+    })
+}
+
+
 export const useTicketRewardCountingScreen = () => {
     return {
         useGetTicketCountingScreenByCurrentUserQuery,
         useGetRewardedOrderDetailFromCountingScreen,
+        useMarkCompleteMutation,
         useGetSmallScreens,
         useGetBigScreens,
         usePerformCountingMutation,

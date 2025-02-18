@@ -315,7 +315,6 @@ const SmallScreenStrategyView = ({
         currentInvalidDefect.totalPrice = currentInvalidDefect.prizePrice * value;
 
         newState.ticketCountingSmallPrizeScreenInvalidDefects[index] = cloneDeep(currentInvalidDefect);
-        // newState.defectiveQuantity = _.sumBy(newState.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity) + _.sumBy(newState.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
         newState.ticketCountingSmallPrizeScreen.defectiveQuantity = _.sumBy(newState.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity);
 
         setTicketCountingScreen(newState)
@@ -343,7 +342,6 @@ const SmallScreenStrategyView = ({
 
         newState.ticketCountingSmallPrizeScreen.defectiveQuantity += data.quantity;
 
-
         setIsTicketInvalidOpen(false);
 
         setTicketCountingScreen(newState);
@@ -358,7 +356,7 @@ const SmallScreenStrategyView = ({
         currentValidDefect.description = value;
         newState.ticketCountingSmallPrizeScreenValidDefects[index] = cloneDeep(currentValidDefect);
 
-        setTicketCountingScreen(newState)
+        setTicketCountingScreen(newState);
     };
 
 
@@ -368,7 +366,6 @@ const SmallScreenStrategyView = ({
         } as TicketCountingScreenRes;
 
         newState.ticketCountingSmallPrizeScreenValidDefects = newState.ticketCountingSmallPrizeScreenValidDefects.filter(t => t.ticketId !== ticketId);
-        newState.ticketCountingSmallPrizeScreen.quantity -=1;
 
         setTicketCountingScreen(prevState => ({
             ...prevState,

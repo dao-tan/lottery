@@ -11,15 +11,15 @@ import MobileHeader from "@/src/components/ui/header/header";
 import {ActivityIndicator, RefreshControl} from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
-import {cloneDeep, orderBy} from "lodash";
-import {RouteProp} from "@react-navigation/native";
+import _, {cloneDeep, orderBy} from "lodash";
+import {RouteProp, useNavigation} from "@react-navigation/native";
 import {Actions, RootStackParamList} from "@/src/navigation/types";
 import {Paths} from "@/src/navigation/paths";
 import {TicketCountingScreenReq, TicketCountingScreenRes} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
 import {formatCurrency} from "@/src/common/util/currency-format";
-import {Edit} from "lucide-react-native";
+import {Edit, Send} from "lucide-react-native";
 import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
 import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import SmallScreenStrategyView from "@/src/screens/ticket-reward-counting-screen/smallScreenView";
@@ -29,7 +29,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
     route: RouteProp<RootStackParamList, Paths.EditTicketRewardCountingDetailScreen>
 }) => {
     // use query
-    const { useGetRewardedOrderDetailFromCountingScreen, useUpdateCountingScreenMutation } = useTicketRewardCountingScreen();
+    const { useGetRewardedOrderDetailFromCountingScreen, useUpdateCountingScreenMutation, useMarkCompleteMutation } = useTicketRewardCountingScreen();
     const { mutateAsync: updateCountingScreenAsync, isSuccess: isUpdateCountingScreenSuccess } = useUpdateCountingScreenMutation();
     const {
         data: res,
@@ -38,6 +38,10 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
         isError,
         refetch
     } = useGetRewardedOrderDetailFromCountingScreen(route.params.id);
+
+    const {
+        mutateAsync: markCompleteAsync
+    } = useMarkCompleteMutation();
 
     // use state
 
@@ -49,10 +53,12 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
     const [isMutating, setIsMutating] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>();
+    const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState<boolean>();
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const [ticketReward, setTicketReward] = useState<TicketRewardRes | null>(null);
     const [scannedTicketId, setScannedTicketId] = useState<string>();
     const [action, setAction] = useState<Actions>(Actions.View);
+    const [isConfirm, setIsConfirm] = useState<boolean>(false);
 
 
     // use query
@@ -62,6 +68,9 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
     const {data: ticketRewardScanned} = useCheckAdvancedRewardByTicketIdQuery({id: scannedTicketId})
 
+
+    // use navigate
+    const navigation = useNavigation();
 
     // use form
     const ticketRewardCountingSelectSchema = z.object({
@@ -122,13 +131,24 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
         setIsDialogOpen(false);
     }
 
-    const handleCloseCancelDialog = () => {
-        setIsDialogOpen(false);
-    }
 
     const handleClose = () => {
         setIsDialogOpen(false);
     };
+
+    const handleCloseConfirmDialog = () => {
+        setIsConfirmDialogOpen(false);
+    }
+
+
+    const handleCloseConfirm = () => {
+        setIsConfirmDialogOpen(false);
+    };
+
+    const handleConfirmDialog = () => {
+        setIsConfirmDialogOpen(false);
+        setIsConfirm(true);
+    }
 
 
     useEffect(() => {
@@ -140,6 +160,29 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
         setTicketReward({...ticketRewardScanned});
     }, [ticketRewardScanned]);
+
+
+    useEffect(() => {
+        if (!isConfirm)
+        {
+            return;
+        }
+
+        const handleAsync = async () => {
+            try {
+                const resp = await markCompleteAsync({
+                    ticketRewardedWorkOrderDetailId: route.params.id
+                });
+
+                navigation.navigate(Paths.TicketRewardCountingScreen);
+            } catch (e) {
+
+            }
+        }
+
+        handleAsync();
+
+    }, [isConfirm]);
 
 
 
@@ -157,6 +200,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                 ticketCountingSmallPrizeScreens: cloneDeep(selectedCountingScreen.ticketCountingSmallPrizeScreen)
             } as TicketCountingScreenReq;
 
+            payload.defectiveQuantity = _.sumBy(payload.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity) + _.sumBy(payload.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
 
             setIsMutating(true);
             await updateCountingScreenAsync({
@@ -201,6 +245,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
         }} onClose={() => setScannerOpen(false)} />)
     }
+
 
     return (
         <View className="h-full w-full bg-background-0">
@@ -272,6 +317,26 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                     className='text-green-600'>{(res?.totalTicketCountingBigPrizeScreen + res?.totalTicketCountingSmallPrizeScreen) == null ? '0' : formatCurrency((res?.totalTicketCountingBigPrizeScreen + res?.totalTicketCountingSmallPrizeScreen))}</Text>
                                             </Text>
                                         </VStack>
+
+                                        <VStack className="flex-1 gap-3">
+                                            <Text
+                                                className="font-medium text-slate-500"
+                                            >
+                                                {t('com.amountHasReceived*')}
+                                            </Text>
+
+                                            <Text
+                                                numberOfLines={1}
+                                                ellipsizeMode="tail" className="text-blue-600 text-base"
+                                            >
+                                                <Text
+                                                    className='text-green-600'>{(res?.totalTicketQuantity) == null ? '0' : formatCurrency((res?.totalTicketQuantity))}</Text>
+                                            </Text>
+                                        </VStack>
+
+                                    </HStack>
+
+                                    <HStack className="gap-3">
                                         <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
@@ -286,8 +351,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                     className='text-blue-600'>{res?.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.spareTicketCount)}</Text>
                                             </Text>
                                         </VStack>
-                                    </HStack>
-                                    <HStack className="gap-3">
+
                                         <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
@@ -302,8 +366,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                     className='text-red-600'>{res?.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.missingTicketCount)}</Text>
                                             </Text>
                                         </VStack>
-
-
+                                    </HStack>
+                                    <HStack className="gap-3">
                                         <VStack className="flex-1 gap-3">
                                             <Text
                                                 className="font-medium text-slate-500"
@@ -339,6 +403,11 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             errors={errors}
                                         />
                                     </HStack>
+
+
+                                    <Button onPress={() => setIsConfirmDialogOpen(true)} className={'bg-green-600'}>
+                                        <ButtonText>{t('com.confirmCompletion')}</ButtonText>
+                                    </Button>
                                 </VStack>
 
 
@@ -366,6 +435,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                         </VStack>
                     )}
             </VStack>
+
             {
                 (selectedCountingScreen && action === Actions.View) && (
                     <Fab
@@ -377,7 +447,9 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                         <FabIcon onPress={() => onEdit()} as={Edit} className="h-4 w-4" />
                     </Fab>
                 )
+
             }
+
             {
                 action !== Actions.View && (
                     <HStack className="w-full">
@@ -412,6 +484,16 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                 description={t('lottery.dataSuccessfully')}
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
+            />
+
+            <CustomAlertDialog
+                isOpen={isConfirmDialogOpen}
+                onClose={handleCloseConfirmDialog}
+                onConfirm={() => handleConfirmDialog()}
+                title={t('message.confirmCompleted')}
+                description={t('message.areYouSureConfirmCompleted')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleCloseConfirm}
             />
         </View>
     );

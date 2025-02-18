@@ -84,6 +84,15 @@ export const TicketCountingScreenRepo = {
         );
         return response.data.data;
     },
+    async markComplete(
+        ticketRewardedWorkOrderDetailId: string
+    ) {
+        const response = await apiClient.patch<Response<TicketCountingScreenRes>>(
+            `api/ticket-counting-screens/${encodeURIComponent(ticketRewardedWorkOrderDetailId)}/completed`,
+            {}
+        );
+        return response.data.data;
+    },
     async getBigScreenStatistics(params?: { startDate?: string,
         endDate?: string,
         ticketPeriodId?: string,

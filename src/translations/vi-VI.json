@@ -569,12 +569,14 @@
       "symbol": "Ký hiệu",
       "amountReceived": "Số lượng nhận",
       "amountHasChecked*": "SL kiểm đếm",
+      "amountHasReceived*": "SL nhận",
       "technicalError": "Sai kĩ thuật",
       "total(VND)": "Thành tiền (đồng)",
       "character": "Ký tự",
       "code": "Mã",
       "type": "Loại",
-      "totalByOrder": "Tổng số theo Bảng kê"
+      "totalByOrder": "Tổng số theo Bảng kê",
+      "confirmCompletion": "Xác nhận hoàn thành"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
@@ -588,6 +590,8 @@
       "confirmRejectionOfCountingResults": "Xác nhận Từ chối kết quả kiểm đếm",
       "areYouSureConfirmApprovalOfCountingResults": "Bạn có chắc muốn từ chối kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
       "confirmApprovalOfCountingResults": "Xác nhận Phê duyệt kết quả kiểm đếm",
+      "confirmCompleted": "Xác nhận hoàn thành",
+      "areYouSureConfirmCompleted": "Bạn có chắc muốn xác nhận hoàn thành?",
       "areYouSureConfirmRejectionOfCountingResults": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Phiếu mã hoá #{{codeNumber}}?",
       "searchByDeliveryNoteNumberPlanNumberExplanation": "Tìm theo số phiếu giao nhận, số kế hoạch, diễn giải.",
       "searchByTotalVotes": "Tìm theo số phiếu tổng hợp",
