@@ -26,6 +26,7 @@ import {useCommonCode} from "@/src/hooks/domain/common-code/use-common-code";
 import {useTicketComparison} from "@/src/hooks/domain/ticket-comparison/useTicketComparison";
 import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
+import {TicketRewardService} from "@/src/hooks/domain/ticket-reward/ticket-reward.service";
 
 type TicketPopupTypes = {
     isOpen: boolean,
@@ -42,8 +43,7 @@ function TicketCheckPopup({
 
     // States
     const [isLoading, setIsLoading] = useState<boolean>(false);
-    const [isLoadingTicketCheck, setIsLoadingTicketCheck] = useState<boolean>(false);
-    const [ticketId, setTicketId] = useState<string>();
+    // const [ticketId, setTicketId] = useState<string>();
 
     const {
         userGetAllTicketPeriod
@@ -52,10 +52,7 @@ function TicketCheckPopup({
     const {useManualCompare} = useTicketComparison();
 
     const {useCheckAdvancedRewardByTicketIdQuery} = useTicketReward();
-    const {
-        data: ticketRewardRes,
-        isLoading: isLoadingCheckAdvanced
-    } = useCheckAdvancedRewardByTicketIdQuery({id: ticketId});
+
 
     const {
         mutateAsync: manualCompareAsync
@@ -66,6 +63,8 @@ function TicketCheckPopup({
     const {
         useCommonCodeById
     } = useCommonCode();
+
+
 
     const {data: listOfCharacters} = useCommonCodeById('TICKET_CHARACTER')
 
@@ -135,15 +134,14 @@ function TicketCheckPopup({
             rewardDate: ticketPeriodMatched.rewardDate
         };
 
+        setIsLoading(true);
         try {
-            setIsLoadingTicketCheck(true);
             const resp = await manualCompareAsync({
                 ticketPeriodId: payload.ticketPeriodId,
                 rewardDate: payload.rewardDate,
                 ticketNumber: payload.ticketNumber,
                 ticketCharacters: payload.ticketCharacters
             });
-            setIsLoadingTicketCheck(false);
 
             if (!resp) {
                 alert(
@@ -152,36 +150,24 @@ function TicketCheckPopup({
                 return;
             }
 
-            setTicketId(resp.ticketId);
+
+            const result = await TicketRewardService.checkAdvancedRewardByTicketId(resp.ticketId);
+
+            if (onChecked)
+            {
+                onChecked(result);
+            }
+
         } catch (e) {
             alert(
                 t('message.ticketNotFound')
             )
         } finally {
+            setIsLoading(false);
             reset();
         }
     }
 
-    useEffect(() => {
-        if (!ticketRewardRes) {
-            reset();
-            return;
-        }
-
-        if (onChecked) {
-            onChecked(ticketRewardRes);
-        }
-
-        return () => {
-            reset()
-        }
-
-    }, [ticketRewardRes]);
-
-
-    useEffect(() => {
-        setIsLoading(isLoadingTicketCheck || isLoadingTicketCheck);
-    }, [isLoadingCheckAdvanced, isLoadingTicketCheck]);
 
     return (
         <Modal
