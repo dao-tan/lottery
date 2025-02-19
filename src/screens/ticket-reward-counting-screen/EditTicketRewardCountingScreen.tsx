@@ -292,7 +292,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="flex-1 gap-3">
+            <VStack className="flex-1 gap-2">
                 <Box className="">
                     <MobileHeader
                         title={t('lottery.ticketRewardCountingScreen')}
@@ -315,8 +315,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                     </HStack>
                                     <Divider />
 
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -330,7 +330,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -344,8 +344,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -361,7 +361,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -379,8 +379,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
                                     </HStack>
 
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -395,7 +395,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -410,8 +410,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -425,7 +425,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                     className='text-yellow-600'>{res?.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.defectiveQuantity ?? 0)}</Text>
                                             </Text>
                                         </VStack>
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <HStack className="flex-1">
                                                 {
                                                     (action === Actions.View) &&
@@ -440,7 +440,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
                                     </HStack>
 
-                                    <HStack className="gap-3">
+                                    <HStack className="gap-2">
                                         <CmFormInput
                                             className="w-full ios:pb-20 android:pb-10"
                                             name="ticketCountingScreenId"

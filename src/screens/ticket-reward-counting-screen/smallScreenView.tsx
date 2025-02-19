@@ -31,6 +31,8 @@ import CmInput from "@/src/components/ui/cm-input/cm-input";
 import TicketCountingScreenInvalidDefectPopup
     from "@/src/screens/ticket-reward-counting-screen/TicketCountingScreenInvalidDefectPopup";
 import TicketCheckPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
+import {TicketRewardService} from "@/src/hooks/domain/ticket-reward/ticket-reward.service";
+import {isNullOrWhiteSpace} from "@/src/common/util/util";
 
 const SmallScreenStrategyView = ({
                                      ticketCountingScreen,
@@ -52,17 +54,19 @@ const SmallScreenStrategyView = ({
     const [isTicketInvalidOpen, setIsTicketInvalidOpen] = useState<boolean>(false)
 
 
-    // use query
-    const {
-        useCheckAdvancedRewardByTicketIdQuery
-    } = useTicketReward();
-
-    const { data: ticketReward } = useCheckAdvancedRewardByTicketIdQuery({ id: ticketId });
-
+    // use effect
     useEffect(() => {
-        handleTicketRewardChange(ticketReward);
+        const handleGetTicketRewardAsync = async (ticketId: string) => {
+            const result = await TicketRewardService.checkAdvancedRewardByTicketId(ticketId);
+            handleTicketRewardChange(result);
+        }
 
-    }, [ticketReward]);
+        if (!isNullOrWhiteSpace(ticketId))
+        {
+            handleGetTicketRewardAsync(ticketId)
+        }
+
+    }, [ticketId]);
 
     // use toast
     const toast = useToast();
@@ -384,35 +388,42 @@ const SmallScreenStrategyView = ({
             {action === Actions.View ?
                 (<Fragment>
                     <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                        <HStack className="gap-2">
+                            <VStack className="flex-1 gap-2">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('lottery.quantityReceive*')}
+                                </Text>
+                                <Text className="text-green-600">{!!ticketCountingScreen.ticketQuantity ? formatCurrency(ticketCountingScreen.ticketQuantity) : '_'}</Text>
+                            </VStack>
 
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('lottery.quantityReceive*')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketQuantity ? formatCurrency(ticketCountingScreen.ticketQuantity) : '_'}</Text>
-                        </Text>
 
-                        <Divider />
+                            <VStack className="flex-1 gap-2">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('lottery.inspectQuantity')}
+                                </Text>
+                                <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.quantity) : '_'}</Text>
+                            </VStack>
+                        </HStack>
 
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.quantity) : '_'}</Text>
-                        </Text>
 
-                        <Divider />
-
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.defectiveQuantity) : '_'}</Text>
-                        </Text>
+                        <HStack className="gap-2">
+                            <VStack className="flex-1 gap-2">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('lottery.failQuantity')}
+                                </Text>
+                                <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen?.defectiveQuantity) : '_'}</Text>
+                            </VStack>
+                        </HStack>
                     </VStack>
+
+
+
                     <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
                         <Text className="text-slate-800 font-semibold text-lg"
                         >
@@ -520,36 +531,16 @@ const SmallScreenStrategyView = ({
                             <Divider />
 
                             <VStack className='gap-1.5'>
-                                <Text className='font-medium text-slate-800'>{ t('lottery.inspectQuantity') }</Text>
                                 <CurrencyInput
                                     value={ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ?? 0}
                                     className='flex-1'
-                                    label='lottery.inspectQuantity'
+                                    label={ t('lottery.inspectQuantity') }
                                     onChange={onQuantityChange}></CurrencyInput>
                             </VStack>
 
 
                             <Divider />
 
-                            <Text
-                                className="text-typography-900 text-base font-medium"
-                                numberOfLines={2} // Limit to 2 lines
-                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                            >
-                                {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.redundantQuantity) : '_'}</Text>
-                            </Text>
-
-                            <Divider />
-
-                            <Text
-                                className="text-typography-900 text-base font-medium"
-                                numberOfLines={2} // Limit to 2 lines
-                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                            >
-                                {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.missingQuantity) : '_'}</Text>
-                            </Text>
-
-                            <Divider />
 
                             <Text
                                 className="text-typography-900 text-base font-medium"
