@@ -6,18 +6,20 @@ import {
     ButtonIcon,
     ButtonText,
     Divider,
-    HStack, Icon,
+    HStack,
+    Icon,
     Pressable,
     Text,
     Toast,
-    ToastTitle, TrashIcon,
+    ToastTitle,
+    TrashIcon,
     useToast,
     VStack
 } from "@common-ui";
 import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
 import {t} from "i18next";
 import {formatCurrency} from "@/src/common/util/currency-format";
-import _, {cloneDeep, sumBy} from "lodash";
+import _, {cloneDeep} from "lodash";
 import CurrencyInput from "@/src/components/system/curency-input/curency-input";
 import {ActivityIndicator} from "react-native";
 import {QrCodeIcon} from "lucide-react-native";
@@ -253,7 +255,7 @@ const BigScreenStrategyView = ({
             ticketCountingBigPrizeScreenValidDefects: newTicketCountingBigPrizeScreenValidDefects,
             ticketCountingBigPrizeScreenSummary: {
                 ...prevState.ticketCountingBigPrizeScreenSummary,
-                defectiveQuantity: _.sumBy(ticketCountingScreen.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity)
+                quantity: prevState.ticketCountingBigPrizeScreenSummary.quantity + 1
             }
         }))
 
@@ -421,13 +423,15 @@ const BigScreenStrategyView = ({
 
 
 
-        let newTickets = [
+        let newTicketCountingBigPrizeScreens = [
             ...ticketCountingScreen.ticketCountingBigPrizeScreens
         ];
 
+        console.log(newTicketCountingBigPrizeScreens);
+
         for (let rewardDetail of data.rewardDetails)
         {
-            newTickets = [
+            newTicketCountingBigPrizeScreens = [
                 ...ticketCountingScreen.ticketCountingBigPrizeScreens,
                 {
                     ticketCountingBigPrizeScreenId: null,
@@ -443,10 +447,10 @@ const BigScreenStrategyView = ({
 
         setTicketCountingScreen(prevState => ({
             ...prevState,
-            ticketCountingBigPrizeScreens: newTickets,
+            ticketCountingBigPrizeScreens: newTicketCountingBigPrizeScreens,
             ticketCountingBigPrizeScreenSummary: {
                 ...prevState.ticketCountingBigPrizeScreenSummary,
-                quantity: newTickets.length + 1
+                quantity: prevState.ticketCountingBigPrizeScreenSummary.quantity + 1
             }
         }))
 
@@ -491,13 +495,20 @@ const BigScreenStrategyView = ({
         const newState = {
             ...ticketCountingScreen
         }
-        const currentInvalidDefect = cloneDeep(newState.ticketCountingBigPrizeScreenInvalidDefects[index]);
+
+        const currentInvalidDefect = newState.ticketCountingBigPrizeScreenInvalidDefects[index];
 
         currentInvalidDefect.quantity = value;
         currentInvalidDefect.totalPrice = currentInvalidDefect.prizePrice * value;
 
         newState.ticketCountingBigPrizeScreenInvalidDefects[index] = cloneDeep(currentInvalidDefect);
-        newState.ticketCountingBigPrizeScreenSummary.defectiveQuantity = _.sumBy(newState.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
+
+        const totalDefectiveQuantity = _.sumBy(newState.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
+        const totalTickets = newState.ticketCountingBigPrizeScreens.length + newState.ticketCountingBigPrizeScreenValidDefects.length;
+
+        newState.ticketCountingBigPrizeScreenSummary.defectiveQuantity = totalDefectiveQuantity
+
+        newState.ticketCountingBigPrizeScreenSummary.quantity = totalTickets + totalDefectiveQuantity;
 
         setTicketCountingScreen(newState)
 
@@ -547,6 +558,8 @@ const BigScreenStrategyView = ({
         } as TicketCountingScreenRes;
 
         newState.ticketCountingBigPrizeScreens = newState.ticketCountingBigPrizeScreens.filter(t => t.ticketId !== ticketId);
+
+        // count numbers
         newState.ticketCountingBigPrizeScreenSummary.quantity -=1;
 
         setTicketCountingScreen(prevState => ({
@@ -561,6 +574,9 @@ const BigScreenStrategyView = ({
         } as TicketCountingScreenRes;
 
         newState.ticketCountingBigPrizeScreenValidDefects = newState.ticketCountingBigPrizeScreenValidDefects.filter(t => t.ticketId !== ticketId);
+
+        // count numbers
+        newState.ticketCountingBigPrizeScreenSummary.quantity -=1;
 
         setTicketCountingScreen(prevState => ({
             ...prevState,
@@ -612,26 +628,6 @@ const BigScreenStrategyView = ({
                     ellipsizeMode="tail" // Add "..." at the end if truncated
                 >
                     {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.quantity) : '_'}</Text>
-                </Text>
-
-                <Divider />
-
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.redundantQuantity) : '_'}</Text>
-                </Text>
-
-                <Divider />
-
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity) : '_'}</Text>
                 </Text>
 
                 <Divider />

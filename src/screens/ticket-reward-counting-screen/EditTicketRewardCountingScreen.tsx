@@ -15,11 +15,11 @@ import _, {cloneDeep, orderBy} from "lodash";
 import {RouteProp, useNavigation} from "@react-navigation/native";
 import {Actions, RootStackParamList} from "@/src/navigation/types";
 import {Paths} from "@/src/navigation/paths";
-import {TicketCountingScreenReq, TicketCountingScreenRes} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
+import {TicketCountingScreenRes} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
 import {formatCurrency} from "@/src/common/util/currency-format";
-import {Edit, Send} from "lucide-react-native";
+import {Edit} from "lucide-react-native";
 import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
 import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import SmallScreenStrategyView from "@/src/screens/ticket-reward-counting-screen/smallScreenView";
@@ -195,12 +195,55 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
     const handleSave = async () => {
         try {
-            const payload = {
-                ...selectedCountingScreen,
-                ticketCountingSmallPrizeScreens: cloneDeep(selectedCountingScreen.ticketCountingSmallPrizeScreen)
-            } as TicketCountingScreenReq;
+            let payload = {
+                ...selectedCountingScreen
+            }
 
             payload.defectiveQuantity = _.sumBy(payload.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity) + _.sumBy(payload.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
+
+            if (payload.ticketCountingSmallPrizeScreens)
+            {
+                const calculate = payload.ticketCountingSmallPrizeScreens.quantity - selectedCountingScreen.ticketQuantity;
+
+                if (calculate < 0)
+                {
+                    payload.ticketCountingSmallPrizeScreens.missingQuantity = 0 - calculate;
+                }
+
+                if (calculate > 0)
+                {
+                    payload.ticketCountingSmallPrizeScreens.redundantQuantity = calculate;
+                }
+
+                if (calculate == 0)
+                {
+                    payload.ticketCountingSmallPrizeScreens.redundantQuantity = calculate;
+                    payload.ticketCountingSmallPrizeScreens.missingQuantity = calculate;
+                }
+
+            }
+
+            else if (payload.ticketCountingBigPrizeScreenSummary) {
+
+                const calculate = payload.ticketCountingBigPrizeScreenSummary.quantity - selectedCountingScreen.ticketQuantity;
+                if (calculate < 0)
+                {
+                    payload.ticketCountingBigPrizeScreenSummary.missingQuantity = 0 - calculate;
+                }
+
+                if (calculate > 0)
+                {
+                    payload.ticketCountingBigPrizeScreenSummary.redundantQuantity = calculate;
+                }
+
+                if (calculate == 0)
+                {
+                    payload.ticketCountingBigPrizeScreenSummary.redundantQuantity = calculate;
+                    payload.ticketCountingBigPrizeScreenSummary.missingQuantity = calculate;
+                }
+
+            }
+
 
             setIsMutating(true);
             await updateCountingScreenAsync({
@@ -382,6 +425,19 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                     className='text-yellow-600'>{res?.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.defectiveQuantity ?? 0)}</Text>
                                             </Text>
                                         </VStack>
+                                        <VStack className="flex-1 gap-3">
+                                            <HStack className="flex-1">
+                                                {
+                                                    (action === Actions.View) &&
+                                                    (
+                                                        <Button onPress={() => setIsConfirmDialogOpen(true)} className={'bg-green-600 mt-3'}>
+                                                            <ButtonText>{t('com.confirmCompletion')}</ButtonText>
+                                                        </Button>
+                                                    )
+                                                }
+                                            </HStack>
+                                        </VStack>
+
                                     </HStack>
 
                                     <HStack className="gap-3">
@@ -403,11 +459,6 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             errors={errors}
                                         />
                                     </HStack>
-
-
-                                    <Button onPress={() => setIsConfirmDialogOpen(true)} className={'bg-green-600'}>
-                                        <ButtonText>{t('com.confirmCompletion')}</ButtonText>
-                                    </Button>
                                 </VStack>
 
 

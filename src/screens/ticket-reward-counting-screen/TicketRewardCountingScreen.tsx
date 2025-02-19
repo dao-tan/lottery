@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useState } from 'react';
+﻿import React, {useCallback, useState} from 'react';
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -25,19 +25,19 @@ import {
     VStack,
 } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import { t } from "i18next";
-import { PauseIcon, QrCodeIcon } from "lucide-react-native";
-import { ActivityIndicator } from "react-native";
+import {t} from "i18next";
+import {QrCodeIcon} from "lucide-react-native";
+import {ActivityIndicator} from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
-import { debounce } from "lodash";
-import { Paths } from "@/src/navigation/paths";
-import { useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { RootStackParamList } from "@/src/navigation/types";
-import { TicketRewardedWorkOrderDetailItemPerformReq } from "@/src/hooks/domain/ticket-reward-counting-screen/types";
+import {debounce} from "lodash";
+import {Paths} from "@/src/navigation/paths";
+import {useNavigation} from "@react-navigation/native";
+import {StackNavigationProp} from "@react-navigation/stack";
+import {RootStackParamList} from "@/src/navigation/types";
+import {TicketRewardedWorkOrderDetailItemPerformReq} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
 import moment from "moment";
-import { useUser } from "@/src/hooks";
+import {useUser} from "@/src/hooks";
 import {
     useTicketRewardCountingScreen
 } from "@/src/hooks/domain/ticket-reward-counting-screen/useTicketRewardCountingScreen";
@@ -251,24 +251,32 @@ const TicketRewardCountingScreen = () => {
                                         </HStack>
 
                                         <Button
-                                            className={!item.performerId ? "bg-blue-600" : "bg-amber-600"}
+                                            className="bg-primary"
                                             size="md"
                                             variant="solid"
                                             onPress={() => perform(item.ticketRewardedWorkOrderDetailId)}
                                         >
-
-                                            {!item.performerId ? (<ButtonIcon as={PlayIcon} variant="solid"
-                                                className="text-white" />) : (
-                                                <ButtonIcon as={PauseIcon} variant="solid"
-                                                    className="text-white" />)}
+                                            <ButtonIcon as={PlayIcon} variant="solid"
+                                                        className="text-white" />
 
                                             <ButtonText className="ml-2.5">
                                                 {
-                                                    !item.performerId ? t('com.perform') : t('lottery.continuePerforming')
-
-
+                                                    t('com.perform')
                                                 }
                                             </ButtonText>
+
+                                            {/*{!item.performerId ? (<ButtonIcon as={PlayIcon} variant="solid"*/}
+                                            {/*    className="text-white" />) : (*/}
+                                            {/*    <ButtonIcon as={PauseIcon} variant="solid"*/}
+                                            {/*        className="text-white" />)}*/}
+
+                                            {/*<ButtonText className="ml-2.5">*/}
+                                            {/*    {*/}
+                                            {/*        !item.performerId ? t('com.perform') : t('lottery.continuePerforming')*/}
+
+
+                                            {/*    }*/}
+                                            {/*</ButtonText>*/}
                                         </Button>
                                     </VStack>
 

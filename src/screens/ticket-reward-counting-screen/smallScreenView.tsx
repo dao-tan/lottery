@@ -10,11 +10,13 @@ import {
     ButtonIcon,
     ButtonText,
     Divider,
-    HStack, Icon,
+    HStack,
+    Icon,
     Pressable,
     Text,
     Toast,
-    ToastTitle, TrashIcon,
+    ToastTitle,
+    TrashIcon,
     useToast,
     VStack
 } from "@common-ui";
@@ -243,7 +245,6 @@ const SmallScreenStrategyView = ({
             ticketCountingSmallPrizeScreenValidDefects: newTicketCountingSmallPrizeScreenValidDefects,
             ticketCountingSmallPrizeScreen: {
                 ...prevState.ticketCountingSmallPrizeScreen,
-                defectiveQuantity: newTicketCountingSmallPrizeScreenValidDefects.length + _.sumBy(ticketCountingScreen.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity)
             }
         }))
 
@@ -276,30 +277,16 @@ const SmallScreenStrategyView = ({
 
 
     const onQuantityChange = (value: number) => {
-        const newState = {
+        const newSmallPrizeScreenState = {
             ...ticketCountingScreen.ticketCountingSmallPrizeScreen,
             quantity: value
         } as TicketCountingSmallPrizeScreenRes
-
-        const missingQuantity = ticketCountingScreen.ticketQuantity - newState.quantity;
-
-
-        // if missing is negative, that means it is the redundant quantity.
-        if (missingQuantity < 0)
-        {
-            newState.redundantQuantity = Math.abs(missingQuantity);
-            newState.missingQuantity = 0;
-
-        } else {
-            newState.redundantQuantity = 0;
-            newState.missingQuantity = missingQuantity;
-        }
 
 
         setTicketCountingScreen(prevState => ({
             ...prevState,
             ticketCountingSmallPrizeScreen: {
-                ...newState
+                ...newSmallPrizeScreenState
             }
         }))
     }
@@ -309,12 +296,13 @@ const SmallScreenStrategyView = ({
         const newState = {
             ...ticketCountingScreen
         }
-        const currentInvalidDefect = cloneDeep(newState.ticketCountingSmallPrizeScreenInvalidDefects[index]);
+        const currentInvalidDefect = newState.ticketCountingSmallPrizeScreenInvalidDefects[index]
 
         currentInvalidDefect.quantity = value;
         currentInvalidDefect.totalPrice = currentInvalidDefect.prizePrice * value;
 
         newState.ticketCountingSmallPrizeScreenInvalidDefects[index] = cloneDeep(currentInvalidDefect);
+
         newState.ticketCountingSmallPrizeScreen.defectiveQuantity = _.sumBy(newState.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity);
 
         setTicketCountingScreen(newState)
@@ -413,26 +401,6 @@ const SmallScreenStrategyView = ({
                             ellipsizeMode="tail" // Add "..." at the end if truncated
                         >
                             {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.quantity) : '_'}</Text>
-                        </Text>
-
-                        <Divider />
-
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.redundantQuantity) : '_'}</Text>
-                        </Text>
-
-                        <Divider />
-
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.missingQuantity) : '_'}</Text>
                         </Text>
 
                         <Divider />
