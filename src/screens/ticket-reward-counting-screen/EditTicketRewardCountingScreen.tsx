@@ -19,7 +19,7 @@ import {TicketCountingScreenReq, TicketCountingScreenRes} from "@/src/hooks/doma
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
 import {formatCurrency} from "@/src/common/util/currency-format";
-import {Edit, Send} from "lucide-react-native";
+import {Edit} from "lucide-react-native";
 import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
 import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import SmallScreenStrategyView from "@/src/screens/ticket-reward-counting-screen/smallScreenView";
@@ -404,10 +404,14 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                         />
                                     </HStack>
 
+                                    {
+                                        action === Actions.View && (
+                                            <Button onPress={() => setIsConfirmDialogOpen(true)} className={'bg-green-600'}>
+                                                <ButtonText>{t('com.confirmCompletion')}</ButtonText>
+                                            </Button>
+                                        )
+                                    }
 
-                                    <Button onPress={() => setIsConfirmDialogOpen(true)} className={'bg-green-600'}>
-                                        <ButtonText>{t('com.confirmCompletion')}</ButtonText>
-                                    </Button>
                                 </VStack>
 
 
