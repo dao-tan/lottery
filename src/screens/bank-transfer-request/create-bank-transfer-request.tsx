@@ -18,7 +18,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import React from "react";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -40,6 +40,7 @@ import { useBankTransferRequest } from "../../hooks/domain/bank-transfer-request
 import { BankTransferRequestOrderCreateReq, BankTransferRequestOrderRes, BankTransferRequestOrderUpdateReq } from "../../hooks/domain/bank-transfer-request-oder/type";
 import { Footer, Pre } from "@expo/html-elements";
 import moment from "moment";
+import { Platform } from "react-native";
 
 const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const action = route.params.action;
@@ -252,7 +253,9 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
 
                 <VStack className="h-full w-full bg-background-0">
                     {isAgencyLoading || isPaymentLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
-                        <ScrollView showsVerticalScrollIndicator={false}
+                        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                        style={{ flex: 1 }}>
+                            <ScrollView showsVerticalScrollIndicator={false}
                             contentContainerStyle={{
                                 paddingBottom: 160,
                                 flexGrow: 1,
@@ -470,7 +473,8 @@ const BankTransferRequestCreateScreen = ({ route }: { route: RouteProp<RootStack
                                 </Textarea>
                             </VStack>
 
-                        </ScrollView>
+                            </ScrollView>
+                        </KeyboardAvoidingView>
                     )}
 
                 </VStack>

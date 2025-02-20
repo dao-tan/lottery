@@ -30,7 +30,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, FlatList, Keyboard, RefreshControl } from "react-native";
+import { ActivityIndicator, FlatList, Keyboard, KeyboardAvoidingView, RefreshControl } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -50,6 +50,7 @@ import { useTicketRewardOrderDeliveryAgency } from "../../hooks/domain/ticket-re
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
+import { Platform } from "react-native";
 
 const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -260,7 +261,9 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
             {tabIndex == 0 && (
                 <VStack className="bg-background-0 flex-1">
                     {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (userError) ? <Refresh onPress={() => { }} /> : (
-                        <ScrollView showsVerticalScrollIndicator={false}
+                        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                style={{ flex: 1 }}>
+                            <ScrollView showsVerticalScrollIndicator={false}
                             refreshControl={
                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                             }
@@ -420,7 +423,8 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                                 </Textarea>
                             </VStack>
 
-                        </ScrollView>
+                            </ScrollView>
+                        </KeyboardAvoidingView>
 
                     )}
 

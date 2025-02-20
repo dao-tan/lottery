@@ -39,7 +39,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -61,6 +61,7 @@ import { useTicketDistributionPlan } from "@/src/hooks/domain/ticket-distributio
 import { TicketDistributionPlanCreateReq, TicketDistributionPlanDetailRes, TicketDistributionPlanRes, TicketDistributionPlanUpdateReq } from "@/src/hooks/domain/ticket-distribution-plan/types";
 import { cloneDeep } from "lodash";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
+import { Platform } from "react-native";
 
 const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketDistributionPlanScreen> }) => {
     const action = route.params.action;
@@ -311,7 +312,9 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
                         {ticketPeriodIsLoading ? <ActivityIndicator className="items-center" size="small" /> : (ticketPeriodByIdIsError) ? <Refresh onPress={onRefresh} /> : (
-                            <ScrollView showsVerticalScrollIndicator={false}
+                            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                     style={{ flex: 1 }}>
+                                <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
                                     flexGrow: 1,
@@ -418,7 +421,8 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                                         />
                                     </Textarea>
                                 </VStack>
-                            </ScrollView>
+                                </ScrollView>     
+                            </KeyboardAvoidingView>
                         )}
                     </VStack>
                 )}
@@ -448,7 +452,9 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                                 </HStack>
                                 <Divider />
                             </VStack>
-                            <ScrollView>
+                             <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                     style={{ flex: 1 }}>
+                                <ScrollView>
                                 {
                                     selectedBusinessAgencies.map((e, index) => (
                                         <VStack key={index} className="gap-5">
@@ -544,7 +550,8 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                                         </VStack>
                                     ))
                                 }
-                            </ScrollView>
+                                </ScrollView>
+                            </KeyboardAvoidingView>
                         </View>
                 )}
                 <Actionsheet isOpen={showActionSheet} onClose={handleClose}>

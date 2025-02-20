@@ -33,7 +33,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -63,6 +63,7 @@ import { set } from "lodash";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { AxiosError } from "axios";
 import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-reward";
+import { Platform } from "react-native";
 
 const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreatePaymentProposalTicketUnusualScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -539,7 +540,9 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                     <VStack className="h-full w-full bg-background-0">
                         {isLoadingTicketType ? <ActivityIndicator className="items-center" size="small" /> :
                             (
-                                <ScrollView showsVerticalScrollIndicator={false}
+                                <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                style={{ flex: 1 }}>
+                                    <ScrollView showsVerticalScrollIndicator={false}
                                     contentContainerStyle={{
                                         paddingBottom: 160,
                                         flexGrow: 1,
@@ -659,7 +662,8 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                         </Textarea>
                                     </VStack>
 
-                                </ScrollView>
+                                    </ScrollView>
+                                </KeyboardAvoidingView>
                             )}
 
                     </VStack>
@@ -667,7 +671,9 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
 
                 {tabIndex == 1 && (
                     prizeStructureIsLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                        <ScrollView >
+                        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                style={{ flex: 1 }}>
+                            <ScrollView >
                             <VStack className=" rounded-lg p-3  gap-2 " space="sm">
                                 <HStack className="flex justify-end items-center">
                                     <HStack className="gap-2">
@@ -693,7 +699,8 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                 {
                                     createReq?.paymentProposalTicketUnusualDetails?.map((e, index) => (
                                         <VStack key={index} className="flex-1 gap-2">
-                                            <ScrollView className="flex-1">
+                                            
+                                                <ScrollView className="flex-1">
                                                 <VStack className="border border-border-300 rounded-lg px-4  justify-between " space="sm">
                                                     <VStack className="gap-2 py-3">
                                                         <HStack className="justify-between ">
@@ -789,13 +796,14 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
                                                         />
                                                     </VStack>
                                                 </VStack>
-                                            </ScrollView>
-
+                                                </ScrollView>
                                         </VStack>
                                     ))
                                 }
                             </VStack>
-                        </ScrollView>
+                            </ScrollView>
+                        </KeyboardAvoidingView>
+                        
                 )}
 
             </VStack>

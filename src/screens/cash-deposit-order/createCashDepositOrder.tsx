@@ -13,7 +13,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
 import React, { useEffect, useState } from 'react';
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, RefreshControl } from "react-native";
 import { z } from "zod";
 import { isNullOrWhiteSpace, toDotNumberUnit } from '../../common/util/util';
 import CurrencyInput from '../../components/system/curency-input/curency-input';
@@ -359,7 +359,9 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
                 )}
 
                 {tabIndex == 1 && (
-                    <ScrollView >
+                    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                            style={{ flex: 1 }}>
+                        <ScrollView >
                         <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
                             <HStack className="flex justify-between items-center">
                                 <Text
@@ -413,7 +415,8 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
                                 ))
                             }
                         </VStack>
-                    </ScrollView>
+                        </ScrollView>
+                        </KeyboardAvoidingView>
                 )}
                 {
                     !isUserLoading || !isAgencyLoading ? <Button

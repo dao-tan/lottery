@@ -39,7 +39,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -61,6 +61,7 @@ import { useTicketPrintingStockIn } from "@/src/hooks/domain/ticket-printing-sto
 import { TicketPrintingStockInReq, TicketPrintingStockInRes } from "@/src/hooks/domain/ticket-printing-stock-in/types";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { cloneDeep } from "lodash";
+import { Platform } from "react-native";
 
 const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketPrintingStockInScreen> }) => {
     const action = route.params.action;
@@ -360,7 +361,9 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
                         {ticketPeriodIsLoading ? <ActivityIndicator className="items-center" size="small" /> : (ticketPeriodByIdIsError) ? <Refresh onPress={onRefresh} /> : (
-                            <ScrollView showsVerticalScrollIndicator={false}
+                            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                             style={{ flex: 1 }}>
+                                <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
                                     flexGrow: 1,
@@ -481,13 +484,16 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                                         />
                                     </Textarea>
                                 </VStack>
-                            </ScrollView>
+                                </ScrollView>
+                            </KeyboardAvoidingView>
                         )}
                     </VStack>
                 )}
                 {tabIndex == 1 && (
                     <VStack className="h-full w-full bg-background-0">
                         {ticketPeriodIsLoading ? <ActivityIndicator className="items-center" size="small" /> : (ticketPeriodByIdIsError) ? <Refresh onPress={onRefresh} /> : (
+                            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                style={{ flex: 1 }}>
                             <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
@@ -607,13 +613,16 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                                     />
                                 </VStack>
                             </ScrollView>
+                                </KeyboardAvoidingView>
                         )}
                     </VStack>
                 )}
                 {tabIndex == 2 && (
                     <VStack className="h-full w-full bg-background-0">
                         {ticketPeriodIsLoading ? <ActivityIndicator className="items-center" size="small" /> : (ticketPeriodByIdIsError) ? <Refresh onPress={onRefresh} /> : (
-                            <ScrollView showsVerticalScrollIndicator={false}
+                           <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                style={{ flex: 1 }}>
+                             <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
                                     flexGrow: 1,
@@ -698,7 +707,8 @@ const CreateTicketPrintingStockInScreen = ({ route }: { route: RouteProp<RootSta
                                         }}
                                     />
                                 </VStack>
-                            </ScrollView>
+                             </ScrollView>
+                            </KeyboardAvoidingView>
                         )}
                     </VStack>
                 )}
