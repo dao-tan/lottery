@@ -254,7 +254,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                     isOpen={isDialogOpen}
                     onClose={() => setIsDialogOpen(false)}
                     title={t('lottery.resend')}
-                    description={t('lottery.pleaseTryAgainLater')}
+                    description={t('message.pleaseTryAgainLater')}
                     cancelText={t('lottery.close')}
                     onCancel={() => handleClose}
                 />

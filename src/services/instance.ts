@@ -1,5 +1,10 @@
 import axios, { AxiosError } from 'axios';
 import { getItem } from '../common/local_storage';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../navigation/types';
+import { useNavigation } from 'expo-router';
+import { CommonActions } from '@react-navigation/native';
+import { Paths } from '../navigation/paths';
 
 export let API_URL = process.env.EXPO_PUBLIC_API_URL;
 export const getApiUrl = async (): Promise<string> => {
@@ -8,7 +13,7 @@ export const getApiUrl = async (): Promise<string> => {
   return API_URL;
 };
 export const apiClient = axios.create({
-  baseURL:  API_URL,
+  baseURL: API_URL,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
@@ -33,14 +38,14 @@ apiClient.interceptors.response.use(
   async (error: AxiosError) => {
     if (error.status === 401) {
       console.log('jjj');
-//       const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-//  navigation.dispatch(
-//                  CommonActions.reset({
-//                      index: 0,
-//                      routes: [{ name: Paths.SignIn }],
-//                  })
-//              );
-//       return;
+      const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 0,
+          routes: [{ name: Paths.SignIn }],
+        })
+      );
+      return;
     }
     return Promise.reject(error);
   }

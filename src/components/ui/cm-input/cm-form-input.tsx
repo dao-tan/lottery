@@ -258,7 +258,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                         }
                     },
                 }}
-                render={({ field: { onChange, onBlur, value, ...props } }) => renderComponentsByType(onChange, onBlur, value, props)}
+                render={({ field: { onChange, onBlur, value, ...props } }) => renderComponentsByType(onChange, onBlur, value ?? defaultValue, props)}
             />
             {children}
             <FormControlError>

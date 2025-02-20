@@ -105,7 +105,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     const { useCreateTicketTransferExpertiseMutation,
         useGetDetailsFromTicketRewardedWorkOrderDetailTickets, useUpdateTicketTransferExpertiseMutation, useTicketTransferExpertiseByIdQuery } = useTicketTransferExpertise();
     const [tabIndex, setTabIndex] = React.useState(0);
-    const { data: paymentProposalTicketUnusual, isSuccess: isPaymentProposalTicketUnusualSuccess, isLoading: isPaymentProposalTicketUnusualLoading, refetch: getAllPaymentProposalTicketUnusual } = useGetAllPaymentProposalTicketUnusualQuery({ isUsed: true });
+    const { data: paymentProposalTicketUnusual, isSuccess: isPaymentProposalTicketUnusualSuccess, isLoading: isPaymentProposalTicketUnusualLoading, isError: isPaymentProposalTicketUnusualError, refetch: getAllPaymentProposalTicketUnusual } = useGetAllPaymentProposalTicketUnusualQuery({ isUsed: true });
 
     const { data: details, isSuccess: isGetDetailSucess, isLoading: isGetDetailLoading, refetch: getDetail } = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ ticketTypePriceId: createReq.ticketTypePriceId, startDate: createReq.stubsComparedDateStartDate, endDate: createReq.stubsComparedDateEndDate });
     const mapDataToTable = (data: TicketTransferExpertiseOrderDetailRes[]) => {
@@ -175,10 +175,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     const { mutateAsync: update } = useUpdateTicketTransferExpertiseMutation();
     const { data: res, isSuccess: isDetailSuccess, refetch: getById } =
         action === Actions.Edit ? useTicketTransferExpertiseByIdQuery(route.params.id!) : { data: null, };
-
-    const { useCommonCodeById } = useCommonCode();
     const { useGetAllAgencyQuery } = useAgency();
-    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError } = useGetAllAgencyQuery({ isUsed: true });
     const [totalChildQuantity, setTotalChildQuantity] = useState<number>(0);
     const [totalChildValue, setTotalChildValue] = useState<number>(0);
     const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
@@ -407,7 +404,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     <View className="h-full w-full bg-background-0">
                         <VStack className="flex-1">
                             <VStack className="h-full w-full bg-background-0">
-                                {isLoading || isPaymentProposalTicketUnusualLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                                {isLoading || isPaymentProposalTicketUnusualLoading ? <ActivityIndicator className="items-center" size="small" /> : (isPaymentProposalTicketUnusualError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                                     <ScrollView showsVerticalScrollIndicator={false}
                                         contentContainerStyle={{
                                             paddingBottom: 160,

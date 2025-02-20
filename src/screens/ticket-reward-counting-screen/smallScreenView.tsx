@@ -2,9 +2,9 @@
     TicketCountingScreenRes,
     TicketCountingSmallPrizeScreenRes
 } from "@/src/hooks/domain/ticket-reward-counting-screen/types";
-import {Actions} from "@/src/navigation/types";
-import React, {Fragment, useEffect, useState} from "react";
-import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
+import { Actions } from "@/src/navigation/types";
+import React, { Fragment, useEffect, useState } from "react";
+import { useTicketReward } from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import {
     Button,
     ButtonIcon,
@@ -18,25 +18,25 @@ import {
     useToast,
     VStack
 } from "@common-ui";
-import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
-import {t} from "i18next";
-import {formatCurrency} from "@/src/common/util/currency-format";
-import _, {cloneDeep} from "lodash";
+import { TicketRewardRes } from "@/src/hooks/domain/ticket-reward/types";
+import { t } from "i18next";
+import { formatCurrency } from "@/src/common/util/currency-format";
+import _, { cloneDeep } from "lodash";
 import CurrencyInput from "@/src/components/system/curency-input/curency-input";
-import {ActivityIndicator} from "react-native";
-import {QrCodeIcon} from "lucide-react-native";
+import { ActivityIndicator } from "react-native";
+import { QrCodeIcon } from "lucide-react-native";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import TicketCountingScreenInvalidDefectPopup
     from "@/src/screens/ticket-reward-counting-screen/TicketCountingScreenInvalidDefectPopup";
-import TicketCheckPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
+import TicketReturnOrderPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
 
 const SmallScreenStrategyView = ({
-                                     ticketCountingScreen,
-                                     action,
-                                     onScanner,
-                                     ticketId,
-                                     setTicketCountingScreen
-                                 }: {
+    ticketCountingScreen,
+    action,
+    onScanner,
+    ticketId,
+    setTicketCountingScreen
+}: {
     ticketCountingScreen: TicketCountingScreenRes,
     ticketId?: string,
     action?: Actions,
@@ -68,8 +68,7 @@ const SmallScreenStrategyView = ({
 
     // Adjust state while re-rendering
     const handleTicketRewardChange = (data: TicketRewardRes) => {
-        if (!data)
-        {
+        if (!data) {
             return;
         }
 
@@ -139,8 +138,7 @@ const SmallScreenStrategyView = ({
         }
 
         // case: Vé không trúng giải
-        if (!data.rewardDetails?.length)
-        {
+        if (!data.rewardDetails?.length) {
             toast.show({
                 placement: "top right",
                 render: ({ id }) => {
@@ -199,8 +197,7 @@ const SmallScreenStrategyView = ({
         // case: Vé đã quét
         const isTicketExisted = ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects.some(t => t.ticketId === data.ticketDecode?.ticketId);
 
-        if (isTicketExisted)
-        {
+        if (isTicketExisted) {
             toast.show({
                 placement: "top right",
                 render: ({ id }) => {
@@ -219,8 +216,7 @@ const SmallScreenStrategyView = ({
             ...ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects
         ];
 
-        for (let rewardDetail of data.rewardDetails)
-        {
+        for (let rewardDetail of data.rewardDetails) {
             newTicketCountingSmallPrizeScreenValidDefects = [
                 ...ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects,
                 {
@@ -285,8 +281,7 @@ const SmallScreenStrategyView = ({
 
 
         // if missing is negative, that means it is the redundant quantity.
-        if (missingQuantity < 0)
-        {
+        if (missingQuantity < 0) {
             newState.redundantQuantity = Math.abs(missingQuantity);
             newState.missingQuantity = 0;
 
@@ -321,7 +316,7 @@ const SmallScreenStrategyView = ({
 
     }
 
-    const handleTicketInvalid = (data: {quantity: number, errorTicketTypeId: string, totalPrice: number, errorTicketTypeName?: string}) => {
+    const handleTicketInvalid = (data: { quantity: number, errorTicketTypeId: string, totalPrice: number, errorTicketTypeName?: string }) => {
         const newState = {
             ...ticketCountingScreen,
             ticketCountingSmallPrizeScreenInvalidDefects: [
@@ -552,11 +547,10 @@ const SmallScreenStrategyView = ({
                             <Divider />
 
                             <VStack className='gap-1.5'>
-                                <Text className='font-medium text-slate-800'>{ t('lottery.inspectQuantity') }</Text>
+                                <Text className='font-medium text-slate-800'>{t('lottery.inspectQuantity')}</Text>
                                 <CurrencyInput
                                     value={ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ?? 0}
                                     className='flex-1'
-                                    label='lottery.inspectQuantity'
                                     onChange={onQuantityChange}></CurrencyInput>
                             </VStack>
 
@@ -592,7 +586,7 @@ const SmallScreenStrategyView = ({
                             </Text>
 
 
-                            <Divider/>
+                            <Divider />
 
                             {/*<Button*/}
                             {/*    className="m-3 "*/}
@@ -717,7 +711,7 @@ const SmallScreenStrategyView = ({
                                             <Divider />
 
                                             <VStack className='gap-1.5'>
-                                                <Text className='font-medium text-slate-800'>{ t('lottery.quantity') }</Text>
+                                                <Text className='font-medium text-slate-800'>{t('lottery.quantity')}</Text>
                                                 <CurrencyInput
                                                     value={invalidDefect.quantity ?? 0}
                                                     className='flex-1'
@@ -751,18 +745,18 @@ const SmallScreenStrategyView = ({
 
 
                         <TicketCountingScreenInvalidDefectPopup isOpen={isTicketInvalidOpen}
-                                                                prizePrice={ticketCountingScreen.prizePrice}
-                                                                prizeStructureDetailId={ticketCountingScreen.prizeStructureDetailId}
-                                                                onClosed={() => setIsTicketInvalidOpen(false)}
-                                                                onConfirmed={(data) => handleTicketInvalid(data)}
+                            prizePrice={ticketCountingScreen.prizePrice}
+                            prizeStructureDetailId={ticketCountingScreen.prizeStructureDetailId}
+                            onClosed={() => setIsTicketInvalidOpen(false)}
+                            onConfirmed={(data) => handleTicketInvalid(data)}
                         />
 
-                        <TicketCheckPopup
+                        <TicketReturnOrderPopup
                             key={ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects.length + 1}
                             isOpen={isTicketPopupOpen}
                             onClosed={() => setIsTicketPopupOpen(false)}
                             onChecked={(data) => handleTicketChecked(data)}
-                        ></TicketCheckPopup>
+                        ></TicketReturnOrderPopup>
                     </Fragment>
                 )
             }

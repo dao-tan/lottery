@@ -114,7 +114,7 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                 render: ({ id }: any) => {
                     return (
                         <RenderToastContent
-                            description={t('lottery.pleaseTryAgainLater')}
+                            description={t('message.pleaseTryAgainLater')}
                             title={t('lottery.otpExceedsTheRequestLimit')}
                             nativeId={id}
                         />

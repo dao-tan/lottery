@@ -73,7 +73,7 @@ export interface GroupedPackageView {
 const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    
+
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { useGetByIdReturnTicketTransferOrderQuery, useReturnTicketTransferOrderUpdateMutation, useReturnTicketTransferOrderUpdateWorkFlowMutation } = useReturnTicketTransferOrder();
     const { mutateAsync } = useReturnTicketTransferOrderUpdateMutation();
@@ -125,7 +125,7 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                 returnTicketTransferStorageOrderDetailId,
                 returnTicketTransferStorageOrderId,
                 ticketReturnOrderId } = curr;
-    
+
             if (!packageCodes || !performerId) {
                 return acc;
             }
@@ -154,7 +154,7 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                     ticketReturnCounting2stOrderDetailId: data.find(t => t.codeNumber == e)?.ticketReturnCounting2stOrderDetailId ?? 0
                 })).filter(e => e.codeNumber !== null);
             }
-    
+
             if (acc[`${performerId}:${packageCodes[0]}`] && acc[`${performerId}:${packageCodes[0]}`].ticketPerBag != null) {
                 acc[`${performerId}:${packageCodes[0]}`].ticketPerBag += countedQuantity ?? 0;
             }
@@ -310,16 +310,16 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                     {/* HEADER */}
                     <MobileHeader
                         title={t('lottery.ticketReturnDeliveryDetail')}
-                    rightComponent={
-                        res?.statusId === "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE"
-                            ? null
-                            :
-                            res?.returnTicketTransferStorageOrderId != null ? (
-                                <Pressable onPress={() => navigateToEdit(res?.returnTicketTransferStorageOrderId!)}>
-                                    <Icon as={Edit} className="text-blue-500" size='xl' />
-                                </Pressable>
-                            ) : null
-                    }
+                        rightComponent={
+                            res?.statusId === "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE"
+                                ? null
+                                :
+                                res?.returnTicketTransferStorageOrderId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res?.returnTicketTransferStorageOrderId!)}>
+                                        <Icon as={Edit} className="text-blue-500" size='xl' />
+                                    </Pressable>
+                                ) : null
+                        }
                     />
 
                 </Box>
@@ -561,47 +561,47 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                                     <View className="pt-4  bg-white border-t border-border-300">
                                         {
                                             <HStack className="justify-evenly items-center">
-                                            {
-                                                res?.statusId === "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE"
-                                                    ? null
-                                                    : (
-                                                        <Pressable onPress={() => setIsDelete(true)}>
-                                                            <VStack className="gap-2 items-center">
-                                                                <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                                                <Text className="text-sm text-red-600">
-                                                                    {t('lottery.delete')}
-                                                                </Text>
-                                                            </VStack>
-                                                        </Pressable>
-                                                    )
-                                            }
-                                            {
-                                                !res?.requestId
-                                                    ? (
-                                                        <Pressable onPress={() => setIsDialogOpen(true)}>
-                                                            <VStack className="gap-2 items-center">
-                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                <Text>
-                                                                    {t('lottery.sendForApproval')}
-                                                                </Text>
-                                                            </VStack>
-                                                        </Pressable>
-                    
-                                                    )
-                                                    : (
-                                                        res.statusId != "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE" ?<Pressable onPress={() => setIsRecall(true)}>
-                                                            <VStack className="gap-2 items-center">
-                                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
-                                                                <Text>
-                                                                    {t('lottery.recallRequest')}
-                                                                </Text>
-                                                            </VStack>
-                                                        </Pressable>
-                                                        : null
-                    
-                                                    )
-                                            }
-                                        </HStack>
+                                                {
+                                                    res?.statusId === "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE"
+                                                        ? null
+                                                        : (
+                                                            <Pressable onPress={() => setIsDelete(true)}>
+                                                                <VStack className="gap-2 items-center">
+                                                                    <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                                                    <Text className="text-sm text-red-600">
+                                                                        {t('lottery.delete')}
+                                                                    </Text>
+                                                                </VStack>
+                                                            </Pressable>
+                                                        )
+                                                }
+                                                {
+                                                    !res?.requestId
+                                                        ? (
+                                                            <Pressable onPress={() => setIsDialogOpen(true)}>
+                                                                <VStack className="gap-2 items-center">
+                                                                    <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                    <Text>
+                                                                        {t('lottery.sendForApproval')}
+                                                                    </Text>
+                                                                </VStack>
+                                                            </Pressable>
+
+                                                        )
+                                                        : (
+                                                            res.statusId != "RETURN_TICKET_TRANSFER_STORAGE_ORDER_STATUS_DONE" ? <Pressable onPress={() => setIsRecall(true)}>
+                                                                <VStack className="gap-2 items-center">
+                                                                    <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                                    <Text>
+                                                                        {t('lottery.recallRequest')}
+                                                                    </Text>
+                                                                </VStack>
+                                                            </Pressable>
+                                                                : null
+
+                                                        )
+                                                }
+                                            </HStack>
                                         }
                                     </View>
                                 }
@@ -761,7 +761,7 @@ const TicketReturnDeliveryDetailScreen = ({ route }: { route: RouteProp<RootStac
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}
                 title={t('lottery.resend')}
-                description={t('lottery.pleaseTryAgainLater')}
+                description={t('message.pleaseTryAgainLater')}
                 cancelText={t('lottery.close')}
                 onRequestIdReceived={async (requestId: string) => {
                     console.log("Received Request ID:", requestId);

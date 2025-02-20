@@ -16,7 +16,8 @@ export const TicketReturnOrderCompanyService = {
     async getById(id: string) {
         return (await apiClient.get<Response<CompanyTicketReturnOrderRes>>(`api/company-ticket-return-orders/${id}`)).data.data
     },
-    async  create(body: CompanyTicketReturnOrderCreateReq) {
+    async create(body: CompanyTicketReturnOrderCreateReq) {
+        console.log(body);
         return (await apiClient.post<Response<CompanyTicketReturnOrderRes>>('api/company-ticket-return-orders', body)).data.data
     },
     async  update(id: string, body: CompanyTicketReturnOrderUpdateReq) {

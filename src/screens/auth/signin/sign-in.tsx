@@ -189,7 +189,6 @@ function LoginWithOTP() {
                   style={{ flex: 1 }}
                 >
                   <InputField defaultValue={API_URL}
-                    placeholder={t("lottery.domain")}
                     onChangeText={(e) => handleSearch(e)}
                   />
                   {isDomainLoading ? <InputSlot className="pr-3 text-red-600">

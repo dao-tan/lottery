@@ -88,18 +88,19 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({
         setInputValue(formatCurrency(numberValue)); // Cập nhật input
         onChange(numberValue); // Gửi giá trị mới lên component cha
     };
-    if (isShowMoney) {
-        const config = new ReadingConfig()
-        config.unit = ['đồng']
-        result = doReadNumber(config, value.toString())
-    }
+    // if (isShowMoney && inputValue) {
+    //     console.log(inputValue);
+    //     const config = new ReadingConfig()
+    //     config.unit = ['đồng']
+    //     result = doReadNumber(config, inputValue.toString())
+    // }
 
     return (
         <View className={className}>
             {/* Hiển thị Label nếu có */}
             {label && (
                 <Text style={{ fontSize: 16, fontWeight: "500", marginBottom: 4 }}>
-                    {label} {isRequired && <Text style={{ color: "red" }}>*</Text>}
+                    {t(label)} {isRequired && <Text style={{ color: "red" }}>*</Text>}
                 </Text>
             )}
 
@@ -119,9 +120,9 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({
                     borderRadius: 4
                 }}
             />
-            {inputValue && isShowMoney && result && <Text className='text-lg'>
-                <Text style={{ color: "red" }}>{result.charAt(0).toUpperCase() + result.slice(1)}</Text>
-            </Text>}
+            {/* {inputValue && isShowMoney && result && <Text className='text-lg'>
+                <Text style={{ color: "red" }}>{result}</Text>
+            </Text>} */}
         </View>
     );
 };

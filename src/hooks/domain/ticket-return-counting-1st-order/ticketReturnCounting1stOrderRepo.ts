@@ -53,14 +53,18 @@ export const TicketReturnCounting1stOrderRepo = {
     },
 
     async updateDetailById(ticketReturnCounting1stOrderDetailId: string, req: TicketReturnCounting1stOrderDetailUpdateReq) {
+        console.log(ticketReturnCounting1stOrderDetailId, req);
+
         const url = `api/ticket-return-counting-1st-orders/details/${encodeURIComponent(ticketReturnCounting1stOrderDetailId)}`;
         return (await apiClient.put<Response<boolean>>(url, req)).data.data;
     },
 
-    // async deleteDetails(ticketReturnCounting1stOrderId: string, ticketReturnCounting1stOrderDetailIds: string[]) {
-    //     const url = `api/ticket-return-counting-1st-orders/${encodeURIComponent(ticketReturnCounting1stOrderId)}/details`;
-    //     return (await apiClient.delete<Response<boolean>>(url, { body: ticketReturnCounting1stOrderDetailIds })).data;
-    // },
+    async deleteDetails(ticketReturnCounting1stOrderId: string, ticketReturnCounting1stOrderDetailIds: string[]) {
+      const url = `api/ticket-return-counting-1st-orders/${encodeURIComponent(ticketReturnCounting1stOrderId)}/details`;
+        return (await apiClient.delete<Response<boolean>>(url, {
+            params: ticketReturnCounting1stOrderDetailIds,
+        })).data.data;
+    },
 
     async getDetailByZone(params?: { zoneId: string, agencyId: string }) {
         return (await apiClient.get<Response<TicketReturnReportByZoneRes[]>>(`api/ticket-return-counting-1st-orders/details-by-zone`, { params })).data.data;

@@ -57,11 +57,10 @@ import * as SunmiPrinterLibrary from './../../../src/index';
 
 
 const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
-    const { useTicketReturnOrderCompanyByIdQuery, useTickerReturnOrderCompanyUpdateMutation, useUpdateWorkflowRequestCompanyMutation } = useTicketReturnOrderCompany();
-    const { data: res, error, isLoading, isError, refetch } = useTicketReturnOrderCompanyByIdQuery(route.params.id);
-
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+    const { useTicketReturnOrderCompanyByIdQuery, useTickerReturnOrderCompanyUpdateMutation, useUpdateWorkflowRequestCompanyMutation } = useTicketReturnOrderCompany();
     const { mutateAsync } = useTickerReturnOrderCompanyUpdateMutation();
+    const { data: res, error, isLoading, isError, refetch } = useTicketReturnOrderCompanyByIdQuery(route.params.id);
     const [isRecall, setIsRecall] = React.useState(false);
     const { mutateAsync: updateProcess } = useUpdateWorkflowRequestCompanyMutation();
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -593,7 +592,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}
                 title={t('lottery.resend')}
-                description={t('lottery.pleaseTryAgainLater')}
+                description={t('message.pleaseTryAgainLater')}
                 cancelText={t('lottery.close')}
                 onRequestIdReceived={async (requestId: string) => {
                     console.log("Received Request ID:", requestId);

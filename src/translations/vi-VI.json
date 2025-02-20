@@ -115,6 +115,7 @@
       "rewardDate": "Ngày mở thưởng",
       "rewardDateShort": "Ngày mở",
       "qtyByAgency": "Số lượng",
+      "qtyByAgency*": "Số lượng (người trả ghi)",
       "intoMoney": "Thành tiền",
       "payer": "Người trả",
       "ticketReturnOrderDetail": "Chi tiết bảng kê vé ế",
@@ -525,7 +526,6 @@
       "edit": "Chỉnh sửa",
       "payForAgency": "Lấy chi cho đại lý",
       "moneyAmount": "Số tiền",
-      "pleaseTryAgain": "Vui lòng thử lại",
       "openFile": "Mở file",
       "byTicketPeriodId": "Theo kỳ vé",
       "byPerformDate": "Theo Ngày thực hiện",
@@ -538,7 +538,9 @@
       "1stQuarter": "Quý 1",
       "2ndQuarter": "Quý 2",
       "3rdQuarter": "Quý 3",
-      "4thQuarter": "Quý 4"
+      "4thQuarter": "Quý 4",
+      "ticketReturnCountingOrders": "Bảng kê vé trả lại",
+      "nameAgent": "Họ tên Đại lý"
     },
     "com": {
       "redundant": "Thừa",
@@ -639,7 +641,10 @@
       "ticketNotApproachToRewardDateYet": "Vé chưa đến kỳ mở thưởng.",
       "ticketHasRewardedAlready": "Vé đã được trả thưởng. Vui lòng liên hệ công ty để được hỗ trợ.",
       "rewardNotDeclareInPrizeStructure": "Giải trúng {{amount}} VNĐ chưa được khai báo trên hệ thống. Vui lòng liên hệ công ty để được hỗ trợ",
-      "invalidPrizeValueSelectMatchingPrize": "Giá trị giải không hợp lệ, hãy chọn giải có cùng giá trị."
+      "invalidPrizeValueSelectMatchingPrize": "Giá trị giải không hợp lệ, hãy chọn giải có cùng giá trị.",
+      "pleaseTryAgain": "Vui lòng thử lại",
+      "confirmDeleteRewardedOrder": "Xác nhận xóa bảng kê",
+      "areYouSureDeleteRewardedOrder": "Bạn có chắc chắn muốn xóa bảng kê"
     }
   }
 }

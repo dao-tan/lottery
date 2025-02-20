@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StatusBar, Platform, ActivityIndicator, PermissionsAndroid } from "react-native";
+import { StatusBar, Platform, ActivityIndicator } from "react-native";
 import {
   Plus,
   MessageCircle,
@@ -7,17 +7,10 @@ import {
   SlidersHorizontal,
   PrinterIcon,
   PieChartIcon,
-  HomeIcon,
   FolderIcon,
 } from "lucide-react-native";
 import {
-  Drawer,
-  DrawerBackdrop,
-  DrawerContent,
-  DrawerHeader,
-  DrawerCloseButton,
-  DrawerBody,
-  DrawerFooter, Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText, HStack, ImageBackground, Icon
+  Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText
 } from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
@@ -184,7 +177,7 @@ const BottomTab = () => {
     }
   }
   return (
-    <Box className="flex-1">
+    <Box className="flex-1 w-full">
       <StatusBar />
       <Image
         source={require("@/assets/images/banner.jpg")}

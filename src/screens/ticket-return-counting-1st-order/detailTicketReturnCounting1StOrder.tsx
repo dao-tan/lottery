@@ -7,6 +7,7 @@ import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { useUser } from "@/src/hooks";
 import {
+    TicketReturnCounting1stOrderDetailUpdateReq,
     TicketReturnCounting1stOrderUpdateReq,
     TicketReturnCounting1stOrderUpdateWorkflowRequestReq
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
@@ -23,6 +24,7 @@ import {
     ActionsheetDragIndicatorWrapper,
     ActionsheetItem,
     ActionsheetItemText,
+    AddIcon,
     AlertDialog,
     AlertDialogBackdrop,
     AlertDialogBody,
@@ -33,13 +35,22 @@ import {
     Box,
     Button,
     ButtonText,
+    Checkbox,
+    CheckboxGroup,
+    CheckboxIcon,
+    CheckboxIndicator,
+    CheckboxLabel,
+    CheckIcon,
     CloseIcon,
     Divider,
+    Fab,
+    FabIcon,
     Heading,
     HStack,
     Icon,
     Pressable,
     ScrollView,
+    ShareIcon,
     Text,
     Toast,
     ToastTitle,
@@ -51,20 +62,24 @@ import {
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
-import { Edit, PrinterIcon } from "lucide-react-native";
+import { DeleteIcon, Edit, PrinterIcon } from "lucide-react-native";
 import moment from "moment";
 import React, { Fragment, useCallback, useState } from 'react';
-import { ActivityIndicator, RefreshControl } from "react-native";
+import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
+import { toDotNumberUnit } from "../../common/util/util";
+import ReturnTicketOrderPopup from "../../components/system/return-ticket-order-popup/return-ticket-order-popup";
+import { CompanyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-company/types";
 
 const DetailTicketReturnCounting1StOrder = ({ route }: {
     route: RouteProp<RootStackParamList, Paths.DetailTicketReturnCounting1stOrder>
 }) => {
-
     const {
         useGetByIdTicketReturnCounting1StOrderQuery,
         useUpdateTicketReturnCounting1StOrderMutation,
         useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation,
-        useConfirmTicketReturnCounting1StOrderMutation
+        useConfirmTicketReturnCounting1StOrderMutation,
+        useUpdateTicketReturnOrderMutation,
+        useDeleteTicketReturnOrderMutation
     } = useTicketReturnCounting1StOrder();
 
     const {
@@ -78,21 +93,25 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
     const { data: userRes } = useGetCurrentUserQuery();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync } = useUpdateTicketReturnCounting1StOrderMutation();
-    const [isRecall, setIsRecall] = React.useState(false);
+    const [isRecall, setIsRecall] = useState(false);
     const [confirmedTicketReturnCounting1StOrderMemberId, setConfirmedTicketReturnCounting1StOrderMemberId] = useState<string>(null);
     const { mutateAsync: updateProcessAsync } = useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation();
     const { mutateAsync: confirmAsync } = useConfirmTicketReturnCounting1StOrderMutation();
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const { mutateAsync: updateTicketReturnOrderByIdAsync } = useUpdateTicketReturnOrderMutation();
+    const { mutateAsync: deleteTicketReturnOrderAsync } = useDeleteTicketReturnOrderMutation();
+    const [checkedIds, setOfCheckedIds] = useState<string[]>([]);
+    const [isShowCheck, setIsShowCheck] = useState(false);//an lua chon xoa, share, in
+    const [tabIndex, setTabIndex] = useState(0);
+    const [ticketReturnOrderId, setTicketReturnOrderId] = useState<string>(null);
+    const [ticketReturnCounting1stOrderDetailId, setTicketReturnCounting1stOrderDetailId] = useState<string>(null);
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.CreateTicketReturnCounting1stOrder, { action: Actions.Edit, id: id });
     };
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const toast = useToast()
-    const [showActionsheet, setShowActionsheet] = React.useState(false)
+    const [showActionsheet, setShowActionsheet] = useState(false)
     const handleClose = () => setShowActionsheet(false)
-
-
     const handleUpdateWorkflow = async (requestId?: string) => {
 
         const req = {
@@ -123,7 +142,9 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
         navigation.goBack();
     }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const onRefresh = React.useCallback(() => {
+    const [isDelete, setIsDelete] = useState(false);
+    const [isOpenReturnTicket, setIsOpenReturnTicket] = useState(false);
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -197,7 +218,15 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
             console.log(e);
         }
     }
-
+    const handleDeleteTicketReturnOrder = async () => {
+        const req = res as TicketReturnCounting1stOrderUpdateReq;
+        req.isUsed = false;
+        if (!req.ticketReturnCounting1stOrderId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        await mutateAsync({ id: req.ticketReturnCounting1stOrderId!, body: req });
+        navigation.goBack();
+    }
     async function onPressConfirm(ticketReturnCounting1stOrderMemberId: string) {
         setConfirmedTicketReturnCounting1StOrderMemberId(ticketReturnCounting1stOrderMemberId);
         setIsDialogOpen(true);
@@ -211,6 +240,28 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
         } catch (e) {
             setIsDialogOpen(false);
         }
+    }
+
+    async function handleUpdateDetailById(req: TicketReturnCounting1stOrderDetailUpdateReq) {
+        if (!ticketReturnCounting1stOrderDetailId) return;
+        try {
+            await updateTicketReturnOrderByIdAsync({ ticketReturnCounting1stOrderDetailId: ticketReturnCounting1stOrderDetailId, body: req })
+            toast.show({
+                placement: "top right",
+                render: ({ id }) => {
+                    return (
+                        <Toast nativeID={id} action="success">
+                            <ToastTitle>{t('lottery.success')}</ToastTitle>
+                        </Toast>
+                    );
+                },
+            });
+        } catch (e) {
+            alert(
+                t('message.pleaseTryAgain')
+            )
+        }
+
     }
 
     return (
@@ -233,7 +284,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
 
                 </Box>
                 <CustomSegmentedControl
-                    values={[t('lottery.detail'), t('lottery.document'), t('lottery.diary')]}
+                    values={[t('lottery.detail'), t('lottery.rewardedOrder'), t('lottery.document'), t('lottery.diary')]}
                     selectedIndex={tabIndex}
                     onChange={
                         setTabIndex}
@@ -254,7 +305,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                 >
                                                     {t('lottery.general')}
                                                 </Text>
-                                                {
+                                                {/* {
                                                     res ?
                                                         <Pressable disabled={isLoadingPrint} onPress={null}>
                                                             {isLoadingPrint ? (
@@ -264,7 +315,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 <Icon as={PrinterIcon} size="xl" />
                                                             )}
                                                         </Pressable> : null
-                                                }
+                                                } */}
                                             </HStack>
                                             <Divider />
                                             {
@@ -290,7 +341,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.recordCode')}
                                                     </Text>
                                                     <Text
-
+                                                        className="text-typography-900"
+                                                        numberOfLines={2}
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {res?.ticketReturnCounting1stOrderId}
@@ -304,7 +356,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.recordDate')}
                                                     </Text>
                                                     <Text
-
+                                                        className="text-typography-900"
+                                                        numberOfLines={2}
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {res?.ticketReturnCounting1stOrderDate ? moment(res?.ticketReturnCounting1stOrderDate!).format('DD/MM/yyyy HH:mm') : null}
@@ -319,8 +372,9 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.region')}
                                                     </Text>
                                                     <Text
-
-                                                        ellipsizeMode="tail" className="text-base"
+                                                        className="text-typography-900"
+                                                        numberOfLines={2}
+                                                        ellipsizeMode="tail"
                                                     >
                                                         {t(res.zoneName)}
                                                     </Text>
@@ -356,7 +410,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.ticketType')}
                                                     </Text>
                                                     <Text
-                                                        numberOfLines={1}
+                                                        className="text-typography-900"
+                                                        numberOfLines={2}
                                                         ellipsizeMode="tail"
                                                     >
                                                         {res.ticketTypeName}
@@ -370,7 +425,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.faceValue')}
                                                     </Text>
                                                     <Text
-                                                        numberOfLines={2} // Limit to 2 lines
+                                                        className="text-typography-900"
+                                                        numberOfLines={2}
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {res?.ticketPeriod.ticketTypePriceName ?? '_'}
@@ -386,7 +442,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.ticketPeriod')}
                                                     </Text>
                                                     <Text
-
+                                                        className="text-typography-900"
+                                                        numberOfLines={2}
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {res?.ticketPeriod.ticketPeriodId ?? '_'}
@@ -400,7 +457,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                         {t('lottery.rewardDate')}
                                                     </Text>
                                                     <Text
-
+                                                        className="text-typography-900"
+                                                        numberOfLines={2}
                                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                                     >
                                                         {
@@ -417,6 +475,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                     {t('lottery.note')}
                                                 </Text>
                                                 <Text
+                                                    className="text-typography-900"
+                                                    numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
                                                     {res.remark ?? '_'}
@@ -446,6 +506,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 {t('lottery.fullName')}
                                                             </Text>
                                                             <Text
+                                                                className="text-typography-900"
+                                                                numberOfLines={2}
                                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                                             >
                                                                 {r.fullName}
@@ -459,6 +521,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 {t('lottery.position')}
                                                             </Text>
                                                             <Text
+                                                                className="text-typography-900"
+                                                                numberOfLines={2}
                                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                                             >
                                                                 {r.jobTitle ? r.jobTitle : '_'}
@@ -484,6 +548,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                     {t('lottery.confirmedInto')}
                                                                 </Text>
                                                                 <Text
+
                                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                                     className="font-semibold text-green-600"
                                                                 >
@@ -519,6 +584,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 {t('lottery.fullName')}
                                                             </Text>
                                                             <Text
+                                                                className="text-typography-900"
+                                                                numberOfLines={2}
                                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                                             >
                                                                 {r.fullName}
@@ -532,6 +599,8 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                                 {t('lottery.position')}
                                                             </Text>
                                                             <Text
+                                                                className="text-typography-900"
+                                                                numberOfLines={2}
                                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                                             >
                                                                 {r.jobTitle ? r.jobTitle : '_'}
@@ -580,6 +649,177 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                 {tabIndex == 1 && (
 
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
+                        <Refresh onPress={refetch} /> : <FlatList
+                            data={res.ticketReturnCounting1stOrderDetails}
+                            renderItem={({ item, index }) => {
+                                return <Pressable key={index} onLongPress={() => {
+                                    setIsShowCheck(true);
+                                    setOfCheckedIds(prevCheckedId =>
+                                        prevCheckedId.includes(item.ticketReturnCounting1stOrderDetailId)
+                                            ? prevCheckedId
+                                            : [...prevCheckedId, item.ticketReturnCounting1stOrderDetailId]
+                                    );
+                                    console.log('aaa');
+
+                                }}>
+                                    <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 m-3">
+                                        <HStack className="gap-2">
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.ticketReturnCountingOrders')}
+                                                </Text>
+                                                <Text
+                                                    className="text-typography-900"
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {item.ticketReturnOrderId}
+                                                </Text>
+                                            </VStack>
+
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.rewardOrderDate')}
+                                                </Text>
+                                                <Text
+                                                    className="text-typography-900"
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {
+                                                        item.ticketReturnOrderDate ? moment(item.ticketReturnOrderDate).format('DD/MM/YYYY') : '_'
+                                                    }
+                                                </Text>
+                                            </VStack>
+                                            {/* <Checkbox isChecked={checkedIds.includes(item.ticketReturnCounting1stOrderDetailId)} value={""}>
+
+                                            </Checkbox> */}
+                                            <Checkbox
+                                                size="md"
+                                                isInvalid={false}
+                                                isChecked={checkedIds.includes(item.ticketReturnCounting1stOrderDetailId)}
+                                                isDisabled={false}
+                                                value={''}
+                                                onChange={(value) => {
+                                                    setOfCheckedIds(prevCheckedId =>
+                                                        prevCheckedId.includes(item.ticketReturnCounting1stOrderDetailId)
+                                                            ? prevCheckedId
+                                                            : [...prevCheckedId, item.ticketReturnCounting1stOrderDetailId]
+                                                    );
+                                                }}
+                                            >
+                                                <CheckboxIndicator>
+                                                    <CheckboxIcon as={CheckIcon} />
+                                                </CheckboxIndicator>
+                                            </Checkbox>
+                                        </HStack>
+                                        <HStack className="gap-2">
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.nameAgent')}
+                                                </Text>
+                                                <Text
+                                                    className="text-typography-900"
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {item.agencyName ?? '_'}
+                                                </Text>
+                                            </VStack>
+
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.payer')}
+                                                </Text>
+                                                <Text
+                                                    className="text-typography-900"
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {
+                                                        item.businessAgencyMemberName ?? '_'
+                                                    }
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <HStack className="gap-2">
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.createdDate')}
+                                                </Text>
+                                                <Text
+                                                    className="text-typography-900"
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {item.createDate ? moment(item.createDate).format('DD/MM/YYYY') : '_'
+                                                    }
+
+                                                </Text>
+                                            </VStack>
+
+                                            <VStack className="flex-1 gap-2">
+                                                <Text
+                                                    className="font-medium text-slate-500"
+                                                >
+                                                    {t('lottery.ticketReturnByNumberAmount')}
+                                                </Text>
+                                                <Text
+                                                    className="text-typography-900"
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                >
+                                                    {
+                                                        item.quantity ? toDotNumberUnit(item.quantity) : '_'
+                                                    }
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                        <HStack >
+                                            <Text onPress={() => {
+                                                setTicketReturnOrderId(item.ticketReturnOrderId);
+                                                setIsOpenReturnTicket(true);
+                                                setTicketReturnCounting1stOrderDetailId(item.ticketReturnCounting1stOrderDetailId)
+                                            }} className="text-blue-500 underline text-sm flex-1">
+                                                {t('lottery.detailView')}
+                                            </Text>
+                                            <Icon className="text-red-600 flex-1"
+                                                as={TrashIcon}
+                                                size="md"
+                                                onPress={() => setIsDelete(true)}
+                                            />
+                                            <Icon className="flex-1"
+                                                as={ShareIcon}
+                                                size="md"
+                                                onPress={null}
+                                            />
+                                            <Icon className="flex-1"
+                                                as={PrinterIcon}
+                                                size="md"
+                                                onPress={null}
+                                            />
+                                        </HStack>
+                                    </VStack>
+                                </Pressable>
+                            }}
+                            keyExtractor={(item, index) => `${index}`}
+                            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+                        />
+                )
+                }
+                {tabIndex == 2 && (
+
+                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                         <Refresh onPress={refetch} /> : (
                             res?.ticketReturnCounting1stOrderId ?
                                 <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_RETURN_COUNTING_1ST'
@@ -588,7 +828,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                         )
                 )
                 }
-                {tabIndex == 2 && (
+                {tabIndex == 3 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                         <Refresh onPress={refetch} /> : (
                             res?.ticketReturnCounting1stOrderId ?
@@ -601,7 +841,61 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                 }
             </VStack>
 
-
+            {tabIndex == 1 && <Fab
+                size="lg"
+                className="bg-primary hover:bg-primary-700 active:bg-primary-800"
+                placement="bottom right"
+                onPress={() => {
+                    setTicketReturnOrderId(null);
+                    setIsOpenReturnTicket(true)
+                }}
+            >
+                <FabIcon onPress={() => setIsOpenReturnTicket(true)}
+                    as={AddIcon} className="h-4 w-4" />
+            </Fab>}
+            {(tabIndex == 1 && isOpenReturnTicket) && <ReturnTicketOrderPopup
+                isOpen={isOpenReturnTicket}
+                onClosed={() => setIsOpenReturnTicket(false)}
+                ticketReturnOrderId={ticketReturnOrderId}
+                action={
+                    ticketReturnOrderId ? 'EDIT' : 'NEW'
+                }
+                onSaveDataCallBack={async (data) => {
+                    if (data) {
+                        var req = {
+                            "ticketReturnOrderId": ticketReturnOrderId,
+                            "ticketReturnCounting1stOrderDetailId": ticketReturnCounting1stOrderDetailId,
+                            "ticketReturnCounting1stOrderId": res.ticketReturnCounting1stOrderId,
+                            "quantity": data.quantity
+                        } as unknown as TicketReturnCounting1stOrderDetailUpdateReq
+                        handleUpdateDetailById(req);
+                    }
+                }}
+                ticketPeriodId={res.ticketPeriodId}
+                ticketReturnCounting1stOrderId={res.ticketReturnCounting1stOrderId}
+            />}
+            <AlertDialog isOpen={isDelete} onClose={() => setIsDelete(false)}>
+                <AlertDialogBackdrop />
+                <AlertDialogContent className="p-4">
+                    <AlertDialogHeader>
+                        <Heading>{t('message.confirmDeleteRewardedOrder')}</Heading>
+                        <AlertDialogCloseButton>
+                            <Icon as={CloseIcon} />
+                        </AlertDialogCloseButton>
+                    </AlertDialogHeader>
+                    <AlertDialogBody>
+                        <Text className="mb-6">{t('message.areYouSureDeleteRewardedOrder')}</Text>
+                    </AlertDialogBody>
+                    <AlertDialogFooter>
+                        <Button variant="outline" action="secondary" onPress={() => setIsDelete(false)}>
+                            <ButtonText>{t('lottery.cancel')}</ButtonText>
+                        </Button>
+                        <Button action="primary" onPress={() => null}>
+                            <ButtonText className="text-white">{t('com.confirm')}</ButtonText>
+                        </Button>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
             <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)}>
                 <AlertDialogBackdrop />
                 <AlertDialogContent className="p-4">

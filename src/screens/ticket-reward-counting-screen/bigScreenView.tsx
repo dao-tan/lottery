@@ -1,6 +1,6 @@
-﻿import {Actions} from "@/src/navigation/types";
-import React, {Fragment, useEffect, useState} from "react";
-import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
+﻿import { Actions } from "@/src/navigation/types";
+import React, { Fragment, useEffect, useState } from "react";
+import { useTicketReward } from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import {
     Button,
     ButtonIcon,
@@ -14,27 +14,27 @@ import {
     useToast,
     VStack
 } from "@common-ui";
-import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
-import {t} from "i18next";
-import {formatCurrency} from "@/src/common/util/currency-format";
-import _, {cloneDeep, sumBy} from "lodash";
+import { TicketRewardRes } from "@/src/hooks/domain/ticket-reward/types";
+import { t } from "i18next";
+import { formatCurrency } from "@/src/common/util/currency-format";
+import _, { cloneDeep, sumBy } from "lodash";
 import CurrencyInput from "@/src/components/system/curency-input/curency-input";
-import {ActivityIndicator} from "react-native";
-import {QrCodeIcon} from "lucide-react-native";
+import { ActivityIndicator } from "react-native";
+import { QrCodeIcon } from "lucide-react-native";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import TicketCountingScreenInvalidDefectPopup
     from "@/src/screens/ticket-reward-counting-screen/TicketCountingScreenInvalidDefectPopup";
-import TicketCheckPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
-import {TicketCountingScreenRes} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
+import TicketReturnOrderPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
+import { TicketCountingScreenRes } from "@/src/hooks/domain/ticket-reward-counting-screen/types";
 import moment from "moment";
 
 const BigScreenStrategyView = ({
-                                   ticketCountingScreen,
-                                   action,
-                                   onScanner,
-                                   ticketId,
-                                   setTicketCountingScreen
-                               }: {
+    ticketCountingScreen,
+    action,
+    onScanner,
+    ticketId,
+    setTicketCountingScreen
+}: {
     ticketCountingScreen: TicketCountingScreenRes,
     ticketId?: string,
     action?: Actions,
@@ -59,13 +59,11 @@ const BigScreenStrategyView = ({
 
     useEffect(() => {
 
-        if (typeScanQr === "validDefect")
-        {
+        if (typeScanQr === "validDefect") {
             handleTicketValidDefect(ticketReward);
         }
 
-        else if (typeScanQr === "ticket")
-        {
+        else if (typeScanQr === "ticket") {
             handleTicket(ticketReward);
         }
 
@@ -77,8 +75,7 @@ const BigScreenStrategyView = ({
 
     // Adjust state while re-rendering
     const handleTicketValidDefect = (data: TicketRewardRes) => {
-        if (!data)
-        {
+        if (!data) {
             return;
         }
 
@@ -148,8 +145,7 @@ const BigScreenStrategyView = ({
         }
 
         // case: Vé không trúng giải
-        if (!data.rewardDetails?.length)
-        {
+        if (!data.rewardDetails?.length) {
             toast.show({
                 placement: "top right",
                 render: ({ id }) => {
@@ -209,8 +205,7 @@ const BigScreenStrategyView = ({
         // case: Vé đã quét
         const isTicketExisted = ticketCountingScreen.ticketCountingBigPrizeScreenValidDefects.some(t => t.ticketId === data.ticketDecode?.ticketId);
 
-        if (isTicketExisted)
-        {
+        if (isTicketExisted) {
             toast.show({
                 placement: "top right",
                 render: ({ id }) => {
@@ -229,8 +224,7 @@ const BigScreenStrategyView = ({
             ...ticketCountingScreen.ticketCountingBigPrizeScreenValidDefects
         ];
 
-        for (let rewardDetail of data.rewardDetails)
-        {
+        for (let rewardDetail of data.rewardDetails) {
             newTicketCountingBigPrizeScreenValidDefects = [
                 ...ticketCountingScreen.ticketCountingBigPrizeScreenValidDefects,
                 {
@@ -270,8 +264,7 @@ const BigScreenStrategyView = ({
     }
 
     const handleTicket = (data: TicketRewardRes) => {
-        if (!data)
-        {
+        if (!data) {
             return;
         }
 
@@ -341,8 +334,7 @@ const BigScreenStrategyView = ({
         }
 
         // case: Vé không trúng giải
-        if (!data.rewardDetails?.length)
-        {
+        if (!data.rewardDetails?.length) {
             toast.show({
                 placement: "top right",
                 render: ({ id }) => {
@@ -402,8 +394,7 @@ const BigScreenStrategyView = ({
         // case: Vé đã quét
         const isTicketExisted = ticketCountingScreen.ticketCountingBigPrizeScreens.some(t => t.ticketId === data.ticketDecode?.ticketId);
 
-        if (isTicketExisted)
-        {
+        if (isTicketExisted) {
             toast.show({
                 placement: "top right",
                 render: ({ id }) => {
@@ -425,8 +416,7 @@ const BigScreenStrategyView = ({
             ...ticketCountingScreen.ticketCountingBigPrizeScreens
         ];
 
-        for (let rewardDetail of data.rewardDetails)
-        {
+        for (let rewardDetail of data.rewardDetails) {
             newTickets = [
                 ...ticketCountingScreen.ticketCountingBigPrizeScreens,
                 {
@@ -473,12 +463,10 @@ const BigScreenStrategyView = ({
     }
 
     const handleTicketChecked = (data: TicketRewardRes) => {
-        if (typeScanQr === "ticket")
-        {
+        if (typeScanQr === "ticket") {
             handleTicket(data);
             setIsTicketPopupOpen(false);
-        } else if (typeScanQr === "validDefect")
-        {
+        } else if (typeScanQr === "validDefect") {
             handleTicketValidDefect(data);
             setIsTicketDefectPopupOpen(false);
         }
@@ -503,7 +491,7 @@ const BigScreenStrategyView = ({
 
     }
 
-    const handleTicketInvalid = (data: {quantity: number, errorTicketTypeId: string, totalPrice: number, errorTicketTypeName?: string}) => {
+    const handleTicketInvalid = (data: { quantity: number, errorTicketTypeId: string, totalPrice: number, errorTicketTypeName?: string }) => {
         const newState = {
             ...ticketCountingScreen,
             ticketCountingBigPrizeScreenInvalidDefects: [
@@ -547,7 +535,7 @@ const BigScreenStrategyView = ({
         } as TicketCountingScreenRes;
 
         newState.ticketCountingBigPrizeScreens = newState.ticketCountingBigPrizeScreens.filter(t => t.ticketId !== ticketId);
-        newState.ticketCountingBigPrizeScreenSummary.quantity -=1;
+        newState.ticketCountingBigPrizeScreenSummary.quantity -= 1;
 
         setTicketCountingScreen(prevState => ({
             ...prevState,
@@ -590,62 +578,61 @@ const BigScreenStrategyView = ({
         }))
     }
 
-    if (action === Actions.View)
-    {
+    if (action === Actions.View) {
         return (
             <Fragment>
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.quantityReceive*')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketQuantity ? formatCurrency(ticketCountingScreen.ticketQuantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('lottery.quantityReceive*')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketQuantity ? formatCurrency(ticketCountingScreen.ticketQuantity) : '_'}</Text>
+                    </Text>
 
-                <Divider />
+                    <Divider />
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.quantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.quantity) : '_'}</Text>
+                    </Text>
 
-                <Divider />
+                    <Divider />
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.redundantQuantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.redundantQuantity) : '_'}</Text>
+                    </Text>
 
-                <Divider />
+                    <Divider />
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity) : '_'}</Text>
+                    </Text>
 
-                <Divider />
+                    <Divider />
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity) : '_'}</Text>
-                </Text>
-            </VStack>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity) : '_'}</Text>
+                    </Text>
+                </VStack>
 
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
                     <Text className="text-slate-800 font-semibold text-lg"
                     >
                         {t('lottery.ticket')}
@@ -709,173 +696,172 @@ const BigScreenStrategyView = ({
                 </VStack>
 
 
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text className="text-slate-800 font-semibold text-lg"
-                >
-                    {t('lottery.ticketCountingScreenValidDefects')}
-                </Text>
+                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                    <Text className="text-slate-800 font-semibold text-lg"
+                    >
+                        {t('lottery.ticketCountingScreenValidDefects')}
+                    </Text>
 
-                {
-                    ticketCountingScreen.ticketCountingBigPrizeScreenValidDefects
-                        .map((validDefect, index) => (
-                            <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.prize(d)')}: {validDefect.prizePrice ? formatCurrency(validDefect.prizePrice) : '_'}
-                                </Text>
+                    {
+                        ticketCountingScreen.ticketCountingBigPrizeScreenValidDefects
+                            .map((validDefect, index) => (
+                                <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.prize(d)')}: {validDefect.prizePrice ? formatCurrency(validDefect.prizePrice) : '_'}
+                                    </Text>
 
-                                <Divider />
+                                    <Divider />
 
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketCharacterAndSerial')}: {joinTicket(validDefect.ticketPeriodId, validDefect.ticketNumber, validDefect.ticketCharacter)}
-                                </Text>
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.ticketCharacterAndSerial')}: {joinTicket(validDefect.ticketPeriodId, validDefect.ticketNumber, validDefect.ticketCharacter)}
+                                    </Text>
 
-                                <Divider />
+                                    <Divider />
 
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketCurrentStatus')}: {validDefect.description}
-                                </Text>
-                            </VStack>
-                        ))
-                }
-            </VStack>
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.ticketCurrentStatus')}: {validDefect.description}
+                                    </Text>
+                                </VStack>
+                            ))
+                    }
+                </VStack>
 
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <Text className="text-slate-800 font-semibold text-lg"
-                >
-                    {t('lottery.ticketCountingScreenInvalidDefects')}
-                </Text>
+                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                    <Text className="text-slate-800 font-semibold text-lg"
+                    >
+                        {t('lottery.ticketCountingScreenInvalidDefects')}
+                    </Text>
 
-                {
-                    ticketCountingScreen.ticketCountingBigPrizeScreenInvalidDefects
-                        .map((invalidDefect, index) => (
-                            <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.prize(d)')}: {invalidDefect.prizePrice ? formatCurrency(invalidDefect.prizePrice) : '_'}
-                                </Text>
+                    {
+                        ticketCountingScreen.ticketCountingBigPrizeScreenInvalidDefects
+                            .map((invalidDefect, index) => (
+                                <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.prize(d)')}: {invalidDefect.prizePrice ? formatCurrency(invalidDefect.prizePrice) : '_'}
+                                    </Text>
 
-                                <Divider />
+                                    <Divider />
 
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.quantity')}: {invalidDefect.quantity ? formatCurrency(invalidDefect.quantity) : '_'}
-                                </Text>
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.quantity')}: {invalidDefect.quantity ? formatCurrency(invalidDefect.quantity) : '_'}
+                                    </Text>
 
-                                <Divider />
+                                    <Divider />
 
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('com.total(VND)')}: {invalidDefect.totalPrice ? formatCurrency(invalidDefect.totalPrice) : '_'}
-                                </Text>
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('com.total(VND)')}: {invalidDefect.totalPrice ? formatCurrency(invalidDefect.totalPrice) : '_'}
+                                    </Text>
 
-                                <Divider />
+                                    <Divider />
 
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketContent')}: {invalidDefect.errorTicketTypeName}
-                                </Text>
-                            </VStack>
-                        ))
-                }
-            </VStack>
-        </Fragment>
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.ticketContent')}: {invalidDefect.errorTicketTypeName}
+                                    </Text>
+                                </VStack>
+                            ))
+                    }
+                </VStack>
+            </Fragment>
         )
     }
 
 
-    else if (action === Actions.Edit)
-    {
+    else if (action === Actions.Edit) {
         return (
             <Fragment>
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.quantityReceive*')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketQuantity ? formatCurrency(ticketCountingScreen.ticketQuantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('lottery.quantityReceive*')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketQuantity ? formatCurrency(ticketCountingScreen.ticketQuantity) : '_'}</Text>
+                    </Text>
 
-                <Divider />
+                    <Divider />
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.quantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary.quantity) : '_'}</Text>
+                    </Text>
 
-                <Divider />
+                    <Divider />
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.redundantQuantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.redundantQuantity) : '_'}</Text>
+                    </Text>
 
-                <Divider />
+                    <Divider />
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.missingQuantity) : '_'}</Text>
+                    </Text>
 
-                <Divider />
+                    <Divider />
 
-                <Text
-                    className="text-typography-900 text-base font-medium"
-                    numberOfLines={2} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity) : '_'}</Text>
-                </Text>
+                    <Text
+                        className="text-typography-900 text-base font-medium"
+                        numberOfLines={2} // Limit to 2 lines
+                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                    >
+                        {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingBigPrizeScreenSummary?.defectiveQuantity) : '_'}</Text>
+                    </Text>
 
 
-                <Divider/>
+                    <Divider />
 
-                {/*<Button*/}
-                {/*    className="m-3 "*/}
-                {/*    size="md"*/}
-                {/*    variant="solid"*/}
-                {/*    onPress={() => onSubmit()}*/}
-                {/*    disabled={isLoading}*/}
-                {/*>*/}
-                {/*    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}*/}
-                {/*</Button>*/}
-            </VStack>
+                    {/*<Button*/}
+                    {/*    className="m-3 "*/}
+                    {/*    size="md"*/}
+                    {/*    variant="solid"*/}
+                    {/*    onPress={() => onSubmit()}*/}
+                    {/*    disabled={isLoading}*/}
+                    {/*>*/}
+                    {/*    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}*/}
+                    {/*</Button>*/}
+                </VStack>
 
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
                     <Text className="text-slate-800 font-semibold text-lg"
                     >
                         {t('lottery.ticket')}
@@ -966,51 +952,41 @@ const BigScreenStrategyView = ({
                     }
                 </VStack>
 
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <VStack className="flex-1">
-                    <HStack>
-                        <Text className="text-slate-800 font-semibold text-lg text-wrap"
-                        >
-                            {t('lottery.ticketCountingScreenValidDefects')}
-                        </Text>
-                    </HStack>
+                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                    <VStack className="flex-1">
+                        <HStack>
+                            <Text className="text-slate-800 font-semibold text-lg text-wrap"
+                            >
+                                {t('lottery.ticketCountingScreenValidDefects')}
+                            </Text>
+                        </HStack>
 
-                    <HStack className="items-center justify-center w-full px-4 mt-3">
-                        <Button
-                            className="m-3 "
-                            size="md"
-                            variant="solid"
-                            onPress={() => {
-                                setIsTicketDefectPopupOpen(true);
-                                setTypeScanQr('validDefect');
-                            }}
-                            disabled={isLoading}
-                        >
-                            {!isLoading ? <ButtonText>{t('lottery.addTicket')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                        </Button>
-
-
-                        <Button onPress={() => onSetScannerOpen(true)}>
-                            <ButtonIcon as={QrCodeIcon} size="xl" className="text-white"></ButtonIcon>
-
-                        </Button>
-                    </HStack>
-                </VStack>
-
-                {
-                    ticketCountingScreen.ticketCountingBigPrizeScreenValidDefects
-                        .map((validDefect, index) => (
-                            <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.prize(d)')}: {validDefect.prizePrice ? formatCurrency(validDefect.prizePrice) : '_'}
-                                </Text>
+                        <HStack className="items-center justify-center w-full px-4 mt-3">
+                            <Button
+                                className="m-3 "
+                                size="md"
+                                variant="solid"
+                                onPress={() => {
+                                    setIsTicketDefectPopupOpen(true);
+                                    setTypeScanQr('validDefect');
+                                }}
+                                disabled={isLoading}
+                            >
+                                {!isLoading ? <ButtonText>{t('lottery.addTicket')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                            </Button>
 
 
-                                <HStack className="justify-between">
+                            <Button onPress={() => onSetScannerOpen(true)}>
+                                <ButtonIcon as={QrCodeIcon} size="xl" className="text-white"></ButtonIcon>
+
+                            </Button>
+                        </HStack>
+                    </VStack>
+
+                    {
+                        ticketCountingScreen.ticketCountingBigPrizeScreenValidDefects
+                            .map((validDefect, index) => (
+                                <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                     <Text
                                         className="text-typography-900 text-base font-medium"
                                         numberOfLines={2} // Limit to 2 lines
@@ -1019,128 +995,138 @@ const BigScreenStrategyView = ({
                                         {t('lottery.prize(d)')}: {validDefect.prizePrice ? formatCurrency(validDefect.prizePrice) : '_'}
                                     </Text>
 
-                                    <Pressable onPress={() => handleRemoveTicketValid(validDefect.ticketId)}>
-                                        <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                    </Pressable>
-                                </HStack>
 
-                                <Divider />
+                                    <HStack className="justify-between">
+                                        <Text
+                                            className="text-typography-900 text-base font-medium"
+                                            numberOfLines={2} // Limit to 2 lines
+                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                        >
+                                            {t('lottery.prize(d)')}: {validDefect.prizePrice ? formatCurrency(validDefect.prizePrice) : '_'}
+                                        </Text>
 
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketCharacterAndSerial')}: {joinTicket(validDefect.ticketPeriodId, validDefect.ticketNumber, validDefect.ticketCharacter)}
-                                </Text>
+                                        <Pressable onPress={() => handleRemoveTicketValid(validDefect.ticketId)}>
+                                            <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                        </Pressable>
+                                    </HStack>
 
-                                <Divider />
+                                    <Divider />
 
-                                <VStack className='gap-1.5'>
-                                    <CmInput
-                                        inputText={validDefect.description}
-                                        className='flex-1'
-                                        label={t('lottery.ticketCurrentStatus')} onInputChange={(value) => onValidDescriptionChange(index, value)}></CmInput>
-                                </VStack>
-                            </VStack>
-                        ))
-                }
-            </VStack>
-
-
-            <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-                <VStack className="flex-1">
-                    <HStack>
-                        <Text className="text-slate-800 font-semibold text-lg text-wrap"
-                        >
-                            {t('lottery.ticketCountingScreenInvalidDefects')}
-                        </Text>
-                    </HStack>
-
-                    <Button
-                        className="m-3 "
-                        size="md"
-                        variant="solid"
-                        onPress={() => setIsTicketInvalidOpen(true)}
-                        disabled={isLoading}
-                    >
-                        {!isLoading ? <ButtonText>{t('lottery.addRow')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                    </Button>
-                </VStack>
-
-                {
-                    ticketCountingScreen.ticketCountingBigPrizeScreenInvalidDefects
-                        .map((invalidDefect, index) => (
-                            <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <HStack className="justify-between">
                                     <Text
                                         className="text-typography-900 text-base font-medium"
                                         numberOfLines={2} // Limit to 2 lines
                                         ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
-                                        {t('lottery.prize(d)')}: {invalidDefect.prizePrice ? formatCurrency(invalidDefect.prizePrice) : '_'}
+                                        {t('lottery.ticketCharacterAndSerial')}: {joinTicket(validDefect.ticketPeriodId, validDefect.ticketNumber, validDefect.ticketCharacter)}
                                     </Text>
 
-                                    <Pressable onPress={() => handleRemoveTicketInvalid(index)}>
-                                        <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                    </Pressable>
-                                </HStack>
+                                    <Divider />
 
-                                <Divider />
-
-                                <VStack className='gap-1.5'>
-                                    <Text className='font-medium text-slate-800'>{ t('lottery.quantity') }</Text>
-                                    <CurrencyInput
-                                        value={invalidDefect.quantity ?? 0}
-                                        className='flex-1'
-                                        label='lottery.quantity'
-                                        onChange={(value) => onInvalidQuantityChange(index, value)}></CurrencyInput>
+                                    <VStack className='gap-1.5'>
+                                        <CmInput
+                                            inputText={validDefect.description}
+                                            className='flex-1'
+                                            label={t('lottery.ticketCurrentStatus')} onInputChange={(value) => onValidDescriptionChange(index, value)}></CmInput>
+                                    </VStack>
                                 </VStack>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('com.total(VND)')}: {invalidDefect.totalPrice ? formatCurrency(invalidDefect.totalPrice) : '_'}
-                                </Text>
-
-                                <Divider />
-
-                                <Text
-                                    className="text-typography-900 text-base font-medium"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.ticketContent')}: {invalidDefect.errorTicketTypeName}
-                                </Text>
-                            </VStack>
-                        ))
-                }
-            </VStack>
+                            ))
+                    }
+                </VStack>
 
 
-            <TicketCountingScreenInvalidDefectPopup isOpen={isTicketInvalidOpen}
-                                                    prizePrice={ticketCountingScreen.prizePrice}
-                                                    prizeStructureDetailId={ticketCountingScreen.prizeStructureDetailId}
-                                                    onClosed={() => setIsTicketInvalidOpen(false)}
-                                                    onConfirmed={(data) => handleTicketInvalid(data)}
-            />
+                <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                    <VStack className="flex-1">
+                        <HStack>
+                            <Text className="text-slate-800 font-semibold text-lg text-wrap"
+                            >
+                                {t('lottery.ticketCountingScreenInvalidDefects')}
+                            </Text>
+                        </HStack>
 
-            <TicketCheckPopup
-                isOpen={isTicketPopupOpen}
-                onClosed={() => setIsTicketPopupOpen(false)}
-                onChecked={(data) => handleTicketChecked(data)}
-            ></TicketCheckPopup>
+                        <Button
+                            className="m-3 "
+                            size="md"
+                            variant="solid"
+                            onPress={() => setIsTicketInvalidOpen(true)}
+                            disabled={isLoading}
+                        >
+                            {!isLoading ? <ButtonText>{t('lottery.addRow')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                        </Button>
+                    </VStack>
 
-            <TicketCheckPopup
-                isOpen={isTicketDefectPopupOpen}
-                onClosed={() => setIsTicketDefectPopupOpen(false)}
-                onChecked={(data) => handleTicketChecked(data)}
-            ></TicketCheckPopup>
-        </Fragment>
+                    {
+                        ticketCountingScreen.ticketCountingBigPrizeScreenInvalidDefects
+                            .map((invalidDefect, index) => (
+                                <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                    <HStack className="justify-between">
+                                        <Text
+                                            className="text-typography-900 text-base font-medium"
+                                            numberOfLines={2} // Limit to 2 lines
+                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                        >
+                                            {t('lottery.prize(d)')}: {invalidDefect.prizePrice ? formatCurrency(invalidDefect.prizePrice) : '_'}
+                                        </Text>
+
+                                        <Pressable onPress={() => handleRemoveTicketInvalid(index)}>
+                                            <Icon as={TrashIcon} className="text-red-600" size='md' />
+                                        </Pressable>
+                                    </HStack>
+
+                                    <Divider />
+
+                                    <VStack className='gap-1.5'>
+                                        <Text className='font-medium text-slate-800'>{t('lottery.quantity')}</Text>
+                                        <CurrencyInput
+                                            value={invalidDefect.quantity ?? 0}
+                                            className='flex-1'
+                                            label='lottery.quantity'
+                                            onChange={(value) => onInvalidQuantityChange(index, value)}></CurrencyInput>
+                                    </VStack>
+
+                                    <Divider />
+
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('com.total(VND)')}: {invalidDefect.totalPrice ? formatCurrency(invalidDefect.totalPrice) : '_'}
+                                    </Text>
+
+                                    <Divider />
+
+                                    <Text
+                                        className="text-typography-900 text-base font-medium"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    >
+                                        {t('lottery.ticketContent')}: {invalidDefect.errorTicketTypeName}
+                                    </Text>
+                                </VStack>
+                            ))
+                    }
+                </VStack>
+
+
+                <TicketCountingScreenInvalidDefectPopup isOpen={isTicketInvalidOpen}
+                    prizePrice={ticketCountingScreen.prizePrice}
+                    prizeStructureDetailId={ticketCountingScreen.prizeStructureDetailId}
+                    onClosed={() => setIsTicketInvalidOpen(false)}
+                    onConfirmed={(data) => handleTicketInvalid(data)}
+                />
+
+                <TicketReturnOrderPopup
+                    isOpen={isTicketPopupOpen}
+                    onClosed={() => setIsTicketPopupOpen(false)}
+                    onChecked={(data) => handleTicketChecked(data)}
+                ></TicketReturnOrderPopup>
+
+                <TicketReturnOrderPopup
+                    isOpen={isTicketDefectPopupOpen}
+                    onClosed={() => setIsTicketDefectPopupOpen(false)}
+                    onChecked={(data) => handleTicketChecked(data)}
+                ></TicketReturnOrderPopup>
+            </Fragment>
         )
     }
 

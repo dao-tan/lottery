@@ -57,7 +57,7 @@ import { PaymentProposalTicketUnusualCreateReq, PaymentProposalTicketUnusualDeta
 import moment from "moment";
 import { usePaymentProposalTicketUnusual } from "@/src/hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
 import { isNullOrWhiteSpace, toDotNumberUnit } from "@/src/common/util/util";
-import TicketCheckPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
+import TicketReturnOrderPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
 import { TicketRes } from "@/src/hooks/domain/lottery-tickets/types";
 import { set } from "lodash";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
@@ -849,7 +849,7 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
             />
 
             {isTicketCheckPopupOpen && (
-                <TicketCheckPopup
+                <TicketReturnOrderPopup
                     isOpen={isTicketCheckPopupOpen}
                     onClosed={closeTicketCheckPopup}
                     onChecked={(ticket) => {

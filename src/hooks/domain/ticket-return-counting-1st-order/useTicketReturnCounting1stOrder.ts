@@ -4,13 +4,15 @@ import {
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/ticketReturnCounting1stOrderRepo";
 import {
     TicketReturnCounting1stOrderCreateReq,
+    TicketReturnCounting1stOrderDetailUpdateReq,
     TicketReturnCounting1stOrderUpdateReq,
     TicketReturnCounting1stOrderUpdateWorkflowRequestReq
 } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
+import { CompanyTicketReturnOrderCreateReq } from "../ticket-return-order-company/types";
 
 const enum TicketReturnCounting1stOrderQueryKeys {
     getAll = "getAll",
-    getById = "getById",
+    getByIdTicketReturnCounting1StOrder = "getByIdTicketReturnCounting1StOrder",
     getDetailByZone = "getDetailByZone",
     getByIdOrQuantity = "getByIdOrQuantity",
     getReportByZone = "getReportByZone",
@@ -36,7 +38,7 @@ const useGetAllTicketReturnCounting1StOrderQuery = (params?: {
 
 const useGetByIdTicketReturnCounting1StOrderQuery = (id: string) => {
     return useQuery({
-        queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+        queryKey: [TicketReturnCounting1stOrderQueryKeys.getByIdTicketReturnCounting1StOrder, id],
         queryFn: () => TicketReturnCounting1stOrderRepo.getById(id),
     });
 };
@@ -53,6 +55,42 @@ const useCreateTicketReturnCounting1StOrderMutation = () => {
         },
     });
 }
+const useCreateTicketReturnOrderMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ ticketReturnCounting1stOrderId, body }: {ticketReturnCounting1stOrderId: string, body: CompanyTicketReturnOrderCreateReq }) =>
+            TicketReturnCounting1stOrderRepo.createTicketReturnOrder(ticketReturnCounting1stOrderId,body),
+        onSuccess: (_, {  }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getByIdTicketReturnCounting1StOrder],
+            });
+        },
+    });
+}
+const useUpdateTicketReturnOrderMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ ticketReturnCounting1stOrderDetailId, body }: {ticketReturnCounting1stOrderDetailId: string, body: TicketReturnCounting1stOrderDetailUpdateReq }) =>
+            TicketReturnCounting1stOrderRepo.updateDetailById(ticketReturnCounting1stOrderDetailId,body),
+        onSuccess: (_, {  }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getByIdTicketReturnCounting1StOrder],
+            });
+        },
+    });
+}
+const useDeleteTicketReturnOrderMutation = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ ticketReturnCounting1stOrderId, ticketReturnCounting1stOrderDetailIds }: {ticketReturnCounting1stOrderId: string, ticketReturnCounting1stOrderDetailIds: string[]}) =>
+            TicketReturnCounting1stOrderRepo.deleteDetails(ticketReturnCounting1stOrderId,ticketReturnCounting1stOrderDetailIds),
+        onSuccess: (_, {  }) => {
+            client.invalidateQueries({
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getByIdTicketReturnCounting1StOrder],
+            });
+        },
+    });
+}
 
 const useUpdateTicketReturnCounting1StOrderMutation = () => {
         const client = useQueryClient();
@@ -61,7 +99,7 @@ const useUpdateTicketReturnCounting1StOrderMutation = () => {
             TicketReturnCounting1stOrderRepo.update(id, body),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getByIdTicketReturnCounting1StOrder, id],
             });
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
@@ -77,7 +115,7 @@ const useDeleteTicketReturnCounting1StOrderMutation = () => {
             TicketReturnCounting1stOrderRepo.delete(id),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getByIdTicketReturnCounting1StOrder, id],
             });
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
@@ -93,7 +131,7 @@ const useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation = () => {
             TicketReturnCounting1stOrderRepo.updateWorkflowRequest(id, body),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getByIdTicketReturnCounting1StOrder, id],
             });
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
@@ -110,7 +148,7 @@ const useConfirmTicketReturnCounting1StOrderMutation = () => {
             TicketReturnCounting1stOrderRepo.confirm(id, body),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
-                queryKey: [TicketReturnCounting1stOrderQueryKeys.getById, id],
+                queryKey: [TicketReturnCounting1stOrderQueryKeys.getByIdTicketReturnCounting1StOrder, id],
             });
             client.invalidateQueries({
                 queryKey: [TicketReturnCounting1stOrderQueryKeys.getAll],
@@ -159,6 +197,9 @@ export const useTicketReturnCounting1StOrder = () => {
         useConfirmTicketReturnCounting1StOrderMutation,
         useGetDetailByZoneQuery,
         useGetDataQuickReportByZone,
-        useExportReportExcelTicketReturnCounting1StOrderQuery
+        useExportReportExcelTicketReturnCounting1StOrderQuery,
+        useCreateTicketReturnOrderMutation,
+        useUpdateTicketReturnOrderMutation,
+        useDeleteTicketReturnOrderMutation
     }
 }

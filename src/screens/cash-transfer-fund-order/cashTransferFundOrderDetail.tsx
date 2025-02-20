@@ -114,7 +114,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
             setIsEdit(!isEdit)
         } catch (e) {
             setIsLoading(false);
-            alert(t('lottery.pleaseTryAgain'));
+            alert(t('message.pleaseTryAgain'));
         }
 
     }

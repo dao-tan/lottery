@@ -224,7 +224,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                                 numberOfLines={2} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {(res?.startDate? moment(res.startDate).format('DD/MM/YYYY') : '-') +' - '+ (res?.endDate? moment(res.endDate).format('DD/MM/YYYY') : '-')}
+                                                {(res?.startDate ? moment(res.startDate).format('DD/MM/YYYY') : '-') + ' - ' + (res?.endDate ? moment(res.endDate).format('DD/MM/YYYY') : '-')}
                                             </Text>
                                         </VStack>
 
@@ -250,7 +250,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {res.ticketTypeName?? '_'}
+                                                {res.ticketTypeName ?? '_'}
                                             </Text>
                                         </VStack>
 
@@ -279,7 +279,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {res.requestByName?? '_'}
+                                                {res.requestByName ?? '_'}
                                             </Text>
                                         </VStack>
 
@@ -328,7 +328,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                         }>
                             <VStack className="border border-border-300 rounded-lg px-4 py-4 justify-between m-3" space="sm">
                                 <Text className="text-slate-800 font-medium text-lg">
-                                    {t('lottery.unusualTicketDetail')} 
+                                    {t('lottery.unusualTicketDetail')}
                                 </Text>
                                 <Divider />
                                 {res?.paymentProposalTicketUnusualDetails.map((ticket, index) => (
@@ -417,7 +417,7 @@ const PaymentProposalTicketUnusualDetailScreen = ({ route }: { route: RouteProp<
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}
                 title={t('lottery.resend')}
-                description={t('lottery.pleaseTryAgainLater')}
+                description={t('message.pleaseTryAgainLater')}
                 cancelText={t('lottery.close')}
                 onRequestIdReceived={async (requestId: string) => {
                     console.log("Received Request ID:", requestId);
@@ -544,7 +544,7 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnu
                         numberOfLines={1} // Limit to 2 lines
                         ellipsizeMode="tail" // Add "..." at the end if truncated
                     >
-                        {toDotNumberUnit(ticket.prizePrice)?? '_'}
+                        {toDotNumberUnit(ticket.prizePrice) ?? '_'}
                     </Text>
                 </VStack>
 
@@ -606,7 +606,7 @@ const WinningPrizeItem = ({ ticket, index, }: { ticket: PaymentProposalTicketUnu
                     </Text>
                 </VStack>
             </HStack>
-          
+
             <Text className="text-md font-medium text-typography-900 text-slate-500">
                 {t('lottery.ticketCurrentStatus')}
             </Text>

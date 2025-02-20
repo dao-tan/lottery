@@ -545,7 +545,7 @@ const DetailTicketReturnOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}
                 title={t('lottery.resend')}
-                description={t('lottery.pleaseTryAgainLater')}
+                description={t('message.pleaseTryAgainLater')}
                 cancelText={t('lottery.close')}
                 onRequestIdReceived={async (requestId: string) => {
                     console.log("Received Request ID:", requestId);

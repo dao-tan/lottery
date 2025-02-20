@@ -258,16 +258,16 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 <Box>
                     <MobileHeader
                         title={t('lottery.ticketPrintingPlanDetail')}
-                    rightComponent={
-                        res?.statusId === "TICKET_PRINTING_PLAN_STATUS_DONE"
-                            ? null
-                            :
-                            res?.ticketPrintingPlanId != null ? (
-                                <Pressable onPress={() => navigateToEdit(res.ticketPrintingPlanId)}>
-                                    <Icon as={Edit} className="text-primary" size='xl' />
-                                </Pressable>
-                            ) : null
-                    }
+                        rightComponent={
+                            res?.statusId === "TICKET_PRINTING_PLAN_STATUS_DONE"
+                                ? null
+                                :
+                                res?.ticketPrintingPlanId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(res.ticketPrintingPlanId)}>
+                                        <Icon as={Edit} className="text-primary" size='xl' />
+                                    </Pressable>
+                                ) : null
+                        }
                     />
 
                 </Box>
@@ -691,7 +691,7 @@ const DetailTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 isOpen={isDialogOpen}
                 onClose={() => setIsDialogOpen(false)}
                 title={t('lottery.resend')}
-                description={t('lottery.pleaseTryAgainLater')}
+                description={t('message.pleaseTryAgainLater')}
                 cancelText={t('lottery.close')}
                 onRequestIdReceived={async (requestId: string) => {
                     console.log("Received Request ID:", requestId);
