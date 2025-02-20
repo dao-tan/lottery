@@ -16,7 +16,7 @@ import {
     VStack
 } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
@@ -233,7 +233,9 @@ const CreateTicketReturnCounting2StOrder = ({ route }: { route: RouteProp<RootSt
                 <MobileHeader title={t('lottery.ticketReturnCounting2stOrder')} />
                 <VStack className="flex-1">
                     {isUserLoading || isTicketReturnCounting1stOrderLoading || isDepartmentLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketReturnCounting1stOrderError || userError || isDepartmentError) ? <Refresh onPress={onRefresh} /> : (
-                        <ScrollView showsVerticalScrollIndicator={false}
+                        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                                                style={{ flex: 1 }}>
+                            <ScrollView showsVerticalScrollIndicator={false}
                             refreshControl={
                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                             }
@@ -430,7 +432,8 @@ const CreateTicketReturnCounting2StOrder = ({ route }: { route: RouteProp<RootSt
                                     imageUrl: e.receiveByAvatar
                                 })) as UserRes[]} />
                             </VStack>
-                        </ScrollView>
+                            </ScrollView>
+                        </KeyboardAvoidingView>
 
                     )}
 

@@ -412,10 +412,11 @@ const CreateTicketReturnDeliveryScreen = ({ route }: { route: RouteProp<RootStac
                     setTabIndex}
             />
             {tabIndex == 0 && (
+                 <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                        style={{ flex: 1 }}>
                 <View className="h-full w-full bg-background-0 flex-1">
                     <VStack className="flex-1">
-                        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                                                                        style={{ flex: 1 }}>
+                       
                         <VStack className="h-full w-full bg-background-0">
                              
                             {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (
@@ -613,10 +614,11 @@ const CreateTicketReturnDeliveryScreen = ({ route }: { route: RouteProp<RootStac
                                 </Button>
                             </Footer>
                             </VStack>
-                            </KeyboardAvoidingView>
                             
                     </VStack>
-                </View>
+                    </View>
+                </KeyboardAvoidingView>
+                    
             )}
             {tabIndex == 1 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (

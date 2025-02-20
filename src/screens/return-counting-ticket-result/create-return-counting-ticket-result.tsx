@@ -481,7 +481,9 @@ function CreateReturnCountingTicketResult({ route }: {
                         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                             <Refresh onPress={refetch} /> : (
                                 <VStack className="h-full w-full flex-1">
-                                    <ScrollView refreshControl={
+                                    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                        style={{ flex: 1 }}>
+                                        <ScrollView refreshControl={
                                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                     }>
                                         <VStack
@@ -692,7 +694,8 @@ function CreateReturnCountingTicketResult({ route }: {
                                                 />
                                             </VStack>
                                         </VStack>
-                                    </ScrollView>
+                                        </ScrollView>
+                                    </KeyboardAvoidingView>
                                 </VStack>
                             )}
 

@@ -430,7 +430,7 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
 
                 {tabIndex == 1 && (
                     isUserLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                        <View className="h-[71vh] w-full bg-background-0">
+                        <View className="h-[71vh] w-full bg-background-0 flex-1">
                             <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
                                 <HStack className="flex justify-between items-center">
                                     <Text
