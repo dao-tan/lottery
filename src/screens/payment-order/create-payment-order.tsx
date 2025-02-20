@@ -6,6 +6,14 @@ import {
     Box,
     Button,
     ButtonText,
+
+    Checkbox,
+    CheckboxGroup,
+    CheckboxIcon,
+    CheckboxIndicator,
+    CheckboxLabel,
+    CheckIcon,
+    ChevronDownIcon,
     ChevronLeftIcon,
     Divider,
     FormControl,
@@ -16,8 +24,15 @@ import {
     Icon,
     Input,
     InputField,
+    MenuItemLabel,
     Pressable,
     ScrollView,
+    Select,
+    SelectBackdrop,
+    SelectContent,
+    SelectInput,
+    SelectPortal,
+    SelectTrigger,
     Text,
     Textarea,
     TextareaInput,
@@ -50,6 +65,10 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 
 import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
 import { Footer } from "@expo/html-elements";
+import { TicketRewardedOrderRes } from "@/src/hooks/domain/ticket-reward-order/types";
+import moment from "moment";
+import { toDotNumberUnit } from "@/src/common/util/util";
+import { sumBy } from "lodash";
 
 const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -57,7 +76,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const customerCreateSchema = z.object({
         paymentOrderId: z.string(),//MA BANG KE
         paymentOrderDate: z.string().min(1, t("lottery.required"),),//NGAY BANG KE
-        ticketRewardOrder: z.string(),
+        ticketRewardOrder: z.array(z.string()),//MA BANG KE THUONG
         address: z.string(),
         businessAgencyId: z.string(),
         businessAgencyMemberId: z.string(),
@@ -67,7 +86,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     let [createReq, setCreateReq] = useState<PaymentOrderRes>({
         paymentOrderId: '',
         paymentOrderDate: new Date().toISOString(),
-        ticketRewardedOrderId: null,
+        ticketRewardedOrderIds: null,
         statusId: 'PAYMENT_ORDER_STATUS_NEW',
         statusName: null,
         customerTypeId: 'AGENCY',
@@ -92,6 +111,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const [isLoading, setIsLoading] = useState(false);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const [customerType, setCustomerType] = useState('AGENCY');
+    const [selectedData, setSelectedData] = useState<TicketRewardedOrderRes[] | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState(false);
     const { useUpdatePaymentMutation,
@@ -323,8 +343,8 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const { data: ticketRewardOrders, error, isLoading: isTicketRewardOrderLoading, isError, refetch } = useGetAllTicketRewardOrderQuery({
         isUsed: true,
         statusId: 'TICKET_REWARD_ORDER_STATUS_APPROVED',
-        customerId: customerId
-    });
+        customerId: customerId,
+    }) ;
     const onSubmit = async () => {
         if (!createReq.customerTypeId || !createReq.paymentOrderDate) {
             alert(t('lottery.pleaseEnterFullRequired'));
@@ -432,10 +452,11 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     useEffect(() => {
         if (res && isDetailSuccess && action == Actions.Edit) {
             setCreateReq(res);
+            setSelectedData(ticketRewardOrders?.filter(e => res?.ticketRewardedOrderIds?.includes(e.ticketRewardedOrderId)));
             reset({
                 paymentOrderId: res?.paymentOrderId || '',
                 paymentOrderDate: res?.paymentOrderDate || new Date().toISOString(),
-                ticketRewardOrder: res?.ticketRewardedOrderId || '',
+                ticketRewardOrder: Array.isArray(res?.ticketRewardedOrderIds) ? res?.ticketRewardedOrderIds : [],
                 address: res?.customerAddress || '',
                 businessAgencyId: res?.businessAgencyName || '',
                 businessAgencyMemberId: res?.businessAgencyMemberName ?? '',
@@ -489,21 +510,27 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         onChooseAgency();
 
     }, [isDetailSuccess, isGetAllAgencySuccess])
-    const onTicketRewardedOrderChange = (ticketRewardedOrderId: string) => {
-        const ticketRewardedOrder = ticketRewardOrders!.find(
-            e => e.ticketRewardedOrderId === ticketRewardedOrderId
-        );
-        const ticketRewardedOrderAmount = ticketRewardedOrder?.totalAmount;
-        const tax = ticketRewardedOrder?.ticketRewardedOrderDetails.reduce(
-            (tax, value) => {
-                if (value.prizePrice > 10000000) {
-                    const amount = (value.ticketQuantity || 0) * (value.prizePrice - 10000000 || 0);
-                    tax += amount * 0.1; // 10% of the amount above 10M
-                }
-                return tax;
-            },
-            0
-        );
+    const onTicketRewardedOrderChange = (selectedData: TicketRewardedOrderRes[]) => {
+        const ticketRewardedOrderAmount = sumBy(selectedData,e => e?.totalAmount ) ;
+        // const ticketRewardedOrder = ticketRewardOrders!.find(
+        //     e => e.ticketRewardedOrderId === ticketRewardedOrderId
+        // );
+        // const ticketRewardedOrderAmount = ticketRewardedOrder?.totalAmount;
+        const tax = selectedData?.reduce((totalTax, ticketRewardedOrder) => {
+            const orderTax = ticketRewardedOrder.ticketRewardedOrderDetails.reduce(
+                (tax, value) => {
+                    if (value.prizePrice > 10000000) {
+                        const amount =
+                            (value.ticketQuantity || 0) *
+                            (value.prizePrice - 10000000 || 0);
+                        tax += amount * 0.1; // 10% of the amount above 10M
+                    }
+                    return tax;
+                },
+                0
+            );
+            return totalTax + orderTax;
+        }, 0);
         const updatedIncomes = [...incomes];
         const updatedExpenditures = [...expenditures];
 
@@ -524,20 +551,21 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }
         setIncomes(updatedIncomes);
         setExpenditures(updatedExpenditures);
-        if (ticketRewardedOrder) {
-            createReq.customerTypeId = ticketRewardedOrder.customerTypeId;
-            createReq.businessAgencyId = ticketRewardedOrder.businessAgencyId;
-            createReq.businessAgencyMemberId = ticketRewardedOrder.businessAgencyMemberId;
-            setValue('businessAgencyId', ticketRewardedOrder.businessAgencyName ?? '');
-            setValue('address', ticketRewardedOrder.businessAgencyAddress ?? '');
+        // if (ticketRewardedOrder) {
+        //     createReq.customerTypeId = ticketRewardedOrder.customerTypeId;
+        //     createReq.businessAgencyId = ticketRewardedOrder.businessAgencyId;
+        //     createReq.businessAgencyMemberId = ticketRewardedOrder.businessAgencyMemberId;
+        //     setValue('businessAgencyId', ticketRewardedOrder.businessAgencyName ?? '');
+        //     setValue('address', ticketRewardedOrder.businessAgencyAddress ?? '');
 
-            onAmountChange();
-        } else {
-            createReq.customerTypeId = '';
-            createReq.businessAgencyId = null;
-            createReq.businessAgencyMemberId = null;
+        //     onAmountChange();
+        // } else {
+        //     createReq.customerTypeId = '';
+        //     createReq.businessAgencyId = null;
+        //     createReq.businessAgencyMemberId = null;
 
-        }
+        // }
+        onAmountChange();
     };
     const handleSaveCheckBox = () => {
         setShowActionSheet(false);
@@ -612,7 +640,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     'BANK_TRANSFER_REQUEST_ODER'
             )!.amount = 0;
         }
-        console.log('updateExpenditures', updateExpenditures);
         setExpenditures(updateExpenditures)
     }
     const onAmountChange = () => {
@@ -668,7 +695,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
         // Update incomes state
         setIncomes(updatedIncomes);
-        console.log('updatedIncomes', updatedIncomes);
 
         setExpenditures((prevExpenditures) => {
             const updatedExpenditures = [...prevExpenditures];
@@ -718,26 +744,30 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                         detail.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE'
                 )!.amount = totalExpenditureAmount;
             }
+            var payable
             if (
-                totalIncomeAmount &&
-                totalExpenditureAmount &&
+                // totalIncomeAmount &&
+                // totalExpenditureAmount &&
                 totalIncomeAmount - totalExpenditureAmount < 0
             ) {
                 updatedExpenditures.find(
                     (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
                 )!.amount = (totalIncomeAmount - totalExpenditureAmount) * -1;
+                payable = (totalIncomeAmount - totalExpenditureAmount) * -1;
             } else {
                 updatedExpenditures.find(
                     (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
                 )!.amount = null;
+                payable = null;      
             }
             const bankTransferredDetailExpenditure = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER');
-            const payable = updatedExpenditures.find(
-                (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
-            )!.amount;
+            // const payable = updatedExpenditures.find(
+            //     (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
+            // )!.amount!;
+            
             if (
                 payable &&
-                bankTransferredDetailExpenditure?.amount &&
+                // bankTransferredDetailExpenditure?.amount &&
                 payable - bankTransferredDetailExpenditure.amount > -1
             ) {
                 updatedExpenditures.find(
@@ -769,7 +799,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                         'BANK_TRANSFER_REQUEST_ODER'
                 )!.amount = 0;
             }
-            console.log('updatedExpenditures', updatedExpenditures);
 
             return updatedExpenditures;
         });
@@ -846,7 +875,100 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         console.log(updatedIncomes, updatedExpenditures);
 
     };
-
+    const TicketRewardOrders = ({ originData }: { originData?: TicketRewardedOrderRes[] }) => {
+        const [value, setValue] = useState<string[]>(selectedData?.map(e => e.ticketRewardedOrderId) || []);
+        const [data, setData] = useState<TicketRewardedOrderRes[]>(originData || []);
+        const [searchTerm, setSearchTerm] = useState<string>('');
+        // const [isSelectOpen, setIsSelectOpen] = useState(true);
+        useEffect(() => {
+            if(originData)
+                setData(originData);
+        }, [originData]);
+        useEffect(() => {
+            setData(originData?.filter((item) => item.ticketRewardedOrderId?.toLowerCase().includes(searchTerm.toLowerCase())));
+        }, [searchTerm]);
+        const handleConfirm = () => {
+            createReq.ticketRewardedOrderIds = value;
+            setSelectedData(data?.filter(e => value.includes(e.ticketRewardedOrderId || '')));    
+            onTicketRewardedOrderChange(data?.filter(e => value.includes(e.ticketRewardedOrderId || '')));
+        }
+        const handleCancel = () => {
+            setValue(selectedData?.map((e) => e.ticketRewardedOrderId) || []);
+        }
+        return (
+            <Select selectedValue={selectedData?.map((e) => e.ticketRewardedOrderId).join(', ')} className="w-full" onClose={() => { handleCancel()}}
+            >
+                <SelectTrigger className="w-full justify-between" variant="outline" size="md" >
+                    <SelectInput placeholder={t('')} />
+                    <Icon className="mr-3" as={ChevronDownIcon} size="md" />
+                </SelectTrigger>
+                    
+                {( <SelectPortal preventScroll={true}>
+                    <SelectBackdrop />
+                    <SelectContent className="max-h-[80%] min-h-[80%] overflow-y-auto text-black text-xl w-full">
+                        <Input className='my-3 mx-3' variant="outline" size="md">
+                            <InputField
+                                size='md'
+                                onChangeText={(text) => {
+                                    setSearchTerm(text);
+                                }}
+                            />
+                        </Input>
+                        <CheckboxGroup
+                            className="w-full"
+                            value={value || []}
+                            onChange={(keys) => {
+                              setValue(keys);
+                            }}
+                        >
+                        {data ? (<ScrollView className="max-h-[90%] min-h-[90%] ">
+                            <View className="flex flex-1 ">
+                                {data?.map((option, index) => (
+                                <Box key={index} className="flex p-2 m-3 border rounded-md " >
+                                    <Checkbox value={option.ticketRewardedOrderId}>
+                                        <CheckboxIndicator>
+                                            <CheckboxIcon as={CheckIcon} />
+                                        </CheckboxIndicator>
+                                            <CheckboxLabel>{option.ticketRewardedOrderId}</CheckboxLabel>
+                                            <VStack>
+                                                <HStack space="md">
+                                                    <Text>{t('lottery.rewardOrderDate')}:</Text>
+                                                    <Text>{option.ticketRewardedOrderDate ? moment(option.ticketRewardedOrderDate).format('DD/MM/YYYY') : '_'}</Text>
+                                                </HStack>
+                                                <HStack space="md">
+                                                    <Text>{t('lottery.customer')}:</Text>
+                                                    <Text>{option.customerName ? option.customerName : '_'}</Text>
+                                                </HStack>
+                                                <HStack space="md">
+                                                    <Text>{t('lottery.intoMoney')}:</Text>
+                                                    <Text>{option.totalAmount ? toDotNumberUnit(option.totalAmount) : '_'}</Text>
+                                                </HStack>
+                                            </VStack>
+                                        </Checkbox>
+                                        
+                                </Box>)
+                                    )}
+                           </View>
+                            </ScrollView>) : null}
+                            <Box className="flex flex-row gap-2 border-t border border-slate-200">
+                                {/* <Button className="flex-1 bg-slate-100" onPress={handleCancel}>
+                                    <Text className="">
+                                         {t('lottery.cancel')}
+                                   </Text>
+                                </Button> */}
+                                <Button className="flex-1" onPress={handleConfirm}>
+                                    <Text className="text-white">
+                                         {t('lottery.confirm')}
+                                   </Text>
+                                </Button>
+                           </Box>
+                    </CheckboxGroup>
+                    </SelectContent>
+                </SelectPortal>
+                )}
+            </Select>
+        )
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
@@ -894,7 +1016,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                         handleInPutPress={showCalendar}
                                         type="datepicker" />
 
-                                    <CmFormInput
+                                    {/* <CmFormInput
                                         className="w-full ios:pb-20 android:pb-10"
                                         name="ticketRewardOrder"
                                         control={control}
@@ -902,7 +1024,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                         type="select"
                                         isReadOnly={isLoading}
                                         onInputChange={function (value: string): void {
-                                            createReq.ticketRewardedOrderId = value;
+                                            createReq.ticketRewardedOrderIds = value;
                                             onTicketRewardedOrderChange(value);
 
                                         }}
@@ -912,7 +1034,11 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                             value: e.ticketRewardedOrderId ?? "",
                                         }))}
                                         errors={errors}
-                                    />
+                                    /> */}
+                                    <VStack>
+                                        <Text className="font-medium text-typography-900 text-lg">{ t('lottery.listOfWinningTickets')}</Text>
+                                        <TicketRewardOrders originData={ticketRewardOrders}></TicketRewardOrders>
+                                    </VStack>
                                     <CmFormInput
                                         className="w-full ios:pb-20 android:pb-10"
                                         name="customerType"
@@ -960,7 +1086,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     //  setCustomer(value);
                                                     createReq.businessAgencyId = value;
                                                     setCustomerId(value);
-                                                    setValue('ticketRewardOrder', '');
+                                                    setValue('ticketRewardOrder', []);
                                                     onChooseAgency();
                                                 }}
                                                 validationSchema={customerCreateSchema}
@@ -1474,8 +1600,10 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
+            
         </View>
     );
+    
 };
 export { CreatePaymentOrderScreen };
 

@@ -15,7 +15,7 @@ export interface SearchParam
 export interface PaymentOrderRes {
     paymentOrderId: string;
     paymentOrderDate: string;
-    ticketRewardedOrderId: string | null;
+    ticketRewardedOrderIds?: string[]
     statusId: string;
     statusName: string | null;
     customerTypeId: string;
@@ -42,7 +42,7 @@ export interface PaymentOrderRes {
 export interface PaymentOrderCreateReq {
     paymentOrderId: string | null;
     paymentOrderDate: string;
-    ticketRewardedOrderId: string | null;
+    ticketRewardedOrderIds?: string[]
     statusId: string;
     customerTypeId: string;
     businessAgencyId: string | null;
@@ -59,7 +59,7 @@ export interface PaymentOrderCreateReq {
 export interface PaymentOrderUpdateReq {
     paymentOrderId: string;
     paymentOrderDate: string;
-    ticketRewardedOrderId: string | null;
+    ticketRewardedOrderIds?: string[]
     statusId: string;
     customerTypeId: string;
     businessAgencyId: string | null;

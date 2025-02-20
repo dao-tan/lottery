@@ -474,10 +474,10 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                     {t('lottery.ticketRewardOrder')}
                                                 </Text>
                                                 <Text
-                                                    numberOfLines={1} // Limit to 2 lines
+                                                    numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {res?.ticketRewardedOrderId}
+                                                    {res?.ticketRewardedOrderIds.join(', ') ?? '_'}
                                                 </Text>
                                             </VStack>
 
@@ -756,7 +756,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 {tabIndex == 2 &&
                     (
                         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                            res?.ticketRewardedOrderId ?
+                            res?.paymentOrderId ?
                                 <CmDocument pageId='PAGE_COLUMN_CONFIG_PAYMENT_ORDER' pageKey={res?.paymentOrderId ?? ''} />
                                 : null
                         )
@@ -764,7 +764,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 }
                 {tabIndex == 3 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                        res?.ticketRewardedOrderId ?
+                        res?.paymentOrderId ?
                             <CmActivity pageId={"PAGE_COLUMN_CONFIG_PAYMENT_ORDER"} pageKey={res?.paymentOrderId ?? ''} />
                             : null
                     )
