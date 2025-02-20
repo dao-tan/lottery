@@ -22,7 +22,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import React from "react";
-import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, RefreshControl } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { RouteProp, useNavigation } from "@react-navigation/native";
@@ -40,6 +40,7 @@ import Refresh from "../../components/ui/error/error";
 import { CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq } from "../../hooks/domain/ticket-return-order-company/types";
 import { useTicketReturnOrderCompany } from "../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company";
 import { Footer } from "@expo/html-elements";
+import { Platform } from "react-native";
 
 const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketReturnOrderAgencyScreen> }) => {
     const action = route.params.action;
@@ -243,12 +244,14 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
         <View className="h-full w-full bg-background-0">
             <Box>
                 <MobileHeader title={t('lottery.ticketReturnOrder')} />
-            </Box>
+            </Box>  
             <VStack className="bg-background-0 flex-1">
                 {isUserLoading || isAgencyLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketPeriodError || userError || isAgencyError) ? <Refresh onPress={refetch} /> : (
 
                     // {isUserCurrentAgencyLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketPeriodError || isUserCurrentAgencyError) ? <Refresh onPress={onRefresh} /> : (
-                    <ScrollView showsVerticalScrollIndicator={false}
+                    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                    style={{ flex: 1 }}>
+                        <ScrollView showsVerticalScrollIndicator={false}
                         refreshControl={
                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                         }
@@ -469,7 +472,8 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                             </Textarea>
                         </VStack>
 
-                    </ScrollView>
+                        </ScrollView>
+                    </KeyboardAvoidingView>
 
                 )}
 

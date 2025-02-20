@@ -111,7 +111,6 @@ const CmInput: React.FC<CmInputProps> = ({
             setCurrentPage((prev) => prev - 1);
         }
     };
-    console.log(defaultValue);
 
     return (
         <FormControl className={className}>

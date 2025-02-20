@@ -39,7 +39,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -372,7 +372,9 @@ const CreateTicketPrintingStockOut = ({ route }: { route: RouteProp<RootStackPar
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
                         {isPlanLoading ? <ActivityIndicator className="items-center" size="small" /> : (isPlanError) ? <Refresh onPress={onRefresh} /> : (
-                            <ScrollView showsVerticalScrollIndicator={false}
+                            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                         style={{ flex: 1 }}>
+                                <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
                                     flexGrow: 1,
@@ -590,7 +592,8 @@ const CreateTicketPrintingStockOut = ({ route }: { route: RouteProp<RootStackPar
                                         />
                                     </Textarea>
                                 </VStack>
-                            </ScrollView>
+                                </ScrollView>
+                            </KeyboardAvoidingView>
                         )}
                     </VStack>
                 )}

@@ -1,6 +1,10 @@
+import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
+import moment from 'moment';
 import React, { useMemo, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { Keyboard, KeyboardTypeOptions } from 'react-native';
+import { Box, Button, ButtonText, Checkbox, CheckboxGroup, CheckboxIcon, CheckboxIndicator, CheckboxLabel, CheckIcon, ChevronDownIcon, HStack, Icon, Pressable, Text, Textarea, TextareaInput, VStack } from '../../ui';
 import {
     FormControl,
     FormControlError,
@@ -10,12 +14,7 @@ import {
     FormControlLabelText
 } from '../form-control';
 import { Input, InputField, InputSlot } from '../input';
-import { Keyboard, KeyboardTypeOptions } from 'react-native';
 import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
-import { Button, ButtonText, ChevronDownIcon, CloseIcon, HStack, Icon, Textarea, TextareaInput, Pressable } from '../../ui'
-import { AlertTriangle, CalendarIcon } from 'lucide-react-native';
-import moment from 'moment';
-import { normalizeString } from '../../../common/util/util';
 
 interface CmFormInputProps {
     name: string;
@@ -156,7 +155,63 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                             </SelectContent>
                         </SelectPortal>
                     </Select>)
-
+            case "checkbox":
+                return (
+                    <Select
+                        className={isReadOnly ? 'opacity-70' : ''}
+                        isDisabled={isReadOnly}
+                        onValueChange={(val) => {
+                            onChange(val);
+                            if (onInputChange) {
+                                onInputChange(val);
+                            }
+                            setSearchTerm('');
+                        }}
+                        selectedValue={options?.find((option) => option.value === value)?.label ?? value}
+                    >
+                        <SelectTrigger className="w-full justify-between" variant="outline" size="md">
+                            <SelectInput placeholder={t(placeholder)} />
+                            <Icon className="mr-3" as={ChevronDownIcon} size="md" />
+                        </SelectTrigger>
+                     
+                        <SelectPortal preventScroll={true}>
+                            <SelectBackdrop />
+                            <SelectContent className="max-h-[80%] min-h-[80%] overflow-y-auto text-black text-xl">
+                                <Input className='my-3 mx-3' variant="outline" size="md">
+                                    <InputField
+                                        size='md'
+                                        onChangeText={(text) => {
+                                            setSearchTerm(text);
+                                            setCurrentPage(1); // Reset về trang đầu
+                                        }}
+                                    />
+                            </Input>
+                            <CheckboxGroup
+                                  value={value || []}
+                                  onChange={(keys) => {
+                                    onChange(keys);
+                                        if (onInputChange) {
+                                            onInputChange(keys);
+                                        }
+                                  }}
+                                >
+                                {paginatedOptions.length > 0 ? (<>
+                                    {paginatedOptions.map((option, index) => (
+                                        <Box key={index} className="flex items-center p-2">
+                                            <Checkbox value={option.value}>
+                                                <CheckboxIndicator>
+                                                    <CheckboxIcon as={CheckIcon} />
+                                                </CheckboxIndicator>
+                                                <CheckboxLabel>{option.label}</CheckboxLabel>
+                                            </Checkbox>
+                                        </Box>)
+                                    )}
+                                </>) : null}
+                            </CheckboxGroup>
+                            </SelectContent>
+                        </SelectPortal>
+                </Select>
+                )
             case "datepicker":
                 return (
                     <Pressable>

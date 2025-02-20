@@ -540,7 +540,10 @@
       "3rdQuarter": "Quý 3",
       "4thQuarter": "Quý 4",
       "ticketReturnCountingOrders": "Bảng kê vé trả lại",
-      "nameAgent": "Họ tên Đại lý"
+      "nameAgent": "Họ tên Đại lý",
+      "addLink": "Thêm liên kết",
+      "linkName": "Tên liên kết",
+      "linkInput": "Nhập liên kết"
     },
     "com": {
       "redundant": "Thừa",

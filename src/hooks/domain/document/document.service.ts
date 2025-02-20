@@ -14,7 +14,9 @@ export const ActivityService = {
             {}
         )).data.data;
     },
-  async  addFile(pageId: string, pageKey: string, req: FileReq[]) {
+    async addFile(pageId: string, pageKey: string, req: FileReq[]) {
+        console.log(req);
+        
         return (await apiClient.post<Response<FileRes[]>>(
             `/api/files/${pageId}/${pageKey}`,req
         )).data.data;

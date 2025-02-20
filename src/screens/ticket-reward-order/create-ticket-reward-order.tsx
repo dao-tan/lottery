@@ -38,7 +38,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -63,6 +63,7 @@ import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { isNullOrWhiteSpace } from "../../common/util/util";
+import { Platform } from "react-native";
 
 const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = useState(0);
@@ -580,7 +581,9 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
                         {isCustomerTypeLoading || isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCustomerTypeError) ? <Refresh onPress={onRefresh} /> : (
-                            <ScrollView showsVerticalScrollIndicator={false}
+                             <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                style={{ flex: 1 }}>
+                                <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
                                     flexGrow: 1,
@@ -841,7 +844,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                                     </Textarea>
                                 </VStack>
 
-                            </ScrollView>
+                                    </ScrollView>
+                                </KeyboardAvoidingView>
                         )}
 
                     </VStack>
@@ -850,6 +854,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
 
                 {tabIndex == 1 && (
                     prizeStructureIsLoading ? <ActivityIndicator className="items-center" size="small" /> :
+                        
                         <ScrollView >
                             <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
                                 <HStack className="flex justify-between items-center">
@@ -931,7 +936,9 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             </Footer>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
+                 <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                style={{ flex: 1 }}>
+                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
@@ -1067,7 +1074,8 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                     >
                         <ButtonText>{t('lottery.choose')}({values.length})</ButtonText>
                     </Button>
-                </ActionsheetContent>
+                    </ActionsheetContent>
+                </KeyboardAvoidingView>
             </Actionsheet>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)

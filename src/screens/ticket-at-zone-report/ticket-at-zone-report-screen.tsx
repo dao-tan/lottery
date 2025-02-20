@@ -46,8 +46,6 @@ const TicketReturnAtZoneReportScreen = () => {
     })
     const [ticketCurrentPeriodId, setTicketCurrentPeriodId] = useState<string | null>(null);
     const [ticketPreviousPeriodId, setTicketPreviousPeriodId] = useState<string | null>(null);
-    const [ticketPrizePriceCurrent, setTicketPrizePriceCurrent] = useState<number | null>(null);
-    const [ticketPrizePricePrevious, setTicketPrizePricePrevious] = useState<number | null>(null);
     const [totalDistributedTicketQuantityCurrent, setTotalDistributedTicketQuantityCurrent] = useState<number | null>(null);
     const [totalDistributedTicketQuantityPrevious, setTotalDistributedTicketQuantityPrevious] = useState<number | null>(null);
 
@@ -95,45 +93,23 @@ const TicketReturnAtZoneReportScreen = () => {
             if (item.ticketPreviousPeriodId) {
                 setTicketPreviousPeriodId(item.ticketPreviousPeriodId);
             }
-            if (item.ticketPrizePriceCurrent) {
-                setTicketPrizePriceCurrent(item.ticketPrizePriceCurrent);
-            }
-            if (item.ticketPrizePricePrevious) {
-                setTicketPrizePricePrevious(item.ticketPrizePricePrevious);
-            }
             if (item.totalDistributedTicketQuantityCurrent) {
                 setTotalDistributedTicketQuantityCurrent(item.totalDistributedTicketQuantityCurrent);
             }
             if (item.totalDistributedTicketQuantityPrevious) {
                 setTotalDistributedTicketQuantityPrevious(item.totalDistributedTicketQuantityPrevious);
             }
-            totals.totalDistributedTicketIncreaseDecreaseQuantity = totalDistributedTicketQuantityCurrent - totalDistributedTicketQuantityPrevious;
+            totals.totalDistributedTicketIncreaseDecreaseQuantity = item.totalDistributedTicketQuantityCurrent - item.totalDistributedTicketQuantityPrevious;
 
 
-            totals.numberTicketsCurrentSold = totalDistributedTicketQuantityCurrent - totals.totalCurrentQuantity;
-            totals.numberTicketsPreviousSold = totalDistributedTicketQuantityPrevious - totals.totalPreviousQuantity;
+            totals.numberTicketsCurrentSold = item.totalDistributedTicketQuantityCurrent - totals.totalCurrentQuantity;
+            totals.numberTicketsPreviousSold = item.totalDistributedTicketQuantityPrevious - totals.totalPreviousQuantity;
             totals.totalNumberTicketsIncreaseDecreasePreviousSold = totals.numberTicketsCurrentSold - totals.numberTicketsPreviousSold;
 
-            totals.consumptionCurrentRevenue = (totalDistributedTicketQuantityCurrent - totals.totalCurrentQuantity) * item.ticketPrizePriceCurrent;
-            totals.consumptionPreviousRevenue = (totalDistributedTicketQuantityPrevious - totals.totalPreviousQuantity) * item.ticketPrizePricePrevious;
+            totals.consumptionCurrentRevenue = (item.totalDistributedTicketQuantityCurrent - totals.totalCurrentQuantity) * item.ticketPrizePriceCurrent;
+            totals.consumptionPreviousRevenue = (item.totalDistributedTicketQuantityPrevious - totals.totalPreviousQuantity) * item.ticketPrizePricePrevious;
             totals.totalConsumptionIncreaseDecreaseRevenue = totals.consumptionCurrentRevenue - totals.consumptionPreviousRevenue;
 
-            // setTotals({
-            //     ...totals,
-            //     totalCurrentQuantity: totals.totalCurrentQuantity,
-            //     totalPreviousQuantity: totals.totalPreviousQuantity,
-            //     totalIncreaseDecreaseQuantity: totals.totalIncreaseDecreaseQuantity,
-            //     totalDistributedTicketIncreaseDecreaseQuantity: totalDistributedTicketQuantityCurrent - totalDistributedTicketQuantityPrevious,
-            //     numberTicketsCurrentSold: totalDistributedTicketQuantityCurrent - totals.totalCurrentQuantity,
-            //     numberTicketsPreviousSold: totalDistributedTicketQuantityPrevious - totals.totalPreviousQuantity,
-            //     totalNumberTicketsIncreaseDecreasePreviousSold: totals.numberTicketsCurrentSold - totals.numberTicketsPreviousSold,
-            // })
-            // setTotals({
-            //     ...totals,
-            //     consumptionCurrentRevenue: totals.numberTicketsCurrentSold * ticketPrizePriceCurrent,
-            //     consumptionPreviousRevenue: totals.numberTicketsPreviousSold * ticketPrizePricePrevious,
-            //     totalConsumptionIncreaseDecreaseRevenue: totals.consumptionCurrentRevenue - totals.consumptionPreviousRevenue,
-            // })
         });
     }
 
@@ -223,21 +199,21 @@ const TicketReturnAtZoneReportScreen = () => {
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.thisPeriod')}: {toDotNumberUnit(totalDistributedTicketQuantityCurrent)}
+                                            {t('lottery.thisPeriod')}: { totalDistributedTicketQuantityCurrent ? toDotNumberUnit(totalDistributedTicketQuantityCurrent) : "_"}
                                         </Text>
                                         <Text
                                             className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.prevPeriod')}: {toDotNumberUnit(totalDistributedTicketQuantityPrevious)}
+                                            {t('lottery.prevPeriod')}: {totalDistributedTicketQuantityPrevious ? toDotNumberUnit(totalDistributedTicketQuantityPrevious) : "_"}
                                         </Text>
                                         <Text
                                             className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.differences')}: {toDotNumberUnit(totals.totalDistributedTicketIncreaseDecreaseQuantity)}
+                                            {t('lottery.differences')}: {totals.totalDistributedTicketIncreaseDecreaseQuantity ? toDotNumberUnit(totals.totalDistributedTicketIncreaseDecreaseQuantity) : "_"}
                                         </Text>
                                     </VStack>
                                 </VStack>
@@ -251,21 +227,21 @@ const TicketReturnAtZoneReportScreen = () => {
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.thisPeriod')}: {toDotNumberUnit(totals.numberTicketsCurrentSold)}
+                                            {t('lottery.thisPeriod')}: {totals.numberTicketsCurrentSold ? toDotNumberUnit(totals.numberTicketsCurrentSold) : "_"}
                                         </Text>
                                         <Text
                                             className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.prevPeriod')}: {toDotNumberUnit(totals.numberTicketsPreviousSold)}
+                                            {t('lottery.prevPeriod')}: { totals.numberTicketsPreviousSold ? toDotNumberUnit(totals.numberTicketsPreviousSold) : "_"}
                                         </Text>
                                         <Text
                                             className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.differences')}: {toDotNumberUnit(totals.totalNumberTicketsIncreaseDecreasePreviousSold)}
+                                            {t('lottery.differences')}: {totals.totalNumberTicketsIncreaseDecreasePreviousSold ? toDotNumberUnit(totals.totalNumberTicketsIncreaseDecreasePreviousSold) : "_"}
                                         </Text>
                                     </VStack>
                                 </VStack>
@@ -279,21 +255,21 @@ const TicketReturnAtZoneReportScreen = () => {
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.thisPeriod')}: {toDotNumberUnit(totals.consumptionCurrentRevenue)}
+                                            {t('lottery.thisPeriod')}: {totals.consumptionCurrentRevenue ? toDotNumberUnit(totals.consumptionCurrentRevenue) : "_"}
                                         </Text>
                                         <Text
                                             className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.prevPeriod')}: {toDotNumberUnit(totals.consumptionPreviousRevenue)}
+                                            {t('lottery.prevPeriod')}: {totals.consumptionPreviousRevenue ? toDotNumberUnit(totals.consumptionPreviousRevenue) : "_"}
                                         </Text>
                                         <Text
                                             className="text-typography-900   "
                                             numberOfLines={2}
                                             ellipsizeMode="tail"
                                         >
-                                            {t('lottery.differences')}: {toDotNumberUnit(totals.totalConsumptionIncreaseDecreaseRevenue)}
+                                            {t('lottery.differences')}: {totals.totalConsumptionIncreaseDecreaseRevenue ? toDotNumberUnit(totals.totalConsumptionIncreaseDecreaseRevenue) : "_"}
                                         </Text>
                                     </VStack>
                                 </VStack>

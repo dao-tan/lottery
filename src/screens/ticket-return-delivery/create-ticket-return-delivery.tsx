@@ -27,7 +27,7 @@ import { t } from "i18next";
 import { flattenDeep, uniq } from "lodash";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform } from "react-native";
 import { v4 } from "react-native-uuid/dist/v4";
 import { z } from "zod";
 import CalendarPicker from "../../components/system/calendar/calendar";
@@ -412,11 +412,16 @@ const CreateTicketReturnDeliveryScreen = ({ route }: { route: RouteProp<RootStac
                     setTabIndex}
             />
             {tabIndex == 0 && (
+                 <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                        style={{ flex: 1 }}>
                 <View className="h-full w-full bg-background-0 flex-1">
                     <VStack className="flex-1">
+                       
                         <VStack className="h-full w-full bg-background-0">
-                            {isLoading ? <ActivityIndicator className="items-center" size="small" />  : (
-                                <ScrollView >
+                             
+                            {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (
+                               
+                                    <ScrollView >
                                     <VStack className="gap-4 p-4 w-full">
                                         <CmFormInput
                                             className="w-full"
@@ -595,7 +600,7 @@ const CreateTicketReturnDeliveryScreen = ({ route }: { route: RouteProp<RootStac
                                             />
                                         </Textarea>
                                     </VStack>
-                                </ScrollView>
+                                    </ScrollView>
                             )}
                             <Footer className="pt-2 bg-white border-t border-border-300">
                                 <Button
@@ -608,9 +613,12 @@ const CreateTicketReturnDeliveryScreen = ({ route }: { route: RouteProp<RootStac
                                     {!isLoading || !isGetDetailLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
                                 </Button>
                             </Footer>
-                        </VStack>
+                            </VStack>
+                            
                     </VStack>
-                </View>
+                    </View>
+                </KeyboardAvoidingView>
+                    
             )}
             {tabIndex == 1 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (

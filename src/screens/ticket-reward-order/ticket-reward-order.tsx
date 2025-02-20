@@ -39,7 +39,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { useState } from "react";
 import React from "react";
-import { ActivityIndicator, Pressable } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
 import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use-ticket-reward-order";
@@ -209,7 +209,8 @@ const TicketRewardOrderScreen = () => {
             </Fab>
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+               
+                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>

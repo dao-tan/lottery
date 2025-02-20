@@ -34,7 +34,7 @@ import {
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
-import { ActivityIndicator, Keyboard, RefreshControl } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, RefreshControl } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import { isNullOrWhiteSpace, toDotNumberUnit } from "@/src/common/util/util";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
@@ -50,6 +50,7 @@ import { cloneDeep } from "lodash";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
 import CurencyInput from "@/src/components/system/curency-input/curency-input";
 import { AxiosError } from "axios";
+import { Platform } from 'react-native';
 
 function CreateReturnCountingTicketResult({ route }: {
     route: RouteProp<RootStackParamList, Paths.CreateReturnCountingTicketResultScreen>
@@ -480,7 +481,9 @@ function CreateReturnCountingTicketResult({ route }: {
                         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                             <Refresh onPress={refetch} /> : (
                                 <VStack className="h-full w-full flex-1">
-                                    <ScrollView refreshControl={
+                                    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                        style={{ flex: 1 }}>
+                                        <ScrollView refreshControl={
                                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                                     }>
                                         <VStack
@@ -691,7 +694,8 @@ function CreateReturnCountingTicketResult({ route }: {
                                                 />
                                             </VStack>
                                         </VStack>
-                                    </ScrollView>
+                                        </ScrollView>
+                                    </KeyboardAvoidingView>
                                 </VStack>
                             )}
 
@@ -702,15 +706,18 @@ function CreateReturnCountingTicketResult({ route }: {
                     tabIndex == 1 && (
                         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
                             <Refresh onPress={refetch} /> : (
-                                <VStack className="flex-1">
-                                    <Button className="m-3" size="md" variant="solid" action="primary" onPress={handleGetDetail} disabled={isLoading}>
-                                        <ButtonText>{t('lottery.getReturnTicketCountingResultDetail')}</ButtonText>
-                                    </Button>
+                                 <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                                    style={{ flex: 1 }}>
+                                    <VStack className="flex-1">
+                                        <Button className="m-3" size="md" variant="solid" action="primary" onPress={handleGetDetail} disabled={isLoading}>
+                                            <ButtonText>{t('lottery.getReturnTicketCountingResultDetail')}</ButtonText>
+                                        </Button>
 
-                                    <Text className="text-slate-800  px-2 font-semibold text-lg">
-                                        {t('lottery.total')}: {toDotNumberUnit(getTotal())}
-                                    </Text>
-                                    <ScrollView>
+                                        <Text className="text-slate-800  px-2 font-semibold text-lg">
+                                            {t('lottery.total')}: {toDotNumberUnit(getTotal())}
+                                        </Text>
+
+                                        <ScrollView>
                                         <VStack
                                         >
                                             {fields?.map((r, index) => (
@@ -753,8 +760,9 @@ function CreateReturnCountingTicketResult({ route }: {
                                                 </VStack>
                                             ))}
                                         </VStack>
-                                    </ScrollView>
-                                </VStack>
+                                        </ScrollView>
+                                    </VStack>
+                                </KeyboardAvoidingView>
                             )
                     )
                 }

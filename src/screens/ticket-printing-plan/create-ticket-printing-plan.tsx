@@ -34,7 +34,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -61,6 +61,7 @@ import moment from "moment";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
+import { Platform } from "react-native";
 const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketPrintingPlanScreen> }) => {
     const action = route.params.action;
     const customerCreateSchema = z.object({
@@ -468,7 +469,9 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
                         {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
-                            <ScrollView showsVerticalScrollIndicator={false}
+                            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                                                                                                    style={{ flex: 1 }}>
+                                <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
                                     paddingBottom: 160,
                                     flexGrow: 1,
@@ -618,7 +621,8 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                         />
                                     </Textarea>
                                 </VStack>
-                            </ScrollView>
+                                </ScrollView>
+                            </KeyboardAvoidingView>
                         )}
                     </VStack>
                 )}
@@ -765,7 +769,8 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                         </VStack>
                                     ))
                                 }
-                            </ScrollView>
+                                </ScrollView>
+                                
                             <Footer>
                                 <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
                                     <HStack className="gap-2">

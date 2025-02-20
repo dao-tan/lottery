@@ -26,7 +26,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -51,6 +51,7 @@ import { useAgency } from "../../hooks/domain/agency/use-agency";
 import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
+import { Platform } from "react-native";
 interface TableChildrendData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
@@ -404,189 +405,192 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     <View className="h-full w-full bg-background-0">
                         <VStack className="flex-1">
                             <VStack className="h-full w-full bg-background-0">
-                                {isLoading || isPaymentProposalTicketUnusualLoading ? <ActivityIndicator className="items-center" size="small" /> : (isPaymentProposalTicketUnusualError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
-                                    <ScrollView showsVerticalScrollIndicator={false}
-                                        contentContainerStyle={{
-                                            paddingBottom: 160,
-                                            flexGrow: 1,
-                                        }}>
-                                        <VStack className="gap-4 p-4 w-full">
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="ticketTransferExpertiseOrderId"
-                                                control={control}
-                                                placeholder="lottery.autoGenerateCode"
-                                                label="lottery.votes"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                isReadOnly={isLoading || action == Actions.Edit}
-                                                validationSchema={ticketTransferExpertiseCreateSchema}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.ticketTransferExpertiseOrderId = value
-                                                }}
-                                            />
-                                            <Pressable onPress={showCalendar}>
+                                {isLoading || isPaymentProposalTicketUnusualLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                                    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                        style={{ flex: 1 }}>
+                                        <ScrollView showsVerticalScrollIndicator={false}
+                                            contentContainerStyle={{
+                                                paddingBottom: 160,
+                                                flexGrow: 1,
+                                            }}>
+                                            <VStack className="gap-4 p-4 w-full">
                                                 <CmFormInput
                                                     className="w-full"
-                                                    name="ticketTransferExpertiseOrderDate"
+                                                    name="ticketTransferExpertiseOrderId"
                                                     control={control}
-                                                    label="lottery.handoverDate"
+                                                    placeholder="lottery.autoGenerateCode"
+                                                    label="lottery.votes"
                                                     handleKeyPress={handleKeyPress}
                                                     errors={errors}
-                                                    isReadOnly={true}
+                                                    isReadOnly={isLoading || action == Actions.Edit}
                                                     validationSchema={ticketTransferExpertiseCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendar()}
-                                                    type="datepicker" />
-                                            </Pressable>
-                                            <Pressable onPress={showCalendarStartDate}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="stubsComparedDateStartDate"
-                                                    control={control}
-                                                    label="lottery.comparisonDate"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
-                                                    validationSchema={ticketTransferExpertiseCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendarStartDate()}
-                                                    type="datepicker" />
-                                            </Pressable>
-                                            <Pressable onPress={showCalendarEndDate}>
-                                                <CmFormInput
-                                                    className="w-full"
-                                                    name="stubsComparedDateEndDate"
-                                                    control={control}
-                                                    label="lottery.comparisonDate"
-                                                    handleKeyPress={handleKeyPress}
-                                                    errors={errors}
-                                                    isReadOnly={true}
-                                                    validationSchema={ticketTransferExpertiseCreateSchema}
-                                                    isRequired={true}
-                                                    handleInPutPress={() => showCalendarEndDate()}
-                                                    type="datepicker" />
-                                            </Pressable>
-
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="ticketTypeName"
-                                                control={control}
-                                                label="lottery.ticketType"
-                                                type="text"
-                                                isReadOnly={true}
-                                                validationSchema={ticketTransferExpertiseCreateSchema}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="ticketTypePriceName"
-                                                control={control}
-                                                label="lottery.faceValue"
-                                                isReadOnly={Actions.Edit == action}
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={ticketTransferExpertiseCreateSchema}
-                                                type="select"
-                                                isRequired={true}
-                                                options={ticketTypes?.map((e) => ({
-                                                    label: e.name ?? '',
-                                                    value: e.ticketTypePriceId ?? "",
-                                                }))}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.ticketTypePriceId = value;
-                                                    createReq.ticketTransferExpertiseOrderDetails = [];
-                                                    mapDataToTable([])
-                                                }}
-                                            />
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="paymentProposalTicketUnusualId"
-                                                control={control}
-                                                label="lottery.winningTicketHasUnusualElement"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={ticketTransferExpertiseCreateSchema}
-                                                type="select"
-                                                isRequired={true}
-                                                options={paymentProposalTicketUnusual?.map((e) => ({
-                                                    label: e.paymentProposalTicketUnusualId ?? '',
-                                                    value: e.paymentProposalTicketUnusualId ?? "",
-                                                }))}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.paymentProposalTicketUnusualId = value;
-                                                }}
-                                            />
-
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="deliveryByName"
-                                                control={control}
-                                                label="lottery.deliver"
-                                                isRequired={true}
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={ticketTransferExpertiseCreateSchema}
-                                                type="select"
-                                                options={users?.map((e) => ({
-                                                    label: e.fullName ?? '',
-                                                    value: e.id ?? "",
-                                                }))}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.deliveryById = value;
-                                                    setValue('deliveryUnit', users?.find((e) => e.id == value)?.departmentName ?? '');
-                                                }}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="deliveryUnit"
-                                                control={control}
-                                                label="lottery.deliveryUnit"
-                                                type="text"
-                                                isReadOnly={true}
-                                                validationSchema={ticketTransferExpertiseCreateSchema}
-                                                errors={errors}
-                                            />
-                                            <CmFormInput
-                                                className="w-full"
-                                                name="receivedByName"
-                                                control={control}
-                                                label="lottery.receiveBy"
-                                                handleKeyPress={handleKeyPress}
-                                                errors={errors}
-                                                validationSchema={ticketTransferExpertiseCreateSchema}
-                                                type="select"
-                                                options={users?.map((e) => ({
-                                                    label: e.fullName ?? '',
-                                                    value: e.id ?? "",
-                                                }))}
-                                                onInputChange={function (value: string): void {
-                                                    createReq.receivedById = value;
-                                                    setValue('receivedUnit', users?.find((e) => e.id == value)?.departmentName ?? '');
-                                                }}
-                                            />
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="receivedUnit"
-                                                control={control}
-                                                label="lottery.receivedByUnit"
-                                                type="text"
-                                                isReadOnly={true}
-                                                validationSchema={ticketTransferExpertiseCreateSchema}
-                                                errors={errors}
-                                            />
-                                            <Text className="text-lg text-black font-medium">
-                                                {t('lottery.note')}
-                                            </Text>
-                                            <Textarea size="lg" isReadOnly={isLoading}>
-                                                <TextareaInput className='text-black text-xl' defaultValue={createReq.remark ?? ''}
-                                                    onChangeText={(value) => {
-                                                        createReq.remark = value;
+                                                    onInputChange={function (value: string): void {
+                                                        createReq.ticketTransferExpertiseOrderId = value
                                                     }}
                                                 />
-                                            </Textarea>
-                                        </VStack>
-                                    </ScrollView>
+                                                <Pressable onPress={showCalendar}>
+                                                    <CmFormInput
+                                                        className="w-full"
+                                                        name="ticketTransferExpertiseOrderDate"
+                                                        control={control}
+                                                        label="lottery.handoverDate"
+                                                        handleKeyPress={handleKeyPress}
+                                                        errors={errors}
+                                                        isReadOnly={true}
+                                                        validationSchema={ticketTransferExpertiseCreateSchema}
+                                                        isRequired={true}
+                                                        handleInPutPress={() => showCalendar()}
+                                                        type="datepicker" />
+                                                </Pressable>
+                                                <Pressable onPress={showCalendarStartDate}>
+                                                    <CmFormInput
+                                                        className="w-full"
+                                                        name="stubsComparedDateStartDate"
+                                                        control={control}
+                                                        label="lottery.comparisonDate"
+                                                        handleKeyPress={handleKeyPress}
+                                                        errors={errors}
+                                                        isReadOnly={true}
+                                                        validationSchema={ticketTransferExpertiseCreateSchema}
+                                                        isRequired={true}
+                                                        handleInPutPress={() => showCalendarStartDate()}
+                                                        type="datepicker" />
+                                                </Pressable>
+                                                <Pressable onPress={showCalendarEndDate}>
+                                                    <CmFormInput
+                                                        className="w-full"
+                                                        name="stubsComparedDateEndDate"
+                                                        control={control}
+                                                        label="lottery.comparisonDate"
+                                                        handleKeyPress={handleKeyPress}
+                                                        errors={errors}
+                                                        isReadOnly={true}
+                                                        validationSchema={ticketTransferExpertiseCreateSchema}
+                                                        isRequired={true}
+                                                        handleInPutPress={() => showCalendarEndDate()}
+                                                        type="datepicker" />
+                                                </Pressable>
+
+                                                <CmFormInput
+                                                    className="w-full ios:pb-20 android:pb-10"
+                                                    name="ticketTypeName"
+                                                    control={control}
+                                                    label="lottery.ticketType"
+                                                    type="text"
+                                                    isReadOnly={true}
+                                                    validationSchema={ticketTransferExpertiseCreateSchema}
+                                                    errors={errors}
+                                                />
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="ticketTypePriceName"
+                                                    control={control}
+                                                    label="lottery.faceValue"
+                                                    isReadOnly={Actions.Edit == action}
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    validationSchema={ticketTransferExpertiseCreateSchema}
+                                                    type="select"
+                                                    isRequired={true}
+                                                    options={ticketTypes?.map((e) => ({
+                                                        label: e.name ?? '',
+                                                        value: e.ticketTypePriceId ?? "",
+                                                    }))}
+                                                    onInputChange={function (value: string): void {
+                                                        createReq.ticketTypePriceId = value;
+                                                        createReq.ticketTransferExpertiseOrderDetails = [];
+                                                        mapDataToTable([])
+                                                    }}
+                                                />
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="paymentProposalTicketUnusualId"
+                                                    control={control}
+                                                    label="lottery.winningTicketHasUnusualElement"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    validationSchema={ticketTransferExpertiseCreateSchema}
+                                                    type="select"
+                                                    isRequired={true}
+                                                    options={paymentProposalTicketUnusual?.map((e) => ({
+                                                        label: e.paymentProposalTicketUnusualId ?? '',
+                                                        value: e.paymentProposalTicketUnusualId ?? "",
+                                                    }))}
+                                                    onInputChange={function (value: string): void {
+                                                        createReq.paymentProposalTicketUnusualId = value;
+                                                    }}
+                                                />
+
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="deliveryByName"
+                                                    control={control}
+                                                    label="lottery.deliver"
+                                                    isRequired={true}
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    validationSchema={ticketTransferExpertiseCreateSchema}
+                                                    type="select"
+                                                    options={users?.map((e) => ({
+                                                        label: e.fullName ?? '',
+                                                        value: e.id ?? "",
+                                                    }))}
+                                                    onInputChange={function (value: string): void {
+                                                        createReq.deliveryById = value;
+                                                        setValue('deliveryUnit', users?.find((e) => e.id == value)?.departmentName ?? '');
+                                                    }}
+                                                />
+                                                <CmFormInput
+                                                    className="w-full ios:pb-20 android:pb-10"
+                                                    name="deliveryUnit"
+                                                    control={control}
+                                                    label="lottery.deliveryUnit"
+                                                    type="text"
+                                                    isReadOnly={true}
+                                                    validationSchema={ticketTransferExpertiseCreateSchema}
+                                                    errors={errors}
+                                                />
+                                                <CmFormInput
+                                                    className="w-full"
+                                                    name="receivedByName"
+                                                    control={control}
+                                                    label="lottery.receiveBy"
+                                                    handleKeyPress={handleKeyPress}
+                                                    errors={errors}
+                                                    validationSchema={ticketTransferExpertiseCreateSchema}
+                                                    type="select"
+                                                    options={users?.map((e) => ({
+                                                        label: e.fullName ?? '',
+                                                        value: e.id ?? "",
+                                                    }))}
+                                                    onInputChange={function (value: string): void {
+                                                        createReq.receivedById = value;
+                                                        setValue('receivedUnit', users?.find((e) => e.id == value)?.departmentName ?? '');
+                                                    }}
+                                                />
+                                                <CmFormInput
+                                                    className="w-full ios:pb-20 android:pb-10"
+                                                    name="receivedUnit"
+                                                    control={control}
+                                                    label="lottery.receivedByUnit"
+                                                    type="text"
+                                                    isReadOnly={true}
+                                                    validationSchema={ticketTransferExpertiseCreateSchema}
+                                                    errors={errors}
+                                                />
+                                                <Text className="text-lg text-black font-medium">
+                                                    {t('lottery.note')}
+                                                </Text>
+                                                <Textarea size="lg" isReadOnly={isLoading}>
+                                                    <TextareaInput className='text-black text-xl' defaultValue={createReq.remark ?? ''}
+                                                        onChangeText={(value) => {
+                                                            createReq.remark = value;
+                                                        }}
+                                                    />
+                                                </Textarea>
+                                            </VStack>
+                                        </ScrollView>
+                                    </KeyboardAvoidingView>
                                 )}
                             </VStack>
                         </VStack>
