@@ -44,7 +44,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ActivityIndicator, Keyboard } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -69,6 +69,7 @@ import { TicketRewardedOrderRes } from "@/src/hooks/domain/ticket-reward-order/t
 import moment from "moment";
 import { toDotNumberUnit } from "@/src/common/util/util";
 import { sumBy } from "lodash";
+import { Platform } from "react-native";
 
 const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -120,8 +121,29 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const { mutateAsync: update } = useUpdatePaymentMutation();
     const { data: res, isSuccess: isDetailSuccess } =
         action === Actions.Edit ? usePaymentOrderByIdQuery(route.params?.id!) : { data: null, };
-    const incomeTotalIds = ['TOTAL_INCOME', 'RECEIVABLE', 'ACTUAL_CASH_RECEIVE', 'BANK_TRANSFERRED', 'REMAINING_DEBT'];
-    const expenditureTotalIds = ['BONUS_PAYMENT', 'TOTAL_EXPENDITURE', 'PAYABLE', 'ACTUAL_CASH_PAY', 'BANK_TRANSFER_REQUEST_ODER'];
+   const incomeTotalIds = [
+                                'INFLOW_LOTTERY_PRICE',
+                                'INFLOW_AUTHORITY_PAY_TAX',
+                                'INFLOW_IRREGULAR_TAX',
+                                'INFLOW_UNUSUAL_PRICE',
+                                'INFLOW_OTHER_DEBT',
+                                'INFLOW_OTHER',
+                                'TOTAL_INCOME',
+                                'RECEIVABLE',
+                                'ACTUAL_CASH_RECEIVE',
+                                'BANK_TRANSFERRED',
+                                'REMAINING_DEBT',
+                            ];
+    const expenditureTotalIds = [
+                                'BONUS_PAYMENT',
+                                'OUTFLOW_AUTHORITY_PAY',
+                                'OUTFLOW_OTHER_1',
+                                'OUTFLOW_OTHER_2',
+                                'TOTAL_EXPENDITURE',
+                                'PAYABLE',
+                                'ACTUAL_CASH_PAY',
+                                'BANK_TRANSFER_REQUEST_ODER',
+                            ];
     const sortOrderIncome = [
         "INFLOW_LOTTERY_PRICE",
         "INFLOW_AUTHORITY_PAY_TAX",
@@ -533,14 +555,21 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }, 0);
         const updatedIncomes = [...incomes];
         const updatedExpenditures = [...expenditures];
-
+        
         if (ticketRewardedOrderAmount) {
-            updatedExpenditures.find(
+            const bonusPayment = updatedExpenditures.find(
                 (e) => e.totalIncomeExpenditureId === 'BONUS_PAYMENT'
-            )!.amount = ticketRewardedOrderAmount;
+            );
+            if (bonusPayment) {
+                bonusPayment.amount = ticketRewardedOrderAmount;
+            }
+            const inflowIrregularTax = 
             updatedIncomes.find(
                 (e) => e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX'
-            )!.amount = tax;
+                )
+            if (inflowIrregularTax) {
+                inflowIrregularTax.amount = tax;
+            }
         } else {
             updatedExpenditures.find(
                 (e) => e.totalIncomeExpenditureId === 'BONUS_PAYMENT'
@@ -981,7 +1010,9 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     onChange={setTabIndex}
                 />
                 {tabIndex == 0 && (
-                    <VStack className="h-full w-full bg-background-0">
+                    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                style={{ flex: 1 }}>
+                        <VStack className="h-full w-full bg-background-0">
                         {isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                             <ScrollView showsVerticalScrollIndicator={false}
                                 contentContainerStyle={{
@@ -1177,12 +1208,14 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                             </ScrollView>
                         )}
 
-                    </VStack>
-
+                        </VStack>
+                    </KeyboardAvoidingView>
                 )}
                 {tabIndex == 1 && (
                     isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> :
-                        <ScrollView >
+                        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                style={{ flex: 1 }}>
+                            <ScrollView >
                             <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
                                 <HStack className="flex justify-between items-center">
                                     <Text
@@ -1234,11 +1267,11 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                     }
                                     if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE') {
                                         return (
-                                            <HStack key={index} className="justify-between">
+                                            <HStack key={index} className="justify-between flex flex-1">
                                                 <Text className="text-typography-900 font-bold">
                                                     {t('lottery.actuallyPayTM')}:
                                                 </Text>
-                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                <CurrencyInput className="w-[60%] items-end" value={income.amount ?? 0} onChange={(value) => {
                                                     income.amount = value;
                                                     onAmountChange();
                                                 }} />
@@ -1247,11 +1280,11 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                     }
                                     if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'BANK_TRANSFERRED') {
                                         return (
-                                            <HStack key={index} className="justify-between">
+                                            <HStack key={index} className="justify-between flex flex-1">
                                                 <Text className="text-typography-900 font-bold">
                                                     {t('lottery.transferred')}:
                                                 </Text>
-                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                <CurrencyInput className="w-[60%] items-end" value={income.amount ?? 0} onChange={(value) => {
                                                     income.amount = value;
                                                     onAmountChange();
 
@@ -1333,7 +1366,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 <Text className="text-typography-900 font-bold">
                                                     {t('lottery.actuallyExpenseTM')}:
                                                 </Text>
-                                                <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                <CurrencyInput className="w-[60%] items-end" value={expenditure.amount ?? 0} onChange={(value) => {
                                                     expenditure.amount = value;
                                                     onAmountChangeBank();
                                                 }} />
@@ -1347,7 +1380,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                                 <Text className="text-typography-900 font-bold">
                                                     {t('lottery.makeTransferRequest')}:
                                                 </Text>
-                                                <CurrencyInput className="w-[50%]" value={expenditure.amount ?? 10} onChange={(value) => {
+                                                <CurrencyInput className="w-[60%] items-end" value={expenditure.amount ?? 10} onChange={(value) => {
                                                     expenditure.amount = value;
                                                     onAmountChange();
                                                 }} />
@@ -1356,7 +1389,8 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                     }
                                 })}
                             </VStack>
-                        </ScrollView>
+                            </ScrollView>
+                        </KeyboardAvoidingView>
                 )}
 
 
@@ -1373,121 +1407,126 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 </Button>
             </Footer>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <Box className="w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-                                        setShowActionSheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('lottery.incomeExpenditure')}</Text>
+                <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                style={{ flex: 1 }}>
+                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10 h-screen-95 " >
+                        <ActionsheetDragIndicatorWrapper>
+                            <ActionsheetDragIndicator />
+                        </ActionsheetDragIndicatorWrapper>
+                        <Box className="w-full">
+                            <HStack
+                                className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+                                space="md"
+                            >
+                                <HStack className="items-center" space="xl">
+                                    <Pressable
+                                        onPress={() => {
+                                            setShowActionSheet(false)
+                                        }}
+                                    >
+                                        <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                                    </Pressable>
+                                    <Text className="text-slate-900 bold" size="xl">{t('lottery.incomeExpenditure')}</Text>
+                                </HStack>
+
                             </HStack>
+                        </Box>
+                        <ScrollView className="w-full" scrollEnabled={true}>
+                            {
+                                incomes.map((income, index) => (
+                                    <VStack key={index}>
+                                        {
+                                            income.totalIncomeExpenditureId === 'INFLOW_LOTTERY_PRICE' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{t('lottery.collectTicketMoney')}
+                                                    </Text>
+                                                    <Text>{income.content}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                    income.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> :
+                                                income.totalIncomeExpenditureId === 'INFLOW_AUTHORITY_PAY_TAX' ? <HStack className="justify-between items-center py-5">
+                                                    <HStack className="flex-1 gap-2">
+                                                        <Text>{t('lottery.taxUQTT')}
+                                                        </Text>
+                                                        <Text>{income.content}
+                                                        </Text>
+                                                    </HStack>
+                                                    <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                        income.amount = value;
+                                                        onAmountChange();
+                                                    }} />
+                                                </HStack> : income.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX' ? <HStack className="justify-between items-center py-5">
+                                                    <HStack className="flex-1 gap-2">
+                                                        <Text>{t('lottery.taxTNKTX')}
+                                                        </Text>
+                                                        <Text>{income.content}
+                                                        </Text>
+                                                    </HStack>
+                                                    <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                        income.amount = value;
+                                                        onAmountChange();
+                                                    }} />
+                                                </HStack> : income.totalIncomeExpenditureId === 'INFLOW_UNUSUAL_PRICE' ? <HStack className="justify-between items-center py-5">
+                                                    <HStack className="flex-1 gap-2">
+                                                        <Text>{t('lottery.inflowUnusualPrice')}
+                                                        </Text>
+                                                        <Text>{income.content}
+                                                        </Text>
+                                                    </HStack>
+                                                    <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                        income.amount = value;
+                                                        onAmountChange();
+                                                    }} />
+                                                </HStack> : income.totalIncomeExpenditureId === 'INFLOW_OTHER_DEBT' ? <HStack className="justify-between items-center py-5">
+                                                    <HStack className="flex-1 gap-2">
+                                                        <Text>{t('lottery.inflowOTherDept')}
+                                                        </Text>
+                                                        <Text>{income.content}
+                                                        </Text>
+                                                    </HStack>
+                                                    <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                        income.amount = value;
+                                                        onAmountChange();
+                                                    }} />
+                                                </HStack> : income.totalIncomeExpenditureId === 'INFLOW_OTHER' ? <HStack className="justify-between items-center">
+                                                    <HStack className="flex-1 gap-2">
+                                                        <Text>{t('lottery.inflowOTher')}
+                                                        </Text>
+                                                        <Text>{income.content}
+                                                        </Text>
+                                                    </HStack>
+                                                    <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
+                                                        income.amount = value;
+                                                        onAmountChange();
+                                                    }} />
+                                                </HStack> : null
+                                        }
 
-                        </HStack>
-                    </Box>
-                    <ScrollView className="w-full" scrollEnabled={true}>
-                        {
-                            incomes.map((income, index) => (
-                                <VStack key={index}>
-                                    {
-                                        income.totalIncomeExpenditureId === 'INFLOW_LOTTERY_PRICE' ? <HStack className="justify-between items-center py-5">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{t('lottery.collectTicketMoney')}
-                                                </Text>
-                                                <Text>{income.content}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                income.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> :
-                                            income.totalIncomeExpenditureId === 'INFLOW_AUTHORITY_PAY_TAX' ? <HStack className="justify-between items-center py-5">
-                                                <HStack className="flex-1 gap-2">
-                                                    <Text>{t('lottery.taxUQTT')}
-                                                    </Text>
-                                                    <Text>{income.content}
-                                                    </Text>
-                                                </HStack>
-                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                    income.amount = value;
-                                                    onAmountChange();
-                                                }} />
-                                            </HStack> : income.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX' ? <HStack className="justify-between items-center py-5">
-                                                <HStack className="flex-1 gap-2">
-                                                    <Text>{t('lottery.taxTNKTX')}
-                                                    </Text>
-                                                    <Text>{income.content}
-                                                    </Text>
-                                                </HStack>
-                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                    income.amount = value;
-                                                    onAmountChange();
-                                                }} />
-                                            </HStack> : income.totalIncomeExpenditureId === 'INFLOW_UNUSUAL_PRICE' ? <HStack className="justify-between items-center py-5">
-                                                <HStack className="flex-1 gap-2">
-                                                    <Text>{t('lottery.inflowUnusualPrice')}
-                                                    </Text>
-                                                    <Text>{income.content}
-                                                    </Text>
-                                                </HStack>
-                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                    income.amount = value;
-                                                    onAmountChange();
-                                                }} />
-                                            </HStack> : income.totalIncomeExpenditureId === 'INFLOW_OTHER_DEBT' ? <HStack className="justify-between items-center py-5">
-                                                <HStack className="flex-1 gap-2">
-                                                    <Text>{t('lottery.inflowOTherDept')}
-                                                    </Text>
-                                                    <Text>{income.content}
-                                                    </Text>
-                                                </HStack>
-                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                    income.amount = value;
-                                                    onAmountChange();
-                                                }} />
-                                            </HStack> : income.totalIncomeExpenditureId === 'INFLOW_OTHER' ? <HStack className="justify-between items-center">
-                                                <HStack className="flex-1 gap-2">
-                                                    <Text>{t('lottery.inflowOTher')}
-                                                    </Text>
-                                                    <Text>{income.content}
-                                                    </Text>
-                                                </HStack>
-                                                <CurrencyInput className="w-[50%]" value={income.amount ?? 0} onChange={(value) => {
-                                                    income.amount = value;
-                                                    onAmountChange();
-                                                }} />
-                                            </HStack> : null
-                                    }
+                                    </VStack>
 
-                                </VStack>
+                                ))
+                            }
+                        </ScrollView>
 
-                            ))
-                        }
-                    </ScrollView>
-
-                    <Button
-                        className="w-full mx-3 mt-4 "
-                        size="md"
-                        variant="solid"
-                        onPress={handleSaveCheckBox}
-                    >
-                        <ButtonText>{t('lottery.done2')}</ButtonText>
-                    </Button>
-                </ActionsheetContent>
+                        <Button
+                            className="w-full mx-3 mt-4 "
+                            size="md"
+                            variant="solid"
+                            onPress={handleSaveCheckBox}
+                        >
+                            <ButtonText>{t('lottery.done2')}</ButtonText>
+                        </Button>
+                    </ActionsheetContent>
+               </KeyboardAvoidingView>
             </Actionsheet>
             <Actionsheet isOpen={showActionSheetExpense} onClose={handleClose}>
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
+                 <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                style={{ flex: 1 }}>
+                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
@@ -1575,7 +1614,8 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     >
                         <ButtonText>{t('lottery.done2')}</ButtonText>
                     </Button>
-                </ActionsheetContent>
+                    </ActionsheetContent>
+                </KeyboardAvoidingView>
             </Actionsheet>
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
