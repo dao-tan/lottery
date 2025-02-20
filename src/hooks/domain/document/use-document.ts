@@ -69,10 +69,80 @@ const useCreatePageFileMutation = () => {
       // After successfully adding the file, invalidate the query to fetch all files for the page
       client.invalidateQueries({
         queryKey: [DocumentKey.getAllPageFile, pageId, pageKey],
+        exact: false,
+      });
+      client.invalidateQueries({
+        queryKey: [DocumentKey.getByIdPageFile],
+        exact: false,
       });
     },
   });
 };
+const useDeletePageFileMutation = () => {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ pageId, pageKey, fileId }: { pageId: string; pageKey: string; fileId: string }) => {
+      try {
+        // Make the API call to delete the file
+        const response = await ActivityService.deleteFile(pageId, pageKey, fileId);
+        return response; // Return the response after deleting the file
+      } catch (error: any) {
+        console.log(error);
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+    onSuccess: (data, variables) => {
+      const { pageId, pageKey } = variables;
+      // After successfully deleting the file, invalidate the query to fetch all files for the page
+      client.invalidateQueries({
+        queryKey: [DocumentKey.getAllPageFile, pageId, pageKey],
+        exact: false,
+      });
+      client.invalidateQueries({
+        queryKey: [DocumentKey.getByIdPageFile],
+        exact: false,
+      });
+    },
+  });
+}
+const useAddLinkMutation = () => {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ pageId, pageKey, fileReq }: { pageId: string; pageKey: string; fileReq: FileReq }) => {
+      try {
+        // Make the API call to add the link
+        const response = await ActivityService.addLink(pageId, pageKey, fileReq);
+        return response; // Return the response after adding the link
+      } catch (error: any) {
+        console.log(error);
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+    onSuccess: (data, variables) => {
+      const { pageId, pageKey } = variables;
+      // After successfully adding the link, invalidate the query to fetch all files for the page
+      client.invalidateQueries({
+        queryKey: [DocumentKey.getAllPageFile, pageId, pageKey],
+        exact: false,
+      });
+      client.invalidateQueries({
+        queryKey: [DocumentKey.getByIdPageFile],
+        exact: false,
+      });
+    },
+  });
+}
+
 
 export const useDocument = () => {
    const client = useQueryClient();
@@ -84,6 +154,9 @@ export const useDocument = () => {
     invalidateQuery,
     useDocumentByIdQuery,
     useGetAllFileQuery,
- useCreatePageFileMutation
+    useCreatePageFileMutation,
+    useDeletePageFileMutation,
+    useAddLinkMutation
+ 
   };
 };

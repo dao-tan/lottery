@@ -538,7 +538,10 @@
       "1stQuarter": "Quý 1",
       "2ndQuarter": "Quý 2",
       "3rdQuarter": "Quý 3",
-      "4thQuarter": "Quý 4"
+      "4thQuarter": "Quý 4",
+      "addLink":"Thêm liên kết",
+      "linkName":"Tên liên kết",
+      "linkInput":"Nhập liên kết"
     },
     "com": {
       "redundant": "Thừa",
