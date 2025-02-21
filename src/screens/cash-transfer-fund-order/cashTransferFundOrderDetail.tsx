@@ -234,7 +234,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                             >
                                                 {t('lottery.status')}
                                             </Text>
-                                            <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} />
+                                            <StatusMenu statusName={res?.statusName ?? ''} statusId={res?.statusId} onStatusChange={handleUpdateStatus} />
                                         </VStack>
                                     </HStack>
                                     <HStack className="gap-2">

@@ -147,6 +147,9 @@ import CashTransferFundOrder from "../src/screens/cash-transfer-fund-order/cashT
 import DetailCashTransferFundOrder from "../src/screens/cash-transfer-fund-order/cashTransferFundOrderDetail";
 import CreateCashTransferFundOrder from "../src/screens/cash-transfer-fund-order/createCashTransferFundOrder";
 import CreateCashDepositOrder from "../src/screens/cash-deposit-order/createCashDepositOrder";
+import CashCountingOrder from "../src/screens/cash-counting-order/cashCountingOrder";
+import DetailCashCountingOrder from "../src/screens/cash-counting-order/cashCountingOrderDetail";
+import DetailCashCountingOrderAgency from "../src/screens/cash-counting-order/cashCountingOrderDetailAgency";
 
 
 export const queryClient = new QueryClient({
@@ -376,6 +379,12 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.CashTransferFundOrder} component={CashTransferFundOrder} />
                                         <Stack.Screen name={Paths.DetailCashTransferFundOrder} component={DetailCashTransferFundOrder} />
                                         <Stack.Screen name={Paths.CreateCashTransferFundOrder} component={CreateCashTransferFundOrder} />
+
+                                        {/* Biên bản kiểm đếm tiền mặt */}
+                                        <Stack.Screen name={Paths.CashCountingOrder} component={CashCountingOrder} />
+                                        <Stack.Screen name={Paths.DetailCashCountingOrder} component={DetailCashCountingOrder} />
+                                        <Stack.Screen name={Paths.DetailCashCountingOrderAgency} component={DetailCashCountingOrderAgency} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

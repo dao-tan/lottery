@@ -5,7 +5,6 @@ import { CameraIcon, FileArchive, FileIcon, ImageIcon, LinkIcon, TrashIcon } fro
 import { useDocument } from "../../../hooks/domain/document/use-document";
 import { ActivityIndicator, KeyboardAvoidingView, RefreshControl } from "react-native";
 import Refresh from "../../ui/error/error";
-import { format } from "date-fns";
 import * as ImagePicker from 'expo-image-picker';
 import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
 import CmInput from "../../ui/cm-input/cm-input";
@@ -45,7 +44,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
     const [fileReq, setFileReq] = useState<FileReq[]>([]);
     const [newFileReq, setNewFileReq] = useState<FileReq[]>([]);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-     const handleClose = () => {
+    const handleClose = () => {
         setIsDialogOpen(false);
     }
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -73,10 +72,10 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                 result.assets[0].uri,
                 [],
                 { compress: 0.0, format: ImageManipulator.SaveFormat.PNG }
-            )   
-             const file = {
+            )
+            const file = {
                 uri: manipResult.uri, // URI từ file nén
-                name: result.assets[0].fileName ??  uuid.v4() , // Tên file
+                name: result.assets[0].fileName ?? uuid.v4(), // Tên file
                 type: 'image/jpeg', // MIME type
             };
             const originalUri = result.assets[0];
@@ -106,22 +105,22 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
             base64: false,
         });
         if (!result.canceled && result.assets.length > 0) {
-           const manipResult = await ImageManipulator.manipulateAsync(
+            const manipResult = await ImageManipulator.manipulateAsync(
                 result.assets[0].uri,
                 [],
                 { compress: 0.0, format: ImageManipulator.SaveFormat.PNG }
-            )   
+            )
             console.log(result.assets[0]);
-            
-             const file = {
+
+            const file = {
                 uri: manipResult.uri, // URI từ file nén
-                name: result.assets[0].fileName ??  uuid.v4(), // Tên file
+                name: result.assets[0].fileName ?? uuid.v4(), // Tên file
                 type: 'image/jpeg', // MIME type
             };
             const originalUri = result.assets[0];
             var res = await uploadDocument({ body: file });
             let item = {
-                fileName: file.name ,
+                fileName: file.name,
                 fileSize: originalUri.fileSize,
                 fileTypeId: 'image/png',
                 remark: '',
@@ -131,7 +130,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                 pageKey: pageKey,
             };
             console.log(res);
-            
+
             setNewFileReq([item, ...newFileReq])
             setFileReq([item, ...fileReq])
         }
@@ -147,7 +146,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                         type: filePicked.mimeType || 'application/octet-stream', // MIME type
                     };
                     var data = await uploadDocument({ body: file })
-                     let item = {
+                    let item = {
                         fileName: file.name,
                         fileSize: filePicked.size,
                         fileTypeId: 'image/jpg',
@@ -159,7 +158,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                     };
                     // setImage([data, ...image]);
                     setNewFileReq([item, ...newFileReq])
-                    setFileReq([item, ...fileReq ]);
+                    setFileReq([item, ...fileReq]);
                 } else {
                     alert(t('lottery.fileSizeIsTooLarge'));
                 }
@@ -188,7 +187,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
         });
 
     };
-    const deleteDocument = (id: string) => { 
+    const deleteDocument = (id: string) => {
         deleteFile({ pageId, pageKey, fileId: id });
     }
     const handleAddLink = () => {
@@ -217,7 +216,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                             <Button
                                 size="md"
                                 variant="solid"
-                                onPress={() =>setShowAddLink(true)}
+                                onPress={() => setShowAddLink(true)}
                             >
                                 <ButtonText>{t('lottery.addLink')}</ButtonText>
                             </Button>
@@ -236,45 +235,45 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
 
                         <ScrollView scrollEnabled={true} className="h-full flex ">
                             <View className="flex-1">
-                                 {files?.map((item, index) => (
-                                <HStack key={index} className="flex items-center gap-3 flex-1" >
-                                    <VStack>
+                                {files?.map((item, index) => (
+                                    <HStack key={index} className="flex items-center gap-3 flex-1" >
+                                        <VStack>
                                             <Icon as={TrashIcon} className="text-red-600" size="xl" onPress={() => deleteDocument(item.fileId)} />
                                         </VStack>
-                                    <VStack className=" flex flex-row border border-border-300 rounded-lg px-4 py-4 my-2 justify-between w-[75vw]">
+                                        <VStack className=" flex flex-row border border-border-300 rounded-lg px-4 py-4 my-2 justify-between w-[75vw]">
 
-                                        <HStack className="items-center gap-3  flex flex-row flex-1">
-                                            <Center className="bg-slate-100 h-[40px] w-[40px] border-border-100 rounded-md">
-                                                {item.fileType === "image/png" ? (
-                                                    <Icon as={ImageIcon} className="text-slate-500" size="xl" />
-                                                )
-                                                    : item.fileType === "link" ? (
-                                                        <Icon as={LinkIcon} className="text-slate-500" size="xl" />
+                                            <HStack className="items-center gap-3  flex flex-row flex-1">
+                                                <Center className="bg-slate-100 h-[40px] w-[40px] border-border-100 rounded-md">
+                                                    {item.fileType === "image/png" ? (
+                                                        <Icon as={ImageIcon} className="text-slate-500" size="xl" />
                                                     )
-                                                        : (
-                                                            <Icon as={FileArchive} className="text-slate-500" size="xl" />
-                                                        )}
-                                            </Center>
-                                                 <Pressable key={index} onPress={() => {
-                                                     if (item.fileType === "link") { navigateToFile(item.filePath) }
+                                                        : item.fileType === "link" ? (
+                                                            <Icon as={LinkIcon} className="text-slate-500" size="xl" />
+                                                        )
+                                                            : (
+                                                                <Icon as={FileArchive} className="text-slate-500" size="xl" />
+                                                            )}
+                                                </Center>
+                                                <Pressable key={index} onPress={() => {
+                                                    if (item.fileType === "link") { navigateToFile(item.filePath) }
                                                     else navigateToFile(API_URL + item.filePath)
-                                                 }}>
-                                                <VStack className="items-start gap-2 " >
-                                                    <Text className="text-md font-medium text-typography-900" numberOfLines={2} // Limit to 2 lines
-                                                        ellipsizeMode="tail" >
-                                                        {item.fileName}
-                                                    </Text>
-                                                    <Text className="text-md text-gray-500">
-                                                        {item.createDate ? moment(item.createDate).format('DD/MM/YYYY HH:mm') : '_'}
-                                                    </Text>
-                                                </VStack>
-                                            </Pressable>
-                                        </HStack>
-                                    </VStack>
-                                </HStack>
-                            ))}
-                           </View>
-                            </ScrollView>
+                                                }}>
+                                                    <VStack className="items-start gap-2 " >
+                                                        <Text className="text-md font-medium text-typography-900" numberOfLines={2} // Limit to 2 lines
+                                                            ellipsizeMode="tail" >
+                                                            {item.fileName}
+                                                        </Text>
+                                                        <Text className="text-md text-gray-500">
+                                                            {item.createDate ? moment(item.createDate).format('DD/MM/YYYY HH:mm') : '_'}
+                                                        </Text>
+                                                    </VStack>
+                                                </Pressable>
+                                            </HStack>
+                                        </VStack>
+                                    </HStack>
+                                ))}
+                            </View>
+                        </ScrollView>
                     )}
                 </Box>
 
@@ -306,34 +305,34 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                         </HStack>
                     </Box>
                     <ScrollView className="w-full" scrollEnabled={true}>
-                         {isPending ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                           newFileReq?.map((item, index) => (
-                            <Pressable key={index} onPress={() => navigateToFile(API_URL + item.filePath)}>
-                                <VStack className="border border-border-300 rounded-lg px-4 py-4 my-2 justify-between">
-                                    <HStack className="items-center gap-3 flex-wrap">
-                                        <Center className="bg-slate-100 h-[50px] w-[50px] border-border-100 rounded-md">
-                                            {item.fileType === "image/png" ? (
-                                                <Icon as={ImageIcon} className="text-slate-500" size="xl" />
-                                            )
-                                                : item.fileType === "link" ? (
-                                                    <Icon as={LinkIcon} className="text-slate-500" size="xl" />
+                        {isPending ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                            newFileReq?.map((item, index) => (
+                                <Pressable key={index} onPress={() => navigateToFile(API_URL + item.filePath)}>
+                                    <VStack className="border border-border-300 rounded-lg px-4 py-4 my-2 justify-between">
+                                        <HStack className="items-center gap-3 flex-wrap">
+                                            <Center className="bg-slate-100 h-[50px] w-[50px] border-border-100 rounded-md">
+                                                {item.fileType === "image/png" ? (
+                                                    <Icon as={ImageIcon} className="text-slate-500" size="xl" />
                                                 )
-                                                    : (
-                                                        <Icon as={FileArchive} className="text-slate-500" size="xl" />
-                                                    )}
-                                        </Center>
-                                        <VStack className="flex-wrap items-start gap-2 flex-1">
-                                            <Text className="text-md font-medium text-typography-900" numberOfLines={1} // Limit to 2 lines
-                                                ellipsizeMode="tail" >
-                                                {item.fileName}
-                                            </Text>
-                                        </VStack>
-                                    </HStack>
-                                </VStack>
-                            </Pressable>
-                        
+                                                    : item.fileType === "link" ? (
+                                                        <Icon as={LinkIcon} className="text-slate-500" size="xl" />
+                                                    )
+                                                        : (
+                                                            <Icon as={FileArchive} className="text-slate-500" size="xl" />
+                                                        )}
+                                            </Center>
+                                            <VStack className="flex-wrap items-start gap-2 flex-1">
+                                                <Text className="text-md font-medium text-typography-900" numberOfLines={1} // Limit to 2 lines
+                                                    ellipsizeMode="tail" >
+                                                    {item.fileName}
+                                                </Text>
+                                            </VStack>
+                                        </HStack>
+                                    </VStack>
+                                </Pressable>
+
                             )))}
-                        
+
 
                     </ScrollView>
 
@@ -362,7 +361,7 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
 
                             </Box>
                         </Pressable>
-                       
+
                     </HStack>
                     <Button
                         className="m-3 w-full"
@@ -384,72 +383,72 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
-            <Actionsheet isOpen={showAddLink}  className="" onClose={() => setShowAddLink(false)} >
+            <Actionsheet isOpen={showAddLink} className="" onClose={() => setShowAddLink(false)} >
                 <ActionsheetBackdrop />
                 <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                style={{ flex: 1 }}>
+                    style={{ flex: 1 }}>
                     <ActionsheetContent className=" ios:pb-20 android:pb-10 h-full" style={{ maxHeight: '90%', borderRadius: 12 }}>
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
+                        <ActionsheetDragIndicatorWrapper>
+                            <ActionsheetDragIndicator />
+                        </ActionsheetDragIndicatorWrapper>
 
-                    <VStack className="w-full">
-                        <HStack
-                            className="py-2 px-4 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <Pressable
-                                onPress={() => handleCloseAddLink()}
-                                className="p-2"
+                        <VStack className="w-full">
+                            <HStack
+                                className="py-2 px-4 border-b border-border-100 bg-background-0 items-center justify-between"
+                                space="md"
                             >
-                                <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                            </Pressable>
-                            <Text className="text-slate-900 font-bold text-lg">
-                                {t('lottery.attachLink')}
-                            </Text>
-                            <Box className="p-2" />
-                        </HStack>
-                        <CmInput
-                            className=""
-                            label={t("lottery.linkName")}
-                            onInputChange={function (value: string): void {
-                                setNewFileReq([{
-                                    fileName: value,
-                                    fileSize: 0,
-                                    fileType: 'link',
-                                    pageId: pageId,
-                                    pageKey: pageKey,
-                                    filePath: newFileReq[0]?.filePath,
-                                }])
-                            }}
-                        />
-                        <Text className="font-medium text-black">
-                            {t('lottery.linkInput')}
-                        </Text>
-                        <Textarea size="sm">
-                            <TextareaInput
-                                onChangeText={(value) => {
+                                <Pressable
+                                    onPress={() => handleCloseAddLink()}
+                                    className="p-2"
+                                >
+                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                                </Pressable>
+                                <Text className="text-slate-900 font-bold text-lg">
+                                    {t('lottery.attachLink')}
+                                </Text>
+                                <Box className="p-2" />
+                            </HStack>
+                            <CmInput
+                                className=""
+                                label={t("lottery.linkName")}
+                                onInputChange={function (value: string): void {
                                     setNewFileReq([{
-                                        fileName: newFileReq[0]?.fileName,
+                                        fileName: value,
                                         fileSize: 0,
                                         fileType: 'link',
                                         pageId: pageId,
                                         pageKey: pageKey,
-                                        filePath: value,
+                                        filePath: newFileReq[0]?.filePath,
                                     }])
                                 }}
                             />
-                        </Textarea>
-                        <Button
-                            className="my-3 "
-                            size="md"
-                            variant="solid"
-                            onPress={() => handleAddLink()}
-                        >
-                            <ButtonText>{t('lottery.save')}</ButtonText>
-                        </Button>
-                    </VStack>
-                </ActionsheetContent>
+                            <Text className="font-medium text-black">
+                                {t('lottery.linkInput')}
+                            </Text>
+                            <Textarea size="sm">
+                                <TextareaInput
+                                    onChangeText={(value) => {
+                                        setNewFileReq([{
+                                            fileName: newFileReq[0]?.fileName,
+                                            fileSize: 0,
+                                            fileType: 'link',
+                                            pageId: pageId,
+                                            pageKey: pageKey,
+                                            filePath: value,
+                                        }])
+                                    }}
+                                />
+                            </Textarea>
+                            <Button
+                                className="my-3 "
+                                size="md"
+                                variant="solid"
+                                onPress={() => handleAddLink()}
+                            >
+                                <ButtonText>{t('lottery.save')}</ButtonText>
+                            </Button>
+                        </VStack>
+                    </ActionsheetContent>
                 </KeyboardAvoidingView>
             </Actionsheet>
         </VStack>

@@ -37,6 +37,7 @@ import { debounce } from "lodash";
 import { useI18n } from "../../../hooks";
 import { SupportedLanguages } from "../../../hooks/language/schema";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
+import CmFormInput from "../../../components/ui/cm-input/cm-form-input";
 
 
 const loginSchema = z.object({
@@ -204,51 +205,54 @@ function LoginWithOTP() {
             }
             {
               !isInputDomain && (
-                <FormControl
-                  isInvalid={!!errors.phoneNumber || !validated.phoneValid}
-                  className="w-full"
-                >
-                  <FormControlLabel>
-                    <FormControlLabelText>{t('lottery.phoneNumber')}</FormControlLabelText>
-                  </FormControlLabel>
-                  <Controller
-                    defaultValue=""
-                    name="phoneNumber"
-                    control={control}
-                    rules={{
-                      validate: async (value) => {
-                        try {
-                          await loginOTPSchema.parseAsync({ password: value });
-                          return true;
-                        } catch (error: any) {
-                          return error.message;
-                        }
-                      },
-                    }}
-                    render={({ field: { onChange, onBlur, value } }) => (
-                      <Input size="md">
-                        <InputField
-                          placeholder={t('lottery.phoneNumber')}
-                          value={value}
-                          onChangeText={(text) => {
-                            onChange(text.trim());
-                            setPhoneNumber(text.trim());
-                          }} onBlur={onBlur}
-                          returnKeyType="done"
-                          keyboardType="numeric"
-                        />
-                      </Input>
-                    )}
+                // <FormControl
+                //   isInvalid={!!errors.phoneNumber || !validated.phoneValid}
+                //   className="w-full"
+                // >
+                //   <FormControlLabel>
+                //     <FormControlLabelText>{t('lottery.phoneNumber')}</FormControlLabelText>
+                //   </FormControlLabel>
+                //   <Controller
+                //     defaultValue=""
+                //     name="phoneNumber"
+                //     control={control}
+                //     rules={{
+                //       validate: async (value) => {
+                //         try {
+                //           await loginOTPSchema.parseAsync({ password: value });
+                //           return true;
+                //         } catch (error: any) {
+                //           return error.message;
+                //         }
+                //       },
+                //     }}
+                //     render={({ field: { onChange, onBlur, value } }) => (
+                //       <Input size="md">
+                //         <InputField
+                //           placeholder={t('lottery.phoneNumber')}
+                //           value={value}
+                //           onChangeText={(text) => {
+                //             onChange(text.trim());
+                //             setPhoneNumber(text.trim());
+                //           }} onBlur={onBlur}
+                //           returnKeyType="done"
+                //           keyboardType="numeric"
+                //         />
+                //       </Input>
+                //     )}
 
-                  />
-                  <FormControlError>
-                    <FormControlErrorIcon as={AlertTriangle} />
-                    <FormControlErrorText>
-                      {
-                        (!validated.phoneValid && t('lottery.phoneNumberNotRegistered'))}
-                    </FormControlErrorText>
-                  </FormControlError>
-                </FormControl>
+                //   />
+                //   <FormControlError>
+                //     <FormControlErrorIcon as={AlertTriangle} />
+                //     <FormControlErrorText>
+                //       {
+                //         (!validated.phoneValid && t('lottery.phoneNumberNotRegistered'))}
+                //     </FormControlErrorText>
+                //   </FormControlError>
+                // </FormControl>
+                <CmFormInput name={"phoneNumber"} className={"w-full"} control={control} label={t('lottery.phoneNumber')} onInputChange={(value) => {
+                  setPhoneNumber(value.trim());
+                }} />
               )
             }
             {

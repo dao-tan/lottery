@@ -4151,15 +4151,15 @@ __metadata:
   linkType: hard
 
 "@react-native-firebase/messaging@npm:^21.10.0":
-  version: 21.10.0
-  resolution: "@react-native-firebase/messaging@npm:21.10.0"
+  version: 21.10.1
+  resolution: "@react-native-firebase/messaging@npm:21.10.1"
   peerDependencies:
-    "@react-native-firebase/app": 21.10.0
+    "@react-native-firebase/app": 21.10.1
     expo: ">=47.0.0"
   peerDependenciesMeta:
     expo:
       optional: true
-  checksum: 2bae952f8be287774091cafe9ba87b3c79fa5225ec1a241d4af979062c88a6c14ca6a407299fdcf50e8f55c3742bb2b19908cc3cb921e44c1b60ceb57519875c
+  checksum: 4fb49ccb8713eafa129e463789c8e788f7c87740fca8ad9e8861c831f301dc37d85b19f845c4b71b998fff9bc10a04509e916de746587550d4eb49d40cc2f284
   languageName: node
   linkType: hard
 
@@ -5899,32 +5899,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@unitools/image-expo@npm:^0.0.5":
-  version: 0.0.5
-  resolution: "@unitools/image-expo@npm:0.0.5"
-  peerDependencies:
-    "@unitools/image": "*"
-    expo-image: ^1.10.6
-  checksum: e76c761dd45aaa1fa36b2141416f619028015761cbfd435fddc9dd4682e9b60a0f1e8f7dc0f23c95741d61ffb3579d51b276c63f83d46bb2d67f4a7372cd098d
-  languageName: node
-  linkType: hard
-
 "@unitools/image@npm:^0.0.4":
   version: 0.0.4
   resolution: "@unitools/image@npm:0.0.4"
   peerDependencies:
     expo-image: ^1.10.6
   checksum: 2d0bd46222910e136b1184b5f3a6493b47fa90de08d8268be130bb3499c0df65883f0a7d9c6e5adf39520378e1307fdd0b8640890cd4e83d784872495da4587e
-  languageName: node
-  linkType: hard
-
-"@unitools/link-expo@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "@unitools/link-expo@npm:0.0.1"
-  peerDependencies:
-    "@unitools/link": "*"
-    react: ^18.2.0
-  checksum: 94ffa00e2655704fecdd5a565472a959f3a38d6bcd3c267e756160fbb818f9d082fd47ebd186a0165898c62732a9dd9cc3713da73a24db293339207826236f43
   languageName: node
   linkType: hard
 
@@ -5944,16 +5924,6 @@ __metadata:
     "@react-navigation/native": ^6.1.16
     react: ^18.2.0
   checksum: a3a9f64c5b3fa58d7ec90e5538f1fd2548da1c96dc58fe1ff074b06b1f43b867720faeaefd71265c4700d2a5e8307848382172c9d3afabeb3156eacc53df7318
-  languageName: node
-  linkType: hard
-
-"@unitools/router-expo@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "@unitools/router-expo@npm:0.0.1"
-  peerDependencies:
-    "@unitools/router": "*"
-    react: ^18.2.0
-  checksum: 044c8075ffed62b14ba75b76acf99f49cf023e01c71b865f55f1ee1135dee67899b1a019e683bfdf85662aaf63d83fd1b51507073b6161ca2fd550f0c4e059b5
   languageName: node
   linkType: hard
 
@@ -6078,22 +6048,19 @@ __metadata:
     "@types/react-native": ^0.73.0
     "@unitools/babel-plugin-universal-image": ^1.0.0
     "@unitools/image": ^0.0.4
-    "@unitools/image-expo": ^0.0.5
     "@unitools/link": ^0.0.3
-    "@unitools/link-expo": ^0.0.1
     "@unitools/navigation": ^0.0.1-alpha.0
     "@unitools/router": ^0.0.4
-    "@unitools/router-expo": ^0.0.1
     autoprefixer: ^10.4.20
     axios: ^1.7.7
     babel-plugin-module-resolver: ^5.0.2
-    date-fns: ^4.1.0
     expo: ~52.0.14
     expo-camera: ~16.0.9
     expo-document-picker: ^13.0.1
     expo-file-system: ^18.0.10
     expo-font: ~13.0.1
     expo-image: ~2.0.3
+    expo-image-manipulator: ^13.0.6
     expo-image-picker: ~16.0.3
     expo-linking: ~7.0.3
     expo-print: ~14.0.2
@@ -7682,13 +7649,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"date-fns@npm:^4.1.0":
-  version: 4.1.0
-  resolution: "date-fns@npm:4.1.0"
-  checksum: fb681b242cccabed45494468f64282a7d375ea970e0adbcc5dcc92dcb7aba49b2081c2c9739d41bf71ce89ed68dd73bebfe06ca35129490704775d091895710b
-  languageName: node
-  linkType: hard
-
 "dayjs@npm:^1.8.15":
   version: 1.11.13
   resolution: "dayjs@npm:1.11.13"
@@ -8409,6 +8369,17 @@ __metadata:
   peerDependencies:
     expo: "*"
   checksum: 7741b4b926124a1f85e51b0b8c8c9adc37fccf0654eaa0e715cb55cffc716bdc149c0421120f9bec69a69643d3328ec8562899b4aa37a0fdcecfb6fe3cf6f985
+  languageName: node
+  linkType: hard
+
+"expo-image-manipulator@npm:^13.0.6":
+  version: 13.0.6
+  resolution: "expo-image-manipulator@npm:13.0.6"
+  dependencies:
+    expo-image-loader: ~5.0.0
+  peerDependencies:
+    expo: "*"
+  checksum: 5e2c9e0e7f1a57f5aa24429854956db97d38b83e90fba6d6f3c4801dec087222f4845332a3e974bdef93acf6b378a8dff45fd7ba9b47fcbc5291e368a1712742
   languageName: node
   linkType: hard
 

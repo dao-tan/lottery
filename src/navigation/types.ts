@@ -157,10 +157,15 @@ export type RootStackParamList = {
   [Paths.CashDepositOrder]:undefined;
   [Paths.DetailCashDepositOrder]: { id: string };
   [Paths.CreateCashDepositOrder]: { action: Actions, id?: string , type?:string , cashTransferFundOrderId?:string};
-  //
+ //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
  [Paths.CashTransferFundOrder]:undefined;
   [Paths.DetailCashTransferFundOrder]: { id: string };
-[Paths.CreateCashTransferFundOrder]:{ action: Actions, id?: string};
+  [Paths.CreateCashTransferFundOrder]: { action: Actions, id?: string };
+//Biên bản tổng hợp bàn giao tiền mặt vào quỹ
+ [Paths.CashCountingOrder]:undefined;
+  [Paths.DetailCashCountingOrder]: { id: string };
+  [Paths.CreateCashCountingOrder]: { action: Actions, id?: string };
+  [Paths.DetailCashCountingOrderAgency]: { id: string };
 };
 
 

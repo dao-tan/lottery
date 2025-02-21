@@ -75,12 +75,12 @@ const BudgetScreen = () => {
             path: Paths.CashTransferFundOrder,
             link: "/cash-transfer-fund-order"
         },
-        // {
-        //     icon: TruckIcon,
-        //     label: "Phiếu bàn\ngiao BKVT",
-        //     path: Paths.TicketRewardOrderDeliverScreen,
-        //     link: "/ticket-rewarded-order-delivery"
-        // },
+        {
+            icon: TruckIcon,
+            label: t('lottery.cashCountingOrder'),
+            path: Paths.CashCountingOrder,
+            link: "/cash-counting-orders"
+        },
 
     ];
     const [isDialogOpen, setIsDialogOpen] = useState(false);

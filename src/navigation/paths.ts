@@ -155,4 +155,11 @@ TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
   CashTransferFundOrder = "CashTransferFundOrder",
   DetailCashTransferFundOrder = "DetailCashTransferFundOrder",
   CreateCashTransferFundOrder = "CreateCashTransferFundOrder",
+  //Biên bản kiểm đếm tiền mặt
+  CashCountingOrder = "CashCountingOrder",
+  DetailCashCountingOrder = "DetailCashCountingOrder",
+  DetailCashCountingOrderAgency = "DetailCashCountingOrderAgency",
+    CreateCashCountingOrder = "CreateCashCountingOrder",
+
+
 }

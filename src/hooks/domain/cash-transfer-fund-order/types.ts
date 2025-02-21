@@ -19,6 +19,7 @@ export interface CashTransferFundOrderRes {
     advanceAmount?: number;
     totalAmount?: number;
     actualAmountPaidFund?: number;
+    totalPaymentOther?: number;
     details: CashTransferFundOrderDetailRes[];
 }
 export interface CashTransferFundOrderDetailRes {
@@ -39,6 +40,7 @@ export interface CashTransferFundOrderDetailRes {
     remark: string | null;
     paymentOtherReason: string | null;
     cashDepositOrderDetailRes: CashDepositOrderDetailRes[];
+    cashPaymentOrders :CashPaymentOrderRes[];
 }
 
 export interface CashTransferFundOrderCreateReq {
@@ -93,4 +95,100 @@ export interface CashTransferFundOrderUpdateStatusReq {
 }
 export interface CashTransferFundOrderUpdateWorkflowRequestReq {
     requestId?: string;
+}
+
+export interface CashPaymentOrderRes {
+    cashPaymentOrderId: string;
+    cashTransferFundOrderDetailId?: string;
+    cashTransferFundOrderId?: string;
+    cashPaymentOrderDate: string;
+    statusId: string;
+    statusName?: string;
+    statusColor?: string;
+    businessAgencyId?: string;
+    businessAgencyName?: string;
+    businessAgencyMemberName?: string;
+    deliveryById?: string;
+    deliveryByName?: string;
+    deliveryByPosition?: string;
+    remark?: string;
+    isUsed: boolean;
+    paymentOrderTypeId: string;
+    cashPaymentTotalAmount?: number;
+    cashPaymentOrderDetails: CashPaymentOrderDetailRes[];
+    cashTransferFundOrderPayments: CashTransferFundOrderPaymentRes[];
+}
+
+export interface CashPaymentOrderDetailRes {
+    cashPaymentOrderDetailId: string;
+    cashPaymentOrderId: string;
+    moneyTypeId: string;
+    moneyTypeName?: string;
+    moneyValue?: number;
+    moneyQuantity?: number;
+    totalAmount?: number;
+}
+
+export interface CashTransferFundOrderPaymentRes {
+    cashTransferFundOrderPaymentId: string;
+    cashTransferFundOrderDetailId: string;
+    cashPaymentOrderId: string;
+}
+
+export interface CashPaymentOrderCreateReq {
+    cashPaymentOrderId?: string;
+    cashPaymentOrderDate: string;
+    statusId: string;
+    businessAgencyId?: string;
+    businessAgencyMemberName?: string;
+    deliveryById?: string;
+    remark?: string;
+    isUsed: boolean;
+    paymentOrderTypeId: string;
+    cashPaymentTotalAmount?: number;
+    cashPaymentOrderDetails: CashPaymentOrderDetailCreateReq[];
+    cashTransferFundOrderPayments: CashTransferFundOrderPaymentCreateReq[];
+}
+
+export interface CashPaymentOrderDetailCreateReq {
+    cashPaymentOrderDetailId?: string;
+    cashPaymentOrderId?: string;
+    moneyTypeId: string;
+    moneyQuantity?: number;
+    totalAmount?: number;
+}
+
+export interface CashTransferFundOrderPaymentCreateReq {
+    cashTransferFundOrderPaymentId?: string;
+    cashTransferFundOrderDetailId: string;
+    cashPaymentOrderId: string;
+}
+
+export interface CashPaymentOrderUpdateReq {
+    cashPaymentOrderId: string;
+    cashPaymentOrderDate: string;
+    statusId: string;
+    businessAgencyId?: string;
+    businessAgencyMemberName?: string;
+    deliveryById?: string;
+    remark?: string;
+    isUsed: boolean;
+    paymentOrderTypeId: string;
+    cashPaymentTotalAmount?: number;
+    cashPaymentOrderDetails: CashPaymentOrderDetailUpdateReq[];
+    cashTransferFundOrderPayments: CashTransferFundOrderPaymentUpdateReq[];
+}
+
+export interface CashPaymentOrderDetailUpdateReq {
+    cashPaymentOrderDetailId?: string;
+    cashPaymentOrderId: string;
+    moneyTypeId: string;
+    moneyQuantity?: number;
+    totalAmount?: number;
+}
+
+export interface CashTransferFundOrderPaymentUpdateReq {
+    cashTransferFundOrderPaymentId: string;
+    cashTransferFundOrderDetailId: string;
+    cashPaymentOrderId: string;
 }

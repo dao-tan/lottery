@@ -5,6 +5,8 @@
 //             return '';
 //         }
 
+import { doReadNumber, ReadingConfig } from "../read-vietnamese-number";
+
 //         value = replaceCurrencySymbol(value).replace(/\./g, '');
 //         if (value && !isNaN(value)) {
 //             let num = reverseFormatViNumber(value, 'vi-VN');
@@ -113,3 +115,8 @@ export const normalizeString = (str: string | null | undefined): string => {
     console.log("Output:", str);
     return str.toUpperCase();
 };
+  export const  handleMoney = (totalAmount: number) => {
+        const config = new ReadingConfig()
+        config.unit = ['đồng']
+        return doReadNumber(config, totalAmount?.toString() ?? '0')
+    }
