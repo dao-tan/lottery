@@ -251,7 +251,7 @@ const TicketRewardCountingScreen = () => {
                                         </HStack>
 
                                         <Button
-                                            className={"bg-primary"}
+                                            className="bg-primary"
                                             size="md"
                                             variant="solid"
                                             onPress={() => perform(item.ticketRewardedWorkOrderDetailId)}
@@ -260,7 +260,9 @@ const TicketRewardCountingScreen = () => {
                                                         className="text-white" />
 
                                             <ButtonText className="ml-2.5">
-                                                {t('com.perform')}
+                                                {
+                                                    t('com.perform')
+                                                }
                                             </ButtonText>
 
                                             {/*{!item.performerId ? (<ButtonIcon as={PlayIcon} variant="solid"*/}

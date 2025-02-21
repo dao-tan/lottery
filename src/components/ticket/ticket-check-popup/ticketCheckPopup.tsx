@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+﻿import React, {useEffect, useRef, useState} from 'react';
 import {
     Button,
     ButtonText,
@@ -14,18 +14,19 @@ import {
     ModalHeader,
     VStack
 } from "@common-ui";
-import { t } from "i18next";
+import {t} from "i18next";
 import CmFormInput from "@/src/components/ui/cm-input/cm-form-input";
-import { ActivityIndicator } from "react-native";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
+import {ActivityIndicator} from "react-native";
+import {useForm} from "react-hook-form";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {z} from "zod";
+import {useTicketPeriod} from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import moment from "moment";
-import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
-import { useTicketComparison } from "@/src/hooks/domain/ticket-comparison/useTicketComparison";
-import { useTicketReward } from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
-import { TicketRewardRes } from "@/src/hooks/domain/ticket-reward/types";
+import {useCommonCode} from "@/src/hooks/domain/common-code/use-common-code";
+import {useTicketComparison} from "@/src/hooks/domain/ticket-comparison/useTicketComparison";
+import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
+import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
+import {TicketRewardService} from "@/src/hooks/domain/ticket-reward/ticket-reward.service";
 
 type TicketPopupTypes = {
     isOpen: boolean,
@@ -35,39 +36,37 @@ type TicketPopupTypes = {
 
 
 function TicketCheckPopup({
-    isOpen,
-    onChecked,
-    onClosed,
-}: TicketPopupTypes) {
+                              isOpen,
+                              onChecked,
+                              onClosed,
+                          }: TicketPopupTypes) {
 
     // States
     const [isLoading, setIsLoading] = useState<boolean>(false);
-    const [isLoadingTicketCheck, setIsLoadingTicketCheck] = useState<boolean>(false);
-    const [ticketId, setTicketId] = useState<string>();
+    // const [ticketId, setTicketId] = useState<string>();
 
     const {
         userGetAllTicketPeriod
     } = useTicketPeriod();
 
-    const { useManualCompare } = useTicketComparison();
+    const {useManualCompare} = useTicketComparison();
 
-    const { useCheckAdvancedRewardByTicketIdQuery } = useTicketReward();
-    const {
-        data: ticketRewardRes,
-        isLoading: isLoadingCheckAdvanced
-    } = useCheckAdvancedRewardByTicketIdQuery({ id: ticketId });
+    const {useCheckAdvancedRewardByTicketIdQuery} = useTicketReward();
+
 
     const {
         mutateAsync: manualCompareAsync
     } = useManualCompare();
 
-    const { data: listOfTicketPeriods } = userGetAllTicketPeriod();
+    const {data: listOfTicketPeriods} = userGetAllTicketPeriod();
 
     const {
         useCommonCodeById
     } = useCommonCode();
 
-    const { data: listOfCharacters } = useCommonCodeById('TICKET_CHARACTER')
+
+
+    const {data: listOfCharacters} = useCommonCodeById('TICKET_CHARACTER')
 
     const ticketSchema = z.object({
         ticketPeriodId: z
@@ -94,7 +93,7 @@ function TicketCheckPopup({
 
     const {
         control,
-        formState: { errors },
+        formState: {errors},
         handleSubmit,
         setValue,
         getValues,
@@ -135,15 +134,14 @@ function TicketCheckPopup({
             rewardDate: ticketPeriodMatched.rewardDate
         };
 
+        setIsLoading(true);
         try {
-            setIsLoadingTicketCheck(true);
             const resp = await manualCompareAsync({
                 ticketPeriodId: payload.ticketPeriodId,
                 rewardDate: payload.rewardDate,
                 ticketNumber: payload.ticketNumber,
                 ticketCharacters: payload.ticketCharacters
             });
-            setIsLoadingTicketCheck(false);
 
             if (!resp) {
                 alert(
@@ -152,36 +150,24 @@ function TicketCheckPopup({
                 return;
             }
 
-            setTicketId(resp.ticketId);
+
+            const result = await TicketRewardService.checkAdvancedRewardByTicketId(resp.ticketId);
+
+            if (onChecked)
+            {
+                onChecked(result);
+            }
+
         } catch (e) {
             alert(
                 t('message.ticketNotFound')
             )
         } finally {
+            setIsLoading(false);
             reset();
         }
     }
 
-    useEffect(() => {
-        if (!ticketRewardRes) {
-            reset();
-            return;
-        }
-
-        if (onChecked) {
-            onChecked(ticketRewardRes);
-        }
-
-        return () => {
-            reset()
-        }
-
-    }, [ticketRewardRes]);
-
-
-    useEffect(() => {
-        setIsLoading(isLoadingTicketCheck || isLoadingTicketCheck);
-    }, [isLoadingCheckAdvanced, isLoadingTicketCheck]);
 
     return (
         <Modal
@@ -189,7 +175,7 @@ function TicketCheckPopup({
             onClose={handleCancel}
             finalFocusRef={ref}
             size="lg">
-            <ModalBackdrop />
+            <ModalBackdrop/>
             <ModalContent>
                 <ModalHeader>
                     <Heading size="md" className="text-typography-950">
@@ -294,7 +280,7 @@ function TicketCheckPopup({
                         disabled={isLoading}
                     >
                         {!isLoading ? <ButtonText>{t('lottery.confirm')}</ButtonText> :
-                            <ActivityIndicator className="items-center" size="small" />}
+                            <ActivityIndicator className="items-center" size="small"/>}
                     </Button>
                 </ModalFooter>
             </ModalContent>

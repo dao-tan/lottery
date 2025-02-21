@@ -1,6 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { TicketRewardService } from './ticket-reward.service';
-
+import {useQuery, useQueryClient} from '@tanstack/react-query';
+import {TicketRewardService} from './ticket-reward.service';
 
 
 const enum TicketRewardKey {
@@ -9,9 +8,9 @@ const enum TicketRewardKey {
   getRewardAuthorizationReport = 'getRewardAuthorizationReport',
 }
 
-const useCheckAdvancedRewardByTicketIdQuery = ({id}:{id:string}) => {
+const useCheckAdvancedRewardByTicketIdQuery = ({ id }:{ id:string }) => {
   return useQuery({
-     enabled: !!id,
+     enabled: false,
     queryKey: [TicketRewardKey.checkAdvancedRewardByTicketId, id],
     queryFn: () => TicketRewardService.checkAdvancedRewardByTicketId(id),
   });

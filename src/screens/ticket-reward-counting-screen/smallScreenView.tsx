@@ -2,41 +2,45 @@
     TicketCountingScreenRes,
     TicketCountingSmallPrizeScreenRes
 } from "@/src/hooks/domain/ticket-reward-counting-screen/types";
-import { Actions } from "@/src/navigation/types";
-import React, { Fragment, useEffect, useState } from "react";
-import { useTicketReward } from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
+import {Actions} from "@/src/navigation/types";
+import React, {Fragment, useEffect, useState} from "react";
+import {useTicketReward} from "@/src/hooks/domain/ticket-reward/use-ticket-reward";
 import {
     Button,
     ButtonIcon,
     ButtonText,
     Divider,
-    HStack, Icon,
+    HStack,
+    Icon,
     Pressable,
     Text,
     Toast,
-    ToastTitle, TrashIcon,
+    ToastTitle,
+    TrashIcon,
     useToast,
     VStack
 } from "@common-ui";
-import { TicketRewardRes } from "@/src/hooks/domain/ticket-reward/types";
-import { t } from "i18next";
-import { formatCurrency } from "@/src/common/util/currency-format";
-import _, { cloneDeep } from "lodash";
+import {TicketRewardRes} from "@/src/hooks/domain/ticket-reward/types";
+import {t} from "i18next";
+import {formatCurrency} from "@/src/common/util/currency-format";
+import _, {cloneDeep} from "lodash";
 import CurrencyInput from "@/src/components/system/curency-input/curency-input";
-import { ActivityIndicator } from "react-native";
-import { QrCodeIcon } from "lucide-react-native";
+import {ActivityIndicator} from "react-native";
+import {QrCodeIcon} from "lucide-react-native";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import TicketCountingScreenInvalidDefectPopup
     from "@/src/screens/ticket-reward-counting-screen/TicketCountingScreenInvalidDefectPopup";
-import TicketReturnOrderPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
+import TicketCheckPopup from "@/src/components/ticket/ticket-check-popup/ticketCheckPopup";
+import {TicketRewardService} from "@/src/hooks/domain/ticket-reward/ticket-reward.service";
+import {isNullOrWhiteSpace} from "@/src/common/util/util";
 
 const SmallScreenStrategyView = ({
-    ticketCountingScreen,
-    action,
-    onScanner,
-    ticketId,
-    setTicketCountingScreen
-}: {
+                                     ticketCountingScreen,
+                                     action,
+                                     onScanner,
+                                     ticketId,
+                                     setTicketCountingScreen
+                                 }: {
     ticketCountingScreen: TicketCountingScreenRes,
     ticketId?: string,
     action?: Actions,
@@ -50,17 +54,19 @@ const SmallScreenStrategyView = ({
     const [isTicketInvalidOpen, setIsTicketInvalidOpen] = useState<boolean>(false)
 
 
-    // use query
-    const {
-        useCheckAdvancedRewardByTicketIdQuery
-    } = useTicketReward();
-
-    const { data: ticketReward } = useCheckAdvancedRewardByTicketIdQuery({ id: ticketId });
-
+    // use effect
     useEffect(() => {
-        handleTicketRewardChange(ticketReward);
+        const handleGetTicketRewardAsync = async (ticketId: string) => {
+            const result = await TicketRewardService.checkAdvancedRewardByTicketId(ticketId);
+            handleTicketRewardChange(result);
+        }
 
-    }, [ticketReward]);
+        if (!isNullOrWhiteSpace(ticketId))
+        {
+            handleGetTicketRewardAsync(ticketId)
+        }
+
+    }, [ticketId]);
 
     // use toast
     const toast = useToast();
@@ -68,7 +74,8 @@ const SmallScreenStrategyView = ({
 
     // Adjust state while re-rendering
     const handleTicketRewardChange = (data: TicketRewardRes) => {
-        if (!data) {
+        if (!data)
+        {
             return;
         }
 
@@ -138,7 +145,8 @@ const SmallScreenStrategyView = ({
         }
 
         // case: Vé không trúng giải
-        if (!data.rewardDetails?.length) {
+        if (!data.rewardDetails?.length)
+        {
             toast.show({
                 placement: "top right",
                 render: ({ id }) => {
@@ -197,7 +205,8 @@ const SmallScreenStrategyView = ({
         // case: Vé đã quét
         const isTicketExisted = ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects.some(t => t.ticketId === data.ticketDecode?.ticketId);
 
-        if (isTicketExisted) {
+        if (isTicketExisted)
+        {
             toast.show({
                 placement: "top right",
                 render: ({ id }) => {
@@ -216,7 +225,8 @@ const SmallScreenStrategyView = ({
             ...ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects
         ];
 
-        for (let rewardDetail of data.rewardDetails) {
+        for (let rewardDetail of data.rewardDetails)
+        {
             newTicketCountingSmallPrizeScreenValidDefects = [
                 ...ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects,
                 {
@@ -239,7 +249,6 @@ const SmallScreenStrategyView = ({
             ticketCountingSmallPrizeScreenValidDefects: newTicketCountingSmallPrizeScreenValidDefects,
             ticketCountingSmallPrizeScreen: {
                 ...prevState.ticketCountingSmallPrizeScreen,
-                defectiveQuantity: newTicketCountingSmallPrizeScreenValidDefects.length + _.sumBy(ticketCountingScreen.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity)
             }
         }))
 
@@ -272,29 +281,16 @@ const SmallScreenStrategyView = ({
 
 
     const onQuantityChange = (value: number) => {
-        const newState = {
+        const newSmallPrizeScreenState = {
             ...ticketCountingScreen.ticketCountingSmallPrizeScreen,
             quantity: value
         } as TicketCountingSmallPrizeScreenRes
-
-        const missingQuantity = ticketCountingScreen.ticketQuantity - newState.quantity;
-
-
-        // if missing is negative, that means it is the redundant quantity.
-        if (missingQuantity < 0) {
-            newState.redundantQuantity = Math.abs(missingQuantity);
-            newState.missingQuantity = 0;
-
-        } else {
-            newState.redundantQuantity = 0;
-            newState.missingQuantity = missingQuantity;
-        }
 
 
         setTicketCountingScreen(prevState => ({
             ...prevState,
             ticketCountingSmallPrizeScreen: {
-                ...newState
+                ...newSmallPrizeScreenState
             }
         }))
     }
@@ -304,19 +300,20 @@ const SmallScreenStrategyView = ({
         const newState = {
             ...ticketCountingScreen
         }
-        const currentInvalidDefect = cloneDeep(newState.ticketCountingSmallPrizeScreenInvalidDefects[index]);
+        const currentInvalidDefect = newState.ticketCountingSmallPrizeScreenInvalidDefects[index]
 
         currentInvalidDefect.quantity = value;
         currentInvalidDefect.totalPrice = currentInvalidDefect.prizePrice * value;
 
         newState.ticketCountingSmallPrizeScreenInvalidDefects[index] = cloneDeep(currentInvalidDefect);
+
         newState.ticketCountingSmallPrizeScreen.defectiveQuantity = _.sumBy(newState.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity);
 
         setTicketCountingScreen(newState)
 
     }
 
-    const handleTicketInvalid = (data: { quantity: number, errorTicketTypeId: string, totalPrice: number, errorTicketTypeName?: string }) => {
+    const handleTicketInvalid = (data: {quantity: number, errorTicketTypeId: string, totalPrice: number, errorTicketTypeName?: string}) => {
         const newState = {
             ...ticketCountingScreen,
             ticketCountingSmallPrizeScreenInvalidDefects: [
@@ -391,55 +388,42 @@ const SmallScreenStrategyView = ({
             {action === Actions.View ?
                 (<Fragment>
                     <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
+                        <HStack className="gap-2">
+                            <VStack className="flex-1 gap-2">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('lottery.quantityReceive*')}
+                                </Text>
+                                <Text className="text-green-600">{!!ticketCountingScreen.ticketQuantity ? formatCurrency(ticketCountingScreen.ticketQuantity) : '_'}</Text>
+                            </VStack>
 
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('lottery.quantityReceive*')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketQuantity ? formatCurrency(ticketCountingScreen.ticketQuantity) : '_'}</Text>
-                        </Text>
 
-                        <Divider />
+                            <VStack className="flex-1 gap-2">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('lottery.inspectQuantity')}
+                                </Text>
+                                <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.quantity) : '_'}</Text>
+                            </VStack>
+                        </HStack>
 
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('lottery.inspectQuantity')}: <Text className="text-green-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.quantity) : '_'}</Text>
-                        </Text>
 
-                        <Divider />
-
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.redundantQuantity) : '_'}</Text>
-                        </Text>
-
-                        <Divider />
-
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.missingQuantity) : '_'}</Text>
-                        </Text>
-
-                        <Divider />
-
-                        <Text
-                            className="text-typography-900 text-base font-medium"
-                            numberOfLines={2} // Limit to 2 lines
-                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                        >
-                            {t('lottery.failQuantity')}: <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.defectiveQuantity) : '_'}</Text>
-                        </Text>
+                        <HStack className="gap-2">
+                            <VStack className="flex-1 gap-2">
+                                <Text
+                                    className="font-medium text-slate-500"
+                                >
+                                    {t('lottery.failQuantity')}
+                                </Text>
+                                <Text className="text-yellow-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.defectiveQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen?.defectiveQuantity) : '_'}</Text>
+                            </VStack>
+                        </HStack>
                     </VStack>
+
+
+
                     <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
                         <Text className="text-slate-800 font-semibold text-lg"
                         >
@@ -547,35 +531,16 @@ const SmallScreenStrategyView = ({
                             <Divider />
 
                             <VStack className='gap-1.5'>
-                                <Text className='font-medium text-slate-800'>{t('lottery.inspectQuantity')}</Text>
                                 <CurrencyInput
                                     value={ticketCountingScreen.ticketCountingSmallPrizeScreen?.quantity ?? 0}
                                     className='flex-1'
+                                    label={ t('lottery.inspectQuantity') }
                                     onChange={onQuantityChange}></CurrencyInput>
                             </VStack>
 
 
                             <Divider />
 
-                            <Text
-                                className="text-typography-900 text-base font-medium"
-                                numberOfLines={2} // Limit to 2 lines
-                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                            >
-                                {t('com.redundant')}: <Text className="text-blue-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.redundantQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.redundantQuantity) : '_'}</Text>
-                            </Text>
-
-                            <Divider />
-
-                            <Text
-                                className="text-typography-900 text-base font-medium"
-                                numberOfLines={2} // Limit to 2 lines
-                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                            >
-                                {t('com.lack')}: <Text className="text-red-600">{!!ticketCountingScreen.ticketCountingSmallPrizeScreen?.missingQuantity ? formatCurrency(ticketCountingScreen.ticketCountingSmallPrizeScreen.missingQuantity) : '_'}</Text>
-                            </Text>
-
-                            <Divider />
 
                             <Text
                                 className="text-typography-900 text-base font-medium"
@@ -586,7 +551,7 @@ const SmallScreenStrategyView = ({
                             </Text>
 
 
-                            <Divider />
+                            <Divider/>
 
                             {/*<Button*/}
                             {/*    className="m-3 "*/}
@@ -711,7 +676,7 @@ const SmallScreenStrategyView = ({
                                             <Divider />
 
                                             <VStack className='gap-1.5'>
-                                                <Text className='font-medium text-slate-800'>{t('lottery.quantity')}</Text>
+                                                <Text className='font-medium text-slate-800'>{ t('lottery.quantity') }</Text>
                                                 <CurrencyInput
                                                     value={invalidDefect.quantity ?? 0}
                                                     className='flex-1'
@@ -745,18 +710,18 @@ const SmallScreenStrategyView = ({
 
 
                         <TicketCountingScreenInvalidDefectPopup isOpen={isTicketInvalidOpen}
-                            prizePrice={ticketCountingScreen.prizePrice}
-                            prizeStructureDetailId={ticketCountingScreen.prizeStructureDetailId}
-                            onClosed={() => setIsTicketInvalidOpen(false)}
-                            onConfirmed={(data) => handleTicketInvalid(data)}
+                                                                prizePrice={ticketCountingScreen.prizePrice}
+                                                                prizeStructureDetailId={ticketCountingScreen.prizeStructureDetailId}
+                                                                onClosed={() => setIsTicketInvalidOpen(false)}
+                                                                onConfirmed={(data) => handleTicketInvalid(data)}
                         />
 
-                        <TicketReturnOrderPopup
+                        <TicketCheckPopup
                             key={ticketCountingScreen.ticketCountingSmallPrizeScreenValidDefects.length + 1}
                             isOpen={isTicketPopupOpen}
                             onClosed={() => setIsTicketPopupOpen(false)}
                             onChecked={(data) => handleTicketChecked(data)}
-                        ></TicketReturnOrderPopup>
+                        ></TicketCheckPopup>
                     </Fragment>
                 )
             }

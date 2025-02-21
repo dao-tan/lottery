@@ -15,7 +15,7 @@ import _, {cloneDeep, orderBy} from "lodash";
 import {RouteProp, useNavigation} from "@react-navigation/native";
 import {Actions, RootStackParamList} from "@/src/navigation/types";
 import {Paths} from "@/src/navigation/paths";
-import {TicketCountingScreenReq, TicketCountingScreenRes} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
+import {TicketCountingScreenRes} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
 import {formatCurrency} from "@/src/common/util/currency-format";
@@ -195,12 +195,55 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
     const handleSave = async () => {
         try {
-            const payload = {
-                ...selectedCountingScreen,
-                ticketCountingSmallPrizeScreens: cloneDeep(selectedCountingScreen.ticketCountingSmallPrizeScreen)
-            } as TicketCountingScreenReq;
+            let payload = {
+                ...selectedCountingScreen
+            }
 
             payload.defectiveQuantity = _.sumBy(payload.ticketCountingSmallPrizeScreenInvalidDefects, x => x.quantity) + _.sumBy(payload.ticketCountingBigPrizeScreenInvalidDefects, x => x.quantity);
+
+            if (payload.ticketCountingSmallPrizeScreens)
+            {
+                const calculate = payload.ticketCountingSmallPrizeScreens.quantity - selectedCountingScreen.ticketQuantity;
+
+                if (calculate < 0)
+                {
+                    payload.ticketCountingSmallPrizeScreens.missingQuantity = 0 - calculate;
+                }
+
+                if (calculate > 0)
+                {
+                    payload.ticketCountingSmallPrizeScreens.redundantQuantity = calculate;
+                }
+
+                if (calculate == 0)
+                {
+                    payload.ticketCountingSmallPrizeScreens.redundantQuantity = calculate;
+                    payload.ticketCountingSmallPrizeScreens.missingQuantity = calculate;
+                }
+
+            }
+
+            else if (payload.ticketCountingBigPrizeScreenSummary) {
+
+                const calculate = payload.ticketCountingBigPrizeScreenSummary.quantity - selectedCountingScreen.ticketQuantity;
+                if (calculate < 0)
+                {
+                    payload.ticketCountingBigPrizeScreenSummary.missingQuantity = 0 - calculate;
+                }
+
+                if (calculate > 0)
+                {
+                    payload.ticketCountingBigPrizeScreenSummary.redundantQuantity = calculate;
+                }
+
+                if (calculate == 0)
+                {
+                    payload.ticketCountingBigPrizeScreenSummary.redundantQuantity = calculate;
+                    payload.ticketCountingBigPrizeScreenSummary.missingQuantity = calculate;
+                }
+
+            }
+
 
             setIsMutating(true);
             await updateCountingScreenAsync({
@@ -249,7 +292,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="flex-1 gap-3">
+            <VStack className="flex-1 gap-2">
                 <Box className="">
                     <MobileHeader
                         title={t('lottery.ticketRewardCountingScreen')}
@@ -272,8 +315,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                     </HStack>
                                     <Divider />
 
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -287,7 +330,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -301,8 +344,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -318,7 +361,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -336,8 +379,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
 
                                     </HStack>
 
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -352,7 +395,7 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
 
-                                        <VStack className="flex-1 gap-3">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -367,8 +410,8 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <HStack className="gap-3">
-                                        <VStack className="flex-1 gap-3">
+                                    <HStack className="gap-2">
+                                        <VStack className="flex-1 gap-2">
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
@@ -382,9 +425,22 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                                     className='text-yellow-600'>{res?.performerId == null ? '_' : Intl.NumberFormat('vi-VN').format(res.defectiveQuantity ?? 0)}</Text>
                                             </Text>
                                         </VStack>
+                                        <VStack className="flex-1 gap-2">
+                                            <HStack className="flex-1">
+                                                {
+                                                    (action === Actions.View) &&
+                                                    (
+                                                        <Button onPress={() => setIsConfirmDialogOpen(true)} className={'bg-green-600 mt-3'}>
+                                                            <ButtonText>{t('com.confirmCompletion')}</ButtonText>
+                                                        </Button>
+                                                    )
+                                                }
+                                            </HStack>
+                                        </VStack>
+
                                     </HStack>
 
-                                    <HStack className="gap-3">
+                                    <HStack className="gap-2">
                                         <CmFormInput
                                             className="w-full ios:pb-20 android:pb-10"
                                             name="ticketCountingScreenId"
@@ -403,15 +459,6 @@ const EditTicketRewardCountingDetailScreen = ({ route }: {
                                             errors={errors}
                                         />
                                     </HStack>
-
-                                    {
-                                        action === Actions.View && (
-                                            <Button onPress={() => setIsConfirmDialogOpen(true)} className={'bg-green-600'}>
-                                                <ButtonText>{t('com.confirmCompletion')}</ButtonText>
-                                            </Button>
-                                        )
-                                    }
-
                                 </VStack>
 
 
