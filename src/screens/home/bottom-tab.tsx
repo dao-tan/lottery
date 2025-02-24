@@ -66,12 +66,12 @@ const bottomTabs = [
     screen: <ReportScreen />,//tu them vao
     permission: 'nav.reports', // Always visible
   },
-  {
-    icon: FolderIcon,
-    label: t('lottery.budget'),
-    screen: <BudgetScreen />,//tu them vao
-    permission: "Ngân Quỹ", // Always visible
-  },
+  // {
+  //   icon: FolderIcon,
+  //   label: t('lottery.budget'),
+  //   screen: <BudgetScreen />,//tu them vao
+  //   permission: "Ngân Quỹ", // Always visible
+  // },
   {
     icon: User,
     label: t('lottery.another'),
@@ -188,11 +188,11 @@ const BottomTab = () => {
       <Box className="flex-1">{activeScreen}</Box>
       <Box className="p-4 items-center w-full flex border-t border-outline-50">
 
-        <MobileBottomTabs
+        {isLoading ? <ActivityIndicator className="items-center" size="small" /> : <MobileBottomTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           bottomTabs={filteredTabs}
-        />
+        />}
       </Box>
       <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} size="md">
         <AlertDialogBackdrop />

@@ -7,14 +7,14 @@ import { RootStackParamList } from "@/src/navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 import { t } from "i18next";
-import React, { useEffect, useState } from "react";
-import { View, Pressable, ActivityIndicator, ScrollView, RefreshControl, FlatList } from "react-native";
+import React, { useCallback, useEffect, useState } from "react";
+import { View, Pressable, ActivityIndicator, RefreshControl, FlatList } from "react-native";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { useAddress } from "@/src/hooks/domain/address/use-address";
 import { useTicketReturnOrderCompany } from "@/src/hooks/domain/ticket-return-order-company/use-ticket-return-order-company";
 import { TicketReturnAtZoneByPeriodReportRes } from "@/src/hooks/domain/ticket-return-order-company/types";
 import { chain, sumBy } from "lodash";
-import { ChevronRight, FileIcon } from "lucide-react-native";
+import { FileIcon } from "lucide-react-native";
 import { toDotNumberUnit } from "../../common/util/util";
 import { Paths } from "@/src/navigation/paths";
 import { Footer } from "@expo/html-elements";
@@ -46,7 +46,7 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
     const { data: zones, isSuccess: isGetAllZoneSuccess, isLoading: isZoneLoading } = useGetProvinceCitiesQuery();
 
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const [childDatas, setChildData] = useState<TicketReturnAtZoneByPeriodReportRes[]>([]);
     const [modalVisible, setModalVisible] = useState(false);
     const [modalTotal, setModalTotal] = useState(false);
@@ -68,7 +68,7 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
         }
     }, [ticketPeriods])
 
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -318,7 +318,7 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
 
 
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    tableData && <FlatList
+                    (tableData && res) && <FlatList
                         data={tableData}
                         renderItem={renderSummaryItem}
                         keyExtractor={(item, index) => `${index}`}

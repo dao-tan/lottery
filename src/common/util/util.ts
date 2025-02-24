@@ -87,9 +87,6 @@ export const toDotNumberUnit = (value: number | null | undefined) => {
 };
 export const normalizeString = (str: string | null | undefined): string => {
     if (!str) return "";
-
-    console.log("Input:", str);
-
     const accentsMap = [
         "aàảãáạăằẳẵắặâầẩẫấậ",
         "AÀẢÃÁẠĂẰẲẴẮẶÂẦẨẪẤẬ",
@@ -111,8 +108,6 @@ export const normalizeString = (str: string | null | undefined): string => {
         const char = accentsMap[i][0];
         str = str.replace(re, char);
     }
-
-    console.log("Output:", str);
     return str.toUpperCase();
 };
   export const  handleMoney = (totalAmount: number) => {

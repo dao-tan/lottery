@@ -40,13 +40,30 @@ import { CashTransferFundOrderDetailRes, CashTransferFundOrderUpdateReq, CashTra
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import CmInput from "../../components/ui/cm-input/cm-input";
 import { useCashCountingOrder } from "../../hooks/domain/cash-counting-order/useCashCountingOrder";
+import { CashCountingOrderDetailPerformReq } from "../../hooks/domain/cash-counting-order/types";
+import { uploadAsync } from "expo-file-system";
 const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
     const [isLoadingEdit, setIsLoading] = useState<boolean>(false);
     const [tabIndex, setTabIndex] = useState(0);
     const [isEdit, setIsEdit] = useState(false);
-    const [isShare, setIsShare] = useState(false);
-    const { useCashCountingOrderDetailByIdAgency } = useCashCountingOrder();
+    const [isLoadingPerform, setIsLoadingPerform] = useState(false);
+    const { useCashCountingOrderDetailByIdAgency, useUpdateDetailStatusCashCountingOrder, useUpdateCashCountingOrderDetail } = useCashCountingOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashCountingOrderDetailByIdAgency(route.params.id);
+    const {
+        mutateAsync: updateStatusAsync,
+        isPending: isUpdatePending,
+        isSuccess: isUpdateSuccess
+    } = useUpdateDetailStatusCashCountingOrder();
+    // const {
+    //     mutateAsync: updateCashCountingOrderDetailAsync,
+    //     isPending: isUpdatePending,
+    //     isSuccess: isUpdateSuccess
+    // } = useUpdateDetailStatusCashCountingOrder();
+    let performReq: CashCountingOrderDetailPerformReq
+        = {
+        performerId: null,
+        performDate: moment().toISOString(),
+    }
     const toast = useToast()
     const [refreshing, setRefreshing] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -57,6 +74,27 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
             await refetch();
         }, 2000);
     }, []);
+    const updateDetailStatus = async () => {
+        try {
+            setIsLoadingPerform(true);
+            performReq.statusId = "CASH_COUNTING_ORDER_DETAILS_STATUS_NEW";
+            performReq.performDate = null;
+            await updateStatusAsync({ cashCountingOrderDetailId: route.params.id!, req: performReq });
+            setIsLoadingPerform(false);
+        } catch (e) {
+            setIsLoadingPerform(false);
+        }
+    }
+    const performCounting = async () => {
+        try {
+            setIsLoadingPerform(true);
+            performReq.performerId = "CASH_COUNTING_ORDER_DETAILS_STATUS_NEW";
+            await updateStatusAsync({ cashCountingOrderDetailId: route.params.id!, req: performReq });
+            setIsLoadingPerform(false);
+        } catch (e) {
+            setIsLoadingPerform(false);
+        }
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-2">
@@ -77,6 +115,26 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
                                 >
                                     {t('lottery.general')}
                                 </Text>
+                                <HStack>
+                                    {(res.statusId === 'CASH_COUNTING_ORDER_DETAILS_STATUS_NEW' || res.statusId === 'CASH_COUNTING_ORDER_DETAILS_STATUS_REJECTED') && <Button
+                                        className="mx-3"
+                                        size="md"
+                                        variant="solid"
+                                        onPress={updateDetailStatus}
+                                        disabled={isLoadingPerform}
+                                    >
+                                        {isLoadingPerform ? <ActivityIndicator className="items-center" size="small" /> : <ButtonText>{t('lottery.performCounting')}</ButtonText>}
+                                    </Button>}
+                                    {(res.statusId === 'CASH_COUNTING_ORDER_DETAILS_STATUS_NEW' || res.statusId === 'CASH_COUNTING_ORDER_DETAILS_STATUS_REJECTED') && <Button
+                                        className="mx-3"
+                                        size="md"
+                                        variant="solid"
+                                        onPress={performCounting}
+                                        disabled={isLoadingPerform}
+                                    >
+                                        {isLoadingPerform ? <ActivityIndicator className="items-center" size="small" /> : <ButtonText>{t('lottery.performCounting')}</ButtonText>}
+                                    </Button>}
+                                </HStack>
                                 <Divider />
                                 {res.cashCountingOrderCountingDetails && <FlatList
                                     scrollEnabled={false}

@@ -48,6 +48,7 @@ import * as Updates from 'expo-updates';
 import { ChildElement } from "../../hooks/domain/menu-page/types";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const RewardScreen = () => {
     const { useGetMenuPage } = useMenuPage();

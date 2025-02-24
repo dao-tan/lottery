@@ -22,7 +22,7 @@ const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
                 as={tab.icon}
                 size="xl"
                 className={`${activeTab === tab.label
-                  ? "text-typography-900"
+                  ? "text-primary"
                   : "text-typography-400"
                   }`}
               />
@@ -31,7 +31,7 @@ const MobileBottomTabs = ({ bottomTabs, activeTab, setActiveTab }: any) => {
                 numberOfLines={1}
                 ellipsizeMode="tail"
                 className={`${activeTab === tab.label
-                  ? "text-typography-900"
+                  ? "text-primary"
                   : "text-typography-400"
                   }`}
               >

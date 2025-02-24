@@ -559,7 +559,8 @@
       "tallyInformation": "Thông tin kiểm đếm",
       "moneyQuantity": "Số lượng (tờ)",
       "getAnAgent": "Lấy chi đại lý",
-      "actualTally": "Thực tế kiểm đếm"
+      "actualTally": "Thực tế kiểm đếm",
+      "performCounting": "Thực hiện kiểm đếm"
     },
     "com": {
       "redundant": "Thừa",

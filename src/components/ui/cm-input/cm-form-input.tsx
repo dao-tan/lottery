@@ -3,7 +3,7 @@ import moment from 'moment';
 import React, { useMemo, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, KeyboardTypeOptions } from 'react-native';
+import { FlatList, Keyboard, KeyboardTypeOptions, ScrollView, View } from 'react-native';
 import { Box, Button, ButtonText, Checkbox, CheckboxGroup, CheckboxIcon, CheckboxIndicator, CheckboxLabel, CheckIcon, ChevronDownIcon, HStack, Icon, Pressable, Text, Textarea, TextareaInput, VStack } from '../../ui';
 import {
     FormControl,
@@ -14,7 +14,8 @@ import {
     FormControlLabelText
 } from '../form-control';
 import { Input, InputField, InputSlot } from '../input';
-import { Select, SelectBackdrop, SelectContent, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
+import { Select, SelectBackdrop, SelectContent, SelectDragIndicator, SelectDragIndicatorWrapper, SelectIcon, SelectInput, SelectItem, SelectPortal, SelectTrigger } from '../select';
+import { normalizeString } from '../../../common/util/util';
 
 interface CmFormInputProps {
     name: string;
@@ -63,12 +64,14 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     const itemsPerPage = 10; // Số item mỗi trang
     const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
+    const [isOpen, setIsOpen] = useState(false); // Trang hiện tại
+
     // Phân trang option
 
     const filteredOptions = useMemo(() => {
         if (!searchTerm.trim()) return options;
         return options.filter((option) =>
-            option.label.toLowerCase().includes(searchTerm.toLowerCase())
+            normalizeString(option.label).toLowerCase().includes(searchTerm.toLowerCase())
         );
     }, [searchTerm, options]);
     const paginatedOptions = useMemo(() => {
@@ -96,65 +99,54 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
             case "select":
                 return (
                     <Select
-                        className={isReadOnly ? 'opacity-70' : ''}
+                        onOpen={() => setIsOpen(true)} // Mở Select khi bấm vào
+                        //  closeOnOverlayClick={true}
+                        className={isReadOnly ? "opacity-70" : ""}
                         isDisabled={isReadOnly}
                         onValueChange={(val) => {
                             onChange(val);
-                            if (onInputChange) {
-                                onInputChange(val);
-                            }
-                            setSearchTerm('');
+                            setSearchTerm("");
                         }}
-                        selectedValue={options?.find((option) => option.value === value)?.label ?? value}
+                        selectedValue={options.find((option) => option.value === value)?.label ?? value}
                     >
                         <SelectTrigger className="w-full justify-between" variant="outline" size="md">
-                            <SelectInput placeholder={t(placeholder)} />
+                            <SelectInput placeholder={placeholder} />
                             <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                         </SelectTrigger>
-                        <SelectPortal preventScroll={true}>
+                        <SelectPortal preventScroll={true} closeOnOverlayClick={true}>
                             <SelectBackdrop />
-                            <SelectContent className="max-h-[80%] min-h-[80%] overflow-y-auto text-black text-xl">
-                                <Input className='my-3 mx-3' variant="outline" size="md">
+                            <SelectContent className="max-h-[90vh] min-h-[90vh] overflow-y-auto text-black text-xl">
+                                <SelectDragIndicatorWrapper>
+                                    <SelectDragIndicator />
+                                </SelectDragIndicatorWrapper>
+                                {/* Ô tìm kiếm */}
+                                <Input className="my-3 mx-3" variant="outline" size="md">
                                     <InputField
-                                        size='md'
+                                        size="md"
                                         onChangeText={(text) => {
-                                            setSearchTerm(text);
+                                            let value = normalizeString(text);
+                                            setSearchTerm(value);
                                             setCurrentPage(1); // Reset về trang đầu
                                         }}
                                     />
                                 </Input>
-                                {paginatedOptions.length > 0 ? (
-                                    <>
-                                        {paginatedOptions.map((option, index) => (
-                                            <SelectItem key={index} label={option.label} value={option.value} />
-                                        ))}
-                                        {
-                                            options.length > 10 ? <HStack className='p-5 items-end gap-3'>
-                                                <Button
-                                                    disabled={currentPage === 1}
-                                                    onPress={() => handlePageChange("prev")}
-                                                    className="flex-1 px-3 py-1 text-sm border rounded"
-                                                >
-                                                    <ButtonText> {t("lottery.previous")}</ButtonText>
 
-                                                </Button>
-                                                <Button
-                                                    disabled={currentPage === totalPages}
-                                                    onPress={() => handlePageChange("next")}
-                                                    className="flex-1 px-3 py-1 text-sm border rounded"
-                                                >
-                                                    <ButtonText> {t("lottery.next")}</ButtonText>
-                                                </Button>
-                                            </HStack> : null
-                                        }
+                                {/* Danh sách option */}
+                                <FlatList
+                                    data={filteredOptions}
+                                    keyExtractor={(item) => item.value}
+                                    renderItem={({ item }) => (
+                                        <View className="flex-row items-center px-3">
+                                            <SelectItem label={item.label} value={item.value} />
+                                        </View>
+                                    )}
+                                    contentContainerStyle={{ paddingBottom: 10 }}
+                                />
 
-                                    </>
-                                ) : (
-                                    <></>
-                                )}
                             </SelectContent>
                         </SelectPortal>
-                    </Select>)
+                    </Select>
+                )
             case "checkbox":
                 return (
                     <Select
@@ -173,7 +165,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                             <SelectInput placeholder={t(placeholder)} />
                             <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                         </SelectTrigger>
-                     
+
                         <SelectPortal preventScroll={true}>
                             <SelectBackdrop />
                             <SelectContent className="max-h-[80%] min-h-[80%] overflow-y-auto text-black text-xl">
@@ -181,36 +173,37 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                     <InputField
                                         size='md'
                                         onChangeText={(text) => {
-                                            setSearchTerm(text);
+                                            let value = normalizeString(text);
+                                            setSearchTerm(value);
                                             setCurrentPage(1); // Reset về trang đầu
                                         }}
                                     />
-                            </Input>
-                            <CheckboxGroup
-                                  value={value || []}
-                                  onChange={(keys) => {
-                                    onChange(keys);
+                                </Input>
+                                <CheckboxGroup
+                                    value={value || []}
+                                    onChange={(keys) => {
+                                        onChange(keys);
                                         if (onInputChange) {
                                             onInputChange(keys);
                                         }
-                                  }}
+                                    }}
                                 >
-                                {paginatedOptions.length > 0 ? (<>
-                                    {paginatedOptions.map((option, index) => (
-                                        <Box key={index} className="flex items-center p-2">
-                                            <Checkbox value={option.value}>
-                                                <CheckboxIndicator>
-                                                    <CheckboxIcon as={CheckIcon} />
-                                                </CheckboxIndicator>
-                                                <CheckboxLabel>{option.label}</CheckboxLabel>
-                                            </Checkbox>
-                                        </Box>)
-                                    )}
-                                </>) : null}
-                            </CheckboxGroup>
+                                    {filteredOptions.length > 0 ? (<>
+                                        {filteredOptions.map((option, index) => (
+                                            <Box key={index} className="flex items-center p-2">
+                                                <Checkbox value={option.value}>
+                                                    <CheckboxIndicator>
+                                                        <CheckboxIcon as={CheckIcon} />
+                                                    </CheckboxIndicator>
+                                                    <CheckboxLabel>{option.label}</CheckboxLabel>
+                                                </Checkbox>
+                                            </Box>)
+                                        )}
+                                    </>) : null}
+                                </CheckboxGroup>
                             </SelectContent>
                         </SelectPortal>
-                </Select>
+                    </Select>
                 )
             case "datepicker":
                 return (

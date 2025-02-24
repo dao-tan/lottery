@@ -1,4 +1,5 @@
 export const enum Paths {
+  BottomTab='BottomTab',
   SignIn = 'SignIn',
   Feedback='Feedback',
     SignUp = 'SignUp',

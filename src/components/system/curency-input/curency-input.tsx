@@ -107,7 +107,7 @@ const CurrencyInput: React.FC<CurrencyInputProps> = ({
             <TextInput
                 maxLength={15}
                 editable={!isDisabled}
-                className={className}
+                className={'w-full'}
                 value={inputValue}
                 onChangeText={handleChange}
                 placeholder={placeholder}

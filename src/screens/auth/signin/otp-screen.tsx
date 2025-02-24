@@ -200,6 +200,7 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                             render={({ field: { onChange, onBlur, value } }) => (
                                 <Input>
                                     <InputField
+                                        className="text-xl"
                                         maxLength={6}
                                         placeholder={t('lottery.inputOtpCode')}
                                         value={value}

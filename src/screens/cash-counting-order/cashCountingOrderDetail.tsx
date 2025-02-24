@@ -502,14 +502,6 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                 )}
                 {tabIndex == 1 && (
                     <VStack className="flex-1 gap-2">
-                        <Button
-                            className="mx-3"
-                            size="md"
-                            variant="solid"
-                            onPress={() => navigateToCashDepositOder(res.cashTransferFundOrderId)}
-                        >
-                            <ButtonText>{t('lottery.add')}</ButtonText>
-                        </Button>
                         <FlatList
                             data={cashCountingOrderDetailRes}
                             renderItem={({ item, index }) => {

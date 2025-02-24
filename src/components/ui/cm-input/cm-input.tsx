@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CalendarIcon } from 'lucide-react-native';
 import { FormControl, FormControlLabel, FormControlLabelText } from '../form-control';
 import { Input, InputField, InputSlot } from '../input';
@@ -6,6 +6,8 @@ import {
     Select,
     SelectBackdrop,
     SelectContent,
+    SelectDragIndicator,
+    SelectDragIndicatorWrapper,
     SelectIcon,
     SelectInput,
     SelectItem,
@@ -15,8 +17,8 @@ import {
 import CalendarPicker from '../../system/calendar/calendar';
 import { Button, ButtonText, ChevronDownIcon, HStack, Icon } from '../../ui'
 import { t } from 'i18next';
-import { isNullOrWhiteSpace } from "@/src/common/util/util";
-import { KeyboardTypeOptions, Pressable } from 'react-native';
+import { isNullOrWhiteSpace, normalizeString } from "@/src/common/util/util";
+import { FlatList, KeyboardTypeOptions, Pressable, View } from 'react-native';
 
 interface CmInputProps {
     className: string;
@@ -89,10 +91,10 @@ const CmInput: React.FC<CmInputProps> = ({
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
     // Phân trang option
 
-    const filteredOptions = React.useMemo(() => {
+    const filteredOptions = useMemo(() => {
         if (!searchTerm.trim()) return options;
         return options.filter((option) =>
-            option.label.toLowerCase().includes(searchTerm.toLowerCase())
+            normalizeString(option.label).toLowerCase().includes(searchTerm.toLowerCase())
         );
     }, [searchTerm, options]);
     const paginatedOptions = React.useMemo(() => {
@@ -120,55 +122,99 @@ const CmInput: React.FC<CmInputProps> = ({
                     {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
                 </FormControlLabel>}
             {type === "select" ? (
+                // <Select
+                //     onValueChange={(val) => handleChange(val)}
+                //     selectedValue={options?.find((option) => {
+                //         return option.value === defaultValue
+                //     })?.label ?? value}
+                // >
+                //     <SelectTrigger className="w-full justify-between" variant="outline" size="md">
+                //         <SelectInput placeholder={t(placeholder)} />
+                //         <Icon className="mr-3" as={ChevronDownIcon} size="md" />
+                //     </SelectTrigger>
+                //     <SelectPortal>
+                //         <SelectBackdrop />
+                //         <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
+                //             <Input className='my-3 mx-3' variant="outline" size="md">
+                //                 <InputField onChangeText={(text) => {
+                //                     setSearchTerm(text);
+                //                     setCurrentPage(1); // Reset về trang đầu
+                //                 }}
+                //                 />
+                //             </Input>
+                //             {paginatedOptions.length > 0 ? (
+                //                 <>
+                //                     {paginatedOptions.map((option, index) => (
+                //                         <SelectItem key={index} label={option.label} value={option.value} />
+                //                     ))}
+                //                     {
+                //                         options.length > 10 ? <HStack className='py-5 items-end gap-3'>
+                //                             {currentPage > 1 && <Button
+                //                                 disabled={currentPage === 1}
+                //                                 onPress={() => handlePageChange("prev")}
+                //                                 className="flex-1 px-3 py-1 text-sm border rounded"
+                //                             >
+                //                                 <ButtonText> {t("lottery.previous")}</ButtonText>
+
+                //                             </Button>}
+                //                             <Button
+                //                                 disabled={currentPage === totalPages}
+                //                                 onPress={() => handlePageChange("next")}
+                //                                 className="flex-1 px-3 py-1 text-sm border rounded"
+                //                             >
+                //                                 <ButtonText> {t("lottery.next")}</ButtonText>
+                //                             </Button>
+                //                         </HStack> : null
+                //                     }
+
+                //                 </>
+                //             ) : (
+                //                 <></>
+                //             )}
+                //         </SelectContent>
+                //     </SelectPortal>
+                // </Select>
                 <Select
-                    onValueChange={(val) => handleChange(val)}
-                    selectedValue={options?.find((option) => {
-                        return option.value === defaultValue
-                    })?.label ?? value}
+                    //  closeOnOverlayClick={true}
+                    className={isReadOnly ? "opacity-70" : ""}
+                    isDisabled={isReadOnly}
+                    onValueChange={(val) => { handleChange(val); setSearchTerm('') }}
+                    selectedValue={options.find((option) => option.value === value)?.label ?? value}
                 >
                     <SelectTrigger className="w-full justify-between" variant="outline" size="md">
-                        <SelectInput placeholder={t(placeholder)} />
+                        <SelectInput placeholder={placeholder} />
                         <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                     </SelectTrigger>
-                    <SelectPortal>
+                    <SelectPortal preventScroll={true} closeOnOverlayClick={true}>
                         <SelectBackdrop />
-                        <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
-                            <Input className='my-3 mx-3' variant="outline" size="md">
-                                <InputField onChangeText={(text) => {
-                                    setSearchTerm(text);
-                                    setCurrentPage(1); // Reset về trang đầu
-                                }}
+                        <SelectContent className="max-h-[90vh] min-h-[90vh] overflow-y-auto text-black text-xl">
+                            <SelectDragIndicatorWrapper>
+                                <SelectDragIndicator />
+                            </SelectDragIndicatorWrapper>
+                            {/* Ô tìm kiếm */}
+                            <Input className="my-3 mx-3" variant="outline" size="md">
+                                <InputField
+                                    size="md"
+                                    onChangeText={(text) => {
+                                        let value = normalizeString(text);
+                                        setSearchTerm(value);
+                                        setCurrentPage(1); // Reset về trang đầu
+                                    }}
                                 />
                             </Input>
-                            {paginatedOptions.length > 0 ? (
-                                <>
-                                    {paginatedOptions.map((option, index) => (
-                                        <SelectItem key={index} label={option.label} value={option.value} />
-                                    ))}
-                                    {
-                                        options.length > 10 ? <HStack className='py-5 items-end gap-3'>
-                                            {currentPage > 1 && <Button
-                                                disabled={currentPage === 1}
-                                                onPress={() => handlePageChange("prev")}
-                                                className="flex-1 px-3 py-1 text-sm border rounded"
-                                            >
-                                                <ButtonText> {t("lottery.previous")}</ButtonText>
 
-                                            </Button>}
-                                            <Button
-                                                disabled={currentPage === totalPages}
-                                                onPress={() => handlePageChange("next")}
-                                                className="flex-1 px-3 py-1 text-sm border rounded"
-                                            >
-                                                <ButtonText> {t("lottery.next")}</ButtonText>
-                                            </Button>
-                                        </HStack> : null
-                                    }
+                            {/* Danh sách option */}
+                            <FlatList
+                                data={filteredOptions}
+                                keyExtractor={(item) => item.value}
+                                renderItem={({ item }) => (
+                                    <View className="flex-row items-center px-3">
+                                        <SelectItem label={item.label} value={item.value} />
+                                    </View>
+                                )}
+                                contentContainerStyle={{ paddingBottom: 10 }}
+                            />
 
-                                </>
-                            ) : (
-                                <></>
-                            )}
                         </SelectContent>
                     </SelectPortal>
                 </Select>
