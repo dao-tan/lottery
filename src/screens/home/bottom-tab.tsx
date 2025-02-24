@@ -147,7 +147,6 @@ const BottomTab = () => {
         const update = await Updates.checkForUpdateAsync();
         if (update.isAvailable) {
           setIsDialogOpen(true);
-
         } else {
           console.log('Ứng dụng chưa có gì mới');
         }
@@ -161,9 +160,6 @@ const BottomTab = () => {
   useEffect(() => {
     checkForUpdates();
   }, []);
-  // useEffect(() => {
-  //   if (isGetMenuSuccess && filteredTabs.length > 0) setActiveTab(filteredTabs[0].label)
-  // }, [filteredTabs, isGetMenuSuccess]);
   const handleUpdate = async () => {
     try {
       setIsLoadingUpdate(true)
