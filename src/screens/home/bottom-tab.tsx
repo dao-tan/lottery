@@ -155,6 +155,7 @@ const BottomTab = () => {
     } catch (e) {
       setIsDialogOpen(false);
       console.error('Error checking for updates:', e);
+      alert(e);
     }
   };
 
