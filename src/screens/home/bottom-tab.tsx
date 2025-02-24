@@ -66,12 +66,12 @@ const bottomTabs = [
     screen: <ReportScreen />,//tu them vao
     permission: 'nav.reports', // Always visible
   },
-  // {
-  //   icon: FolderIcon,
-  //   label: t('lottery.budget'),
-  //   screen: <BudgetScreen />,//tu them vao
-  //   permission: "Ngân Quỹ", // Always visible
-  // },
+  {
+    icon: FolderIcon,
+    label: t('lottery.budget'),
+    screen: <BudgetScreen />,//tu them vao
+    permission: "Ngân Quỹ", // Always visible
+  },
   {
     icon: User,
     label: t('lottery.another'),
@@ -155,7 +155,6 @@ const BottomTab = () => {
     } catch (e) {
       setIsDialogOpen(false);
       console.error('Error checking for updates:', e);
-      alert(e);
     }
   };
 
