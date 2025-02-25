@@ -150,6 +150,7 @@ import CreateCashDepositOrder from "../src/screens/cash-deposit-order/createCash
 import CashCountingOrder from "../src/screens/cash-counting-order/cashCountingOrder";
 import DetailCashCountingOrder from "../src/screens/cash-counting-order/cashCountingOrderDetail";
 import DetailCashCountingOrderAgency from "../src/screens/cash-counting-order/cashCountingOrderDetailAgency";
+import CashSummaryOrder from "@/src/screens/cash-summary-order/cashSummaryOrder";
 
 
 export const queryClient = new QueryClient({
@@ -385,6 +386,10 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.DetailCashCountingOrder} component={DetailCashCountingOrder} />
                                         <Stack.Screen name={Paths.DetailCashCountingOrderAgency} component={DetailCashCountingOrderAgency} />
 
+                                        { /*Phiếu tổng hợp bảng kê tiền mặt*/}
+                                        <Stack.Screen name={Paths.CashSummaryOrder} component={CashSummaryOrder} />
+                                        {/* <Stack.Screen name={Paths.DetailCashSummaryOrder} component={DetailCashSummaryOrder} />
+                                        <Stack.Screen name={Paths.CreateCashSummaryOrder} component={CreateCashSummaryOrder} /> */}
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

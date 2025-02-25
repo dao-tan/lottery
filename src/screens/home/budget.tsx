@@ -27,6 +27,7 @@ import {
     BarChartBigIcon,
     BookCheckIcon,
     BookOpenIcon,
+    CircleDollarSign,
     CircleDollarSignIcon,
     ClipboardPenIcon,
     CreditCardIcon,
@@ -81,6 +82,18 @@ const BudgetScreen = () => {
             path: Paths.CashCountingOrder,
             link: "/cash-counting-orders"
         },
+        {
+            icon: CircleDollarSign,
+            label: t('lottery.cashSummaryOrder'),
+            path: Paths.CashSummaryOrder,
+            link: "/cash-summary-order"
+        },
+        // {
+        //     icon: TruckIcon,
+        //     label: "Phiếu bàn\ngiao BKVT",
+        //     path: Paths.TicketRewardOrderDeliverScreen,
+        //     link: "/ticket-rewarded-order-delivery"
+        // },
 
     ];
     const [isDialogOpen, setIsDialogOpen] = useState(false);
