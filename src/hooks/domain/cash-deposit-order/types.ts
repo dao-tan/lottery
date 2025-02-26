@@ -108,3 +108,17 @@ export interface CashDepositOrderDetailUpdateReq {
 export interface CashDepositOrderStatusUpdateReq {
     statusId: string;
 }
+export interface CashDifferenceSummaryReportRes {
+    agencyId: string | null;
+    agencyName: string | null;
+    province: string | null;
+    cashDepositTotalAmount: number | null;
+    actualTotalAmount: number | null;
+    surplusTotalAmount: number | null;
+    misingTotalAmount: number | null;
+    counterfeitMoney: number | null;
+    calcNextPayment50kPlusRedundant: number | null;
+    calcNextPayment50kPlusLack: number | null;
+    treasuryAdjustUnder50kRedundant: number | null;
+    treasuryAdjustUnder50kLack: number | null;
+}

@@ -25,6 +25,7 @@ import {
     BarChart2Icon,
     BarChart4Icon,
     BarChartBigIcon,
+    BarChartIcon,
     BookCheckIcon,
     BookOpenIcon,
     CircleDollarSignIcon,
@@ -75,13 +76,27 @@ const BudgetScreen = () => {
             path: Paths.CashTransferFundOrder,
             link: "/cash-transfer-fund-order"
         },
+        // Biên bản kiểm đếm tiền mặt
         {
             icon: TruckIcon,
             label: t('lottery.cashCountingOrder'),
             path: Paths.CashCountingOrder,
             link: "/cash-counting-orders"
         },
-
+        // Biên bản kiểm đếm tiền mặt
+        {
+            icon: BarChartIcon,
+            label: t('lottery.cashDifferenceSummaryReport'),
+            path: Paths.CashDifferenceSummaryReport,
+            link: "/cash-difference-summary-report"
+        },
+        //Báo cáo xác nhận kiểm đếm tiền mặt
+        {
+            icon: BarChart2Icon,
+            label: t('lottery.cashCountConfirmationReport'),
+            path: Paths.CashCountConfirmationReport,
+            link: "/cash-count-confirmation-report"
+        },
     ];
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const filteredOptions = filterOptionsBasedOnPermissions({

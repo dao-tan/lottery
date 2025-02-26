@@ -6,7 +6,7 @@ import { ProcessLogRes } from '../hooks/domain/request/types';
 export type RootStackParamList = {
   [Paths.SignIn]: undefined;
   [Paths.Feedback]: undefined;
-    [Paths.SignUp]: undefined;
+  [Paths.SignUp]: undefined;
   [Paths.Home]: undefined;
   [Paths.OtpScreen]: { phoneNumber: string };
   [Paths.ProfileDetailScreen]: { userDetailRes: UserRes }
@@ -122,7 +122,7 @@ export type RootStackParamList = {
   // Báo cáo kế hoạch phân phối vé xổ số truyền thống
   [Paths.TicketDistributionPlanReportScreen]: undefined;
   // Kiểm tra kết quả
-  [Paths.TicketChecking] : { id: string };
+  [Paths.TicketChecking]: { id: string };
 
   //Báo cáo tổng hợp kết quả tiêu thụ vé
   [Paths.TicketConsumptionResultSummaryReportScreen]: { id: string };
@@ -131,16 +131,16 @@ export type RootStackParamList = {
   [Paths.TicketRewardDetailReportScreen]: { id: string };
   //
   [Paths.RewardAuthorizationReport]: undefined;
-    //Báo cáo Bảng kê chi tiết vé trả lại
-    [Paths.TicketReturnCountingByAgencyReportScreen]: undefined;
+  //Báo cáo Bảng kê chi tiết vé trả lại
+  [Paths.TicketReturnCountingByAgencyReportScreen]: undefined;
   //Báo cáo chi tiết Kiểm đếm vé trả lại
   [Paths.DetailedReportTallyingReturnedTickets]: undefined;
   //Báo cáo tiêu thụ kỳ vé
   [Paths.TicketPeriodReport]: undefined;
 
   // Phiếu tổng hợp vé trúng đã kiểm đếm
-  [Paths.AggregateCountedTicketOrderScreen] : undefined;
-  [Paths.DetailAggregateCountedTicketOrderScreen] : { id: string };
+  [Paths.AggregateCountedTicketOrderScreen]: undefined;
+  [Paths.DetailAggregateCountedTicketOrderScreen]: { id: string };
   //Báo cáo tiêu thụ kỳ vé
   [Paths.TicketPeriodReport]: undefined;
   //Báo cáo tổng hợp trả thưởng
@@ -154,18 +154,23 @@ export type RootStackParamList = {
   //Danh mục loại tiền
   [Paths.MoneyType]: undefined;
   //
-  [Paths.CashDepositOrder]:undefined;
+  [Paths.CashDepositOrder]: undefined;
   [Paths.DetailCashDepositOrder]: { id: string };
-  [Paths.CreateCashDepositOrder]: { action: Actions, id?: string , type?:string , cashTransferFundOrderId?:string};
- //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
- [Paths.CashTransferFundOrder]:undefined;
+  [Paths.CreateCashDepositOrder]: { action: Actions, id?: string, type?: string, cashTransferFundOrderId?: string };
+  //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
+  [Paths.CashTransferFundOrder]: undefined;
   [Paths.DetailCashTransferFundOrder]: { id: string };
   [Paths.CreateCashTransferFundOrder]: { action: Actions, id?: string };
-//Biên bản tổng hợp bàn giao tiền mặt vào quỹ
- [Paths.CashCountingOrder]:undefined;
+  //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
+  [Paths.CashCountingOrder]: undefined;
   [Paths.DetailCashCountingOrder]: { id: string };
   [Paths.CreateCashCountingOrder]: { action: Actions, id?: string };
   [Paths.DetailCashCountingOrderAgency]: { id: string };
+  //Báo cáo tổng hợp chênh lệch tiền mặt thực kiểm so bảng kê
+  [Paths.CashDifferenceSummaryReport]: undefined;
+  //Báo cáo xác nhận kiểm đếm tiền mặt
+  [Paths.CashCountConfirmationReport]: undefined;
+
 };
 
 

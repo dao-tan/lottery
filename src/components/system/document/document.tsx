@@ -18,8 +18,8 @@ import { RootStackParamList } from "../../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 // import { compressImage } from "./compress-file";
-import * as DocumentPicker from 'expo-document-picker';
-import * as ImageManipulator from 'expo-image-manipulator';
+// import * as DocumentPicker from 'expo-document-picker';
+// import * as ImageManipulator from 'expo-image-manipulator';
 import CustomAlertDialog from "../../ui/custom_dialog/custom_dialog";
 import { Platform } from "react-native";
 interface CustomCmProcessProps {
@@ -68,30 +68,30 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
 
         });
         if (!result.canceled) {
-            const manipResult = await ImageManipulator.manipulateAsync(
-                result.assets[0].uri,
-                [],
-                { compress: 0.0, format: ImageManipulator.SaveFormat.PNG }
-            )
-            const file = {
-                uri: manipResult.uri, // URI từ file nén
-                name: result.assets[0].fileName ?? uuid.v4(), // Tên file
-                type: 'image/jpeg', // MIME type
-            };
-            const originalUri = result.assets[0];
-            var res = await uploadDocument({ body: file });
-            let item = {
-                fileName: file.name,
-                fileSize: originalUri.fileSize,
-                fileTypeId: 'image/png',
-                remark: '',
-                pageFileId: uuid.v4(),
-                filePath: res,
-                pageId: pageId,
-                pageKey: pageKey,
-            };
-            setNewFileReq([item, ...newFileReq])
-            setFileReq([item, ...fileReq])
+            // const manipResult = await ImageManipulator.manipulateAsync(
+            //     result.assets[0].uri,
+            //     [],
+            //     { compress: 0.0, format: ImageManipulator.SaveFormat.PNG }
+            // )
+            // const file = {
+            //     uri: manipResult.uri, // URI từ file nén
+            //     name: result.assets[0].fileName ?? uuid.v4(), // Tên file
+            //     type: 'image/jpeg', // MIME type
+            // };
+            // const originalUri = result.assets[0];
+            // var res = await uploadDocument({ body: file });
+            // let item = {
+            //     fileName: file.name,
+            //     fileSize: originalUri.fileSize,
+            //     fileTypeId: 'image/png',
+            //     remark: '',
+            //     pageFileId: uuid.v4(),
+            //     filePath: res,
+            //     pageId: pageId,
+            //     pageKey: pageKey,
+            // };
+            // setNewFileReq([item, ...newFileReq])
+            // setFileReq([item, ...fileReq])
         }
     };
     const ImageLibrary = async () => {
@@ -105,65 +105,65 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
             base64: false,
         });
         if (!result.canceled && result.assets.length > 0) {
-            const manipResult = await ImageManipulator.manipulateAsync(
-                result.assets[0].uri,
-                [],
-                { compress: 0.0, format: ImageManipulator.SaveFormat.PNG }
-            )
-            console.log(result.assets[0]);
+            // const manipResult = await ImageManipulator.manipulateAsync(
+            //     result.assets[0].uri,
+            //     [],
+            //     { compress: 0.0, format: ImageManipulator.SaveFormat.PNG }
+            // )
+            // console.log(result.assets[0]);
 
-            const file = {
-                uri: manipResult.uri, // URI từ file nén
-                name: result.assets[0].fileName ?? uuid.v4(), // Tên file
-                type: 'image/jpeg', // MIME type
-            };
-            const originalUri = result.assets[0];
-            var res = await uploadDocument({ body: file });
-            let item = {
-                fileName: file.name,
-                fileSize: originalUri.fileSize,
-                fileTypeId: 'image/png',
-                remark: '',
-                pageFileId: uuid.v4(),
-                filePath: res,
-                pageId: pageId,
-                pageKey: pageKey,
-            };
-            console.log(res);
+            // const file = {
+            //     uri: manipResult.uri, // URI từ file nén
+            //     name: result.assets[0].fileName ?? uuid.v4(), // Tên file
+            //     type: 'image/jpeg', // MIME type
+            // };
+            // const originalUri = result.assets[0];
+            // var res = await uploadDocument({ body: file });
+            // let item = {
+            //     fileName: file.name,
+            //     fileSize: originalUri.fileSize,
+            //     fileTypeId: 'image/png',
+            //     remark: '',
+            //     pageFileId: uuid.v4(),
+            //     filePath: res,
+            //     pageId: pageId,
+            //     pageKey: pageKey,
+            // };
+            // console.log(res);
 
-            setNewFileReq([item, ...newFileReq])
-            setFileReq([item, ...fileReq])
+            // setNewFileReq([item, ...newFileReq])
+            // setFileReq([item, ...fileReq])
         }
     };
     const pickFile = () => {
-        DocumentPicker.getDocumentAsync({ type: '*/*' }).then(async (res) => {
-            if (res.assets) {
-                let filePicked = res.assets[0]
-                if (filePicked.size && filePicked.size <= 20 * 1024 * 1024) { // Check if file size is less than or equal to 20MB
-                    const file = {
-                        uri: filePicked.uri, // URI từ file nén
-                        name: filePicked.name || '', // Tên file
-                        type: filePicked.mimeType || 'application/octet-stream', // MIME type
-                    };
-                    var data = await uploadDocument({ body: file })
-                    let item = {
-                        fileName: file.name,
-                        fileSize: filePicked.size,
-                        fileTypeId: 'image/jpg',
-                        remark: '',
-                        pageFileId: uuid.v4(),
-                        filePath: data,
-                        pageId: pageId,
-                        pageKey: pageKey,
-                    };
-                    // setImage([data, ...image]);
-                    setNewFileReq([item, ...newFileReq])
-                    setFileReq([item, ...fileReq]);
-                } else {
-                    alert(t('lottery.fileSizeIsTooLarge'));
-                }
-            }
-        });
+        // DocumentPicker.getDocumentAsync({ type: '*/*' }).then(async (res) => {
+        //     if (res.assets) {
+        //         let filePicked = res.assets[0]
+        //         if (filePicked.size && filePicked.size <= 20 * 1024 * 1024) { // Check if file size is less than or equal to 20MB
+        //             const file = {
+        //                 uri: filePicked.uri, // URI từ file nén
+        //                 name: filePicked.name || '', // Tên file
+        //                 type: filePicked.mimeType || 'application/octet-stream', // MIME type
+        //             };
+        //             var data = await uploadDocument({ body: file })
+        //             let item = {
+        //                 fileName: file.name,
+        //                 fileSize: filePicked.size,
+        //                 fileTypeId: 'image/jpg',
+        //                 remark: '',
+        //                 pageFileId: uuid.v4(),
+        //                 filePath: data,
+        //                 pageId: pageId,
+        //                 pageKey: pageKey,
+        //             };
+        //             // setImage([data, ...image]);
+        //             setNewFileReq([item, ...newFileReq])
+        //             setFileReq([item, ...fileReq]);
+        //         } else {
+        //             alert(t('lottery.fileSizeIsTooLarge'));
+        //         }
+        //     }
+        // });
     }
 
 

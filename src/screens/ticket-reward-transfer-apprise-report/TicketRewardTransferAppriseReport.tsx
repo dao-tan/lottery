@@ -12,6 +12,7 @@ import { getDefaultDates } from '../../common/time/time';
 import { useTicketTransferExpertise } from '../../hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order';
 import { QuantityByPrizeStructureDetailRes, StubsCompareReportRes } from '../../hooks/domain/ticket-comparison/types';
 import moment from 'moment';
+import { orderBy } from 'lodash';
 const sortOrder = [
     'REWARD_TYPE_8',
     'REWARD_TYPE_7',
@@ -57,6 +58,12 @@ const TicketRewardTransferAppriseReport = () => {
     const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
 
     const [selected, setSelected] = useState<StubsCompareReportRes>(null)
+    const [result, setResult] = useState<{
+        data: StubsCompareReportRes[];
+        total: number;
+        dynamicColumns: { prizeStructureDetailId: string, name: string, prizePrice: number }[];
+        colSpanCount: number;
+    }>(null);
 
     // @ ------------------ Hooks ------------------ @ //
     const onRefresh = useCallback(() => {
@@ -81,7 +88,7 @@ const TicketRewardTransferAppriseReport = () => {
         }
     }, [isGetByTicketTypeIdSuccess, ticketTypePrices])
     const totalPriceReward = (): number => {
-        return res.reduce(
+        return result.data.reduce(
             (total, data) => total + (data.totalPrice || 0),
             0
         );
@@ -90,7 +97,52 @@ const TicketRewardTransferAppriseReport = () => {
         let total = totalPriceReward();
         return (price * 100) / total;
     }
+    const generateDynamicColumns = (data: StubsCompareReportRes[]) => {
+        let total = 0;
+        let dynamicColumns = [];
+        const columnsSet = new Set();
 
+        data.forEach((kyVe) => {
+            total += kyVe.totalPrice;
+
+            kyVe.quantityByRewardType.forEach((type) => {
+                const columnKey = `${type.prizeStructureName}-${type.prizeStructureValue}`;
+                if (!columnsSet.has(columnKey)) {
+                    columnsSet.add(columnKey);
+                    dynamicColumns.push({
+                        prizeStructureDetailId: type.prizeStructureDetailId,
+                        name: type.prizeStructureName,
+                        prizePrice: type.prizeStructureValue,
+                    });
+                }
+            });
+        });
+
+        const colSpanCount = dynamicColumns.length;
+
+        return { data, total, dynamicColumns, colSpanCount };
+    };
+    useEffect(() => {
+        if (res && getReportSuccess) {
+            let data = generateDynamicColumns(res);
+            console.log('data', data);
+            setResult(data);
+        }
+    }, [getReportSuccess, res])
+    const findQuantityByPrizeStructureDetailId = (
+        prizeStructureDetailId: string,
+        list: QuantityByPrizeStructureDetailRes[]
+    ) => {
+        const foundReward = list.find(
+            (reward) => reward.prizeStructureDetailId === prizeStructureDetailId
+        );
+
+        if (!foundReward) {
+            return 0;
+        }
+
+        return foundReward.quantity;
+    }
     const renderSummaryItem = ({ item, index }: { item: StubsCompareReportRes; index: number }) => (
         <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
             <HStack className="gap-2">
@@ -201,16 +253,19 @@ const TicketRewardTransferAppriseReport = () => {
                     />
                 </HStack>
 
-                {isLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    res && <FlatList
-                        data={res}
+                {isLoading || isTicketTypeLoading ? (
+                    <ActivityIndicator className="items-center" size="small" />
+                ) : isError ? (
+                    <Refresh onPress={refetch} />
+                ) : result && result.data && getReportSuccess ? ( // Kiểm tra result trước
+                    <FlatList
+                        data={result.data}
                         renderItem={renderSummaryItem}
                         keyExtractor={(item, index) => `${index}`}
                         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-                    >
+                    />
+                ) : null}
 
-                    </FlatList>
-                )}
 
             </VStack>
 
@@ -278,7 +333,7 @@ const TicketRewardTransferAppriseReport = () => {
             </Actionsheet>}
             {showDetail && <Actionsheet isOpen={showDetail} onClose={handleClose}>
                 <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+                <ActionsheetContent className="max-h-[90vh] min-h-[90vh] overflow-y-auto text-black text-xl">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
@@ -302,7 +357,7 @@ const TicketRewardTransferAppriseReport = () => {
                         </HStack>
                     </VStack>
 
-                    <VStack className="py-5 gap-2 w-full">
+                    <VStack className="py-5 gap-2 w-full flex-1">
                         <HStack className="gap-2 justify-between">
                             <VStack className="gap-2">
                                 <Text
@@ -321,20 +376,25 @@ const TicketRewardTransferAppriseReport = () => {
                             </VStack>
                         </HStack>
                         <FlatList
-                            data={selected.quantityByRewardType}
+                            data={orderBy(result.dynamicColumns, 'prizePrice', 'asc')}
+                            // data={selected.quantityByRewardType}
                             renderItem={({ item, index }) => (<HStack key={index} className="gap-2 py-5 justify-between">
                                 <VStack className="gap-2">
                                     <Text
                                         className="font-medium "
                                     >
-                                        {item.prizeStructureValue ? toDotNumberUnit(item.prizeStructureValue) : '_'}
+                                        {item.prizePrice ? toDotNumberUnit(item.prizePrice) : '_'}
                                     </Text>
                                 </VStack>
                                 <VStack className="gap-2">
                                     <Text
                                         className="font-medium"
                                     >
-                                        {item.quantity ? toDotNumberUnit(item.quantity) : '_'}
+                                        {/* {item.quantity ? toDotNumberUnit(item.quantity) : '_'} */}
+                                        {
+                                            findQuantityByPrizeStructureDetailId(item.prizeStructureDetailId,
+                                                selected.quantityByRewardType) ? (toDotNumberUnit(findQuantityByPrizeStructureDetailId(item.prizeStructureDetailId,
+                                                    selected.quantityByRewardType))) : "-"}
                                     </Text>
                                 </VStack>
                             </HStack>)}

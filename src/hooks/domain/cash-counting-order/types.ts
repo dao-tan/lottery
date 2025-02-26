@@ -85,7 +85,6 @@ export interface CashCountingOrderDetailRes {
     cashCountingOrderCountingDetails: CashCountingOrderCountingDetailRes[];
     cashCountingOrderSurplusMissingDetails: CashCountingOrderSurplusMissingDetailRes[];
 }
-
 export interface CashCountingOrderDetailReq {
     cashCountingOrderDetailId?: string;
     cashCountingOrderId?: string;
@@ -107,12 +106,12 @@ export interface CashCountingOrderDetailReq {
     reviewer2?: string;
     review2Date?: string;
     reason?: string;
+    isReviewerApproved?: boolean;
     cashPaymentOrders?: CashPaymentOrderRes[];
     cashCountingOrderCounterfeitMoneyDetails?: CashCountingOrderCounterfeitMoneyDetailReq[];
     cashCountingOrderCountingDetails?: CashCountingOrderCountingDetailReq[];
     cashCountingOrderSurplusMissingDetails?: CashCountingOrderSurplusMissingDetailReq[];
 }
-
 export interface CashCountingOrderMemberReq {
     cashCountingOrderMemberId: string;
     cashCountingOrderId?: string;
@@ -226,8 +225,6 @@ export interface CashCountConfirmationReportRes {
     cashDepositOrderId?: string;
     agencyId?: string;
     agencyName?: string;
-    // provinceId?: string;
-    // provinceName?: string;
     cashDepositTotalAmount?: number;
     actualCashCounted?: number;
     surplusCash?: number;
@@ -244,4 +241,5 @@ export interface CashCountConfirmationReportRes {
     reviewer2?: string;
     review2Date?: string;
     reason?: string;
+    isReviewerApproved?: boolean;
 }

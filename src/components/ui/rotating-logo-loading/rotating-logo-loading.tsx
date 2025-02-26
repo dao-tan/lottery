@@ -2,7 +2,7 @@ import { t } from 'i18next';
 import React, { useEffect, useRef } from 'react';
 import { Animated, Image, StyleSheet } from 'react-native';
 import { Text, VStack } from '@common-ui'
-const RotatingLogoLoading = ({ size = 60, speed = 2500 }) => {
+const RotatingLogoLoading = ({ size = 70, speed = 2500 }) => {
     // Tạo Animated.Value để theo dõi giá trị quay
     const rotateValue = useRef(new Animated.Value(0)).current;
 

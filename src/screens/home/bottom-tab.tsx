@@ -45,7 +45,7 @@ const bottomTabs = [
     icon: Plus,
     label: t('lottery.ticketReturn'),
     screen: <TicketReturnScreen />,
-    permission: 'nav.rewardControl', // Requires `nav.rewardControl` permission
+    permission: 'nav.recoverUnsoldTicketsFromAgents', // Requires `nav.recoverUnsoldTicketsFromAgents` permission
   },
   {
     icon: MessageCircle,

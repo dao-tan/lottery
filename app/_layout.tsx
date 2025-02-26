@@ -150,6 +150,8 @@ import CreateCashDepositOrder from "../src/screens/cash-deposit-order/createCash
 import CashCountingOrder from "../src/screens/cash-counting-order/cashCountingOrder";
 import DetailCashCountingOrder from "../src/screens/cash-counting-order/cashCountingOrderDetail";
 import DetailCashCountingOrderAgency from "../src/screens/cash-counting-order/cashCountingOrderDetailAgency";
+import CashDifferenceSummaryReport from "../src/screens/cash-difference-summary-report/cash-difference-summary-report";
+import CashCountConfirmationReport from "../src/screens/cash-count-confirmation-report/cash-count-confirmation-report";
 
 
 export const queryClient = new QueryClient({
@@ -384,6 +386,10 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.CashCountingOrder} component={CashCountingOrder} />
                                         <Stack.Screen name={Paths.DetailCashCountingOrder} component={DetailCashCountingOrder} />
                                         <Stack.Screen name={Paths.DetailCashCountingOrderAgency} component={DetailCashCountingOrderAgency} />
+                                        {/* Báo cáo tổng hợp chênh lệch tiền mặt thực kiểm so bảng kê */}
+                                        <Stack.Screen name={Paths.CashDifferenceSummaryReport} component={CashDifferenceSummaryReport} />
+                                        {/* Báo cáo xác nhận kiểm đếm tiền mặt*/}
+                                        <Stack.Screen name={Paths.CashCountConfirmationReport} component={CashCountConfirmationReport} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

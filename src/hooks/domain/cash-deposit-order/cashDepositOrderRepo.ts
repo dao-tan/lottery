@@ -1,6 +1,6 @@
-﻿import {apiClient} from "@/src/services/instance";
-import {Response} from "@/src/hooks/response.types";
-import { AgencyCashDepositOrderRes, CashDepositOrderCreateReq, CashDepositOrderParams, CashDepositOrderRes, CashDepositOrderStatusUpdateReq, CashDepositOrderUpdateReq } from "./types";
+﻿import { apiClient } from "@/src/services/instance";
+import { Response } from "@/src/hooks/response.types";
+import { AgencyCashDepositOrderRes, CashDepositOrderCreateReq, CashDepositOrderParams, CashDepositOrderRes, CashDepositOrderStatusUpdateReq, CashDepositOrderUpdateReq, CashDifferenceSummaryReportRes } from "./types";
 
 export const CashDepositOrderRepo = {
     async getAll(filter?: CashDepositOrderParams) {
@@ -37,5 +37,35 @@ export const CashDepositOrderRepo = {
     },
     async exportToHtml(ids: string[]) {
         return (await apiClient.post<Response<string[]>>('api/cash-deposit-orders/export-html-forms', ids)).data.data;
+    },
+    async exportExcelCashDifferenceSummaryReport(filter: {
+        start?: string,
+        end?: string,
+        agencyId?: string,
+        differenceType?: string,
+    }) {
+        return (await apiClient.get<Response<string>>('api/cash-deposit-orders/export-cash-difference-summary-report-to-excel', {
+            params: { ...filter }
+        })).data.data;
+    },
+    async exportCashDifferenceSummaryReport(filter: {
+        start?: string,
+        end?: string,
+        agencyId?: string,
+        differenceType?: string,
+    }) {
+        return (await apiClient.get<Response<string>>('api/cash-deposit-orders/export-cash-difference-summary-report-to-pdf', {
+            params: { ...filter }
+        })).data;
+    },
+    async getCashDifferenceSummaryReport(filter: {
+        start?: string,
+        end?: string,
+        agencyId?: string,
+        differenceType?: string,
+    }) {
+        return (await apiClient.get<Response<CashDifferenceSummaryReportRes[]>>('api/cash-deposit-orders/cash-difference-summary-report', {
+            params: { ...filter }
+        })).data.data;
     }
 };

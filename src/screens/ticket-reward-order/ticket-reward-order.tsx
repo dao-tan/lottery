@@ -49,6 +49,7 @@ import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
 import { getDefaultDates } from "../../common/time/time";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const TicketRewardOrderScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -149,54 +150,57 @@ const TicketRewardOrderScreen = () => {
                     </Input>
                 </HStack>
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    res && <ScrollView refreshControl={
-                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                    }>
-                        <VStack className="gap-5 px-4">
-                            {res.map((item, index) => {
-                                return (
-                                    <Pressable key={index} onPress={() => navigateDetail(item.ticketRewardedOrderId)}>
-                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                            <Text
-                                                className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {t('lottery.rewardedOrder')}  #{item.ticketRewardedOrderId}
-                                            </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {item.businessAgencyName ?? item.customerName}
-                                            </Text>
-                                            <HStack className="justify-between" space="md" reversed={false} >
-                                                <Box
-                                                    // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                                                    className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
-                                                        ? "bg-gray-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
-                                                            : ""
-                                                        }`}
+                {isLoading ?
+                    // <ActivityIndicator className="items-center" size="small" />
+                    <RotatingLogoLoading />
+                    : (isError) ? <Refresh onPress={refetch} /> : (
+                        res && <ScrollView refreshControl={
+                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                        }>
+                            <VStack className="gap-5 px-4">
+                                {res.map((item, index) => {
+                                    return (
+                                        <Pressable key={index} onPress={() => navigateDetail(item.ticketRewardedOrderId)}>
+                                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                                <Text
+                                                    className="text-typography-900 text-base font-medium"
+                                                    numberOfLines={2} // Limit to 2 lines
+                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    <Text className='text-typography-0'>
-                                                        {t(item.statusName ?? '_')}
-                                                    </Text>
-                                                </Box>
-                                                <Text className="text-md text-black font-medium">
-                                                    {new Intl.NumberFormat('de-DE').format(item.totalAmount ?? 0)}
+                                                    {t('lottery.rewardedOrder')}  #{item.ticketRewardedOrderId}
                                                 </Text>
-                                            </HStack>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {item.businessAgencyName ?? item.customerName}
+                                                </Text>
+                                                <HStack className="justify-between" space="md" reversed={false} >
+                                                    <Box
+                                                        // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
+                                                        className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_REWARD_ORDER_STATUS_NEW'
+                                                            ? "bg-gray-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'TICKET_REWARD_ORDER_STATUS_DONE' ? "bg-green-600"
+                                                                : ""
+                                                            }`}
+                                                    >
+                                                        <Text className='text-typography-0'>
+                                                            {t(item.statusName ?? '_')}
+                                                        </Text>
+                                                    </Box>
+                                                    <Text className="text-md text-black font-medium">
+                                                        {new Intl.NumberFormat('de-DE').format(item.totalAmount ?? 0)}
+                                                    </Text>
+                                                </HStack>
 
-                                        </VStack>
-                                    </Pressable>
-                                );
-                            })}
-                        </VStack>
+                                            </VStack>
+                                        </Pressable>
+                                    );
+                                })}
+                            </VStack>
 
-                    </ScrollView>
-                )
+                        </ScrollView>
+                    )
                 }
             </VStack>
             <Fab
@@ -209,8 +213,8 @@ const TicketRewardOrderScreen = () => {
             </Fab>
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
-               
-                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+
+                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
@@ -277,7 +281,6 @@ const TicketRewardOrderScreen = () => {
                                     </HStack>
                                 </HStack>
                             </Pressable>
-
                             <Divider />
                         </VStack>
                     </VStack>

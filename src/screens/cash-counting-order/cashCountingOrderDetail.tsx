@@ -2,13 +2,10 @@
     Box,
     Button,
     ButtonText,
-    Center,
     Divider,
     HStack,
     Icon,
     Menu,
-    MenuItem,
-    MenuItemLabel,
     Pressable,
     ScrollView,
     Text,
@@ -18,7 +15,7 @@
     useToast
 } from "@common-ui";
 import { t } from "i18next";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Keyboard, KeyboardAvoidingView, Platform, RefreshControl, TouchableWithoutFeedback } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
@@ -34,20 +31,10 @@ import { CmDocument } from "../../components/system/document/document";
 import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { AgencyCashDepositOrderDetailRes, CashDepositOrderStatusUpdateReq } from "../../hooks/domain/cash-deposit-order/types";
-import { useCashTransferFundOrder } from "../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder";
-import { CashTransferFundOrderDetailRes, CashTransferFundOrderUpdateReq, CashTransferFundOrderUpdateStatusReq } from "../../hooks/domain/cash-transfer-fund-order/types";
-import CurrencyInput from "../../components/system/curency-input/curency-input";
-import CmInput from "../../components/ui/cm-input/cm-input";
 import { useCashCountingOrder } from "../../hooks/domain/cash-counting-order/useCashCountingOrder";
 const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
-    const [isLoadingEdit, setIsLoading] = useState<boolean>(false);
-    const [actualAmountPaidFund, setActualAmountPaidFund] = useState<number>(null);
     const [tabIndex, setTabIndex] = useState(0);
-    const [cashTransferFundOrderDetail, setCashTransferFundOrderDetail] = useState<CashTransferFundOrderDetailRes[]>([]);
-    const [isEdit, setIsEdit] = useState(false);
-    const [isShare, setIsShare] = useState(false);
-    const { useUpdateCashCountingOrder, useCashCountingOrderById, useCashCountingOrderDetail } = useCashCountingOrder();
+    const { useCashCountingOrderById, useCashCountingOrderDetail } = useCashCountingOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashCountingOrderById(route.params.id);
     const {
         data: cashCountingOrderDetailRes,
@@ -55,48 +42,13 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
         isLoading: isCashCountingOrderDetailLoading,
         refetch: getCashCountingOrderDetail
     } = useCashCountingOrderDetail(route.params.id, tabIndex === 1);
-
-    // const {
-    //     mutateAsync: updateAsync
-    // } = useUpdateCashTransferFundOrder();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    // const { mutateAsync: updateStatusCashTransferFundOrder();
     const navigateToEdit = (id: string) => {
         navigation.navigate(Paths.CreateCashTransferFundOrder, { action: Actions.Edit, id: id });
     };
     const toast = useToast()
     const [refreshing, setRefreshing] = useState(false);
     const [isDelete, setIsDelete] = useState(false);
-    const [isRecall, setIsRecall] = useState(false);
-    useEffect(() => {
-        // if (isSuccess && res) {
-        //     setCashTransferFundOrderDetail(res.details ?? []);
-        //     setActualAmountPaidFund(res.actualAmountPaidFund)
-        // }
-    }, [isSuccess, res]);
-    const handleUpdateStatus = async (status: string) => {
-        // const req = res as CashTransferFundOrderUpdateStatusReq;
-        // req.statusId = status ?? 'CASH_COUNTING_ORDER_STATUS_NEW';
-        // if (!res.cashTransferFundOrderId) {
-        //     alert('Lỗi dữ liệu, vui lòng thử lại sau');
-        // }
-        // try {
-        //     await updateStatusAsync({ id: res.cashTransferFundOrderId!, body: req });
-        //     setIsDialogOpen(false);
-        //     if (isRecall) setIsRecall(false)
-        // } catch (e) {
-        //     alert('Lỗi khởi tạo quy trình duyệt, vui lòng thử lại sau');
-        //     console.log(e);
-        // }
-    }
-    const handleDelete = async () => {
-        // if (!res.cashTransferFundOrderId) {
-        //     alert('Lỗi dữ liệu, vui lòng thử lại sau');
-        // }
-        // await deleteAsync({ id: res.cashTransferFundOrderId! });
-        // navigation.goBack();
-    }
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
@@ -104,51 +56,11 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
             await refetch();
         }, 2000);
     }, []);
-    const navigateToEditCashDepositOrder = (id: string) => {
-        navigation.navigate(Paths.CreateCashDepositOrder, { action: Actions.Edit, id: id });
-    };
-    const navigateToCashDepositOder = (cashTransferFundOrderId: string) => {
-        navigation.navigate(Paths.CreateCashDepositOrder, { action: Actions.New, type: 'ADD-DETAIL', cashTransferFundOrderId: cashTransferFundOrderId });
-    };
+
     const navigateToCashCountingOrderDetailAgency = (id: string) => {
         navigation.navigate(Paths.DetailCashCountingOrderAgency, { id: id });
     };
-    const handleUpdate = async () => {
-        // setIsLoading(true);
-        // res.details = [...cashTransferFundOrderDetail];
-        // res.actualAmountPaidFund = actualAmountPaidFundData;
-        // const req = res as CashTransferFundOrderUpdateReq;
-        // if (!req.cashTransferFundOrderId) { alert(t('Mã không tồn tại')); return; }
-        // try {
-        //     await updateAsync({ id: req.cashTransferFundOrderId!, body: req })
-        //     setIsLoading(false);
-        //     setIsEdit(!isEdit)
-        // } catch (e) {
-        //     setIsLoading(false);
-        //     alert(t('message.pleaseTryAgain'));
-        // }
 
-    }
-
-    // Hàm tính tổng theo cột
-    const sumColumn = (columnName: keyof CashTransferFundOrderDetailRes) => {
-        if (!cashTransferFundOrderDetail.length) return 0;
-        return cashTransferFundOrderDetail.reduce((total, item) => {
-            const value = item[columnName];
-            return typeof value !== 'number' || Number.isNaN(value) || value === undefined ? total : total + value;
-        }, 0);
-    };
-
-    // Tính toán tổng số tiền và số tiền thực tế phải trả
-    // const totalAmount = useMemo(() => {
-    //     if (!res) return 0; // Nếu res chưa có, trả về 0
-    //     return sumColumn("cashDepositTotalAmount") + res.advanceAmount;
-    // }, [cashTransferFundOrderDetail, res]);
-
-    // const actualAmountPaidFundData = useMemo(() => {
-    //     if (!res) return 0; // Nếu res chưa có, trả về 0
-    //     return totalAmount - sumColumn("paymentOther");
-    // }, [res, cashTransferFundOrderDetail]);
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-2">
@@ -176,8 +88,6 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                         t('lottery.diary'),
                     ]}
                     selectedIndex={tabIndex}
-                    // tintColor="#0093D8" // Màu tab được chọn
-                    // backgroundColor="#F3F4F6" // Màu nền cho toàn bộ
                     onChange={
                         setTabIndex}
                 />
@@ -245,7 +155,7 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                                             >
                                                 {t('lottery.status')}
                                             </Text>
-                                            <StatusMenu statusName={res?.statusName} statusId={res?.statusId} onStatusChange={handleUpdateStatus} />
+                                            <StatusMenu statusName={res?.statusName} statusId={res?.statusId} onStatusChange={null} />
                                         </VStack>
                                     </HStack>
                                     <HStack className="gap-2">
@@ -485,16 +395,18 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                                                                 {item?.remark ?? '_'}
                                                             </Text>
                                                         </VStack>
-                                                        <Text className="text-slate-800 font-semibold text-md italic"
-                                                        >
-                                                            {t('lottery.actualAmountPaidFund')}(7=1-3): {res.actualAmountPaidFund ? toDotNumberUnit(res.actualAmountPaidFund) : '_'}({res.actualAmountPaidFund ? handleMoney(res.actualAmountPaidFund).charAt(0).toUpperCase() + handleMoney(res.actualAmountPaidFund).slice(1) : '_'})
-                                                        </Text>
+
                                                         {index !== res.details.length - 1 && <Divider className="mb-5" />}
                                                     </VStack>
                                                 ))}
                                             </ScrollView>
+
                                         </TouchableWithoutFeedback>
                                     </KeyboardAvoidingView>
+                                    <Text className="text-slate-800 font-semibold text-md italic"
+                                    >
+                                        {t('lottery.actualAmountPaidFund')}(7=1-3): {res.actualAmountPaidFund ? toDotNumberUnit(res.actualAmountPaidFund) : '_'}({res.actualAmountPaidFund ? handleMoney(res.actualAmountPaidFund).charAt(0).toUpperCase() + handleMoney(res.actualAmountPaidFund).slice(1) : '_'})
+                                    </Text>
                                 </VStack>
                             </ScrollView>
                         </VStack>
@@ -502,6 +414,7 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                 )}
                 {tabIndex == 1 && (
                     <VStack className="flex-1 gap-2">
+                        {/* <CmInput className={"px-4 justify-between"} onInputChange={(value) => { }} /> */}
                         <FlatList
                             data={cashCountingOrderDetailRes}
                             renderItem={({ item, index }) => {

@@ -4,8 +4,6 @@ import { HStack } from "@/src/components/ui/hstack";
 import { VStack } from "@/src/components/ui/vstack";
 import { Heading } from "@/src/components/ui/heading";
 import { Text } from "@/src/components/ui/text";
-import { LinkText } from "@/src/components/ui/link";
-import Link from "@unitools/link";
 import {
   FormControl,
   FormControlError,
@@ -16,27 +14,18 @@ import {
 } from "@/src/components/ui/form-control";
 import { Input, InputField, InputIcon, InputSlot } from "@/src/components/ui/input";
 import {
-  Checkbox,
-  CheckboxIcon,
-  CheckboxIndicator,
-  CheckboxLabel,
-} from "@/src/components/ui/checkbox";
-import {
   ArrowLeftIcon,
-  CheckIcon,
   EyeIcon,
   EyeOffIcon,
   Icon,
 } from "@/src/components/ui/icon";
-import { Button, ButtonText, ButtonIcon } from "@/src/components/ui/button";
+import { Button, ButtonText } from "@/src/components/ui/button";
 import { Keyboard } from "react-native";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle } from "lucide-react-native";
-import { GoogleIcon } from "./assets/icons/google";
 import { Pressable } from "@/src/components/ui/pressable";
-import useRouter from "@unitools/router";
 import { AuthLayout } from "../layout";
 import React from "react";
 import { t } from "i18next";

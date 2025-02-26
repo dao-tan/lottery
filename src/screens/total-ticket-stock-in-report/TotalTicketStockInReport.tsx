@@ -1,25 +1,16 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
+import React, { useCallback, useEffect, useState } from 'react';
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import { Footer } from '@expo/html-elements';
 import { FilterIcon } from 'lucide-react-native';
-import { chain, debounce, sumBy } from 'lodash';
-import { useTicketReturnOrderCompany } from '../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company';
-import { TicketPeriodConsumedReportRes } from '../../hooks/domain/ticket-return-order-company/types';
 import { toDotNumberUnit } from '../../common/util/util';
-import { useAddress } from '../../hooks/domain/address/use-address';
-import { useAgency } from '../../hooks/domain/agency/use-agency';
 import { useTicketType } from '../../hooks/domain/ticket-type/use-ticket-type';
-import { usePrizeStructure } from '../../hooks/domain/prize-structure/use-prize-structure';
 import { getDefaultDates } from '../../common/time/time';
 import { PrizeStructureTotalRewardReportRes } from '../../hooks/domain/prize-structure/types';
 import { useTicketRewardWorkOrder } from '../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order';
-import { startOfDay } from 'date-fns';
 const sortOrder = [
     'REWARD_TYPE_8',
     'REWARD_TYPE_7',

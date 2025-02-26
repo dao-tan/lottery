@@ -1,4 +1,4 @@
-﻿import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+﻿import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CashDepositOrderRepo } from "./cashDepositOrderRepo";
 import { CashDepositOrderCreateReq, CashDepositOrderParams, CashDepositOrderStatusUpdateReq, CashDepositOrderUpdateReq } from "./types";
 
@@ -7,6 +7,9 @@ const enum CashDepositOrderQueryKeys {
     cashDepositOrderById = "cashDepositOrderById",
     getByIdAgency = "getByIdAgency",
     exportToHtmlCashDepositOrder = "exportToHtmlCashDepositOrder",
+    cashDifferenceSummaryReport = "cashDifferenceSummaryReport",
+    exportExcelCashDifferenceSummaryReport = "exportExcelCashDifferenceSummaryReport",
+    exportCashDifferenceSummaryReport = "exportCashDifferenceSummaryReport"
 }
 
 const useGetAllCashDepositOrder = (params?: CashDepositOrderParams) => {
@@ -29,7 +32,7 @@ const useCreateCashDepositOrder = () => {
     return useMutation({
         mutationFn: ({ body }: { body: CashDepositOrderCreateReq }) =>
             CashDepositOrderRepo.create(body),
-        onSuccess: (_, {  }) => {
+        onSuccess: (_, { }) => {
             client.invalidateQueries({
                 queryKey: [CashDepositOrderQueryKeys.getAllCashDepositOrder],
             });
@@ -38,7 +41,7 @@ const useCreateCashDepositOrder = () => {
 }
 
 const useUpdateCashDepositOrder = () => {
-        const client = useQueryClient();
+    const client = useQueryClient();
     return useMutation({
         mutationFn: ({ id, body }: { id: string, body: CashDepositOrderUpdateReq }) =>
             CashDepositOrderRepo.update(id, body),
@@ -56,7 +59,7 @@ const useUpdateCashDepositOrder = () => {
 const useDeleteCashDepositOrder = () => {
     const client = useQueryClient();
     return useMutation({
-        mutationFn: ({ id }: { id: string}) =>
+        mutationFn: ({ id }: { id: string }) =>
             CashDepositOrderRepo.delete(id),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
@@ -108,32 +111,94 @@ const useGetByIdAgency = (id: string) => {
     });
 };
 // báo cáo nhanh vé trả lại thu hồi tại các khu vực
-const useExportReportToHtmlCashDepositOrder = (ids:  string[]) => {
+const useExportReportToHtmlCashDepositOrder = (ids: string[]) => {
     return useQuery({
         queryKey: [CashDepositOrderQueryKeys.exportToHtmlCashDepositOrder, ids],
-        queryFn:  () => {
+        queryFn: () => {
             try {
-            const response =   CashDepositOrderRepo.exportToHtml(ids)
-            return response;
-            } catch (error:any) {
-            if (error.response?.data?.errors) {
-                const errorMessage = error.response.data.errors[0].key;
-                throw errorMessage;
-            }
-            throw new Error("An unexpected error occurred");
+                const response = CashDepositOrderRepo.exportToHtml(ids)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
             }
         },
     });
 };
+const useCashDifferenceSummaryReport = (filter: {
+    start?: string,
+    end?: string,
+    agencyId?: string,
+    differenceType?: string,
+}) => {
+    return useQuery({
+        queryKey: [CashDepositOrderQueryKeys.cashDifferenceSummaryReport, filter],
+        queryFn: () => CashDepositOrderRepo.getCashDifferenceSummaryReport(filter),
+    });
+};
+const useExportExcelCashDifferenceSummaryReport = (filter: {
+    start?: string,
+    end?: string,
+    agencyId?: string,
+    differenceType?: string,
+}) => {
+    return useQuery({
+        queryKey: [CashDepositOrderQueryKeys.exportExcelCashDifferenceSummaryReport, filter],
+        queryFn: async () => {
+            try {
+                const response = await CashDepositOrderRepo.exportExcelCashDifferenceSummaryReport(filter)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
+const useExportCashDifferenceSummaryReport = (filter: {
+    start?: string,
+    end?: string,
+    agencyId?: string,
+    differenceType?: string,
+}) => {
+    return useQuery({
+        queryKey: [CashDepositOrderQueryKeys.exportCashDifferenceSummaryReport, filter],
+        queryFn: async () => {
+            try {
+                const response = await CashDepositOrderRepo.exportCashDifferenceSummaryReport(filter)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
+        },
+        enabled: false,
+        retry: false, // Không retry nếu lỗi
+    });
+};
 export const useCashDepositOrder = () => {
     return {
-         useGetAllCashDepositOrder,
+        useGetAllCashDepositOrder,
         useCashDepositOrderById,
-       useCreateCashDepositOrder,
+        useCreateCashDepositOrder,
         useUpdateCashDepositOrder,
-         useDeleteCashDepositOrder,
+        useDeleteCashDepositOrder,
         useUpdateStatusCashDepositOrder,
         useGetByIdAgency,
-         useExportReportToHtmlCashDepositOrder
+        useExportReportToHtmlCashDepositOrder,
+        useCashDifferenceSummaryReport,
+        useExportExcelCashDifferenceSummaryReport,
+        useExportCashDifferenceSummaryReport
     }
 }

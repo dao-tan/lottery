@@ -560,7 +560,32 @@
       "moneyQuantity": "Số lượng (tờ)",
       "getAnAgent": "Lấy chi đại lý",
       "actualTally": "Thực tế kiểm đếm",
-      "performCounting": "Thực hiện kiểm đếm"
+      "performCounting": "Thực hiện kiểm đếm",
+      "cashAccordingToStatement": "Tiền mặt theo bảng kê",
+      "fake": "Giả",
+      "excess/lack": "Thừa/thiếu",
+      "suspectedCounterfeitMoney": "Tiền nghi giả",
+      "getRedundantInformation": "Lấy thông tin thừa thiếu",
+      "redundant(ticket)": "Thừa (tờ)",
+      "missing(ticket)": "Thiếu (tờ)",
+      "typeOfMoneySuspectedToBeCounterfeit": "Loại tiền nghi giả",
+      "seri": "Seri",
+      "confirmCompletion": "Xác nhận hoàn thành",
+      "confirmCompletionDescription": "Thao tác xác nhận không thể hoàn tác. Bạn có chắc muốn xác nhận hoàn thành?",
+      "cashDifferenceSummaryReport": "Báo cáo tổng hợp chênh lệch tiền mặt thực kiểm so bảng kê",
+      "chooseDifferenceType": "Chọn loại chênh lệch",
+      "actualTotalCashCount": "Tổng số tiền mặt kiểm đếm thực tế",
+      "totalAmountOverUnderTheStatement": "Tổng số tiền thừa/thiếu so bảng kê",
+      "handle": "Xử lý",
+      "calcNextPayment50kPlus": "Phòng Kế toán tính vào kỳ thanh toán tiếp theo của đại lý (từ 50.000đ trở lên)",
+      "treasuryAdjustUnder50k": "Phòng Ngân quỹ hoàn trả hoặc thu bổ sung (từ dưới 50.000đ)",
+      "selectMember": "Chọn thành viên",
+      "selectTicketPeriod": "Chọn kỳ vé",
+      "cashCountConfirmationReport": "Báo cáo xác nhận kiểm đếm tiền mặt",
+      "treasurer": "Thủ quỹ",
+      "confirmationDate": "Ngày xác nhận",
+      "selectRegion": "Chọn vùng",
+      "selectCondition": "Chọn tình trạng"
     },
     "com": {
       "redundant": "Thừa",
@@ -664,7 +689,11 @@
       "invalidPrizeValueSelectMatchingPrize": "Giá trị giải không hợp lệ, hãy chọn giải có cùng giá trị.",
       "pleaseTryAgain": "Vui lòng thử lại",
       "confirmDeleteRewardedOrder": "Xác nhận xóa bảng kê",
-      "areYouSureDeleteRewardedOrder": "Bạn có chắc chắn muốn xóa bảng kê"
+      "areYouSureDeleteRewardedOrder": "Bạn có chắc chắn muốn xóa bảng kê",
+      "noExcessOrMissingMoneyInformationFound": "Không tìm thấy thông tin tiền thừa thiếu",
+      "retrieveMissingChangeInformationSuccessfully": "Lấy thông tin tiền thừa thiếu thành công",
+      "areYouSureConfirmRejectionOfCashDeposits": "Bạn có chắc muốn từ chối kết quả kiểm đếm Bảng kê nộp tiền #{{codeNumber}}?",
+      "areYouSureConfirmApprovalOfCashDeposits": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Bảng kê nộp tiền #{{codeNumber}}?"
     }
   }
 }

@@ -15,7 +15,7 @@ const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
 
     return (
         <HStack
-            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between flex-wrap"
+            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between flex-wrap w-full"
             space="md"
         >
             {/* Left Section */}

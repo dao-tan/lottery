@@ -5,18 +5,12 @@ import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import { FileIcon, FilterIcon } from 'lucide-react-native';
+import { FilterIcon } from 'lucide-react-native';
 import { toDotNumberUnit } from '../../common/util/util';
 import { useTicketType } from '../../hooks/domain/ticket-type/use-ticket-type';
 import { getDefaultDates } from '../../common/time/time';
 import { PrizeStructureTotalRewardReportRes } from '../../hooks/domain/prize-structure/types';
 import { useTicketRewardWorkOrder } from '../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order';
-import { FileView } from '../../components/system/web-view/file-view';
-import { Footer } from '@expo/html-elements';
-import { RootStackParamList } from '../../navigation/types';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { useNavigation } from 'expo-router';
-import { Paths } from '../../navigation/paths';
 const sortOrder = [
     'REWARD_TYPE_8',
     'REWARD_TYPE_7',

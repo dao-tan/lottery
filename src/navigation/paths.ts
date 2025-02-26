@@ -160,7 +160,9 @@ TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
   CashCountingOrder = "CashCountingOrder",
   DetailCashCountingOrder = "DetailCashCountingOrder",
   DetailCashCountingOrderAgency = "DetailCashCountingOrderAgency",
-    CreateCashCountingOrder = "CreateCashCountingOrder",
-
+  CreateCashCountingOrder = "CreateCashCountingOrder",
+  //Báo cáo tổng hợp chênh lệch tiền mặt thực kiểm so bảng kê
+  CashDifferenceSummaryReport = "CashDifferenceSummaryReport",
+CashCountConfirmationReport = "CashCountConfirmationReport"
 
 }

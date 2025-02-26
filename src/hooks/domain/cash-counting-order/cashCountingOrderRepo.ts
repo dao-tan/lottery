@@ -57,6 +57,8 @@ export const CashCountingOrderRepo = {
 
     async updateDetail(cashCountingOrderDetailId: string, req: CashCountingOrderDetailReq)
     {
+        console.log(cashCountingOrderDetailId, req);
+
         return (await apiClient.put<Response<CashCountingOrderDetailRes>>(`api/cash-counting-orders/details/${encodeURIComponent(cashCountingOrderDetailId)}`, req)).data.data
 
     },
@@ -66,4 +68,5 @@ export const CashCountingOrderRepo = {
             params: { ...param }
         })).data.data;
     }
+
 };

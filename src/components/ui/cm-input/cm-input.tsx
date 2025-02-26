@@ -204,6 +204,7 @@ const CmInput: React.FC<CmInputProps> = ({
                             </Input>
 
                             {/* Danh sách option */}
+                            <SelectItem label={''} value={null} />
                             <FlatList
                                 data={filteredOptions}
                                 keyExtractor={(item) => item.value}
@@ -247,7 +248,7 @@ const CmInput: React.FC<CmInputProps> = ({
                                 </>
                             )}
                             {type === 'datepicker' && (
-                                <InputSlot onPress={handleInPutPress}>
+                                <InputSlot onPress={() => setCalendarVisible(true)}>
                                     <Icon className="mr-3" as={CalendarIcon} size="md" />
                                 </InputSlot>
                             )}
@@ -258,6 +259,7 @@ const CmInput: React.FC<CmInputProps> = ({
                     type == 'text' ? <Input isReadOnly={isReadOnly}>
 
                         <InputField
+                            className={`text-typography-900 text-xl ${isReadOnly ? 'opacity-70' : ''}`}
                             keyboardType={keyboardType}
                             value={value}
                             placeholder={placeholder}

@@ -1,13 +1,14 @@
-﻿import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+﻿import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CashCountingOrderRepo } from "./cashCountingOrderRepo";
-import { CashCountingOrderCreateReq, CashCountingOrderDetailPerformReq, CashCountingOrderParam, CashCountingOrderUpdateReq } from "./types";
+import { CashCountingOrderCreateReq, CashCountingOrderDetailPerformReq, CashCountingOrderDetailReq, CashCountingOrderParam, CashCountingOrderReportParam, CashCountingOrderUpdateReq } from "./types";
 
 const enum CashCountingOrderQueryKeys {
     getAllCashCountingOrder = "getAllCashTransferFundOrder",
     cashCountingOrderById = "cashTransferFundOrderById",
     exportToHtmlCashTransferFundOrder = "exportToHtmlCashTransferFundOrder",
     cashCountingOrderDetail = 'cashCountingOrderDetail',
-    cashCountingOrderDetailByIdAgency = 'cashCountingOrderDetailByIdAgency'
+    cashCountingOrderDetailByIdAgency = 'cashCountingOrderDetailByIdAgency',
+    CashCountConfirmationReport = 'CashCountConfirmationReport',
 }
 
 const useGetAllCashCountingOrder = (param: CashCountingOrderParam) => {
@@ -31,7 +32,7 @@ const useCreateCashCountingOrder = () => {
     return useMutation({
         mutationFn: ({ body }: { body: CashCountingOrderCreateReq }) =>
             CashCountingOrderRepo.add(body),
-        onSuccess: (_, {  }) => {
+        onSuccess: (_, { }) => {
             client.invalidateQueries({
                 queryKey: [CashCountingOrderQueryKeys.getAllCashCountingOrder],
             });
@@ -41,7 +42,7 @@ const useCreateCashCountingOrder = () => {
 }
 
 const useUpdateCashCountingOrder = () => {
-        const client = useQueryClient();
+    const client = useQueryClient();
     return useMutation({
         mutationFn: ({ id, body }: { id: string, body: CashCountingOrderUpdateReq }) =>
             CashCountingOrderRepo.update(id, body),
@@ -49,7 +50,7 @@ const useUpdateCashCountingOrder = () => {
             client.invalidateQueries({
                 queryKey: [CashCountingOrderQueryKeys.cashCountingOrderById, id],
             });
-             client.invalidateQueries({
+            client.invalidateQueries({
                 queryKey: [CashCountingOrderQueryKeys.cashCountingOrderDetail, id],
             });
             client.invalidateQueries({
@@ -58,10 +59,11 @@ const useUpdateCashCountingOrder = () => {
         },
     });
 }
+
 const useUpdateDetailStatusCashCountingOrder = () => {
-        const client = useQueryClient();
+    const client = useQueryClient();
     return useMutation({
-        mutationFn: ({ cashCountingOrderDetailId,req }: {cashCountingOrderDetailId: string, req: CashCountingOrderDetailPerformReq}) =>
+        mutationFn: ({ cashCountingOrderDetailId, req }: { cashCountingOrderDetailId: string, req: CashCountingOrderDetailPerformReq }) =>
             CashCountingOrderRepo.updateDetailStatus(cashCountingOrderDetailId, req),
         onSuccess: (_, { cashCountingOrderDetailId }) => {
             client.invalidateQueries({
@@ -70,10 +72,10 @@ const useUpdateDetailStatusCashCountingOrder = () => {
         },
     });
 }
-const useUpdateCashCountingOrderDetail = () => {
-        const client = useQueryClient();
+const useUpdatePerformCounting = () => {
+    const client = useQueryClient();
     return useMutation({
-        mutationFn: ({ cashCountingOrderDetailId,req }: {cashCountingOrderDetailId: string, req: CashCountingOrderDetailPerformReq}) =>
+        mutationFn: ({ cashCountingOrderDetailId, req }: { cashCountingOrderDetailId: string, req: CashCountingOrderDetailPerformReq }) =>
             CashCountingOrderRepo.performCounting(cashCountingOrderDetailId, req),
         onSuccess: (_, { cashCountingOrderDetailId }) => {
             client.invalidateQueries({
@@ -82,6 +84,27 @@ const useUpdateCashCountingOrderDetail = () => {
         },
     });
 }
+const useUpdateCashCountingOrderDetail = () => {
+    const client = useQueryClient();
+
+    return useMutation({
+        mutationFn: ({ cashCountingOrderDetailId, req }: { cashCountingOrderDetailId: string, req: CashCountingOrderDetailReq }) =>
+            CashCountingOrderRepo.updateDetail(cashCountingOrderDetailId, req),
+
+        onSuccess: (_, { cashCountingOrderDetailId }) => {
+            console.log("Invalidate query for ID:", cashCountingOrderDetailId);
+
+            client.invalidateQueries({
+                queryKey: [CashCountingOrderQueryKeys.cashCountingOrderDetailByIdAgency, cashCountingOrderDetailId],
+            });
+
+            client.invalidateQueries({
+                queryKey: [CashCountingOrderQueryKeys.CashCountConfirmationReport, cashCountingOrderDetailId],
+            });
+        },
+    });
+};
+
 const useCashCountingOrderDetail = (id: string, enabled = true) => {
     return useQuery({
         queryKey: [CashCountingOrderQueryKeys.cashCountingOrderDetail, id],
@@ -96,6 +119,12 @@ const useCashCountingOrderDetailByIdAgency = (id: string) => {
         enabled: !!id,
     });
 };
+const useCashCountConfirmationReport = (params: CashCountingOrderReportParam) => {
+    return useQuery({
+        queryKey: [CashCountingOrderQueryKeys.CashCountConfirmationReport, params],
+        queryFn: () => CashCountingOrderRepo.getCashCountConfirmationReport(params),
+    });
+};
 export const useCashCountingOrder = () => {
     return {
         useGetAllCashCountingOrder,
@@ -105,6 +134,8 @@ export const useCashCountingOrder = () => {
         useCashCountingOrderDetail,
         useCashCountingOrderDetailByIdAgency,
         useUpdateDetailStatusCashCountingOrder,
-        useUpdateCashCountingOrderDetail
+        useUpdatePerformCounting,
+        useUpdateCashCountingOrderDetail,
+        useCashCountConfirmationReport
     }
 }

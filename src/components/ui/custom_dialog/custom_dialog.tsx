@@ -9,7 +9,8 @@ import {
     AlertDialogContent,
     AlertDialogHeader,
     AlertDialogBody,
-    AlertDialogFooter, } from '../../ui';
+    AlertDialogFooter,
+} from '../../ui';
 import { t } from 'i18next';
 
 interface CustomAlertDialogProps {
@@ -21,6 +22,7 @@ interface CustomAlertDialogProps {
     cancelText?: string;
     onConfirm?: () => void;
     onCancel?: () => void;
+    children?: any;
 }
 
 const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
@@ -32,6 +34,7 @@ const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
     cancelText = 'Cancel',
     onConfirm,
     onCancel,
+    children
 }) => {
     const handleConfirm = () => {
         if (onConfirm) onConfirm();
@@ -44,7 +47,7 @@ const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
     };
 
     return (
-        <AlertDialog isOpen={isOpen} onClose={onClose} size="sm">
+        <AlertDialog isOpen={isOpen} onClose={onClose} size="lg">
             <AlertDialogBackdrop />
             <AlertDialogContent>
                 <AlertDialogHeader>
@@ -52,8 +55,9 @@ const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
                         {title}
                     </Heading>
                 </AlertDialogHeader>
-                <AlertDialogBody className="mt-3 mb-4">
+                <AlertDialogBody className="my-2 mb-4">
                     <Text size="sm">{description}</Text>
+                    {children != null && children}
                 </AlertDialogBody>
                 <AlertDialogFooter>
                     <Button variant="outline" action="secondary" onPress={handleCancel} size="sm">
@@ -61,8 +65,7 @@ const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
                     </Button>
                     {onConfirm != null ? <Button size="sm" onPress={handleConfirm}>
                         <ButtonText>{confirmText}</ButtonText>
-                    </Button>:null }
-
+                    </Button> : null}
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
