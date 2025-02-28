@@ -45,7 +45,7 @@ import { useTicketNotEligiblePrizeOrder } from "../../hooks/domain/tickets-not-e
 import { TicketsNotEligiblePrizeOrderUpdateStatusReq } from "../../hooks/domain/tickets-not-eligible-prize-order/type";
 import moment from "moment";
 import { isNullOrWhiteSpace, toDotNumberUnit } from "../../common/util/util";
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 
 const TicketsNotEligiblePrizeOrderDetailScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = useState(0);

@@ -1,4 +1,4 @@
-﻿import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+﻿import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CashTransferFundOrderRepo } from "./cashTransferFundOrderService";
 import { CashDepositOrderCreateReq, CashDepositOrderStatusUpdateReq } from "../cash-deposit-order/types";
 import { CashTransferFundOrderCreateReq, CashTransferFundOrderUpdateReq } from "./types";
@@ -7,18 +7,19 @@ const enum CashTransferFundOrderQueryKeys {
     getAllCashTransferFundOrder = "getAllCashTransferFundOrder",
     cashTransferFundOrderById = "cashTransferFundOrderById",
     exportToHtmlCashTransferFundOrder = "exportToHtmlCashTransferFundOrder",
+    exportToPdf = 'exportToPdf'
 }
 
 const useGetAllCashTransferFundOrder = (params: {
-        textSearch?: string;
-        startDate?: string;
-        endDate?: string;
-        status?: string;
-        zoneId?: string;
-        recievedUserIds?: string[],
-        isUsed?: boolean,
-        hasCashCountingOrder?: boolean
-    }) => {
+    textSearch?: string;
+    startDate?: string;
+    endDate?: string;
+    status?: string;
+    zoneId?: string;
+    recievedUserIds?: string[],
+    isUsed?: boolean,
+    hasCashCountingOrder?: boolean
+}) => {
     return useQuery({
         queryKey: [CashTransferFundOrderQueryKeys.getAllCashTransferFundOrder, params],
         queryFn: () => CashTransferFundOrderRepo.get(params),
@@ -38,7 +39,7 @@ const useCreateCashTransferFundOrder = () => {
     return useMutation({
         mutationFn: ({ body }: { body: CashTransferFundOrderCreateReq }) =>
             CashTransferFundOrderRepo.add(body),
-        onSuccess: (_, {  }) => {
+        onSuccess: (_, { }) => {
             client.invalidateQueries({
                 queryKey: [CashTransferFundOrderQueryKeys.getAllCashTransferFundOrder],
             });
@@ -47,7 +48,7 @@ const useCreateCashTransferFundOrder = () => {
 }
 
 const useUpdateCashTransferFundOrder = () => {
-        const client = useQueryClient();
+    const client = useQueryClient();
     return useMutation({
         mutationFn: ({ id, body }: { id: string, body: CashTransferFundOrderUpdateReq }) =>
             CashTransferFundOrderRepo.update(id, body),
@@ -62,7 +63,7 @@ const useUpdateCashTransferFundOrder = () => {
     });
 }
 const useAddDetailCashDepositOrder = () => {
-        const client = useQueryClient();
+    const client = useQueryClient();
     return useMutation({
         mutationFn: ({ id, body }: { id: string, body: CashDepositOrderCreateReq }) =>
             CashTransferFundOrderRepo.addDetail(id, body),
@@ -79,7 +80,7 @@ const useAddDetailCashDepositOrder = () => {
 const useDeleteCashTransferFundOrder = () => {
     const client = useQueryClient();
     return useMutation({
-        mutationFn: ({ id }: { id: string}) =>
+        mutationFn: ({ id }: { id: string }) =>
             CashTransferFundOrderRepo.delete(id),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
@@ -125,31 +126,33 @@ const useUpdateStatusCashTransferFundOrder = () => {
     });
 }
 
-// const useExportReportToHtmlCashDepositOrder = (ids:  string[]) => {
-//     return useQuery({
-//         queryKey: [CashDepositOrderQueryKeys.exportToHtmlCashDepositOrder, ids],
-//         queryFn:  () => {
-//             try {
-//             const response =   CashTransferFundOrderRepo.exportToHtml(ids)
-//             return response;
-//             } catch (error:any) {
-//             if (error.response?.data?.errors) {
-//                 const errorMessage = error.response.data.errors[0].key;
-//                 throw errorMessage;
-//             }
-//             throw new Error("An unexpected error occurred");
-//             }
-//         },
-//     });
-// };
+const useExportToPdfCashTransferFundOrder = (cashTransferFundOrderId: string) => {
+    return useQuery({
+        enabled: false,
+        queryKey: [CashTransferFundOrderQueryKeys.exportToPdf, cashTransferFundOrderId],
+        queryFn: async () => {
+            try {
+                const response = await CashTransferFundOrderRepo.exportToPdf(cashTransferFundOrderId)
+                return response;
+            } catch (error: any) {
+                if (error.response?.data?.errors) {
+                    const errorMessage = error.response.data.errors[0].key;
+                    throw errorMessage;
+                }
+                throw new Error("An unexpected error occurred");
+            }
+        },
+    });
+};
 export const useCashTransferFundOrder = () => {
     return {
-         useGetAllCashTransferFundOrder,
-      useCashTransferFundOrderById,
-       useCreateCashTransferFundOrder,
+        useGetAllCashTransferFundOrder,
+        useCashTransferFundOrderById,
+        useCreateCashTransferFundOrder,
         useUpdateCashTransferFundOrder,
-    useDeleteCashTransferFundOrder,
+        useDeleteCashTransferFundOrder,
         useUpdateStatusCashTransferFundOrder,
-     useAddDetailCashDepositOrder
+        useAddDetailCashDepositOrder,
+        useExportToPdfCashTransferFundOrder
     }
 }

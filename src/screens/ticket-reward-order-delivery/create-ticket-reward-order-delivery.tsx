@@ -34,7 +34,7 @@ import { ActivityIndicator, FlatList, Keyboard, KeyboardAvoidingView, RefreshCon
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -262,166 +262,166 @@ const CreateTicketRewardOrderDeliverScreen = ({ route }: { route: RouteProp<Root
                 <VStack className="bg-background-0 flex-1">
                     {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (userError) ? <Refresh onPress={() => { }} /> : (
                         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                                                                style={{ flex: 1 }}>
+                            style={{ flex: 1 }}>
                             <ScrollView showsVerticalScrollIndicator={false}
-                            refreshControl={
-                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                            }
-                            contentContainerStyle={{
-                                paddingBottom: 160,
-                                flexGrow: 1,
-                            }}>
-                            <VStack className="gap-4 p-4 w-full">
-                                <CmFormInput
-                                    className="w-full"
-                                    name="ticketRewardedOrderDeliveryId"
-                                    control={control}
-                                    placeholder="lottery.autoGenerateCode"
-                                    label="lottery.ticketRewardOrderCode"
-                                    handleKeyPress={handleKeyPress}
-                                    errors={errors}
-                                    isReadOnly={true}
-                                    validationSchema={customerCreateSchema}
-                                    onInputChange={function (value: string): void {
-                                        createReq.ticketRewardedOrderDeliveryId = value.trim()
-                                    }}
-                                />
-                                <Pressable onPress={showCalendar}>
+                                refreshControl={
+                                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                }
+                                contentContainerStyle={{
+                                    paddingBottom: 160,
+                                    flexGrow: 1,
+                                }}>
+                                <VStack className="gap-4 p-4 w-full">
                                     <CmFormInput
                                         className="w-full"
-                                        name="ticketRewardedOrderDeliveryDate"
+                                        name="ticketRewardedOrderDeliveryId"
                                         control={control}
-                                        label="lottery.ticketRewardOrderDate"
+                                        placeholder="lottery.autoGenerateCode"
+                                        label="lottery.ticketRewardOrderCode"
                                         handleKeyPress={handleKeyPress}
                                         errors={errors}
                                         isReadOnly={true}
                                         validationSchema={customerCreateSchema}
-                                        isRequired={true}
-                                        handleInPutPress={() => showCalendar()}
-                                        type="datepicker" />
-                                </Pressable>
-                                <HStack className="gap-5">
+                                        onInputChange={function (value: string): void {
+                                            createReq.ticketRewardedOrderDeliveryId = value.trim()
+                                        }}
+                                    />
+                                    <Pressable onPress={showCalendar}>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketRewardedOrderDeliveryDate"
+                                            control={control}
+                                            label="lottery.ticketRewardOrderDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar()}
+                                            type="datepicker" />
+                                    </Pressable>
+                                    <HStack className="gap-5">
+                                        <CmFormInput
+                                            isReadOnly={isLoading}
+                                            className="flex-1 ios:pb-20 android:pb-10"
+                                            name="zone"
+                                            control={control}
+                                            label={t("lottery.region")}
+                                            type="select"
+                                            isRequired={true}
+                                            onInputChange={function (value: string): void {
+                                                console.log(value);
+
+                                                createReq.zoneId = value;
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={zones?.map((e) => ({
+                                                label: e.name ?? '',
+                                                value: e.id ?? "",
+                                            }))}
+                                            errors={errors}
+                                        />
+
+                                    </HStack>
                                     <CmFormInput
                                         isReadOnly={isLoading}
                                         className="flex-1 ios:pb-20 android:pb-10"
-                                        name="zone"
+                                        name="delivery"
                                         control={control}
-                                        label={t("lottery.region")}
+                                        label="lottery.shipper"
                                         type="select"
                                         isRequired={true}
                                         onInputChange={function (value: string): void {
-                                            console.log(value);
-
-                                            createReq.zoneId = value;
+                                            createReq.deliveryById = value;
+                                            handleDepartmentUserDelivery(value);
                                         }}
                                         validationSchema={customerCreateSchema}
-                                        options={zones?.map((e) => ({
-                                            label: e.name ?? '',
+                                        options={users?.map((e) => ({
+                                            label: e.fullName ?? '',
                                             value: e.id ?? "",
                                         }))}
                                         errors={errors}
                                     />
 
-                                </HStack>
-                                <CmFormInput
-                                    isReadOnly={isLoading}
-                                    className="flex-1 ios:pb-20 android:pb-10"
-                                    name="delivery"
-                                    control={control}
-                                    label="lottery.shipper"
-                                    type="select"
-                                    isRequired={true}
-                                    onInputChange={function (value: string): void {
-                                        createReq.deliveryById = value;
-                                        handleDepartmentUserDelivery(value);
-                                    }}
-                                    validationSchema={customerCreateSchema}
-                                    options={users?.map((e) => ({
-                                        label: e.fullName ?? '',
-                                        value: e.id ?? "",
-                                    }))}
-                                    errors={errors}
-                                />
-
-                                <CmFormInput
-                                    className="flex-1"
-                                    name="deliveryUnit"
-                                    control={control}
-                                    label="lottery.deliveryUnit"
-                                    handleKeyPress={handleKeyPress}
-                                    errors={errors}
-                                    validationSchema={customerCreateSchema}
-                                    onInputChange={function (value: string): void {
-                                    }}
-                                />
-                                <CmFormInput
-                                    isReadOnly={isLoading}
-                                    className="flex-1 ios:pb-20 android:pb-10"
-                                    name="receiveBy"
-                                    control={control}
-                                    label="lottery.receiveBy"
-                                    type="select"
-                                    onInputChange={function (value: string): void {
-                                        createReq.receiverById = value;
-                                        handleDepartmentUserReceive(value);
-                                    }}
-                                    validationSchema={customerCreateSchema}
-                                    options={users?.map((e) => ({
-                                        label: e.fullName ?? '',
-                                        value: e.id ?? "",
-                                    }))}
-                                    errors={errors}
-                                />
-
-
-                                <CmFormInput
-                                    className="flex-1"
-                                    name="unitReceiveBy"
-                                    control={control}
-                                    label="lottery.unitReceiveBy"
-                                    handleKeyPress={handleKeyPress}
-                                    // defaultValue={createReq.totalTicketRewardedOrder?.toString()}
-                                    errors={errors}
-                                    isReadOnly={true}
-                                    validationSchema={customerCreateSchema}
-
-                                />
-                                <HStack className="gap-5">
                                     <CmFormInput
                                         className="flex-1"
-                                        name="totalNumberOfStatements"
+                                        name="deliveryUnit"
                                         control={control}
-                                        label="lottery.totalNumberOfStatements"
+                                        label="lottery.deliveryUnit"
                                         handleKeyPress={handleKeyPress}
                                         errors={errors}
-                                        isReadOnly={true}
                                         validationSchema={customerCreateSchema}
-
-                                    />
-                                    <CmFormInput
-                                        className="flex-1"
-                                        name="totalNumberOfStatementsToBeTransferred"
-                                        control={control}
-                                        label="lottery.totalNumberOfStatementsToBeTransferred"
-                                        handleKeyPress={handleKeyPress}
-                                        // defaultValue={createReq.totalTransferred?.toString()}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-
-                                    />
-                                </HStack>
-                                <Text className="text-lg text-black font-medium">
-                                    {t('lottery.note')}
-                                </Text>
-                                <Textarea size="lg" isReadOnly={isLoading}>
-                                    <TextareaInput size="md" defaultValue={createReq.description ?? ''}
-                                        onChangeText={(value) => {
-                                            createReq.description = value;
+                                        onInputChange={function (value: string): void {
                                         }}
                                     />
-                                </Textarea>
-                            </VStack>
+                                    <CmFormInput
+                                        isReadOnly={isLoading}
+                                        className="flex-1 ios:pb-20 android:pb-10"
+                                        name="receiveBy"
+                                        control={control}
+                                        label="lottery.receiveBy"
+                                        type="select"
+                                        onInputChange={function (value: string): void {
+                                            createReq.receiverById = value;
+                                            handleDepartmentUserReceive(value);
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={users?.map((e) => ({
+                                            label: e.fullName ?? '',
+                                            value: e.id ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+
+
+                                    <CmFormInput
+                                        className="flex-1"
+                                        name="unitReceiveBy"
+                                        control={control}
+                                        label="lottery.unitReceiveBy"
+                                        handleKeyPress={handleKeyPress}
+                                        // defaultValue={createReq.totalTicketRewardedOrder?.toString()}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={customerCreateSchema}
+
+                                    />
+                                    <HStack className="gap-5">
+                                        <CmFormInput
+                                            className="flex-1"
+                                            name="totalNumberOfStatements"
+                                            control={control}
+                                            label="lottery.totalNumberOfStatements"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+
+                                        />
+                                        <CmFormInput
+                                            className="flex-1"
+                                            name="totalNumberOfStatementsToBeTransferred"
+                                            control={control}
+                                            label="lottery.totalNumberOfStatementsToBeTransferred"
+                                            handleKeyPress={handleKeyPress}
+                                            // defaultValue={createReq.totalTransferred?.toString()}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+
+                                        />
+                                    </HStack>
+                                    <Text className="text-lg text-black font-medium">
+                                        {t('lottery.note')}
+                                    </Text>
+                                    <Textarea size="lg" isReadOnly={isLoading}>
+                                        <TextareaInput size="md" defaultValue={createReq.description ?? ''}
+                                            onChangeText={(value) => {
+                                                createReq.description = value;
+                                            }}
+                                        />
+                                    </Textarea>
+                                </VStack>
 
                             </ScrollView>
                         </KeyboardAvoidingView>

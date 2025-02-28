@@ -1,6 +1,6 @@
 import { toDotNumberUnit } from "@/src/common/util/util";
 import { HStack, Text, VStack, Icon } from "@/src/components/ui";
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { TicketReturnQuickReportByZoneRes } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";

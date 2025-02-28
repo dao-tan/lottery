@@ -42,7 +42,7 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 
 // import { compressImage } from "./compress-file";
 import { isUndefinedOrWhiteSpace } from "@/src/common/util/util";
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { useUploadFile } from "@/src/hooks/domain/upload/use-upload";
 import { API_URL } from "@/src/services/instance";
 import { Footer } from "@expo/html-elements";
@@ -295,7 +295,7 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
             base64: false,
 
         });
-            console.log('image', result);
+        console.log('image', result);
 
         if (!result.canceled) {
             const originalUri = result.assets[0];
@@ -321,7 +321,7 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
         });
         if (!result.canceled && result.assets.length > 0) {
             const originalUri = result.assets[0];
-            
+
             // const compressedUri = await compressImage(originalUri.uri, { maxWidth: 800, quality: 0.7 });
             const file = {
                 uri: originalUri, // URI từ file nén
@@ -330,7 +330,7 @@ const CreateAgencyInfoScreen = ({ route }: { route: RouteProp<RootStackParamList
             };
             var res = await uploadDocument({ body: file });
             setImage([res]);
-            
+
         }
     };
     const pickFile = () => {

@@ -30,7 +30,7 @@ import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native"
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { useUser } from "@/src/hooks";
 import { TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderDetailCreateReq, TicketTransferExpertiseOrderDetailRes, TicketTransferExpertiseOrderDetailUpdateReq, TicketTransferExpertiseOrderUpdateReq } from "@/src/hooks/domain/ticket-transfer-expertise-order/type";
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";

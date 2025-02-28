@@ -63,7 +63,7 @@ import { useTicketRewardOrder } from "../../hooks/domain/ticket-reward-order/use
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { Footer } from "@expo/html-elements";
 import { TicketRewardedOrderRes } from "@/src/hooks/domain/ticket-reward-order/types";
 import moment from "moment";
@@ -121,29 +121,29 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
     const { mutateAsync: update } = useUpdatePaymentMutation();
     const { data: res, isSuccess: isDetailSuccess } =
         action === Actions.Edit ? usePaymentOrderByIdQuery(route.params?.id!) : { data: null, };
-   const incomeTotalIds = [
-                                'INFLOW_LOTTERY_PRICE',
-                                'INFLOW_AUTHORITY_PAY_TAX',
-                                'INFLOW_IRREGULAR_TAX',
-                                'INFLOW_UNUSUAL_PRICE',
-                                'INFLOW_OTHER_DEBT',
-                                'INFLOW_OTHER',
-                                'TOTAL_INCOME',
-                                'RECEIVABLE',
-                                'ACTUAL_CASH_RECEIVE',
-                                'BANK_TRANSFERRED',
-                                'REMAINING_DEBT',
-                            ];
+    const incomeTotalIds = [
+        'INFLOW_LOTTERY_PRICE',
+        'INFLOW_AUTHORITY_PAY_TAX',
+        'INFLOW_IRREGULAR_TAX',
+        'INFLOW_UNUSUAL_PRICE',
+        'INFLOW_OTHER_DEBT',
+        'INFLOW_OTHER',
+        'TOTAL_INCOME',
+        'RECEIVABLE',
+        'ACTUAL_CASH_RECEIVE',
+        'BANK_TRANSFERRED',
+        'REMAINING_DEBT',
+    ];
     const expenditureTotalIds = [
-                                'BONUS_PAYMENT',
-                                'OUTFLOW_AUTHORITY_PAY',
-                                'OUTFLOW_OTHER_1',
-                                'OUTFLOW_OTHER_2',
-                                'TOTAL_EXPENDITURE',
-                                'PAYABLE',
-                                'ACTUAL_CASH_PAY',
-                                'BANK_TRANSFER_REQUEST_ODER',
-                            ];
+        'BONUS_PAYMENT',
+        'OUTFLOW_AUTHORITY_PAY',
+        'OUTFLOW_OTHER_1',
+        'OUTFLOW_OTHER_2',
+        'TOTAL_EXPENDITURE',
+        'PAYABLE',
+        'ACTUAL_CASH_PAY',
+        'BANK_TRANSFER_REQUEST_ODER',
+    ];
     const sortOrderIncome = [
         "INFLOW_LOTTERY_PRICE",
         "INFLOW_AUTHORITY_PAY_TAX",
@@ -366,7 +366,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         isUsed: true,
         statusId: 'TICKET_REWARD_ORDER_STATUS_APPROVED',
         customerId: customerId,
-    }) ;
+    });
     const onSubmit = async () => {
         if (!createReq.customerTypeId || !createReq.paymentOrderDate) {
             alert(t('lottery.pleaseEnterFullRequired'));
@@ -533,7 +533,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
 
     }, [isDetailSuccess, isGetAllAgencySuccess])
     const onTicketRewardedOrderChange = (selectedData: TicketRewardedOrderRes[]) => {
-        const ticketRewardedOrderAmount = sumBy(selectedData,e => e?.totalAmount ) ;
+        const ticketRewardedOrderAmount = sumBy(selectedData, e => e?.totalAmount);
         // const ticketRewardedOrder = ticketRewardOrders!.find(
         //     e => e.ticketRewardedOrderId === ticketRewardedOrderId
         // );
@@ -555,7 +555,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }, 0);
         const updatedIncomes = [...incomes];
         const updatedExpenditures = [...expenditures];
-        
+
         if (ticketRewardedOrderAmount) {
             const bonusPayment = updatedExpenditures.find(
                 (e) => e.totalIncomeExpenditureId === 'BONUS_PAYMENT'
@@ -563,9 +563,9 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             if (bonusPayment) {
                 bonusPayment.amount = ticketRewardedOrderAmount;
             }
-            const inflowIrregularTax = 
-            updatedIncomes.find(
-                (e) => e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX'
+            const inflowIrregularTax =
+                updatedIncomes.find(
+                    (e) => e.totalIncomeExpenditureId === 'INFLOW_IRREGULAR_TAX'
                 )
             if (inflowIrregularTax) {
                 inflowIrregularTax.amount = tax;
@@ -787,13 +787,13 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 updatedExpenditures.find(
                     (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
                 )!.amount = null;
-                payable = null;      
+                payable = null;
             }
             const bankTransferredDetailExpenditure = updatedExpenditures.find(detail => detail.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER');
             // const payable = updatedExpenditures.find(
             //     (detail) => detail.totalIncomeExpenditureId === 'PAYABLE'
             // )!.amount!;
-            
+
             if (
                 payable &&
                 // bankTransferredDetailExpenditure?.amount &&
@@ -910,7 +910,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         const [searchTerm, setSearchTerm] = useState<string>('');
         // const [isSelectOpen, setIsSelectOpen] = useState(true);
         useEffect(() => {
-            if(originData)
+            if (originData)
                 setData(originData);
         }, [originData]);
         useEffect(() => {
@@ -918,21 +918,21 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }, [searchTerm]);
         const handleConfirm = () => {
             createReq.ticketRewardedOrderIds = value;
-            setSelectedData(data?.filter(e => value.includes(e.ticketRewardedOrderId || '')));    
+            setSelectedData(data?.filter(e => value.includes(e.ticketRewardedOrderId || '')));
             onTicketRewardedOrderChange(data?.filter(e => value.includes(e.ticketRewardedOrderId || '')));
         }
         const handleCancel = () => {
             setValue(selectedData?.map((e) => e.ticketRewardedOrderId) || []);
         }
         return (
-            <Select selectedValue={selectedData?.map((e) => e.ticketRewardedOrderId).join(', ')} className="w-full" onClose={() => { handleCancel()}}
+            <Select selectedValue={selectedData?.map((e) => e.ticketRewardedOrderId).join(', ')} className="w-full" onClose={() => { handleCancel() }}
             >
                 <SelectTrigger className="w-full justify-between" variant="outline" size="md" >
                     <SelectInput placeholder={t('')} />
                     <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                 </SelectTrigger>
-                    
-                {( <SelectPortal preventScroll={true}>
+
+                {(<SelectPortal preventScroll={true}>
                     <SelectBackdrop />
                     <SelectContent className="max-h-[80%] min-h-[80%] overflow-y-auto text-black text-xl w-full">
                         <Input className='my-3 mx-3' variant="outline" size="md">
@@ -947,37 +947,37 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                             className="w-full"
                             value={value || []}
                             onChange={(keys) => {
-                              setValue(keys);
+                                setValue(keys);
                             }}
                         >
-                        {data ? (<ScrollView className="max-h-[90%] min-h-[90%] ">
-                            <View className="flex flex-1 ">
-                                {data?.map((option, index) => (
-                                <Box key={index} className="flex p-2 m-3 border rounded-md " >
-                                    <Checkbox value={option.ticketRewardedOrderId}>
-                                        <CheckboxIndicator>
-                                            <CheckboxIcon as={CheckIcon} />
-                                        </CheckboxIndicator>
-                                            <CheckboxLabel>{option.ticketRewardedOrderId}</CheckboxLabel>
-                                            <VStack>
-                                                <HStack space="md">
-                                                    <Text>{t('lottery.rewardOrderDate')}:</Text>
-                                                    <Text>{option.ticketRewardedOrderDate ? moment(option.ticketRewardedOrderDate).format('DD/MM/YYYY') : '_'}</Text>
-                                                </HStack>
-                                                <HStack space="md">
-                                                    <Text>{t('lottery.customer')}:</Text>
-                                                    <Text>{option.customerName ? option.customerName : '_'}</Text>
-                                                </HStack>
-                                                <HStack space="md">
-                                                    <Text>{t('lottery.intoMoney')}:</Text>
-                                                    <Text>{option.totalAmount ? toDotNumberUnit(option.totalAmount) : '_'}</Text>
-                                                </HStack>
-                                            </VStack>
-                                        </Checkbox>
-                                        
-                                </Box>)
+                            {data ? (<ScrollView className="max-h-[90%] min-h-[90%] ">
+                                <View className="flex flex-1 ">
+                                    {data?.map((option, index) => (
+                                        <Box key={index} className="flex p-2 m-3 border rounded-md " >
+                                            <Checkbox value={option.ticketRewardedOrderId}>
+                                                <CheckboxIndicator>
+                                                    <CheckboxIcon as={CheckIcon} />
+                                                </CheckboxIndicator>
+                                                <CheckboxLabel>{option.ticketRewardedOrderId}</CheckboxLabel>
+                                                <VStack>
+                                                    <HStack space="md">
+                                                        <Text>{t('lottery.rewardOrderDate')}:</Text>
+                                                        <Text>{option.ticketRewardedOrderDate ? moment(option.ticketRewardedOrderDate).format('DD/MM/YYYY') : '_'}</Text>
+                                                    </HStack>
+                                                    <HStack space="md">
+                                                        <Text>{t('lottery.customer')}:</Text>
+                                                        <Text>{option.customerName ? option.customerName : '_'}</Text>
+                                                    </HStack>
+                                                    <HStack space="md">
+                                                        <Text>{t('lottery.intoMoney')}:</Text>
+                                                        <Text>{option.totalAmount ? toDotNumberUnit(option.totalAmount) : '_'}</Text>
+                                                    </HStack>
+                                                </VStack>
+                                            </Checkbox>
+
+                                        </Box>)
                                     )}
-                           </View>
+                                </View>
                             </ScrollView>) : null}
                             <Box className="flex flex-row gap-2 border-t border border-slate-200">
                                 {/* <Button className="flex-1 bg-slate-100" onPress={handleCancel}>
@@ -987,11 +987,11 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                 </Button> */}
                                 <Button className="flex-1" onPress={handleConfirm}>
                                     <Text className="text-white">
-                                         {t('lottery.confirm')}
-                                   </Text>
+                                        {t('lottery.confirm')}
+                                    </Text>
                                 </Button>
-                           </Box>
-                    </CheckboxGroup>
+                            </Box>
+                        </CheckboxGroup>
                     </SelectContent>
                 </SelectPortal>
                 )}
@@ -1011,43 +1011,43 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 />
                 {tabIndex == 0 && (
                     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                style={{ flex: 1 }}>
+                        style={{ flex: 1 }}>
                         <VStack className="h-full w-full bg-background-0">
-                        {isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
-                            <ScrollView showsVerticalScrollIndicator={false}
-                                contentContainerStyle={{
-                                    paddingBottom: 160,
-                                    flexGrow: 1,
-                                }}>
-                                <VStack className="gap-4 p-4 w-full">
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="paymentOrderId"
-                                        control={control}
-                                        placeholder="lottery.autoGenerateCode"
-                                        label="lottery.ticketRewardOrderCode"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            createReq.paymentOrderId = value
-                                        }}
-                                    />
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="paymentOrderDate"
-                                        control={control}
-                                        label="lottery.dateFounded"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                        isRequired={true}
-                                        handleInPutPress={showCalendar}
-                                        type="datepicker" />
+                            {isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                                <ScrollView showsVerticalScrollIndicator={false}
+                                    contentContainerStyle={{
+                                        paddingBottom: 160,
+                                        flexGrow: 1,
+                                    }}>
+                                    <VStack className="gap-4 p-4 w-full">
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="paymentOrderId"
+                                            control={control}
+                                            placeholder="lottery.autoGenerateCode"
+                                            label="lottery.ticketRewardOrderCode"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                                createReq.paymentOrderId = value
+                                            }}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="paymentOrderDate"
+                                            control={control}
+                                            label="lottery.dateFounded"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={showCalendar}
+                                            type="datepicker" />
 
-                                    {/* <CmFormInput
+                                        {/* <CmFormInput
                                         className="w-full ios:pb-20 android:pb-10"
                                         name="ticketRewardOrder"
                                         control={control}
@@ -1066,147 +1066,147 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                                         }))}
                                         errors={errors}
                                     /> */}
-                                    <VStack>
-                                        <Text className="font-medium text-typography-900 text-lg">{ t('lottery.listOfWinningTickets')}</Text>
-                                        <TicketRewardOrders originData={ticketRewardOrders}></TicketRewardOrders>
-                                    </VStack>
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="customerType"
-                                        control={control}
-                                        label="lottery.customerType"
-                                        type="select"
-                                        isRequired={true}
-                                        isReadOnly={isLoading}
-                                        onInputChange={function (value: string): void {
-                                            createReq.customerTypeId = value;
-                                            setCustomerType(value);
-                                            if (value == 'CUSTOMER') {
-                                                setValue('businessAgencyId', '');
-                                                setValue('businessAgencyMemberId', '');
-                                                setValue('authorizedOfficer', '');
-                                                createReq.businessAgencyId = null;
-                                                createReq.businessAgencyId = null;
-                                                setValue('address', '');
-                                            } else {
-                                                createReq.customerAddress = null;
-                                                createReq.customerName = null;
-                                                createReq.citizenIdNumber = null;
-                                                setValue('address', '');
+                                        <VStack>
+                                            <Text className="font-medium text-typography-900 text-lg">{t('lottery.listOfWinningTickets')}</Text>
+                                            <TicketRewardOrders originData={ticketRewardOrders}></TicketRewardOrders>
+                                        </VStack>
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="customerType"
+                                            control={control}
+                                            label="lottery.customerType"
+                                            type="select"
+                                            isRequired={true}
+                                            isReadOnly={isLoading}
+                                            onInputChange={function (value: string): void {
+                                                createReq.customerTypeId = value;
+                                                setCustomerType(value);
+                                                if (value == 'CUSTOMER') {
+                                                    setValue('businessAgencyId', '');
+                                                    setValue('businessAgencyMemberId', '');
+                                                    setValue('authorizedOfficer', '');
+                                                    createReq.businessAgencyId = null;
+                                                    createReq.businessAgencyId = null;
+                                                    setValue('address', '');
+                                                } else {
+                                                    createReq.customerAddress = null;
+                                                    createReq.customerName = null;
+                                                    createReq.citizenIdNumber = null;
+                                                    setValue('address', '');
 
-                                            }
-
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={customerTypes?.map((e) => ({
-                                            label: e.name ?? "",
-                                            value: e.id ?? "",
-                                        }))}
-                                        errors={errors}
-                                    />
-                                    {customerType === "AGENCY" && (
-                                        <>
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="businessAgencyId"
-                                                control={control}
-                                                label={t("lottery.customer")}
-                                                type="select"
-                                                isReadOnly={isLoading}
-                                                onInputChange={(value: string) => {
-                                                    //  setCustomer(value);
-                                                    createReq.businessAgencyId = value;
-                                                    setCustomerId(value);
-                                                    setValue('ticketRewardOrder', []);
-                                                    onChooseAgency();
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={agencies?.map((e) => ({
-                                                    label: `[${e.businessAgencyId}] ${e.name}`,
-                                                    value: e.businessAgencyId ?? "",
-                                                }))}
-                                                errors={errors}
-                                            />
-                                            {/* Business Agency Member Select */}
-                                            <CmFormInput
-                                                className="w-full ios:pb-20 android:pb-10"
-                                                name="authorizedOfficer"
-                                                control={control}
-                                                label={t("lottery.authorizedOfficer")}
-                                                type="select"
-                                                isReadOnly={isLoading}
-                                                onInputChange={(value: string) => {
-                                                    createReq.businessAgencyMemberId = value;
-                                                }}
-                                                validationSchema={customerCreateSchema}
-                                                options={memberAgency?.map((e) => ({
-                                                    label: e.fullName ?? "",
-                                                    value: e.businessAgencyMemberId ?? "",
-                                                }))}
-                                                errors={errors}
-                                            />
-                                        </>
-                                    )}
-
-                                    {customerType === "CUSTOMER" && (
-                                        <>
-                                            <FormControl isReadOnly={isLoading} size="md">
-                                                <FormControlLabel>
-                                                    <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
-                                                </FormControlLabel>
-                                                <Input variant="outline" size="md" >
-                                                    <InputField className='text-black text-xl'
-                                                        defaultValue={createReq.customerName ?? ''}
-                                                        onChangeText={(value) => {
-                                                            createReq.customerName = value;
-                                                        }}
-                                                    />
-                                                </Input>
-                                            </FormControl>
-                                            <FormControl isReadOnly={isLoading} size="md">
-                                                <FormControlLabel>
-                                                    <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
-                                                </FormControlLabel>
-                                                <Input variant="outline" size="md" >
-                                                    <InputField className='text-black text-xl'
-                                                        defaultValue={createReq.citizenIdNumber ?? ''}
-                                                        onChangeText={(value) => {
-                                                            createReq.citizenIdNumber = value;
-                                                        }}
-                                                    />
-                                                </Input>
-                                            </FormControl>
-
-                                        </>
-                                    )}
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="address"
-                                        control={control}
-                                        label="lottery.address"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            createReq.customerAddress = value
-                                        }}
-                                    />
-                                    <Text className="text-lg text-black font-medium">
-                                        {t('lottery.note')}
-                                    </Text>
-                                    <Textarea size="lg" isReadOnly={isLoading}>
-                                        <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
-                                            onChangeText={(value) => {
-                                                createReq.description = value;
+                                                }
 
                                             }}
+                                            validationSchema={customerCreateSchema}
+                                            options={customerTypes?.map((e) => ({
+                                                label: e.name ?? "",
+                                                value: e.id ?? "",
+                                            }))}
+                                            errors={errors}
                                         />
-                                    </Textarea>
-                                </VStack>
+                                        {customerType === "AGENCY" && (
+                                            <>
+                                                <CmFormInput
+                                                    className="w-full ios:pb-20 android:pb-10"
+                                                    name="businessAgencyId"
+                                                    control={control}
+                                                    label={t("lottery.customer")}
+                                                    type="select"
+                                                    isReadOnly={isLoading}
+                                                    onInputChange={(value: string) => {
+                                                        //  setCustomer(value);
+                                                        createReq.businessAgencyId = value;
+                                                        setCustomerId(value);
+                                                        setValue('ticketRewardOrder', []);
+                                                        onChooseAgency();
+                                                    }}
+                                                    validationSchema={customerCreateSchema}
+                                                    options={agencies?.map((e) => ({
+                                                        label: `[${e.businessAgencyId}] ${e.name}`,
+                                                        value: e.businessAgencyId ?? "",
+                                                    }))}
+                                                    errors={errors}
+                                                />
+                                                {/* Business Agency Member Select */}
+                                                <CmFormInput
+                                                    className="w-full ios:pb-20 android:pb-10"
+                                                    name="authorizedOfficer"
+                                                    control={control}
+                                                    label={t("lottery.authorizedOfficer")}
+                                                    type="select"
+                                                    isReadOnly={isLoading}
+                                                    onInputChange={(value: string) => {
+                                                        createReq.businessAgencyMemberId = value;
+                                                    }}
+                                                    validationSchema={customerCreateSchema}
+                                                    options={memberAgency?.map((e) => ({
+                                                        label: e.fullName ?? "",
+                                                        value: e.businessAgencyMemberId ?? "",
+                                                    }))}
+                                                    errors={errors}
+                                                />
+                                            </>
+                                        )}
 
-                            </ScrollView>
-                        )}
+                                        {customerType === "CUSTOMER" && (
+                                            <>
+                                                <FormControl isReadOnly={isLoading} size="md">
+                                                    <FormControlLabel>
+                                                        <FormControlLabelText>{t('lottery.fullName')}</FormControlLabelText>
+                                                    </FormControlLabel>
+                                                    <Input variant="outline" size="md" >
+                                                        <InputField className='text-black text-xl'
+                                                            defaultValue={createReq.customerName ?? ''}
+                                                            onChangeText={(value) => {
+                                                                createReq.customerName = value;
+                                                            }}
+                                                        />
+                                                    </Input>
+                                                </FormControl>
+                                                <FormControl isReadOnly={isLoading} size="md">
+                                                    <FormControlLabel>
+                                                        <FormControlLabelText>{t('lottery.identityNumber')}</FormControlLabelText>
+                                                    </FormControlLabel>
+                                                    <Input variant="outline" size="md" >
+                                                        <InputField className='text-black text-xl'
+                                                            defaultValue={createReq.citizenIdNumber ?? ''}
+                                                            onChangeText={(value) => {
+                                                                createReq.citizenIdNumber = value;
+                                                            }}
+                                                        />
+                                                    </Input>
+                                                </FormControl>
+
+                                            </>
+                                        )}
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="address"
+                                            control={control}
+                                            label="lottery.address"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                                createReq.customerAddress = value
+                                            }}
+                                        />
+                                        <Text className="text-lg text-black font-medium">
+                                            {t('lottery.note')}
+                                        </Text>
+                                        <Textarea size="lg" isReadOnly={isLoading}>
+                                            <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
+                                                onChangeText={(value) => {
+                                                    createReq.description = value;
+
+                                                }}
+                                            />
+                                        </Textarea>
+                                    </VStack>
+
+                                </ScrollView>
+                            )}
 
                         </VStack>
                     </KeyboardAvoidingView>
@@ -1214,181 +1214,181 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 {tabIndex == 1 && (
                     isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> :
                         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                style={{ flex: 1 }}>
+                            style={{ flex: 1 }}>
                             <ScrollView >
-                            <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
-                                <HStack className="flex justify-between items-center">
-                                    <Text
-                                        className="text-typography-900 font-bold flex-shrink"
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {t('lottery.revenues')}
-                                    </Text>
+                                <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
+                                    <HStack className="flex justify-between items-center">
+                                        <Text
+                                            className="text-typography-900 font-bold flex-shrink"
+                                            numberOfLines={2} // Limit to 2 lines
+                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                        >
+                                            {t('lottery.revenues')}
+                                        </Text>
 
-                                    <Button
-                                        size="md"
-                                        variant="solid"
-                                        onPress={() => setShowActionSheet(true)}
-                                    >
-                                        <ButtonText>{t('lottery.detail')}</ButtonText>
-                                    </Button>
-                                </HStack>
-                                <Divider />
-                                {incomes.map((income, index) => {
-                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'TOTAL_INCOME') {
-                                        return (
-                                            <Box key={index} className="bg-gray-100 p-3">
-                                                <HStack className="justify-between">
+                                        <Button
+                                            size="md"
+                                            variant="solid"
+                                            onPress={() => setShowActionSheet(true)}
+                                        >
+                                            <ButtonText>{t('lottery.detail')}</ButtonText>
+                                        </Button>
+                                    </HStack>
+                                    <Divider />
+                                    {incomes.map((income, index) => {
+                                        if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'TOTAL_INCOME') {
+                                            return (
+                                                <Box key={index} className="bg-gray-100 p-3">
+                                                    <HStack className="justify-between">
+                                                        <Text className="text-typography-900 font-bold">
+                                                            {t('lottery.addRevenue')}
+                                                        </Text>
+                                                        <Text className="text-md font-medium text-typography-900">
+                                                            {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                        </Text>
+                                                    </HStack>
+                                                </Box>
+                                            );
+                                        }
+                                        if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'RECEIVABLE') {
+                                            return (
+                                                <Box key={index} className="bg-gray-100 p-3">
+                                                    <HStack className="justify-between">
+                                                        <Text className="text-typography-900 font-bold">
+                                                            {t('lottery.receivable')}
+                                                        </Text>
+                                                        <Text className="text-md font-medium text-typography-900">
+                                                            {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                        </Text>
+                                                    </HStack>
+
+                                                </Box>
+                                            );
+                                        }
+                                        if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE') {
+                                            return (
+                                                <HStack key={index} className="justify-between flex flex-1">
                                                     <Text className="text-typography-900 font-bold">
-                                                        {t('lottery.addRevenue')}
+                                                        {t('lottery.actuallyPayTM')}:
                                                     </Text>
-                                                    <Text className="text-md font-medium text-typography-900">
-                                                        {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                    </Text>
+                                                    <CurrencyInput className="w-[60%] items-end" value={income.amount ?? 0} onChange={(value) => {
+                                                        income.amount = value;
+                                                        onAmountChange();
+                                                    }} />
                                                 </HStack>
-                                            </Box>
-                                        );
-                                    }
-                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'RECEIVABLE') {
-                                        return (
-                                            <Box key={index} className="bg-gray-100 p-3">
-                                                <HStack className="justify-between">
+                                            );
+                                        }
+                                        if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'BANK_TRANSFERRED') {
+                                            return (
+                                                <HStack key={index} className="justify-between flex flex-1">
                                                     <Text className="text-typography-900 font-bold">
-                                                        {t('lottery.receivable')}
+                                                        {t('lottery.transferred')}:
                                                     </Text>
-                                                    <Text className="text-md font-medium text-typography-900">
-                                                        {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                    </Text>
-                                                </HStack>
+                                                    <CurrencyInput className="w-[60%] items-end" value={income.amount ?? 0} onChange={(value) => {
+                                                        income.amount = value;
+                                                        onAmountChange();
 
-                                            </Box>
-                                        );
-                                    }
-                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'ACTUAL_CASH_RECEIVE') {
-                                        return (
-                                            <HStack key={index} className="justify-between flex flex-1">
-                                                <Text className="text-typography-900 font-bold">
-                                                    {t('lottery.actuallyPayTM')}:
-                                                </Text>
-                                                <CurrencyInput className="w-[60%] items-end" value={income.amount ?? 0} onChange={(value) => {
-                                                    income.amount = value;
-                                                    onAmountChange();
-                                                }} />
-                                            </HStack>
-                                        );
-                                    }
-                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'BANK_TRANSFERRED') {
-                                        return (
-                                            <HStack key={index} className="justify-between flex flex-1">
-                                                <Text className="text-typography-900 font-bold">
-                                                    {t('lottery.transferred')}:
-                                                </Text>
-                                                <CurrencyInput className="w-[60%] items-end" value={income.amount ?? 0} onChange={(value) => {
-                                                    income.amount = value;
-                                                    onAmountChange();
-
-                                                }} />
-
-                                            </HStack>
-                                        );
-                                    }
-                                    if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'REMAINING_DEBT') {
-                                        return (
-                                            <Box key={index} className="bg-gray-100 p-3">
-                                                <HStack className="justify-between">
-                                                    <Text className="text-typography-900 font-bold">
-                                                        {t('lottery.inDebt')}:
-                                                    </Text>
-                                                    <Text className="text-md font-medium text-typography-900">
-                                                        {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
-                                                    </Text>
-                                                </HStack>
-
-                                            </Box>
-                                        );
-                                    }
-                                })}
-                            </VStack>
-                            <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
-                                <HStack className="flex justify-between items-center">
-                                    <Text
-                                        className="text-typography-900 font-bold flex-shrink"
-                                        numberOfLines={2} // Limit to 2 lines
-                                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                                    >
-                                        {t('lottery.expenses')}
-                                    </Text>
-
-                                    <Button
-                                        size="md"
-                                        variant="solid"
-                                        onPress={() => setShowActionSheetExpense(true)}
-                                    >
-                                        <ButtonText>{t('lottery.detail')}</ButtonText>
-                                    </Button>
-                                </HStack>
-                                <Divider />
-                                {expenditures.map((expenditure, index) => {
-                                    if (expenditure.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE') {
-                                        return (
-                                            <Box key={index} className="bg-gray-100 p-3">
-                                                <HStack className="justify-between">
-                                                    <Text className="text-typography-900 font-bold">
-                                                        {t('lottery.plusExpenses')}
-                                                    </Text>
-                                                    <Text className="text-md font-medium text-typography-900">
-                                                        {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
-                                                    </Text>
+                                                    }} />
 
                                                 </HStack>
-                                            </Box>
-                                        );
-                                    }
-                                    if (expenditure.totalIncomeExpenditureId === 'PAYABLE') {
-                                        return (
-                                            <Box key={index} className="bg-gray-100 p-3">
-                                                <HStack className="justify-between">
-                                                    <Text className="text-typography-900 font-bold">
-                                                        {t('lottery.payable')}
-                                                    </Text>
-                                                    <Text className="text-md font-medium text-typography-900">
-                                                        {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
-                                                    </Text>
-                                                </HStack>
+                                            );
+                                        }
+                                        if (!income.incomeExpenditure && income.totalIncomeExpenditureId === 'REMAINING_DEBT') {
+                                            return (
+                                                <Box key={index} className="bg-gray-100 p-3">
+                                                    <HStack className="justify-between">
+                                                        <Text className="text-typography-900 font-bold">
+                                                            {t('lottery.inDebt')}:
+                                                        </Text>
+                                                        <Text className="text-md font-medium text-typography-900">
+                                                            {new Intl.NumberFormat('de-DE').format(income.amount ?? 0)}
+                                                        </Text>
+                                                    </HStack>
 
-                                            </Box>
-                                        );
-                                    }
-                                    if (expenditure.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY') {
-                                        return (
-                                            <HStack key={index} className="justify-between">
-                                                <Text className="text-typography-900 font-bold">
-                                                    {t('lottery.actuallyExpenseTM')}:
-                                                </Text>
-                                                <CurrencyInput className="w-[60%] items-end" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                    expenditure.amount = value;
-                                                    onAmountChangeBank();
-                                                }} />
-                                            </HStack>
-                                        );
-                                    }
-                                    if (expenditure.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
-                                        console.log('amount', expenditure.amount);
-                                        return (
-                                            <HStack key={index} className="justify-between">
-                                                <Text className="text-typography-900 font-bold">
-                                                    {t('lottery.makeTransferRequest')}:
-                                                </Text>
-                                                <CurrencyInput className="w-[60%] items-end" value={expenditure.amount ?? 10} onChange={(value) => {
-                                                    expenditure.amount = value;
-                                                    onAmountChange();
-                                                }} />
-                                            </HStack>
-                                        );
-                                    }
-                                })}
-                            </VStack>
+                                                </Box>
+                                            );
+                                        }
+                                    })}
+                                </VStack>
+                                <VStack className="border border-border-300 rounded-lg p-4 m-3 gap-7" space="sm">
+                                    <HStack className="flex justify-between items-center">
+                                        <Text
+                                            className="text-typography-900 font-bold flex-shrink"
+                                            numberOfLines={2} // Limit to 2 lines
+                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                        >
+                                            {t('lottery.expenses')}
+                                        </Text>
+
+                                        <Button
+                                            size="md"
+                                            variant="solid"
+                                            onPress={() => setShowActionSheetExpense(true)}
+                                        >
+                                            <ButtonText>{t('lottery.detail')}</ButtonText>
+                                        </Button>
+                                    </HStack>
+                                    <Divider />
+                                    {expenditures.map((expenditure, index) => {
+                                        if (expenditure.totalIncomeExpenditureId === 'TOTAL_EXPENDITURE') {
+                                            return (
+                                                <Box key={index} className="bg-gray-100 p-3">
+                                                    <HStack className="justify-between">
+                                                        <Text className="text-typography-900 font-bold">
+                                                            {t('lottery.plusExpenses')}
+                                                        </Text>
+                                                        <Text className="text-md font-medium text-typography-900">
+                                                            {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
+                                                        </Text>
+
+                                                    </HStack>
+                                                </Box>
+                                            );
+                                        }
+                                        if (expenditure.totalIncomeExpenditureId === 'PAYABLE') {
+                                            return (
+                                                <Box key={index} className="bg-gray-100 p-3">
+                                                    <HStack className="justify-between">
+                                                        <Text className="text-typography-900 font-bold">
+                                                            {t('lottery.payable')}
+                                                        </Text>
+                                                        <Text className="text-md font-medium text-typography-900">
+                                                            {new Intl.NumberFormat('de-DE').format(expenditure.amount ?? 0)}
+                                                        </Text>
+                                                    </HStack>
+
+                                                </Box>
+                                            );
+                                        }
+                                        if (expenditure.totalIncomeExpenditureId === 'ACTUAL_CASH_PAY') {
+                                            return (
+                                                <HStack key={index} className="justify-between">
+                                                    <Text className="text-typography-900 font-bold">
+                                                        {t('lottery.actuallyExpenseTM')}:
+                                                    </Text>
+                                                    <CurrencyInput className="w-[60%] items-end" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                        expenditure.amount = value;
+                                                        onAmountChangeBank();
+                                                    }} />
+                                                </HStack>
+                                            );
+                                        }
+                                        if (expenditure.totalIncomeExpenditureId === 'BANK_TRANSFER_REQUEST_ODER') {
+                                            console.log('amount', expenditure.amount);
+                                            return (
+                                                <HStack key={index} className="justify-between">
+                                                    <Text className="text-typography-900 font-bold">
+                                                        {t('lottery.makeTransferRequest')}:
+                                                    </Text>
+                                                    <CurrencyInput className="w-[60%] items-end" value={expenditure.amount ?? 10} onChange={(value) => {
+                                                        expenditure.amount = value;
+                                                        onAmountChange();
+                                                    }} />
+                                                </HStack>
+                                            );
+                                        }
+                                    })}
+                                </VStack>
                             </ScrollView>
                         </KeyboardAvoidingView>
                 )}
@@ -1408,7 +1408,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
             </Footer>
             <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                 <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                style={{ flex: 1 }}>
+                    style={{ flex: 1 }}>
                     <ActionsheetContent className="w-full ios:pb-20 android:pb-10 h-screen-95 " >
                         <ActionsheetDragIndicatorWrapper>
                             <ActionsheetDragIndicator />
@@ -1521,99 +1521,99 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                             <ButtonText>{t('lottery.done2')}</ButtonText>
                         </Button>
                     </ActionsheetContent>
-               </KeyboardAvoidingView>
+                </KeyboardAvoidingView>
             </Actionsheet>
             <Actionsheet isOpen={showActionSheetExpense} onClose={handleClose}>
-                 <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                style={{ flex: 1 }}>
+                <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                    style={{ flex: 1 }}>
                     <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <Box className=" w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-                                        setShowActionSheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('lottery.incomeExpenditure')}</Text>
+                        <ActionsheetDragIndicatorWrapper>
+                            <ActionsheetDragIndicator />
+                        </ActionsheetDragIndicatorWrapper>
+                        <Box className=" w-full">
+                            <HStack
+                                className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+                                space="md"
+                            >
+                                <HStack className="items-center" space="xl">
+                                    <Pressable
+                                        onPress={() => {
+                                            setShowActionSheet(false)
+                                        }}
+                                    >
+                                        <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                                    </Pressable>
+                                    <Text className="text-slate-900 bold" size="xl">{t('lottery.incomeExpenditure')}</Text>
+                                </HStack>
+
                             </HStack>
+                        </Box>
+                        <ScrollView className="w-full" scrollEnabled={true}>
+                            {
+                                expenditures.map((expenditure, index) => (
+                                    <VStack key={index} >
+                                        {
+                                            expenditure.totalIncomeExpenditureId == 'BONUS_PAYMENT' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{index + 1}.
+                                                    </Text>
+                                                    <Text>{t('lottery.bonusPayment')}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                    expenditure.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_AUTHORITY_PAY' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{index + 1}.
+                                                    </Text>
+                                                    <Text>{t('lottery.expenseUQTT')}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                    expenditure.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_OTHER_1' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{index + 1}.
+                                                    </Text>
+                                                    <Text>{t('lottery.outflowOther1')}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                    expenditure.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_OTHER_2' ? <HStack className="justify-between items-center py-5">
+                                                <HStack className="flex-1 gap-2">
+                                                    <Text>{index + 1}.
+                                                    </Text>
+                                                    <Text>{t('lottery.outflowOther2')}
+                                                    </Text>
+                                                </HStack>
+                                                <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
+                                                    expenditure.amount = value;
+                                                    onAmountChange();
+                                                }} />
+                                            </HStack> : null
+                                        }
 
-                        </HStack>
-                    </Box>
-                    <ScrollView className="w-full" scrollEnabled={true}>
-                        {
-                            expenditures.map((expenditure, index) => (
-                                <VStack key={index} >
-                                    {
-                                        expenditure.totalIncomeExpenditureId == 'BONUS_PAYMENT' ? <HStack className="justify-between items-center py-5">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{index + 1}.
-                                                </Text>
-                                                <Text>{t('lottery.bonusPayment')}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                expenditure.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_AUTHORITY_PAY' ? <HStack className="justify-between items-center py-5">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{index + 1}.
-                                                </Text>
-                                                <Text>{t('lottery.expenseUQTT')}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                expenditure.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_OTHER_1' ? <HStack className="justify-between items-center py-5">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{index + 1}.
-                                                </Text>
-                                                <Text>{t('lottery.outflowOther1')}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                expenditure.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> : expenditure.totalIncomeExpenditureId == 'OUTFLOW_OTHER_2' ? <HStack className="justify-between items-center py-5">
-                                            <HStack className="flex-1 gap-2">
-                                                <Text>{index + 1}.
-                                                </Text>
-                                                <Text>{t('lottery.outflowOther2')}
-                                                </Text>
-                                            </HStack>
-                                            <CurrencyInput className="flex-1" value={expenditure.amount ?? 0} onChange={(value) => {
-                                                expenditure.amount = value;
-                                                onAmountChange();
-                                            }} />
-                                        </HStack> : null
-                                    }
+                                    </VStack>
 
-                                </VStack>
+                                ))
+                            }
+                        </ScrollView>
 
-                            ))
-                        }
-                    </ScrollView>
-
-                    <Button
-                        className="w-full mx-3 mt-4 "
-                        size="md"
-                        variant="solid"
-                        onPress={() => setShowActionSheetExpense(false)}
-                    >
-                        <ButtonText>{t('lottery.done2')}</ButtonText>
-                    </Button>
+                        <Button
+                            className="w-full mx-3 mt-4 "
+                            size="md"
+                            variant="solid"
+                            onPress={() => setShowActionSheetExpense(false)}
+                        >
+                            <ButtonText>{t('lottery.done2')}</ButtonText>
+                        </Button>
                     </ActionsheetContent>
                 </KeyboardAvoidingView>
             </Actionsheet>
@@ -1640,10 +1640,10 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 cancelText={t('lottery.close')}
                 onCancel={() => handleClose}
             />
-            
+
         </View>
     );
-    
+
 };
 export { CreatePaymentOrderScreen };
 

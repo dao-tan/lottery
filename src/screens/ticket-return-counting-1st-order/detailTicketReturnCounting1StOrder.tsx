@@ -2,7 +2,7 @@
 import { CmActivity } from "@/src/components/system/activity/activity";
 import { CmDocument } from "@/src/components/system/document/document";
 import CmProcess from "@/src/components/system/system-approval-list/cm-process";
-import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl';
+import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { useUser } from "@/src/hooks";

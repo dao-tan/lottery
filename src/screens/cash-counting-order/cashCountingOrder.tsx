@@ -26,7 +26,7 @@
     View,
     VStack
 } from '@common-ui';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { getDefaultDates } from "@/src/common/time/time";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -43,6 +43,7 @@ import { Paths } from '@/src/navigation/paths';
 import { useCashCountingOrder } from '../../hooks/domain/cash-counting-order/useCashCountingOrder';
 import { CashCountingOrderParam, CashCountingOrderRes } from '../../hooks/domain/cash-counting-order/types';
 import { toDotNumberUnit } from '../../common/util/util';
+import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 
 const CashCountingOrder = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -72,12 +73,12 @@ const CashCountingOrder = () => {
     const { data: res, error, isLoading, isError, refetch } = useGetAllCashCountingOrder(params);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigate = () => {
-        navigation.navigate(Paths.CreateCashTransferFundOrder, { action: Actions.New });
+        navigation.navigate(Paths.CreateCashCountingOrder, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
         navigation.navigate(Paths.DetailCashCountingOrder, { id });
     };
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const debouncedSearch = debounce((text: string) => {
         params.textSearch = text;
         refetch();
@@ -91,7 +92,7 @@ const CashCountingOrder = () => {
         setParams(localParams);
         setShowActionsheet(false);
     };
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -229,7 +230,7 @@ const CashCountingOrder = () => {
                         </InputSlot>
                     </Input>
                 </HStack>
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res && <FlatList
                         data={res}
                         renderItem={cashDepositOrderItem}

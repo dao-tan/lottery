@@ -19,6 +19,7 @@ import { Button, ButtonText, ChevronDownIcon, HStack, Icon } from '../../ui'
 import { t } from 'i18next';
 import { isNullOrWhiteSpace, normalizeString } from "@/src/common/util/util";
 import { FlatList, KeyboardTypeOptions, Pressable, View } from 'react-native';
+import moment from 'moment';
 
 interface CmInputProps {
     className: string;
@@ -35,8 +36,13 @@ interface CmInputProps {
     type?: string;
     isRequired?: boolean;
     options?: { label: string; value: string }[];
-    onInputChange?: (value: string) => void;
-    keyboardType?: KeyboardTypeOptions
+    onInputChange?: (value: string | [string, string]) => void;
+    onInputRangeCalendarChange?: (fromDate: string, toDate: string) => void;
+    keyboardType?: KeyboardTypeOptions;
+    isShowNotSelectedOption?: boolean;
+    maxLength?: number;
+    formatDate?: 'DD/MM/YYYY' | 'YYYY-MM-DD' | 'YYYY-MM-DDTHH:mm:ss' | 'YYYY-MM-DDTHH:mm:ssZ' | 'DD/MM/YYYY HH:mm'
+
 }
 const CmInput: React.FC<CmInputProps> = ({
     label,
@@ -54,7 +60,11 @@ const CmInput: React.FC<CmInputProps> = ({
     isRequired,
     onInputChange,
     options = [],
-    keyboardType
+    keyboardType,
+    isShowNotSelectedOption = true,
+    maxLength,
+    formatDate = 'DD/MM/YYYY',
+    onInputRangeCalendarChange
 }) => {
     const [value, setValue] = useState(defaultValue);
 
@@ -70,17 +80,35 @@ const CmInput: React.FC<CmInputProps> = ({
         }
     }, [inputText]);
 
-    const handleChange = (val: string) => {
-        setValue(val);
+    const handleChange = (val: string | [string, string]) => {
+        console.log(val);
+
+        setValue(val.toString());
         if (onInputChange) {
             onInputChange(val);
         }
     };
-
+    const handleChangeRangeCalendar = (fromDate: string, toDate: string) => {
+        setValue(`${moment(fromDate).format(formatDate)} - ${moment(toDate).format(formatDate)}`);
+        if (onInputChange) {
+            onInputRangeCalendarChange(fromDate, toDate);
+        }
+    };
     const handleDateSelect = (date: string) => {
         const utcDate = new Date(date).toISOString(); // Convert date to UTC format
         handleChange(utcDate); // Cập nhật giá trị vào state
         setCalendarVisible(false); // Đóng lịch
+    };
+    const handleRangeDateSelect = (date: [string, string]) => {
+        const [fromDate, toDate] = date; // Lấy từng ngày riêng biệt
+        const fromDateUtc = new Date(fromDate).toISOString(); // Convert date to UTC format
+        const toDateUtc = new Date(toDate).toISOString(); // Convert date to UTC format
+
+        console.log('From:', fromDate);
+        console.log('To:', toDate);
+        //  handleChange(`${moment(fromDateUtc).format(formatDate)} - ${moment(toDateUtc).format(formatDate)}`)
+        handleChangeRangeCalendar(fromDateUtc, toDateUtc)
+        // setCalendarVisible(false); // Đóng lịch sau khi chọn
     };
 
     const handleBlur = () => {
@@ -204,12 +232,15 @@ const CmInput: React.FC<CmInputProps> = ({
                             </Input>
 
                             {/* Danh sách option */}
-                            <SelectItem label={''} value={null} />
+
+                            {
+                                isShowNotSelectedOption && <SelectItem className="px-15" label={`- ${t('lottery.notSelected')} - `} value={null} />
+                            }
                             <FlatList
                                 data={filteredOptions}
                                 keyExtractor={(item) => item.value}
                                 renderItem={({ item }) => (
-                                    <View className="flex-row items-center px-3">
+                                    <View className="flex-row items-center">
                                         <SelectItem label={item.label} value={item.value} />
                                     </View>
                                 )}
@@ -218,77 +249,111 @@ const CmInput: React.FC<CmInputProps> = ({
 
                         </SelectContent>
                     </SelectPortal>
-                </Select>
-            ) :
-                type == 'datepicker' ? (
-
-                    <Pressable onPress={() => setCalendarVisible(true)}>
-                        <Input isReadOnly={true}>
-                            {type === "datepicker" && (
-                                <>
-                                    <InputField
-                                        size='md'
-                                        value={value ? new Date(value).toLocaleDateString("vi-VN") : ""}
-                                        readOnly={true}
-                                        placeholder={placeholder}
-                                        onChangeText={handleChange}
-                                        onBlur={handleBlur}
-                                        onSubmitEditing={handleInPutPress}
-                                        onPressIn={() => setCalendarVisible(true)}
-                                        onKeyPress={() => setCalendarVisible(true)}
-                                        returnKeyType="done"
+                </Select >
+            ) : type == 'datepicker' ? (
+                <Pressable onPress={() => setCalendarVisible(true)}>
+                    <Input isReadOnly={true}>
+                        {type === "datepicker" && (
+                            <>
+                                <InputField
+                                    className={`text - typography - 900 text - xl`}
+                                    value={value ? new Date(value).toLocaleDateString("vi-VN") : ""}
+                                    readOnly={true}
+                                    placeholder={placeholder}
+                                    onChangeText={handleChange}
+                                    onBlur={handleBlur}
+                                    onSubmitEditing={handleInPutPress}
+                                    onPressIn={() => setCalendarVisible(true)}
+                                    onKeyPress={() => setCalendarVisible(true)}
+                                    returnKeyType="done"
+                                />
+                                {isCalendarVisible && (
+                                    <CalendarPicker
+                                        visible={isCalendarVisible}
+                                        onClose={() => setCalendarVisible(false)}
+                                        onDateSelect={handleDateSelect}
                                     />
-                                    {isCalendarVisible && (
-                                        <CalendarPicker
-                                            visible={isCalendarVisible}
-                                            onClose={() => setCalendarVisible(false)}
-                                            onDateSelect={handleDateSelect}
-                                        />
-                                    )}
-                                </>
-                            )}
-                            {type === 'datepicker' && (
-                                <InputSlot onPress={() => setCalendarVisible(true)}>
-                                    <Icon className="mr-3" as={CalendarIcon} size="md" />
-                                </InputSlot>
-                            )}
-
-                        </Input>
-                    </Pressable>
-                ) :
-                    type == 'text' ? <Input isReadOnly={isReadOnly}>
-
-                        <InputField
-                            className={`text-typography-900 text-xl ${isReadOnly ? 'opacity-70' : ''}`}
-                            keyboardType={keyboardType}
-                            value={value}
-                            placeholder={placeholder}
-                            onBlur={handleBlur}
-                            onSubmitEditing={handleKeyPress}
-                            returnKeyType="done"
-                            onPress={handleInPutPress}
-                            onChangeText={handleChange}
-                        />
-
-                    </Input> : <Input isReadOnly={isReadOnly}>
-
-                        <InputField
-                            keyboardType={keyboardType}
-                            value={value}
-                            placeholder={placeholder}
-                            onBlur={handleBlur}
-                            onSubmitEditing={handleKeyPress}
-                            returnKeyType="done"
-                            onPress={handleInPutPress}
-                            onChangeText={handleChange}
-                        />
+                                )}
+                            </>
+                        )}
+                        {type === 'datepicker' && (
+                            <InputSlot onPress={() => setCalendarVisible(true)}>
+                                <Icon className="mr-3" as={CalendarIcon} size="md" />
+                            </InputSlot>
+                        )}
 
                     </Input>
+                </Pressable>
+            ) : type == 'daterangepicker' ? (
+                <Pressable onPress={() => setCalendarVisible(true)}>
+                    <Input isReadOnly={true}>
+                        {type === "daterangepicker" && (
+                            <>
+                                <InputField
+                                    className={`text-typography-900 text-xl`}
+                                    value={value}
+                                    readOnly={true}
+                                    placeholder={placeholder}
+                                    onChangeText={handleChange}
+                                    onBlur={handleBlur}
+                                    onSubmitEditing={handleInPutPress}
+                                    onPressIn={() => setCalendarVisible(true)}
+                                    onKeyPress={() => setCalendarVisible(true)}
+                                    returnKeyType="done"
+                                />
+                                {isCalendarVisible && (
+                                    <CalendarPicker
+                                        typeCalendar='range'
+                                        visible={isCalendarVisible}
+                                        onClose={() => setCalendarVisible(false)}
+                                        onDateSelect={handleRangeDateSelect}
+                                    />
+                                )}
+                            </>
+                        )}
+                        {type === 'daterangepicker' && (
+                            <InputSlot onPress={() => setCalendarVisible(true)}>
+                                <Icon className="mr-3" as={CalendarIcon} size="md" />
+                            </InputSlot>
+                        )}
+
+                    </Input>
+                </Pressable>
+            ) :
+                type == 'text' ? <Input isReadOnly={isReadOnly}>
+
+                    <InputField
+                        className={`text - typography - 900 text - xl ${isReadOnly ? 'opacity-70' : ''}`}
+                        keyboardType={keyboardType}
+                        value={value}
+                        placeholder={placeholder}
+                        onBlur={handleBlur}
+                        onSubmitEditing={handleKeyPress}
+                        returnKeyType="done"
+                        onPress={handleInPutPress}
+                        onChangeText={handleChange}
+                        maxLength={maxLength}
+                    />
+
+                </Input> : <Input isReadOnly={isReadOnly}>
+
+                    <InputField
+                        keyboardType={keyboardType}
+                        value={value}
+                        placeholder={placeholder}
+                        onBlur={handleBlur}
+                        onSubmitEditing={handleKeyPress}
+                        returnKeyType="done"
+                        onPress={handleInPutPress}
+                        onChangeText={handleChange}
+                    />
+
+                </Input>
 
             }
 
             {children}
-        </FormControl>
+        </FormControl >
     );
 };
 

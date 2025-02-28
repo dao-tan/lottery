@@ -26,6 +26,7 @@ import { CashCountConfirmationReportRes, CashCountingOrderDetailReq, CashCountin
 import moment from 'moment';
 import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
 import { useUser } from '../../hooks';
+import AccessControl from '../../components/system/asscess-control/access-control';
 
 const CashCountConfirmationReport = () => {
     const [cashCountingOrderDetailId, setCashCountingOrderDetailId] = useState<string>(null);
@@ -65,7 +66,7 @@ const CashCountConfirmationReport = () => {
             endDate: moment().endOf('week').toISOString(),
             textSearch: null,
             zoneId: null,
-            statusId: null
+            statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
         }
     );
     const [localParams, setLocalParams] = useState<CashCountingOrderReportParam>(
@@ -74,7 +75,7 @@ const CashCountConfirmationReport = () => {
             endDate: moment().endOf('week').toISOString(),
             textSearch: null,
             zoneId: null,
-            statusId: null
+            statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
         }
     );
     // @ ------------------ Queries & Mutations ------------------ @ //
@@ -174,7 +175,6 @@ const CashCountConfirmationReport = () => {
             if (!res || isCashCountingOrderDetailByIdAgencyLoading) {
                 confirmed(selectedData);
                 setIsLoading(false);
-                console.log('REJECTJJJ');
                 return;
             }
             // Tạo request object từ dữ liệu mới nhất
@@ -374,35 +374,39 @@ const CashCountConfirmationReport = () => {
                     </Text>
                 </VStack>
             </HStack>
+
             {
                 item.statusId === "CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING" && <HStack className="gap-5">
-                    <Button
-                        className='bg-red-500  flex-1'
-                        size="md"
-                        variant="solid"
-                        onPress={() => {
-                            setSelectedData(item);
-                            setReason(null);
-                            setIdSelected(item.cashCountingOrderDetailId);
-                        }}
-                        disabled={isLoading}
-                    >
-                        {!isLoading ? <ButtonText>{t("com.reject")}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                    </Button>
-                    <Button
-                        className='bg-primary flex-1'
-                        size="md"
-                        variant="solid"
-                        onPress={() => {
-                            setSelectedData(item);
-                            setReason(null);
-                            setShowConfirm(true)
-                        }}
-                        disabled={isLoading}
-                    >
-                        {!isLoading ? <ButtonText>{t("com.confirm")}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                    </Button>
-
+                    <AccessControl accessId="REVIEWER_APPROVED_BTN" url="cash-count-confirmation-report">
+                        <Button
+                            className='bg-primary flex-1'
+                            size="md"
+                            variant="solid"
+                            onPress={() => {
+                                setSelectedData(item);
+                                setReason(null);
+                                setShowConfirm(true)
+                            }}
+                            disabled={isLoading}
+                        >
+                            {!isLoading ? <ButtonText>{t("com.confirm")}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                        </Button>
+                    </AccessControl>
+                    <AccessControl accessId="REVIEWER_REJECT_BTN" url="cash-count-confirmation-report">
+                        <Button
+                            className='bg-red-500  flex-1'
+                            size="md"
+                            variant="solid"
+                            onPress={() => {
+                                setSelectedData(item);
+                                setReason(null);
+                                setIdSelected(item.cashCountingOrderDetailId);
+                            }}
+                            disabled={isLoading}
+                        >
+                            {!isLoading ? <ButtonText>{t("com.reject")}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                        </Button>
+                    </AccessControl>
                 </HStack>
             }
 
@@ -432,6 +436,7 @@ const CashCountConfirmationReport = () => {
                 {(res && Array.isArray(res)) && <Footer>
                     <HStack className="border-t border-border-300 rounded-lg px-4 pt-3 justify-around gap-1">
                         {res.length > 0 && <Button
+                            className='flex-1'
                             size="md"
                             variant="solid"
                             onPress={() => setShowActionsheet(true)}
@@ -463,12 +468,14 @@ const CashCountConfirmationReport = () => {
                                 agencyId: null,
                                 startDate: moment().startOf('week').toISOString(),
                                 endDate: moment().endOf('week').toISOString(),
+                                statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
                             }));
                             setParams((prevParams) => ({
                                 ...prevParams,
                                 agencyId: null,
                                 startDate: moment().startOf('week').toISOString(),
                                 endDate: moment().endOf('week').toISOString(),
+                                statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
                             }));
                         }}>{t("lottery.reset")}</Text>
                     </HStack>

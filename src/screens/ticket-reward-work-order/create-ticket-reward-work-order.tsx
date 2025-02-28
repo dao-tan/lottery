@@ -38,7 +38,7 @@ import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native"
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -334,153 +334,153 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
                 {tabIndex == 0 && (
                     <VStack className="h-full w-full bg-background-0">
                         {isTicketRewardOrderDeliveriesLoading || isUserLoading || isUserDepartmentLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketRewardOrderDeliveriesError || userError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
-                             <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
                                 style={{ flex: 1 }}>
                                 <ScrollView showsVerticalScrollIndicator={false}
-                                contentContainerStyle={{
-                                    paddingBottom: 160,
-                                    flexGrow: 1,
-                                }}>
-                                <VStack className="gap-4 p-4 w-full">
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="ticketRewardedWorkOrderId"
-                                        control={control}
-                                        placeholder="lottery.autoGenerateCode"
-                                        label="lottery.voteNumber"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={isLoading || action == Actions.Edit}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            createReq.ticketRewardedWorkOrderId = value
-                                        }}
-                                    />
-                                    <Pressable onPress={showCalendar}>
+                                    contentContainerStyle={{
+                                        paddingBottom: 160,
+                                        flexGrow: 1,
+                                    }}>
+                                    <VStack className="gap-4 p-4 w-full">
                                         <CmFormInput
                                             className="w-full"
-                                            name="ticketRewardedWorkOrderDate"
+                                            name="ticketRewardedWorkOrderId"
                                             control={control}
-                                            label="lottery.dateFounded"
+                                            placeholder="lottery.autoGenerateCode"
+                                            label="lottery.voteNumber"
                                             handleKeyPress={handleKeyPress}
                                             errors={errors}
-                                            isReadOnly={true}
+                                            isReadOnly={isLoading || action == Actions.Edit}
                                             validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
-
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="ticketRewardedOrderDeliveryId"
-                                        control={control}
-                                        label="lottery.ticketRewardedOrderDelivery"
-                                        type="select"
-                                        isReadOnly={isLoading}
-                                        isRequired={true}
-                                        onInputChange={function (value: string): void {
-                                            createReq.ticketRewardedOrderDeliveryId = value;
-                                            onChooseTicketRewardDelivery();
-
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={ticketRewardOrderDeliveries?.map((e) => ({
-                                            label: `[${e.zoneName}] ${e.ticketRewardedOrderDeliveryId}`,
-                                            value: e.ticketRewardedOrderDeliveryId ?? "",
-                                        }))}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="zoneName"
-                                        control={control}
-                                        label="lottery.region"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        isRequired={true}
-                                        validationSchema={customerCreateSchema}
-                                    />
-                                    <Pressable onPress={() => setCalendarStartDateVisible(true)}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="startDate"
-                                            control={control}
-                                            label="lottery.startDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => setCalendarStartDateVisible(true)}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <Pressable onPress={() => setCalendarDueDateVisible(true)}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="dueDate"
-                                            control={control}
-                                            label="lottery.dueDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => setCalendarDueDateVisible(true)}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="deliveryByUserFullName"
-                                        control={control}
-                                        label={t("lottery.shipper")}
-                                        type="select"
-                                        isReadOnly={isLoading}
-                                        isRequired={true}
-                                        onInputChange={function (value: string): void {
-                                            createReq.deliveryById = value;
-
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={users?.map((e) => ({
-                                            label: e.fullName ?? "",
-                                            value: e.id ?? "",
-                                        }))}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="totalTicketRewardedOrder"
-                                        control={control}
-                                        label="lottery.numberOfStatements"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                    />
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="totalReceived"
-                                        control={control}
-                                        label="lottery.amountReceived"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                    />
-                                    <Text className="text-lg text-black font-medium">
-                                        {t('lottery.description')}
-                                    </Text>
-                                    <Textarea size="lg" isReadOnly={isLoading}>
-                                        <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
-                                            onChangeText={(value) => {
-                                                createReq.description = value;
-
+                                            onInputChange={function (value: string): void {
+                                                createReq.ticketRewardedWorkOrderId = value
                                             }}
                                         />
-                                    </Textarea>
-                                    {/* <VStack className="gap-2">
+                                        <Pressable onPress={showCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="ticketRewardedWorkOrderDate"
+                                                control={control}
+                                                label="lottery.dateFounded"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={customerCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendar()}
+                                                type="datepicker" />
+                                        </Pressable>
+
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="ticketRewardedOrderDeliveryId"
+                                            control={control}
+                                            label="lottery.ticketRewardedOrderDelivery"
+                                            type="select"
+                                            isReadOnly={isLoading}
+                                            isRequired={true}
+                                            onInputChange={function (value: string): void {
+                                                createReq.ticketRewardedOrderDeliveryId = value;
+                                                onChooseTicketRewardDelivery();
+
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={ticketRewardOrderDeliveries?.map((e) => ({
+                                                label: `[${e.zoneName}] ${e.ticketRewardedOrderDeliveryId}`,
+                                                value: e.ticketRewardedOrderDeliveryId ?? "",
+                                            }))}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="zoneName"
+                                            control={control}
+                                            label="lottery.region"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            isRequired={true}
+                                            validationSchema={customerCreateSchema}
+                                        />
+                                        <Pressable onPress={() => setCalendarStartDateVisible(true)}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="startDate"
+                                                control={control}
+                                                label="lottery.startDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={customerCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => setCalendarStartDateVisible(true)}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <Pressable onPress={() => setCalendarDueDateVisible(true)}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="dueDate"
+                                                control={control}
+                                                label="lottery.dueDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={customerCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => setCalendarDueDateVisible(true)}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="deliveryByUserFullName"
+                                            control={control}
+                                            label={t("lottery.shipper")}
+                                            type="select"
+                                            isReadOnly={isLoading}
+                                            isRequired={true}
+                                            onInputChange={function (value: string): void {
+                                                createReq.deliveryById = value;
+
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={users?.map((e) => ({
+                                                label: e.fullName ?? "",
+                                                value: e.id ?? "",
+                                            }))}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="totalTicketRewardedOrder"
+                                            control={control}
+                                            label="lottery.numberOfStatements"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                        />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="totalReceived"
+                                            control={control}
+                                            label="lottery.amountReceived"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                        />
+                                        <Text className="text-lg text-black font-medium">
+                                            {t('lottery.description')}
+                                        </Text>
+                                        <Textarea size="lg" isReadOnly={isLoading}>
+                                            <TextareaInput className='text-black text-xl' defaultValue={createReq.description ?? ''}
+                                                onChangeText={(value) => {
+                                                    createReq.description = value;
+
+                                                }}
+                                            />
+                                        </Textarea>
+                                        {/* <VStack className="gap-2">
                                         <HStack className=" flex justify-between">
                                             <HStack>
                                                 <Text
@@ -539,7 +539,7 @@ const CreateTicketRewardWordOrderScreen = ({ route }: { route: RouteProp<RootSta
 
 
                                     </VStack>*/}
-                                </VStack>
+                                    </VStack>
 
                                 </ScrollView>
                             </KeyboardAvoidingView>

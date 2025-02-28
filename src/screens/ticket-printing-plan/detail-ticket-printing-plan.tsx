@@ -37,7 +37,7 @@ import {
 } from "../../components/ui";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { TicketPrintingPlanUpdateReq, TicketPrintingPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-printing-plan/types";
 import { useTicketPrintingPlan } from "@/src/hooks/domain/ticket-printing-plan/useTicketPrintingPlan";
 import { API_URL } from "@/src/services/instance";

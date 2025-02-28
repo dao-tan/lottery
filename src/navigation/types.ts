@@ -170,7 +170,14 @@ export type RootStackParamList = {
   [Paths.CashDifferenceSummaryReport]: undefined;
   //Báo cáo xác nhận kiểm đếm tiền mặt
   [Paths.CashCountConfirmationReport]: undefined;
-
+   //Bảng kê nộp tiền - Nội bộ
+  // CashDepositOrderInternal = "CashDepositOrderInternal",
+  // DetailCashDepositOrderInternal = "DetailCashDepositOrderInternal",
+  //   CreateCashDepositOrderInternal = "CreateCashDepositOrderInternal",
+  [Paths.CashDepositOrderInternal]: undefined;
+  [Paths.DetailCashDepositOrderInternal]:  { id: string };
+  [Paths.CreateCashDepositOrderInternal]: { action: Actions, id?: string };
+  [Paths.CreateCashDepositOrderInternalDetail]: { action: Actions, id?: string, summaryCashDepositOrderInternalId:string };
 };
 
 

@@ -21,7 +21,7 @@ import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { API_URL } from "@/src/services/instance";
 
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { t } from "i18next";
@@ -413,7 +413,7 @@ const Member = ({ members, handleClosePopup }: { members: AgencyMemberRes[], han
     const [isConfirmDeletePopup, setIsConfirmDeletePopup] = useState(false);
     const [toDeleteMember, setToDeleteMember] = useState<AgencyMemberRes>();
     const { useDeleteAgencyMemberMutation } = useAgency();
-    const {mutateAsync: deleteAgencyMember} = useDeleteAgencyMemberMutation();
+    const { mutateAsync: deleteAgencyMember } = useDeleteAgencyMemberMutation();
     const handleClose = () => {
         handleClosePopup();
         setIsShowActionSheet(false);
@@ -421,7 +421,7 @@ const Member = ({ members, handleClosePopup }: { members: AgencyMemberRes[], han
         setIsConfirmDeletePopup(false);
     }
     const handleConfirmDelete = async (agencyId, memberId) => {
-        await deleteAgencyMember({agencyId, businessAgencyMemberId: memberId});
+        await deleteAgencyMember({ agencyId, businessAgencyMemberId: memberId });
         handleClose();
     }
     return (
@@ -429,47 +429,47 @@ const Member = ({ members, handleClosePopup }: { members: AgencyMemberRes[], han
 
             <VStack space="md">
                 {members.map((member, index) => (
-                <VStack key={index} className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 mx-3" space="sm">
-                    <HStack
-                        className="flex justify-between flex-1 gap-3"
+                    <VStack key={index} className="border border-border-300 rounded-lg px-4 py-4 justify-between gap-5 mx-3" space="sm">
+                        <HStack
+                            className="flex justify-between flex-1 gap-3"
                         >
-                        <HStack className="font-bold text-lg  flex-1 gap-3 items-center"
-                        >
-                            <Text className="font-bold">{member.fullName}</Text>
-                        </HStack >
-                        <HStack className="flex flex-1  justify-end gap-3 items-center">
-                            <Pressable onPress={() => { setIsShowActionSheet(true), setIsMemberEditing(member.businessAgencyMemberId) }}>
-                                <Icon as={Edit} className="text-primary" size='xl' />
-                            </Pressable>
+                            <HStack className="font-bold text-lg  flex-1 gap-3 items-center"
+                            >
+                                <Text className="font-bold">{member.fullName}</Text>
+                            </HStack >
+                            <HStack className="flex flex-1  justify-end gap-3 items-center">
+                                <Pressable onPress={() => { setIsShowActionSheet(true), setIsMemberEditing(member.businessAgencyMemberId) }}>
+                                    <Icon as={Edit} className="text-primary" size='xl' />
+                                </Pressable>
 
-                            <Pressable onPress={() => { setIsConfirmDeletePopup(true), setToDeleteMember(member) }}>
-                                <Icon as={DeleteIcon} className="text-red-500" size='xl' />
-                            </Pressable>
+                                <Pressable onPress={() => { setIsConfirmDeletePopup(true), setToDeleteMember(member) }}>
+                                    <Icon as={DeleteIcon} className="text-red-500" size='xl' />
+                                </Pressable>
+                            </HStack>
                         </HStack>
-                    </HStack>
-                    <Divider />
-                    <VStack className="justify-between flex gap-3">
-                        <HStack className=" font-medium text-lg flex gap-3 items-center">
-                            <Icon as={PhoneIcon} className="" />
-                            <Text>{member.phone}</Text>
-                        </HStack>
-                        <HStack className=" font-medium text-lg flex gap-3 items-center">
-                            <Icon as={MailIcon} className="" />
-                            <Text>{member.email}</Text>
-                        </HStack>
-                    </VStack>
-                    {
-                        isMemberEditing == member.businessAgencyMemberId &&
-                        <AgencyCreateEditMemberPopup
-                        action={Actions.Edit}
-                        agencyId={member.businessAgencyId}
-                        isShowActionSheet={isShowActionSheet}
-                        userId={member.userId}
-                        onClose={handleClose}
-                        ></AgencyCreateEditMemberPopup>
-                    }
-                </VStack >
-            ))}
+                        <Divider />
+                        <VStack className="justify-between flex gap-3">
+                            <HStack className=" font-medium text-lg flex gap-3 items-center">
+                                <Icon as={PhoneIcon} className="" />
+                                <Text>{member.phone}</Text>
+                            </HStack>
+                            <HStack className=" font-medium text-lg flex gap-3 items-center">
+                                <Icon as={MailIcon} className="" />
+                                <Text>{member.email}</Text>
+                            </HStack>
+                        </VStack>
+                        {
+                            isMemberEditing == member.businessAgencyMemberId &&
+                            <AgencyCreateEditMemberPopup
+                                action={Actions.Edit}
+                                agencyId={member.businessAgencyId}
+                                isShowActionSheet={isShowActionSheet}
+                                userId={member.userId}
+                                onClose={handleClose}
+                            ></AgencyCreateEditMemberPopup>
+                        }
+                    </VStack >
+                ))}
             </VStack>
             <CustomAlertDialog
                 isOpen={isConfirmDeletePopup}
@@ -482,7 +482,7 @@ const Member = ({ members, handleClosePopup }: { members: AgencyMemberRes[], han
             />
         </View>
     );
-    
+
 }
 const AgencyChild = ({ childAgencies, navigateToAgencyChildDetail }: { childAgencies: AgencyDetailRes[], navigateToAgencyChildDetail(id: string): void }) => {
     return (

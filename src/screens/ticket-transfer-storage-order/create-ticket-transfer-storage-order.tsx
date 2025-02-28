@@ -30,7 +30,7 @@ import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native"
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import { TicketTransferStorageOrderDetailReq, TicketTransferStorageOrderDetailRes, TicketTransferStorageOrderReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
 import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
@@ -379,174 +379,174 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                     <VStack className="h-full w-full bg-background-0">
                         {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                             <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                                                                            style={{ flex: 1 }}>
+                                style={{ flex: 1 }}>
                                 <ScrollView showsVerticalScrollIndicator={false}
-                                contentContainerStyle={{
-                                    paddingBottom: 160,
-                                    flexGrow: 1,
-                                }}>
-                                <VStack className="gap-4 p-4 w-full">
-                                    <CmFormInput
-                                        isRequired={true}
-                                        className="w-full"
-                                        name="ticketTransferStorageOrderId"
-                                        control={control}
-                                        placeholder="lottery.autoGenerateCode"
-                                        label="lottery.votes"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={isLoading || action == Actions.Edit}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            ticketTransferStorageOrderReq.ticketTransferStorageOrderId = value;
-                                        }}
-                                    />
-                                    <Pressable onPress={showCalendar}>
+                                    contentContainerStyle={{
+                                        paddingBottom: 160,
+                                        flexGrow: 1,
+                                    }}>
+                                    <VStack className="gap-4 p-4 w-full">
                                         <CmFormInput
-                                            className="w-full"
-                                            name="ticketTransferStorageOrderDate"
-                                            control={control}
-                                            label="lottery.handoverDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={true}
-                                            validationSchema={customerCreateSchema}
                                             isRequired={true}
-                                            handleInPutPress={() => showCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <Pressable onPress={showCalendar2}>
-                                        <CmFormInput
                                             className="w-full"
-                                            name="stubsExpertiseStartDate"
+                                            name="ticketTransferStorageOrderId"
                                             control={control}
-                                            label="lottery.appraisalStartDate"
+                                            placeholder="lottery.autoGenerateCode"
+                                            label="lottery.votes"
                                             handleKeyPress={handleKeyPress}
                                             errors={errors}
                                             isReadOnly={isLoading || action == Actions.Edit}
                                             validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar2()}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <Pressable onPress={showCalendar}>
-                                        <CmFormInput
-                                            className="w-full"
-                                            name="stubsExpertiseEndDate"
-                                            control={control}
-                                            label="lottery.appraisalEndDate"
-                                            handleKeyPress={handleKeyPress}
-                                            errors={errors}
-                                            isReadOnly={isLoading || action == Actions.Edit}
-                                            validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar3()}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <CmFormInput
-                                        isReadOnly={true}
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="ticketTypeName"
-                                        control={control}
-                                        label="com.itemType"
-                                        type="text"
-                                        validationSchema={customerCreateSchema}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="ticketTypePriceName"
-                                        control={control}
-                                        label="lottery.faceValue"
-                                        type="select"
-                                        isRequired={true}
-                                        onInputChange={function (value: string): void {
-                                            ticketTransferStorageOrderReq.ticketTypePriceId = value;
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={ticketTypes?.map((e) => ({
-                                            label: e.name.toString(),
-                                            value: e.ticketTypePriceId ?? "",
-                                        }))}
-                                        isReadOnly={Actions.Edit == action}
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="deliveryByName"
-                                        control={control}
-                                        isReadOnly={isLoading}
-                                        label="lottery.deliver"
-                                        type="select"
-                                        isRequired={true}
-                                        onInputChange={function (value: string): void {
-                                            ticketTransferStorageOrderReq.deliveryById = value;
-                                            handleDepartmentUserDelivery(value);
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={users?.map((e) => ({
-                                            label: e.fullName ?? "",
-                                            value: e.id ?? "",
-                                        }))}
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                    />
-
-                                    <CmFormInput
-                                        isReadOnly={true}
-                                        className="flex-1"
-                                        name="deliveryByDepartmentName"
-                                        control={control}
-                                        label="lottery.deliveryUnit"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                        }}
-                                    />
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="receivedByName"
-                                        control={control}
-                                        isReadOnly={isLoading}
-                                        label="lottery.receiveBy"
-                                        type="select"
-                                        isRequired={true}
-                                        onInputChange={function (value: string): void {
-                                            ticketTransferStorageOrderReq.receivedById = value;
-                                            handleDepartmentUserReceive(value);
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={users?.map((e) => ({
-                                            label: e.fullName ?? "",
-                                            value: e.id ?? "",
-                                        }))}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        isReadOnly={true}
-                                        className="flex-1"
-                                        name="receivedByDepartmentName"
-                                        control={control}
-                                        label="lottery.unitReceiveBy"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                        }}
-                                    />
-                                    <Text className="text-lg text-black font-medium">
-                                        {t('lottery.note')}
-                                    </Text>
-                                    <Textarea size="lg" isReadOnly={isLoading}>
-                                        <TextareaInput className='text-black text-xl' defaultValue={ticketTransferStorageOrderReq.remark ?? ''}
-                                            onChangeText={(value) => {
-                                                ticketTransferStorageOrderReq.remark = value;
+                                            onInputChange={function (value: string): void {
+                                                ticketTransferStorageOrderReq.ticketTransferStorageOrderId = value;
                                             }}
                                         />
-                                    </Textarea>
-                                </VStack>
+                                        <Pressable onPress={showCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="ticketTransferStorageOrderDate"
+                                                control={control}
+                                                label="lottery.handoverDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={customerCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendar()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <Pressable onPress={showCalendar2}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="stubsExpertiseStartDate"
+                                                control={control}
+                                                label="lottery.appraisalStartDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={isLoading || action == Actions.Edit}
+                                                validationSchema={customerCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendar2()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <Pressable onPress={showCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="stubsExpertiseEndDate"
+                                                control={control}
+                                                label="lottery.appraisalEndDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={isLoading || action == Actions.Edit}
+                                                validationSchema={customerCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendar3()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <CmFormInput
+                                            isReadOnly={true}
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="ticketTypeName"
+                                            control={control}
+                                            label="com.itemType"
+                                            type="text"
+                                            validationSchema={customerCreateSchema}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="ticketTypePriceName"
+                                            control={control}
+                                            label="lottery.faceValue"
+                                            type="select"
+                                            isRequired={true}
+                                            onInputChange={function (value: string): void {
+                                                ticketTransferStorageOrderReq.ticketTypePriceId = value;
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={ticketTypes?.map((e) => ({
+                                                label: e.name.toString(),
+                                                value: e.ticketTypePriceId ?? "",
+                                            }))}
+                                            isReadOnly={Actions.Edit == action}
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="deliveryByName"
+                                            control={control}
+                                            isReadOnly={isLoading}
+                                            label="lottery.deliver"
+                                            type="select"
+                                            isRequired={true}
+                                            onInputChange={function (value: string): void {
+                                                ticketTransferStorageOrderReq.deliveryById = value;
+                                                handleDepartmentUserDelivery(value);
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={users?.map((e) => ({
+                                                label: e.fullName ?? "",
+                                                value: e.id ?? "",
+                                            }))}
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                        />
+
+                                        <CmFormInput
+                                            isReadOnly={true}
+                                            className="flex-1"
+                                            name="deliveryByDepartmentName"
+                                            control={control}
+                                            label="lottery.deliveryUnit"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={customerCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                            }}
+                                        />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="receivedByName"
+                                            control={control}
+                                            isReadOnly={isLoading}
+                                            label="lottery.receiveBy"
+                                            type="select"
+                                            isRequired={true}
+                                            onInputChange={function (value: string): void {
+                                                ticketTransferStorageOrderReq.receivedById = value;
+                                                handleDepartmentUserReceive(value);
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={users?.map((e) => ({
+                                                label: e.fullName ?? "",
+                                                value: e.id ?? "",
+                                            }))}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            isReadOnly={true}
+                                            className="flex-1"
+                                            name="receivedByDepartmentName"
+                                            control={control}
+                                            label="lottery.unitReceiveBy"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={customerCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                            }}
+                                        />
+                                        <Text className="text-lg text-black font-medium">
+                                            {t('lottery.note')}
+                                        </Text>
+                                        <Textarea size="lg" isReadOnly={isLoading}>
+                                            <TextareaInput className='text-black text-xl' defaultValue={ticketTransferStorageOrderReq.remark ?? ''}
+                                                onChangeText={(value) => {
+                                                    ticketTransferStorageOrderReq.remark = value;
+                                                }}
+                                            />
+                                        </Textarea>
+                                    </VStack>
                                 </ScrollView>
                             </KeyboardAvoidingView>
                         )}

@@ -21,7 +21,7 @@ const AccessControl = ({ accessId, children, url }: { accessId: string, children
         return null;
     }
 
-    return <View>{children}</View>;
+    return children;
 };
 
 export default AccessControl;

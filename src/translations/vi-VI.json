@@ -72,6 +72,7 @@
       "detail": "Chi tiết",
       "winningPrize": "Giải trúng",
       "rewardedOrder": "Bảng kê",
+      "addRewardedOrder": "Thêm bảng kê",
       "diary": "Nhật ký",
       "deliver": "Người giao",
       "customer": "Khách hàng",
@@ -507,7 +508,7 @@
       "newUpdateAvailable": "Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?",
       "theApplicationIsBeingUpdated": "Ứng dụng đang được cập nhật",
       "ticketTree": "Cây vé",
-      "theFileIsBeingCreated": "Tệp tin đang được khởi tạo, vui lòng đợi trong giây lát",
+      "theFileIsBeingCreated": "Tệp tin đang được khởi tạo\n vui lòng đợi trong giây lát",
       "download": "Tải xuống",
       "exportExcel": "Xuất Excel",
       "exportPdf": "Xuất PDF",
@@ -585,7 +586,21 @@
       "treasurer": "Thủ quỹ",
       "confirmationDate": "Ngày xác nhận",
       "selectRegion": "Chọn vùng",
-      "selectCondition": "Chọn tình trạng"
+      "selectCondition": "Chọn tình trạng",
+      "notSelected": "Không chọn",
+      "printForm": "In biểu mẫu",
+      "summaryCashDepositOrderInternal*": "Bảng tổng hợp BKNT",
+      "summaryCashPaymentOrderInternal*": "Bảng tổng hợp BKCT",
+      "cashDepositOrderInternal": "Bảng kê nộp tiền - Nội bộ",
+      "cashPaymentOrderInternal": "Bảng kê chi tiền - Nội bộ",
+      "summaryDate": "Ngày tổng hợp",
+      "depositor": "Người nộp tiền",
+      "receiverMoney": "Người thu tiền",
+      "incomeExpenditureType": "Loại nộp",
+      "notification": "Thông báo",
+      "odd(dong)": "Lẻ (đồng)",
+      "summaryEndDate": "Ngày kết thúc tổng hợp",
+      "summaryStartDate": "Ngày bắt đầu tổng hợp"
     },
     "com": {
       "redundant": "Thừa",
@@ -635,7 +650,10 @@
       "code": "Mã",
       "type": "Loại",
       "totalByOrder": "Tổng số theo Bảng kê",
-      "confirmCompletion": "Xác nhận hoàn thành"
+      "confirmCompletion": "Xác nhận hoàn thành",
+      "hour": "Giờ",
+      "minute": "Phút",
+      "year/month/day": "Năm/Tháng/Ngày"
     },
     "placeholder": {
       "enterEncodedBallotCountForCounting": "Nhập số phiếu mã hoá để thực hiện kiểm đếm.",
@@ -693,6 +711,7 @@
       "noExcessOrMissingMoneyInformationFound": "Không tìm thấy thông tin tiền thừa thiếu",
       "retrieveMissingChangeInformationSuccessfully": "Lấy thông tin tiền thừa thiếu thành công",
       "areYouSureConfirmRejectionOfCashDeposits": "Bạn có chắc muốn từ chối kết quả kiểm đếm Bảng kê nộp tiền #{{codeNumber}}?",
+      "pleaseInputRequiredData": "Vui lòng nhập đầy đủ thông tin bắt buộc",
       "areYouSureConfirmApprovalOfCashDeposits": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Bảng kê nộp tiền #{{codeNumber}}?"
     }
   }

@@ -2,7 +2,7 @@
 import { CmDocument } from "@/src/components/system/document/document";
 import CmProcess from "@/src/components/system/system-approval-list/cm-process";
 import SystemApprovalListPopup from "@/src/components/system/system-approval-list/popup-approval-list";
-import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl';
+import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { TicketPrintingPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-printing-plan/types";

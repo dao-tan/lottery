@@ -183,163 +183,161 @@ const CreateCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
     // @ ------------------ Use Effects ------------------ @ //
 
     return (
-        <>
-            <View className="h-full w-full bg-background-0">
-                <MobileHeader title={t('lottery.cashTransferFundOrder')} />
-                <VStack className="bg-background-0 flex-1">
-                    {isUserLoading || getZoneLoading ? <ActivityIndicator className="items-center" size="small" /> : (isGetZoneError || userError) ? <Refresh onPress={onRefresh} /> : (
-                        <ScrollView showsVerticalScrollIndicator={false}
-                            refreshControl={
-                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                            }
-                            contentContainerStyle={{
-                                paddingBottom: 160,
-                                flexGrow: 1,
-                            }}>
-                            <VStack className="gap-4 p-4 w-full">
-                                <CmFormInput
-                                    className="w-full"
-                                    name="cashTransferFundOrderId"
-                                    control={control}
-                                    placeholder="lottery.autoGenerateCode"
-                                    label="lottery.recordCode"
-                                    handleKeyPress={handleKeyPress}
-                                    errors={errors}
-                                    isReadOnly={true}
-                                    isRequired={true}
-                                    validationSchema={schema}
-                                    onInputChange={function (value: string): void {
-                                    }}
-                                />
-                                <CmFormInput
-                                    className="w-full"
-                                    name="cashTransferFundOrderDate"
-                                    control={control}
-                                    label="lottery.rewardOrderDate"
-                                    handleKeyPress={handleKeyPress}
-                                    errors={errors}
-                                    isReadOnly={true}
-                                    validationSchema={schema}
-                                    isRequired={true}
-                                    handleInPutPress={showCalendar}
-                                    type="datepicker" />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="zoneId"
-                                    control={control}
-                                    label={t("lottery.zone")}
-                                    type="select"
-                                    isReadOnly={isLoading}
-                                    isRequired={true}
-                                    validationSchema={schema}
-                                    options={zones?.map(u => ({
-                                        label: u.name,
-                                        value: u.id
-                                    }))}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="deliveredById"
-                                    control={control}
-                                    label={t("lottery.shipper")}
-                                    type="select"
-                                    isReadOnly={isLoading}
-                                    isRequired={true}
-                                    onInputChange={(value: string) => {
-                                        setValue('deliveredUserJobTitle', users?.find(e => e.id == value)?.jobTitleName ?? '')
-                                    }}
-                                    validationSchema={schema}
-                                    options={users?.map(u => ({
-                                        label: u.fullName,
-                                        value: u.id
-                                    }))}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="deliveredUserJobTitle"
-                                    control={control}
-                                    label={t("lottery.position")}
-                                    isReadOnly={true}
-                                    onInputChange={(value: string) => {
-                                    }}
-                                    validationSchema={schema}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="receivedById"
-                                    control={control}
-                                    label={t("lottery.receiveBy")}
-                                    type="select"
-                                    isReadOnly={isLoading}
-                                    isRequired={true}
-                                    onInputChange={function (value: string): void {
-                                        setValue('receivedUserJobTitle', users?.find(e => e.id == value)?.jobTitleName ?? '')
-                                    }}
-                                    validationSchema={schema}
-                                    options={users?.map(u => ({
-                                        label: u.fullName,
-                                        value: u.id
-                                    }))}
-                                    errors={errors}
-                                />
-                                <CmFormInput
-                                    className="w-full ios:pb-20 android:pb-10"
-                                    name="receivedUserJobTitle"
-                                    control={control}
-                                    label={t("lottery.position")}
-                                    isReadOnly={true}
-                                    onInputChange={(value: string) => {
-                                    }}
-                                    validationSchema={schema}
-                                    errors={errors}
-                                />
-                            </VStack>
-                        </ScrollView>
+        <View className="h-full w-full bg-background-0">
+            <MobileHeader title={t('lottery.cashTransferFundOrder')} />
+            <VStack className="bg-background-0 flex-1">
+                {isUserLoading || getZoneLoading ? <ActivityIndicator className="items-center" size="small" /> : (isGetZoneError || userError) ? <Refresh onPress={onRefresh} /> : (
+                    <ScrollView showsVerticalScrollIndicator={false}
+                        refreshControl={
+                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                        }
+                        contentContainerStyle={{
+                            paddingBottom: 160,
+                            flexGrow: 1,
+                        }}>
+                        <VStack className="gap-4 p-4 w-full">
+                            <CmFormInput
+                                className="w-full"
+                                name="cashTransferFundOrderId"
+                                control={control}
+                                placeholder="lottery.autoGenerateCode"
+                                label="lottery.recordCode"
+                                handleKeyPress={handleKeyPress}
+                                errors={errors}
+                                isReadOnly={true}
+                                isRequired={true}
+                                validationSchema={schema}
+                                onInputChange={function (value: string): void {
+                                }}
+                            />
+                            <CmFormInput
+                                className="w-full"
+                                name="cashTransferFundOrderDate"
+                                control={control}
+                                label="lottery.rewardOrderDate"
+                                handleKeyPress={handleKeyPress}
+                                errors={errors}
+                                isReadOnly={true}
+                                validationSchema={schema}
+                                isRequired={true}
+                                handleInPutPress={showCalendar}
+                                type="datepicker" />
+                            <CmFormInput
+                                className="w-full ios:pb-20 android:pb-10"
+                                name="zoneId"
+                                control={control}
+                                label={t("lottery.zone")}
+                                type="select"
+                                isReadOnly={isLoading}
+                                isRequired={true}
+                                validationSchema={schema}
+                                options={zones?.map(u => ({
+                                    label: u.name,
+                                    value: u.id
+                                }))}
+                                errors={errors}
+                            />
+                            <CmFormInput
+                                className="w-full ios:pb-20 android:pb-10"
+                                name="deliveredById"
+                                control={control}
+                                label={t("lottery.shipper")}
+                                type="select"
+                                isReadOnly={isLoading}
+                                isRequired={true}
+                                onInputChange={(value: string) => {
+                                    setValue('deliveredUserJobTitle', users?.find(e => e.id == value)?.jobTitleName ?? '')
+                                }}
+                                validationSchema={schema}
+                                options={users?.map(u => ({
+                                    label: u.fullName,
+                                    value: u.id
+                                }))}
+                                errors={errors}
+                            />
+                            <CmFormInput
+                                className="w-full ios:pb-20 android:pb-10"
+                                name="deliveredUserJobTitle"
+                                control={control}
+                                label={t("lottery.position")}
+                                isReadOnly={true}
+                                onInputChange={(value: string) => {
+                                }}
+                                validationSchema={schema}
+                                errors={errors}
+                            />
+                            <CmFormInput
+                                className="w-full ios:pb-20 android:pb-10"
+                                name="receivedById"
+                                control={control}
+                                label={t("lottery.receiveBy")}
+                                type="select"
+                                isReadOnly={isLoading}
+                                isRequired={true}
+                                onInputChange={function (value: string): void {
+                                    setValue('receivedUserJobTitle', users?.find(e => e.id == value)?.jobTitleName ?? '')
+                                }}
+                                validationSchema={schema}
+                                options={users?.map(u => ({
+                                    label: u.fullName,
+                                    value: u.id
+                                }))}
+                                errors={errors}
+                            />
+                            <CmFormInput
+                                className="w-full ios:pb-20 android:pb-10"
+                                name="receivedUserJobTitle"
+                                control={control}
+                                label={t("lottery.position")}
+                                isReadOnly={true}
+                                onInputChange={(value: string) => {
+                                }}
+                                validationSchema={schema}
+                                errors={errors}
+                            />
+                        </VStack>
+                    </ScrollView>
 
-                    )}
+                )}
 
 
-                </VStack>
+            </VStack>
 
-                {
-                    !isUserLoading || !getZoneLoading ? <Button
-                        className="m-3 "
-                        size="md"
-                        variant="solid"
-                        onPress={onSubmit}
-                        disabled={isLoading}
-                    >
-                        {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
-                    </Button> : null
-                }
+            {
+                !isUserLoading || !getZoneLoading ? <Button
+                    className="m-3 "
+                    size="md"
+                    variant="solid"
+                    onPress={onSubmit}
+                    disabled={isLoading}
+                >
+                    {!isLoading ? <ButtonText>{t('lottery.save')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                </Button> : null
+            }
 
-                <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
-                    setCalendarVisible(false)
-                }} onDateSelect={function (date: string): void {
-                    setValue('cashTransferFundOrderDate', date)
-                    setCalendarVisible(false)
-                }} />
-                <CustomAlertDialog
-                    isOpen={isDialogOpen}
-                    onClose={handleCloseDialog}
-                    title={t('lottery.savedSuccessfully')}
-                    description={t('lottery.dataSuccessfully')}
-                    cancelText={t('lottery.close')}
-                    onCancel={() => handleClose}
-                />
-                <CustomAlertDialog
-                    isOpen={isDialogOpenError}
-                    onClose={handleClose}
-                    title={t('lottery.notification')}
-                    description={t(typeError)}
-                    cancelText={t('lottery.close')}
-                    onCancel={() => handleClose}
-                />
-            </View>
-        </>
+            <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
+                setCalendarVisible(false)
+            }} onDateSelect={function (date: string): void {
+                setValue('cashTransferFundOrderDate', date)
+                setCalendarVisible(false)
+            }} />
+            <CustomAlertDialog
+                isOpen={isDialogOpen}
+                onClose={handleCloseDialog}
+                title={t('lottery.savedSuccessfully')}
+                description={t('lottery.dataSuccessfully')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
+            <CustomAlertDialog
+                isOpen={isDialogOpenError}
+                onClose={handleClose}
+                title={t('lottery.notification')}
+                description={t(typeError)}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
+        </View>
     );
 };
 

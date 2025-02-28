@@ -20,7 +20,7 @@ import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
 import { RefreshControl } from "react-native-gesture-handler";
 import { FilterIcon } from "lucide-react-native";
 import { useTicketDistributionPlan } from "@/src/hooks/domain/ticket-distribution-plan/use-ticket-distribution-plan";
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { TicketDistributionPlanReportRes } from "@/src/hooks/domain/ticket-distribution-plan/types";
 import { toDotNumberUnit } from "@/src/common/util/util";
 import { setParams } from "expo-router/build/global-state/routing";

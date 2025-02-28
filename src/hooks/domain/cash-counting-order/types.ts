@@ -117,6 +117,7 @@ export interface CashCountingOrderMemberReq {
     cashCountingOrderId?: string;
     userId: string;
     jobtitleName?: string;
+     userName?: string;
 }
 
 export interface CashCountingOrderMemberRes {

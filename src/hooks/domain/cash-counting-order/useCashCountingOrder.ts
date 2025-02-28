@@ -104,7 +104,22 @@ const useUpdateCashCountingOrderDetail = () => {
         },
     });
 };
-
+const useDeleteCashCountingOrderDetail = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn:  ({ cashCountingOrderDetailId }: { cashCountingOrderDetailId: string}) =>
+          CashCountingOrderRepo.remove(cashCountingOrderDetailId),
+        onSuccess: (_, { cashCountingOrderDetailId }) => {
+            console.log("Invalidate query for ID:", cashCountingOrderDetailId);
+            client.invalidateQueries({
+                queryKey: [CashCountingOrderQueryKeys.cashCountingOrderDetail, cashCountingOrderDetailId],
+            });
+            client.invalidateQueries({
+                queryKey: [CashCountingOrderQueryKeys.getAllCashCountingOrder, cashCountingOrderDetailId],
+            });
+        },
+    });
+};
 const useCashCountingOrderDetail = (id: string, enabled = true) => {
     return useQuery({
         queryKey: [CashCountingOrderQueryKeys.cashCountingOrderDetail, id],
@@ -136,6 +151,7 @@ export const useCashCountingOrder = () => {
         useUpdateDetailStatusCashCountingOrder,
         useUpdatePerformCounting,
         useUpdateCashCountingOrderDetail,
-        useCashCountConfirmationReport
+        useCashCountConfirmationReport,
+        useDeleteCashCountingOrderDetail
     }
 }

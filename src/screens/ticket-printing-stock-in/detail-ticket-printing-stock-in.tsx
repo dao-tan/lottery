@@ -36,7 +36,7 @@ import {
 } from "../../components/ui";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { TicketPrintingStockInReq, TicketPrintingStockInWorkflowReq } from "@/src/hooks/domain/ticket-printing-stock-in/types";
 import { useTicketPrintingStockIn } from "@/src/hooks/domain/ticket-printing-stock-in/use-ticket-printing-stock-in";
 import { Footer } from "@expo/html-elements";

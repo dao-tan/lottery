@@ -114,9 +114,9 @@ const useGetByIdAgency = (id: string) => {
 const useExportReportToHtmlCashDepositOrder = (ids: string[]) => {
     return useQuery({
         queryKey: [CashDepositOrderQueryKeys.exportToHtmlCashDepositOrder, ids],
-        queryFn: () => {
+        queryFn: async () => {
             try {
-                const response = CashDepositOrderRepo.exportToHtml(ids)
+                const response = await CashDepositOrderRepo.exportToHtml(ids)
                 return response;
             } catch (error: any) {
                 if (error.response?.data?.errors) {

@@ -5,15 +5,19 @@ import { useUser } from "../../../hooks";
 import { t } from "i18next";
 import { UserRes } from "../../../hooks/domain/user/types";
 import { API_URL } from "../../../services/instance";
-import { ActivityIndicator } from "react-native";
+import { ActivityIndicator, ListRenderItemInfo } from "react-native";
 import Refresh from "../../ui/error/error";
-interface CalendarPickerProps {
+import CmInput from "../../ui/cm-input/cm-input";
+import { FlatList } from "react-native-gesture-handler";
+interface DepartmentUserProps {
     onSelectChange: (data: UserRes[]) => void;//Call back
     defaultValues: UserRes[];
-    isRequired?: boolean | false
+    isRequired?: boolean | false;
+    typeView?: 'default' | 'custom';
+    title?: string;
 }
-const DepartmentUser: React.FC<CalendarPickerProps> = ({
-    onSelectChange, defaultValues, isRequired
+const DepartmentUser: React.FC<DepartmentUserProps> = ({
+    onSelectChange, defaultValues, isRequired, typeView = 'default', title = t('lottery.receiveBy')
 }) => {
     const { useGetAllUserQuery } = useUser();
     const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: isUserError, refetch: getAllUser } = useGetAllUserQuery();
@@ -39,7 +43,7 @@ const DepartmentUser: React.FC<CalendarPickerProps> = ({
                         <Text
                             className="font-semibold text-md text-typography-900"
                         >
-                            {t('lottery.receiveBy')}
+                            {t(title)}
                         </Text>
                         {
                             isRequired && <Text
@@ -53,12 +57,8 @@ const DepartmentUser: React.FC<CalendarPickerProps> = ({
                         <ButtonText>{t('lottery.add')}</ButtonText>
                     </Button>
                 </HStack>
-
-                <Text
-                    numberOfLines={1} // Limit to 2 lines
-                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                >
-                    <HStack className="flex-1 gap-3 flex-wrap">
+                {
+                    typeView === 'default' && <HStack className="flex-1 gap-3 flex-wrap">
                         {userSelectedLocal.map(r => (
                             <HStack
                                 key={r.id}
@@ -79,9 +79,22 @@ const DepartmentUser: React.FC<CalendarPickerProps> = ({
                                 </Text>
                             </HStack>
                         ))}
+                    </HStack>}
+                {
+                    typeView === 'custom' && <FlatList
+                        scrollEnabled={false}
+                        data={userSelectedLocal}
+                        keyExtractor={(item, index) => `${index}`}
+                        renderItem={({ item }) => (
+                            <HStack className="gap-2 py-2">
+                                <CmInput isRequired={true} isReadOnly={true} defaultValue={item.fullName} className={"flex-1"} label={t('lottery.mr(ms)')} />
+                                <CmInput isReadOnly={true} defaultValue={item.jobTitleName} className={"flex-1"} label={t('lottery.position')} />
+                            </HStack>
+                        )}
+                        contentContainerStyle={{ paddingBottom: 10 }}
+                    />
 
-                    </HStack>
-                </Text>
+                }
 
             </VStack>
 

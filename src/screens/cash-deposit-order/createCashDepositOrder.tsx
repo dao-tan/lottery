@@ -17,7 +17,7 @@ import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, RefreshCon
 import { z } from "zod";
 import { isNullOrWhiteSpace, toDotNumberUnit } from '../../common/util/util';
 import CurrencyInput from '../../components/system/curency-input/curency-input';
-import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomerSegmentedControl';
+import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import { useAgency } from '../../hooks/domain/agency/use-agency';
 import { CashDepositOrderCreateReq, CashDepositOrderDetailCreateReq, CashDepositOrderUpdateReq } from '../../hooks/domain/cash-deposit-order/types';
 import { useCashDepositOrder } from '../../hooks/domain/cash-deposit-order/useCashDepositOrder';
@@ -243,9 +243,7 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
     return (
         <>
             <View className="h-full w-full bg-background-0">
-                <Box>
-                    <MobileHeader title={t('lottery.cashDepositOrder')} />
-                </Box>
+                <MobileHeader title={t('lottery.cashDepositOrder')} />
                 <CustomSegmentedControl
                     values={[t('lottery.detail'), t('lottery.moneyType')]}
                     selectedIndex={tabIndex}
@@ -360,63 +358,63 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
 
                 {tabIndex == 1 && (
                     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                            style={{ flex: 1 }}>
+                        style={{ flex: 1 }}>
                         <ScrollView >
-                        <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
-                            <HStack className="flex justify-between items-center">
-                                <Text
-                                    className="text-typography-900 font-bold flex-shrink"
-                                    numberOfLines={2} // Limit to 2 lines
-                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                >
-                                    {t('lottery.moneyType')}
-                                </Text>
-                                <HStack className="gap-2">
-                                    <Button
-                                        size="md"
-                                        variant="solid"
-                                        onPress={() => setShowActionSheet(true)}
+                            <VStack className="border border-border-300 rounded-lg p-4  gap-5 m-3" space="sm">
+                                <HStack className="flex justify-between items-center">
+                                    <Text
+                                        className="text-typography-900 font-bold flex-shrink"
+                                        numberOfLines={2} // Limit to 2 lines
+                                        ellipsizeMode="tail" // Add "..." at the end if truncated
                                     >
-                                        <ButtonText>{t('lottery.add')}</ButtonText>
-                                    </Button>
-                                    {/* <Pressable onPress={() => setScannerOpen(true)}>
+                                        {t('lottery.moneyType')}
+                                    </Text>
+                                    <HStack className="gap-2">
+                                        <Button
+                                            size="md"
+                                            variant="solid"
+                                            onPress={() => setShowActionSheet(true)}
+                                        >
+                                            <ButtonText>{t('lottery.add')}</ButtonText>
+                                        </Button>
+                                        {/* <Pressable onPress={() => setScannerOpen(true)}>
                                             <Icon as={QrCodeIcon} className="text-typography-500 w-10 h-10" />
                                         </Pressable> */}
+                                    </HStack>
+
+
                                 </HStack>
-
-
-                            </HStack>
-                            <Divider />
-                            {
-                                cashDepositOrderSelected.map((item, index) => (
-                                    <VStack key={index} className="gap-3">
-                                        <HStack className="justify-between gap-2">
-                                            <VStack className="gap-2">
-                                                <Text className="text-md font-medium text-typography-900">
-                                                    {item.moneyTypeName ?? '_'}
+                                <Divider />
+                                {
+                                    cashDepositOrderSelected.map((item, index) => (
+                                        <VStack key={index} className="gap-3">
+                                            <HStack className="justify-between gap-2">
+                                                <VStack className="gap-2">
+                                                    <Text className="text-md font-medium text-typography-900">
+                                                        {item.moneyTypeName ?? '_'}
+                                                    </Text>
+                                                    <Text className="text-sm">
+                                                        {toDotNumberUnit(item.moneyQuantity ?? 0)} {t("tờ")} X {toDotNumberUnit(item.moneyValue ?? 0)}
+                                                    </Text>
+                                                </VStack>
+                                                <Text className="text-slate-500 font-medium text-typography-900">
+                                                    {new Intl.NumberFormat('de-DE').format((item.totalAmount ?? 0))}
                                                 </Text>
-                                                <Text className="text-sm">
-                                                    {toDotNumberUnit(item.moneyQuantity ?? 0)} {t("tờ")} X {toDotNumberUnit(item.moneyValue ?? 0)}
-                                                </Text>
-                                            </VStack>
-                                            <Text className="text-slate-500 font-medium text-typography-900">
-                                                {new Intl.NumberFormat('de-DE').format((item.totalAmount ?? 0))}
-                                            </Text>
-                                        </HStack>
-                                        <CurrencyInput value={item.moneyQuantity} onChange={function (value: number): void {
-                                            setCashDepositOrderSelected(prev =>
-                                                prev.map((order, i) =>
-                                                    i === index ? { ...order, moneyQuantity: value, totalAmount: (order.moneyValue ?? 0) * value } : order
-                                                )
-                                            );
-                                        }} />
-                                        <Divider />
-                                    </VStack>
-                                ))
-                            }
-                        </VStack>
+                                            </HStack>
+                                            <CurrencyInput value={item.moneyQuantity} onChange={function (value: number): void {
+                                                setCashDepositOrderSelected(prev =>
+                                                    prev.map((order, i) =>
+                                                        i === index ? { ...order, moneyQuantity: value, totalAmount: (order.moneyValue ?? 0) * value } : order
+                                                    )
+                                                );
+                                            }} />
+                                            <Divider />
+                                        </VStack>
+                                    ))
+                                }
+                            </VStack>
                         </ScrollView>
-                        </KeyboardAvoidingView>
+                    </KeyboardAvoidingView>
                 )}
                 {
                     !isUserLoading || !isAgencyLoading ? <Button

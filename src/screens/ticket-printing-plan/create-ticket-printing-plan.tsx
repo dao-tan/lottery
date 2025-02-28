@@ -41,7 +41,7 @@ import MobileHeader from "../../components/ui/header/header";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import CustomAlertDialog from "@/src/components/ui/custom_dialog/custom_dialog";
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { useSetOfPrintedNumber } from "@/src/hooks/domain/set-of-printed-number/use-set-of-printed-number";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { TicketPrintingPlanCreateReq, TicketPrintingPlanDetailRes, TicketPrintingPlanRes, TicketPrintingPlanUpdateReq } from "@/src/hooks/domain/ticket-printing-plan/types";
@@ -470,157 +470,157 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                     <VStack className="h-full w-full bg-background-0">
                         {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                             <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                                                                                                    style={{ flex: 1 }}>
+                                style={{ flex: 1 }}>
                                 <ScrollView showsVerticalScrollIndicator={false}
-                                contentContainerStyle={{
-                                    paddingBottom: 160,
-                                    flexGrow: 1,
-                                }}>
-                                <VStack className="gap-4 p-4 w-full">
-                                    <CmFormInput
-                                        isRequired={true}
-                                        className="w-full"
-                                        name="ticketPrintingPlanId"
-                                        control={control}
-                                        placeholder="lottery.autoGenerateCode"
-                                        label="lottery.planCode"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={isLoading || action == Actions.Edit}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            ticketPrintingPlanRes.ticketPrintingPlanId = value;
-                                        }}
-                                    />
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="ticketPrintingPlanDate"
-                                        control={control}
-                                        label="lottery.planDate"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                        isRequired={true}
-                                        handleInPutPress={() => showCalendar()}
-                                        type="datepicker" />
-                                    <CmFormInput
-                                        className="w-full"
-                                        name="month"
-                                        control={control}
-                                        label="lottery.monthPrinting"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={isLoading || action == Actions.Edit}
-                                        validationSchema={customerCreateSchema}
-                                        isRequired={true}
-                                        handleInPutPress={() => showCalendar2()}
-                                        type="datepicker" />
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="contractNumber"
-                                        control={control}
-                                        label={t("lottery.contractNumber")}
-                                        isRequired={true}
-                                        isReadOnly={isLoading}
-                                        onInputChange={(value: string) => {
-                                            ticketPrintingPlanRes.contractNumber = value;
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="contractAppendixNumber"
-                                        control={control}
-                                        label={t("lottery.contractAddendumNumber")}
-                                        isReadOnly={isLoading}
-                                        onInputChange={(value: string) => {
-                                            ticketPrintingPlanRes.contractAppendixNumber = value;
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="businessVendorId"
-                                        control={control}
-                                        label="lottery.vendor"
-                                        type="select"
-                                        isRequired={true}
-                                        onInputChange={function (value: string): void {
-                                            ticketPrintingPlanRes.businessVendorId = value;
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={vendors?.map((e) => ({
-                                            label: e.name.toString(),
-                                            value: e.businessVendorId ?? "",
-                                        }))}
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        isReadOnly={true}
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="ticketTypeName"
-                                        control={control}
-                                        label="com.itemType"
-                                        type="text"
-                                        validationSchema={customerCreateSchema}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="ticketTypePriceId"
-                                        control={control}
-                                        label="com.parValue"
-                                        type="select"
-                                        isRequired={true}
-                                        onInputChange={function (value: string): void {
-                                            ticketPrintingPlanRes.ticketTypePriceId = value;
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={ticketTypes?.map((e) => ({
-                                            label: e.name.toString(),
-                                            value: e.ticketTypePriceId ?? "",
-                                        }))}
-                                        isReadOnly={Actions.Edit == action}
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        isReadOnly={true}
-                                        className="flex-1"
-                                        name="ticketPeriodQuantity"
-                                        control={control}
-                                        label="lottery.ticketPeriodNumber"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        validationSchema={customerCreateSchema}
-                                        defaultValue={ticketPrintingPlanRes.ticketPeriodQuantity?.toString()}
-                                    />
-                                    <CmFormInput
-                                        isReadOnly={true}
-                                        className="flex-1"
-                                        name="totalTicketQuantity"
-                                        control={control}
-                                        label="lottery.totalNumberOfPrintedTicket"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        validationSchema={customerCreateSchema}
-                                        defaultValue={ticketPrintingPlanRes.totalTicketQuantity?.toString()}
-                                    />
-                                    <Text className="text-lg text-black font-medium">
-                                        {t('lottery.note')}
-                                    </Text>
-                                    <Textarea size="lg" isReadOnly={isLoading}>
-                                        <TextareaInput className='text-black text-xl' defaultValue={ticketPrintingPlanRes.remark ?? ''}
-                                            onChangeText={(value) => {
-                                                ticketPrintingPlanRes.remark = value;
+                                    contentContainerStyle={{
+                                        paddingBottom: 160,
+                                        flexGrow: 1,
+                                    }}>
+                                    <VStack className="gap-4 p-4 w-full">
+                                        <CmFormInput
+                                            isRequired={true}
+                                            className="w-full"
+                                            name="ticketPrintingPlanId"
+                                            control={control}
+                                            placeholder="lottery.autoGenerateCode"
+                                            label="lottery.planCode"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={isLoading || action == Actions.Edit}
+                                            validationSchema={customerCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                                ticketPrintingPlanRes.ticketPrintingPlanId = value;
                                             }}
                                         />
-                                    </Textarea>
-                                </VStack>
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="ticketPrintingPlanDate"
+                                            control={control}
+                                            label="lottery.planDate"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar()}
+                                            type="datepicker" />
+                                        <CmFormInput
+                                            className="w-full"
+                                            name="month"
+                                            control={control}
+                                            label="lottery.monthPrinting"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={isLoading || action == Actions.Edit}
+                                            validationSchema={customerCreateSchema}
+                                            isRequired={true}
+                                            handleInPutPress={() => showCalendar2()}
+                                            type="datepicker" />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="contractNumber"
+                                            control={control}
+                                            label={t("lottery.contractNumber")}
+                                            isRequired={true}
+                                            isReadOnly={isLoading}
+                                            onInputChange={(value: string) => {
+                                                ticketPrintingPlanRes.contractNumber = value;
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="contractAppendixNumber"
+                                            control={control}
+                                            label={t("lottery.contractAddendumNumber")}
+                                            isReadOnly={isLoading}
+                                            onInputChange={(value: string) => {
+                                                ticketPrintingPlanRes.contractAppendixNumber = value;
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="businessVendorId"
+                                            control={control}
+                                            label="lottery.vendor"
+                                            type="select"
+                                            isRequired={true}
+                                            onInputChange={function (value: string): void {
+                                                ticketPrintingPlanRes.businessVendorId = value;
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={vendors?.map((e) => ({
+                                                label: e.name.toString(),
+                                                value: e.businessVendorId ?? "",
+                                            }))}
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            isReadOnly={true}
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="ticketTypeName"
+                                            control={control}
+                                            label="com.itemType"
+                                            type="text"
+                                            validationSchema={customerCreateSchema}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="ticketTypePriceId"
+                                            control={control}
+                                            label="com.parValue"
+                                            type="select"
+                                            isRequired={true}
+                                            onInputChange={function (value: string): void {
+                                                ticketPrintingPlanRes.ticketTypePriceId = value;
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={ticketTypes?.map((e) => ({
+                                                label: e.name.toString(),
+                                                value: e.ticketTypePriceId ?? "",
+                                            }))}
+                                            isReadOnly={Actions.Edit == action}
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            isReadOnly={true}
+                                            className="flex-1"
+                                            name="ticketPeriodQuantity"
+                                            control={control}
+                                            label="lottery.ticketPeriodNumber"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={customerCreateSchema}
+                                            defaultValue={ticketPrintingPlanRes.ticketPeriodQuantity?.toString()}
+                                        />
+                                        <CmFormInput
+                                            isReadOnly={true}
+                                            className="flex-1"
+                                            name="totalTicketQuantity"
+                                            control={control}
+                                            label="lottery.totalNumberOfPrintedTicket"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            validationSchema={customerCreateSchema}
+                                            defaultValue={ticketPrintingPlanRes.totalTicketQuantity?.toString()}
+                                        />
+                                        <Text className="text-lg text-black font-medium">
+                                            {t('lottery.note')}
+                                        </Text>
+                                        <Textarea size="lg" isReadOnly={isLoading}>
+                                            <TextareaInput className='text-black text-xl' defaultValue={ticketPrintingPlanRes.remark ?? ''}
+                                                onChangeText={(value) => {
+                                                    ticketPrintingPlanRes.remark = value;
+                                                }}
+                                            />
+                                        </Textarea>
+                                    </VStack>
                                 </ScrollView>
                             </KeyboardAvoidingView>
                         )}
@@ -769,8 +769,8 @@ const CreateTicketPrintingPlanScreen = ({ route }: { route: RouteProp<RootStackP
                                         </VStack>
                                     ))
                                 }
-                                </ScrollView>
-                                
+                            </ScrollView>
+
                             <Footer>
                                 <HStack className="text-lg p-4 justify-between bg-white border-t border-b border-border-300 fixed bottom-0 left-0 right-0">
                                     <HStack className="gap-2">

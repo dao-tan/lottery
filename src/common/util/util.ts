@@ -56,9 +56,9 @@ export const sampleImageBase64 = 'data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgA
 export const isUndefinedOrWhiteSpace = (val: string) => {
     return val === undefined || val === null || val.trim() === '';
 }
-export const isNullOrWhiteSpace = (str: string| null) => {
-        return !str || /^\s*$/.test(str);
-    }
+export const isNullOrWhiteSpace = (str: string | null) => {
+    return !str || /^\s*$/.test(str);
+}
 
 
 // export const toDotNumberUnit = (value: number) => {
@@ -110,8 +110,20 @@ export const normalizeString = (str: string | null | undefined): string => {
     }
     return str.toUpperCase();
 };
-  export const  handleMoney = (totalAmount: number) => {
-        const config = new ReadingConfig()
-        config.unit = ['đồng']
-        return doReadNumber(config, totalAmount?.toString() ?? '0')
-    }
+export const handleMoney = (totalAmount: number) => {
+    const config = new ReadingConfig()
+    config.unit = ['đồng']
+    return doReadNumber(config, totalAmount?.toString() ?? '0')
+}
+export function timestampToUTCDate(timestamp: number): Date {
+    console.log(timestamp);
+
+    return new Date(Date.UTC(
+        new Date(timestamp).getUTCFullYear(),
+        new Date(timestamp).getUTCMonth(),
+        new Date(timestamp).getUTCDate(),
+        new Date(timestamp).getUTCHours(),
+        new Date(timestamp).getUTCMinutes(),
+        new Date(timestamp).getUTCSeconds()
+    ));
+}

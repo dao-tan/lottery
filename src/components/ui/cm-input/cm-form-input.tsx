@@ -37,6 +37,8 @@ interface CmFormInputProps {
     options?: { label: string; value: string }[];
     onInputChange?: (name: string,) => void;
     maxLength?: number,
+    maxLines?: number,
+    formatDate?: 'DD/MM/YYYY' | 'YYYY-MM-DD' | 'YYYY-MM-DDTHH:mm:ss' | 'YYYY-MM-DDTHH:mm:ssZ' | 'DD/MM/YYYY HH:mm'
 }
 
 const CmFormInput: React.FC<CmFormInputProps> = ({
@@ -58,7 +60,9 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     onInputChange,
     options = [],
     keyboardType,
-    maxLength
+    maxLines,
+    maxLength,
+    formatDate = 'DD/MM/YYYY'
 }) => {
     const { t } = useTranslation();
     const itemsPerPage = 10; // Số item mỗi trang
@@ -105,7 +109,10 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                         isDisabled={isReadOnly}
                         onValueChange={(val) => {
                             onChange(val);
-                            setSearchTerm("");
+                            if (onInputChange) {
+                                onInputChange(val);
+                            }
+                            setSearchTerm('');
                         }}
                         selectedValue={options.find((option) => option.value === value)?.label ?? value}
                     >
@@ -136,7 +143,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                     data={filteredOptions}
                                     keyExtractor={(item) => item.value}
                                     renderItem={({ item }) => (
-                                        <View className="flex-row items-center px-3">
+                                        <View className="flex-row items-center">
                                             <SelectItem label={item.label} value={item.value} />
                                         </View>
                                     )}
@@ -214,7 +221,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
 
                                                 `}
                                 //   ${isReadOnly ? 'opacity-70' : ''}
-                                value={value ? moment(value).format('DD/MM/YYYY') : ''}
+                                value={value ? moment(value).format(formatDate) : ''}
                                 placeholder={t(placeholder)}
                                 onChangeText={onChange}
                                 onBlur={onBlur}
@@ -287,9 +294,9 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     return (
         <FormControl isInvalid={!!errors?.[name]} className={className} size='lg'>
             <FormControlLabel>
-                <FormControlLabelText>{t(label)}</FormControlLabelText>
+                <FormControlLabelText numberOfLines={2}
+                    ellipsizeMode="tail" >{t(label)}</FormControlLabelText>
                 {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
-
             </FormControlLabel>
             <Controller
 

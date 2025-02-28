@@ -19,22 +19,25 @@ import React, { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Keyboard, KeyboardAvoidingView, Platform, RefreshControl, TouchableWithoutFeedback } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Edit } from "lucide-react-native";
 import moment from "moment/moment";
-import { handleMoney, toDotNumberUnit } from "../../common/util/util";
+import { handleMoney, isNullOrWhiteSpace, toDotNumberUnit } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
 import { CmDocument } from "../../components/system/document/document";
 import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { useCashCountingOrder } from "../../hooks/domain/cash-counting-order/useCashCountingOrder";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
     const [tabIndex, setTabIndex] = useState(0);
-    const { useCashCountingOrderById, useCashCountingOrderDetail } = useCashCountingOrder();
+    const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
+    const { useCashCountingOrderById, useCashCountingOrderDetail, useDeleteCashCountingOrderDetail } = useCashCountingOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashCountingOrderById(route.params.id);
     const {
         data: cashCountingOrderDetailRes,
@@ -42,9 +45,12 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
         isLoading: isCashCountingOrderDetailLoading,
         refetch: getCashCountingOrderDetail
     } = useCashCountingOrderDetail(route.params.id, tabIndex === 1);
+    const { mutateAsync: deleteAsync } = useDeleteCashCountingOrderDetail();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigateToEdit = (id: string) => {
-        navigation.navigate(Paths.CreateCashTransferFundOrder, { action: Actions.Edit, id: id });
+        console.log(id);
+
+        navigation.navigate(Paths.CreateCashCountingOrder, { action: Actions.Edit, id: route.params.id });
     };
     const toast = useToast()
     const [refreshing, setRefreshing] = useState(false);
@@ -56,9 +62,20 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
             await refetch();
         }, 2000);
     }, []);
-
+    const handleCloseDialog = () => {
+        setIsDialogOpen(false);
+        navigation.goBack();
+    }
     const navigateToCashCountingOrderDetailAgency = (id: string) => {
         navigation.navigate(Paths.DetailCashCountingOrderAgency, { id: id });
+    };
+    const deleteCashCounting = async () => {
+        await deleteAsync({ cashCountingOrderDetailId: route.params.id }).then(() => {
+            console.log(true);
+
+        }).catch((e) => {
+            console.log(e);
+        });
     };
 
     return (
@@ -92,7 +109,7 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                         setTabIndex}
                 />
                 {tabIndex == 0 && (
-                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={onRefresh} /> : !isSuccess ? null : (
+                    isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={onRefresh} /> : !isSuccess ? null : (
                         <VStack className="h-full flex-1">
                             <ScrollView refreshControl={
                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -412,7 +429,7 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                         </VStack>
                     )
                 )}
-                {tabIndex == 1 && (
+                {tabIndex == 1 && (isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={onRefresh} /> : !isSuccess ? null : (
                     <VStack className="flex-1 gap-2">
                         {/* <CmInput className={"px-4 justify-between"} onInputChange={(value) => { }} /> */}
                         <FlatList
@@ -440,10 +457,13 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                                         >
                                             {t('lottery.actualCashCount')}
                                         </Text>
-                                        {!item.actualCashCounted ? <Text>_</Text> : <Box className={`items-center border border-border-300 rounded-lg py-2 px-5 ${item.actualCashCounted !== item.cashDepositTotalAmount ? 'bg-red-500' : 'bg-green-500'
+                                        {item.actualCashCounted && <Box className={`items-center border border-border-300 rounded-lg py-2 px-5 ${(item.actualCashCounted + item.paymentOther) !== item.cashDepositTotalAmount ? 'bg-red-500' : 'bg-green-500'
                                             }`}>
                                             <Text className="text-typography-0">{item.actualCashCounted ? toDotNumberUnit(item.actualCashCounted) : '_'}</Text>
                                         </Box>}
+                                        {
+                                            !item.actualCashCounted && <Text>_</Text>
+                                        }
                                     </HStack>
                                     <Text onPress={() => navigateToCashCountingOrderDetailAgency(item.cashCountingOrderDetailId)} className="text-blue-500 underline">
                                         {t('lottery.detailView')}
@@ -454,7 +474,7 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
                         />
                     </VStack>
-                )}
+                ))}
                 {tabIndex == 2 &&
                     (
                         isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
@@ -475,29 +495,38 @@ const DetailCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                 }
 
             </VStack>
-            {(res?.statusId === "CASH_COUNTING_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_COUNTING_ORDER_STATUS_DONE") && <Footer>
+            {(res?.statusId === "CASH_COUNTING_ORDER_STATUS_NEW") && <Footer>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : <View className="pt-4  bg-white border-t border-border-300">
-                    {
-                        <HStack className="justify-evenly items-center">
-                            {
-                                res?.statusId === "CASH_COUNTING_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_COUNTING_ORDER_STATUS_DONE"
-                                    ? null
-                                    : (
-                                        <VStack className="gap-2 items-center">
-                                            <Pressable onPress={() => setIsDelete(true)}>
-                                                <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                            </Pressable>
-                                            <Text className="text-sm text-red-600">
-                                                {t('lottery.delete')}
-                                            </Text>
-                                        </VStack>
-                                    )
-                            }
-                        </HStack>
-                    }
+
+                    <Pressable onPress={() => setIsDelete(true)}>
+                        <VStack className="gap-2 items-center">
+                            <Icon as={TrashIcon} className="text-red-600" size='md' />
+                            <Text className="text-sm text-red-600">
+                                {t('lottery.delete')}
+                            </Text>
+                        </VStack>
+                    </Pressable>
                 </View>
                 }
             </Footer>}
+            <CustomAlertDialog
+                isOpen={isDelete}
+                onClose={() => setIsDelete(false)}
+                title={t('lottery.delete')}
+                description={t('lottery.doYouWantToSaveChange')}
+                cancelText={t('lottery.close')}
+                onCancel={() => setIsDelete(false)}
+                confirmText={t('lottery.save')}
+                onConfirm={() => deleteCashCounting()}
+            />
+            <CustomAlertDialog
+                isOpen={isDialogOpen}
+                onClose={handleCloseDialog}
+                title={t('lottery.savedSuccessfully')}
+                description={t('lottery.dataSuccessfully')}
+                cancelText={t('lottery.close')}
+                onCancel={handleCloseDialog}
+            />
         </View>
 
     );

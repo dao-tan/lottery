@@ -43,7 +43,7 @@ import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { HStack } from '@/src/components/ui/hstack';
 import { TicketTransferStorageOrderDetailRes, TicketTransferStorageOrderReq, TicketTransferStorageOrderUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
 import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";

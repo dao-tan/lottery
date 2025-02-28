@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Edit } from 'lucide-react-native';
 import { useTicketReturnCountingScreen } from '@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen';
 import { t } from 'i18next';
-import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl';
+import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import { ActivityIndicator } from 'react-native';
 import Refresh from '@/src/components/ui/error/error';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -46,7 +46,7 @@ const ReturnTicketCountingScreen = () => {
         statusId: 'CODE_NUMBER_STATUS_NEW'
     });
     const handleSearch = (params: ReturnTicketCountingScreenParams) => {
-        
+
         const debouncedSearch = debounce((params) => {
             setParams(params);
         }, 1000)
@@ -160,78 +160,78 @@ const TabScreen = ({ currentTab, data }: { currentTab: string, data: TicketRetur
     return (
         <VStack className='flex-1  '>
             {data?.map((item, index) => {
-            return (
-                <Pressable key={index} className="flex-row justify-between items-center p-3 rounded-md border border-border-300  m-3">
-                    <VStack className="flex-1 gap-4">
-                        <HStack >
-                            <Text className="text-md font-medium">{t('lottery.encodeTicketOrder')}</Text>
-                            <Text className="text-md ">: {item.codeNumber}</Text>
-                        </HStack>
-                        <HStack  >
-                            <Text className="text-md font-medium">{t('lottery.performDate')}: </Text>
-                            <Text className="text-md ">{moment(item.performDate).format('DD/MM/YYYY HH:mm')}</Text>
-                        </HStack>
-                        <HStack >
-                            <Text className="text-md font-medium">{t('lottery.envelopeCode')}: </Text>
-                            <Text className="text-md ">{item.packageCodes}</Text>
-                        </HStack>
-                        <VStack >
-                            <Text className='font-medium'>
-                                {t('lottery.currentHandoverState')}:
-                            </Text>
-                            <HStack className='px-4 flex justify-evenly'>
-                                <Text className="text-md">{t('lottery.pile')}: {item.bigBundle}</Text>
-                                <Text className="text-md">{t('lottery.tep')}: {item.smallBundle}</Text>
+                return (
+                    <Pressable key={index} className="flex-row justify-between items-center p-3 rounded-md border border-border-300  m-3">
+                        <VStack className="flex-1 gap-4">
+                            <HStack >
+                                <Text className="text-md font-medium">{t('lottery.encodeTicketOrder')}</Text>
+                                <Text className="text-md ">: {item.codeNumber}</Text>
                             </HStack>
-                        </VStack>
-                        <VStack className='flex gap-4'>
-                            <Text className='font-medium'>
-                                {t('lottery.realityQuantity')} (Lần 1)
-                            </Text>
-                            <HStack className='px-4 flex justify-evenly'>
-                                <Text className="text-md">{t('lottery.amountHasChecked')}: {toDotNumberUnit(item.returnTicketCountingScreens.countedQuantity1nd)}</Text>
-                                <Text className="text-md">{t('lottery.redundant')}: {toDotNumberUnit(item.returnTicketCountingScreens.surplusQuantity1nd)}</Text>
-                                <Text className="text-md">{t('lottery.lack')}: {toDotNumberUnit(item.returnTicketCountingScreens.missingQuantity1nd)}</Text>
+                            <HStack  >
+                                <Text className="text-md font-medium">{t('lottery.performDate')}: </Text>
+                                <Text className="text-md ">{moment(item.performDate).format('DD/MM/YYYY HH:mm')}</Text>
                             </HStack>
-                        </VStack>
-                        <VStack className='flex gap-4'>
-                            <Text className='font-medium'>
-                                {t('lottery.realityQuantity')} (Lần 2)
-                            </Text>
-                            <HStack className='px-4 flex justify-evenly'>
-                                <Text className="text-md">{t('lottery.amountHasChecked')}: {toDotNumberUnit(item.returnTicketCountingScreens.countedQuantity2nd)}</Text>
-                                <Text className="text-md">{t('lottery.redundant')}: {toDotNumberUnit(item.returnTicketCountingScreens.surplusQuantity2nd)}</Text>
-                                <Text className="text-md">{t('lottery.lack')}: {toDotNumberUnit(item.returnTicketCountingScreens.missingQuantity2nd)}</Text>
+                            <HStack >
+                                <Text className="text-md font-medium">{t('lottery.envelopeCode')}: </Text>
+                                <Text className="text-md ">{item.packageCodes}</Text>
                             </HStack>
-                        </VStack>
-                        <VStack className='flex gap-4'>
-                            <Text className='font-medium'>
-                                {t('lottery.realityQuantity')} (Lần 3)
-                            </Text>
-                            <HStack className='px-4 flex justify-evenly'>
-                                <Text className="text-md">{t('lottery.amountHasChecked')}: {toDotNumberUnit(item.returnTicketCountingScreens.countedQuantity3st)}</Text>
-                                <Text className="text-md">{t('lottery.redundant')}: {toDotNumberUnit(item.returnTicketCountingScreens.surplusQuantity3nd)}</Text>
-                                <Text className="text-md">{t('lottery.lack')}: {toDotNumberUnit(item.returnTicketCountingScreens.missingQuantity3nd)}</Text>
-                            </HStack>
-                        </VStack>
-                       <HStack space="md" reversed={false}>
-                            <Box
-                                className={`border border-border-300 rounded-lg  py-2 px-5 ${item?.statusId === 'CODE_NUMBER_STATUS_NEW'
-                                    ? "bg-gray-700" : item?.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? "bg-green-600" : item?.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? "bg-red-600"
-                                        : ""
-                                    }`}
-                            >
-                                <Text className='text-typography-0'>
-                                    {
-                                        item?.statusId === 'CODE_NUMBER_STATUS_NEW' ? t('lottery.new') : item?.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? t('lottery.done') :  item?.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? t('com.reject') : ''
-                                    }
+                            <VStack >
+                                <Text className='font-medium'>
+                                    {t('lottery.currentHandoverState')}:
                                 </Text>
-                            </Box>
-                        </HStack>
-                    </VStack>
-                </Pressable>
-            )
-        })}
-    </VStack>)
+                                <HStack className='px-4 flex justify-evenly'>
+                                    <Text className="text-md">{t('lottery.pile')}: {item.bigBundle}</Text>
+                                    <Text className="text-md">{t('lottery.tep')}: {item.smallBundle}</Text>
+                                </HStack>
+                            </VStack>
+                            <VStack className='flex gap-4'>
+                                <Text className='font-medium'>
+                                    {t('lottery.realityQuantity')} (Lần 1)
+                                </Text>
+                                <HStack className='px-4 flex justify-evenly'>
+                                    <Text className="text-md">{t('lottery.amountHasChecked')}: {toDotNumberUnit(item.returnTicketCountingScreens.countedQuantity1nd)}</Text>
+                                    <Text className="text-md">{t('lottery.redundant')}: {toDotNumberUnit(item.returnTicketCountingScreens.surplusQuantity1nd)}</Text>
+                                    <Text className="text-md">{t('lottery.lack')}: {toDotNumberUnit(item.returnTicketCountingScreens.missingQuantity1nd)}</Text>
+                                </HStack>
+                            </VStack>
+                            <VStack className='flex gap-4'>
+                                <Text className='font-medium'>
+                                    {t('lottery.realityQuantity')} (Lần 2)
+                                </Text>
+                                <HStack className='px-4 flex justify-evenly'>
+                                    <Text className="text-md">{t('lottery.amountHasChecked')}: {toDotNumberUnit(item.returnTicketCountingScreens.countedQuantity2nd)}</Text>
+                                    <Text className="text-md">{t('lottery.redundant')}: {toDotNumberUnit(item.returnTicketCountingScreens.surplusQuantity2nd)}</Text>
+                                    <Text className="text-md">{t('lottery.lack')}: {toDotNumberUnit(item.returnTicketCountingScreens.missingQuantity2nd)}</Text>
+                                </HStack>
+                            </VStack>
+                            <VStack className='flex gap-4'>
+                                <Text className='font-medium'>
+                                    {t('lottery.realityQuantity')} (Lần 3)
+                                </Text>
+                                <HStack className='px-4 flex justify-evenly'>
+                                    <Text className="text-md">{t('lottery.amountHasChecked')}: {toDotNumberUnit(item.returnTicketCountingScreens.countedQuantity3st)}</Text>
+                                    <Text className="text-md">{t('lottery.redundant')}: {toDotNumberUnit(item.returnTicketCountingScreens.surplusQuantity3nd)}</Text>
+                                    <Text className="text-md">{t('lottery.lack')}: {toDotNumberUnit(item.returnTicketCountingScreens.missingQuantity3nd)}</Text>
+                                </HStack>
+                            </VStack>
+                            <HStack space="md" reversed={false}>
+                                <Box
+                                    className={`border border-border-300 rounded-lg  py-2 px-5 ${item?.statusId === 'CODE_NUMBER_STATUS_NEW'
+                                        ? "bg-gray-700" : item?.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? "bg-green-600" : item?.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? "bg-red-600"
+                                            : ""
+                                        }`}
+                                >
+                                    <Text className='text-typography-0'>
+                                        {
+                                            item?.statusId === 'CODE_NUMBER_STATUS_NEW' ? t('lottery.new') : item?.statusId === 'CODE_NUMBER_STATUS_APPROVED' ? t('lottery.done') : item?.statusId === 'CODE_NUMBER_STATUS_REJECTED' ? t('com.reject') : ''
+                                        }
+                                    </Text>
+                                </Box>
+                            </HStack>
+                        </VStack>
+                    </Pressable>
+                )
+            })}
+        </VStack>)
 }
 export default ReturnTicketCountingScreen;

@@ -1,8 +1,8 @@
 export const enum Paths {
-  BottomTab='BottomTab',
+  BottomTab = 'BottomTab',
   SignIn = 'SignIn',
-  Feedback='Feedback',
-    SignUp = 'SignUp',
+  Feedback = 'Feedback',
+  SignUp = 'SignUp',
   Home = 'Home',
   OtpScreen = 'OtpScreen',
   ProfileDetailScreen = 'ProfileDetailScreen',
@@ -130,14 +130,14 @@ export const enum Paths {
   DetailedReportTallyingReturnedTickets = "DetailedReportTallyingReturnedTickets",
   //Báo cáo nhanh kỳ vé
   TicketPeriodReport = "TicketPeriodReport",
-  DetailTicketPrintingStockInScreen ='DetailTicketPrintingStockInScreen',
+  DetailTicketPrintingStockInScreen = 'DetailTicketPrintingStockInScreen',
   PaymentProposalTicketUnusualDetailScreen = "PaymentProposalTicketUnusualDetailScreen",
 
   // Phiếu tổng hợp vé trúng đã kiểm đếm
   AggregateCountedTicketOrderScreen = "AggregateCountedTicketOrderScreen",
   DetailAggregateCountedTicketOrderScreen = "DetailAggregateCountedTicketOrderScreen",
   //Báo cáo tiêu thụ kỳ vé
-TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
+  TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
   //Báo cáo tổng hợp trả thưởng
   TotalRewardReport = "TotalRewardReport",
   //Báo cáo vé trúng thưởng bàn giao thẩm định
@@ -163,6 +163,12 @@ TicketPeriodConsumedReport = "TicketPeriodConsumedReport",
   CreateCashCountingOrder = "CreateCashCountingOrder",
   //Báo cáo tổng hợp chênh lệch tiền mặt thực kiểm so bảng kê
   CashDifferenceSummaryReport = "CashDifferenceSummaryReport",
-CashCountConfirmationReport = "CashCountConfirmationReport"
-
+  CashCountConfirmationReport = "CashCountConfirmationReport",
+  //Bảng kê nộp tiền - Nội bộ
+  CashDepositOrderInternal = "CashDepositOrderInternal",
+  DetailCashDepositOrderInternal = "DetailCashDepositOrderInternal",
+  CreateCashDepositOrderInternal = "CreateCashDepositOrderInternal",
+  CreateCashDepositOrderInternalDetail ="CreateCashDepositOrderInternalDetail",
+  //Bảng kê chi tiền - Nội bộ
+  CashPaymentOrderInternal = "CashPaymentOrderInternal"
 }

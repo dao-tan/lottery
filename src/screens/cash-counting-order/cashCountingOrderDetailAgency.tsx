@@ -20,7 +20,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { Footer } from "@expo/html-elements";
 import { RouteProp } from "@react-navigation/native";
 import moment from "moment/moment";
@@ -37,7 +37,8 @@ import { MoneyTypeRes } from "../../hooks/domain/money-type/types";
 import { v4 } from "react-native-uuid/dist/v4";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { useMoneyType } from "../../hooks/domain/money-type/use-activity";
-const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
+const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashCountingOrderAgency> }) => {
     const [isLoadingEdit, setIsLoading] = useState<boolean>(false);
     const [tabIndex, setTabIndex] = useState<number>(0);
     const [isLoadingPerform, setIsLoadingPerform] = useState<boolean>(false);
@@ -93,13 +94,24 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
         if (res && isSuccess) {
             handelDataCashCountingOrderDetail();
         }
-    }, [res, isSuccess]);
+    }, [res, isSuccess, !isView]);
     const handelDataCashCountingOrderDetail = () => {
         setDetailCountingData(res.cashCountingOrderCountingDetails);
+        console.log('aaa');
+
         setDetailMissingSurplusData(res.cashCountingOrderSurplusMissingDetails);
         setDetailCounterfeitData(res.cashCountingOrderCounterfeitMoneyDetails);
         if (res.cashCountingOrderCountingDetails.find((data) => data.actualQuantity !== null)) {
             setCheckStatus(true);
+        }
+        if (!isView) {
+            setDetailCountingData(prevData =>
+                prevData.map(data => ({
+                    ...data,
+                    actualQuantity: data.actualQuantity ?? (data.moneyQuantity - data.cashPaymentQuantity),
+                    actualTotalAmount: (data.actualQuantity ?? (data.moneyQuantity - data.cashPaymentQuantity)) * data.moneyTypeValue
+                }))
+            );
         }
     }
     const onRefresh = useCallback(() => {
@@ -123,10 +135,10 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
         try {
             setIsLoadingPerform(true);
             performReq.performerId = userRes.id;
-            performReq.statusId = 'CASH_COUNTING_ORDER_DETAILS_STATUS_NEW';
-            await updateStatusAsync({ cashCountingOrderDetailId: route.params.id!, req: performReq });
-            setIsLoadingPerform(false);
+            performReq.statusId = "CASH_COUNTING_ORDER_DETAILS_STATUS_NEW";
+            await updatePerformCounting({ cashCountingOrderDetailId: route.params.id!, req: performReq });
             setIsView(false);//chuyen sang edit
+            setIsLoadingPerform(false);
         } catch (e) {
             setIsLoadingPerform(false);
         }
@@ -189,7 +201,7 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
 
 
     const calculateCountingDetailTotal = () => {
-        return {
+        let res = {
             totalCounterfeitAmount: detailCounterfeitData.reduce((total, value) => total + (value.moneyTypeValue || 0), 0),
             totalDetailQuantity: {
                 quantity: detailCountingData.reduce((total, value) => total + (value.moneyQuantity || 0), 0),
@@ -203,6 +215,8 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
                 ),
             },
         };
+        return res;
+
     };
 
     const calculateSurplusAndMissingTotals = () => {
@@ -332,7 +346,7 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
         );
 
         if (isMissingMoneyTypeId || isMissingReason) {
-            alert("message.pleaseInputRequiredData");
+            alert(t("message.pleaseInputRequiredData"));
             return;
         }
         setIsLoading(true);
@@ -345,7 +359,7 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
             console.error("API Error:", error);
             setIsLoading(false);
             setIsDialogOpen(false);
-            alert("message.errorOccurred");
+            alert(t("message.pleaseTryAgain"));
         }
     };
 
@@ -363,7 +377,6 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
     };
     const removeCounterfeitRow = (index) => {
         let data = detailCounterfeitData.filter((_, i) => i !== index);
-        console.log(index, data);
         setDetailCounterfeitData([...data]);
     };
     useEffect(() => {
@@ -395,7 +408,7 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
                     selectedIndex={tabIndex}
                     onChange={setTabIndex}
                 />
-                <Button
+                {/* <Button
                     className="mx-3"
                     size="md"
                     variant="solid"
@@ -403,7 +416,7 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
                     disabled={isLoadingPerform}
                 >
                     {isLoadingPerform ? <ActivityIndicator className="items-center" size="small" /> : <ButtonText>{t('lottery.performCounting')}</ButtonText>}
-                </Button>
+                </Button> */}
                 {(!isView && tabIndex === 1) && <Button
                     className="mx-3"
                     size="md"
@@ -422,16 +435,13 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
                 >
                     {isLoading ? <ActivityIndicator className="items-center" size="small" /> : <ButtonText>{t('lottery.add')}</ButtonText>}
                 </Button>}
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={onRefresh} /> : !isSuccess ? null : (
+                {isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={onRefresh} /> : !isSuccess ? null : (
                     <VStack className="h-full flex-1 gap-3 m-3">
-
-
                         <ScrollView refreshControl={
                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                         }>
                             {
                                 tabIndex == 0 && <VStack className="border border-border-300 rounded-lg p-4 justify-between" space="sm">
-
                                     <HStack>
                                         <VStack className="flex-1 gap-1">
                                             <Text
@@ -807,7 +817,6 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
                                                     }
                                                     {/* Cập nhật serialNumber */}
                                                     {!isView && <CmInput
-                                                        isRequired={true}
                                                         isReadOnly={isLoading}
                                                         label={t("lottery.seri")}
                                                         className="w-full"

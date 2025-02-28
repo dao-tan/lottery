@@ -43,7 +43,7 @@ import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native"
 import { z } from "zod";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -153,7 +153,7 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                 (e) => e.businessAgencyId === item.businessAgencyId
             );
             return {
-                ticketDistributionPlanDetailId : null,
+                ticketDistributionPlanDetailId: null,
                 ticketDistributionPlanId: ticketDistributionPlanRes.ticketDistributionPlanId,
                 statusId: "TICKET_DISTRIBUTION_PLAN_DETAIL_STATUS_NEW",
                 statusName: null,
@@ -313,115 +313,115 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                     <VStack className="h-full w-full bg-background-0">
                         {ticketPeriodIsLoading ? <ActivityIndicator className="items-center" size="small" /> : (ticketPeriodByIdIsError) ? <Refresh onPress={onRefresh} /> : (
                             <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                                                                     style={{ flex: 1 }}>
+                                style={{ flex: 1 }}>
                                 <ScrollView showsVerticalScrollIndicator={false}
-                                contentContainerStyle={{
-                                    paddingBottom: 160,
-                                    flexGrow: 1,
-                                }}>
-                                <VStack className="gap-4 p-4 w-full">
-                                    <CmFormInput
-                                        isRequired={true}
-                                        className="w-full"
-                                        name="ticketDistributionPlanId"
-                                        control={control}
-                                        placeholder="lottery.autoGenerateCode"
-                                        label="lottery.planCode"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={isLoading || action == Actions.Edit}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            ticketDistributionPlanRes.ticketDistributionPlanId = value;
-                                        }}
-                                    />
-                                    <Pressable onPress={showCalendar}>
+                                    contentContainerStyle={{
+                                        paddingBottom: 160,
+                                        flexGrow: 1,
+                                    }}>
+                                    <VStack className="gap-4 p-4 w-full">
                                         <CmFormInput
+                                            isRequired={true}
                                             className="w-full"
-                                            name="ticketPrintingPlanDate"
+                                            name="ticketDistributionPlanId"
                                             control={control}
-                                            label="lottery.planDate"
+                                            placeholder="lottery.autoGenerateCode"
+                                            label="lottery.planCode"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={isLoading || action == Actions.Edit}
+                                            validationSchema={customerCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                                ticketDistributionPlanRes.ticketDistributionPlanId = value;
+                                            }}
+                                        />
+                                        <Pressable onPress={showCalendar}>
+                                            <CmFormInput
+                                                className="w-full"
+                                                name="ticketPrintingPlanDate"
+                                                control={control}
+                                                label="lottery.planDate"
+                                                handleKeyPress={handleKeyPress}
+                                                errors={errors}
+                                                isReadOnly={true}
+                                                validationSchema={customerCreateSchema}
+                                                isRequired={true}
+                                                handleInPutPress={() => showCalendar()}
+                                                type="datepicker" />
+                                        </Pressable>
+                                        <CmFormInput
+                                            className="w-full ios:pb-20 android:pb-10"
+                                            name="ticketPeriodId"
+                                            control={control}
+                                            label={t("lottery.ticketPeriod")}
+                                            type="select"
+                                            isRequired={true}
+                                            isReadOnly={isLoading}
+                                            onInputChange={(value: string) => {
+                                                ticketDistributionPlanRes.ticketPeriodId = value;
+                                                handleRewardDate(value);
+                                            }}
+                                            validationSchema={customerCreateSchema}
+                                            options={ticketPeriodRes?.map((e) => ({
+                                                label: e.ticketPeriodId ?? '',
+                                                value: e.ticketPeriodId ?? "",
+                                            }))}
+                                            errors={errors}
+                                        />
+                                        <CmFormInput
+                                            className="flex-1"
+                                            name="rewardDate"
+                                            control={control}
+
+                                            label="lottery.rewardDate"
                                             handleKeyPress={handleKeyPress}
                                             errors={errors}
                                             isReadOnly={true}
                                             validationSchema={customerCreateSchema}
-                                            isRequired={true}
-                                            handleInPutPress={() => showCalendar()}
-                                            type="datepicker" />
-                                    </Pressable>
-                                    <CmFormInput
-                                        className="w-full ios:pb-20 android:pb-10"
-                                        name="ticketPeriodId"
-                                        control={control}
-                                        label={t("lottery.ticketPeriod")}
-                                        type="select"
-                                        isRequired={true}
-                                        isReadOnly={isLoading}
-                                        onInputChange={(value: string) => {
-                                            ticketDistributionPlanRes.ticketPeriodId = value;
-                                            handleRewardDate(value);
-                                        }}
-                                        validationSchema={customerCreateSchema}
-                                        options={ticketPeriodRes?.map((e) => ({
-                                            label: e.ticketPeriodId ?? '',
-                                            value: e.ticketPeriodId ?? "",
-                                        }))}
-                                        errors={errors}
-                                    />
-                                    <CmFormInput
-                                        className="flex-1"
-                                        name="rewardDate"
-                                        control={control}
-
-                                        label="lottery.rewardDate"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            ticketDistributionPlanRes.rewardDate = value
-                                        }}
-                                    />
-                                    <CmFormInput
-                                        className="flex-1"
-                                        name="ticketTypeName"
-                                        control={control}
-
-                                        label="lottery.ticketType"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            ticketDistributionPlanRes.ticketTypeName = value
-                                        }}
-                                    />
-                                    <CmFormInput
-                                        className="flex-1"
-                                        name="ticketTypePriceName"
-                                        control={control}
-
-                                        label="com.parValue"
-                                        handleKeyPress={handleKeyPress}
-                                        errors={errors}
-                                        isReadOnly={true}
-                                        validationSchema={customerCreateSchema}
-                                        onInputChange={function (value: string): void {
-                                            ticketDistributionPlanRes.ticketTypePriceName = value
-                                        }}
-                                    />
-                                    <Text className="text-lg text-black font-medium">
-                                        {t('lottery.note')}
-                                    </Text>
-                                    <Textarea size="lg" isReadOnly={isLoading}>
-                                        <TextareaInput className='text-black text-xl' defaultValue={ticketDistributionPlanRes.remark ?? ''}
-                                            onChangeText={(value) => {
-                                                ticketDistributionPlanRes.remark = value;
+                                            onInputChange={function (value: string): void {
+                                                ticketDistributionPlanRes.rewardDate = value
                                             }}
                                         />
-                                    </Textarea>
-                                </VStack>
-                                </ScrollView>     
+                                        <CmFormInput
+                                            className="flex-1"
+                                            name="ticketTypeName"
+                                            control={control}
+
+                                            label="lottery.ticketType"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                                ticketDistributionPlanRes.ticketTypeName = value
+                                            }}
+                                        />
+                                        <CmFormInput
+                                            className="flex-1"
+                                            name="ticketTypePriceName"
+                                            control={control}
+
+                                            label="com.parValue"
+                                            handleKeyPress={handleKeyPress}
+                                            errors={errors}
+                                            isReadOnly={true}
+                                            validationSchema={customerCreateSchema}
+                                            onInputChange={function (value: string): void {
+                                                ticketDistributionPlanRes.ticketTypePriceName = value
+                                            }}
+                                        />
+                                        <Text className="text-lg text-black font-medium">
+                                            {t('lottery.note')}
+                                        </Text>
+                                        <Textarea size="lg" isReadOnly={isLoading}>
+                                            <TextareaInput className='text-black text-xl' defaultValue={ticketDistributionPlanRes.remark ?? ''}
+                                                onChangeText={(value) => {
+                                                    ticketDistributionPlanRes.remark = value;
+                                                }}
+                                            />
+                                        </Textarea>
+                                    </VStack>
+                                </ScrollView>
                             </KeyboardAvoidingView>
                         )}
                     </VStack>
@@ -452,104 +452,104 @@ const CreateTicketDistributionPlanScreen = ({ route }: { route: RouteProp<RootSt
                                 </HStack>
                                 <Divider />
                             </VStack>
-                             <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                                                                     style={{ flex: 1 }}>
+                            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                style={{ flex: 1 }}>
                                 <ScrollView>
-                                {
-                                    selectedBusinessAgencies.map((e, index) => (
-                                        <VStack key={index} className="gap-5">
-                                            <HStack className="gap-3  p-3 justify-between">
-                                                <HStack className="flex-1 items-center">
-                                                    <Pressable
-                                                        onPress={() => {
-                                                            setSelectedBusinessAgencies((prevState) =>
-                                                                prevState.filter(
-                                                                    (item) => item.businessAgencyId !== e.businessAgencyId
-                                                                )
-                                                            );
-                                                            setValues((prev) =>
-                                                                prev.filter((item) => item !== e.businessAgencyId)
-                                                            );
-                                                            ticketDistributionPlanRes.ticketDistributionPlanDetails = ticketDistributionPlanRes.ticketDistributionPlanDetails.filter((item) => item.businessAgencyId !== e.businessAgencyId);
-                                                        }}
-                                                    >
-                                                        <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
-                                                    </Pressable>
-                                                    <VStack className="gap-2">
-                                                        <Text
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
+                                    {
+                                        selectedBusinessAgencies.map((e, index) => (
+                                            <VStack key={index} className="gap-5">
+                                                <HStack className="gap-3  p-3 justify-between">
+                                                    <HStack className="flex-1 items-center">
+                                                        <Pressable
+                                                            onPress={() => {
+                                                                setSelectedBusinessAgencies((prevState) =>
+                                                                    prevState.filter(
+                                                                        (item) => item.businessAgencyId !== e.businessAgencyId
+                                                                    )
+                                                                );
+                                                                setValues((prev) =>
+                                                                    prev.filter((item) => item !== e.businessAgencyId)
+                                                                );
+                                                                ticketDistributionPlanRes.ticketDistributionPlanDetails = ticketDistributionPlanRes.ticketDistributionPlanDetails.filter((item) => item.businessAgencyId !== e.businessAgencyId);
+                                                            }}
                                                         >
-                                                            {t('lottery.agencyCode')}:  {e.businessAgencyId}
-                                                        </Text>
-                                                        <Text
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                        >
-                                                            {t('lottery.agencyName')}:  {e.businessAgencyName}
-                                                        </Text>
-                                                        <Text
-                                                            ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                        >
-                                                            {t('lottery.province')}:  {e.businessAgencyProvince}
-                                                        </Text>
-                                                        <HStack className="justify-between items-center">
-                                                            <HStack className="flex-1 items-center gap-3">
-                                                                <Text>{t('lottery.batchAmount')}:</Text>
+                                                            <Icon as={TrashIcon} className="m-2 w-6 h-6 text-red-500" />
+                                                        </Pressable>
+                                                        <VStack className="gap-2">
+                                                            <Text
+                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                            >
+                                                                {t('lottery.agencyCode')}:  {e.businessAgencyId}
+                                                            </Text>
+                                                            <Text
+                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                            >
+                                                                {t('lottery.agencyName')}:  {e.businessAgencyName}
+                                                            </Text>
+                                                            <Text
+                                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                            >
+                                                                {t('lottery.province')}:  {e.businessAgencyProvince}
+                                                            </Text>
+                                                            <HStack className="justify-between items-center">
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <Text>{t('lottery.batchAmount')}:</Text>
+                                                                </HStack>
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <CmInput
+                                                                        className="w-full"
+                                                                        label=""
+                                                                        keyboardType="numeric"
+                                                                        onInputChange={function (value: string): void {
+                                                                            selectedBusinessAgencies[index].ticketTreeQuantity = parseInt(value);
+                                                                        }}
+                                                                        validationSchema={customerCreateSchema}
+                                                                        handleKeyPress={handleKeyPress}
+                                                                        errors={errors}
+                                                                    />
+                                                                </HStack>
                                                             </HStack>
-                                                            <HStack className="flex-1 items-center gap-3">
-                                                                <CmInput
-                                                                    className="w-full"
-                                                                    label=""
-                                                                    keyboardType="numeric"
-                                                                    onInputChange={function (value: string): void {
-                                                                        selectedBusinessAgencies[index].ticketTreeQuantity = parseInt(value);
-                                                                    }}
-                                                                    validationSchema={customerCreateSchema}
-                                                                    handleKeyPress={handleKeyPress}
-                                                                    errors={errors}
-                                                                />
+                                                            <HStack className="justify-between items-center">
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <Text>{t('lottery.ticketAmount')}:</Text>
+                                                                </HStack>
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <CmInput
+                                                                        className="w-full"
+                                                                        label=""
+                                                                        onInputChange={function (value: string): void {
+                                                                            selectedBusinessAgencies[index].ticketQuantity = parseInt(value);
+                                                                        }}
+                                                                        validationSchema={customerCreateSchema}
+                                                                        handleKeyPress={handleKeyPress}
+                                                                        errors={errors}
+                                                                    />
+                                                                </HStack>
                                                             </HStack>
-                                                        </HStack>
-                                                        <HStack className="justify-between items-center">
-                                                            <HStack className="flex-1 items-center gap-3">
-                                                                <Text>{t('lottery.ticketAmount')}:</Text>
+                                                            <HStack className="justify-between items-center">
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <Text>{t('lottery.note')}:</Text>
+                                                                </HStack>
+                                                                <HStack className="flex-1 items-center gap-3">
+                                                                    <CmInput
+                                                                        className="w-full"
+                                                                        label=""
+                                                                        onInputChange={function (value: string): void {
+                                                                            selectedBusinessAgencies[index].remark = value;
+                                                                        }}
+                                                                        validationSchema={customerCreateSchema}
+                                                                        handleKeyPress={handleKeyPress}
+                                                                        errors={errors}
+                                                                    />
+                                                                </HStack>
                                                             </HStack>
-                                                            <HStack className="flex-1 items-center gap-3">
-                                                                <CmInput
-                                                                    className="w-full"
-                                                                    label=""
-                                                                    onInputChange={function (value: string): void {
-                                                                        selectedBusinessAgencies[index].ticketQuantity = parseInt(value);
-                                                                    }}
-                                                                    validationSchema={customerCreateSchema}
-                                                                    handleKeyPress={handleKeyPress}
-                                                                    errors={errors}
-                                                                />
-                                                            </HStack>
-                                                        </HStack>
-                                                        <HStack className="justify-between items-center">
-                                                            <HStack className="flex-1 items-center gap-3">
-                                                                <Text>{t('lottery.note')}:</Text>
-                                                            </HStack>
-                                                            <HStack className="flex-1 items-center gap-3">
-                                                                <CmInput
-                                                                    className="w-full"
-                                                                    label=""
-                                                                    onInputChange={function (value: string): void {
-                                                                        selectedBusinessAgencies[index].remark = value;
-                                                                    }}
-                                                                    validationSchema={customerCreateSchema}
-                                                                    handleKeyPress={handleKeyPress}
-                                                                    errors={errors}
-                                                                />
-                                                            </HStack>
-                                                        </HStack>
-                                                    </VStack>
+                                                        </VStack>
+                                                    </HStack>
                                                 </HStack>
-                                            </HStack>
-                                            <Divider />
-                                        </VStack>
-                                    ))
-                                }
+                                                <Divider />
+                                            </VStack>
+                                        ))
+                                    }
                                 </ScrollView>
                             </KeyboardAvoidingView>
                         </View>

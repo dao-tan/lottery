@@ -38,7 +38,7 @@ import { Actions, RootStackParamList } from "../../navigation/types";
 
 // import { useTicketReturnDelivery } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 // import { TicketReturnDeliveryDetailRes, TicketReturnDeliveryRes, TicketReturnDeliveryUpdateReq, TicketReturnDeliveryUpdateWorkflowRequestReq } from '../../hooks/domain/ticket-transfer-expertise-order/type';
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { HStack } from '@/src/components/ui/hstack';
 import { ReturnTicketTransferStorageOrderItemDetailIRes, ReturnTicketTransferStorageOrderReq, ReturnTicketTransferStorageOrderWorkflowUpdateReq } from "@/src/hooks/domain/return-ticket-transfer-order/type";
 import { useReturnTicketTransferOrder } from "@/src/hooks/domain/return-ticket-transfer-order/use-return-ticket-transfer-order";

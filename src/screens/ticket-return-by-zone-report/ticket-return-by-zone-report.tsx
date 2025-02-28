@@ -8,7 +8,7 @@ import { RootStackParamList } from "@/src/navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 import { t } from "i18next";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { View, Pressable, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
 import { ReturnOrderReportParams, TicketReturnCounting2stOrderReportRes } from "../../hooks/domain/ticket-return-counting-2st-order/types";
 import { useTicketReturnCounting2stOrder } from "../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
@@ -44,17 +44,17 @@ const TicketReturnByZoneReportScreen = () => {
     const { useGetAllAgencyQuery } = useAgency();
     const { useGetProvinceCitiesQuery } = useAddress();
 
-    const {data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading} = useGetAllAgencyQuery({ isUsed: true });
-    const {data: zones, isSuccess: isGetAllZoneSuccess, isLoading: isZoneLoading} = useGetProvinceCitiesQuery();
+    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading } = useGetAllAgencyQuery({ isUsed: true });
+    const { data: zones, isSuccess: isGetAllZoneSuccess, isLoading: isZoneLoading } = useGetProvinceCitiesQuery();
 
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
 
     const handleSearch = async () => {
         await refetch();
     };
 
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -128,11 +128,11 @@ const TicketReturnByZoneReportScreen = () => {
             <VStack className="pb-2 flex-1 mb-2 md:mb-2"
                 space="xl">
                 <MobileHeader title={t('lottery.ticketReturnByZoneReport')} rightComponent={
-                        <Pressable onPress={() => setShowActionsheet(true)
-                        }>
-                            <Icon as={FilterIcon} className="text-primary" size='xl' />
-                        </Pressable>
-                    } />
+                    <Pressable onPress={() => setShowActionsheet(true)
+                    }>
+                        <Icon as={FilterIcon} className="text-primary" size='xl' />
+                    </Pressable>
+                } />
 
                 {/* <VStack space="md" className="items-center w-full px-4">
                     <CmInput
@@ -154,7 +154,7 @@ const TicketReturnByZoneReportScreen = () => {
                 </VStack> */}
 
                 {/* <HStack space="md" className="items-center w-full px-4"> */}
-                    {/* <CmInput
+                {/* <CmInput
                         isReadOnly={isLoading}
                         className="flex-1"
                         type="select"
@@ -201,7 +201,7 @@ const TicketReturnByZoneReportScreen = () => {
                                                 numberOfLines={2}
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.agency')}: {item.businessAgencyName?? "_"}
+                                                {t('lottery.agency')}: {item.businessAgencyName ?? "_"}
                                             </Text>
                                             <HStack className="items-center">
                                                 <Text
@@ -209,19 +209,19 @@ const TicketReturnByZoneReportScreen = () => {
                                                     numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.agencyCode')}: {item.businessAgencyId?? "_"}
+                                                    {t('lottery.agencyCode')}: {item.businessAgencyId ?? "_"}
                                                 </Text>
                                             </HStack>
 
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Text className="text-typography-900 text-base font-medium">
-                                                    {t('lottery.zone')}: {item.zoneName?? "_"}
+                                                    {t('lottery.zone')}: {item.zoneName ?? "_"}
                                                 </Text>
                                             </HStack>
 
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Text className="text-md text-black font-semibold">
-                                                    {t('lottery.ticketByRewardedOrder')}: {item.ticketReturnQuantity? new Intl.NumberFormat('de-DE').format(item.ticketReturnQuantity): "_"}
+                                                    {t('lottery.ticketByRewardedOrder')}: {item.ticketReturnQuantity ? new Intl.NumberFormat('de-DE').format(item.ticketReturnQuantity) : "_"}
                                                 </Text>
                                             </HStack>
                                         </VStack>
@@ -267,7 +267,7 @@ const TicketReturnByZoneReportScreen = () => {
 
 
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
-            <ActionsheetBackdrop />
+                <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
@@ -336,7 +336,7 @@ const TicketReturnByZoneReportScreen = () => {
                                 placeholder={t("lottery.selectZone")}
                                 options={zones?.map((e) => ({
                                     label: e.name.toString(),
-                                    value: e.provinceCityId?? "",
+                                    value: e.provinceCityId ?? "",
                                 }))}
                             />
                             <CmInput

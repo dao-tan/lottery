@@ -45,5 +45,10 @@ export const CashTransferFundOrderRepo = {
 
     async addDetail(cashTransferFundOrderId:string,  request: CashDepositOrderCreateReq) {
         return (await apiClient.post<Response<null>>(`api/cash-transfer-fund-orders/${encodeURIComponent(cashTransferFundOrderId)}/add-detail`, request)).data.data;
+    },
+    async exportToPdf(cashTransferFundOrderId: string) {
+        console.log('EXPORT TO PDF');
+        return (await apiClient.get<Response<string>>(`api/cash-transfer-fund-orders/${encodeURIComponent(cashTransferFundOrderId)}/export-to-pdf`)).data.data;
     }
+
 };

@@ -152,6 +152,12 @@ import DetailCashCountingOrder from "../src/screens/cash-counting-order/cashCoun
 import DetailCashCountingOrderAgency from "../src/screens/cash-counting-order/cashCountingOrderDetailAgency";
 import CashDifferenceSummaryReport from "../src/screens/cash-difference-summary-report/cash-difference-summary-report";
 import CashCountConfirmationReport from "../src/screens/cash-count-confirmation-report/cash-count-confirmation-report";
+import { S } from "@expo/html-elements";
+import CreateCashCountingOrder from "../src/screens/cash-counting-order/createCashCountingOrder";
+import CashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/cashDepositOrderInternal";
+import DetailCashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/cashTransferFundOrderDetail";
+import CreateCashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/createCashDepositOrderInternal";
+import CreateCashDepositOrderInternalDetail from "../src/screens/cash-deposit-order-internal/createCashDepositOrderInternalDetail";
 
 
 export const queryClient = new QueryClient({
@@ -385,11 +391,21 @@ function MainAppComponent() {
                                         {/* Biên bản kiểm đếm tiền mặt */}
                                         <Stack.Screen name={Paths.CashCountingOrder} component={CashCountingOrder} />
                                         <Stack.Screen name={Paths.DetailCashCountingOrder} component={DetailCashCountingOrder} />
+                                        <Stack.Screen name={Paths.CreateCashCountingOrder} component={CreateCashCountingOrder} />
                                         <Stack.Screen name={Paths.DetailCashCountingOrderAgency} component={DetailCashCountingOrderAgency} />
                                         {/* Báo cáo tổng hợp chênh lệch tiền mặt thực kiểm so bảng kê */}
                                         <Stack.Screen name={Paths.CashDifferenceSummaryReport} component={CashDifferenceSummaryReport} />
                                         {/* Báo cáo xác nhận kiểm đếm tiền mặt*/}
                                         <Stack.Screen name={Paths.CashCountConfirmationReport} component={CashCountConfirmationReport} />
+                                        { /*Bảng kê nộp tiền - Nội bộ*/}
+                                        <Stack.Screen name={Paths.CashDepositOrderInternal} component={CashDepositOrderInternal} />
+                                        <Stack.Screen name={Paths.DetailCashDepositOrderInternal} component={DetailCashDepositOrderInternal} />
+                                        <Stack.Screen name={Paths.CreateCashDepositOrderInternal} component={CreateCashDepositOrderInternal} />
+                                        <Stack.Screen name={Paths.CreateCashDepositOrderInternalDetail} component={CreateCashDepositOrderInternalDetail} />
+                                        {/* Bảng kê chi tiền - Nội bộ */}
+                                        {/* <Stack.Screen name={Paths.CashTransferFundOrder} component={CashTransferFundOrder} />
+                                        <Stack.Screen name={Paths.DetailCashTransferFundOrder} component={DetailCashTransferFundOrder} />
+                                        <Stack.Screen name={Paths.CreateCashTransferFundOrder} component={CreateCashTransferFundOrder} /> */}
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

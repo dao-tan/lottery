@@ -14,7 +14,7 @@ import {
     VStack
 } from "../../components/ui";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { t } from "i18next";
 import React, { useCallback, useState } from "react";

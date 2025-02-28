@@ -97,6 +97,20 @@ const BudgetScreen = () => {
             path: Paths.CashCountConfirmationReport,
             link: "/cash-count-confirmation-report"
         },
+        //Bảng kê nộp tiền - Nội bộ
+        {
+            icon: CircleDollarSignIcon,
+            label: t('lottery.cashDepositOrderInternal'),
+            path: Paths.CashDepositOrderInternal,
+            link: "/summary-cash-deposit-order-internal"
+        },
+        //Bảng kê chi tiền - Nội bộ
+        // {
+        //     icon: BarChart2Icon,
+        //     label: t('lottery.cashPaymentOrderInternal'),
+        //     path: Paths.CashCountConfirmationReport,
+        //     link: "/summary-cash-payment-order-internal"
+        // },
     ];
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const filteredOptions = filterOptionsBasedOnPermissions({

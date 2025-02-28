@@ -1,8 +1,12 @@
 ﻿import {
+    AddIcon,
     Box,
     Button,
     ButtonText,
     Divider,
+    Fab,
+    FabIcon,
+    FabLabel,
     HStack,
     Icon,
     Menu,
@@ -21,11 +25,11 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, FlatList, Keyboard, KeyboardAvoidingView, Platform, RefreshControl, TouchableWithoutFeedback } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
-import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomerSegmentedControl";
+import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { Edit } from "lucide-react-native";
+import { Edit, FileIcon } from "lucide-react-native";
 import moment from "moment/moment";
 import { toDotNumberUnit } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
@@ -45,8 +49,9 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
     const [cashTransferFundOrderDetail, setCashTransferFundOrderDetail] = useState<CashTransferFundOrderDetailRes[]>([]);
     const [isEdit, setIsEdit] = useState(false);
     const [isShare, setIsShare] = useState(false);
-    const { useUpdateCashTransferFundOrder, useCashTransferFundOrderById, useUpdateStatusCashTransferFundOrder, useDeleteCashTransferFundOrder } = useCashTransferFundOrder();
+    const { useUpdateCashTransferFundOrder, useCashTransferFundOrderById, useUpdateStatusCashTransferFundOrder, useDeleteCashTransferFundOrder, useExportToPdfCashTransferFundOrder } = useCashTransferFundOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashTransferFundOrderById(route.params.id);
+    const { refetch: exportToFileAsync, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportToPdfCashTransferFundOrder(route.params.id);
     const {
         mutateAsync: updateAsync
     } = useUpdateCashTransferFundOrder();
@@ -138,6 +143,31 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
         if (!res) return 0; // Nếu res chưa có, trả về 0
         return totalAmount - sumColumn("paymentOther");
     }, [res, cashTransferFundOrderDetail]);
+    const navigateToFile = async () => {
+        const res = await exportToFileAsync();
+        if (res.data) {
+            navigation.navigate(Paths.FileView, {
+                url: res.data,
+                title: t('lottery.ticketReturnByZoneReport')
+            });
+            return;
+        }
+        // Bắt lỗi từ res.error hoặc res.failureReason
+        const errorKey = (res.error || res.failureReason) as unknown as String;
+        if (errorKey) {
+            switch (errorKey) {
+                case "error.failedFindingTemplate":
+                    alert(t('message.failedFindingTemplate'));
+                    break;
+                case "error.noData":
+                    alert(t('message.noData'));
+                    break;
+                default:
+                    alert(t('message.unknownError'));
+                    break;
+            }
+        }
+    };
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-2">
@@ -305,7 +335,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                             </Text>
                                             <Text
                                             >
-                                                {res?.remark ?? ''}
+                                                {res?.remark ?? '_'}
                                             </Text>
                                         </VStack>
                                     </HStack>
@@ -320,7 +350,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                         >
                                             {t('lottery.handoverInformation*')}
                                         </Text>
-                                        {cashTransferFundOrderDetail.length > 0 && <Button
+                                        {(cashTransferFundOrderDetail.length > 0 && res.statusId != 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE') && <Button
                                             className="m-3 w-30"
                                             size="md"
                                             variant="solid"
@@ -428,31 +458,38 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                     </KeyboardAvoidingView>
                                 </VStack>
                             </ScrollView>
+
                         </VStack>
                     )
                 )}
                 {tabIndex == 1 && (
                     <VStack className="flex-1 gap-2">
-                        <Button
+                        {/* <Button
                             className="mx-3"
                             size="md"
                             variant="solid"
                             onPress={() => navigateToCashDepositOder(res.cashTransferFundOrderId)}
                         >
                             <ButtonText>{t('lottery.add')}</ButtonText>
-                        </Button>
+                        </Button> */}
+                        {res.statusId != 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE' && <Fab
+                            size="md"
+                            className="bg-primary hover:bg-primary-700 active:bg-primary-800"
+                            placement="bottom right"
+                            onPress={() => navigateToCashDepositOder(res.cashTransferFundOrderId)}
+                        >
+                            <FabIcon as={AddIcon} className="h-4 w-4" />
+                            <FabLabel>{t('lottery.addRewardedOrder')}</FabLabel>
+                        </Fab>}
                         <FlatList
                             data={res.details}
                             renderItem={({ item, index }) => winningPrizeItem({ item, index, onNavigate: navigateToEditCashDepositOrder })}
                             keyExtractor={(item, index) => `${index}`}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
                         />
-                        <HStack className="text-lg px-4 py-4 justify-between bg-white border-t border-border-300 fixed bottom-0 left-0 right-0">
+                        <HStack className="text-lg px-4 py-4  bg-white border-t border-border-300 fixed bottom-0 left-0 right-0">
                             <Text className="text-slate-800 font-semibold">
-                                {t('lottery.total')}
-                            </Text>
-                            <Text className="text-slate-800 text-base font-semibold">
-                                {res.totalAmount ? toDotNumberUnit(res.totalAmount) : '_'}
+                                {t('lottery.total')}: {res.totalAmount ? toDotNumberUnit(res.totalAmount) : '_'}
                             </Text>
                         </HStack>
                     </VStack>
@@ -480,7 +517,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                 }
 
             </VStack>
-            {(res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_DONE") && <Footer>
+            <Footer>
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : <View className="pt-4  bg-white border-t border-border-300">
                     {
                         <HStack className="justify-evenly items-center">
@@ -498,11 +535,29 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                         </VStack>
                                     )
                             }
+                            <VStack
+                                className=" px-4 pt-3 justify-between gap-1"
+                                space="sm">
+                                <HStack className="justify-evenly items-center">
+                                    <Pressable onPress={() => navigateToFile()}>
+                                        {<VStack className="gap-2 items-center">
+                                            {!isExportLoading || isExportError ? <Icon as={FileIcon} size='md' /> : <ActivityIndicator className="items-center" size="small" />}
+                                            <Text className="text-md">
+                                                {!isExportLoading || isExportError ? t('lottery.printForm') : t('lottery.theFileIsBeingCreated')}
+                                            </Text>
+                                        </VStack>}
+                                    </Pressable>
+                                </HStack>
+                            </VStack>
                         </HStack>
+
+
+
                     }
                 </View>
                 }
-            </Footer>}
+            </Footer>
+
         </View>
 
     );

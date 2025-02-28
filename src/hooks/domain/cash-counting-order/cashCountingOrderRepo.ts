@@ -10,6 +10,8 @@ export const CashCountingOrderRepo = {
     },
 
     async getById(id: string) {
+        console.log('aa');
+
         return (await apiClient.get<Response<CashCountingOrderRes>>(`api/cash-counting-orders/${encodeURIComponent(id)}`)).data.data
     },
 
@@ -52,6 +54,8 @@ export const CashCountingOrderRepo = {
 
     async updateDetailStatus(cashCountingOrderDetailId: string, req: CashCountingOrderDetailPerformReq)
     {
+        console.log(req);
+
         return (await apiClient.put<Response<CashCountingOrderDetailRes>>(`api/cash-counting-orders/details/${encodeURIComponent(cashCountingOrderDetailId)}/update-status`, req)).data.data
     },
 

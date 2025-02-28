@@ -223,11 +223,11 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
                             </FormControlErrorText>
                         </FormControlError>
                     </FormControl>
-                    <Text className="text-red-600">
+                    {/* <Text className="text-red-600">
                         {
                             isInvalid ? t('lottery.required') : ((!validated.otpValid) ? t('lottery.otpCodeNotValid') : '')
                         }
-                    </Text>
+                    </Text> */}
                     <Button
                         className={`w-full
                                 bg-primary`}

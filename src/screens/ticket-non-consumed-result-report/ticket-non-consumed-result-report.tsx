@@ -35,7 +35,7 @@ import { RootStackParamList } from '../../navigation/types';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from 'expo-router';
 import { Paths } from '../../navigation/paths';
-import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomerSegmentedControl';
+import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import moment from 'moment';
 import { CmSelectType } from '../../hooks/domain/common-code/types';
 
