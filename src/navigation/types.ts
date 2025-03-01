@@ -171,13 +171,25 @@ export type RootStackParamList = {
   //Báo cáo xác nhận kiểm đếm tiền mặt
   [Paths.CashCountConfirmationReport]: undefined;
    //Bảng kê nộp tiền - Nội bộ
-  // CashDepositOrderInternal = "CashDepositOrderInternal",
-  // DetailCashDepositOrderInternal = "DetailCashDepositOrderInternal",
-  //   CreateCashDepositOrderInternal = "CreateCashDepositOrderInternal",
   [Paths.CashDepositOrderInternal]: undefined;
   [Paths.DetailCashDepositOrderInternal]:  { id: string };
   [Paths.CreateCashDepositOrderInternal]: { action: Actions, id?: string };
   [Paths.CreateCashDepositOrderInternalDetail]: { action: Actions, id?: string, summaryCashDepositOrderInternalId:string };
+  [Paths.CreateCashDepositOrder]: { action: Actions, id?: string , type?:string , cashTransferFundOrderId?:string};
+  //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
+  [Paths.CashTransferFundOrder]:undefined;
+  [Paths.DetailCashTransferFundOrder]: { id: string };
+  [Paths.CreateCashTransferFundOrder]: { action: Actions, id?: string };
+  //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
+  [Paths.CashCountingOrder]:undefined;
+  [Paths.DetailCashCountingOrder]: { id: string };
+  [Paths.CreateCashCountingOrder]: { action: Actions, id?: string };
+  [Paths.DetailCashCountingOrderAgency]: { id: string };
+  [Paths.CreateCashTransferFundOrder]:{ action: Actions, id?: string};
+  //Phiếu tổng hợp bảng kê tiền mặt
+  [Paths.CashSummaryOrder]:undefined;
+  //   [Paths.DetailCashSummaryOrder]: { id: string };
+  // [Paths.CreateCashSummaryOrder]:{ action: Actions, id?: string};
 };
 
 

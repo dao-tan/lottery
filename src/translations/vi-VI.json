@@ -600,7 +600,10 @@
       "notification": "Thông báo",
       "odd(dong)": "Lẻ (đồng)",
       "summaryEndDate": "Ngày kết thúc tổng hợp",
-      "summaryStartDate": "Ngày bắt đầu tổng hợp"
+      "summaryStartDate": "Ngày bắt đầu tổng hợp",
+      "cashSummaryOrder": "Phiếu tổng hợp bảng kê tiền mặt",
+      "weekSummary": "Tuần tổng hợp",
+      "creator": "Người lập"
     },
     "com": {
       "redundant": "Thừa",

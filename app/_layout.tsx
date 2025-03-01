@@ -152,12 +152,12 @@ import DetailCashCountingOrder from "../src/screens/cash-counting-order/cashCoun
 import DetailCashCountingOrderAgency from "../src/screens/cash-counting-order/cashCountingOrderDetailAgency";
 import CashDifferenceSummaryReport from "../src/screens/cash-difference-summary-report/cash-difference-summary-report";
 import CashCountConfirmationReport from "../src/screens/cash-count-confirmation-report/cash-count-confirmation-report";
-import { S } from "@expo/html-elements";
 import CreateCashCountingOrder from "../src/screens/cash-counting-order/createCashCountingOrder";
 import CashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/cashDepositOrderInternal";
 import DetailCashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/cashTransferFundOrderDetail";
 import CreateCashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/createCashDepositOrderInternal";
 import CreateCashDepositOrderInternalDetail from "../src/screens/cash-deposit-order-internal/createCashDepositOrderInternalDetail";
+import CashSummaryOrder from "@/src/screens/cash-summary-order/cashSummaryOrder";
 
 
 export const queryClient = new QueryClient({
@@ -407,6 +407,10 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.DetailCashTransferFundOrder} component={DetailCashTransferFundOrder} />
                                         <Stack.Screen name={Paths.CreateCashTransferFundOrder} component={CreateCashTransferFundOrder} /> */}
 
+                                        { /*Phiếu tổng hợp bảng kê tiền mặt*/}
+                                        <Stack.Screen name={Paths.CashSummaryOrder} component={CashSummaryOrder} />
+                                        {/* <Stack.Screen name={Paths.DetailCashSummaryOrder} component={DetailCashSummaryOrder} />
+                                        <Stack.Screen name={Paths.CreateCashSummaryOrder} component={CreateCashSummaryOrder} /> */}
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

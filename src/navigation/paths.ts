@@ -170,5 +170,9 @@ export const enum Paths {
   CreateCashDepositOrderInternal = "CreateCashDepositOrderInternal",
   CreateCashDepositOrderInternalDetail ="CreateCashDepositOrderInternalDetail",
   //Bảng kê chi tiền - Nội bộ
-  CashPaymentOrderInternal = "CashPaymentOrderInternal"
+  CashPaymentOrderInternal = "CashPaymentOrderInternal",
+  //Phiếu tổng hợp bảng kê tiền mặt
+  CashSummaryOrder = "CashSummaryOrder",
+  // DetailCashSummaryOrder = "DetailCashSummaryOrder",
+  // CreateCashSummaryOrder = "CreateCashSummaryOrder",
 }
