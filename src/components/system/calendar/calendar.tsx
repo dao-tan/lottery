@@ -12,7 +12,59 @@ interface CalendarPickerProps {
     onDateSelect: (date: string | [string, string]) => void;
     selectedDate?: string;
     typeCalendar?: 'single' | 'range'; // Thêm typeCalendar để chọn kiểu chọn ngày
+    viewMode?: 'day' | 'week' | 'month'; // Prop để quyết định chế độ xem
+
 }
+LocaleConfig.locales['vi'] = {
+    monthNames: [
+        'Tháng Một',
+        'Tháng Hai',
+        'Tháng Ba',
+        'Tháng Tư',
+        'Tháng Năm',
+        'Tháng Sáu',
+        'Tháng Bảy',
+        'Tháng Tám',
+        'Tháng Chín',
+        'Tháng Mười',
+        'Tháng Mười Một',
+        'Tháng Mười Hai'
+    ],
+    monthNamesShort: [
+        'Thg 1',
+        'Thg 2',
+        'Thg 3',
+        'Thg 4',
+        'Thg 5',
+        'Thg 6',
+        'Thg 7',
+        'Thg 8',
+        'Thg 9',
+        'Thg 10',
+        'Thg 11',
+        'Thg 12'
+    ],
+    dayNames: [
+        'Chủ Nhật',
+        'Thứ Hai',
+        'Thứ Ba',
+        'Thứ Tư',
+        'Thứ Năm',
+        'Thứ Sáu',
+        'Thứ Bảy'
+    ],
+    dayNamesShort: [
+        'CN',
+        'T2',
+        'T3',
+        'T4',
+        'T5',
+        'T6',
+        'T7'
+    ],
+    today: 'Hôm nay'
+};
+LocaleConfig.defaultLocale = 'vi';
 
 const CalendarPicker: React.FC<CalendarPickerProps> = ({
     visible,
@@ -20,6 +72,7 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
     onDateSelect,
     selectedDate,
     typeCalendar = 'single', // Mặc định là chọn 1 ngày
+    viewMode = 'day', // Mặc định là chế độ xem theo ngày
 }) => {
     const [selected, setSelected] = useState<string | null>(null);
     const [startDate, setStartDate] = useState<string | null>(null);
@@ -32,12 +85,13 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
     }, [selectedDate]);
 
     const handleDayPress = (date: DateData) => {
-        const formattedDate = moment(date.dateString).format('YYYY-MM-DD');
-
+        const selectedDate = moment(date.dateString).utc(); // convert UTC
+        const utcDateString = selectedDate.toISOString();
         if (typeCalendar === 'single') {
-            setSelected(formattedDate);
-            onDateSelect(formattedDate);
+            onDateSelect(utcDateString)
+            setSelected(date.dateString)
         } else if (typeCalendar === 'range') {
+            const formattedDate = moment(date.dateString).format('YYYY-MM-DD');
             if (!startDate) {
                 setStartDate(formattedDate);
             } else if (!endDate) {

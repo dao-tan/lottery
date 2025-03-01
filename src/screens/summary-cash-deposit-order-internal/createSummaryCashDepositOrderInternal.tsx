@@ -16,16 +16,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
-import { CashDepositOrderDetailCreateReq } from '../../hooks/domain/cash-deposit-order/types';
 import { isNullOrWhiteSpace } from '../../common/util/util';
-import { useCashTransferFundOrder } from '../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder';
-import { CashTransferFundOrderCreateReq, CashTransferFundOrderUpdateReq } from '../../hooks/domain/cash-transfer-fund-order/types';
-import CmInput from '../../components/ui/cm-input/cm-input';
-import { SummaryCashDepositOrderInternalCreateReq, SummaryCashDepositOrderInternalUpdateReq } from '../../hooks/domain/cash-deposit-order-internal/types';
-import { useCashDepositOrderInternal } from '../../hooks/domain/cash-deposit-order-internal/useCashDepositOrderInternal';
+import { SummaryCashDepositOrderInternalCreateReq, SummaryCashDepositOrderInternalUpdateReq } from '../../hooks/domain/summary-cash-deposit-order-internal/types';
+import { useCashDepositOrderInternal } from '../../hooks/domain/summary-cash-deposit-order-internal/useSummaryCashDepositOrderInternal';
 import moment from 'moment';
+import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 
-const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateCashTransferFundOrder> }) => {
+const CreateSummaryCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateCashTransferFundOrder> }) => {
 
     // @ ------------------ Props ------------------ @ //
     const action = route.params.action;
@@ -38,6 +35,7 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
     const [isDialogOpenError, setIsDialogOpenError] = useState<boolean>(false);
     const [isCalendarVisible, setCalendarVisible] = useState(false);
+    const [isTypeCalendarDate, setIsTypeStartDate] = useState<string>(null);
     // @ ------------------ States ------------------ @ //
 
 
@@ -120,8 +118,9 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
         navigation.goBack();
     }
 
-    const showCalendar = () => {
+    const showCalendar = (typeCalendar: 'summaryCashDepositOrderInternalDate' | 'summaryStartDate' | 'summaryEndDate') => {
         setCalendarVisible(true);
+        setIsTypeStartDate(typeCalendar);
     };
 
 
@@ -143,10 +142,10 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
 
             }
             if (action == Actions.Edit) {
+                payload.summaryCashDepositOrderInternalId = route.params.id;
+                if (!route.params.id) { alert(t('Mã không tồn tại')); return; }
                 setIsLoading(true);
-                console.log(payload);
-                if (!payload.summaryCashDepositOrderInternalId) { alert(t('Mã không tồn tại')); return; }
-                await updateCashDepositOrderInternalAsync({ id: payload.summaryCashDepositOrderInternalId!, req: payload as SummaryCashDepositOrderInternalUpdateReq })
+                await updateCashDepositOrderInternalAsync({ id: route.params.id, req: payload as SummaryCashDepositOrderInternalUpdateReq })
                 setIsLoading(false);
                 setIsDialogOpen(true);
             }
@@ -184,7 +183,7 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
         <View className="h-full w-full bg-background-0">
             <MobileHeader title={t('lottery.cashDepositOrderInternal')} />
             <VStack className="bg-background-0 flex-1">
-                {isUserLoading || getZoneLoading ? <ActivityIndicator className="items-center" size="small" /> : (isGetZoneError || userError) ? <Refresh onPress={onRefresh} /> : (
+                {isUserLoading || getZoneLoading ? <RotatingLogoLoading /> : (isGetZoneError || userError) ? <Refresh onPress={onRefresh} /> : (
                     <ScrollView showsVerticalScrollIndicator={false}
                         refreshControl={
                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -218,7 +217,7 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                                 isReadOnly={true}
                                 validationSchema={schema}
                                 isRequired={true}
-                                handleInPutPress={showCalendar}
+                                handleInPutPress={() => showCalendar('summaryCashDepositOrderInternalDate')}
                                 type="datepicker" />
                             <CmFormInput
                                 className="w-full"
@@ -230,7 +229,7 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                                 isReadOnly={true}
                                 validationSchema={schema}
                                 isRequired={true}
-                                handleInPutPress={showCalendar}
+                                handleInPutPress={() => showCalendar('summaryStartDate')}
                                 type="datepicker" />
                             <CmFormInput
                                 className="w-full"
@@ -242,7 +241,7 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                                 isReadOnly={true}
                                 validationSchema={schema}
                                 isRequired={true}
-                                handleInPutPress={showCalendar}
+                                handleInPutPress={() => showCalendar('summaryEndDate')}
                                 type="datepicker" />
                             {/* <CmInput label={t('lottery.summaryDate')} className={''} type='daterangepicker'
                                 onInputRangeCalendarChange={(from, to) => {
@@ -285,8 +284,19 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
             <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                 setCalendarVisible(false)
             }} onDateSelect={function (date: string): void {
-                setValue('summaryCashDepositOrderInternalDate', date)
                 setCalendarVisible(false)
+                if (isTypeCalendarDate === 'summaryCashDepositOrderInternalDate') {
+                    setValue('summaryCashDepositOrderInternalDate', date)
+                    return;
+                }
+                if (isTypeCalendarDate === 'summaryStartDate') {
+                    setValue('summaryStartDate', date)
+                    return;
+                }
+                if (isTypeCalendarDate === 'summaryEndDate') {
+                    setValue('summaryEndDate', date)
+                    return;
+                }
             }} />
             <CustomAlertDialog
                 isOpen={isDialogOpen}
@@ -308,4 +318,4 @@ const CreateCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
     );
 };
 
-export default CreateCashDepositOrderInternal;
+export default CreateSummaryCashDepositOrderInternal;

@@ -220,13 +220,13 @@ const CmDocument: React.FC<CustomCmProcessProps> = ({
                             >
                                 <ButtonText>{t('lottery.addLink')}</ButtonText>
                             </Button>
-                            <Button
+                            {/* <Button
                                 size="md"
                                 variant="solid"
                                 onPress={() => setShowActionSheet(true)}
                             >
                                 <ButtonText>{t('lottery.add')}</ButtonText>
-                            </Button>
+                            </Button> */}
 
                         </HStack>
                     </HStack>

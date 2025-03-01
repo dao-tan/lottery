@@ -165,14 +165,19 @@ export const enum Paths {
   CashDifferenceSummaryReport = "CashDifferenceSummaryReport",
   CashCountConfirmationReport = "CashCountConfirmationReport",
   //Bảng kê nộp tiền - Nội bộ
-  CashDepositOrderInternal = "CashDepositOrderInternal",
-  DetailCashDepositOrderInternal = "DetailCashDepositOrderInternal",
-  CreateCashDepositOrderInternal = "CreateCashDepositOrderInternal",
-  CreateCashDepositOrderInternalDetail ="CreateCashDepositOrderInternalDetail",
+  SummaryCashDepositOrderInternal = "SummaryCashDepositOrderInternal",
+  DetailSummaryCashDepositOrderInternal = "DetailSummaryCashDepositOrderInternal",
+  CreateSummaryCashDepositOrderInternal = "CreateSummaryCashDepositOrderInternal",
+  CreateSummaryCashDepositOrderInternalDetail = "CreateCashDepositOrderInternalDetail",
+    //Bảng kê nộp tiền - Nội bộ
+  SummaryCashPaymentOrderInternal = "SummaryCashPaymentOrderInternal",
+  DetailSummaryCashPaymentOrderInternal = "DetailSummaryCashPaymentOrderInternal",
+  CreateSummaryCashPaymentOrderInternal = "CreateSummaryCashPaymentOrderInternal",
+  CreateSummaryCashPaymentOrderInternalDetail ="CreateSummaryCashPaymentOrderInternalDetail",
   //Bảng kê chi tiền - Nội bộ
   CashPaymentOrderInternal = "CashPaymentOrderInternal",
   //Phiếu tổng hợp bảng kê tiền mặt
   CashSummaryOrder = "CashSummaryOrder",
-  // DetailCashSummaryOrder = "DetailCashSummaryOrder",
-  // CreateCashSummaryOrder = "CreateCashSummaryOrder",
+  DetailCashSummaryOrder = "DetailCashSummaryOrder",
+  CreateCashSummaryOrder = "CreateCashSummaryOrder",
 }

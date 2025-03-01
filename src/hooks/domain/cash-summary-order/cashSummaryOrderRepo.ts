@@ -1,8 +1,8 @@
 import { apiClient } from "@/src/services/instance";
 import {Response} from "@/src/hooks/response.types";
-import { CashFlowStatementDepositOrderDetailRes, CashFlowStatementReq, CashFlowStatementRes } from "./types";
+import { CashFlowStatementAgencyDataRes, CashFlowStatementBalanceUpdateReq, CashFlowStatementDepositOrderDetailRes, CashFlowStatementInternalDataRes, CashFlowStatementLastWeekRes, CashFlowStatementReq, CashFlowStatementRes, CashFlowStatementWorkflowUpdateReq } from "./types";
 
-export const CashSummaryOrderService = {
+export const CashFlowStatementRepo = {
     async getAll(params?: { textSearch?: string, startDate?: string, endDate?: string, statusId?: string, isUsed?: boolean }) {
         return (await apiClient.get<Response<CashFlowStatementRes[]>>('api/cash-flow-statement', { params })).data.data;
     },
@@ -27,4 +27,29 @@ export const CashSummaryOrderService = {
             params: { startDate, endDate }
         })).data.data;
     },
+    async getLastWeekStatement(startDate: string, endDate: string) {
+        return (await apiClient.get<Response<CashFlowStatementLastWeekRes>>(`api/cash-flow-statement/last-week-statement`, {
+            params: { startDate, endDate }
+        })).data.data
+    },
+
+    async updateBalance(id: string, body: CashFlowStatementBalanceUpdateReq) {
+        return (await apiClient.put<Response<CashFlowStatementRes>>(`api/cash-flow-statement/${encodeURIComponent(id)}/balance`, body)).data.data
+    },
+
+    async getAgencyData(id: string, startDate: string, endDate: string) {
+        return (await apiClient.get<Response<CashFlowStatementAgencyDataRes>>(`api/cash-flow-statement/${encodeURIComponent(id)}/agency-data`, {
+            params: { startDate, endDate }
+        })).data.data
+    },
+
+    async getInternalData(id: string, startDate: string, endDate: string) {
+        return (await apiClient.get<Response<CashFlowStatementInternalDataRes>>(`api/cash-flow-statement/${encodeURIComponent(id)}/internal-data`, {
+            params: { startDate, endDate }
+        })).data.data
+    },
+
+    async updateWorkflowRequest(id: string, request: CashFlowStatementWorkflowUpdateReq) {
+        return (await apiClient.put<Response<CashFlowStatementRes>>(`api/cash-flow-statement/${encodeURIComponent(id)}/workflow-request`, request)).data.data;
+    }
 };

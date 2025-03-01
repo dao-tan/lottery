@@ -1,17 +1,19 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CashSummaryOrderService } from "./cashSummaryOrderRepo";
+import { CashFlowStatementRepo } from "./cashSummaryOrderRepo";
 import { CashFlowStatementReq, CashSummaryOrderParams } from "./types";
 
 const enum CashSummaryOrderQueryKey {
     getLists = "getLists",
     getDetails = "getDetails",
     update = "update",
+    getAgencyCashSummaryOrderQuery = "getAgencyCashSummaryOrderQuery",
+    getInternalCashSummaryOrderQuery = "getInternalCashSummaryOrderQuery"
 }
 
 const useGetAllCashSummaryOrderQuery = (params?: CashSummaryOrderParams) => {
     return useQuery({
         queryKey: [CashSummaryOrderQueryKey.getLists, params],
-        queryFn: () => CashSummaryOrderService.getAll(params),
+        queryFn: () => CashFlowStatementRepo.getAll(params),
     });
 };
 
@@ -19,21 +21,41 @@ const useCashSummaryOrderByIdQuery = (id: string) => {
     return useQuery({
         enabled: !!id,
         queryKey: [CashSummaryOrderQueryKey.getDetails, id],
-        queryFn: () => CashSummaryOrderService.getById(id),
+        queryFn: () => CashFlowStatementRepo.getById(id),
+    });
+};
+const useGetAgencyCashSummaryOrderQuery = (id: string, startDate: string, endDate: string) => {
+    return useQuery({
+        enabled: false,//ko tu dong goi
+        queryKey: [CashSummaryOrderQueryKey.getAgencyCashSummaryOrderQuery, id, startDate, endDate],
+        queryFn: () => CashFlowStatementRepo.getAgencyData(id, startDate, endDate),
+    });
+};
+const useInternalCashSummaryOrderQuery = (id: string, startDate: string, endDate: string) => {
+    return useQuery({
+        enabled: false,//ko tu dong goi
+        queryKey: [CashSummaryOrderQueryKey.getInternalCashSummaryOrderQuery, id, startDate, endDate],
+        queryFn: () => CashFlowStatementRepo.getInternalData(id, startDate, endDate),
     });
 };
 
 const useCashSummaryOrderUpdateMutation = () => {
     const client = useQueryClient();
     return useMutation({
-        mutationFn: ({ id, body }: { id: string, body: CashFlowStatementReq }) => 
-            CashSummaryOrderService.update(id, body),
+        mutationFn: ({ id, body }: { id: string, body: CashFlowStatementReq }) =>
+            CashFlowStatementRepo.update(id, body),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
                 queryKey: [CashSummaryOrderQueryKey.getDetails, id],
             });
             client.invalidateQueries({
                 queryKey: [CashSummaryOrderQueryKey.getLists],
+            });
+            client.invalidateQueries({
+                queryKey: [CashSummaryOrderQueryKey.getAgencyCashSummaryOrderQuery, id],
+            });
+              client.invalidateQueries({
+                queryKey: [CashSummaryOrderQueryKey.getInternalCashSummaryOrderQuery, id],
             });
         },
     });
@@ -44,7 +66,7 @@ const useCashSummaryOrderCreateMutation = () => {
     return useMutation({
         mutationFn: async ({ body }: { body: CashFlowStatementReq }) => {
             try {
-                const response = await CashSummaryOrderService.create(body);
+                const response = await CashFlowStatementRepo.create(body);
                 return response;
             } catch (error: any) {
                 if (error.response?.data?.errors) {
@@ -61,15 +83,15 @@ const useCashSummaryOrderCreateMutation = () => {
             client.invalidateQueries({
                 queryKey: [CashSummaryOrderQueryKey.getLists],
             });
-        } ,
+        },
     });
 };
 
 const useDeleteCashSummaryOrder = () => {
     const client = useQueryClient();
     return useMutation({
-        mutationFn: ({ id }: { id: string}) =>
-            CashSummaryOrderService.delete(id),
+        mutationFn: ({ id }: { id: string }) =>
+            CashFlowStatementRepo.delete(id),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
                 queryKey: [CashSummaryOrderQueryKey.getDetails, id],
@@ -84,16 +106,18 @@ const useDeleteCashSummaryOrder = () => {
 export const useCashSummaryOrder = () => {
     const client = useQueryClient();
     const invalidateQuery = (queryKeys: CashSummaryOrderQueryKey[]) =>
-      client.invalidateQueries({
-        queryKey: queryKeys,
-      });
-  
+        client.invalidateQueries({
+            queryKey: queryKeys,
+        });
+
     return {
-      invalidateQuery,
-      useGetAllCashSummaryOrderQuery,
-      useCashSummaryOrderByIdQuery,
-      useCashSummaryOrderUpdateMutation,
-      useCashSummaryOrderCreateMutation,
-      useDeleteCashSummaryOrder
+        invalidateQuery,
+        useGetAllCashSummaryOrderQuery,
+        useCashSummaryOrderByIdQuery,
+        useCashSummaryOrderUpdateMutation,
+        useCashSummaryOrderCreateMutation,
+        useDeleteCashSummaryOrder,
+        useGetAgencyCashSummaryOrderQuery,
+        useInternalCashSummaryOrderQuery
     };
 };

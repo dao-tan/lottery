@@ -603,7 +603,18 @@
       "summaryStartDate": "Ngày bắt đầu tổng hợp",
       "cashSummaryOrder": "Phiếu tổng hợp bảng kê tiền mặt",
       "weekSummary": "Tuần tổng hợp",
-      "creator": "Người lập"
+      "creator": "Người lập",
+      "actualFundedCash": "TIỀN MẶT THỰC NỘP QUỸ",
+      "vttCollected": "Thu vé Truyền thống",
+      "vltCollected": "Thu vé Lô tô",
+      "category": "Danh mục",
+      "internal": "Nội bộ",
+      "summaryTicketReward": "Tổng hợp bản kê",
+      "agency&Internal": "Đại lý & Nội bộ",
+      "summaryTotalCollectedBP": "Tổng thu Bình Phước",
+      "fundBalance": "Tồn quỹ",
+      "weekendBalance": "Tồn cuối tuần",
+      "codeNoteExist": "Mã phiếu chưa tồn tại"
     },
     "com": {
       "redundant": "Thừa",
@@ -715,7 +726,11 @@
       "retrieveMissingChangeInformationSuccessfully": "Lấy thông tin tiền thừa thiếu thành công",
       "areYouSureConfirmRejectionOfCashDeposits": "Bạn có chắc muốn từ chối kết quả kiểm đếm Bảng kê nộp tiền #{{codeNumber}}?",
       "pleaseInputRequiredData": "Vui lòng nhập đầy đủ thông tin bắt buộc",
-      "areYouSureConfirmApprovalOfCashDeposits": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Bảng kê nộp tiền #{{codeNumber}}?"
+      "areYouSureConfirmApprovalOfCashDeposits": "Bạn có chắc muốn phê duyệt kết quả kiểm đếm Bảng kê nộp tiền #{{codeNumber}}?",
+      "confirmDeleteCashSummaryOrder": "Xác nhận xoá Phiếu tổng hợp bảng kê tiền mặt",
+      "confirmDeleteCashSummaryOrderDes": "Bạn có chắc muốc xoá phiếu tổng hợp #{{number}}?",
+      "confirmDeleteCashDepositOrderInternal": "Xác nhận xoá Phiếu tổng hợp bảng kê thu tiền mặt nội bộ",
+      "confirmDeleteCashPaymentOrderInternal": "Xác nhận xoá Phiếu tổng hợp bảng kê chi tiền mặt nội bộ"
     }
   }
 }

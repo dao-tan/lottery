@@ -21,15 +21,15 @@
     useToast
 } from "@common-ui";
 import { t } from "i18next";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, FlatList, Keyboard, KeyboardAvoidingView, Platform, RefreshControl, TouchableWithoutFeedback } from "react-native";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
 import MobileHeader from "../../components/ui/header/header";
 
 import CustomSegmentedControl from "@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { Edit, FileIcon } from "lucide-react-native";
+import { Edit } from "lucide-react-native";
 import moment from "moment/moment";
 import { toDotNumberUnit } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
@@ -37,17 +37,14 @@ import { CmDocument } from "../../components/system/document/document";
 import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { AgencyCashDepositOrderDetailRes, CashDepositOrderStatusUpdateReq } from "../../hooks/domain/cash-deposit-order/types";
-import { useCashTransferFundOrder } from "../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder";
-import { CashTransferFundOrderDetailRes, CashTransferFundOrderUpdateReq, CashTransferFundOrderUpdateStatusReq } from "../../hooks/domain/cash-transfer-fund-order/types";
-import CurrencyInput from "../../components/system/curency-input/curency-input";
-import CmInput from "../../components/ui/cm-input/cm-input";
-import { useCashDepositOrderInternal } from "../../hooks/domain/cash-deposit-order-internal/useCashDepositOrderInternal";
-import { CashDepositOrderInternalRes } from "../../hooks/domain/cash-deposit-order-internal/types";
-const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
+import { useCashDepositOrderInternal } from "../../hooks/domain/summary-cash-deposit-order-internal/useSummaryCashDepositOrderInternal";
+import { CashDepositOrderInternalRes, SummaryCashDepositOrderInternalPatchStatusReq } from "../../hooks/domain/summary-cash-deposit-order-internal/types";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+const DetailSummaryCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
     const [isLoadingEdit, setIsLoading] = useState<boolean>(false);
     const [tabIndex, setTabIndex] = useState(0);
-    const { useUpdateCashDepositOrderInternal, useCashDepositOrderInternalById, useDeleteCashDepositOrderInternal, useCashDepositOrderInternalGetOrders } = useCashDepositOrderInternal();
+    const { useUpdateStatusCashDepositOrderInternal, useUpdateCashDepositOrderInternal, useCashDepositOrderInternalById, useDeleteCashDepositOrderInternal, useCashDepositOrderInternalGetOrders } = useCashDepositOrderInternal();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashDepositOrderInternalById(route.params.id);
     const {
         data: cashDepositOrderInternalGetOrderRes,
@@ -60,34 +57,35 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
     } = useUpdateCashDepositOrderInternal();
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { mutateAsync: deleteAsync } = useDeleteCashDepositOrderInternal();
+    const {
+        mutateAsync: updateStatusAsync
+    } = useUpdateStatusCashDepositOrderInternal();
     const navigateToEdit = (id: string) => {
-        navigation.navigate(Paths.CreateCashDepositOrderInternal, { action: Actions.Edit, id: id });
+        navigation.navigate(Paths.CreateSummaryCashDepositOrderInternal, { action: Actions.Edit, id: id });
     };
     const toast = useToast()
     const [refreshing, setRefreshing] = useState(false);
     const [isDelete, setIsDelete] = useState(false);
     const [isRecall, setIsRecall] = useState(false);
     const handleUpdateStatus = async (status: string) => {
-        // const req = res as CashTransferFundOrderUpdateStatusReq;
-        // req.statusId = status ?? 'CASH_TRANSFER_FUND_ORDER_STATUS_NEW';
-        // if (!res.summaryCashDepositOrderInternalId) {
-        //     alert('Lỗi dữ liệu, vui lòng thử lại sau');
-        // }
-        // try {
-        //     await updateStatusAsync({ id: res.summaryCashDepositOrderInternalId!, body: req });
-        //     setIsDialogOpen(false);
-        //     if (isRecall) setIsRecall(false)
-        // } catch (e) {
-        //     alert('Lỗi khởi tạo quy trình duyệt, vui lòng thử lại sau');
-        //     console.log(e);
-        // }
+        try {
+            await updateStatusAsync({
+                summaryCashDepositOrderInternalId: route.params.id,
+                req: { statusId: status } as SummaryCashDepositOrderInternalPatchStatusReq,
+            });
+            setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false)
+        } catch (e) {
+            console.log(e);
+            alert(t('lottery.pleaseTryAgain'));
+        }
     }
     const handleDelete = async () => {
-        // if (!res.summaryCashDepositOrderInternalId) {
-        //     alert('Lỗi dữ liệu, vui lòng thử lại sau');
-        // }
-        // await deleteAsync({ id: res.summaryCashDepositOrderInternalId! });
-        // navigation.goBack();
+        if (!res.summaryCashDepositOrderInternalId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        await deleteAsync({ id: res.summaryCashDepositOrderInternalId! });
+        navigation.goBack();
     }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const onRefresh = useCallback(() => {
@@ -99,10 +97,10 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
         }, 2000);
     }, []);
     const navigateToEditCashDepositOrderInternal = (cashDepositOrderInternalId: string) => {
-        navigation.navigate(Paths.CreateCashDepositOrderInternalDetail, { action: Actions.Edit, id: cashDepositOrderInternalId, summaryCashDepositOrderInternalId: route.params.id });
+        navigation.navigate(Paths.CreateSummaryCashDepositOrderInternalDetail, { action: Actions.Edit, id: cashDepositOrderInternalId, summaryCashDepositOrderInternalId: route.params.id });
     };
     const navigateToCreateCashDepositOrderInternal = () => {
-        navigation.navigate(Paths.CreateCashDepositOrderInternalDetail, { action: Actions.New, summaryCashDepositOrderInternalId: route.params.id });
+        navigation.navigate(Paths.CreateSummaryCashDepositOrderInternalDetail, { action: Actions.New, summaryCashDepositOrderInternalId: route.params.id });
     };
     const navigateToCashDepositOder = (cashTransferFundOrderId: string) => {
         navigation.navigate(Paths.CreateCashDepositOrder, { action: Actions.New, type: 'ADD-DETAIL', cashTransferFundOrderId: cashTransferFundOrderId });
@@ -149,6 +147,16 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
         //     }
         // }
     };
+    const sumColumn = (columnName: keyof CashDepositOrderInternalRes): number => {
+        if (!cashDepositOrderInternalGetOrderRes) {
+            return 0;
+        }
+        return cashDepositOrderInternalGetOrderRes.reduce((previousValue, currentValue) => {
+            const value = currentValue[columnName];
+            return Number.isNaN(value) || value === undefined || value === null ? previousValue : previousValue + (value as number);
+        }, 0);
+    };
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-2">
@@ -176,13 +184,11 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                         t('lottery.diary'),
                     ]}
                     selectedIndex={tabIndex}
-                    // tintColor="#0093D8" // Màu tab được chọn
-                    // backgroundColor="#F3F4F6" // Màu nền cho toàn bộ
                     onChange={
                         setTabIndex}
                 />
                 {tabIndex == 0 && (
-                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={onRefresh} /> : !isSuccess ? null : (
+                    isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={onRefresh} /> : !isSuccess ? null : (
                         <VStack className="h-full flex-1">
                             <ScrollView refreshControl={
                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -212,20 +218,13 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                                             <Text
                                                 className="font-medium text-slate-500"
                                             >
-                                                {t('lottery.dateFounded')}
+                                                {t('lottery.status')}
                                             </Text>
-                                            <Text
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
-                                            >
-                                                {
-                                                    res?.summaryCashDepositOrderInternalDate ? moment(res?.summaryCashDepositOrderInternalDate).format('DD/MM/YYYY') : '_'
-                                                }
-                                            </Text>
+                                            <StatusMenu statusName={res.statusName} statusId={res.statusId} onStatusChange={handleUpdateStatus} statusColor={res.statusColor} />
                                         </VStack>
                                     </HStack>
                                     <HStack className="justify-between" space="md" reversed={false} >
-                                        <VStack className='gap-1'>
+                                        <VStack className='gap-1 flex-1'>
                                             <Text className="font-medium text-slate-500">
                                                 {t('lottery.dateFounded')}
                                             </Text>
@@ -235,7 +234,7 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                                                 {res.summaryCashDepositOrderInternalDate ? moment(res.summaryCashDepositOrderInternalDate).format('DD/MM/YYYY') : '_'}
                                             </Text>
                                         </VStack>
-                                        <VStack className='gap-1 items-end'>
+                                        <VStack className='gap-1 flex-1'>
                                             <Text className="font-medium text-slate-500">
                                                 {t('lottery.summaryDate')}
                                             </Text>
@@ -324,7 +323,7 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                         />
                         <HStack className="text-lg px-4 py-4  bg-white border-t border-border-300 fixed bottom-0 left-0 right-0">
                             <Text className="text-slate-800 font-semibold">
-                                {t('lottery.total')}: {res.totalAmount ? toDotNumberUnit(res.totalAmount) : '_'}
+                                {t('lottery.total')}: {sumColumn('cashDepositOrderInternalTotalAmount') ? toDotNumberUnit(sumColumn('cashDepositOrderInternalTotalAmount')) : '_'}
                             </Text>
                         </HStack>
                     </VStack>
@@ -360,14 +359,15 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                                 res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_DONE"
                                     ? null
                                     : (
-                                        <VStack className="gap-2 items-center">
-                                            <Pressable onPress={() => setIsDelete(true)}>
+                                        <Pressable onPress={() => setIsDelete(true)}>
+                                            <VStack className="gap-2 items-center">
                                                 <Icon as={TrashIcon} className="text-red-600" size='md' />
-                                            </Pressable>
-                                            <Text className="text-sm text-red-600">
-                                                {t('lottery.delete')}
-                                            </Text>
-                                        </VStack>
+                                                <Text className="text-sm text-red-600">
+                                                    {t('lottery.delete')}
+                                                </Text>
+                                            </VStack>
+                                        </Pressable>
+
                                     )
                             }
                             {/* <VStack
@@ -392,29 +392,33 @@ const DetailCashDepositOrderInternal = ({ route }: { route: RouteProp<RootStackP
                 </View>
                 }
             </Footer>
-
+            <CustomAlertDialog
+                isOpen={isDelete}
+                onClose={() => setIsDelete(false)}
+                title={t('lottery.delete')}
+                description={t('lottery.doYouWantToSaveChange')}
+                cancelText={t('lottery.close')}
+                confirmText={t('lottery.save')}
+                onConfirm={handleDelete}
+                onCancel={() => setIsDelete(false)}
+            />
         </View>
 
     );
 
 };
-const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
+
+const StatusMenu = ({ statusName, statusColor, statusId, onStatusChange }) => {
     return (
         <Menu
             key={statusId}
             placement="top"
             offset={5}
+            defaultIsOpen={false}
             disabledKeys={[statusId]}
             trigger={({ ...triggerProps }) => (
                 <Button
-                    className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_NEW'
-                        ? 'bg-gray-700'
-                        : statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED'
-                            ? 'bg-cyan-700'
-                            : statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE'
-                                ? 'bg-green-600'
-                                : ''
-                        }`}
+                    className="border border-border-300 rounded-lg py-2 px-5" style={{ backgroundColor: statusColor }}
                     {...triggerProps}
                 >
                     <ButtonText className="text-typography-0">{t(statusName)}</ButtonText>
@@ -422,14 +426,14 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
             )}
         >
             <MenuItem
-                onPress={() => onStatusChange('CASH_TRANSFER_FUND_ORDER_STATUS_NEW')}
-                key="CASH_TRANSFER_FUND_ORDER_STATUS_NEW"
+                onPress={() => onStatusChange('SUMMARY_CASH_DEPOSIT_ORDER_INTERNAL_STATUS_NEW')}
+                key="SUMMARY_CASH_DEPOSIT_ORDER_INTERNAL_STATUS_NEW"
             >
                 <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
             </MenuItem>
             <MenuItem
-                onPress={() => onStatusChange('CASH_TRANSFER_FUND_ORDER_STATUS_DONE')}
-                key="CASH_TRANSFER_FUND_ORDER_STATUS_DONE"
+                onPress={() => onStatusChange('SUMMARY_CASH_DEPOSIT_ORDER_INTERNAL_STATUS_DONE')}
+                key="SUMMARY_CASH_DEPOSIT_ORDER_INTERNAL_STATUS_DONE"
             >
                 <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
             </MenuItem>
@@ -554,4 +558,4 @@ const winningPrizeItem = ({ item, index, onNavigate }: {
         </VStack>
     );
 };
-export default DetailCashDepositOrderInternal;
+export default DetailSummaryCashDepositOrderInternal;

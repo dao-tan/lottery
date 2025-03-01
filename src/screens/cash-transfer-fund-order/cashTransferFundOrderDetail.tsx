@@ -37,11 +37,11 @@ import { CmDocument } from "../../components/system/document/document";
 import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { AgencyCashDepositOrderDetailRes, CashDepositOrderStatusUpdateReq } from "../../hooks/domain/cash-deposit-order/types";
 import { useCashTransferFundOrder } from "../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder";
 import { CashTransferFundOrderDetailRes, CashTransferFundOrderUpdateReq, CashTransferFundOrderUpdateStatusReq } from "../../hooks/domain/cash-transfer-fund-order/types";
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import CmInput from "../../components/ui/cm-input/cm-input";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
     const [isLoadingEdit, setIsLoading] = useState<boolean>(false);
     const [actualAmountPaidFund, setActualAmountPaidFund] = useState<number>(null);
@@ -201,7 +201,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                         setTabIndex}
                 />
                 {tabIndex == 0 && (
-                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : !isSuccess ? null : (
+                    isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={refetch} /> : !isSuccess ? null : (
                         <VStack className="h-full flex-1">
                             <ScrollView refreshControl={
                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -339,10 +339,6 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                             </Text>
                                         </VStack>
                                     </HStack>
-                                    <Text className="text-slate-800 font-semibold text-md italic"
-                                    >
-                                        {t('lottery.actualAmountPaidFund')}(7=1-3): {actualAmountPaidFundData ? toDotNumberUnit(actualAmountPaidFundData) : '_'}
-                                    </Text>
                                 </VStack>
                                 <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
                                     <HStack className="justify-between items-center">
@@ -350,7 +346,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                         >
                                             {t('lottery.handoverInformation*')}
                                         </Text>
-                                        {(cashTransferFundOrderDetail.length > 0 && res.statusId != 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE') && <Button
+                                        {/* {(cashTransferFundOrderDetail.length > 0 && res.statusId != 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE') && <Button
                                             className="m-3 w-30"
                                             size="md"
                                             variant="solid"
@@ -362,7 +358,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                         >
 
                                             {<ButtonText>{isLoadingEdit ? <ActivityIndicator className="items-center" size="small" /> : isEdit ? t('lottery.save') : t('lottery.edit')}</ButtonText>}
-                                        </Button>}
+                                        </Button>} */}
                                     </HStack>
                                     <Divider />
                                     <KeyboardAvoidingView
@@ -416,12 +412,13 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                                                 ) : (
                                                                     <CmInput
                                                                         defaultValue={item.paymentOtherReason}
-                                                                        onInputChange={(value) => {
-                                                                            setCashTransferFundOrderDetail(prev => prev.map((order, i) => i === index ? { ...order, paymentOtherReason: value } : order
-                                                                            )
-                                                                            );
+                                                                        // onInputChange={(value) => {
+                                                                        //     setCashTransferFundOrderDetail(prev => prev.map((order, i) => i === index ? { ...order, paymentOtherReason: value } : order
+                                                                        //     )
+                                                                        //     );
 
-                                                                        }} className={""} />
+                                                                        //     }}
+                                                                        className={""} />
                                                                 )}
                                                             </VStack>
 
@@ -456,6 +453,10 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                                             </ScrollView>
                                         </TouchableWithoutFeedback>
                                     </KeyboardAvoidingView>
+                                    <Text className="text-slate-800 font-semibold text-md italic"
+                                    >
+                                        {t('lottery.actualAmountPaidFund')}(7=1-3): {actualAmountPaidFundData ? toDotNumberUnit(actualAmountPaidFundData) : '_'}
+                                    </Text>
                                 </VStack>
                             </ScrollView>
 

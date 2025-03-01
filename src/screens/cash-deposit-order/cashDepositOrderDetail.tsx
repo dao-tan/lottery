@@ -52,6 +52,7 @@ import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { useCashDepositOrder } from "../../hooks/domain/cash-deposit-order/useCashDepositOrder";
 import { CashDepositOrderDetailRes, CashDepositOrderStatusUpdateReq } from "../../hooks/domain/cash-deposit-order/types";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 const DetailCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
     const [tabIndex, setTabIndex] = useState(0);
     const [isLoadingPrint, setIsLoadingPrint] = useState(false);
@@ -136,7 +137,7 @@ const DetailCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
                         setTabIndex}
                 />
                 {tabIndex == 0 && (
-                    isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : !isSuccess ? null : (
+                    isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={refetch} /> : !isSuccess ? null : (
                         <VStack className="h-full flex-1">
                             <ScrollView refreshControl={
                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />

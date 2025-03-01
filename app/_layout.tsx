@@ -153,11 +153,16 @@ import DetailCashCountingOrderAgency from "../src/screens/cash-counting-order/ca
 import CashDifferenceSummaryReport from "../src/screens/cash-difference-summary-report/cash-difference-summary-report";
 import CashCountConfirmationReport from "../src/screens/cash-count-confirmation-report/cash-count-confirmation-report";
 import CreateCashCountingOrder from "../src/screens/cash-counting-order/createCashCountingOrder";
-import CashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/cashDepositOrderInternal";
-import DetailCashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/cashTransferFundOrderDetail";
-import CreateCashDepositOrderInternal from "../src/screens/cash-deposit-order-internal/createCashDepositOrderInternal";
-import CreateCashDepositOrderInternalDetail from "../src/screens/cash-deposit-order-internal/createCashDepositOrderInternalDetail";
+import SummaryCashDepositOrderInternal from "../src/screens/summary-cash-deposit-order-internal/summaryCashDepositOrderInternal";
+import CreateSummaryCashDepositOrderInternal from "../src/screens/summary-cash-deposit-order-internal/createSummaryCashDepositOrderInternal";
+import CreateCashDepositOrderInternalDetail from "../src/screens/summary-cash-deposit-order-internal/createSummaryCashDepositOrderInternalDetail";
 import CashSummaryOrder from "@/src/screens/cash-summary-order/cashSummaryOrder";
+import DetailCashSummaryOrder from "../src/screens/cash-summary-order/cashSummaryOrderDetail";
+import DetailSummaryCashPaymentOrderInternal from "../src/screens/summary-cash-payment-order-internal/detailSummaryCashPaymentOrderInternal";
+import SummaryCashPaymentOrderInternal from "../src/screens/summary-cash-payment-order-internal/summaryCashDepositOrderInternal";
+import CreateSummaryCashPaymentOrderInternal from "../src/screens/summary-cash-payment-order-internal/createSummaryCashPaymentOrderInternal";
+import CreateSummaryCashPaymentOrderInternalDetail from "../src/screens/summary-cash-payment-order-internal/createSummaryCashPaymentOrderInternalDetail";
+import DetailSummaryCashDepositOrderInternal from "../src/screens/summary-cash-deposit-order-internal/detailSummaryCashDepositOrderInternal";
 
 
 export const queryClient = new QueryClient({
@@ -398,10 +403,15 @@ function MainAppComponent() {
                                         {/* Báo cáo xác nhận kiểm đếm tiền mặt*/}
                                         <Stack.Screen name={Paths.CashCountConfirmationReport} component={CashCountConfirmationReport} />
                                         { /*Bảng kê nộp tiền - Nội bộ*/}
-                                        <Stack.Screen name={Paths.CashDepositOrderInternal} component={CashDepositOrderInternal} />
-                                        <Stack.Screen name={Paths.DetailCashDepositOrderInternal} component={DetailCashDepositOrderInternal} />
-                                        <Stack.Screen name={Paths.CreateCashDepositOrderInternal} component={CreateCashDepositOrderInternal} />
-                                        <Stack.Screen name={Paths.CreateCashDepositOrderInternalDetail} component={CreateCashDepositOrderInternalDetail} />
+                                        <Stack.Screen name={Paths.SummaryCashDepositOrderInternal} component={SummaryCashDepositOrderInternal} />
+                                        <Stack.Screen name={Paths.DetailSummaryCashDepositOrderInternal} component={DetailSummaryCashDepositOrderInternal} />
+                                        <Stack.Screen name={Paths.CreateSummaryCashDepositOrderInternal} component={CreateSummaryCashDepositOrderInternal} />
+                                        <Stack.Screen name={Paths.CreateSummaryCashDepositOrderInternalDetail} component={CreateCashDepositOrderInternalDetail} />
+                                        { /*Bảng kê chi tiền - Nội bộ*/}
+                                        <Stack.Screen name={Paths.SummaryCashPaymentOrderInternal} component={SummaryCashPaymentOrderInternal} />
+                                        <Stack.Screen name={Paths.DetailSummaryCashPaymentOrderInternal} component={DetailSummaryCashPaymentOrderInternal} />
+                                        <Stack.Screen name={Paths.CreateSummaryCashPaymentOrderInternal} component={CreateSummaryCashPaymentOrderInternal} />
+                                        <Stack.Screen name={Paths.CreateSummaryCashPaymentOrderInternalDetail} component={CreateSummaryCashPaymentOrderInternalDetail} />
                                         {/* Bảng kê chi tiền - Nội bộ */}
                                         {/* <Stack.Screen name={Paths.CashTransferFundOrder} component={CashTransferFundOrder} />
                                         <Stack.Screen name={Paths.DetailCashTransferFundOrder} component={DetailCashTransferFundOrder} />
@@ -409,6 +419,8 @@ function MainAppComponent() {
 
                                         { /*Phiếu tổng hợp bảng kê tiền mặt*/}
                                         <Stack.Screen name={Paths.CashSummaryOrder} component={CashSummaryOrder} />
+                                        <Stack.Screen name={Paths.DetailCashSummaryOrder} component={DetailCashSummaryOrder} />
+
                                         {/* <Stack.Screen name={Paths.DetailCashSummaryOrder} component={DetailCashSummaryOrder} />
                                         <Stack.Screen name={Paths.CreateCashSummaryOrder} component={CreateCashSummaryOrder} /> */}
                                     </Stack.Navigator >

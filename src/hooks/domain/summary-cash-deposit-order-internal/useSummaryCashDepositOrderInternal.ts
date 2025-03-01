@@ -1,7 +1,7 @@
-﻿import { exitPrinterBuffer } from './../../../index';
+﻿import { exitPrinterBuffer } from '../../../index';
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { SummaryCashDepositOrderInternalRepo } from "./cashDepositOrderInternalRepo";
-import { CashDepositOrderInternalCreateReq, SummaryCashDepositOrderInternalCreateReq, SummaryCashDepositOrderInternalUpdateReq } from "./types";
+import { SummaryCashDepositOrderInternalRepo } from "./summaryCashDepositOrderInternalRepo";
+import { CashDepositOrderInternalCreateReq, SummaryCashDepositOrderInternalCreateReq, SummaryCashDepositOrderInternalPatchStatusReq, SummaryCashDepositOrderInternalUpdateReq } from "./types";
 
 const enum CashDepositOrderInternalQueryKeys {
     getAllCashDepositOrderInternal = "getAllCashDepositOrderInternal",
@@ -54,6 +54,21 @@ const useUpdateCashDepositOrderInternal = () => {
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
                 queryKey: [CashDepositOrderInternalQueryKeys.CashDepositOrderInternalById, id],
+            });
+            client.invalidateQueries({
+                queryKey: [CashDepositOrderInternalQueryKeys.getAllCashDepositOrderInternal],
+            });
+        },
+    });
+}
+const useUpdateStatusCashDepositOrderInternal = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ summaryCashDepositOrderInternalId, req }: { summaryCashDepositOrderInternalId: string, req: SummaryCashDepositOrderInternalPatchStatusReq}) =>
+            SummaryCashDepositOrderInternalRepo.updateStatus(summaryCashDepositOrderInternalId, req),
+        onSuccess: (_, { summaryCashDepositOrderInternalId }) => {
+            client.invalidateQueries({
+                queryKey: [CashDepositOrderInternalQueryKeys.CashDepositOrderInternalById, summaryCashDepositOrderInternalId],
             });
             client.invalidateQueries({
                 queryKey: [CashDepositOrderInternalQueryKeys.getAllCashDepositOrderInternal],
@@ -143,6 +158,7 @@ export const useCashDepositOrderInternal = () => {
         useCashDepositOrderInternalById,
         useCreateCashDepositOrderInternal,
         useUpdateCashDepositOrderInternal,
+        useUpdateStatusCashDepositOrderInternal,
         useDeleteCashDepositOrderInternal,
         useCashDepositOrderInternalGetOrder,
         useCashDepositOrderInternalGetOrders,

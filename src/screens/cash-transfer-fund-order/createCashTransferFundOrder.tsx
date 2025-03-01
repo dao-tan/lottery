@@ -20,6 +20,7 @@ import { CashDepositOrderDetailCreateReq } from '../../hooks/domain/cash-deposit
 import { isNullOrWhiteSpace } from '../../common/util/util';
 import { useCashTransferFundOrder } from '../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder';
 import { CashTransferFundOrderCreateReq, CashTransferFundOrderUpdateReq } from '../../hooks/domain/cash-transfer-fund-order/types';
+import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 
 const CreateCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateCashTransferFundOrder> }) => {
 
@@ -186,7 +187,7 @@ const CreateCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
         <View className="h-full w-full bg-background-0">
             <MobileHeader title={t('lottery.cashTransferFundOrder')} />
             <VStack className="bg-background-0 flex-1">
-                {isUserLoading || getZoneLoading ? <ActivityIndicator className="items-center" size="small" /> : (isGetZoneError || userError) ? <Refresh onPress={onRefresh} /> : (
+                {isUserLoading || getZoneLoading ? <RotatingLogoLoading /> : (isGetZoneError || userError) ? <Refresh onPress={onRefresh} /> : (
                     <ScrollView showsVerticalScrollIndicator={false}
                         refreshControl={
                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />

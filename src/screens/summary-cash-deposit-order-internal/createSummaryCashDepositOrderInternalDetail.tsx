@@ -19,19 +19,16 @@ import { isNullOrWhiteSpace, toDotNumberUnit } from '../../common/util/util';
 import CurrencyInput from '../../components/system/curency-input/curency-input';
 import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import { useAgency } from '../../hooks/domain/agency/use-agency';
-import { CashDepositOrderCreateReq, CashDepositOrderDetailCreateReq, CashDepositOrderUpdateReq } from '../../hooks/domain/cash-deposit-order/types';
-import { useCashDepositOrder } from '../../hooks/domain/cash-deposit-order/useCashDepositOrder';
 import { useMoneyType } from '../../hooks/domain/money-type/use-activity';
 import { useCashTransferFundOrder } from "../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder";
-import { CashDepositOrderInternalCreateReq, CashDepositOrderInternalDetailItemRes, CashDepositOrderInternalRes, CashDepositOrderInternalUpdateReq } from "../../hooks/domain/cash-deposit-order-internal/types";
+import { CashDepositOrderInternalCreateReq, CashDepositOrderInternalDetailItemRes, CashDepositOrderInternalRes, CashDepositOrderInternalUpdateReq } from "../../hooks/domain/summary-cash-deposit-order-internal/types";
 import moment from "moment";
 import { cloneDeep } from "lodash";
-import { useCashDepositOrderInternal } from "../../hooks/domain/cash-deposit-order-internal/useCashDepositOrderInternal";
-import { router } from "expo-router";
+import { useCashDepositOrderInternal } from "../../hooks/domain/summary-cash-deposit-order-internal/useSummaryCashDepositOrderInternal";
 import { useIncomeExpenditure } from "../../hooks/domain/income-expenditure/use-income-expenditure";
 import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
-const CreateCashDepositOrderInternalDetail = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateCashDepositOrderInternalDetail> }) => {
+const CreateCashDepositOrderInternalDetail = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateSummaryCashDepositOrderInternalDetail> }) => {
 
     // @ ------------------ Props ------------------ @ //
     const action = route.params.action;
@@ -108,7 +105,7 @@ const CreateCashDepositOrderInternalDetail = ({ route }: { route: RouteProp<Root
 
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useIncomeByTypeQuery } = useIncomeExpenditure();
-    const { data: incomeExpenditureTypes, isLoading: isIncomeExpenditureLoading, isSuccess: isIncomeExpenditureSuccess } = useIncomeByTypeQuery({ typeId: 'INCOME' });
+    const { data: incomeExpenditureTypes, isLoading: isIncomeExpenditureLoading, isError: isIncomeExpenditureError } = useIncomeByTypeQuery({ typeId: 'INCOME' });
     const { useGetAllMoneyType } = useMoneyType()
     const { data: moneyTypes, isLoading: isMoneyTypeLoading, isError, refetch: getAllMoneyType } = useGetAllMoneyType({
         moneyTypeId: null,
@@ -130,8 +127,6 @@ const CreateCashDepositOrderInternalDetail = ({ route }: { route: RouteProp<Root
     const { useGetAllUserQuery } = useUser(); // use users
     const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: userError, refetch: getAllUser } = useGetAllUserQuery(); // use query to retrieve users
 
-    const { useGetAllAgencyQuery } = useAgency()
-    const { data: agencies, isLoading: isAgencyLoading, isError: isGetAllAgencyError, refetch: getAllAgency } = useGetAllAgencyQuery({ isUsed: true })
     const { data: res, isSuccess: isDetailSuccess } =
         action === Actions.Edit ? useCashDepositOrderInternalGetOrder(
             route.params.summaryCashDepositOrderInternalId,
@@ -147,7 +142,6 @@ const CreateCashDepositOrderInternalDetail = ({ route }: { route: RouteProp<Root
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
     const onRefresh = () => {
-        getAllAgency();
         getAllUser();
         getAllMoneyType();
     }
@@ -304,7 +298,7 @@ const CreateCashDepositOrderInternalDetail = ({ route }: { route: RouteProp<Root
                         setTabIndex}
                 />
                 {tabIndex == 0 && (<VStack className="bg-background-0 flex-1">
-                    {isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isGetAllAgencyError || userError) ? <Refresh onPress={onRefresh} /> : (
+                    {isUserLoading || isIncomeExpenditureLoading ? <RotatingLogoLoading /> : (isIncomeExpenditureError || userError) ? <Refresh onPress={onRefresh} /> : (
                         <ScrollView showsVerticalScrollIndicator={false}
                             refreshControl={
                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -488,7 +482,7 @@ const CreateCashDepositOrderInternalDetail = ({ route }: { route: RouteProp<Root
                     </KeyboardAvoidingView>
                 )}
                 {
-                    !isUserLoading || !isAgencyLoading ? <Button
+                    !isUserLoading || !isIncomeExpenditureLoading ? <Button
                         className="m-3 "
                         size="md"
                         variant="solid"
@@ -523,7 +517,7 @@ const CreateCashDepositOrderInternalDetail = ({ route }: { route: RouteProp<Root
                 />
                 <Actionsheet isOpen={showActionSheet} onClose={handleClose}>
                     <ActionsheetBackdrop />
-                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', borderRadius: 12 }}>
+                    <ActionsheetContent className="w-full ios:pb-20 android:pb-10" style={{ maxHeight: '90%', minHeight: '90%', borderRadius: 12 }}>
                         <ActionsheetDragIndicatorWrapper>
                             <ActionsheetDragIndicator />
                         </ActionsheetDragIndicatorWrapper>

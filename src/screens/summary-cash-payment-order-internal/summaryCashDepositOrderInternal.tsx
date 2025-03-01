@@ -34,25 +34,23 @@ import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { debounce } from "lodash";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
-import { ActivityIndicator, FlatList, Pressable } from "react-native";
+import { FlatList, Pressable } from "react-native";
 import { FilterIcon, QrCodeIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import moment from "moment";
 import { Paths } from '@/src/navigation/paths';
-import { useCashTransferFundOrder } from '../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder';
-import { CashTransferFundOrderRes } from '../../hooks/domain/cash-transfer-fund-order/types';
-import { useCashDepositOrderInternal } from '../../hooks/domain/cash-deposit-order-internal/useCashDepositOrderInternal';
-import { CashDepositOrderInternalRes, SummaryCashDepositOrderInternalRes } from '../../hooks/domain/cash-deposit-order-internal/types';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
+import { useSummaryCashPaymentOrderInternal } from '../../hooks/domain/summary-cash-payment-order-internal/useSummaryCashPaymentOrderInternal';
+import { SummaryCashPaymentOrderInternalRes } from '../../hooks/domain/summary-cash-payment-order-internal/types';
 
-const CashDepositOrderInternal = () => {
+const SummaryCashPaymentOrderInternal = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => setShowActionsheet(false);
     const handleCloseStatus = () => setShowActionsheetStatus(false);
-    const { useGetAllCashDepositOrderInternal } = useCashDepositOrderInternal();
+    const { useGetAllSummaryCashPaymentOrderInternal } = useSummaryCashPaymentOrderInternal();
     const [localParams, setLocalParams] = useState<{
         textSearch?: string,
         startDate?: string,
@@ -81,13 +79,13 @@ const CashDepositOrderInternal = () => {
         statusId: null,
         isUsed: true
     });
-    const { data: res, error, isLoading, isError, refetch } = useGetAllCashDepositOrderInternal(params);
+    const { data: res, error, isLoading, isError, refetch } = useGetAllSummaryCashPaymentOrderInternal(params);
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const navigate = () => {
-        navigation.navigate(Paths.CreateCashDepositOrderInternal, { action: Actions.New });
+        navigation.navigate(Paths.CreateSummaryCashPaymentOrderInternal, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
-        navigation.navigate(Paths.DetailCashDepositOrderInternal, { id });
+        navigation.navigate(Paths.DetailSummaryCashPaymentOrderInternal, { id });
     };
     const [refreshing, setRefreshing] = React.useState(false);
     const debouncedSearch = debounce((text: string) => {
@@ -110,15 +108,15 @@ const CashDepositOrderInternal = () => {
             await refetch();
         }, 2000);
     }, []);
-    const cashDepositOrderItem = ({ item, index }: { item: SummaryCashDepositOrderInternalRes; index: number }) => (
-        <Pressable key={index} onPress={() => navigateDetail(item.summaryCashDepositOrderInternalId)}>
+    const cashDepositOrderItem = ({ item, index }: { item: SummaryCashPaymentOrderInternalRes; index: number }) => (
+        <Pressable key={index} onPress={() => navigateDetail(item.summaryCashPaymentOrderInternalId)}>
             <VStack className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-3" space="sm">
                 <Text
                     className="text-typography-900 text-base font-medium"
                     numberOfLines={2} // Limit to 2 lines
                     ellipsizeMode="tail" // Add "..." at the end if truncated
                 >
-                    {t('lottery.recordCode')}  #{item.summaryCashDepositOrderInternalId}
+                    {t('lottery.recordCode')}  #{item.summaryCashPaymentOrderInternalId}
                 </Text>
 
                 <HStack className="justify-between" space="md" reversed={false} >
@@ -129,7 +127,7 @@ const CashDepositOrderInternal = () => {
                         <Text
                             numberOfLines={2}
                             ellipsizeMode="tail">
-                            {item.summaryCashDepositOrderInternalDate ? moment(item.summaryCashDepositOrderInternalDate).format('DD/MM/YYYY') : '_'}
+                            {item.summaryCashPaymentOrderInternalDate ? moment(item.summaryCashPaymentOrderInternalDate).format('DD/MM/YYYY') : '_'}
                         </Text>
                     </VStack>
                     <VStack className='gap-1 items-end'>
@@ -143,18 +141,8 @@ const CashDepositOrderInternal = () => {
                         </Text>
                     </VStack>
                 </HStack>
-                <Box
-                    className={`items-center w-1/2 border border-border-300 rounded-lg  py-2 px-5
-                         ${item.statusId === 'SUMMARY_CASH_DEPOSIT_ORDER_INTERNAL_STATUS_NEW' || 'CASH_DEPOSIT_ORDER_INTERNAL_STATUS_NEW'
-                            ? "bg-gray-700" : item.statusId === 'CASH_DEPOSIT_ORDER_INTERNAL_STATUS_APPROVED' || 'CASH_DEPOSIT_ORDER_INTERNAL_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'CASH_DEPOSIT_ORDER_INTERNAL_STATUS_DONE' || 'CASH_DEPOSIT_ORDER_INTERNAL_STATUS_DONE' ? "bg-green-600"
-                                : ""
-
-                        }`
-                    }
-                >
-                    <Text className='text-typography-0 items-center'>
-                        {t(item.statusName ?? '_')}
-                    </Text>
+                <Box className="items-center border border-border-300 rounded-lg py-2 px-5" style={{ backgroundColor: item.statusColor }}>
+                    <Text className="text-white">{t(item.statusName)}</Text>
                 </Box>
             </VStack>
         </Pressable>
@@ -164,7 +152,7 @@ const CashDepositOrderInternal = () => {
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
                 <Box>
-                    <MobileHeader title={t('lottery.cashDepositOrderInternal')} rightComponent={
+                    <MobileHeader title={t('lottery.cashPaymentOrderInternal')} rightComponent={
                         <Pressable onPress={() => setShowActionsheet(true)
                         }>
                             <Icon as={FilterIcon} className="text-primary" size='xl' />
@@ -348,4 +336,4 @@ const CashDepositOrderInternal = () => {
     );
 };
 
-export default CashDepositOrderInternal;
+export default SummaryCashPaymentOrderInternal;

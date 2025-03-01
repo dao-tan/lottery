@@ -877,9 +877,9 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
                             size="md"
                             variant="solid"
                             onPress={onSave}
-                            disabled={isLoadingPerform || isLoading}
+                            disabled={isLoadingPerform || isLoading || isLoadingEdit}
                         >
-                            {isLoadingPerform || isLoading ? <ActivityIndicator className="items-center" size="small" /> : <ButtonText>{t('lottery.save')}</ButtonText>}
+                            {isLoadingPerform || isLoading || isLoadingEdit ? <ActivityIndicator className="items-center" size="small" /> : <ButtonText>{t('lottery.save')}</ButtonText>}
                         </Button>
                     </HStack>}
                 </HStack>
@@ -905,37 +905,5 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
         </View>
 
     );
-
-
-    const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
-        return (
-            <Menu
-                isOpen={false}
-                key={statusId}
-                placement="top"
-                offset={5}
-                defaultIsOpen={false}
-                disabledKeys={[statusId]}
-                trigger={({ ...triggerProps }) => (
-                    <Button
-                        className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'CASH_COUNTING_ORDER_STATUS_NEW'
-                            ? 'bg-gray-700'
-                            : statusId === 'CASH_COUNTING_ORDER_STATUS_APPROVED'
-                                ? 'bg-cyan-700'
-                                : statusId === 'CASH_COUNTING_ORDER_STATUS_DONE'
-                                    ? 'bg-green-600' : statusId === 'CASH_COUNTING_ORDER_STATUS_INPROGRESS'
-                                        ? 'bg-yellow-600'
-                                        : ''
-                            }`}
-                        {...triggerProps}
-                    >
-                        <ButtonText className="text-typography-0">{t(statusName)}</ButtonText>
-                    </Button>
-                )}
-            >
-
-            </Menu>
-        );
-    };
 }
 export default DetailCashCountingOrderAgency;

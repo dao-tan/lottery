@@ -23,6 +23,7 @@ import { CashDepositOrderCreateReq, CashDepositOrderDetailCreateReq, CashDeposit
 import { useCashDepositOrder } from '../../hooks/domain/cash-deposit-order/useCashDepositOrder';
 import { useMoneyType } from '../../hooks/domain/money-type/use-activity';
 import { useCashTransferFundOrder } from "../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateCashDepositOrder> }) => {
 
@@ -251,7 +252,7 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
                         setTabIndex}
                 />
                 {tabIndex == 0 && (<VStack className="bg-background-0 flex-1">
-                    {isUserLoading || isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isGetAllAgencyError || userError) ? <Refresh onPress={onRefresh} /> : (
+                    {isUserLoading || isAgencyLoading ? <RotatingLogoLoading /> : (isGetAllAgencyError || userError) ? <Refresh onPress={onRefresh} /> : (
                         <ScrollView showsVerticalScrollIndicator={false}
                             refreshControl={
                                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -431,16 +432,18 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
                 <CalendarPicker visible={isCalendarVisible} onClose={function (): void {
                     setCalendarVisible(false)
                 }} onDateSelect={function (date: string): void {
+                    console.log(date);
+
                     setValue('cashDepositOrderDate', date)
                     setCalendarVisible(false)
                 }} />
                 <CustomAlertDialog
                     isOpen={isDialogOpen}
-                    onClose={handleClose}
+                    onClose={handleCloseDialog}
                     title={t('lottery.savedSuccessfully')}
                     description={t('lottery.dataSuccessfully')}
                     cancelText={t('lottery.close')}
-                    onCancel={() => handleClose}
+                    onCancel={() => handleCloseDialog}
                 />
                 <CustomAlertDialog
                     isOpen={isDialogOpenError}

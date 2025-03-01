@@ -42,6 +42,7 @@ import moment from "moment";
 import { Paths } from '@/src/navigation/paths';
 import { useCashDepositOrder } from '../../hooks/domain/cash-deposit-order/useCashDepositOrder';
 import { CashDepositOrderParams, CashDepositOrderRes } from '../../hooks/domain/cash-deposit-order/types';
+import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 
 const CashDepositOrder = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -161,7 +162,7 @@ const CashDepositOrder = () => {
                         </InputSlot>
                     </Input>
                 </HStack>
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res && <FlatList
                         data={res}
                         renderItem={cashDepositOrderItem}

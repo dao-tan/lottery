@@ -30,9 +30,12 @@ import {
     BookOpenIcon,
     CircleDollarSign,
     CircleDollarSignIcon,
+    CircuitBoard,
+    CircuitBoardIcon,
     ClipboardPenIcon,
     CreditCardIcon,
     FolderSyncIcon,
+    GemIcon,
     LayoutDashboardIcon,
     LucideIcon,
     MonitorCheckIcon,
@@ -102,8 +105,15 @@ const BudgetScreen = () => {
         {
             icon: CircleDollarSignIcon,
             label: t('lottery.cashDepositOrderInternal'),
-            path: Paths.CashDepositOrderInternal,
+            path: Paths.SummaryCashDepositOrderInternal,
             link: "/summary-cash-deposit-order-internal"
+        },
+        //Bảng kê chi tiền - Nội bộ
+        {
+            icon: GemIcon,
+            label: t('lottery.cashPaymentOrderInternal'),
+            path: Paths.SummaryCashPaymentOrderInternal,
+            link: "/summary-cash-payment-order-internal"
         },
         //Bảng kê chi tiền - Nội bộ
         // {
@@ -113,17 +123,11 @@ const BudgetScreen = () => {
         //     link: "/summary-cash-payment-order-internal"
         // },
         {
-            icon: CircleDollarSign,
+            icon: CircuitBoardIcon,
             label: t('lottery.cashSummaryOrder'),
             path: Paths.CashSummaryOrder,
             link: "/cash-summary-order"
         },
-        // {
-        //     icon: TruckIcon,
-        //     label: "Phiếu bàn\ngiao BKVT",
-        //     path: Paths.TicketRewardOrderDeliverScreen,
-        //     link: "/ticket-rewarded-order-delivery"
-        // },
 
     ];
     const [isDialogOpen, setIsDialogOpen] = useState(false);

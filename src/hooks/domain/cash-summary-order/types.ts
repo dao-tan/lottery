@@ -1,3 +1,6 @@
+import { CashDepositOrderInternalRes } from "../summary-cash-deposit-order-internal/types";
+
+
 export interface CashFlowStatementRes {
     cashFlowStatementId: string;
     cashFlowStatementDate?: string;
@@ -9,8 +12,11 @@ export interface CashFlowStatementRes {
     userId?: string;
     userName?: string;
     remark?: string;
+    requestId?: string;
     isUsed?: boolean;
     createdUserName?: string;
+    beginningCashBalance: number;
+    endingCashBalance: number;
     details: CashFlowStatementDepositOrderDetailRes[];
 }
 
@@ -40,6 +46,7 @@ export interface CashFlowStatementDepositOrderDetailRes {
     incomeLttc?: number;
     orderIndex?: number;
     remark?: string;
+    detailIndex?: number;
 }
 
 export interface CashFlowStatementDepositOrderDetailReq {
@@ -53,12 +60,48 @@ export interface CashFlowStatementDepositOrderDetailReq {
     incomeLttc?: number;
     remark?: string;
 }
+export interface CashFlowStatementLastWeekRes {
+    beginningCashBalance: number;
+    endingCashBalance: number;
+}
+
+export interface CashFlowStatementBalanceUpdateReq {
+    endingCashBalance: number;
+}
+
+export interface CashFlowStatementAgencyDataRes {
+    beginningCashBalance?: number;
+    totalCashDepositTotalAmount?: number;
+    totalCashPaymentTotalAmount?: number;
+    totalCashPrePaymentAmount?: number;
+    totalCashPaymentRemainingAmount?: number;
+    totalIncomeVttBP?: number;
+    totalIncomeLttcBP?: number;
+    totalAgencyAmount?: number;
+}
+
+export interface CashFlowStatementInternalDataRes {
+    totalAgencyAmount?: number;
+    totalInternalIncomeAmount?: number;
+    totalInternalOutcomeAmount?: number;
+    totalDepositAmount?: number;
+    details: CashDepositOrderInternalRes[];
+    totalDetailAmount?: number;
+    totalAgencySurplus?: number;
+    totalAgencyMissing?: number;
+    totalWithdrawSendToBank?: number;
+    totalInternalAmount?: number;
+}
+
+export interface CashFlowStatementWorkflowUpdateReq {
+    requestId: string;
+}
 
 export interface CashSummaryOrderParams
 {
-    textSearch?: string, 
-    startDate?: string, 
-    endDate?: string, 
-    statusId?: string, 
+    textSearch?: string,
+    startDate?: string,
+    endDate?: string,
+    statusId?: string,
     isUsed?: boolean
 }

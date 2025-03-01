@@ -41,9 +41,9 @@ import CmInput from "@/src/components/ui/cm-input/cm-input";
 import moment from "moment";
 import { Paths } from '@/src/navigation/paths';
 import { useCashSummaryOrder } from '@/src/hooks/domain/cash-summary-order/useCashSummaryOrder';
+import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 
 const CashSummaryOrder = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => setShowActionsheet(false);
@@ -57,8 +57,8 @@ const CashSummaryOrder = () => {
         isUsed?: boolean
     }>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: moment().startOf('isoWeek').toISOString(),
+        endDate: moment().endOf('isoWeek').toISOString(),
         statusId: null,
         isUsed: true,
     });
@@ -70,8 +70,8 @@ const CashSummaryOrder = () => {
         isUsed?: boolean
     }>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: moment().startOf('isoWeek').toISOString(),
+        endDate: moment().endOf('isoWeek').toISOString(),
         statusId: null,
         isUsed: true,
     });
@@ -81,7 +81,7 @@ const CashSummaryOrder = () => {
         // navigation.navigate(Paths.CreateCashTransferFundOrder, { action: Actions.New });
     };
     const navigateDetail = (id: string) => {
-        // navigation.navigate(Paths.DetailCashTransferFundOrder, { id });
+        navigation.navigate(Paths.DetailCashSummaryOrder, { id });
     };
     const [refreshing, setRefreshing] = React.useState(false);
     const debouncedSearch = debounce((text: string) => {
@@ -130,7 +130,7 @@ const CashSummaryOrder = () => {
                         </InputSlot>
                     </Input>
                 </HStack>
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res && <ScrollView className="px-4" refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
@@ -168,7 +168,7 @@ const CashSummaryOrder = () => {
                                                 {t('lottery.dateFounded')}: {item.cashFlowStatementDate ? moment(item.cashFlowStatementDate).format('DD/MM/YYYY') : ''}
                                             </Text>
                                             <HStack className="justify-between" space="md" reversed={false} >
-                                                <Box
+                                                {/* <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'CASH_FLOW_STATEMENTS_STATUS_NEW'
                                                         ? "bg-gray-700" : item.statusId === 'CASH_FLOW_STATEMENTS_STATUS_DONE' ? "bg-green-600"
                                                             : ""
@@ -179,7 +179,11 @@ const CashSummaryOrder = () => {
                                                             item?.statusId === 'CASH_FLOW_STATEMENTS_STATUS_NEW' ? t('lottery.new') : item?.statusId === 'CASH_FLOW_STATEMENTS_STATUS_DONE' ? t('lottery.done') : ''
                                                         }
                                                     </Text>
+                                                </Box> */}
+                                                <Box className="items-center border border-border-300 rounded-lg py-2 px-5" style={{ backgroundColor: item.statusColor }}>
+                                                    <Text className="text-white">{t(item.statusName)}</Text>
                                                 </Box>
+
                                             </HStack>
                                         </VStack>
                                     </Pressable>
@@ -190,14 +194,14 @@ const CashSummaryOrder = () => {
                 )
                 }
             </VStack>
-            <Fab
+            {/* <Fab
                 size="lg"
                 className="bg-primary hover:bg-primary-700 active:bg-primary-800"
                 placement="bottom right"
                 onPress={navigate}
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
-            </Fab>
+            </Fab> */}
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
@@ -226,8 +230,8 @@ const CashSummaryOrder = () => {
                             <Text className="text-primary text-md" onPress={() => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
-                                    startDate: startOfMonth,
-                                    endDate: endOfMonth,
+                                    startDate: moment().startOf('isoWeek').toISOString(),
+                                    endDate: moment().endOf('isoWeek').toISOString(),
                                     statusId: null,
                                     isUsed: true,
                                 }));
