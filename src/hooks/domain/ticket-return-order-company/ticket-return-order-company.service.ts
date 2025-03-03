@@ -2,7 +2,7 @@ import { tap } from "lodash";
 import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq, TicketReturnAtZoneByPeriodReportRes, TicketConsumptionResultSummaryReportRes, TicketPeriodConsumedReportRes, ReturnedTicketZonePeriodReportRes } from "./types";
+import { CompanyTicketReturnOrderRes, CompanyTicketReturnOrderCreateReq, CompanyTicketReturnOrderUpdateReq, TicketReturnAtZoneByPeriodReportRes, TicketConsumptionResultSummaryReportRes, TicketPeriodConsumedReportRes, ReturnedTicketZonePeriodReportRes, ConsumedReportByTimeFilterRes, MonthlyConsumedReportRes } from "./types";
 import { ReturnOrderParams } from "../ticket-return-order-agency/types";
 import { PaymentOrderUpdateWorkflowRequestReq } from "../paymen-order/types";
 
@@ -46,9 +46,33 @@ export const TicketReturnOrderCompanyService = {
         return (await apiClient.get<Response<TicketConsumptionResultSummaryReportRes>>(`/api/company-ticket-return-orders/ticket-consumption-result-summary-report`, {params: {...query}})).data.data;
     },
       async getTicketPeriodConsumedReport(query : {
-        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string, isAgency?: boolean
     }) {
         return (await apiClient.get<Response<TicketPeriodConsumedReportRes[]>>(`api/company-ticket-return-orders/ticket-period-consumed-report`, {
+            params: query
+        })).data.data;
+      },
+      async getMonthlyConsumedReport(query : {
+        startDate?: string,
+        endDate?: string,
+        provinceId?: string,
+        agencyId?: string,
+        ticketTypePriceId?: string,
+        isAgency?: boolean
+    }) {
+        return (await apiClient.get<Response<MonthlyConsumedReportRes[]>>(`api/company-ticket-return-orders/monthly-consumed-report`, {
+            params: query
+        })).data.data;
+      },
+      async getConsumedReportByTimeFilter(query : {
+        startDate?: string,
+        endDate?: string,
+        provinceId?: string,
+        agencyId?: string,
+        ticketTypePriceId?: string,
+        isAgency?: boolean
+    }) {
+        return (await apiClient.get<Response<ConsumedReportByTimeFilterRes[]>>(`api/company-ticket-return-orders/consumed-report-by-time-filter`, {
             params: query
         })).data.data;
       },

@@ -13,6 +13,8 @@ const enum TicketReturnOrderQueryKey {
   getReturnAtZoneReport = 'getReturnAtZoneReport',
   getTicketConsumptionResultSummaryReport = 'getTicketConsumptionResultSummaryReport',
   getTicketPeriodConsumedReport = 'getTicketPeriodConsumedReport',
+  getMonthlyConsumedReport = 'getMonthlyConsumedReport',
+  getConsumedReportByTimeFilter = 'getConsumedReportByTimeFilter',
   useGetReturnedTicketZonePeriodReport = 'useGetReturnedTicketZonePeriodReport',
     useGetReturnedTicketZonePeriodAgencyReport = 'useGetReturnedTicketZonePeriodAgencyReport',
   exportExcelReturnedTicketZonePeriodReport ='exportExcelReturnedTicketZonePeriodReport',
@@ -119,12 +121,38 @@ const useGetTicketConsumptionResultSummaryReport = (query: {ticketPeriodId: stri
   });
 };
 const useGetTicketPeriodConsumedReport = (query: {
-        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string, isAgency?: boolean
     }) => {
   return useQuery({
     queryKey: [TicketReturnOrderQueryKey.getTicketPeriodConsumedReport,query],
     queryFn: () => TicketReturnOrderCompanyService.getTicketPeriodConsumedReport(query),
     enabled: !!query.ticketPeriodId,
+  });
+};
+const useGetMonthlyConsumedReport = (query: {
+    startDate?: string,
+    endDate?: string,
+    provinceId?: string,
+    agencyId?: string,
+    ticketTypePriceId?: string,
+    isAgency?: boolean
+  }) => {
+  return useQuery({
+    queryKey: [TicketReturnOrderQueryKey.getMonthlyConsumedReport,query],
+    queryFn: () => TicketReturnOrderCompanyService.getMonthlyConsumedReport(query)
+  });
+};
+const useGetConsumedReportByTimeFilter = (query: {
+      startDate?: string,
+      endDate?: string,
+      provinceId?: string,
+      agencyId?: string,
+      ticketTypePriceId?: string,
+      isAgency?: boolean
+    }) => {
+  return useQuery({
+    queryKey: [TicketReturnOrderQueryKey.getConsumedReportByTimeFilter,query],
+    queryFn: () => TicketReturnOrderCompanyService.getConsumedReportByTimeFilter(query)
   });
 };
 const useGetReturnedTicketZonePeriodReport = (query: {
@@ -304,6 +332,8 @@ export const useTicketReturnOrderCompany = () => {
     useGetReturnAtZoneReportReturnAtZoneReport,
     useGetTicketConsumptionResultSummaryReport,
     useGetTicketPeriodConsumedReport,
+    useGetMonthlyConsumedReport,
+    useGetConsumedReportByTimeFilter,
     useGetReturnedTicketZonePeriodReport,
     useExportExcelReturnedTicketZonePeriodReport,
     useExportExcelReturnAtZoneReportQuery,

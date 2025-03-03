@@ -622,7 +622,8 @@
       "ticketDistributionPlanReportAgency": "Báo cáo phân phối vé xổ số truyền thống",
       "paymentAdjustmentOrderReport": "Báo cáo điều chỉnh giảm trừ thanh toán trả thưởng đại lý",
       "summaryByConsumedTickets": "TỔNG HỢP NHANH THEO VÉ TIÊU THỤ",
-      "ticketReturnByZoneAfterCountingCurrentAgencyReport": "Báo cáo vé trả lại thu hồi tại các khu vực (sau kiểm đếm) - Đại lý"
+      "ticketReturnByZoneAfterCountingCurrentAgencyReport": "Báo cáo vé trả lại thu hồi tại các khu vực (sau kiểm đếm) - Đại lý",
+      "totalAccumulatedFromBeginOfYear": "Lũy kế từ đầu năm"
     },
     "com": {
       "redundant": "Thừa",

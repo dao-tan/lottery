@@ -128,3 +128,33 @@ export interface ReturnedTicketZonePeriodReportRes {
     orderIndex?: number;
     details?: ReturnedTicketZonePeriodReportRes[];
 }
+
+export interface MonthlyConsumedReportRes {
+    orderIndex: number;
+    zoneId: string;
+    zoneName: string;
+    agencyId: string;
+    agencyName: string;
+    stockOutQuantity: number;
+    returnedQuantity: number;
+    consumedQuantity: number;
+    consumedAmount: number;
+    ticketIssuanceRate: number;
+    totalAccumulatedFromBeginOfYear: number;
+    details: MonthlyConsumedReportRes[];
+}
+
+export interface ConsumedReportByTimeFilterRes {
+    orderIndex: number;
+    zoneId: string;
+    zoneName: string;
+    agencyId: string;
+    agencyName: string;
+    stockOutQuantity: number;
+    returnedQuantity: number;
+    consumedQuantity: number;
+    consumedAmount: number;
+    ticketIssuanceRate: number;
+    totalAccumulatedFromBeginOfYear: number;
+    details: ConsumedReportByTimeFilterRes[];
+}
