@@ -193,7 +193,8 @@ export type RootStackParamList = {
   //Phiếu tổng hợp bảng kê tiền mặt
   [Paths.CashSummaryOrder]:undefined;
   [Paths.DetailCashSummaryOrder]: { id: string };
-  [Paths.CreateCashSummaryOrder]:{ action: Actions, id?: string};
+  [Paths.CreateCashSummaryOrder]: { action: Actions, id?: string };
+  [Paths.ConsumedReportAgency]: undefined;
 };
 
 

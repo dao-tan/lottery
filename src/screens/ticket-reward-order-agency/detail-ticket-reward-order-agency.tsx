@@ -218,7 +218,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
             SunmiPrinterLibrary.setFontSize(23);
             SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
+                ['SL(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
                 widths,
                 ['left', 'right']
             )
@@ -296,7 +296,7 @@ const DetailTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
+                ['SL(vé):', new Intl.NumberFormat('vi-VN').format(handleTotalQuantity(res.ticketRewardedOrderDetails))],
                 widthsInforQrCode,
                 ['left', 'right']
             )

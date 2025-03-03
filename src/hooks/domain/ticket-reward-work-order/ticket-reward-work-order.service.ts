@@ -46,11 +46,9 @@ export const TicketRewardWorkOrderService = {
    async delete(ticketRewardedWorkOrderId: string) {
         return (await apiClient.delete<Response>(`api/ticket-rewarded-work-orders/${encodeURIComponent(ticketRewardedWorkOrderId)}`)).data.data;
    },
-     async getTotalRewardReport(params?: {ticketTypePriceId?: string, startDate?: string, endDate?: string})
+     async getTotalRewardReport(params?: {ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean })
      {
        var res = (await apiClient.get<Response<PrizeStructureTotalRewardReportRes[]>>(`api/ticket-rewarded-work-orders/total-reward-report`, { params })).data.data;
-    console.log(res[0].ticketQuantity);
-
        return res;
     }
 };

@@ -163,6 +163,7 @@ import SummaryCashPaymentOrderInternal from "../src/screens/summary-cash-payment
 import CreateSummaryCashPaymentOrderInternal from "../src/screens/summary-cash-payment-order-internal/createSummaryCashPaymentOrderInternal";
 import CreateSummaryCashPaymentOrderInternalDetail from "../src/screens/summary-cash-payment-order-internal/createSummaryCashPaymentOrderInternalDetail";
 import DetailSummaryCashDepositOrderInternal from "../src/screens/summary-cash-deposit-order-internal/detailSummaryCashDepositOrderInternal";
+import ConsumedReportAgency from "../src/screens/consumed-report-agency/consumed-report-agency";
 
 
 export const queryClient = new QueryClient({
@@ -420,9 +421,8 @@ function MainAppComponent() {
                                         { /*Phiếu tổng hợp bảng kê tiền mặt*/}
                                         <Stack.Screen name={Paths.CashSummaryOrder} component={CashSummaryOrder} />
                                         <Stack.Screen name={Paths.DetailCashSummaryOrder} component={DetailCashSummaryOrder} />
+                                        <Stack.Screen name={Paths.ConsumedReportAgency} component={ConsumedReportAgency} />
 
-                                        {/* <Stack.Screen name={Paths.DetailCashSummaryOrder} component={DetailCashSummaryOrder} />
-                                        <Stack.Screen name={Paths.CreateCashSummaryOrder} component={CreateCashSummaryOrder} /> */}
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

@@ -165,7 +165,7 @@ const DetailTicketRewardOrderDeliveryScreen = ({ route }: { route: RouteProp<Roo
 
             )
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng BK:', !res?.totalTicketRewardedOrder ? '' : new Intl.NumberFormat('vi-VN').format(res.totalTicketRewardedOrder ?? 0)],
+                ['SL BK:', !res?.totalTicketRewardedOrder ? '' : new Intl.NumberFormat('vi-VN').format(res.totalTicketRewardedOrder ?? 0)],
                 widths,
                 ['left', 'left']
             )

@@ -5,7 +5,7 @@ const CommonActionSheet = ({ isOpen, onClose, children }) => {
     return (
         <Actionsheet isOpen={isOpen} onClose={onClose}>
             <ActionsheetBackdrop />
-            <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+            <ActionsheetContent className="max-h-[90vh] min-h-[90vh] overflow-y-auto text-black text-xl">
                 <ActionsheetDragIndicatorWrapper>
                     <ActionsheetDragIndicator />
                 </ActionsheetDragIndicatorWrapper>

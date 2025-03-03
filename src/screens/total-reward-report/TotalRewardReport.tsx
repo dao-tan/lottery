@@ -8,9 +8,9 @@ import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { FilterIcon } from 'lucide-react-native';
 import { toDotNumberUnit } from '../../common/util/util';
 import { useTicketType } from '../../hooks/domain/ticket-type/use-ticket-type';
-import { getDefaultDates } from '../../common/time/time';
 import { PrizeStructureTotalRewardReportRes } from '../../hooks/domain/prize-structure/types';
 import { useTicketRewardWorkOrder } from '../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order';
+import moment from 'moment';
 const sortOrder = [
     'REWARD_TYPE_8',
     'REWARD_TYPE_7',
@@ -25,7 +25,6 @@ const sortOrder = [
     'REWARD_TYPE_KK'
 ];
 const TotalRewardReport = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const handleClose = () => setShowActionsheet(false);
     // @ ------------------ States ------------------ @ //
@@ -33,22 +32,22 @@ const TotalRewardReport = () => {
     const [params, setParams] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string }>(
         {
             ticketTypePriceId: null,
-            startDate: startOfMonth,
-            endDate: endOfMonth,
+            startDate: moment().startOf('month').toISOString(),
+            endDate: moment().endOf('month').toISOString(),
         }
     );
     const [localParams, setLocalParams] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string }>({
         ticketTypePriceId: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: moment().startOf('month').toISOString(),
+        endDate: moment().endOf('month').toISOString(),
     });
     // @ ------------------ Queries & Mutations ------------------ @ //
+    const { useTicketTypeByIdQuery } = useTicketType();
+    const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const { useGetTotalRewardReport } = useTicketRewardWorkOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetTotalRewardReport(
         params,
     );
-    const { useTicketTypeByIdQuery } = useTicketType();
-    const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     // @ ------------------ Queries & Mutations ------------------ @ //
 
 
@@ -59,6 +58,7 @@ const TotalRewardReport = () => {
         setTimeout(async () => {
             setRefreshing(false);
             await refetch();
+            await getTicketType();
         }, 2000);
     }, []);
 
@@ -308,7 +308,7 @@ const TotalRewardReport = () => {
                     />
                 </HStack>
 
-                {isLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading || isTicketTypeLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={onRefresh} /> : (
                     res && <FlatList
                         data={tableData}
                         renderItem={renderSummaryItem}
@@ -360,9 +360,8 @@ const TotalRewardReport = () => {
                             <Text onPress={() => {
                                 setLocalParams((prevParams) => ({
                                     ...prevParams,
-                                    startDate: startOfMonth,
-                                    endDate: endOfMonth,
-
+                                    startDate: moment().startOf('month').toISOString(),
+                                    endDate: moment().endOf('month').toISOString(),
                                 }));
                             }}>{t("lottery.reset")}</Text>
                         </HStack>
@@ -370,6 +369,7 @@ const TotalRewardReport = () => {
                     <VStack className="py-5 gap-2">
                         <HStack className="w-full justify-between gap-5 pb-3">
                             <CmInput
+                                isShowNotSelectedOption={false}
                                 className="flex-1"
                                 label={t("lottery.faceValue")}
                                 type="select"

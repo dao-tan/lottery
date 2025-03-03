@@ -222,7 +222,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             SunmiPrinterLibrary.setFontSize(23);
             SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printColumnsString(
-                ['Số lượng(vé):', !res?.quantity ? '' : new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
+                ['SL(vé):', !res?.quantity ? '' : new Intl.NumberFormat('vi-VN').format(res.quantity ?? 0)],
                 widths,
                 ['left', 'right']
             )

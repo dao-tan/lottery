@@ -180,4 +180,6 @@ export const enum Paths {
   CashSummaryOrder = "CashSummaryOrder",
   DetailCashSummaryOrder = "DetailCashSummaryOrder",
   CreateCashSummaryOrder = "CreateCashSummaryOrder",
+  //Báo cáo tiêu thụ
+  ConsumedReportAgency = "ConsumedReportAgency"
 }

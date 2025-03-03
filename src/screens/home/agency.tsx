@@ -66,6 +66,13 @@ const AgencyScreen = () => {
             link: '/ticket-non-consumpted-result-by-ticket-period-report'
 
         },
+        {
+            icon: PieChartIcon,
+            label: t("lottery.consumedReportAgency"),
+            path: Paths.ConsumedReportAgency,
+            link: '/consumed-report-agency'
+
+        },
     ];
     const filteredOptions = filterOptionsBasedOnPermissions({
         options: options,  // Array of options

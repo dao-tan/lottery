@@ -130,7 +130,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                         numberOfLines={2}
                                         ellipsizeMode="tail"
                                     >
-                                        Số lượng vé in ấn
+                                        SL vé in ấn
                                     </Text>
                                     <VStack className="justify-between" space="md" reversed={false} >
                                         <HStack className="items-center flex-wrap">
@@ -154,7 +154,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                 </VStack>
                             </VStack>
 
-                            {/* Số lượng vé chưa đưa vào lưu thông (vé tồn kho) */}
+                            {/* SL vé chưa đưa vào lưu thông (vé tồn kho) */}
                             <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                 <VStack>
                                     <Text
@@ -162,7 +162,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                         numberOfLines={2}
                                         ellipsizeMode="tail"
                                     >
-                                        Số lượng vé chưa đưa vào lưu thông (vé tồn kho)
+                                        SL vé chưa đưa vào lưu thông (vé tồn kho)
                                     </Text>
                                     <VStack className="justify-between" space="md" reversed={false} >
                                         <HStack className="items-center flex-wrap">
@@ -186,7 +186,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                 </VStack>
                             </VStack>
 
-                            {/* Số lượng vé đưa vào lưu thông (vé phát hành) */}
+                            {/* SL vé đưa vào lưu thông (vé phát hành) */}
                             <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                 <VStack>
                                     <Text
@@ -194,7 +194,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                         numberOfLines={2}
                                         ellipsizeMode="tail"
                                     >
-                                        Số lượng vé đưa vào lưu thông (vé phát hành)
+                                        SL vé đưa vào lưu thông (vé phát hành)
                                     </Text>
                                     <VStack className="justify-between" space="md" reversed={false} >
                                         <HStack className="items-center flex-wrap">
@@ -218,7 +218,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                 </VStack>
                             </VStack>
 
-                            {/* Số lượng vé đã phát hành không tiêu thụ hết (vé ế) */}
+                            {/* SL vé đã phát hành không tiêu thụ hết (vé ế) */}
                             <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                 <VStack>
                                     <Text
@@ -226,7 +226,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                         numberOfLines={2}
                                         ellipsizeMode="tail"
                                     >
-                                        Số lượng vé đã phát hành không tiêu thụ hết (vé ế)
+                                        SL vé đã phát hành không tiêu thụ hết (vé ế)
                                     </Text>
                                     <VStack className="justify-between" space="md" reversed={false} >
                                         <HStack className="items-center flex-wrap">
@@ -250,7 +250,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                 </VStack>
                             </VStack>
 
-                            {/* Số lượng vé tiêu thụ */}
+                            {/* SL vé tiêu thụ */}
                             <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                 <VStack>
                                     <Text
@@ -258,7 +258,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                         numberOfLines={2}
                                         ellipsizeMode="tail"
                                     >
-                                        Số lượng vé tiêu thụ
+                                        SL vé tiêu thụ
                                     </Text>
                                     <VStack className="justify-between" space="md" reversed={false} >
                                         <HStack className="items-center flex-wrap">

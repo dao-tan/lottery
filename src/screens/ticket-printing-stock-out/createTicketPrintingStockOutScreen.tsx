@@ -87,8 +87,8 @@ const CreateTicketPrintingStockOut = ({ route }: { route: RouteProp<RootStackPar
         ticketTypeName: z.string(),//Loại vé
         ticketTypePriceName: z.string(),//Mệnh giá
         totalTicketTree: z.string(),//Số cây vé nhận
-        totalTicketAndTree: z.string(),//Số lượng vé / cây
-        totalTicket: z.string(),//Số lượng vé nhận
+        totalTicketAndTree: z.string(),//SL vé / cây
+        totalTicket: z.string(),//SL vé nhận
         requestId: z.string().nullable(),//Yêu cầu
         isUsed: z.boolean(),//Trạng thái sử dụng
     });
