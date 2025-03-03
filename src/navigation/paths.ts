@@ -185,5 +185,6 @@ export const enum Paths {
   //Báo cáo phân phối vé xổ số truyền thống
   TicketDistributionPlanReportAgency = "TicketDistributionPlanReportAgency",
   AgencyTicketReturnAtZoneReport = "AgencyTicketReturnAtZoneReport",
-  TotalRewardReportAgency = "TotalRewardReportAgency"
+  TotalRewardReportAgency = "TotalRewardReportAgency",
+  TicketReturnAtZoneAfterCountingCurrentAgencyReport = "TicketReturnAtZoneAfterCountingCurrentAgencyReport"
 }

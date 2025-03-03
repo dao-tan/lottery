@@ -26,7 +26,8 @@ const enum TicketReturnCounting2stOrderQueryKeys {
     exportReportByQuarterExcel = 'exportReportByQuarterExcel',
     exportReportByYearPdf = 'exportReportByYearPdf',
     exportReportByYearExcel = 'exportReportByYearExcel',
-    getDetailByZone = "getDetailByZone"
+    getDetailByZone = "getDetailByZone",
+    getDataQuickReportZoneCurrentAgency = "getDataQuickReportZoneCurrentAgency",
 }
 
 
@@ -52,7 +53,12 @@ const useGetNonConsumedResultByTicketPeriodReport = (params?: { ticketPeriodId?:
         queryFn: () => TicketReturnCounting2stOrderRepo.getNonConsumedResultByTicketPeriodReport(params),
     });
 };
-
+const useGetQuickReportZoneCurrentAgency = (params?: { zoneId: string, ticketPeriodId?: string }) => {
+    return useQuery({
+        queryKey: [TicketReturnCounting2stOrderQueryKeys.getDataQuickReportZoneCurrentAgency, params],
+        queryFn: () => TicketReturnCounting2stOrderRepo.getDataQuickReportZoneCurrentAgency(params),
+    });
+};
 // const useGetReportDetails = (params?: { codeNumber?: string }) => {
 //     return useQuery({
 //         queryKey: [ticketReturnCounting2stOrderQueryKeys.getReportDetails, params],
@@ -430,7 +436,8 @@ export const useTicketReturnCounting2stOrder = () => ({
     useExportReportByQuarterExcelExcelQuery,
     useExportReportByYearPdfPdfQuery,
     useExportReportByYearExcelExcelQuery,
-    useGetDetailByZoneQuery
+    useGetDetailByZoneQuery,
+    useGetQuickReportZoneCurrentAgency
     // useGetReportDetails,
     // useGetByAgencyReport,
     // usePerform,

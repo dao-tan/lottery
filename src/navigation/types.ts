@@ -198,6 +198,7 @@ export type RootStackParamList = {
   [Paths.TicketDistributionPlanReportAgency]: undefined;
   [Paths.AgencyTicketReturnAtZoneReport]: undefined;
   [Paths.TotalRewardReportAgency]: undefined;
+  [Paths.TicketReturnAtZoneAfterCountingCurrentAgencyReport]: undefined;
 };
 
 

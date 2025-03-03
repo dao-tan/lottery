@@ -167,6 +167,7 @@ import ConsumedReportAgency from "../src/screens/consumed-report-agency/consumed
 import TicketDistributionPlanReportAgency from "../src/screens/ticket-distribution-plan-report-agency/ticket-distribution-plan-report-agency";
 import AgencyTicketReturnAtZoneReport from "../src/screens/agency-ticket-return-at-zone-report/agency-ticket-return-at-zone-report";
 import TotalRewardReportAgency from "@/src/screens/total-reward-report-agency/TotalRewardReportAgency";
+import TicketReturnAtZoneAfterCountingCurrentAgencyReport from "../src/screens/agency-ticket-return-at-zone-after-counting-report-current/agency-ticket-return-at-zone-after-counting-report-current";
 
 
 export const queryClient = new QueryClient({
@@ -430,6 +431,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketDistributionPlanReportAgency} component={TicketDistributionPlanReportAgency} />
                                         {/* Báo cáo nhanh vé trả lại thu hồi */}
                                         <Stack.Screen name={Paths.AgencyTicketReturnAtZoneReport} component={AgencyTicketReturnAtZoneReport} />
+                                        {/* Báo cáo vé trả lại thu hồi tại các khu vực (sau kiểm đếm) - Đại lý */}
+                                        <Stack.Screen name={Paths.TicketReturnAtZoneAfterCountingCurrentAgencyReport} component={TicketReturnAtZoneAfterCountingCurrentAgencyReport} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >
