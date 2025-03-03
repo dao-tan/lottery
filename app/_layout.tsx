@@ -166,6 +166,7 @@ import DetailSummaryCashDepositOrderInternal from "../src/screens/summary-cash-d
 import ConsumedReportAgency from "../src/screens/consumed-report-agency/consumed-report-agency";
 import TicketDistributionPlanReportAgency from "../src/screens/ticket-distribution-plan-report-agency/ticket-distribution-plan-report-agency";
 import AgencyTicketReturnAtZoneReport from "../src/screens/agency-ticket-return-at-zone-report/agency-ticket-return-at-zone-report";
+import TotalRewardReportAgency from "@/src/screens/total-reward-report-agency/TotalRewardReportAgency";
 
 
 export const queryClient = new QueryClient({
@@ -378,6 +379,7 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketPeriodConsumedReport} component={TicketPeriodConsumedReport} />
                                         {/* Báo cáo tổng hợp trả thưởng */}
                                         <Stack.Screen name={Paths.TotalRewardReport} component={TotalRewardReport} />
+                                        <Stack.Screen name={Paths.TotalRewardReportAgency} component={TotalRewardReportAgency} />
                                         {/*Báo cáo vé trúng thưởng bàn giao thẩm định */}
                                         <Stack.Screen name={Paths.TicketRewardTransferAppriseReport} component={TicketRewardTransferAppriseReport} />
                                         {/*Báo cáo tổng hợp vé trúng thưởng nhập kho */}

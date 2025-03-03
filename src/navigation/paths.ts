@@ -184,5 +184,6 @@ export const enum Paths {
   ConsumedReportAgency = "ConsumedReportAgency",
   //Báo cáo phân phối vé xổ số truyền thống
   TicketDistributionPlanReportAgency = "TicketDistributionPlanReportAgency",
-  AgencyTicketReturnAtZoneReport = "AgencyTicketReturnAtZoneReport"
+  AgencyTicketReturnAtZoneReport = "AgencyTicketReturnAtZoneReport",
+  TotalRewardReportAgency = "TotalRewardReportAgency"
 }
