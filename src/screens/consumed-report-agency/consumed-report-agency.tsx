@@ -53,7 +53,7 @@ const ConsumedReportAgency = () => {
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<{ ticketPeriodId: string, agencyId: string }>({ ticketPeriodId: null, agencyId: null });
     const [filterTicketPeriods, setFilterTicketPeriods] = useState<{ ticketPeriodId?: string, agencyId?: string, provinceId?: string, isAgency?: boolean }>({
-        ticketPeriodId: ticketPeriods[0]?.ticketPeriodId, 
+        ticketPeriodId: null, 
         agencyId: null, 
         provinceId: null, 
         isAgency: true

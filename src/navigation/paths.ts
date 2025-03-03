@@ -181,5 +181,6 @@ export const enum Paths {
   DetailCashSummaryOrder = "DetailCashSummaryOrder",
   CreateCashSummaryOrder = "CreateCashSummaryOrder",
   //Báo cáo tiêu thụ
-  ConsumedReportAgency = "ConsumedReportAgency"
+  ConsumedReportAgency = "ConsumedReportAgency",
+  TotalRewardReportAgency = "TotalRewardReportAgency"
 }
