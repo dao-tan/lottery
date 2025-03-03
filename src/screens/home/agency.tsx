@@ -80,6 +80,12 @@ const AgencyScreen = () => {
             path: Paths.TotalRewardReportAgency,
             link: "/total-reward-report-agency"
         },
+        {
+            icon: ScatterChartIcon,
+            label: t('lottery.paymentAdjustmentOrderReport'),
+            path: Paths.PaymentReductionAdjustmentReportAgency,
+            link: "/payment-reduction-adjustment-order-report-agency"
+        },
     ];
     const filteredOptions = filterOptionsBasedOnPermissions({
         options: options,  // Array of options

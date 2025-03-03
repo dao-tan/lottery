@@ -196,6 +196,7 @@ export type RootStackParamList = {
   [Paths.CreateCashSummaryOrder]: { action: Actions, id?: string };
   [Paths.ConsumedReportAgency]: undefined;
   [Paths.TotalRewardReportAgency]: undefined;
+  [Paths.PaymentReductionAdjustmentReportAgency]: undefined;
 };
 
 

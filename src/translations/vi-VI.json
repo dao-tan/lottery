@@ -616,7 +616,8 @@
       "weekendBalance": "Tồn cuối tuần",
       "codeNoteExist": "Mã phiếu chưa tồn tại",
       "consumedReportAgency": "Báo cáo tiêu thụ đại lý",
-      "totalAccumulatedFromBeginOfYear": "Lũy kế từ đầu năm"
+      "totalAccumulatedFromBeginOfYear": "Lũy kế từ đầu năm",
+      "paymentAdjustmentOrderReport": "Báo cáo điều chỉnh giảm trừ thanh toán trả thưởng đại lý"
     },
     "com": {
       "redundant": "Thừa",

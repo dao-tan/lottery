@@ -57,7 +57,8 @@ export const enum Paths {
   DetailReturnCountingTicketResultScreen = "DetailReturnCountingTicketResultScreen",
   CreateReturnCountingTicketResultScreen = "CreateReturnCountingTicketResultScreen",
 
-  ReturnTicketCountingScreen = "ReturnTicketCountingScreen", //Màn hình kiểm đếm vé trả lại
+  ReturnTicketCountingScreen = "ReturnTicketCountingScreen",
+
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   TicketNonConsumedResultReport = 'TicketNonConsumedResultReport',
 
@@ -169,11 +170,11 @@ export const enum Paths {
   DetailSummaryCashDepositOrderInternal = "DetailSummaryCashDepositOrderInternal",
   CreateSummaryCashDepositOrderInternal = "CreateSummaryCashDepositOrderInternal",
   CreateSummaryCashDepositOrderInternalDetail = "CreateCashDepositOrderInternalDetail",
-    //Bảng kê nộp tiền - Nội bộ
+  //Bảng kê nộp tiền - Nội bộ
   SummaryCashPaymentOrderInternal = "SummaryCashPaymentOrderInternal",
   DetailSummaryCashPaymentOrderInternal = "DetailSummaryCashPaymentOrderInternal",
   CreateSummaryCashPaymentOrderInternal = "CreateSummaryCashPaymentOrderInternal",
-  CreateSummaryCashPaymentOrderInternalDetail ="CreateSummaryCashPaymentOrderInternalDetail",
+  CreateSummaryCashPaymentOrderInternalDetail = "CreateSummaryCashPaymentOrderInternalDetail",
   //Bảng kê chi tiền - Nội bộ
   CashPaymentOrderInternal = "CashPaymentOrderInternal",
   //Phiếu tổng hợp bảng kê tiền mặt
@@ -182,5 +183,6 @@ export const enum Paths {
   CreateCashSummaryOrder = "CreateCashSummaryOrder",
   //Báo cáo tiêu thụ
   ConsumedReportAgency = "ConsumedReportAgency",
-  TotalRewardReportAgency = "TotalRewardReportAgency"
+  TotalRewardReportAgency = "TotalRewardReportAgency",
+  PaymentReductionAdjustmentReportAgency = "PaymentReductionAdjustmentReportAgency"
 }
