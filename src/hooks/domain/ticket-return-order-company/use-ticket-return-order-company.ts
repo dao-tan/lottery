@@ -14,6 +14,7 @@ const enum TicketReturnOrderQueryKey {
   getTicketConsumptionResultSummaryReport = 'getTicketConsumptionResultSummaryReport',
   getTicketPeriodConsumedReport = 'getTicketPeriodConsumedReport',
   useGetReturnedTicketZonePeriodReport = 'useGetReturnedTicketZonePeriodReport',
+    useGetReturnedTicketZonePeriodAgencyReport = 'useGetReturnedTicketZonePeriodAgencyReport',
   exportExcelReturnedTicketZonePeriodReport ='exportExcelReturnedTicketZonePeriodReport',
   exportExcelReturnAtZoneReport = 'exportExcelReturnAtZoneReport',
   exportPdfReturnedTicketZonePeriodReport = 'exportPdfReturnedTicketZonePeriodReport',
@@ -133,6 +134,15 @@ const useGetReturnedTicketZonePeriodReport = (query: {
     queryKey: [TicketReturnOrderQueryKey.useGetReturnedTicketZonePeriodReport,query],
     queryFn: () => TicketReturnOrderCompanyService.getReturnedTicketZonePeriodReport(query),
     enabled: !!query.ticketPeriodId,
+  });
+};
+const useGetReturnedTicketZonePeriodAgencyReport = (query: {
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+    }) => {
+  return useQuery({
+    queryKey: [TicketReturnOrderQueryKey.useGetReturnedTicketZonePeriodAgencyReport,query],
+    queryFn: () => TicketReturnOrderCompanyService.getReturnedTicketZonePeriodReport(query),
+    enabled:  !!query.agencyId,
   });
 };
 const useExportExcelReturnedTicketZonePeriodReport = (query: {
@@ -301,6 +311,7 @@ export const useTicketReturnOrderCompany = () => {
     useExportPdfReturnedTicketZonePeriodReportQuery,
     useExportExcelTicketPeriodConsumedReportQuery,
     useExportExcelTicketConsumptionResultSummaryReportQuery,
-    useExportPdfTicketConsumptionResultSummaryReportQuery
+    useExportPdfTicketConsumptionResultSummaryReportQuery,
+    useGetReturnedTicketZonePeriodAgencyReport
   };
 };

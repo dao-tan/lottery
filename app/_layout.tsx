@@ -164,6 +164,8 @@ import CreateSummaryCashPaymentOrderInternal from "../src/screens/summary-cash-p
 import CreateSummaryCashPaymentOrderInternalDetail from "../src/screens/summary-cash-payment-order-internal/createSummaryCashPaymentOrderInternalDetail";
 import DetailSummaryCashDepositOrderInternal from "../src/screens/summary-cash-deposit-order-internal/detailSummaryCashDepositOrderInternal";
 import ConsumedReportAgency from "../src/screens/consumed-report-agency/consumed-report-agency";
+import TicketDistributionPlanReportAgency from "../src/screens/ticket-distribution-plan-report-agency/ticket-distribution-plan-report-agency";
+import AgencyTicketReturnAtZoneReport from "../src/screens/agency-ticket-return-at-zone-report/agency-ticket-return-at-zone-report";
 
 
 export const queryClient = new QueryClient({
@@ -423,11 +425,14 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.DetailCashSummaryOrder} component={DetailCashSummaryOrder} />
                                         <Stack.Screen name={Paths.ConsumedReportAgency} component={ConsumedReportAgency} />
 
+                                        <Stack.Screen name={Paths.TicketDistributionPlanReportAgency} component={TicketDistributionPlanReportAgency} />
+                                        {/* Báo cáo nhanh vé trả lại thu hồi */}
+                                        <Stack.Screen name={Paths.AgencyTicketReturnAtZoneReport} component={AgencyTicketReturnAtZoneReport} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >
                         }
-
                     </SafeAreaView >
                 </GluestackUIProvider >
             </ThemeContext.Provider >

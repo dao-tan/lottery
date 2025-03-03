@@ -83,7 +83,7 @@ const CmInput: React.FC<CmInputProps> = ({
     const handleChange = (val: string | [string, string]) => {
         console.log(val);
 
-        setValue(val.toString());
+        setValue(val == null ? '' : val.toString());
         if (onInputChange) {
             onInputChange(val);
         }

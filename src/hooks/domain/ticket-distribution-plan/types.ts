@@ -117,3 +117,13 @@ export interface TicketDistributionPlanReportRes {
     ticketTypePrice?: number;
     details: TicketDistributionPlanReportRes[];
 }
+export interface TicketDistributionPlanReportAgencyRes {
+    ticketPeriodId?: string;
+    ticketPeriodIdPrevious?: string;
+    ticketTreeQuantity?: number;
+    ticketTreeQuantityPrevious?: number;
+    ticketQuantity?: number;
+    ticketQuantityPrevious?: number;
+    differenceQuantity?: number;
+    rewardDate?: string;
+}

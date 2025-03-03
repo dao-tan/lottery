@@ -35,7 +35,7 @@ export const TicketReturnOrderCompanyService = {
         }))).data.data;
     },
   async getReturnedTicketZonePeriodReport(query : {
-        ticketPeriodId?: string, agencyId?: string, provinceId?: string
+        ticketPeriodId?: string, agencyId?: string, provinceId?: string, isAgency?: boolean
   }) {
         console.log('aaaaaa');
         return (await (apiClient.get<Response<ReturnedTicketZonePeriodReportRes[]>>(`api/company-ticket-return-orders/returned-ticket-zone-period-report`, {

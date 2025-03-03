@@ -12,7 +12,7 @@ import {
     Text,
     VStack,
 } from "../../components/ui";
-import { BarChartIcon, BookCheckIcon, ClipboardCheck, LucideIcon, PieChartIcon, SquareArrowDownLeft, } from "lucide-react-native";
+import { BarChart3Icon, BarChartIcon, BookCheckIcon, ClipboardCheck, LucideFileBarChart2, LucideIcon, PieChartIcon, SquareArrowDownLeft, } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
@@ -71,6 +71,22 @@ const AgencyScreen = () => {
             label: t("lottery.consumedReportAgency"),
             path: Paths.ConsumedReportAgency,
             link: '/consumed-report-agency'
+
+        },
+        //
+        {
+            icon: BarChart3Icon,
+            label: t("lottery.ticketDistributionPlanReportAgency"),
+            path: Paths.TicketDistributionPlanReportAgency,
+            link: '/ticket-distribution-plan-report-agency'
+
+        },
+        //Báo cáo nhanh vé trả lại thu hồi
+        {
+            icon: LucideFileBarChart2,
+            label: t("lottery.quicklyReportReturnedAndRecalledTickets"),
+            path: Paths.AgencyTicketReturnAtZoneReport,
+            link: '/ticket-return-report-agency'
 
         },
     ];

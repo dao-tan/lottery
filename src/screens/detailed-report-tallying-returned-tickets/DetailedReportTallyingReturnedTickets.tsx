@@ -1,5 +1,5 @@
 ﻿import React, { useCallback, useState } from 'react';
-import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
+import { Box, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
@@ -15,16 +15,12 @@ import { Footer } from '@expo/html-elements';
 import { FilterIcon } from 'lucide-react-native';
 import moment from 'moment';
 import { useUser } from '../../hooks';
-import { useCommonCode } from '../../hooks/domain/common-code/use-common-code';
 import { debounce } from 'lodash';
 
 const DetailedReportTallyingReturnedTickets = () => {
     const [showActionsheet, setShowActionsheet] = useState(false)
-    const { useCommonCodeById } = useCommonCode();
-    const { data: statuses, refetch: getZone } = useCommonCodeById('CODE_NUMBER_STATUS')
     const handleClose = () => setShowActionsheet(false);
     const { useGetAllUserQuery } = useUser();
-    const { data: users, isSuccess: isSuccessUser, isLoading: isUserLoading, isError: userError, refetch: getAllUser } = useGetAllUserQuery();
     // @ ------------------ States ------------------ @ //
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<{ codeNumber?: string, ticketPeriodId?: string, statusId?: string, performerId?: string }>(
@@ -44,8 +40,6 @@ const DetailedReportTallyingReturnedTickets = () => {
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetDetailedReportTallyingReturnedTickets } = useTicketReturnCountingScreen()
     const { data: res, error, isLoading, isError, refetch } = useGetDetailedReportTallyingReturnedTickets(params);
-    const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod();
     // @ ------------------ Queries & Mutations ------------------ @ //
 
 
@@ -300,103 +294,6 @@ const DetailedReportTallyingReturnedTickets = () => {
                     }
                 </Footer>
             </VStack>
-
-            {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
-                <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <VStack className=" w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-
-                                        setShowActionsheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
-                            </HStack>
-                            <Text onPress={() => {
-                                setLocalParams((prevParams) => ({
-                                    ...prevParams,
-                                    statusId: null,
-                                    performerId: null,
-                                    ticketPeriodId: null
-                                }));
-                            }}>{t("lottery.reset")}</Text>
-                        </HStack>
-                    </VStack>
-                    <VStack className="py-5 gap-3">
-                        <HStack className="w-full justify-between gap-5 pb-3">
-                            <CmInput
-                                className="flex-1"
-                                label={t("lottery.ticketPeriod")}
-                                type="select"
-                                onInputChange={function (value: string): void {
-                                    setLocalParams(prev => ({
-                                        ...prev,
-                                        ticketPeriodId: value
-                                    }));
-                                }}
-                                defaultValue={localParams.ticketPeriodId}
-                                options={ticketPeriods?.map((e) => ({
-                                    label: e.ticketPeriodId ?? '',
-                                    value: e.ticketPeriodId ?? "",
-                                }))} />
-                            <CmInput
-                                className="flex-1"
-                                label={t("lottery.status")}
-                                defaultValue={localParams.statusId}
-                                type="select"
-                                options={statuses?.map((e) => ({
-                                    label: e.name ?? '',
-                                    value: e.id ?? "",
-                                }))}
-                                onInputChange={function (value: string): void {
-                                    setLocalParams(prev => ({
-                                        ...prev,
-                                        statusId: value
-                                    }));
-                                }}
-                            />
-                        </HStack>
-                        <HStack>
-                            <CmInput
-                                className="flex-1"
-                                label={t("com.performer")}
-                                type="select"
-                                defaultValue={localParams.performerId}
-                                options={users?.map((e) => ({
-                                    label: e.fullName ?? '',
-                                    value: e.id ?? "",
-                                }))}
-                                onInputChange={function (value: string): void {
-                                    setLocalParams(prev => ({
-                                        ...prev,
-                                        performerId: value
-                                    }));
-                                }}
-                            />
-                        </HStack>
-                    </VStack>
-                    <Button
-                        className="w-full mx-10 mt-10  "
-                        size="md"
-                        variant="solid"
-                        onPress={handleFilter}
-                    >
-                        <ButtonText>{t('lottery.choose')}</ButtonText>
-                    </Button>
-                </ActionsheetContent>
-            </Actionsheet>}
-
         </View>
     );
 };

@@ -615,7 +615,14 @@
       "fundBalance": "Tồn quỹ",
       "weekendBalance": "Tồn cuối tuần",
       "codeNoteExist": "Mã phiếu chưa tồn tại",
-      "consumedReportAgency": "Báo cáo tiêu thụ đại lý"
+      "consumedReportAgency": "Báo cáo tiêu thụ đại lý",
+      "increase/decrease(batch)previousPeriod": "Tăng, giảm so kỳ trước (Cây)",
+      "quicklyReportReturnedAndRecalledTickets": "Báo cáo nhanh vé trả lại thu hồi",
+      "byZone": "Theo khu vực",
+      "ticketDistributionPlanReportAgency": "Báo cáo phân phối vé xổ số truyền thống",
+      "paymentAdjustmentOrderReport": "Báo cáo điều chỉnh giảm trừ thanh toán trả thưởng đại lý",
+      "summaryByConsumedTickets": "TỔNG HỢP NHANH THEO VÉ TIÊU THỤ",
+      "ticketReturnByZoneAfterCountingCurrentAgencyReport": "Báo cáo vé trả lại thu hồi tại các khu vực (sau kiểm đếm) - Đại lý"
     },
     "com": {
       "redundant": "Thừa",

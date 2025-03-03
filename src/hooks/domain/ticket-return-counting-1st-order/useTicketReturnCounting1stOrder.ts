@@ -17,6 +17,7 @@ const enum TicketReturnCounting1stOrderQueryKeys {
     getByIdOrQuantity = "getByIdOrQuantity",
     getReportByZone = "getReportByZone",
     exportReportExcelTicketReturnCounting1StOrder = "exportReportExcelTicketReturnCounting1StOrder",
+    getDataQuickReportByZoneAgency = "getDataQuickReportByZoneAgency",
 }
 
 const useGetAllTicketReturnCounting1StOrderQuery = (params?: {
@@ -168,6 +169,13 @@ const useGetDataQuickReportByZone = () => {
         queryFn: () => TicketReturnCounting1stOrderRepo.getDataQuickReportByZone(),
     });
 }
+const useGetDataQuickReportByZoneAgency = (params?: { ticketPeriodId?: string, agencyId?: string }) => {
+    return useQuery({
+        enabled: !!params.agencyId,
+        queryKey: [TicketReturnCounting1stOrderQueryKeys.getDataQuickReportByZoneAgency, params],
+        queryFn: () => TicketReturnCounting1stOrderRepo.getDataQuickReportByZoneAgency(params),
+    });
+}
 // báo cáo nhanh vé trả lại thu hồi tại các khu vực
 const useExportReportExcelTicketReturnCounting1StOrderQuery = (params?: { zoneId?: string }) => {
     return useQuery({
@@ -200,6 +208,7 @@ export const useTicketReturnCounting1StOrder = () => {
         useExportReportExcelTicketReturnCounting1StOrderQuery,
         useCreateTicketReturnOrderMutation,
         useUpdateTicketReturnOrderMutation,
-        useDeleteTicketReturnOrderMutation
+        useDeleteTicketReturnOrderMutation,
+        useGetDataQuickReportByZoneAgency
     }
 }

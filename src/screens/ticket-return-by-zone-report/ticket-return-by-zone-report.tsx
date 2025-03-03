@@ -3,23 +3,19 @@ import { VStack, HStack, Text, Icon, Actionsheet, ActionsheetBackdrop, Actionshe
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
-import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { RootStackParamList } from "@/src/navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 import { t } from "i18next";
 import React, { useCallback, useState } from "react";
 import { View, Pressable, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
-import { ReturnOrderReportParams, TicketReturnCounting2stOrderReportRes } from "../../hooks/domain/ticket-return-counting-2st-order/types";
 import { useTicketReturnCounting2stOrder } from "../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder";
-import { useTicketReturnCounting1StOrder } from "@/src/hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
-import { useCommonCode } from "@/src/hooks/domain/common-code/use-common-code";
 import { useAddress } from "@/src/hooks/domain/address/use-address";
 import { TicketReturnReportByZoneRes } from "@/src/hooks/domain/ticket-return-counting-1st-order/types";
 import { Paths } from '../../navigation/paths';
 import { Footer } from '@expo/html-elements';
-import { FileIcon, FilterIcon, ViewIcon } from 'lucide-react-native';
+import { FileIcon, FilterIcon } from 'lucide-react-native';
 
 const TicketReturnByZoneReportScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();

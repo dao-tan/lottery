@@ -94,4 +94,11 @@ export const TicketReturnCounting1stOrderRepo = {
     async exportReportExcel(params?: { zoneId?: string }) {
         return (await apiClient.get<Response<string>>(`api/ticket-return-counting-1st-orders/export-report-excel`, { params })).data.data;
     },
+    async getDataQuickReportByZoneAgency(params?: { ticketPeriodId?: string, agencyId?: string }) {
+        return (await apiClient.get<Response<TicketReturnQuickReportByZoneRes[]>>(`api/ticket-return-counting-1st-orders/quick-report-by-zone-agency`,
+            {
+                params: { ...params }
+            })
+        ).data.data
+    }
 };

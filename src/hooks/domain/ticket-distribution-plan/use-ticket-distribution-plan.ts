@@ -8,6 +8,7 @@ const enum TicketDistributionPlanQueryKey {
     update = "update",
     getReport = "getReport",
     exportReportExcelTicketDistributionPlan = "exportReportExcelTicketDistributionPlan",
+    getReportByCurrentAgency = 'getReportByCurrentAgency'
 }
 
 const useGetAllTicketDistributionPlanQuery = (params?: SearchParam) => {
@@ -28,7 +29,7 @@ const useTicketDistributionPlanByIdQuery = (id: string) => {
 const useTicketDistributionPlanUpdateMutation = () => {
     const client = useQueryClient();
     return useMutation({
-        mutationFn: ({ id, body }: { id: string, body: TicketDistributionPlanUpdateReq }) => 
+        mutationFn: ({ id, body }: { id: string, body: TicketDistributionPlanUpdateReq }) =>
         TicketDistributionPlanService.update(id, body),
         onSuccess: (_, { id }) => {
             client.invalidateQueries({
@@ -113,16 +114,24 @@ const useExportReportExcelTicketDistributionPlanQuery = (params?: { zoneId?: str
             }
             throw new Error("An unexpected error occurred");
             }
-        }, 
+        },
     });
 };
+const useGetReportByCurrentAgency = (agencyId?: string) => {
+    return useQuery({
+        enabled: !!agencyId,
+        queryKey: [TicketDistributionPlanQueryKey.getReportByCurrentAgency, agencyId],
+        queryFn: () => TicketDistributionPlanService.getReportByCurrentAgency({agencyId}),
+    });
+};
+
 export const useTicketDistributionPlan = () => {
     const client = useQueryClient();
     const invalidateQuery = (queryKeys: TicketDistributionPlanQueryKey[]) =>
         client.invalidateQueries({
             queryKey: queryKeys,
         });
-  
+
     return {
         invalidateQuery,
         useGetAllTicketDistributionPlanQuery,
@@ -131,6 +140,7 @@ export const useTicketDistributionPlan = () => {
         useTicketDistributionPlanCreateMutation,
         useUpdateWorkflowRequestMutation,
         useGetReportTicketDistributionPlanQuery,
-        useExportReportExcelTicketDistributionPlanQuery
+        useExportReportExcelTicketDistributionPlanQuery,
+        useGetReportByCurrentAgency
     };
   };
