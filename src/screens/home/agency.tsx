@@ -102,6 +102,12 @@ const AgencyScreen = () => {
             path: Paths.TicketReturnAtZoneAfterCountingCurrentAgencyReport,
             link: "/ticket-return-by-zone-after-counting-current-agency-report"
         },
+        {
+            icon: ScatterChartIcon,
+            label: t('lottery.paymentAdjustmentOrderReport'),
+            path: Paths.PaymentReductionAdjustmentReportAgency,
+            link: "/payment-reduction-adjustment-order-report-agency"
+        },
     ];
     const filteredOptions = filterOptionsBasedOnPermissions({
         options: options,  // Array of options
