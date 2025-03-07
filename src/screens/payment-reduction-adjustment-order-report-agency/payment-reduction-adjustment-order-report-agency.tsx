@@ -1,9 +1,16 @@
-import { isNullOrWhiteSpace } from "@/src/common/util/util";
+import { isNullOrWhiteSpace, toDotNumberUnit } from "@/src/common/util/util";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { PaymentReductionAdjustmentOrderReportAgencyRes } from "@/src/hooks/domain/payment-reduction-adjustment-order/types";
 import { usePaymentReductionAdjustMentOrder } from "@/src/hooks/domain/payment-reduction-adjustment-order/usePaymentReductionAdjustmentOrder";
 import moment from "moment";
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from 'react';
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
+import MobileHeader from "@/src/components/ui/header/header";
+import { t } from "i18next";
+import { ActivityIndicator, FlatList } from "react-native";
+import Refresh from "@/src/components/ui/error/error";
+import CmInput from "@/src/components/ui/cm-input/cm-input";
+import { FilterIcon } from 'lucide-react-native';
 
 const PaymentReductionAdjustmentReportAgency = () => {
     const [showActionsheet, setShowActionsheet] = useState(false)
@@ -45,7 +52,7 @@ const PaymentReductionAdjustmentReportAgency = () => {
         setParams(localParams);
         setShowActionsheet(false);
     };
-    const [tableData, setTableData] = useState<PaymentReductionAdjustmentOrderReportAgencyRes[]>([]);
+
 
     useEffect(() => {
         if (currentAgency && !isNullOrWhiteSpace(currentAgency.businessAgencyId)) {
@@ -57,7 +64,168 @@ const PaymentReductionAdjustmentReportAgency = () => {
         }
 
     }, [currentAgency]);
-    
+    const totalPrice = () => {
+        if (!res) return;
+        return res.reduce(
+            (total, data) => total + (data.totalAmount || 0),
+            0
+        );
+    }
+    const totalQuantity = () => {
+        if (!res) return;
+        return res.reduce(
+            (total, data) => total + (data.ticketQuantity || 0),
+            0
+        );
+    }
+
+    const renderSummaryItem = ({ item, index }: { item: PaymentReductionAdjustmentOrderReportAgencyRes; index: number }) => (
+        <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
+            {/* <Text className="text-slate-800 font-semibold text-lg"
+            >
+                {index + 1}. {item?.prizeName}
+            </Text> */}
+            <Text
+                className="font-medium text-typography-900 text-lg"
+            >
+                {t('lottery.prizeStructureDetail')}
+            </Text>
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.prize')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                        className='text-typography-900 font-bold italic underline'
+                    >
+                        {item?.prizeName ?? '_'}
+                    </Text>
+                </VStack>
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.value(d)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.prizePrice ? toDotNumberUnit(item?.prizePrice) : '_'}
+                    </Text>
+                </VStack>
+            </HStack>
+            <Text
+                className="font-medium text-typography-900 text-lg"
+            >
+                {t('lottery.ticketRewardNotMeetCondition')}
+            </Text>
+            <HStack className="gap-2">
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.quantity(ticket)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                        className='text-typography-900 font-bold'
+                    >
+                        {item?.ticketQuantity ? toDotNumberUnit(item?.ticketQuantity) : '_'}
+                    </Text>
+                </VStack>
+                <VStack className="flex-1 gap-2">
+                    <Text
+                        className="font-medium text-slate-800"
+                    >
+                        {t('lottery.value(d)')}
+                    </Text>
+                    <Text
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                    >
+                        {item?.totalAmount ? toDotNumberUnit(item?.totalAmount) : '_'}
+                    </Text>
+                </VStack>
+            </HStack>
+            <Text
+                className="font-medium text-typography-900 text-lg"
+            >
+                {t('lottery.remark')}
+            </Text>
+            <Text
+                numberOfLines={1}
+                ellipsizeMode="tail"
+            >
+                {item?.errorTicketTypeName ?? '_'}
+            </Text>
+        </VStack>
+    )
+
+    return (
+        <View className="h-full w-full bg-background-0">
+            <VStack className="pb-2 self-center mb-2 md:mb-2"
+                space="xl">
+                <MobileHeader title={t('lottery.paymentAdjustmentOrderReport')}
+                />
+                <HStack space="md" className="items-center w-full px-4">
+                    <CmInput
+                        className="flex-1"
+                        type="datepicker"
+                        inputText={localParams.startDate ?? ''}
+                        onInputChange={function (value: string): void {
+                            // localParams.startDate = value;
+                            setParams((prev) => ({ ...prev, startDate: value }));
+                            console.log(params);
+                            
+                        }}
+                    />
+                    <CmInput
+                        className="flex-1"
+                        inputText={localParams.endDate ?? ''}
+                        type="datepicker"
+                        placeholder={t("lottery.toDate")}
+                        onInputChange={function (value: string): void {
+                            // localParams.endDate = value;
+                            setParams((prev) => ({ ...prev, endDate: value }));
+                        }}
+                    />
+                </HStack>
+
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={onRefresh} /> : (
+                    res && <FlatList
+                        data={res}
+                        renderItem={renderSummaryItem}
+                        keyExtractor={(item, index) => `${index}`}
+                        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+                    >
+
+                    </FlatList>
+                )}
+                {/* <Footer>
+                    <View className="pt-4  bg-white border-t border-border-300">
+                        {
+                            <HStack className="justify-evenly items-center">
+                                <Pressable onPress={() => navigateToFile('https://uat.quantri.xosobinhphuoc.vn/Exports/BC_Nhanh1739499392468.xlsx')}>
+                                    {<VStack className="gap-2 items-center">
+                                        <Icon as={FileIcon} size='md' />
+                                        <Text className="text-sm">
+                                            {t('lottery.share')}
+                                        </Text>
+                                    </VStack>}
+                                </Pressable>
+                            </HStack>
+                        }
+                    </View>
+                </Footer> */}
+            </VStack>
+        </View>
+    );
 };
 
 export default PaymentReductionAdjustmentReportAgency;
