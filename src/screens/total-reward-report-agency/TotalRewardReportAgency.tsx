@@ -12,6 +12,7 @@ import { PrizeStructureTotalRewardReportRes } from '../../hooks/domain/prize-str
 import { useTicketRewardWorkOrder } from '../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order';
 import moment from 'moment';
 import { useAgency } from '@/src/hooks/domain/agency/use-agency';
+import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
 const sortOrder = [
     'REWARD_TYPE_8',
     'REWARD_TYPE_7',
@@ -26,6 +27,7 @@ const sortOrder = [
     'REWARD_TYPE_KK'
 ];
 const TotalRewardReportAgency = () => {
+    const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
     const [showActionsheet, setShowActionsheet] = useState(false)
     const handleClose = () => setShowActionsheet(false);
     // @ ------------------ States ------------------ @ //
@@ -45,19 +47,31 @@ const TotalRewardReportAgency = () => {
         endDate: moment().endOf('month').toISOString(),
     });
     // @ ------------------ Queries & Mutations ------------------ @ //
+    const { useGetCurrentUserAgencyQuery } = useAgency();
+    const { data: currentAgency, isError: isCurrentAgencyError, error: userAgencyError, isSuccess: isCurrentAgencySuccess } = useGetCurrentUserAgencyQuery()
     const { useTicketTypeByIdQuery } = useTicketType();
     const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
-    const { useGetTotalRewardReport } = useTicketRewardWorkOrder();
-    const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetTotalRewardReport(
+    const { useGetTotalRewardReportAgency } = useTicketRewardWorkOrder();
+    const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetTotalRewardReportAgency(
         params,
     );
-    const { useGetCurrentUserAgencyQuery } = useAgency();
-    const { data: currentAgency, error: currentAgencyErr, isError: isCurrentAgencyError, error: userAgencyError } = useGetCurrentUserAgencyQuery()
     // @ ------------------ Queries & Mutations ------------------ @ //
 
 
 
     // @ ------------------ Hooks ------------------ @ //
+    useEffect(() => {
+        if (isCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
+            setIsDialogOpenUserNotExistAgency(true);
+        }
+        if (isCurrentAgencySuccess && currentAgency) {
+            setParams(prev => ({
+                ...prev,
+                agencyId: currentAgency.businessAgencyId
+            }));
+        }
+    }, [isCurrentAgencyError, isCurrentAgencySuccess]);
+
     const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
@@ -310,7 +324,7 @@ const TotalRewardReportAgency = () => {
                             // localParams.startDate = value;
                             setParams((prev) => ({ ...prev, startDate: value }));
                             console.log(params);
-                            
+
                         }}
                     />
                     <CmInput
@@ -415,7 +429,14 @@ const TotalRewardReportAgency = () => {
                 </ActionsheetContent>
 
             </Actionsheet>}
-
+            <CustomAlertDialog
+                isOpen={isDialogOpenUserNotExistAgency}
+                onClose={() => setIsDialogOpenUserNotExistAgency(false)}
+                title={t('lottery.userIsNotInTheAgent')}
+                description={t('lottery.uerCurrentlyLoggedInIsNotInTheAgent')}
+                cancelText={t('lottery.close')}
+                onCancel={() => { setIsDialogOpenUserNotExistAgency(false) }}
+            />
         </View>
     );
 };

@@ -12,7 +12,7 @@ import {
     Text,
     VStack,
 } from "../../components/ui";
-import { BarChart3Icon, BarChartIcon, BookCheckIcon, ClipboardCheck, LucideFileBarChart2, LucideGanttChart, LucideIcon, PieChartIcon, ScatterChartIcon, SquareArrowDownLeft, } from "lucide-react-native";
+import { BarChart3, BarChart3Icon, BarChartIcon, BookCheckIcon, CalendarHeart, ClipboardCheck, FileLineChartIcon, LucideFileBarChart2, LucideGanttChart, LucideIcon, PieChartIcon, ScatterChartIcon, SquareArrowDownLeft, } from "lucide-react-native";
 import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
@@ -90,7 +90,7 @@ const AgencyScreen = () => {
         },
         //Báo cáo tổng hợp trả thưởng
         {
-            icon: ScatterChartIcon,
+            icon: FileLineChartIcon,
             label: t('lottery.totalRewardReport'),
             path: Paths.TotalRewardReportAgency,
             link: "/total-reward-report-agency"
@@ -102,6 +102,7 @@ const AgencyScreen = () => {
             path: Paths.TicketReturnAtZoneAfterCountingCurrentAgencyReport,
             link: "/ticket-return-by-zone-after-counting-current-agency-report"
         },
+        //Báo cáo điều chỉnh giảm trừ thanh toán trả thưởng đại lý
         {
             icon: ScatterChartIcon,
             label: t('lottery.paymentAdjustmentOrderReport'),

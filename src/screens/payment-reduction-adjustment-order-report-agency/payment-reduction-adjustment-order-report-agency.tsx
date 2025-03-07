@@ -11,10 +11,14 @@ import { ActivityIndicator, FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { FilterIcon } from 'lucide-react-native';
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import { useNavigation } from "expo-router";
+import { RootStackParamList } from "../../navigation/types";
+import { StackNavigationProp } from "@react-navigation/stack";
 
 const PaymentReductionAdjustmentReportAgency = () => {
-    const [showActionsheet, setShowActionsheet] = useState(false)
-    const handleClose = () => setShowActionsheet(false);
+    const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
+    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     // @ ------------------ States ------------------ @ //
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<{ agencyId?: string, startDate?: string, endDate?: string }>(
@@ -29,15 +33,16 @@ const PaymentReductionAdjustmentReportAgency = () => {
         startDate: moment().startOf('month').toISOString(),
         endDate: moment().endOf('month').toISOString(),
     });
-    
+
     // @ ------------------ Queries & Mutations ------------------ @ //
+    const { useGetCurrentUserAgencyQuery } = useAgency();
+    const { data: currentAgency, isError: isCurrentAgencyError, error: userAgencyError, isSuccess: isCurrentAgencySuccess } = useGetCurrentUserAgencyQuery()
+
     const { useGetReportByAgency } = usePaymentReductionAdjustMentOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetReportByAgency(
         params,
     );
-    const { useGetCurrentUserAgencyQuery } = useAgency();
-    const { data: currentAgency, error: currentAgencyErr, isError: isCurrentAgencyError, error: userAgencyError } = useGetCurrentUserAgencyQuery()
-    
+
     // @ ------------------ Hooks ------------------ @ //
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -48,10 +53,6 @@ const PaymentReductionAdjustmentReportAgency = () => {
     }, []);
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
-    const handleFilter = () => {
-        setParams(localParams);
-        setShowActionsheet(false);
-    };
 
 
     useEffect(() => {
@@ -78,6 +79,17 @@ const PaymentReductionAdjustmentReportAgency = () => {
             0
         );
     }
+    useEffect(() => {
+        if (isCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
+            setIsDialogOpenUserNotExistAgency(true);
+        }
+        if (isCurrentAgencySuccess && currentAgency) {
+            setParams(prev => ({
+                ...prev,
+                agencyId: currentAgency.businessAgencyId
+            }));
+        }
+    }, [isCurrentAgencyError, isCurrentAgencySuccess]);
 
     const renderSummaryItem = ({ item, index }: { item: PaymentReductionAdjustmentOrderReportAgencyRes; index: number }) => (
         <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
@@ -182,7 +194,7 @@ const PaymentReductionAdjustmentReportAgency = () => {
                             // localParams.startDate = value;
                             setParams((prev) => ({ ...prev, startDate: value }));
                             console.log(params);
-                            
+
                         }}
                     />
                     <CmInput
@@ -207,23 +219,21 @@ const PaymentReductionAdjustmentReportAgency = () => {
 
                     </FlatList>
                 )}
-                {/* <Footer>
-                    <View className="pt-4  bg-white border-t border-border-300">
-                        {
-                            <HStack className="justify-evenly items-center">
-                                <Pressable onPress={() => navigateToFile('https://uat.quantri.xosobinhphuoc.vn/Exports/BC_Nhanh1739499392468.xlsx')}>
-                                    {<VStack className="gap-2 items-center">
-                                        <Icon as={FileIcon} size='md' />
-                                        <Text className="text-sm">
-                                            {t('lottery.share')}
-                                        </Text>
-                                    </VStack>}
-                                </Pressable>
-                            </HStack>
-                        }
-                    </View>
-                </Footer> */}
+
             </VStack>
+
+            <CustomAlertDialog
+                isOpen={isDialogOpenUserNotExistAgency}
+                onClose={() => {
+                    setIsDialogOpenUserNotExistAgency(false);
+                }}
+                title={t('lottery.userIsNotInTheAgent')}
+                description={t('lottery.uerCurrentlyLoggedInIsNotInTheAgent')}
+                cancelText={t('lottery.close')}
+                onCancel={() => {
+                    setIsDialogOpenUserNotExistAgency(false);
+                }}
+            />
         </View>
     );
 };

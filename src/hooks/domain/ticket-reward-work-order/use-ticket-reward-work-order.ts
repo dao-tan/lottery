@@ -8,7 +8,10 @@ import { SearchTicketRewardWordOrderParam, TicketRewardedWorkOrderCreateReq, Tic
 const enum TicketRewardWorkOrderKey {
   getAllTicketRewardWordOrder = 'getAllTicketRewardWordOrder',
   getTicketRewardWordOrderById = 'getTicketRewardWordOrderById',
-getTotalRewardReport = 'getTotalRewardReport'}
+  getTotalRewardReport = 'getTotalRewardReport',
+  getTotalRewardReportAgency = 'getTotalRewardReportAgency'
+
+}
 
 const useTicketRewardWordOrderByIdQuery = (id: string,) => {
   return useQuery({
@@ -18,18 +21,18 @@ const useTicketRewardWordOrderByIdQuery = (id: string,) => {
 };
 const useGetAllTicketRewardWorkOrderQuery = (param: SearchTicketRewardWordOrderParam) => {
   return useQuery({
-    queryKey: [TicketRewardWorkOrderKey.getAllTicketRewardWordOrder,param],
+    queryKey: [TicketRewardWorkOrderKey.getAllTicketRewardWordOrder, param],
     queryFn: () => TicketRewardWorkOrderService.getAll(param),
   });
 };
 const useUpdateWorkflowRequestMutation = () => {
-    const client = useQueryClient();
+  const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, request }: { id: string, request: TicketRewardedWorkOrderUpdateWorkflowRequestReq}) => {
+    mutationFn: async ({ id, request }: { id: string, request: TicketRewardedWorkOrderUpdateWorkflowRequestReq }) => {
       try {
         const response = await TicketRewardWorkOrderService.updateWorkflowRequest(id, request);
         return response;
-      } catch (error:any) {
+      } catch (error: any) {
         if (error.response?.data?.errors) {
           const errorMessage = error.response.data.errors[0].key;
           throw errorMessage;
@@ -37,8 +40,8 @@ const useUpdateWorkflowRequestMutation = () => {
         throw new Error("An unexpected error occurred");
       }
     },
-      onSuccess: (_, { id }) => {
-        client.invalidateQueries({
+    onSuccess: (_, { id }) => {
+      client.invalidateQueries({
         queryKey: [TicketRewardWorkOrderKey.getTicketRewardWordOrderById, id],
       });
       client.invalidateQueries({
@@ -48,13 +51,13 @@ const useUpdateWorkflowRequestMutation = () => {
   });
 };
 const useUpdateStatusMutation = () => {
-    const client = useQueryClient();
+  const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, req }: { id: string, req: TicketRewardedWorkOrderUpdateStatusReq}) => {
+    mutationFn: async ({ id, req }: { id: string, req: TicketRewardedWorkOrderUpdateStatusReq }) => {
       try {
         const response = await TicketRewardWorkOrderService.updateStatus(id, req);
         return response;
-      } catch (error:any) {
+      } catch (error: any) {
         if (error.response?.data?.errors) {
           const errorMessage = error.response.data.errors[0].key;
           throw errorMessage;
@@ -63,9 +66,9 @@ const useUpdateStatusMutation = () => {
       }
     },
     onSuccess: (_, { id }) => {
-        console.log('id',id);
+      console.log('id', id);
 
-        client.invalidateQueries({
+      client.invalidateQueries({
         queryKey: [TicketRewardWorkOrderKey.getTicketRewardWordOrderById, id],
       });
       client.invalidateQueries({
@@ -75,13 +78,13 @@ const useUpdateStatusMutation = () => {
   });
 };
 const useUpdateTicketRewardWorkOrderMutation = () => {
-    const client = useQueryClient();
+  const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, req }: { id: string, req: TicketRewardedWorkOrderUpdateReq}) => {
+    mutationFn: async ({ id, req }: { id: string, req: TicketRewardedWorkOrderUpdateReq }) => {
       try {
         const response = await TicketRewardWorkOrderService.update(id, req);
         return response;
-      } catch (error:any) {
+      } catch (error: any) {
         console.log(error);
         if (error.response?.data?.errors) {
           const errorMessage = error.response.data.errors[0].key;
@@ -91,8 +94,8 @@ const useUpdateTicketRewardWorkOrderMutation = () => {
       }
     },
 
-      onSuccess: (_, { id }) => {
-        client.invalidateQueries({
+    onSuccess: (_, { id }) => {
+      client.invalidateQueries({
         queryKey: [TicketRewardWorkOrderKey.getTicketRewardWordOrderById, id],
       });
       client.invalidateQueries({
@@ -102,13 +105,13 @@ const useUpdateTicketRewardWorkOrderMutation = () => {
   });
 };
 const useCreateTicketRewardWorkOrderMutation = () => {
-    const client = useQueryClient();
+  const client = useQueryClient();
   return useMutation({
     mutationFn: async (req: TicketRewardedWorkOrderCreateReq) => {
       try {
         const response = await TicketRewardWorkOrderService.add(req);
         return response;
-      } catch (error:any) {
+      } catch (error: any) {
         console.log(error);
         if (error.response?.data?.errors) {
           const errorMessage = error.response.data.errors[0].key;
@@ -118,24 +121,31 @@ const useCreateTicketRewardWorkOrderMutation = () => {
       }
     },
     onError: (error: any) => {
-     // console.error("Error creating ticket reward order:", error.message);
+      // console.error("Error creating ticket reward order:", error.message);
     },
-     onSuccess: () => {
-       client.invalidateQueries({
+    onSuccess: () => {
+      client.invalidateQueries({
         queryKey: [TicketRewardWorkOrderKey.getAllTicketRewardWordOrder],
       });
     },
   });
 };
-const useGetTotalRewardReport = (params?: {ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean}) => {
+const useGetTotalRewardReport = (params?: { ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }) => {
   return useQuery({
-    queryKey: [TicketRewardWorkOrderKey.getTotalRewardReport,params],
+    queryKey: [TicketRewardWorkOrderKey.getTotalRewardReport, params],
     queryFn: () => TicketRewardWorkOrderService.getTotalRewardReport(params),
     enabled: !!params.ticketTypePriceId && !!params.startDate && !!params.endDate,
   });
 };
+const useGetTotalRewardReportAgency = (params?: { ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }) => {
+  return useQuery({
+    queryKey: [TicketRewardWorkOrderKey.getTotalRewardReportAgency, params],
+    queryFn: () => TicketRewardWorkOrderService.getTotalRewardReport(params),
+    enabled: !!params.ticketTypePriceId && !!params.startDate && !!params.endDate && !!params.agencyId,
+  });
+};
 export const useTicketRewardWorkOrder = () => {
-   const client = useQueryClient();
+  const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketRewardWorkOrderKey[]) =>
     client.invalidateQueries({
       queryKey: queryKeys,
@@ -143,12 +153,13 @@ export const useTicketRewardWorkOrder = () => {
   return {
     invalidateQuery,
     useTicketRewardWordOrderByIdQuery,
-  useGetAllTicketRewardWorkOrderQuery,
+    useGetAllTicketRewardWorkOrderQuery,
     useUpdateWorkflowRequestMutation,
-  useUpdateTicketRewardWorkOrderMutation,
-  useCreateTicketRewardWorkOrderMutation,
+    useUpdateTicketRewardWorkOrderMutation,
+    useCreateTicketRewardWorkOrderMutation,
     useUpdateStatusMutation,
-     useGetTotalRewardReport
+    useGetTotalRewardReport,
+    useGetTotalRewardReportAgency
 
   };
 };

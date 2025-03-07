@@ -1,25 +1,18 @@
 ﻿import React, { useCallback, useEffect, useState } from 'react';
-import { Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
+import { Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
-import { ActivityIndicator, FlatList } from "react-native";
+import { FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { isNullOrWhiteSpace, toDotNumberUnit } from "@/src/common/util/util";
-import { TicketReturnCountingByAgencyReportRes } from "@/src/hooks/domain/return-ticket-counting-screen/types";
 import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from 'expo-router';
 import { RootStackParamList } from '../../navigation/types';
-import { useTicketDistributionPlan } from '../../hooks/domain/ticket-distribution-plan/use-ticket-distribution-plan';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
-import moment from 'moment';
-import { useTicketReturnCounting1StOrder } from '../../hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder';
-import { useTicketReturnOrderCompany } from '../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company';
-import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
-import { Footer } from '@expo/html-elements';
 import { CommonActionSheet } from '../../components/ui/common-action-sheet/common-action-sheet';
 import { useTicketReturnCounting2stOrder } from '../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder';
 
@@ -52,9 +45,10 @@ const TicketReturnAtZoneAfterCountingCurrentAgencyReport = () => {
 
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetCurrentUserAgencyQuery } = useAgency();
+    const { data: currentAgency, isError: isCurrentAgencyError, error: userAgencyError, isSuccess: isCurrentAgencySuccess } = useGetCurrentUserAgencyQuery()
+
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isTicketPeriodSuccess, refetch: getTicketPeriod } = userGetAllTicketPeriod();
-    const { data: currentAgency, isError: isCurrentAgencyError, error: userAgencyError, isSuccess: isCurrentAgencySuccess } = useGetCurrentUserAgencyQuery()
 
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetQuickReportZoneCurrentAgency } = useTicketReturnCounting2stOrder()
