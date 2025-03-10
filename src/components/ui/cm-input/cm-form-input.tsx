@@ -149,7 +149,14 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                     )}
                                     contentContainerStyle={{ paddingBottom: 10 }}
                                 />
-
+                                {/* <Button
+                                    className="w-full mx-10 mt-10  "
+                                    size="md"
+                                    variant="solid"
+                                    onPress={() => setIsOpen(false)}
+                                >
+                                    <ButtonText>{t('lottery.close')}</ButtonText>
+                                </Button> */}
                             </SelectContent>
                         </SelectPortal>
                     </Select>

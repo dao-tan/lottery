@@ -28,11 +28,10 @@ const AgencyScreen = () => {
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const options = [
         {
             icon: BookCheckIcon,
-            label: t("lottery.agencyInfo"),
+            label: t("lottery.agency"),
             path: Paths.AgencyInfoScreen,
             link: "/agency-info"
         },

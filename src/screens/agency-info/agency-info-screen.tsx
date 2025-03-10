@@ -251,11 +251,11 @@ const AgencyInfoScreen = () => {
             />
             <CustomAlertDialog
                 isOpen={isDialogOpenUserNotExistAgency}
-                onClose={handleClose}
+                onClose={handleCloseDialog}
                 title={t('lottery.userIsNotInTheAgent')}
                 description={t('lottery.uerCurrentlyLoggedInIsNotInTheAgent')}
                 cancelText={t('lottery.close')}
-                onCancel={() => handleClose}
+                onCancel={() => handleCloseDialog}
             />
         </View >
 

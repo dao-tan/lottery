@@ -13,6 +13,7 @@ import { useTicketTransferExpertise } from '../../hooks/domain/ticket-transfer-e
 import { QuantityByPrizeStructureDetailRes, StubsCompareReportRes } from '../../hooks/domain/ticket-comparison/types';
 import moment from 'moment';
 import { orderBy } from 'lodash';
+import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 const sortOrder = [
     'REWARD_TYPE_8',
     'REWARD_TYPE_7',
@@ -254,7 +255,7 @@ const TicketRewardTransferAppriseReport = () => {
                 </HStack>
 
                 {isLoading || isTicketTypeLoading ? (
-                    <ActivityIndicator className="items-center" size="small" />
+                    <RotatingLogoLoading />
                 ) : isError ? (
                     <Refresh onPress={refetch} />
                 ) : result && result.data && getReportSuccess ? ( // Kiểm tra result trước
@@ -307,6 +308,7 @@ const TicketRewardTransferAppriseReport = () => {
                                 className="flex-1"
                                 label={t("lottery.faceValue")}
                                 type="select"
+                                isShowNotSelectedOption={false}
                                 onInputChange={function (value: string): void {
                                     setParams(prev => ({
                                         ...prev,

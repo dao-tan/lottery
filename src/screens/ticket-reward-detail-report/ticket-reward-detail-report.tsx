@@ -172,6 +172,7 @@ const TicketRewardDetailReportScreen = () => {
                         placeholder={t("lottery.chooseTicketPeriod")}
                         isRequired={true}
                         inputText={typeName}
+                        isShowNotSelectedOption={false}
                         onInputChange={function (value: string): void {
                             // localParams.ticketPeriodId = value;
                             setLocalParams((prev) => ({ ...prev, ticketTypePriceId: value }));

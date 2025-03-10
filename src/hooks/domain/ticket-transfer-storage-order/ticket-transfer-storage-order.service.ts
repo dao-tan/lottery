@@ -1,6 +1,6 @@
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { SearchParam, TicketTransferStorageOrderReq, TicketTransferStorageOrderRes, TicketTransferStorageOrderStatusReq, TicketTransferStorageOrderUpdateWorkflowRequestReq } from "./types";
+import { SearchParam, TicketRewardedTransferStorageReportRes, TicketTransferStorageOrderReq, TicketTransferStorageOrderRes, TicketTransferStorageOrderStatusReq, TicketTransferStorageOrderUpdateWorkflowRequestReq } from "./types";
 
 
 export const TicketTransferStorageOrderService = {
@@ -10,7 +10,7 @@ export const TicketTransferStorageOrderService = {
 
     async getAll(params: SearchParam) {
         return (await apiClient.get<Response<TicketTransferStorageOrderRes[]>>(`api/ticket-transfer-storage-orders`, {
-            params: { ...params } 
+            params: { ...params }
         })).data.data;
     },
 
@@ -44,5 +44,9 @@ export const TicketTransferStorageOrderService = {
 
     async getAllNotInStorageReturn() {
         return(await apiClient.get<Response<TicketTransferStorageOrderRes[]>>('api/ticket-transfer-storage-orders/not-in-storage-return')).data.data;
+    },
+     async   getTicketRewardStockInReport(params: {ticketTypePriceId?: string, startDate?: string, endDate?: string} ) {
+        return (await apiClient.get<Response<TicketRewardedTransferStorageReportRes[]>>('api/ticket-transfer-storage-orders/report', {params})).data.data;
     }
+
 }

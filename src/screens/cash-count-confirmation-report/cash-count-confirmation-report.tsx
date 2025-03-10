@@ -1,25 +1,18 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Box, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, RefreshControl, Text, Textarea, TextareaInput, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import { t, use } from "i18next";
+import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { Footer } from '@expo/html-elements';
-import { FileIcon, FilterIcon } from 'lucide-react-native';
+import { FilterIcon } from 'lucide-react-native';
 import { useCommonCode } from '../../hooks/domain/common-code/use-common-code';
 import { debounce } from 'lodash';
 import { useAgency } from '../../hooks/domain/agency/use-agency';
-import { useCashDepositOrder } from '../../hooks/domain/cash-deposit-order/useCashDepositOrder';
-import { CashDifferenceSummaryReportRes } from '../../hooks/domain/cash-deposit-order/types';
 import { toDotNumberUnit } from '../../common/util/util';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
-import { getDefaultDates } from '../../common/time/time';
 import { CommonActionSheet } from '../../components/ui/common-action-sheet/common-action-sheet';
-import { useNavigation } from 'expo-router';
-import { RootStackParamList } from '../../navigation/types';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { Paths } from '../../navigation/paths';
 import { CmSelectType } from '../../hooks/domain/common-code/types';
 import { useCashCountingOrder } from '../../hooks/domain/cash-counting-order/useCashCountingOrder';
 import { CashCountConfirmationReportRes, CashCountingOrderDetailReq, CashCountingOrderReportParam } from '../../hooks/domain/cash-counting-order/types';
@@ -43,22 +36,10 @@ const CashCountConfirmationReport = () => {
     };
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const { useGetAllAgencyQuery } = useAgency();
-    const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, refetch: getAllAgency } = useGetAllAgencyQuery({ isUsed: true });
+    const { refetch: getAllAgency } = useGetAllAgencyQuery({ isUsed: true });
     const [reason, setReason] = useState<string>(null);
     const [selectedData, setSelectedData] = useState<CashCountConfirmationReportRes>();
     const [idSelected, setIdSelected] = useState<string>();
-    const differenceTypes: CmSelectType[] = [{
-        id: '1',
-        name: 'Thừa',
-    },
-    {
-        id: '2',
-        name: 'Thiếu',
-    },
-    {
-        id: '3',
-        name: 'Giả',
-    }];
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<CashCountingOrderReportParam>(
         {
@@ -81,16 +62,13 @@ const CashCountConfirmationReport = () => {
     // @ ------------------ Queries & Mutations ------------------ @ //
 
     const { useCashCountConfirmationReport, useUpdateCashCountingOrderDetail, useCashCountingOrderDetailByIdAgency } = useCashCountingOrder();
-    const { data: res, error, isLoading: isGetReportLoading, isError, refetch: getReport, isSuccess } = useCashCountConfirmationReport(params);
-    const { data: cashCountingOrderDetailByIdAgencyRes, isSuccess: isCashCountingOrderDetailByIdAgencySuccess, isLoading: isCashCountingOrderDetailByIdAgencyLoading, isError: CashCountingOrderDetailByIdAgencyError, refetch: getCashCountingOrderDetailByIdAgency } = useCashCountingOrderDetailByIdAgency(cashCountingOrderDetailId);
+    const { data: res, isLoading: isGetReportLoading, isError, refetch: getReport } = useCashCountConfirmationReport(params);
+    const { isLoading: isCashCountingOrderDetailByIdAgencyLoading, refetch: getCashCountingOrderDetailByIdAgency } = useCashCountingOrderDetailByIdAgency(cashCountingOrderDetailId);
     const { useCommonCodeById } = useCommonCode();
     const { data: zones, refetch: getZone } = useCommonCodeById('ZONE');
     const { data: status, refetch: getStatus } = useCommonCodeById('CASH_COUNTING_ORDER_DETAILS_STATUS');
     const {
-        mutateAsync: updateCashCountingOrderDetail,
-        isPending: isUpdateCashCountingOrderDetailPending,
-        isSuccess: isUpdateCashCountingOrderDetailSuccess
-    } = useUpdateCashCountingOrderDetail();
+        mutateAsync: updateCashCountingOrderDetail } = useUpdateCashCountingOrderDetail();
     const { useGetCurrentUserQuery } = useUser();
     const { data: userRes, } = useGetCurrentUserQuery();
     // @ ------------------ Hooks ------------------ @ //
@@ -112,15 +90,6 @@ const CashCountConfirmationReport = () => {
         setShowActionsheet(false);
         setFilterActionSheet(false);
     };
-    const debouncedSetTextSearch = useCallback(
-        debounce((value) => {
-            setParams(prev => ({
-                ...prev,
-                codeNumber: value
-            }));
-        }, 300), // 300ms debounce
-        []
-    );
     const sumColumn = (columnName: keyof CashCountConfirmationReportRes) => {
         if (!res || !Array.isArray(res) || res.length === 0) return 0;
 

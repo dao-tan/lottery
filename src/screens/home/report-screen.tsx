@@ -18,7 +18,9 @@ import {
     BarChartBigIcon,
     BarChartHorizontalIcon,
     FilePieChartIcon,
+    FolderDownIcon,
     GanttChartSquareIcon,
+    LucideBarChartHorizontalBig,
     LucideCandlestickChart,
     LucideFileBarChart2,
     LucideIcon,
@@ -119,13 +121,20 @@ const ReportScreen = () => {
             path: Paths.TicketRewardTransferAppriseReport,
             link: "/ticket-transfer-apprise-report"
         },
+        //Báo cáo vé trúng thưởng nhập kho
+        {
+            icon: FolderDownIcon,
+            label: t('lottery.ticketRewardStockInReport'),
+            path: Paths.TicketRewardStockInReport,
+            link: "/ticket-stock-in-report"
+        },
         //Báo cáo tổng hợp vé trúng thưởng nhập kho
-        // {
-        //     icon: LucideBarChartHorizontalBig,
-        //     label: t('lottery.totalTicketRewardStockInReport'),
-        //     path: Paths.TotalTicketStockInReport,
-        //     link: "/total-ticket-stock-in-report"
-        // },
+        {
+            icon: LucideBarChartHorizontalBig,
+            label: t('lottery.totalTicketRewardStockInReport'),
+            path: Paths.TotalTicketStockInReport,
+            link: "/total-ticket-stock-in-report"
+        },
     ];
 
     const filteredOptions = filterOptionsBasedOnPermissions({

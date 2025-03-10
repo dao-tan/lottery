@@ -1,3 +1,5 @@
+import { QuantityByPrizeStructureDetailRes } from "../ticket-comparison/types";
+
 export interface SearchParam{
     textSearch?: string| null;
     startDate?: string| null;
@@ -93,17 +95,15 @@ export interface TicketTransferStorageOrderUpdateWorkflowRequestReq {
     requestId: string | null;
 }
 
-
-// export const mapPaymentOrderDetailResToUpdateReq = (
-//     resList: PaymentOrderDetailRes[]
-// ): PaymentOrderDetailUpdateReq[] => {
-//     console.log('resList',resList);
-
-//     return resList.map((res) => ({
-//         paymentOrderDetailId: res.paymentOrderDetailId,
-//         paymentOrderId: res.paymentOrderId,
-//         incomeExpenditureId: res.incomeExpenditureId,
-//         amount: res.amount ?? null, // Default to null if `amount` is undefined
-//         totalIncomeExpenditureId: res.totalIncomeExpenditureId,
-//     }));
-// };
+export interface TicketRewardedTransferStorageReportRes {
+    ticketRewardedStockInId: string;
+    ticketPeriodId: string;
+    rewardDate: string;
+    prizeStructureDetailId: string;
+    prizeName: string;
+    prizePrice: number;
+    totalAmount: number;
+    quantity?: number;
+    quantityByRewardType: QuantityByPrizeStructureDetailRes[];
+    proportionCompareToRewardPeriod?: number;
+}
