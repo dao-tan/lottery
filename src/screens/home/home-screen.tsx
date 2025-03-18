@@ -751,7 +751,7 @@ const HomeScreen = () => {
                     </View>
                     <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
                         <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                            Kế hoạch vs Thực hiện (Tỷ đồng)
+                            Kế hoạch vs Thực hiện(Tỷ đồng)
                         </Text>
                         <BarChart
                             height={300}

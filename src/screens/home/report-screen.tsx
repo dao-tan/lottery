@@ -207,7 +207,7 @@ const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: str
                         }}
                     >
                         <VStack className="items-center gap-2">
-                            <Box className="bg-blue-100 p-5 rounded-xl border border-border-0">
+                            <Box className="bg-blue-200 p-5 rounded-xl border border-border-0">
                                 <Icon
                                     as={e.icon}
                                     size="2xl"
