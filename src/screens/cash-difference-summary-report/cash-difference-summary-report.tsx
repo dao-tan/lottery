@@ -15,12 +15,13 @@ import { CashDifferenceSummaryReportRes } from '../../hooks/domain/cash-deposit-
 import { toDotNumberUnit } from '../../common/util/util';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 import { getDefaultDates } from '../../common/time/time';
-import { CommonActionSheet } from '../../components/ui/common-action-sheet/common-action-sheet';
 import { useNavigation } from 'expo-router';
 import { RootStackParamList } from '../../navigation/types';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { Paths } from '../../navigation/paths';
 import { CmSelectType } from '../../hooks/domain/common-code/types';
+import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
+import moment from 'moment';
 
 const CashDifferenceSummaryReport = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -56,19 +57,7 @@ const CashDifferenceSummaryReport = () => {
             differenceType: null,
         }
     );
-    const [localParams, setLocalParams] = useState<{
-        start?: string,
-        end?: string,
-        agencyId?: string,
-        differenceType?: string,
-    }>(
-        {
-            start: startOfMonth,
-            end: endOfMonth,
-            agencyId: null,
-            differenceType: null,
-        }
-    );
+
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useCashDifferenceSummaryReport, useExportExcelCashDifferenceSummaryReport } = useCashDepositOrder()
     const { data: res, error, isLoading, isError, refetch } = useCashDifferenceSummaryReport(params);
@@ -86,11 +75,7 @@ const CashDifferenceSummaryReport = () => {
 
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
-    const handleFilter = () => {
-        setParams(localParams);
-        setShowActionsheet(false);
-        setFilterActionSheet(false);
-    };
+
     const debouncedSetTextSearch = useCallback(
         debounce((value) => {
             setParams(prev => ({
@@ -368,112 +353,65 @@ const CashDifferenceSummaryReport = () => {
 
             </VStack>
 
-            <CommonActionSheet isOpen={filterActionSheet} onClose={handleClose}>
-                <VStack className="w-full gap-3 my-3">
-                    <HStack
-                        className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                        space="md"
-                    >
-                        <HStack className="items-center" space="xl">
-                            <Icon onPress={() => {
-                                setShowActionsheet(false)
-                            }} as={ChevronLeftIcon} className="text-slate-900" />
-                            <Text className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
-                        </HStack>
-                        <Text onPress={() => {
-                            setLocalParams((prevParams) => ({
-                                ...prevParams,
-                                agencyId: null,
-                                start: startOfMonth,
-                                end: endOfMonth,
-                            }));
-                            setParams((prevParams) => ({
-                                ...prevParams,
-                                agencyId: null,
-                                start: startOfMonth,
-                                end: endOfMonth,
-                            }));
-                        }}>{t("lottery.reset")}</Text>
-                    </HStack>
-                </VStack>
-                <VStack className="w-full gap-3">
-                    <HStack className="w-full justify-between gap-5 pb-3">
-                        <CmInput
-                            className="flex-1"
-                            label={t("lottery.fromDate")}
-                            type="datepicker"
-                            inputText={localParams.start ?? ''}
-                            onInputChange={function (value: string): void {
-                                localParams.start = value;
-                            }}
-                        />
-                        <CmInput
-                            className="flex-1"
-                            inputText={localParams.end ?? ''}
-                            label={t("lottery.toDate")}
-                            type="datepicker"
-                            onInputChange={function (value: string): void {
-                                localParams.end = value;
-                            }}
-                        />
-                    </HStack>
-                    <HStack className="w-full justify-between gap-5 pb-3">
-                        <CmInput
-                            className="flex-1"
-                            placeholder={t("lottery.selectAgency")}
-                            type="select"
-                            defaultValue={localParams.agencyId}
-                            options={agencies?.map((e) => ({
-                                label: `[${e.businessAgencyId}] ${e.name}`,
-                                value: e.businessAgencyId ?? "",
-                            }))}
-                            onInputChange={function (value: string): void {
-                                setLocalParams(prev => ({
-                                    ...prev,
-                                    agencyId: value
-                                }));
-                            }}
-                        />
-                    </HStack>
-                    <HStack className="w-full justify-between gap-5 pb-3">
-                        <CmInput
-                            className="flex-1"
-                            placeholder={t("lottery.chooseDifferenceType")}
-                            type="select"
-                            defaultValue={localParams.differenceType}
-                            options={differenceTypes?.map((e) => ({
-                                label: `${e.name}`,
-                                value: e.id ?? "",
-                            }))}
-                            onInputChange={function (value: string): void {
-                                setLocalParams(prev => ({
-                                    ...prev,
-                                    differenceType: value
-                                }));
-                            }}
-                        />
-                    </HStack>
-                    <Button
+            <CommonActionSheet isShowReset={true} title={t('com.filterKit')} isOpen={filterActionSheet} onClose={handleClose} onReset={() => {
+                setParams((prevParams) => ({
+                    ...prevParams,
+                    agencyId: null,
+                    start: startOfMonth,
+                    end: endOfMonth,
+                }));
+            }}>
+                <CmInput
+                    className="flex-1"
+                    type="daterangepicker"
+                    inputText={`${moment(params.start).format('DD/MM/YYY')} - ${moment(params.end).format('DD/MM/YYY')}`}
+                    onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                        setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
+                    }}
+                />
+                <CmInput
+                    className="flex-1"
+                    placeholder={t("lottery.selectAgency")}
+                    type="select"
+                    defaultValue={params.agencyId}
+                    options={agencies?.map((e) => ({
+                        label: `[${e.businessAgencyId}] ${e.name}`,
+                        value: e.businessAgencyId ?? "",
+                    }))}
+                    onInputChange={function (value: string): void {
+                        setParams(prev => ({
+                            ...prev,
+                            agencyId: value
+                        }));
+                    }}
+                />
+                <CmInput
+                    className="flex-1"
+                    placeholder={t("lottery.chooseDifferenceType")}
+                    type="select"
+                    defaultValue={params.differenceType}
+                    options={differenceTypes?.map((e) => ({
+                        label: `${e.name}`,
+                        value: e.id ?? "",
+                    }))}
+                    onInputChange={function (value: string): void {
+                        setParams(prev => ({
+                            ...prev,
+                            differenceType: value
+                        }));
+                    }}
+                />
+                {/* <Button
                         className="w-full"
                         size="md"
                         variant="solid"
                         onPress={handleFilter}
                     >
                         <ButtonText>{t('lottery.choose')}</ButtonText>
-                    </Button>
-                </VStack>
-
-
+                    </Button> */}
             </CommonActionSheet>
 
             <CommonActionSheet isOpen={showActionsheet} onClose={handleClose}>
-                <VStack className="w-full gap-3 my-3">
-                    <HStack className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between">
-                        <Pressable onPress={handleClose}>
-                            <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                        </Pressable>
-                    </HStack>
-                </VStack>
                 <VStack className="w-full gap-3 my-3">
 
                     <VStack className="w-full gap-1">
@@ -608,9 +546,9 @@ const CashDifferenceSummaryReport = () => {
                         </HStack>
                     </VStack>
                 </VStack>
-                <Button className="w-full mx-10 mt-10" size="md" variant="solid" onPress={handleClose}>
+                {/* <Button className="w-full mx-10 mt-10" size="md" variant="solid" onPress={handleClose}>
                     <ButtonText>{t('lottery.close')}</ButtonText>
-                </Button>
+                </Button> */}
             </CommonActionSheet>
         </View >
     );

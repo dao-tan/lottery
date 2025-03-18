@@ -33,10 +33,10 @@ interface CmInputProps {
     children?: any;
     isReadOnly?: boolean;
     inputText?: string | null;
-    type?: string;
+    type?: string | "datepicker" | "text" | "textarea" | "select" | 'daterangepicker';
     isRequired?: boolean;
     options?: { label: string; value: string }[];
-    onInputChange?: (value: string | [string, string]) => void;
+    onInputChange?: (value: string) => void;
     onInputRangeCalendarChange?: (fromDate: string, toDate: string) => void;
     keyboardType?: KeyboardTypeOptions;
     isShowNotSelectedOption?: boolean;
@@ -80,7 +80,7 @@ const CmInput: React.FC<CmInputProps> = ({
         }
     }, [inputText]);
 
-    const handleChange = (val: string | [string, string]) => {
+    const handleChange = (val: string) => {
         console.log(val);
 
         setValue(val == null ? '' : val.toString());
@@ -88,28 +88,30 @@ const CmInput: React.FC<CmInputProps> = ({
             onInputChange(val);
         }
     };
-    const handleChangeRangeCalendar = (fromDate: string, toDate: string) => {
-        setValue(`${moment(fromDate).format(formatDate)} - ${moment(toDate).format(formatDate)}`);
-        if (onInputChange) {
-            onInputRangeCalendarChange(fromDate, toDate);
-        }
-    };
+
     const handleDateSelect = (date: string) => {
         const utcDate = new Date(date).toISOString(); // Convert date to UTC format
         handleChange(utcDate); // Cập nhật giá trị vào state
         setCalendarVisible(false); // Đóng lịch
     };
     const handleRangeDateSelect = (date: [string, string]) => {
-        const [fromDate, toDate] = date; // Lấy từng ngày riêng biệt
-        const fromDateUtc = new Date(fromDate).toISOString(); // Convert date to UTC format
-        const toDateUtc = new Date(toDate).toISOString(); // Convert date to UTC format
+        const [fromDate, toDate] = date;
 
-        console.log('From:', fromDate);
-        console.log('To:', toDate);
-        //  handleChange(`${moment(fromDateUtc).format(formatDate)} - ${moment(toDateUtc).format(formatDate)}`)
-        handleChangeRangeCalendar(fromDateUtc, toDateUtc)
-        // setCalendarVisible(false); // Đóng lịch sau khi chọn
+        // Chuyển đổi ngày sang UTC và giữ nguyên dạng `YYYY-MM-DDTHH:mm:ss.sssZ`
+        const utcDate = new Date(fromDate).toISOString();
+        const toDateUtc = new Date(toDate).toISOString(); // 16:59:59.999 UTC
+
+        setValue(`${moment(utcDate).format('DD/MM/YYYY')} - ${moment(toDateUtc).format('DD/MM/YYYY')}`);
+
+        console.log("Start Date:", utcDate);
+        console.log("End Date:", toDateUtc);
+
+        if (onInputRangeCalendarChange) {
+            onInputRangeCalendarChange(utcDate, toDateUtc);
+            setCalendarVisible(false); // Đóng lịch
+        }
     };
+
 
     const handleBlur = () => {
         // Xử lý logic khi ô input mất focus (nếu cần)
@@ -203,11 +205,10 @@ const CmInput: React.FC<CmInputProps> = ({
                 //     </SelectPortal>
                 // </Select>
                 <Select
-                    //  closeOnOverlayClick={true}
                     className={isReadOnly ? "opacity-70" : ""}
                     isDisabled={isReadOnly}
                     onValueChange={(val) => { handleChange(val); setSearchTerm('') }}
-                    selectedValue={options.find((option) => option.value === value)?.label ?? value}
+                    selectedValue={t(options.find((option) => option.value === value)?.label ?? value)}
                 >
                     <SelectTrigger className="w-full justify-between" variant="outline" size="md">
                         <SelectInput placeholder={placeholder} />
@@ -241,7 +242,7 @@ const CmInput: React.FC<CmInputProps> = ({
                                 keyExtractor={(item) => item.value}
                                 renderItem={({ item }) => (
                                     <View className="flex-row items-center">
-                                        <SelectItem label={item.label} value={item.value} />
+                                        <SelectItem label={t(item.label)} value={item.value} />
                                     </View>
                                 )}
                                 contentContainerStyle={{ paddingBottom: 10 }}
@@ -256,7 +257,7 @@ const CmInput: React.FC<CmInputProps> = ({
                         {type === "datepicker" && (
                             <>
                                 <InputField
-                                    className={`text - typography - 900 text - xl`}
+                                    className={`text-typography-900 text-xl`}
                                     value={value ? new Date(value).toLocaleDateString("vi-VN") : ""}
                                     readOnly={true}
                                     placeholder={placeholder}

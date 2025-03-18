@@ -107,7 +107,7 @@ const useGetRewardDetailReport= (query: {start: string, end: string, ticketTypeP
 };
 const useGetRewardAuthorizationReport= (query: {start: string, end: string, ticketTypePriceId: string}) => {
   return useQuery({
-    queryKey: [TicketRewardKey.getRewardAuthorizationReport,query],
+    queryKey: [TicketRewardKey.getRewardAuthorizationReport,query.start, query.end, query.ticketTypePriceId],
     queryFn: () => TicketRewardService.getAuthorizedOfficerReport(query),
   });
 };

@@ -87,8 +87,8 @@ const DepartmentUser: React.FC<DepartmentUserProps> = ({
                         keyExtractor={(item, index) => `${index}`}
                         renderItem={({ item }) => (
                             <HStack className="gap-2 py-2">
-                                <CmInput isRequired={true} isReadOnly={true} defaultValue={item.fullName} className={"flex-1"} label={t('lottery.mr(ms)')} />
-                                <CmInput isReadOnly={true} defaultValue={item.jobTitleName} className={"flex-1"} label={t('lottery.position')} />
+                                <CmInput isRequired={true} isReadOnly={true} inputText={item.fullName} className={"flex-1"} label={t('lottery.mr(ms)')} />
+                                <CmInput isReadOnly={true} inputText={item.jobTitleName} className={"flex-1"} label={t('lottery.position')} />
                             </HStack>
                         )}
                         contentContainerStyle={{ paddingBottom: 10 }}
@@ -109,31 +109,14 @@ const DepartmentUser: React.FC<DepartmentUserProps> = ({
                             className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
                             space="md"
                         >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-                                        setShowActionsheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
-                            </HStack>
-                            <HStack className="items-center">
-                                <Checkbox
-                                    size="md"
-                                    isInvalid={false}
-                                    isDisabled={false}
-                                    isChecked={true}
-                                    // onChange={(value) => setShowActionsheet(value)}
-                                    value=""
-                                >
-                                    <CheckboxIndicator>
-                                        <CheckboxIcon as={CheckIcon} />
-                                    </CheckboxIndicator>
-                                    <CheckboxLabel>{t('lottery.showSelected')}</CheckboxLabel>
-                                </Checkbox>
-                            </HStack>
+                            <Pressable
+                                onPress={() => {
+                                    setShowActionsheet(false)
+                                }}
+                            >
+                                <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                            </Pressable>
+
                         </HStack>
                     </Box>
                     {isUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isUserError) ? <Refresh onPress={getAllUser} /> : <ScrollView className="w-full" scrollEnabled={true}>

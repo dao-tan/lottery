@@ -13,21 +13,42 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 import { t } from "i18next";
 import { FileIcon } from "lucide-react-native";
+import moment from "moment";
 import React, { useEffect, useState } from "react";
 import { View, ActivityIndicator, ScrollView, RefreshControl, Pressable } from "react-native";
+import CustomSegmentedControl from "../../components/ui/CustomSegmentedControl/CustomSegmentedControl";
+import { CmSelectType } from "../../hooks/domain/common-code/types";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const TicketConsumptionResultSummaryReportScreen = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
-    const { useGetTicketConsumptionResultSummaryReport, useExportExcelTicketConsumptionResultSummaryReportQuery } = useTicketReturnOrderCompany();
+    const [selectedMonth] = useState<string>((moment().month() + 1).toString());
+    const [selectedQuarter] = useState<string>(moment().quarter().toString());
+    const [selectedYear] = useState<string>(moment().year().toString());
+    const [listYears] = useState<CmSelectType[]>(Array.from({ length: 5 }, (_, i) => ({
+        id: (moment().year() - i).toString(),
+        name: `Năm ${(moment().year() - i).toString()}`,
+    })));
+    const [listMonths] = useState<CmSelectType[]>(Array.from({ length: 12 }, (_, i) => ({
+        id: (i + 1).toString(),
+        name: `Tháng ${(i + 1).toString()}`,
+    })));
+    const [listQuarters] = useState<CmSelectType[]>([
+        { id: '1', name: t('lottery.1stQuarter') },
+        { id: '2', name: t('lottery.2ndQuarter') },
+        { id: '3', name: t('lottery.3rdQuarter') },
+        { id: '4', name: t('lottery.4thQuarter') },
+    ]);
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" });
-    const [localParams, setLocalParams] = useState<{ ticketPeriodId: string }>({
+    const [localParams, setLocalParams] = useState<{
+        ticketPeriodId?: string,
+        startDate?: string,
+        endDate?: string
+    }>({
         ticketPeriodId: null,
     });
-    const [params, setParams] = useState<{ ticketPeriodId: string }>({
-        ticketPeriodId: null,
+    const { useGetTicketConsumptionResultSummaryReport, useExportExcelTicketConsumptionResultSummaryReportQuery } = useTicketReturnOrderCompany();
 
-    });
     const { data: res, error, isLoading, isError, refetch } = useGetTicketConsumptionResultSummaryReport(
         localParams,
     );
@@ -40,6 +61,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
     const handleSearch = async () => {
         await refetch();
     };
+    const [tabIndex, setTabIndex] = useState(0);
 
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
@@ -74,211 +96,337 @@ const TicketConsumptionResultSummaryReportScreen = () => {
             }
         }
     };
-
     useEffect(() => {
-        if (isGetAllTicketPeriodSuccess && ticketPeriods && ticketPeriods.length > 0) {
-            setLocalParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0].ticketPeriodId.toString() }));
-            setParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0].ticketPeriodId.toString() }));
+        if (ticketPeriods && isGetAllTicketPeriodSuccess) {
+            const now = moment();
+            const closestTicketPeriod = ticketPeriods.reduce((prev, curr) => {
+                return Math.abs(moment(curr.rewardDate).diff(now)) < Math.abs(moment(prev.rewardDate).diff(now))
+                    ? curr
+                    : prev;
+            });
+            setLocalParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
         }
-    }, [isGetAllTicketPeriodSuccess]);
-    // const calculateTotalCounted = (res: TicketReturnCounting2stOrderReportRes[] | undefined) => {
-    //     if (!res || res.length === 0) {
-    //         return 0;
-    //     }
-    //     return res.reduce((total, item) => total + (item.countedQuantity || 0), 0);
-    // };
+    }, [isGetAllTicketPeriodSuccess, ticketPeriods])
+    const onChangeYearMonth = (selectedYear: string, selectedMonth: string) => {
+        if (!selectedYear || !selectedMonth || isNaN(Number(selectedYear)) || isNaN(Number(selectedMonth))) {
+            return;
+        }
+        const year = parseInt(selectedYear, 10);
+        const month = parseInt(selectedMonth, 10) - 1; // Moment.js months are 0-based
+        setLocalParams({
+            ticketPeriodId: null,
+            startDate: moment().year(year).month(month).startOf('month').toISOString(),
+            endDate: moment().year(year).month(month).endOf('month').toISOString(),
+            // type:'month'
+        });
+    }
+    const onChangeYearQuarter = (selectedYear: string, selectedQuarter: string) => {
+        if (!selectedYear || !selectedQuarter || isNaN(Number(selectedYear)) || isNaN(Number(selectedQuarter))) {
+            return;
+        }
 
-    // const totalCounted = calculateTotalCounted(res);
-
+        const year = parseInt(selectedYear, 10);
+        const quarter = parseInt(selectedQuarter, 10);
+        setLocalParams({
+            ticketPeriodId: null,
+            // startDate: moment().year(year).month(quarter).startOf('quarter').toISOString(),
+            // endDate: moment().year(year).month(quarter).endOf('quarter').toISOString(),
+            startDate: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
+            endDate: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
+        });
+    }
+    const onChangeYear = (selectedYear: string) => {
+        if (!selectedYear || isNaN(Number(selectedYear))) {
+            return;
+        }
+        const year = parseInt(selectedYear, 10);
+        setLocalParams({
+            ticketPeriodId: null,
+            startDate: moment().year(year).startOf('year').toISOString(),
+            endDate: moment().year(year).endOf('year').toISOString(),
+        });
+    }
 
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <MobileHeader title={t('lottery.ticketReturnCountingOrderReport')} />
-
-                <VStack space="md" className="items-center w-full px-4">
-                    <CmInput
-                        isReadOnly={isLoading}
-                        className="w-full ios:pb-20 android:pb-10"
-                        type="select"
-                        placeholder={t("lottery.chooseTicketPeriod")}
-                        isRequired={true}
-                        onInputChange={function (value: string): void {
-                            // localParams.ticketPeriodId = value;
-                            setLocalParams((prev) => ({ ...prev, ticketPeriodId: value }));
-                            handleSearch();
+                <MobileHeader title={t('lottery.ticketConsumptionResultSummaryReport')} />
+                <CustomSegmentedControl
+                    values={[t('lottery.byTicketPeriodId'), t('lottery.byMonth'), t('lottery.byQuarter'), t('lottery.byYear')]}
+                    selectedIndex={tabIndex}
+                    onChange={
+                        (index) => {
+                            setTabIndex(index);
+                            const year = moment().year();   // Lấy năm hiện tại
+                            const month = moment().month(); // Lấy tháng hiện tại (0-11, cần +1 nếu cần 1-12)
+                            if (index == 1) {
+                                setLocalParams({
+                                    ticketPeriodId: null,
+                                    startDate: moment().year(year).month(month).startOf('month').toISOString(),
+                                    endDate: moment().year(year).month(month).endOf('month').toISOString(),
+                                });
+                                return;
+                            }
+                            if (index == 0 && ticketPeriods) {
+                                setLocalParams((prev) => ({
+                                    ...prev,
+                                    ticketPeriodId: ticketPeriods[0].ticketPeriodId,
+                                    startDate: null,
+                                    endDate: null,
+                                }));
+                                return;
+                            }
+                            if (index == 2) {
+                                setLocalParams((prev) => ({
+                                    ...prev,
+                                    startDate: moment().year(year).month(selectedQuarter).startOf('quarter').toISOString(),
+                                    endDate: moment().year(year).month(selectedQuarter).endOf('quarter').toISOString(),
+                                    ticketPeriodId: null
+                                }));
+                                return;
+                            }
+                            if (index == 3) {
+                                setLocalParams({
+                                    startDate: moment().year(year).month(selectedQuarter).startOf('year').toISOString(),
+                                    endDate: moment().year(year).month(selectedQuarter).endOf('year').toISOString(),
+                                    ticketPeriodId: null
+                                });
+                                return;
+                            }
                         }}
-                        defaultValue={localParams.ticketPeriodId}
+                />
+                <VStack className='w-full px-3'>
+                    {tabIndex == 0 && <CmInput
+                        className="w-full"
+                        // label={t("lottery.ticketPeriod")}
+                        isShowNotSelectedOption={false}
+                        type="select"
+                        inputText={localParams.ticketPeriodId}
                         options={ticketPeriods?.map((e) => ({
-                            label: e.ticketPeriodId.toString(),
+                            label: e.ticketPeriodId ?? "",
                             value: e.ticketPeriodId ?? "",
                         }))}
-                    />
+                        onInputChange={function (value: string): void {
+                            setLocalParams((prev) => ({ ...prev, ticketPeriodId: value }));
+                        }}
+                    />}
+                    {tabIndex == 1 && <HStack className='w-full gap-2'>
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearMonth(value, selectedMonth);
+                            }}
+                        />
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedMonth}
+                            options={listMonths?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearMonth(selectedYear, value);
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 2 && <HStack className='w-full gap-2'>
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearQuarter(value, selectedMonth);
+                            }}
+                        />
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedQuarter}
+                            options={listQuarters?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearQuarter(selectedYear, value);
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 3 &&
+                        <CmInput
+                            className="w-full"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYear(value);
+                            }}
+                        />}
+
                 </VStack>
-
-
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                         <VStack className="gap-5 px-4">
-                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <VStack>
-                                    <Text
-                                        className="text-typography-900 text-base font-semibold text-md"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        SL vé in ấn
+                            <VStack className="border border-border-300 rounded-lg px-4 py-3 justify-between gap-3" space="sm">
+                                <Text
+                                    className="text-typography-900 text-base font-semibold text-md"
+                                    numberOfLines={2}
+                                    ellipsizeMode="tail"
+                                >
+                                    SL vé in ấn
+                                </Text>
+                                <HStack className="items-center flex-wrap">
+                                    <Text className="text-base text-secondary-400 font-medium">
+                                        {t('lottery.amount(ticket)')}:
                                     </Text>
-                                    <VStack className="justify-between" space="md" reversed={false} >
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.amount(ticket)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalPrintedQuantity)}
-                                            </Text>
-                                        </HStack>
+                                    <Text className="text-base text-black font-medium">
+                                        {res.totalPrintedQuantity ? toDotNumberUnit(res.totalPrintedQuantity) : '_'}
+                                    </Text>
+                                </HStack>
 
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.price(tax)(vnd)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalPrintedAmount)}
-                                            </Text>
-                                        </HStack>
-                                    </VStack>
-                                </VStack>
+                                <HStack className="items-center flex-wrap">
+                                    <Text className="text-base text-secondary-400 font-medium">
+                                        {t('lottery.price(tax)(vnd)')}:
+                                    </Text>
+                                    <Text className="text-base text-black font-medium">
+                                        {res.totalPrintedAmount ? toDotNumberUnit(res.totalPrintedAmount) : '_'}
+                                    </Text>
+                                </HStack>
                             </VStack>
 
                             {/* SL vé chưa đưa vào lưu thông (vé tồn kho) */}
-                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <VStack>
-                                    <Text
-                                        className="text-typography-900 text-base font-semibold text-md"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        SL vé chưa đưa vào lưu thông (vé tồn kho)
-                                    </Text>
-                                    <VStack className="justify-between" space="md" reversed={false} >
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.amount(ticket)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalStockQuantity)}
-                                            </Text>
-                                        </HStack>
+                            <VStack className="border border-border-300 rounded-lg px-4 py-3 justify-between gap-3" space="sm">
+                                <Text
+                                    className="text-typography-900 text-base font-semibold text-md"
+                                    numberOfLines={2}
+                                    ellipsizeMode="tail"
+                                >
+                                    SL vé chưa đưa vào lưu thông (vé tồn kho)
+                                </Text>
+                                <VStack className="justify-between" space="md" reversed={false} >
+                                    <HStack className="items-center flex-wrap">
+                                        <Text className="text-base text-secondary-400 font-medium">
+                                            {t('lottery.amount(ticket)')}:
+                                        </Text>
+                                        <Text className="text-base text-black font-medium">
+                                            {res.totalStockQuantity ? toDotNumberUnit(res.totalStockQuantity) : '_'}
+                                        </Text>
+                                    </HStack>
 
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.price(tax)(vnd)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalStockAmount)}
-                                            </Text>
-                                        </HStack>
-                                    </VStack>
+                                    <HStack className="items-center flex-wrap">
+                                        <Text className="text-base text-secondary-400 font-medium">
+                                            {t('lottery.price(tax)(vnd)')}:
+                                        </Text>
+                                        <Text className="text-base text-black font-medium">
+                                            {res.totalStockAmount ? toDotNumberUnit(res.totalStockAmount) : '_'}
+                                        </Text>
+                                    </HStack>
                                 </VStack>
                             </VStack>
 
                             {/* SL vé đưa vào lưu thông (vé phát hành) */}
-                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <VStack>
-                                    <Text
-                                        className="text-typography-900 text-base font-semibold text-md"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        SL vé đưa vào lưu thông (vé phát hành)
-                                    </Text>
-                                    <VStack className="justify-between" space="md" reversed={false} >
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.amount(ticket)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalStockOutQuantity)}
-                                            </Text>
-                                        </HStack>
+                            <VStack className="border border-border-300 rounded-lg px-4 py-3 justify-between gap-3" space="sm">
+                                <Text
+                                    className="text-typography-900 text-base font-semibold text-md"
+                                    numberOfLines={2}
+                                    ellipsizeMode="tail"
+                                >
+                                    SL vé đưa vào lưu thông (vé phát hành)
+                                </Text>
+                                <VStack className="justify-between" space="md" reversed={false} >
+                                    <HStack className="items-center flex-wrap">
+                                        <Text className="text-base text-secondary-400 font-medium">
+                                            {t('lottery.amount(ticket)')}:
+                                        </Text>
+                                        <Text className="text-base text-black font-medium">
+                                            {res.totalStockOutQuantity ? toDotNumberUnit(res.totalStockOutQuantity) : '_'}
+                                        </Text>
+                                    </HStack>
 
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.price(tax)(vnd)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalStockOutAmount)}
-                                            </Text>
-                                        </HStack>
-                                    </VStack>
+                                    <HStack className="items-center flex-wrap">
+                                        <Text className="text-base text-secondary-400 font-medium">
+                                            {t('lottery.price(tax)(vnd)')}:
+                                        </Text>
+                                        <Text className="text-base text-black font-medium">
+                                            {res.totalStockOutAmount ? toDotNumberUnit(res.totalStockOutAmount) : '_'}
+                                        </Text>
+                                    </HStack>
                                 </VStack>
                             </VStack>
 
                             {/* SL vé đã phát hành không tiêu thụ hết (vé ế) */}
-                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <VStack>
-                                    <Text
-                                        className="text-typography-900 text-base font-semibold text-md"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        SL vé đã phát hành không tiêu thụ hết (vé ế)
-                                    </Text>
-                                    <VStack className="justify-between" space="md" reversed={false} >
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.amount(ticket)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalReturnedQuantity)}
-                                            </Text>
-                                        </HStack>
+                            <VStack className="border border-border-300 rounded-lg px-4 py-3 justify-between gap-3" space="sm">
+                                <Text
+                                    className="text-typography-900 text-base font-semibold text-md"
+                                    numberOfLines={2}
+                                    ellipsizeMode="tail"
+                                >
+                                    SL vé đã phát hành không tiêu thụ hết (vé ế)
+                                </Text>
+                                <VStack className="justify-between" space="md" reversed={false} >
+                                    <HStack className="items-center flex-wrap">
+                                        <Text className="text-base text-secondary-400 font-medium">
+                                            {t('lottery.amount(ticket)')}:
+                                        </Text>
+                                        <Text className="text-base text-black font-medium">
+                                            {toDotNumberUnit(res.totalReturnedQuantity)}
+                                        </Text>
+                                    </HStack>
 
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.price(tax)(vnd)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalReturnedAmount)}
-                                            </Text>
-                                        </HStack>
-                                    </VStack>
+                                    <HStack className="items-center flex-wrap">
+                                        <Text className="text-base text-secondary-400 font-medium">
+                                            {t('lottery.price(tax)(vnd)')}:
+                                        </Text>
+                                        <Text className="text-base text-black font-medium">
+                                            {toDotNumberUnit(res.totalReturnedAmount)}
+                                        </Text>
+                                    </HStack>
                                 </VStack>
                             </VStack>
 
                             {/* SL vé tiêu thụ */}
-                            <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
-                                <VStack>
-                                    <Text
-                                        className="text-typography-900 text-base font-semibold text-md"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        SL vé tiêu thụ
-                                    </Text>
-                                    <VStack className="justify-between" space="md" reversed={false} >
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.amount(ticket)')}:
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalConsumedQuantity)}
-                                            </Text>
-                                        </HStack>
+                            <VStack className="border border-border-300 rounded-lg px-4 py-3 justify-between gap-3" space="sm">
+                                <Text
+                                    className="text-typography-900 text-base font-semibold text-md"
+                                    numberOfLines={2}
+                                    ellipsizeMode="tail"
+                                >
+                                    SL vé tiêu thụ
+                                </Text>
+                                <VStack className="justify-between" space="md" reversed={false} >
+                                    <HStack className="items-center flex-wrap">
+                                        <Text className="text-base text-secondary-400 font-medium">
+                                            {t('lottery.amount(ticket)')}:
+                                        </Text>
+                                        <Text className="text-base text-black font-medium">
+                                            {toDotNumberUnit(res.totalConsumedQuantity)}
+                                        </Text>
+                                    </HStack>
 
-                                        <HStack className="items-center flex-wrap">
-                                            <Text className="text-base text-secondary-400 font-medium">
-                                                {t('lottery.price(tax)(vnd)')} :
-                                            </Text>
-                                            <Text className="text-base text-black font-medium">
-                                                {toDotNumberUnit(res.totalConsumedAmount)}
-                                            </Text>
-                                        </HStack>
-                                    </VStack>
+                                    <HStack className="items-center flex-wrap">
+                                        <Text className="text-base text-secondary-400 font-medium">
+                                            {t('lottery.price(tax)(vnd)')} :
+                                        </Text>
+                                        <Text className="text-base text-black font-medium">
+                                            {toDotNumberUnit(res.totalConsumedAmount)}
+                                        </Text>
+                                    </HStack>
                                 </VStack>
                             </VStack>
                         </VStack>

@@ -14,6 +14,8 @@ import { QuantityByPrizeStructureDetailRes, StubsCompareReportRes } from '../../
 import moment from 'moment';
 import { orderBy } from 'lodash';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
+import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
+import { CmSelectType } from '../../hooks/domain/common-code/types';
 const sortOrder = [
     'REWARD_TYPE_8',
     'REWARD_TYPE_7',
@@ -28,8 +30,23 @@ const sortOrder = [
     'REWARD_TYPE_KK'
 ];
 const TicketRewardTransferAppriseReport = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
-    const [showActionsheet, setShowActionsheet] = useState(false)
+    const [selectedMonth] = useState<string>((moment().month() + 1).toString());
+    const [selectedQuarter] = useState<string>(moment().quarter().toString());
+    const [selectedYear] = useState<string>(moment().year().toString());
+    const [listYears] = useState<CmSelectType[]>(Array.from({ length: 5 }, (_, i) => ({
+        id: (moment().year() - i).toString(),
+        name: `Năm ${(moment().year() - i).toString()}`,
+    })));
+    const [listMonths] = useState<CmSelectType[]>(Array.from({ length: 12 }, (_, i) => ({
+        id: (i + 1).toString(),
+        name: `Tháng ${(i + 1).toString()}`,
+    })));
+    const [listQuarters] = useState<CmSelectType[]>([
+        { id: '1', name: t('lottery.1stQuarter') },
+        { id: '2', name: t('lottery.2ndQuarter') },
+        { id: '3', name: t('lottery.3rdQuarter') },
+        { id: '4', name: t('lottery.4thQuarter') },
+    ]); const [showActionsheet, setShowActionsheet] = useState(false)
     const [showDetail, setShowDetail] = useState(false)
 
     const handleClose = () => {
@@ -38,18 +55,15 @@ const TicketRewardTransferAppriseReport = () => {
     };
     // @ ------------------ States ------------------ @ //
     const [refreshing, setRefreshing] = useState(false);
+    const [tabIndex, setTabIndex] = useState(0);
     const [params, setParams] = useState<{ start?: string, end?: string, ticketTypePriceId?: string }>(
         {
             ticketTypePriceId: null,
-            start: startOfMonth,
-            end: endOfMonth,
+            start: moment().startOf('week').toISOString(),
+            end: moment().endOf('week').toISOString(),
         }
     );
-    const [localParams, setLocalParams] = useState<{ start?: string, end?: string, ticketTypePriceId?: string }>({
-        ticketTypePriceId: null,
-        start: startOfMonth,
-        end: endOfMonth,
-    });
+
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetTransferExpertiseReports } = useTicketTransferExpertise();
     const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetTransferExpertiseReports(
@@ -78,12 +92,11 @@ const TicketRewardTransferAppriseReport = () => {
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
     const handleFilter = () => {
-        setParams(localParams);
+        //   setParams(localParams);
         setShowActionsheet(false);
     };
     useEffect(() => {
         if (ticketTypePrices || isGetByTicketTypeIdSuccess) {
-            setLocalParams((prev) => ({ ...prev, ticketTypePriceId: ticketTypePrices[0]?.ticketTypePriceId }));
             setParams((prev) => ({ ...prev, ticketTypePriceId: ticketTypePrices[0]?.ticketTypePriceId }));
 
         }
@@ -126,7 +139,6 @@ const TicketRewardTransferAppriseReport = () => {
     useEffect(() => {
         if (res && getReportSuccess) {
             let data = generateDynamicColumns(res);
-            console.log('data', data);
             setResult(data);
         }
     }, [getReportSuccess, res])
@@ -143,6 +155,45 @@ const TicketRewardTransferAppriseReport = () => {
         }
 
         return foundReward.quantity;
+    }
+    const onChangeYearMonth = (selectedYear: string, selectedMonth: string) => {
+        if (!selectedYear || !selectedMonth || isNaN(Number(selectedYear)) || isNaN(Number(selectedMonth))) {
+            return;
+        }
+        const year = parseInt(selectedYear, 10);
+        const month = parseInt(selectedMonth, 10) - 1; // Moment.js months are 0-based
+
+        setParams((prev) => ({
+            ...prev,
+            startDate: moment().year(year).month(month).startOf('month').toISOString(),
+            endDate: moment().year(year).month(month).endOf('month').toISOString(),
+        }));
+    }
+    const onChangeYearQuarter = (selectedYear: string, selectedQuarter: string) => {
+        if (!selectedYear || !selectedQuarter || isNaN(Number(selectedYear)) || isNaN(Number(selectedQuarter))) {
+            return;
+        }
+
+        const year = parseInt(selectedYear, 10);
+        const quarter = parseInt(selectedQuarter, 10);
+
+        setParams((prev) => ({
+            ...prev,
+            startDate: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
+            endDate: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
+        }));
+    }
+    const onChangeYear = (selectedYear: string) => {
+        if (!selectedYear || isNaN(Number(selectedYear))) {
+            return;
+        }
+        const year = parseInt(selectedYear, 10);
+
+        setParams((prev) => ({
+            ...prev,
+            startDate: moment().year(year).startOf('year').toISOString(),
+            endDate: moment().year(year).endOf('year').toISOString(),
+        }));
     }
     const renderSummaryItem = ({ item, index }: { item: StubsCompareReportRes; index: number }) => (
         <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
@@ -210,8 +261,6 @@ const TicketRewardTransferAppriseReport = () => {
             </Text>
             <Text onPress={() => {
                 setSelected(item);
-                console.log(item.quantityByRewardType);
-
                 setShowDetail(true)
             }} className="font-medium text-primary underline text-sm"
             >
@@ -232,28 +281,135 @@ const TicketRewardTransferAppriseReport = () => {
                         </Pressable>
                     }
                 />
-                <HStack space="md" className="items-center w-full px-4">
-                    <CmInput
-                        className="flex-1"
-                        type="datepicker"
-                        inputText={localParams.start ?? ''}
-                        onInputChange={function (value: string): void {
-                            // localParams.startDate = value;
-                            setParams((prev) => ({ ...prev, start: value }));
-                        }}
-                    />
-                    <CmInput
-                        className="flex-1"
-                        inputText={localParams.end ?? ''}
-                        type="datepicker"
-                        placeholder={t("lottery.toDate")}
-                        onInputChange={function (value: string): void {
-                            // localParams.endDate = value;
-                            setParams((prev) => ({ ...prev, end: value }));
-                        }}
-                    />
-                </HStack>
+                <CustomSegmentedControl
+                    values={[t('lottery.byWeek'), t('lottery.byMonth'), t('lottery.byQuarter'), t('lottery.byYear')]}
+                    selectedIndex={tabIndex}
+                    onChange={
+                        (index) => {
+                            setTabIndex(index);
+                            const year = moment().year();   // Lấy năm hiện tại
+                            const month = moment().month(); // Lấy tháng hiện tại (0-11, cần +1 nếu cần 1-12)
+                            if (index == 1) {
+                                setParams((prev) => ({
+                                    ...prev,
+                                    start: moment().year(year).month(month).startOf('month').toISOString(),
+                                    end: moment().year(year).month(month).endOf('month').toISOString(),
+                                }));
+                                return;
+                            }
+                            if (index == 0 && ticketTypePrices) {
+                                setParams((prev) => ({
+                                    ...prev,
+                                    start: moment().year(year).month(month).startOf('week').toISOString(),
+                                    end: moment().year(year).month(month).endOf('week').toISOString(),
+                                }));
+                                return;
+                            }
+                            if (index == 2) {
+                                setParams((prev) => ({
+                                    ...prev,
+                                    start: moment().year(year).month(selectedQuarter).startOf('quarter').toISOString(),
+                                    end: moment().year(year).month(selectedQuarter).endOf('quarter').toISOString(),
+                                }));
+                                return;
+                            }
+                            if (index == 3) {
 
+                                setParams((prev) => ({
+                                    ...prev,
+                                    start: moment().year(year).month(selectedQuarter).startOf('year').toISOString(),
+                                    end: moment().year(year).month(selectedQuarter).endOf('year').toISOString(),
+                                }));
+                                return;
+                            }
+                        }}
+                />
+                {/* <HStack space="md" className="items-center w-full px-4">
+                    <CmInput
+                        className="flex-1"
+                        type="daterangepicker"
+                        inputText={`${moment(params.start).format('DD/MM/YYY')} - ${moment(params.end).format('DD/MM/YYY')}`}
+                        onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                            setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
+                        }}
+                    />
+                </HStack> */}
+                <HStack className='w-full px-3'>
+                    {tabIndex == 0 && <CmInput
+                        className="flex-1"
+                        type="daterangepicker"
+                        inputText={`${moment(params.start).format('DD/MM/YYY')} - ${moment(params.end).format('DD/MM/YYY')}`}
+                        onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                            setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
+                        }}
+                    />}
+                    {tabIndex == 1 && <HStack className='w-full gap-2'>
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearMonth(value, selectedMonth);
+                            }}
+                        />
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedMonth}
+                            options={listMonths?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearMonth(selectedYear, value);
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 2 && <HStack className='w-full gap-2'>
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearQuarter(value, selectedMonth);
+                            }}
+                        />
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedQuarter}
+                            options={listQuarters?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearQuarter(selectedYear, value);
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 3 &&
+                        <CmInput
+                            className="w-full"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYear(value);
+                            }}
+                        />}
+
+                </HStack>
                 {isLoading || isTicketTypeLoading ? (
                     <RotatingLogoLoading />
                 ) : isError ? (
@@ -292,14 +448,6 @@ const TicketRewardTransferAppriseReport = () => {
                                 </Pressable>
                                 <Text className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
                             </HStack>
-                            <Text onPress={() => {
-                                setLocalParams((prevParams) => ({
-                                    ...prevParams,
-                                    startDate: startOfMonth,
-                                    endDate: endOfMonth,
-
-                                }));
-                            }}>{t("lottery.reset")}</Text>
                         </HStack>
                     </VStack>
                     <VStack className="py-5 gap-2">
@@ -323,14 +471,6 @@ const TicketRewardTransferAppriseReport = () => {
                         </HStack>
 
                     </VStack>
-                    <Button
-                        className="w-full mx-10 mt-10  "
-                        size="md"
-                        variant="solid"
-                        onPress={handleFilter}
-                    >
-                        <ButtonText>{t('lottery.choose')}</ButtonText>
-                    </Button>
                 </ActionsheetContent>
             </Actionsheet>}
             {showDetail && <Actionsheet isOpen={showDetail} onClose={handleClose}>

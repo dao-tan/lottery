@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -6,9 +6,6 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
-    Avatar,
-    AvatarFallbackText,
-    AvatarImage,
     Box,
     Button,
     ButtonText,
@@ -18,49 +15,34 @@ import {
     Pressable,
     ScrollView,
     Text,
-    VStack, Image,
+    VStack,
     RefreshControl
 } from "../../components/ui";
 import {
     BarChart2Icon,
-    BarChart4Icon,
-    BarChartBigIcon,
     BarChartIcon,
-    BookCheckIcon,
-    BookOpenIcon,
-    CircleDollarSign,
     CircleDollarSignIcon,
-    CircuitBoard,
     CircuitBoardIcon,
-    ClipboardPenIcon,
-    CreditCardIcon,
     FolderSyncIcon,
     GemIcon,
-    LayoutDashboardIcon,
     LucideIcon,
-    MonitorCheckIcon,
-    MonitorIcon,
     ReceiptIcon,
     TruckIcon,
-    WarehouseIcon,
 } from "lucide-react-native";
-import { useUser } from "@/src/hooks";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { API_URL } from "../../services/instance";
 import * as Updates from 'expo-updates';
-import { ChildElement } from "../../hooks/domain/menu-page/types";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 
 const BudgetScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    const { useGetCurrentUserQuery } = useUser();
-    const { data: userRes, } = useGetCurrentUserQuery();
+    // const { useGetCurrentUserQuery } = useUser();
+    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         {
             icon: CircleDollarSignIcon,
@@ -147,7 +129,7 @@ const BudgetScreen = () => {
     }, []);
     return (
         <VStack className="p-4 h-full gap-4">
-            <HStack className="justify-between items-center" >
+            {/* <HStack className="justify-between items-center" >
                 <HStack space="md">
                     <Avatar size="md" >
                         <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
@@ -163,7 +145,7 @@ const BudgetScreen = () => {
                         <Text>{userRes?.email}</Text>
                     </VStack>
                 </HStack>
-            </HStack>
+            </HStack> */}
             <ScrollView refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }>

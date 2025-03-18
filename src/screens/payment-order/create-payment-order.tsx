@@ -70,6 +70,7 @@ import moment from "moment";
 import { toDotNumberUnit } from "@/src/common/util/util";
 import { sumBy } from "lodash";
 import { Platform } from "react-native";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -1013,7 +1014,7 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
                         style={{ flex: 1 }}>
                         <VStack className="h-full w-full bg-background-0">
-                            {isAgencyLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                            {isAgencyLoading ? <RotatingLogoLoading /> : (isError || isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
                                 <ScrollView showsVerticalScrollIndicator={false}
                                     contentContainerStyle={{
                                         paddingBottom: 160,

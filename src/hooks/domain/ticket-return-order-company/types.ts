@@ -69,6 +69,7 @@ export interface TicketReturnAtZoneByPeriodReportRes {
     orderIndex?: number;
     details?: TicketReturnAtZoneByPeriodReportRes[];
 }
+
 export interface TicketConsumptionResultSummaryReportRes {
     totalPrintedQuantity: number;
     totalPrintedAmount: number;

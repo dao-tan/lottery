@@ -13,6 +13,8 @@ export const CashFlowStatementRepo = {
         return (await apiClient.post<Response<CashFlowStatementRes>>('api/cash-flow-statement', body)).data.data;
     },
     async update(id: string, body: CashFlowStatementReq) {
+        console.log('body', body);
+
         return (await apiClient.put<Response<CashFlowStatementRes>>(`api/cash-flow-statement/${encodeURIComponent(id)}`, body)).data.data;
     },
     async delete(id: string) {
@@ -51,5 +53,6 @@ export const CashFlowStatementRepo = {
 
     async updateWorkflowRequest(id: string, request: CashFlowStatementWorkflowUpdateReq) {
         return (await apiClient.put<Response<CashFlowStatementRes>>(`api/cash-flow-statement/${encodeURIComponent(id)}/workflow-request`, request)).data.data;
-    }
+    },
+
 };

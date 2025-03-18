@@ -113,11 +113,15 @@ const useGetReturnAtZoneReportReturnAtZoneReport = (params: { ticketPeriodId?: s
     queryFn: () => TicketReturnOrderCompanyService.getReturnAtZoneReportReturnAtZoneReport(params),
   });
 }
-const useGetTicketConsumptionResultSummaryReport = (query: {ticketPeriodId: string}) => {
+const useGetTicketConsumptionResultSummaryReport = (query: {
+        ticketPeriodId?: string,
+        startDate?: string,
+        endDate?: string
+    }) => {
   return useQuery({
-    queryKey: [TicketReturnOrderQueryKey.getTicketConsumptionResultSummaryReport,query],
+    queryKey: [TicketReturnOrderQueryKey.getTicketConsumptionResultSummaryReport,query.ticketPeriodId, query.startDate, query.endDate],
     queryFn: () => TicketReturnOrderCompanyService.getTicketConsumptionResultSummaryReport(query),
-    enabled: !!query.ticketPeriodId,
+   // enabled: !!query.ticketPeriodId,
   });
 };
 const useGetTicketPeriodConsumedReport = (query: {

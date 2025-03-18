@@ -170,6 +170,13 @@ import TotalRewardReportAgency from "@/src/screens/total-reward-report-agency/To
 import TicketReturnAtZoneAfterCountingCurrentAgencyReport from "../src/screens/agency-ticket-return-at-zone-after-counting-report-current/agency-ticket-return-at-zone-after-counting-report-current";
 import PaymentReductionAdjustmentReportAgency from "@/src/screens/payment-reduction-adjustment-order-report-agency/payment-reduction-adjustment-order-report-agency";
 import TicketRewardStockInReport from "../src/screens/ticket-reward-stock-in-report/TicketRewardStockInReport";
+import TicketRewardInventory from "../src/screens/ticket-rewarded-inventory/ticket-rewarded-inventory";
+import TicketReturnLiquidatorRequestOrder from "../src/screens/ticket-return-liquidator-request-order/ticketReturnLiquidatorRequestOrder";
+import DetailTicketReturnLiquidatorRequestOrder from "../src/screens/ticket-return-liquidator-request-order/detailTicketReturnLiquidatorRequestOrder";
+import CreateTicketReturnLiquidatorRequestOrder from "../src/screens/ticket-return-liquidator-request-order/createTicketReturnLiquidatorRequestOrder";
+import RequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-order/ticketRequestDestroyTicketOrder";
+import DetailRequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-order/detailRequestDestroyTicketOrder";
+import CreateRequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-order/createRequestDestroyTicketOrder";
 
 
 export const queryClient = new QueryClient({
@@ -438,6 +445,16 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.TicketReturnAtZoneAfterCountingCurrentAgencyReport} component={TicketReturnAtZoneAfterCountingCurrentAgencyReport} />
                                         {/* Báo cáo vé trúng thưởng nhập kho */}
                                         <Stack.Screen name={Paths.TicketRewardStockInReport} component={TicketRewardStockInReport} />
+                                        {/* Bảng tổng hợp lưu trữ vé trúng thưởng đã thẩm định */}
+                                        <Stack.Screen name={Paths.TicketRewardInventory} component={TicketRewardInventory} />
+                                        {/* Tờ trình tiêu hủy vé xổ số đã hết thời hạn lưu trữ */}
+                                        <Stack.Screen name={Paths.TicketReturnLiquidatorRequestOrder} component={TicketReturnLiquidatorRequestOrder} />
+                                        <Stack.Screen name={Paths.DetailTicketReturnLiquidatorRequestOrder} component={DetailTicketReturnLiquidatorRequestOrder} />
+                                        <Stack.Screen name={Paths.CreateTicketReturnLiquidatorRequestOrder} component={CreateTicketReturnLiquidatorRequestOrder} />
+                                        {/* Tờ trình tiêu hủy vé xổ số đã hết thời hạn lưu trữ */}
+                                        <Stack.Screen name={Paths.RequestDestroyTicketOrder} component={RequestDestroyTicketOrder} />
+                                        <Stack.Screen name={Paths.DetailRequestDestroyTicketOrder} component={DetailRequestDestroyTicketOrder} />
+                                        <Stack.Screen name={Paths.CreateRequestDestroyTicketOrder} component={CreateRequestDestroyTicketOrder} />
 
                                     </Stack.Navigator >
                                 </NavigationContainer >

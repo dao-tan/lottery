@@ -42,11 +42,11 @@ export const TicketTransferExpertiseOrderService = {
         return res;
     },
     async getTransferExpertiseReports(params: { start?: string, end?: string, ticketTypePriceId?: string }) {
+        console.log(params);
+
         var res = (await apiClient.get<Response<StubsCompareReportRes[]>>(`api/ticket-transfer-expertise-orders/transfer-experise-reports`, {
             params: { ...params }
         })).data.data;
-        console.log(res);
-
         return res;
     }
 };

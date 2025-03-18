@@ -24,7 +24,7 @@ export interface ReturnTicketTransferStorageOrderRes {
     requestId?: string;
     remark?: string;
     isUsed: boolean;
-
+    details: ReturnTicketTransferStorageOrderItemDetailIRes[];
     zoneName?: string;
     delivererDepartment?: string;
     receiverDepartment?: string;

@@ -5,14 +5,6 @@ import { VStack } from "@/src/components/ui/vstack";
 import { Heading } from "@/src/components/ui/heading";
 import { Text } from "@/src/components/ui/text";
 import { Image } from "@/src/components/ui/image";
-import {
-  FormControl,
-  FormControlError,
-  FormControlErrorIcon,
-  FormControlErrorText,
-  FormControlLabel,
-  FormControlLabelText,
-} from "@/src/components/ui/form-control";
 import { Input, InputField, InputIcon, InputSlot } from "@/src/components/ui/input";
 import {
   CloseIcon,
@@ -46,7 +38,6 @@ const loginSchema = z.object({
   rememberme: z.boolean().optional(),
 });
 
-type LoginSchemaType = z.infer<typeof loginSchema>;
 const loginOTPSchema = z.object({
   phoneNumber: z.string().min(5, "Phone is required")
 });

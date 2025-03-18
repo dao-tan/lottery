@@ -14,29 +14,51 @@ export interface SearchParam{
 }
 
 export interface TicketTransferStorageOrderDetailReq {
-    ticketTransferStorageOrderDetailId: string | null;
-    ticketTransferStorageOrderId: string | null;
+    ticketTransferStorageOrderDetailId?: string;
+    ticketTransferStorageOrderId?: string;
     ticketPeriodId: string;
-    rewardDate: string;
+    rewardDate?: string;
     prizeStructureDetailId: string;
-    quantity: number | null;
-    remark: string | null;
-    prizePrice: number;
+    quantity?: number;
+    remark?: string;
+    prizePrice?: number;
     totalPrice?: number;
     totalTicket?: number;
 }
 
 export interface TicketTransferStorageOrderDetailRes {
     ticketTransferStorageOrderDetailId: string;
-    ticketTransferStorageOrderId: string | null;
+    ticketTransferStorageOrderId?: string;
     ticketPeriodId: string;
-    rewardDate: string;
+    rewardDate?: string;
     prizeStructureDetailId: string;
-    quantity: number | null;
-    remark: string | null;
-    prizePrice: number;
+    quantity?: number;
+    remark?: string;
+    prizePrice?: number;
     totalPrice?: number;
     totalTicket?: number;
+}
+
+export interface TicketTransferStorageOrderMemberReq {
+    ticketTransferStorageOrderMemberId?: string;
+    ticketTransferStorageOrderId?: string;
+    userId?: string;
+    userName?: string;
+    userJobTitle?: string;
+    isDelivery: boolean;
+    isConfirmed: boolean;
+    confirmedDate?: string;
+}
+
+export interface TicketTransferStorageOrderMemberRes {
+    ticketTransferStorageOrderMemberId?: string;
+    ticketTransferStorageOrderId?: string;
+    userId?: string;
+    userName?: string;
+    userJobTitle?: string;
+    isDelivery: boolean;
+    isConfirmed: boolean;
+    confirmedDate?: string;
 }
 
 export interface TicketTransferStorageOrderReq {
@@ -45,18 +67,16 @@ export interface TicketTransferStorageOrderReq {
     statusId: string;
     statusName?: string;
     statusColor?: string;
-    ticketTypeId: string;
-    ticketTypePriceId: string;
-    deliveryById: string;
-    deliveryByDepartmentName?: string;
-    receivedByDepartmentName?: string;
-    receivedById?: string;
-    stubsExpertiseStartDate?: string;
-    stubsExpertiseEndDate?: string;
-    remark: string | null;
-    requestId: string | null;
+    ticketTransferExpertiseOrderId: string;
+    stubsComparedDateStartDate?: string;
+    stubsComparedDateEndDate?: string;
+    typePrize?: string;
+    typePrizeName?: string;
+    remark?: string;
+    requestId?: string;
     isUsed?: boolean;
     details?: TicketTransferStorageOrderDetailReq[];
+    members?: TicketTransferStorageOrderMemberReq[];
 }
 
 export interface TicketTransferStorageOrderRes {
@@ -65,25 +85,21 @@ export interface TicketTransferStorageOrderRes {
     statusId: string;
     statusName?: string;
     statusColor?: string;
-    ticketTypeId: string;
-    ticketTypeName?: string;
-    ticketTypePriceId: string;
-    ticketTypePriceName?: string;
-    deliveryById: string;
-    deliveryByName?: string;
-    deliveryByDepartmentName?: string;
-    receivedById?: string;
-    receivedByName?: string;
-    receivedByDepartmentName?: string;
-    stubsExpertiseStartDate?: string;
-    stubsExpertiseEndDate?: string;
-    remark: string;
-    requestId: string | null;
+    ticketTransferExpertiseOrderId: string;
+    stubsComparedDateStartDate?: string;
+    stubsComparedDateEndDate?: string;
+    typePrize?: string;
+    typePrizeName?: string;
+    remark?: string;
+    requestId?: string;
     isUsed?: boolean;
     createdUserId?: string;
     createDate?: string;
     updateDate?: string;
     details?: TicketTransferStorageOrderDetailRes[];
+    members?: TicketTransferStorageOrderMemberRes[];
+    totalQuantity?: number;
+    totalAmount?: number;
 }
 
 export interface TicketTransferStorageOrderStatusReq {
@@ -92,7 +108,7 @@ export interface TicketTransferStorageOrderStatusReq {
 }
 
 export interface TicketTransferStorageOrderUpdateWorkflowRequestReq {
-    requestId: string | null;
+    requestId?: string;
 }
 
 export interface TicketRewardedTransferStorageReportRes {
@@ -106,4 +122,11 @@ export interface TicketRewardedTransferStorageReportRes {
     quantity?: number;
     quantityByRewardType: QuantityByPrizeStructureDetailRes[];
     proportionCompareToRewardPeriod?: number;
+}
+
+export interface TicketTransferStorageOrderApproveReq {
+    ticketTransferStorageOrderMemberId: string;
+    ticketTransferStorageOrderId: string;
+    userId: string;
+    confirmedDate: string;
 }

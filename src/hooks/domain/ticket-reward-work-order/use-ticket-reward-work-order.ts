@@ -130,7 +130,7 @@ const useCreateTicketRewardWorkOrderMutation = () => {
     },
   });
 };
-const useGetTotalRewardReport = (params?: { ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }) => {
+const useGetTotalRewardReport = (params?: { ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean, }) => {
   return useQuery({
     queryKey: [TicketRewardWorkOrderKey.getTotalRewardReport, params],
     queryFn: () => TicketRewardWorkOrderService.getTotalRewardReport(params),

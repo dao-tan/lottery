@@ -29,6 +29,7 @@ export interface CashFlowStatementReq {
     userId?: string;
     remark?: string;
     isUsed?: boolean;
+    requestId?: string;
     details: CashFlowStatementDepositOrderDetailReq[];
 }
 
@@ -79,7 +80,6 @@ export interface CashFlowStatementAgencyDataRes {
     totalIncomeLttcBP?: number;
     totalAgencyAmount?: number;
 }
-
 export interface CashFlowStatementInternalDataRes {
     totalAgencyAmount?: number;
     totalInternalIncomeAmount?: number;
@@ -90,6 +90,7 @@ export interface CashFlowStatementInternalDataRes {
     totalAgencySurplus?: number;
     totalAgencyMissing?: number;
     totalWithdrawSendToBank?: number;
+    totalCashSendToBank?: number;
     totalInternalAmount?: number;
 }
 

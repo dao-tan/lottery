@@ -45,7 +45,7 @@ const TicketRewardStockInReport = () => {
         params,
     );
     const { useTicketTypeByIdQuery } = useTicketType();
-    const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
+    const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading, refetch: getAllTicketPeriod } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
 
     const [selected, setSelected] = useState<TicketRewardedTransferStorageReportRes>(null)
     const [result, setResult] = useState<{
@@ -60,6 +60,7 @@ const TicketRewardStockInReport = () => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
+            await getAllTicketPeriod();
             await refetch();
         }, 2000);
     }, []);
@@ -221,32 +222,46 @@ const TicketRewardStockInReport = () => {
                         </Pressable>
                     }
                 />
+                {/* <CmInput
+                    className="flex-1"
+                    type="daterangepicker"
+                    inputText={`${moment(params.startDate).format('DD/MM/YYY')} - ${moment(params.endDate).format('DD/MM/YYY')}`}
+                    onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                        // localParams.startDate = value;
+                        console.log(fromDate, toDate);
+
+                        setParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
+                    }}
+
+                /> */}
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
-                        type="datepicker"
-                        inputText={localParams.startDate ?? ''}
-                        onInputChange={function (value: string): void {
+                        type="daterangepicker"
+                        inputText={`${moment(params.startDate).format('DD/MM/YYY')} - ${moment(params.endDate).format('DD/MM/YYY')}`}
+                        onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
                             // localParams.startDate = value;
-                            setParams((prev) => ({ ...prev, startDate: value }));
+                            console.log('fromDate', fromDate, 'toDate', toDate);
+
+                            setParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
                         }}
                     />
-                    <CmInput
+                    {/* <CmInput
                         className="flex-1"
                         inputText={localParams.endDate ?? ''}
                         type="datepicker"
                         placeholder={t("lottery.toDate")}
-                        onInputChange={function (value: string): void {
+                        onInputRangeCalendarChange={function (value: string): void {
                             // localParams.endDate = value;
                             setParams((prev) => ({ ...prev, endDate: value }));
                         }}
-                    />
+                    /> */}
                 </HStack>
 
                 {isLoading || isTicketTypeLoading ? (
                     <RotatingLogoLoading />
                 ) : isError ? (
-                    <Refresh onPress={refetch} />
+                    <Refresh onPress={onRefresh} />
                 ) : result && result.data && getReportSuccess ? ( // Kiểm tra result trước
                     <FlatList
                         data={result.data}

@@ -5,7 +5,7 @@ import { TicketPeriodDetailRes, TicketPeriodCreateReq, TicketPeriodConfirmReq, T
 
 
 export const TicketPeriodService = {
-    async get(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string, ticketPeriodStatusId?: string }) {
+    async get(params?: { ticketPeriodId?: string, startDate?: string, endDate?: string, ticketPeriodStatusId?: string, hasTicketReturnLiquidatorRequestOrder?:boolean }) {
         var res = (await apiClient.get<Response<TicketPeriodRes[]>>("/api/ticket-periods", { params })).data.data
         return res;
     },

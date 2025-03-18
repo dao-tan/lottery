@@ -159,10 +159,13 @@ const LogItem = ({ log, isLastItem }: {
                         </Text>
                     )}
                     {log.stateId === 'WAITING' && (
-                        <View >
+                        <VStack >
                             <Text >{t(log.stateName)}</Text>
-                            <Text>{log.stepName}</Text>
-                        </View>
+                            <Text className="break-words" numberOfLines={0}>
+                                {log.stepName}
+                            </Text>
+
+                        </VStack>
                     )}
 
                     {log.stateId === 'RETURNED' && (

@@ -9,7 +9,8 @@ export const enum AgencyKey {
   getAllAgency = 'getAllAgency',
   getCurrentUserAgency = 'getCurrentUserAgency',
   getAgencyChildren = 'getAgencyChildren',
-  getAgencyById = 'getAgencyById'
+  getAgencyById = 'getAgencyById',
+  getCurrentUserAgencyNone = 'getCurrentUserAgencyNone'
 
 }
 const useGetAllAgencyQuery = (params?: { textSearch?: string, isUsed?: boolean }) => {
@@ -39,6 +40,13 @@ const useGetCurrentUserAgencyQuery = () => {
         throw new Error("An unexpected error occurred");
       }
     },
+  });
+};
+const useGetCurrentUserAgencyNone = () => {
+  return useQuery({
+    queryKey: [AgencyKey.getCurrentUserAgencyNone],
+    queryFn: async () =>
+      await AgencyService.getCurrentUserAgencyNone()
   });
 };
 const useGetAgencyChildrenQuery = (agencyId: string, textSearch?: string, isUse?: boolean) => {
@@ -175,6 +183,7 @@ export const useAgency = () => {
     useCreateAgencyMutation,
     useUpdateAgencyMutation,
     useGetAgencyByIdQuery,
-    useAddMemberToAgencyMutation
+    useAddMemberToAgencyMutation,
+    useGetCurrentUserAgencyNone
   };
 };

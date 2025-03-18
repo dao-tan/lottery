@@ -1,115 +1,1486 @@
-// import React, { useEffect, useState } from "react";
-// import {
-//     HStack,
-//     Text,
-//     Heading,
-//     Avatar,
-//     VStack,
-//     Button,
-//     ButtonText,
-//     AvatarFallbackText,
-//     AvatarImage,
-//     Grid,
-//     GridItem,
-//     AlertDialog,
-//     AlertDialogBackdrop,
-//     AlertDialogBody,
-//     AlertDialogContent,
-//     AlertDialogFooter,
-//     AlertDialogHeader,
-// } from "../../components/ui";
-// import {
-//     ClipboardCheck,
-//     ReceiptText,
-//     ClipboardList,
-// } from "lucide-react-native";
-// import { useUser } from "../../hooks/domain/user/use-user";
-// import { t } from "i18next";
-// import { useForm } from "react-hook-form";
-// import { z } from "zod";
-// import { zodResolver } from "@hookform/resolvers/zod";
-// import { RootStackParamList } from "../../navigation/types";
-// import { StackNavigationProp } from "@react-navigation/stack";
-// import { useNavigation } from "@react-navigation/native";
-// import { Paths } from "../../navigation/paths";
-// import { API_URL } from "../../services/instance";
-// import * as Updates from 'expo-updates';
+import React, { useCallback, useEffect, useState } from "react";
+import {
+    HStack,
+    Text,
+    Avatar,
+    VStack,
+    AvatarFallbackText,
+    AvatarImage,
+    ScrollView,
+    RefreshControl,
+    View,
+    FlatList,
+} from "../../components/ui";
+import { BarChart, LineChart, PieChart, PopulationPyramid } from "react-native-gifted-charts";
 
-// const HomeScreen = () => {
-//     const [isDialogOpen, setIsDialogOpen] = useState(false);
-//     const { useGetCurrentUserQuery } = useUser();
-//     const { data: userRes, } = useGetCurrentUserQuery();
-//     const checkForUpdates = async () => {
-//         try {
-//             if (!__DEV__) {
-//                 const update = await Updates.checkForUpdateAsync();
-//                 if (update.isAvailable) {
-//                     setIsDialogOpen(true);
+import { useUser } from "../../hooks/domain/user/use-user";
+import { API_URL } from "../../services/instance";
+import { toDotNumberUnit } from "../../common/util/util";
+import { useAgency } from "../../hooks/domain/agency/use-agency";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
+import Refresh from "../../components/ui/error/error";
+import CmInput from "../../components/ui/cm-input/cm-input";
+const formatNumber = (value) => {
+    if (!value) return "0";
+    let formattedValue = (value / 1000000).toFixed(2); // Giữ 2 số thập phân
+    return formattedValue.replace(/\./g, "#").replace(/,/g, ".").replace(/#/g, ",");
+};
+const HomeScreen = () => {
+    const [refreshing, setRefreshing] = useState(false);
+    const [blockAgency, setBlockAgency] = useState([]);
+    const [filterListTicketSales, setFilterListTicketSales] = useState([]);
+    // const [filterListQuantityConsume, setFilterListQuantityConsume] = useState([]);
+    const [filterListSaleConsume, setFilterListSaleConsume] = useState([]);
+    const [filterListExchangeWinningTicket, setFilterListExchangeWinningTicket] = useState([]);
+    const [filterListAdvanceAuthorization, setFilterListAdvanceAuthorization] = useState([]);
+    const [filterListTaxAgency, setFilterListTaxAgency] = useState([]);
+    const [filterUserListQuantityTicketSales, setFilterUserListQuantityTicketSales] = useState([]);
+    const [filterUserListTicketSales, setFilterUserListTicketSales] = useState([]);
+    const [filterUserListQuantityConsume, setFilterUserListQuantityConsume] = useState([]);
+    const [filterUserListSaleConsume, setFilterUserListSaleConsume] = useState([]);
+    const [filterUserListExchangeWinningTicket, setFilterUserListExchangeWinningTicket] = useState([]);
+    const [filterUserListAdvanceAuthorization, setFilterUserListAdvanceAuthorization] = useState([]);
+    const [filterUserListTaxAgency, setFilterUserListTaxAgency] = useState([]);
 
-//                 } else {
-//                     console.log('Ứng dụng chưa có gì mới');
-//                 }
-//             }
-//         } catch (e) {
-//             console.error('Error checking for updates:', e);
-//         }
-//     };
+    const [ratio, setRatio] = useState(0);
+    const [total, setTotal] = useState(0);
+    const [isAction, setIsAction] = useState(null);
+    const { useGetCurrentUserQuery } = useUser();
+    const { refetch: getCurrentUser } = useGetCurrentUserQuery();
 
-//     useEffect(() => {
-//         checkForUpdates();
-//     }, []);
-//     return (
-//         <VStack className="p-4 h-full gap-4">
-//             <HStack className="justify-between items-center" >
-//                 <HStack space="md">
-//                     {/* <Avatar size="md" >
-//                         <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
-//                         <AvatarImage
-//                             source={{
-//                                 uri: API_URL! + userRes?.imageUrl,
-//                             }}
-//                         />
-//                     </Avatar> */}
+    const { useGetCurrentUserAgencyNone } = useAgency();
+    const {
+        data: userCurrentAgency,
+        isLoading,
+        isError,
+        isSuccess, refetch
+    } = useGetCurrentUserAgencyNone();
+    const listData = [
+        { target: 'Doanh số phát hành', plan1: "5.830", perform1: "5.830", plan2: "6.240", perform2: "6.320", plan3: "6.240", perform3: "6.330" },
+        { target: 'Doanh thu tiêu thụ', plan1: "2.600", perform1: "3.763", plan2: "3.500", perform2: "4.562", plan3: "4.750", perform3: "4.950" },
+        { target: 'Tỷ lệ Doanh thu/Phát hành (%)', plan1: "44,6", perform1: "64,5", plan2: "56,1", perform2: "72,2", plan3: "76,1", perform3: "78,2" },
+        { target: 'Doanh thu bình quân 1 kỳ', plan1: "49,1", perform1: "71,0", plan2: "67,3", perform2: "87,7", plan3: "91,3", perform3: "95,2" },
+        { target: 'Lợi nhuận', plan1: "303", perform1: "412", plan2: "415", perform2: "510", plan3: "528", perform3: "530" },
+        { target: 'Nộp ngân sách nhà nước', plan1: "820", perform1: "950", plan2: "1.026", perform2: "1.200", plan3: "1.250", perform3: "1.440" },
+        { target: 'Trả thưởng', plan1: "1.220", perform1: "1.771", plan2: "1.690", perform2: "2.230", plan3: "2.361", perform3: "2.465" },
+        { target: 'Tỷ lệ trả thưởng/Doanh thu tiêu thụ (%)', plan1: "46,9", perform1: "47,1", plan2: "48,3", perform2: "48,9", plan3: "49,7", perform3: "49,8" },
+    ]
+    const pieData = [
+        {
+            value: 4950,
+            color: '#008ffb',
+            gradientCenterColor: '#008ffb',
+            focused: true,
+            label: 'Xổ số truyền thống',
+        },
+        { value: 29, color: '#00e396', gradientCenterColor: '#00e396', label: 'Xổ số Lô tô thủ công' },
+        { value: 15, color: '#feb019', gradientCenterColor: '#feb019', label: 'Khách sạn Bom Bo' },
+        { value: 19, color: '#ff4460', gradientCenterColor: '#ff4460', label: 'Hoạt động khác' },
+    ];
+    const blocks = [
+        { a: '6.330', b: 'Doanh số phát hành', c: 'text-teal-600' },
+        { a: '4.950', b: 'Doanh thu tiêu thụ', c: 'text-blue-600' },
+        { a: '530', b: 'Lợi nhuận', c: 'text-green-600' },
+        { a: '1.440', b: 'Nộp NSNN', c: 'text-teal-600' },
+        { a: '2.465', b: 'Trả thưởng', c: 'text-amber-600' },
+    ]
+    const totalValue = pieData.reduce((sum, item) => sum + item.value, 0);
+    const barData = [
+        { value: 5830, label: '2022', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 5830, frontColor: '#00ff96', name: "Thực hiện", },
+        { value: 6240, label: '2023', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 6320, frontColor: '#00ff96', name: "Thực hiện", },
+        { value: 6240, label: '2024', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 6330, frontColor: '#00ff96', name: "Thực hiện", },
+    ];
+    const barData2 = [
+        { value: 2600, label: '2022', frontColor: '#ffff00', name: "Kế hoạch", },
+        { value: 3763, frontColor: '#551a8b', name: "Thực hiện", },
+        { value: 3500, label: '2023', frontColor: '#ffff00', name: "Kế hoạch", },
+        { value: 4562, frontColor: '#551a8b', name: "Thực hiện", },
+        { value: 4750, label: '2024', frontColor: '#ffff00', name: "Kế hoạch", },
+        { value: 4950, frontColor: '#551a8b', name: "Thực hiện", },
+    ];
+    const column3ChartOptions = [
+        { value: 303, label: '2022', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 412, frontColor: '#a0522d', name: "Thực hiện", },
+        { value: 415, label: '2023', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 510, frontColor: '#a0522d', name: "Thực hiện", },
+        { value: 528, label: '2024', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 530, frontColor: '#a0522d', name: "Thực hiện", },
+    ];
 
-//                     <VStack>
-//                         <Text>{userRes?.fullName}</Text>
-//                         <Text>{userRes?.email}</Text>
-//                     </VStack>
-//                 </HStack>
-//             </HStack>
-//             <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} size="md">
-//                 <AlertDialogBackdrop />
-//                 <AlertDialogContent>
-//                     <AlertDialogHeader>
-//                         <Heading className="text-typography-950 font-semibold" size="md">
-//                             Cập nhật ứng dụng?
-//                         </Heading>
-//                     </AlertDialogHeader>
-//                     <AlertDialogBody className="mt-3 mb-4">
-//                         <Text size="sm">
-//                             Đã có bản cập nhật mới. Bạn có muốn cập nhật ngay bây giờ không?
-//                         </Text>
-//                     </AlertDialogBody>
-//                     <AlertDialogFooter className="">
-//                         <Button
-//                             variant="outline"
-//                             action="secondary"
-//                             onPress={() => setIsDialogOpen(false)}
-//                             size="sm"
-//                         >
-//                             <ButtonText>{t('lottery.cancel')}</ButtonText>
-//                         </Button>
-//                         <Button size="sm" onPress={async () => {
-//                             await Updates.fetchUpdateAsync();
-//                             await Updates.reloadAsync();
-//                             setIsDialogOpen(false);
-//                         }}>
-//                             <ButtonText>{t('lottery.update')}</ButtonText>
-//                         </Button>
-//                     </AlertDialogFooter>
-//                 </AlertDialogContent>
-//             </AlertDialog>
-//         </VStack>
-//     )
-// }
-// export default HomeScreen;
+    const column4ChartOptions = [
+        { value: 1771, label: '2022', frontColor: '#008FFB', name: "Kế hoạch", id: 2022 },
+        { value: 2230, label: '2023', frontColor: '#008FFB', name: "Kế hoạch", id: 2023 },
+        { value: 2465, label: '2024', frontColor: '#008FFB', name: "Kế hoạch", id: 2024 },
+    ];
+    const column4ChartOptions2 = [
+        { value: 1220, frontColor: '#80f1cb', name: "Thực hiện", id: 2022 },
+        { value: 1690, frontColor: '#80f1cb', name: "Thực hiện", id: 2023 },
+        { value: 2361, frontColor: '#80f1cb', name: "Thực hiện", id: 2024 },
+    ];
+    const column6ChartOptions = [
+        { value: 820, label: '2022', frontColor: '#cdaf95', name: "Kế hoạch", },
+        { value: 950, frontColor: '#00f5ff', name: "Thực hiện", },
+        { value: 1026, label: '2023', frontColor: '#cdaf95', name: "Kế hoạch", },
+        { value: 1200, frontColor: '#00f5ff', name: "Thực hiện", },
+        { value: 1250, label: '2024', frontColor: '#cdaf95', name: "Kế hoạch", },
+        { value: 1440, frontColor: '#00f5ff', name: "Thực hiện", },
+    ];
+    const groupStackChartOptions = [
+        {
+            stacks: [
+                { value: 2600, color: '#80c7fd' }, // Doanh thu tiêu thụ kế hoạch
+                { value: 5830, color: '#80f1cb', marginBottom: 2 }, // Doanh thu tiêu thụ thực hiện
+            ],
+            label: '2022',
+        },
+        {
+            stacks: [
+                { value: 3763, color: '#008FFB' },
+                { value: 5830, color: '#00E396', marginBottom: 2 },
+            ],
+        },
+        {
+            stacks: [
+                { value: 6240, color: '#80c7fd' },
+                { value: 3500, color: '#80f1cb', marginBottom: 2 },
+            ],
+            label: '2023',
+        },
+        {
+            stacks: [
+                { value: 4562, color: '#008FFB' }, // Doanh thu phát hành kế hoạch
+                { value: 6320, color: '#00E396', marginBottom: 2 }, // Doanh thu phát hành thực hiện
+            ],
+        },
+        {
+            stacks: [
+                { value: 6240, color: '#80c7fd' },
+                { value: 4750, color: '#80f1cb', marginBottom: 2 },
+            ],
+            label: '2024',
+        },
+        {
+            stacks: [
+                { value: 4950, color: '#008FFB' },
+                { value: 6330, color: '#00E396', marginBottom: 2 },
+            ],
+        },
+    ];
+    const groupStack2ChartOptions = [
+        {
+            stacks: [
+                { value: 446, color: '#d00000' }, // Doanh thu tiêu thụ kế hoạch
+                { value: 645, color: '#ffba0a', marginBottom: 2 }, // Doanh thu tiêu thụ thực hiện
+
+            ],
+            label: '2022',
+
+        },
+        {
+            stacks: [
+                { value: 561, color: '#d00000' },
+                { value: 722, color: '#ffba0a', marginBottom: 2 },
+            ],
+            label: '2023',
+
+        },
+        {
+            stacks: [
+                { value: 761, color: '#d00000' },
+                { value: 782, color: '#ffba0a', marginBottom: 2 },
+            ],
+            label: '2024',
+        },
+    ];
+    //AGENCY
+    const listYear = [
+        { id: "2022", name: "2022" },
+        { id: "2023", name: "2023" },
+        { id: "2024", name: "2024" }
+    ]
+    const listAgency = [
+        { id: "1", name: "Đại lý 1" },
+        { id: "2", name: "Đại lý 2" },
+        { id: "3", name: "Đại lý 3" },
+        { id: "4", name: "Đại lý 4" },
+        { id: "5", name: "Đại lý 5" },
+        { id: "6", name: "Đại lý 6" },
+        { id: "7", name: "Đại lý 7" },
+        // {id: "8", name: "Đại lý Mai Hữu Ánh"},
+        // {id: "9", name: "Đại lý Bùi Thị Xuân Kiều"},
+        // {id: "10", name: "Đại lý Bùi Văn Nghĩa"},
+    ]
+    const listTicketSales = [
+        // 2022
+        { id: "1", year: "2022", name: "Đại lý 1", T1: 6600000000, T2: 6600000000, T3: 6600000000, T4: 5940000000, T5: 6600000000, T6: 6600000000, T7: 8250000000, T8: 6600000000, T9: 6600000000, T10: 8250000000, T11: 6600000000, T12: 8250000000, total: 83490000000 },
+        { id: "2", year: "2022", name: "Đại lý 2", T1: 6820000000, T2: 6820000000, T3: 6160000000, T4: 6160000000, T5: 6160000000, T6: 6160000000, T7: 7700000000, T8: 6160000000, T9: 6160000000, T10: 7700000000, T11: 6160000000, T12: 7700000000, total: 79860000000 },
+        { id: "3", year: "2022", name: "Đại lý 3", T1: 15400000000, T2: 15400000000, T3: 12320000000, T4: 12320000000, T5: 12320000000, T6: 12320000000, T7: 15400000000, T8: 12320000000, T9: 12320000000, T10: 15400000000, T11: 12320000000, T12: 14960000000, total: 162800000000 },
+        { id: "4", year: "2022", name: "Đại lý 4", T1: 7920000000, T2: 7920000000, T3: 10560000000, T4: 9460000000, T5: 10120000000, T6: 9680000000, T7: 12100000000, T8: 9680000000, T9: 9680000000, T10: 12100000000, T11: 9680000000, T12: 12100000000, total: 121000000000 },
+        { id: "5", year: "2022", name: "Đại lý 5", T1: 5060000000, T2: 5060000000, T3: 4840000000, T4: 4840000000, T5: 4840000000, T6: 4840000000, T7: 6050000000, T8: 4840000000, T9: 4840000000, T10: 6050000000, T11: 4840000000, T12: 6050000000, total: 62150000000 },
+        { id: "6", year: "2022", name: "Đại lý 6", T1: 16500000000, T2: 16500000000, T3: 13200000000, T4: 13200000000, T5: 13200000000, T6: 13200000000, T7: 16500000000, T8: 13200000000, T9: 13200000000, T10: 16500000000, T11: 13200000000, T12: 16500000000, total: 174900000000 },
+        { id: "7", year: "2022", name: "Đại lý 7", T1: 8250000000, T2: 8250000000, T3: 6600000000, T4: 6600000000, T5: 6600000000, T6: 6600000000, T7: 8800000000, T8: 7810000000, T9: 8360000000, T10: 10450000000, T11: 9240000000, T12: 13750000000, total: 101310000000 },
+        // {id: "8", year: "2022", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2022", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10",name: "Đại lý  Bùi Văn Nghĩa",year: "2022",T1: 0,T2: 0,T3: 0,T4: 0,T5: 0,T6: 0,T7: 0,T8: 0,T9: 0,T10: 0,T11: 0,T12: 0,total: 0},
+        // 2023
+        { id: "1", year: "2023", name: "Đại lý 1", T1: 7800000000, T2: 7680000000, T3: 6960000000, T4: 8700000000, T5: 6960000000, T6: 6960000000, T7: 8700000000, T8: 6960000000, T9: 8700000000, T10: 6960000000, T11: 6960000000, T12: 8700000000, total: 92040000000 },
+        { id: "2", year: "2023", name: "Đại lý 2", T1: 7280000000, T2: 7280000000, T3: 6720000000, T4: 8400000000, T5: 6720000000, T6: 6720000000, T7: 8400000000, T8: 6720000000, T9: 8400000000, T10: 6720000000, T11: 6720000000, T12: 8400000000, total: 88480000000 },
+        { id: "3", year: "2023", name: "Đại lý 3", T1: 14040000000, T2: 14040000000, T3: 12960000000, T4: 16200000000, T5: 12960000000, T6: 12960000000, T7: 16200000000, T8: 12960000000, T9: 16200000000, T10: 12960000000, T11: 12960000000, T12: 16200000000, total: 170640000000 },
+        { id: "4", year: "2023", name: "Đại lý 4", T1: 11960000000, T2: 12140000000, T3: 11520000000, T4: 14580000000, T5: 11760000000, T6: 11760000000, T7: 14700000000, T8: 11760000000, T9: 14700000000, T10: 11760000000, T11: 11760000000, T12: 14700000000, total: 153100000000 },
+        { id: "5", year: "2023", name: "Đại lý 5", T1: 5720000000, T2: 5720000000, T3: 5280000000, T4: 6600000000, T5: 5280000000, T6: 5280000000, T7: 6600000000, T8: 5280000000, T9: 6600000000, T10: 5280000000, T11: 5280000000, T12: 6600000000, total: 69520000000 },
+        { id: "6", year: "2023", name: "Đại lý 6", T1: 15600000000, T2: 15600000000, T3: 14280000000, T4: 17400000000, T5: 13920000000, T6: 13920000000, T7: 17040000000, T8: 13440000000, T9: 16800000000, T10: 13440000000, T11: 13440000000, T12: 16800000000, total: 181680000000 },
+        { id: "7", year: "2023", name: "Đại lý 7", T1: 14560000000, T2: 14680000000, T3: 14400000000, T4: 18000000000, T5: 14400000000, T6: 14400000000, T7: 18000000000, T8: 14400000000, T9: 18000000000, T10: 14400000000, T11: 14400000000, T12: 18000000000, total: 187640000000 },
+        // {id: "8", year: "2023", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2023", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2023", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+        // 2024
+        { id: "1", year: "2024", name: "Đại lý 1", T1: 6960000000, T2: 2030000000, T3: 8700000000, T4: 6960000000, T5: 6960000000, T6: 6960000000, T7: 6960000000, T8: 8700000000, T9: 6960000000, T10: 7540000000, T11: 9425000000, T12: 7540000000, total: 85695000000 },
+        { id: "2", year: "2024", name: "Đại lý 2", T1: 6720000000, T2: 1960000000, T3: 8400000000, T4: 6720000000, T5: 6720000000, T6: 6720000000, T7: 6720000000, T8: 8400000000, T9: 6720000000, T10: 7280000000, T11: 9100000000, T12: 7280000000, total: 82740000000 },
+        { id: "3", year: "2024", name: "Đại lý 3", T1: 12960000000, T2: 3780000000, T3: 16200000000, T4: 12960000000, T5: 12960000000, T6: 12960000000, T7: 12960000000, T8: 16200000000, T9: 12960000000, T10: 14040000000, T11: 17550000000, T12: 14040000000, total: 159570000000 },
+        { id: "4", year: "2024", name: "Đại lý 4", T1: 11880000000, T2: 3500000000, T3: 15000000000, T4: 12000000000, T5: 12000000000, T6: 12000000000, T7: 12000000000, T8: 15000000000, T9: 12000000000, T10: 13000000000, T11: 16250000000, T12: 13000000000, total: 147630000000 },
+        { id: "5", year: "2024", name: "Đại lý 5", T1: 5280000000, T2: 1540000000, T3: 6600000000, T4: 5760000000, T5: 6240000000, T6: 6240000000, T7: 6240000000, T8: 7800000000, T9: 6240000000, T10: 6760000000, T11: 8450000000, T12: 6760000000, total: 73910000000 },
+        { id: "6", year: "2024", name: "Đại lý 6", T1: 13440000000, T2: 3920000000, T3: 16800000000, T4: 13440000000, T5: 13440000000, T6: 13440000000, T7: 13440000000, T8: 16800000000, T9: 13080000000, T10: 13910000000, T11: 16900000000, T12: 13520000000, total: 162130000000 },
+        { id: "7", year: "2024", name: "Đại lý 7", T1: 15240000000, T2: 4480000000, T3: 19440000000, T4: 16320000000, T5: 16320000000, T6: 16320000000, T7: 16320000000, T8: 20400000000, T9: 16800000000, T10: 18720000000, T11: 23400000000, T12: 18720000000, total: 202480000000 },
+        // {id: "8", year: "2024", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2024", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2024", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+    ]
+    const listSaleConsume = [
+        // 2022
+        { id: "1", year: "2022", name: "Đại lý 1", T1: 3205120000, T2: 3615490000, T3: 3531040000, T4: 4699820000, T5: 3773160000, T6: 4037580000, T7: 5016860000, T8: 4245590000, T9: 4029910000, T10: 5137340000, T11: 4437510000, T12: 5843630000, total: 51573050000 },
+        { id: "2", year: "2022", name: "Đại lý 2", T1: 4460340000, T2: 5004950000, T3: 4868630000, T4: 5917000000, T5: 4711710000, T6: 4768210000, T7: 6047490000, T8: 5035930000, T9: 4860130000, T10: 6197130000, T11: 5138780000, T12: 6719100000, total: 63729400000 },
+        { id: "3", year: "2022", name: "Đại lý 3", T1: 6125010000, T2: 6577930000, T3: 5817640000, T4: 7591060000, T5: 6270050000, T6: 6331540000, T7: 8241300000, T8: 7001990000, T9: 6885380000, T10: 8968750000, T11: 7337850000, T12: 9729650000, total: 86878150000 },
+        { id: "4", year: "2022", name: "Đại lý 4", T1: 4499100000, T2: 6818740000, T3: 5798320000, T4: 7049600000, T5: 5545530000, T6: 5597580000, T7: 7436000000, T8: 6504380000, T9: 6555440000, T10: 8671700000, T11: 7208210000, T12: 9834590000, total: 81519190000 },
+        { id: "5", year: "2022", name: "Đại lý 5", T1: 2412400000, T2: 3249950000, T3: 2754880000, T4: 3516330000, T5: 2761390000, T6: 2836480000, T7: 3781480000, T8: 3186370000, T9: 2876150000, T10: 3733370000, T11: 3164610000, T12: 4305420000, total: 38578830000 },
+        { id: "6", year: "2022", name: "Đại lý 6", T1: 9120440000, T2: 9751420000, T3: 7893910000, T4: 10128670000, T5: 8120720000, T6: 8454330000, T7: 10538750000, T8: 8458430000, T9: 8416200000, T10: 10823440000, T11: 9158840000, T12: 12327370000, total: 113192520000 },
+        { id: "7", year: "2022", name: "Đại lý 7", T1: 3356960000, T2: 5336260000, T3: 4528870000, T4: 5524360000, T5: 4488470000, T6: 4533350000, T7: 6225610000, T8: 5850650000, T9: 6088150000, T10: 7888960000, T11: 7406860000, T12: 11231880000, total: 72460380000 },
+        // {id: "8", year: "2022", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2022", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2022", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+        //2023
+        { id: "1", year: "2023", name: "Đại lý 1", T1: 6073600000, T2: 5832310000, T3: 5567410000, T4: 6647310000, T5: 4556380000, T6: 4655340000, T7: 5939550000, T8: 4622410000, T9: 5193250000, T10: 4308100000, T11: 4396380000, T12: 5836530000, total: 63628570000, ratio: 123.4 },
+        { id: "2", year: "2023", name: "Đại lý 2", T1: 6635240000, T2: 6606780000, T3: 6467930000, T4: 7866130000, T5: 5852920000, T6: 5817040000, T7: 7233670000, T8: 5783190000, T9: 7053010000, T10: 5613840000, T11: 5694990000, T12: 7418200000, total: 78042940000, ratio: 122.5 },
+        { id: "3", year: "2023", name: "Đại lý 3", T1: 9314260000, T2: 9463150000, T3: 9825930000, T4: 11302200000, T5: 7726230000, T6: 7688800000, T7: 9088640000, T8: 7584070000, T9: 9093020000, T10: 7520380000, T11: 7577850000, T12: 10109360000, total: 106293890000, ratio: 122.3 },
+        { id: "4", year: "2023", name: "Đại lý 4", T1: 11023050000, T2: 11281070000, T3: 11257620000, T4: 13946970000, T5: 10601210000, T6: 10025680000, T7: 12330790000, T8: 9932120000, T9: 11985380000, T10: 9553150000, T11: 9658190000, T12: 12358050000, total: 133953280000, ratio: 164.3 },
+        { id: "5", year: "2023", name: "Đại lý 5", T1: 4478610000, T2: 4597040000, T3: 4747680000, T4: 5056890000, T5: 3196040000, T6: 3215420000, T7: 3860010000, T8: 2966160000, T9: 3447940000, T10: 2921840000, T11: 3083910000, T12: 4038060000, total: 45609600000, ratio: 118.2 },
+        { id: "6", year: "2023", name: "Đại lý 6", T1: 13748840000, T2: 11477000000, T3: 10651080000, T4: 12097580000, T5: 8266020000, T6: 8216750000, T7: 9776560000, T8: 8382390000, T9: 9874880000, T10: 7242430000, T11: 7474090000, T12: 10879690000, total: 118087310000, ratio: 104.3 },
+        { id: "7", year: "2023", name: "Đại lý 7", T1: 13334020000, T2: 13284070000, T3: 13115960000, T4: 14764340000, T5: 10022820000, T6: 9682320000, T7: 11911480000, T8: 9523360000, T9: 10858890000, T10: 8524610000, T11: 9028190000, T12: 12574570000, total: 136624630000, ratio: 188.6 },
+        // {id: "8", year: "2023", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000, ratio: 112.4},
+        // {id: "9", year: "2023", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000, ratio: 119.1},
+        // {id: "10", year: "2023", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000, ratio: 109.7},
+        //2024
+        { id: "1", year: "2024", name: "Đại lý 1", T1: 5335620000, T2: 6933180000, T3: 7310900000, T4: 5474890000, T5: 4868730000, T6: 6413500000, T7: 5069030000, T8: 6370560000, T9: 4651210000, T10: 4845070000, T11: 6102690000, T12: 4912400000, total: 68287780000, ratio: 107.3 },
+        { id: "2", year: "2024", name: "Đại lý 2", T1: 6252100000, T2: 7570800000, T3: 8065310000, T4: 6300210000, T5: 6046560000, T6: 7346150000, T7: 5903110000, T8: 7520880000, T9: 5865200000, T10: 6616050000, T11: 8277220000, T12: 6622740000, total: 82386330000, ratio: 105.6 },
+        { id: "3", year: "2024", name: "Đại lý 3", T1: 9201290000, T2: 12042760000, T3: 12533180000, T4: 10021580000, T5: 9235340000, T6: 11364790000, T7: 9077550000, T8: 11359800000, T9: 8957970000, T10: 8766980000, T11: 10502430000, T12: 8480870000, total: 121544540000, ratio: 114.3 },
+        { id: "4", year: "2024", name: "Đại lý 4", T1: 10818070000, T2: 13413840000, T3: 14292980000, T4: 11287880000, T5: 11218910000, T6: 13927990000, T7: 11176760000, T8: 13981570000, T9: 11083370000, T10: 11663250000, T11: 14434290000, T12: 11561060000, total: 148859970000, ratio: 111.1 },
+        { id: "5", year: "2024", name: "Đại lý 5", T1: 3827080000, T2: 5149790000, T3: 5413510000, T4: 4309470000, T5: 4268190000, T6: 5262960000, T7: 4456330000, T8: 5650790000, T9: 4190060000, T10: 4592080000, T11: 5366790000, T12: 4332860000, total: 56819910000, ratio: 124.6 },
+        { id: "6", year: "2024", name: "Đại lý 6", T1: 10082320000, T2: 13687730000, T3: 13087720000, T4: 10265270000, T5: 9162820000, T6: 10556090000, T7: 8292230000, T8: 10490030000, T9: 7762390000, T10: 7808000000, T11: 9991030000, T12: 8034540000, total: 119220170000, ratio: 101.0 },
+        { id: "7", year: "2024", name: "Đại lý 7", T1: 11411580000, T2: 15558380000, T3: 17287750000, T4: 13870640000, T5: 13813430000, T6: 16479260000, T7: 12967350000, T8: 16282170000, T9: 12750560000, T10: 13825380000, T11: 17141560000, T12: 13812250000, total: 175200310000, ratio: 128.2 },
+        // {id: "8", year: "2024", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000, ratio: 105.6},
+        // {id: "9", year: "2024", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000, ratio: 100.7},
+        // {id: "10", year: "2024", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000, ratio: 108.8},
+    ]
+    // TTDVTT
+    const listExchangeWinningTicket = [
+        // 2022
+        { id: "1", year: "2022", name: "Đại lý 1", T1: 641024000, T2: 723098000, T3: 706208000, T4: 939964000, T5: 754632000, T6: 807516000, T7: 1003372000, T8: 849118000, T9: 805982000, T10: 1027468000, T11: 887502000, T12: 1168726000, total: 10314610000 },
+        { id: "2", year: "2022", name: "Đại lý 2", T1: 892068000, T2: 1000990000, T3: 973726000, T4: 1183400000, T5: 942342000, T6: 953642000, T7: 1209498000, T8: 1007186000, T9: 972026000, T10: 1239426000, T11: 1027756000, T12: 1343820000, total: 12745880000 },
+        { id: "3", year: "2022", name: "Đại lý 3", T1: 612501000, T2: 657793000, T3: 581764000, T4: 759106000, T5: 627005000, T6: 633154000, T7: 824130000, T8: 700199000, T9: 688538000, T10: 896875000, T11: 733785000, T12: 972965000, total: 8687815000 },
+        { id: "4", year: "2022", name: "Đại lý 4", T1: 899820000, T2: 1363748000, T3: 1159664000, T4: 1409920000, T5: 1109106000, T6: 1119516000, T7: 1487200000, T8: 1300876000, T9: 1311088000, T10: 1734340000, T11: 1441642000, T12: 1966918000, total: 16303838000 },
+        { id: "5", year: "2022", name: "Đại lý 5", T1: 482480000, T2: 649990000, T3: 550976000, T4: 703266000, T5: 552278000, T6: 567296000, T7: 756296000, T8: 637274000, T9: 575230000, T10: 746674000, T11: 632922000, T12: 861084000, total: 7715766000 },
+        { id: "6", year: "2022", name: "Đại lý 6", T1: 912044000, T2: 975142000, T3: 789391000, T4: 1012867000, T5: 812072000, T6: 845433000, T7: 1053875000, T8: 845843000, T9: 841620000, T10: 1082344000, T11: 915884000, T12: 1232737000, total: 11319252000 },
+        { id: "7", year: "2022", name: "Đại lý 7", T1: 671392000, T2: 1067252000, T3: 905774000, T4: 1104872000, T5: 897694000, T6: 906670000, T7: 1245122000, T8: 1170130000, T9: 1217630000, T10: 1577792000, T11: 1481372000, T12: 2246376000, total: 14492076000 },
+        // {id: "8", year: "2022", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2022", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2022", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+        //2023
+        { id: "1", year: "2023", name: "Đại lý 1", T1: 1214720000, T2: 1166462000, T3: 1113482000, T4: 1329462000, T5: 911276000, T6: 931068000, T7: 1187910000, T8: 924482000, T9: 1038650000, T10: 861620000, T11: 879276000, T12: 1167306000, total: 12725714000 },
+        { id: "2", year: "2023", name: "Đại lý 2", T1: 1327048000, T2: 1321356000, T3: 1293586000, T4: 1573226000, T5: 1170584000, T6: 1163408000, T7: 1446734000, T8: 1156638000, T9: 1410602000, T10: 1122768000, T11: 1138998000, T12: 1483640000, total: 15608588000 },
+        { id: "3", year: "2023", name: "Đại lý 3", T1: 931426000, T2: 946315000, T3: 982593000, T4: 1130220000, T5: 772623000, T6: 768880000, T7: 908864000, T8: 758407000, T9: 909302000, T10: 752038000, T11: 757785000, T12: 1010936000, total: 10629389000 },
+        { id: "4", year: "2023", name: "Đại lý 4", T1: 2204610000, T2: 2256214000, T3: 2251524000, T4: 2789394000, T5: 2120242000, T6: 2005136000, T7: 2466158000, T8: 1986424000, T9: 2397076000, T10: 1910630000, T11: 1931638000, T12: 2471610000, total: 26790656000 },
+        { id: "5", year: "2023", name: "Đại lý 5", T1: 895722000, T2: 919408000, T3: 949536000, T4: 1011378000, T5: 639208000, T6: 643084000, T7: 772002000, T8: 593232000, T9: 689588000, T10: 584368000, T11: 616782000, T12: 807612000, total: 9121920000 },
+        { id: "6", year: "2023", name: "Đại lý 6", T1: 1374884000, T2: 1147700000, T3: 1065108000, T4: 1209758000, T5: 826602000, T6: 821675000, T7: 977656000, T8: 838239000, T9: 987488000, T10: 724243000, T11: 747409000, T12: 1087969000, total: 11808731000 },
+        { id: "7", year: "2023", name: "Đại lý 7", T1: 2666804000, T2: 2656814000, T3: 2623192000, T4: 2952868000, T5: 2004564000, T6: 1936464000, T7: 2382296000, T8: 1904672000, T9: 2171778000, T10: 1704922000, T11: 1805638000, T12: 2514914000, total: 27324926000 },
+        // {id: "8", year: "2023", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2023", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2023", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+        //2024
+        { id: "1", year: "2024", name: "Đại lý 1", T1: 1067124000, T2: 1386636000, T3: 1462180000, T4: 1094978000, T5: 973746000, T6: 1282700000, T7: 1013806000, T8: 1274112000, T9: 930242000, T10: 969014000, T11: 1220538000, T12: 982480000, total: 13657556000 },
+        { id: "2", year: "2024", name: "Đại lý 2", T1: 1250420000, T2: 1514160000, T3: 1613062000, T4: 1260042000, T5: 1209312000, T6: 1469230000, T7: 1180622000, T8: 1504176000, T9: 1173040000, T10: 1323210000, T11: 1655444000, T12: 1324548000, total: 16477266000 },
+        { id: "3", year: "2024", name: "Đại lý 3", T1: 920129000, T2: 1204276000, T3: 1253318000, T4: 1002158000, T5: 923534000, T6: 1136479000, T7: 907755000, T8: 1135980000, T9: 895797000, T10: 876698000, T11: 1050243000, T12: 848087000, total: 12154454000 },
+        { id: "4", year: "2024", name: "Đại lý 4", T1: 2163614000, T2: 2682768000, T3: 2858596000, T4: 2257576000, T5: 2243782000, T6: 2785598000, T7: 2235352000, T8: 2796314000, T9: 2216674000, T10: 2332650000, T11: 2886858000, T12: 2312212000, total: 29771994000 },
+        { id: "5", year: "2024", name: "Đại lý 5", T1: 765416000, T2: 1029958000, T3: 1082702000, T4: 861894000, T5: 853638000, T6: 1052592000, T7: 891266000, T8: 1130158000, T9: 838012000, T10: 918416000, T11: 1073358000, T12: 866572000, total: 11363982000 },
+        { id: "6", year: "2024", name: "Đại lý 6", T1: 1008232000, T2: 1368773000, T3: 1308772000, T4: 1026527000, T5: 916282000, T6: 1055609000, T7: 829223000, T8: 1049003000, T9: 776239000, T10: 780800000, T11: 999103000, T12: 803454000, total: 11922017000 },
+        { id: "7", year: "2024", name: "Đại lý 7", T1: 2282316000, T2: 3111676000, T3: 3457550000, T4: 2774128000, T5: 2762686000, T6: 3295852000, T7: 2593470000, T8: 3256434000, T9: 2550112000, T10: 2765076000, T11: 3428312000, T12: 2762450000, total: 35040062000 },
+        // {id: "8", year: "2024", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2024", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2024", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+
+    ]
+    // TTUQTT
+    const listAdvanceAuthorization = [
+        // 2022
+        { id: "1", year: "2022", name: "Đại lý 1", T1: 1282048, T2: 1446196, T3: 1412416, T4: 1879928, T5: 1509264, T6: 1615032, T7: 2006744, T8: 1698236, T9: 1611964, T10: 2054936, T11: 1775004, T12: 2337452, total: 20629220 },
+        { id: "2", year: "2022", name: "Đại lý 2", T1: 1784136, T2: 2001980, T3: 1947452, T4: 2366800, T5: 1884684, T6: 1907284, T7: 2418996, T8: 2014372, T9: 1944052, T10: 2478852, T11: 2055512, T12: 2687640, total: 25491760 },
+        { id: "3", year: "2022", name: "Đại lý 3", T1: 1225002, T2: 1315586, T3: 1163528, T4: 1518212, T5: 1254010, T6: 1266308, T7: 1648260, T8: 1400398, T9: 1377076, T10: 1793750, T11: 1467570, T12: 1945930, total: 17375630 },
+        { id: "4", year: "2022", name: "Đại lý 4", T1: 1799640, T2: 2727496, T3: 2319328, T4: 2819840, T5: 2218212, T6: 2239032, T7: 2974400, T8: 2601752, T9: 2622176, T10: 3468680, T11: 2883284, T12: 3933836, total: 32607676 },
+        { id: "5", year: "2022", name: "Đại lý 5", T1: 964960, T2: 1299980, T3: 1101952, T4: 1406532, T5: 1104556, T6: 1134592, T7: 1512592, T8: 1274548, T9: 1150460, T10: 1493348, T11: 1265844, T12: 1722168, total: 15431532 },
+        { id: "6", year: "2022", name: "Đại lý 6", T1: 1824088, T2: 1950284, T3: 1578782, T4: 2025734, T5: 1624144, T6: 1690866, T7: 2107750, T8: 1691686, T9: 1683240, T10: 2164688, T11: 1831768, T12: 2465474, total: 22638504 },
+        { id: "7", year: "2022", name: "Đại lý 7", T1: 1342784, T2: 2134504, T3: 1811548, T4: 2209744, T5: 1795388, T6: 1813340, T7: 2490244, T8: 2340260, T9: 2435260, T10: 3155584, T11: 2962744, T12: 4492752, total: 28984152 },
+        // {id: "8", year: "2022", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2022", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2022", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+        //2023
+        { id: "1", year: "2023", name: "Đại lý 1", T1: 2429440, T2: 2332924, T3: 2226964, T4: 2658924, T5: 1822552, T6: 1862136, T7: 2375820, T8: 1848964, T9: 2077300, T10: 1723240, T11: 1758552, T12: 2334612, total: 25451428 },
+        { id: "2", year: "2023", name: "Đại lý 2", T1: 2654096, T2: 2642712, T3: 2587172, T4: 3146452, T5: 2341168, T6: 2326816, T7: 2893468, T8: 2313276, T9: 2821204, T10: 2245536, T11: 2277996, T12: 2967280, total: 31217176 },
+        { id: "3", year: "2023", name: "Đại lý 3", T1: 1862852, T2: 1892630, T3: 1965186, T4: 2260440, T5: 1545246, T6: 1537760, T7: 1817728, T8: 1516814, T9: 1818604, T10: 1504076, T11: 1515570, T12: 2021872, total: 21258778 },
+        { id: "4", year: "2023", name: "Đại lý 4", T1: 4409220, T2: 4512428, T3: 4503048, T4: 5578788, T5: 4240484, T6: 4010272, T7: 4932316, T8: 3972848, T9: 4794152, T10: 3821260, T11: 3863276, T12: 4943220, total: 53581312 },
+        { id: "5", year: "2023", name: "Đại lý 5", T1: 1791444, T2: 1838816, T3: 1899072, T4: 2022756, T5: 1278416, T6: 1286168, T7: 1544004, T8: 1186464, T9: 1379176, T10: 1168736, T11: 1233564, T12: 1615224, total: 18243840 },
+        { id: "6", year: "2023", name: "Đại lý 6", T1: 2749768, T2: 2295400, T3: 2130216, T4: 2419516, T5: 1653204, T6: 1643350, T7: 1955312, T8: 1676478, T9: 1974976, T10: 1448486, T11: 1494818, T12: 2175938, total: 23617462 },
+        { id: "7", year: "2023", name: "Đại lý 7", T1: 5333608, T2: 5313628, T3: 5246384, T4: 5905736, T5: 4009128, T6: 3872928, T7: 4764592, T8: 3809344, T9: 4343556, T10: 3409844, T11: 3611276, T12: 5029828, total: 54649852 },
+        // {id: "8", year: "2023", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2023", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2023", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+        //2024
+        { id: "1", year: "2024", name: "Đại lý 1", T1: 2134248, T2: 2773272, T3: 2924360, T4: 2189956, T5: 1947492, T6: 2565400, T7: 2027612, T8: 2548224, T9: 1860484, T10: 1938028, T11: 2441076, T12: 1964960, total: 27315112 },
+        { id: "2", year: "2024", name: "Đại lý 2", T1: 2500840, T2: 3028320, T3: 3226124, T4: 2520084, T5: 2418624, T6: 2938460, T7: 2361244, T8: 3008352, T9: 2346080, T10: 2646420, T11: 3310888, T12: 2649096, total: 32954532 },
+        { id: "3", year: "2024", name: "Đại lý 3", T1: 1840258, T2: 2408552, T3: 2506636, T4: 2004316, T5: 1847068, T6: 2272958, T7: 1815510, T8: 2271960, T9: 1791594, T10: 1753396, T11: 2100486, T12: 1696174, total: 24308908 },
+        { id: "4", year: "2024", name: "Đại lý 4", T1: 4327228, T2: 5365536, T3: 5717192, T4: 4515152, T5: 4487564, T6: 5571196, T7: 4470704, T8: 5592628, T9: 4433348, T10: 4665300, T11: 5773716, T12: 4624424, total: 59543988 },
+        { id: "5", year: "2024", name: "Đại lý 5", T1: 1530832, T2: 2059916, T3: 2165404, T4: 1723788, T5: 1707276, T6: 2105184, T7: 1782532, T8: 2260316, T9: 1676024, T10: 1836832, T11: 2146716, T12: 1733144, total: 22727964 },
+        { id: "6", year: "2024", name: "Đại lý 6", T1: 2016464, T2: 2737546, T3: 2617544, T4: 2053054, T5: 1832564, T6: 2111218, T7: 1658446, T8: 2098006, T9: 1552478, T10: 1561600, T11: 1998206, T12: 1606908, total: 23844034 },
+        { id: "7", year: "2024", name: "Đại lý 7", T1: 4564632, T2: 6223352, T3: 6915100, T4: 5548256, T5: 5525372, T6: 6591704, T7: 5186940, T8: 6512868, T9: 5100224, T10: 5530152, T11: 6856624, T12: 5524900, total: 70080124 },
+        // {id: "8", year: "2024", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2024", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2024", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+    ]
+    // TTTDLDN
+    const listTaxAgency = [
+        // 2022
+        { id: "1", year: "2022", name: "Đại lý 1", T1: 24102502, T2: 27188485, T3: 26553421, T4: 35342646, T5: 28374163, T6: 30362602, T7: 37726787, T8: 31926837, T9: 30304923, T10: 38632797, T11: 33370075, T12: 43944098, total: 387829336 },
+        { id: "2", year: "2022", name: "Đại lý 2", T1: 33541757, T2: 37637224, T3: 36612098, T4: 44495840, T5: 35432059, T6: 35856939, T7: 45477125, T8: 37870194, T9: 36548178, T10: 46602418, T11: 38643626, T12: 50527632, total: 479245088 },
+        { id: "3", year: "2022", name: "Đại lý 3", T1: 45998825, T2: 49400254, T3: 43690476, T4: 57008861, T5: 47088076, T6: 47549865, T7: 61892163, T8: 52584945, T9: 51709204, T10: 67355313, T11: 55107254, T12: 73069672, total: 652454907 },
+        { id: "4", year: "2022", name: "Đại lý 4", T1: 33833232, T2: 51276925, T3: 43603366, T4: 53012992, T5: 41702386, T6: 42093802, T7: 55918720, T8: 48912938, T9: 49296909, T10: 65211184, T11: 54205739, T12: 73956117, total: 613024309 },
+        { id: "5", year: "2022", name: "Đại lý 5", T1: 18141248, T2: 24439624, T3: 20716698, T4: 26442802, T5: 20765653, T6: 21330330, T7: 28436730, T8: 23961502, T9: 21628648, T10: 28074942, T11: 23797867, T12: 32376758, total: 290112802 },
+        { id: "6", year: "2022", name: "Đại lý 6", T1: 68494504, T2: 73233164, T3: 59283264, T4: 76066312, T5: 60986607, T6: 63492018, T7: 79146013, T8: 63522809, T9: 63205662, T10: 81284034, T11: 68782888, T12: 92578549, total: 850075825 },
+        { id: "7", year: "2022", name: "Đại lý 7", T1: 25244339, T2: 40128675, T3: 34057102, T4: 41543187, T5: 33753294, T6: 34090792, T7: 46816587, T8: 43996888, T9: 45782888, T10: 59324979, T11: 55699587, T12: 84463738, total: 544902058 },
+        // {id: "8", year: "2022", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2022", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2022", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+        //2023
+        { id: "1", year: "2023", name: "Đại lý 1", T1: 45673472, T2: 43858971, T3: 41866923, T4: 49987771, T5: 34263978, T6: 35008157, T7: 44665416, T8: 34760523, T9: 39053240, T10: 32396912, T11: 33060778, T12: 43890706, total: 478486846 },
+        { id: "2", year: "2023", name: "Đại lý 2", T1: 49897005, T2: 49682986, T3: 48638834, T4: 59153298, T5: 44013958, T6: 43744141, T7: 54397198, T8: 43489589, T9: 53038635, T10: 42216077, T11: 42826325, T12: 55784864, total: 586882909 },
+        { id: "3", year: "2023", name: "Đại lý 3", T1: 69950093, T2: 71068257, T3: 73792734, T4: 84879522, T5: 58023987, T6: 57742888, T7: 68255686, T8: 56956366, T9: 68288580, T10: 56478054, T11: 56909654, T12: 75921294, total: 798267114 },
+        { id: "4", year: "2023", name: "Đại lý 4", T1: 82893336, T2: 84833646, T3: 84657302, T4: 104881214, T5: 79721099, T6: 75393114, T7: 92727541, T8: 74689542, T9: 90130058, T10: 71839688, T11: 72629589, T12: 92932536, total: 1007328666 },
+        { id: "5", year: "2023", name: "Đại lý 5", T1: 33679147, T2: 34569741, T3: 35702554, T4: 38027813, T5: 24034221, T6: 24179958, T7: 29027275, T8: 22305523, T9: 25928509, T10: 21972237, T11: 23191003, T12: 30366211, total: 342984192 },
+        { id: "6", year: "2023", name: "Đại lý 6", T1: 103253788, T2: 86192270, T3: 79989611, T4: 90852826, T5: 62077810, T6: 61707793, T7: 73421966, T8: 62951749, T9: 74160349, T10: 54390649, T11: 56130416, T12: 81706472, total: 886835698 },
+        { id: "7", year: "2023", name: "Đại lý 7", T1: 100271830, T2: 99896206, T3: 98632019, T4: 111027837, T5: 75371606, T6: 72811046, T7: 89574330, T8: 71615667, T9: 81658853, T10: 64105067, T11: 67891989, T12: 94560766, total: 1027417218 },
+        // {id: "8", year: "2023", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2023", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2023", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+        //2024
+        { id: "1", year: "2024", name: "Đại lý 1", T1: 40123862, T2: 52137514, T3: 54977968, T4: 41171173, T5: 36612850, T6: 48229520, T7: 38119106, T8: 47906611, T9: 34977099, T10: 36434926, T11: 45892229, T12: 36941248, total: 513524106 },
+        { id: "2", year: "2024", name: "Đại lý 2", T1: 47015792, T2: 56932416, T3: 60651131, T4: 47377579, T5: 45470131, T6: 55243048, T7: 44391387, T8: 56557018, T9: 44106304, T10: 49752696, T11: 62244694, T12: 49803005, total: 619545202 },
+        { id: "3", year: "2024", name: "Đại lý 3", T1: 69101688, T2: 90441128, T3: 94124182, T4: 75262066, T5: 69357403, T6: 85349573, T7: 68172401, T8: 85312098, T9: 67274355, T10: 65840020, T11: 78873249, T12: 63691334, total: 912799495 },
+        { id: "4", year: "2024", name: "Đại lý 4", T1: 81351886, T2: 100872077, T3: 107483210, T4: 84884858, T5: 84366203, T6: 104738485, T7: 84049235, T8: 105141406, T9: 83346942, T10: 87707640, T11: 108545861, T12: 86939171, total: 1119426974 },
+        { id: "5", year: "2024", name: "Đại lý 5", T1: 28779642, T2: 38726421, T3: 40709595, T4: 32407214, T5: 32096789, T6: 39577459, T7: 33511602, T8: 42493941, T9: 31509251, T10: 34532442, T11: 40358261, T12: 32583107, total: 427285723 },
+        { id: "6", year: "2024", name: "Đại lý 6", T1: 75718223, T2: 102794852, T3: 98288777, T4: 77092178, T5: 68812778, T6: 79276236, T7: 62274647, T8: 78780125, T9: 58295549, T10: 58638080, T11: 75032635, T12: 60339395, total: 895343477 },
+        { id: "7", year: "2024", name: "Đại lý 7", T1: 85815082, T2: 116999018, T3: 130003880, T4: 104307213, T5: 103876994, T6: 123924035, T7: 97514472, T8: 122441918, T9: 95884211, T10: 103966858, T11: 128904531, T12: 103868120, total: 1317506331 },
+        // {id: "8", year: "2024", name: "Đại lý Mai Hữu Ánh", T1: 4290000, T2: 4290000, T3: 3652000, T4: 3652000, T5: 3652000, T6: 3652000, T7: 4565000, T8: 3652000, T9: 3652000, T10: 4565000, T11: 3586000, T12: 4400000, total: 47608000},
+        // {id: "9", year: "2024", name: "Đại lý Bùi Thị Xuân Kiều", T1: 825000, T2: 825000, T3: 704000, T4: 671000, T5: 704000, T6: 704000, T7: 880000, T8: 704000, T9: 704000, T10: 880000, T11: 704000, T12: 880000, total: 9185000},
+        // {id: "10", year: "2024", name: "Đại lý Bùi Văn Nghĩa", T1: 1210000, T2: 1210000, T3: 968000, T4: 968000, T5: 968000, T6: 968000, T7: 1210000, T8: 968000, T9: 968000, T10: 1210000, T11: 968000, T12: 1210000, total: 12826000},
+    ]
+    //CHART
+    const barDasta = [
+        { value: 5830, label: '2022', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 5830, frontColor: '#00ff96', name: "Thực hiện", },
+        { value: 6240, label: '2023', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 6320, frontColor: '#00ff96', name: "Thực hiện", },
+        { value: 6240, label: '2024', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 6330, frontColor: '#00ff96', name: "Thực hiện", },
+    ];
+
+
+    const [columnAgencyChartOptions, setColumnAgencyChartOptions] = useState([]);
+    const [lineAgencyChartOptions, setLineAgencyChartOptions] = useState([]);
+    const [lineAgency1ChartOptions, setLineAgency1ChartOptions] = useState([]);
+    const [lineAgency2ChartOptions, setLineAgency2ChartOptions] = useState([]);
+    const [lineAgency3ChartOptions, setLineAgency3ChartOptions] = useState([]);
+    const [columnAgencyChart2Options, setColumnAgencyChart2Options] = useState([]);
+    const [groupStackAgencyChartOptions, setGroupStackAgencyChartOptions] = useState([]);
+    const [groupStackAgency2ChartOptions, setGroupStackAgency3ChartOptions] = useState([]);
+    const [groupStackAgency4ChartOptions, setGroupStackAgency4ChartOptions] = useState([]);
+
+    const [filter, setFilter] = useState({
+        year: "2024",
+        id: "1"
+    });
+    const lineData = [
+        { value: 0, dataPointText: '0' },
+        { value: 20, dataPointText: '20' },
+        { value: 18, dataPointText: '18' },
+        { value: 40, dataPointText: '40' },
+        { value: 36, dataPointText: '36' },
+        { value: 60, dataPointText: '60' },
+        { value: 54, dataPointText: '54' },
+        { value: 85, dataPointText: '85' }
+    ];
+    useEffect(() => {
+        if (isSuccess) {
+            if (!userCurrentAgency) {
+                setIsAction(false);
+            } else {
+                onFilter({ id: filter.id, year: filter.year }); // Gọi hàm lọc ngay sau khi cập nhật
+                setIsAction(true);
+            }
+        }
+    }, [isSuccess, userCurrentAgency])
+
+    const onFilter = ({ id, year }: { id: string, year: string }) => {
+        if (!filter.id || !year) return;
+
+        setFilterListTicketSales(listTicketSales.filter(e => e.id === id && e.year === year));
+        setFilterListSaleConsume(listSaleConsume.filter(e => e.id === id && e.year === year));
+        setFilterListExchangeWinningTicket(listExchangeWinningTicket.filter(e => e.id === id && e.year === year));
+        setFilterListAdvanceAuthorization(listAdvanceAuthorization.filter(e => e.id === id && e.year === year));
+        setFilterListTaxAgency(listTaxAgency.filter(e => e.id === id && e.year === year));
+
+        setFilterUserListTicketSales(listTicketSales.filter(e => e.id === id));
+        setFilterUserListSaleConsume(listSaleConsume.filter(e => e.id === id));
+        setFilterUserListExchangeWinningTicket(listExchangeWinningTicket.filter(e => e.id === id));
+        setFilterUserListAdvanceAuthorization(listAdvanceAuthorization.filter(e => e.id === id));
+        setFilterUserListTaxAgency(listTaxAgency.filter(e => e.id === id));
+
+        // assignTotal();
+        // initCharts();
+    };
+    useEffect(() => {
+        if (filterListSaleConsume.length === 0) return;
+
+        setRatio(filterListSaleConsume[0].ratio);
+        setTotal(filterListSaleConsume[0].total);
+
+        const formatNumber = (value) => {
+            return new Intl.NumberFormat("de-DE", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(value / 1000000);
+        };
+        const a1 = formatNumber(filterListTicketSales[0]?.total || 0);
+        const a2 = formatNumber(filterListSaleConsume[0]?.total || 0);
+        const a3 = formatNumber(filterListExchangeWinningTicket[0]?.total || 0);
+        const a4 = formatNumber(filterListTaxAgency[0]?.total || 0);
+
+        setBlockAgency([
+            { a: a1, b: "Doanh số vé nhận bán", c: "text-green-600" },
+            { a: a2, b: "Doanh số tiêu thụ", c: "text-blue-600" },
+            { a: a3, b: "Đổi vé trúng thưởng", c: "text-teal-600" },
+            { a: a4, b: "Thuế đã nộp", c: "text-amber-600" }
+        ]);
+        const series = filterListSaleConsume.map((person) => ({
+            name: "Doanh số tiêu thụ",
+            type: "column",
+            data: [
+                person.T1, person.T2, person.T3, person.T4, person.T5, person.T6,
+                person.T7, person.T8, person.T9, person.T10, person.T11, person.T12
+            ]
+        }));
+        const charts = series.map((e) => ({
+            value: e.data.map(d => Math.round((d / 10000)) / 100),
+            color: '#2ba0fc'
+        }));
+        const transformedData = charts.flatMap(chart =>
+            chart.value.map((val, index) => ({
+                value: val,
+                label: `T${index + 1}`,
+                frontColor: chart.color,
+                name: "Kế hoạch"
+            }))
+        );
+        console.log('charts', transformedData);
+
+        setColumnAgencyChartOptions([...transformedData])
+        initLineAgencyChart();
+        initLineAgency2Chart();
+        initColumnAgency2Chart();
+        initGroupAgencyStackChart();
+        initGroupAgency2StackChart();
+        // setColumnAgencyChartOptions([...transformedData])
+
+    }, [filterListSaleConsume, filterListTicketSales, filterListExchangeWinningTicket, filterListTaxAgency]);
+    const initGroupAgencyStackChart = () => {
+        const series = filterListAdvanceAuthorization.map((person) => ({
+            name: person.year,
+            type: "column",
+            data: [
+                person.T1, person.T2, person.T3, person.T4, person.T5, person.T6,
+                person.T7, person.T8, person.T9, person.T10, person.T11, person.T12
+            ]
+        }));
+        const charts = series.map((e) => ({
+            value: e.data.map(d => Math.round((d / 10000)) / 100),
+            color: '#2ba0fc'
+        }));
+        const transformedData = charts.flatMap(chart =>
+            chart.value.map((val, index) => ({
+                value: val,
+                label: `T${index + 1}`,
+                frontColor: chart.color,
+            }))
+        );
+        console.log(transformedData);
+        setGroupStackAgencyChartOptions([...transformedData])
+    }
+    const initGroupAgency2StackChart = () => {
+        const series = filterListTaxAgency.map((person) => ({
+            name: person.year,
+            type: "column",
+            data: [
+                person.T1, person.T2, person.T3, person.T4, person.T5, person.T6,
+                person.T7, person.T8, person.T9, person.T10, person.T11, person.T12
+            ]
+        }));
+        const charts = series.map((e) => ({
+            value: e.data.map(d => Math.round((d / 10000)) / 100),
+            color: '#2ba0fc'
+        }));
+        const transformedData = charts.flatMap(chart =>
+            chart.value.map((val, index) => ({
+                value: val,
+                label: `T${index + 1}`,
+                frontColor: chart.color,
+            }))
+        );
+        console.log(transformedData);
+        setGroupStackAgency3ChartOptions([...transformedData])
+    }
+    const initColumnAgency2Chart = () => {
+        const series = filterListExchangeWinningTicket.map((person) => ({
+            name: person.year,
+            type: "column",
+            data: [
+                person.T1, person.T2, person.T3, person.T4, person.T5, person.T6,
+                person.T7, person.T8, person.T9, person.T10, person.T11, person.T12
+            ]
+        }));
+        const charts = series.map((e) => ({
+            value: e.data.map(d => Math.round((d / 10000)) / 100),
+            color: '#2ba0fc'
+        }));
+        const transformedData = charts.flatMap(chart =>
+            chart.value.map((val, index) => ({
+                value: val,
+                label: `T${index + 1}`,
+                frontColor: chart.color,
+                name: "Kế hoạch"
+            }))
+        );
+        setColumnAgencyChart2Options([...transformedData])
+    }
+    const initLineAgencyChart = () => {
+        const series = filterListTicketSales.map((person) => ({
+            name: person.year,
+            data: [
+                person.T1, person.T2, person.T3, person.T4, person.T5, person.T6,
+                person.T7, person.T8, person.T9, person.T10, person.T11, person.T12
+            ]
+        }));
+        const charts = series.map((e) => ({
+            value: e.data.map(d => Math.round((d / 10000)) / 100),
+            color: '#2ba0fc'
+        }));
+        const transformedData = charts.flatMap(chart =>
+            chart.value.map((val, index) => ({
+                value: val,
+                label: `T${index + 1}`,
+                dataPointText: `${val}`,
+            }))
+        );
+        setLineAgencyChartOptions([...transformedData])
+
+    }
+    const initLineAgency2Chart = () => {
+        const aggregatedData = {};
+
+        // Gom nhóm dữ liệu theo năm và tính tổng cho từng tháng
+        filterUserListTicketSales.forEach(item => {
+            if (!aggregatedData[item.year]) {
+                aggregatedData[item.year] = Array(12).fill(0); // Khởi tạo 12 tháng
+            }
+            aggregatedData[item.year][0] += item.T1;
+            aggregatedData[item.year][1] += item.T2;
+            aggregatedData[item.year][2] += item.T3;
+            aggregatedData[item.year][3] += item.T4;
+            aggregatedData[item.year][4] += item.T5;
+            aggregatedData[item.year][5] += item.T6;
+            aggregatedData[item.year][6] += item.T7;
+            aggregatedData[item.year][7] += item.T8;
+            aggregatedData[item.year][8] += item.T9;
+            aggregatedData[item.year][9] += item.T10;
+            aggregatedData[item.year][10] += item.T11;
+            aggregatedData[item.year][11] += item.T12;
+        });
+
+        // Chuyển đổi dữ liệu thành series cho biểu đồ
+        const series = Object.keys(aggregatedData).map(year => ({
+            name: year,
+            data: aggregatedData[year]
+        }));
+
+        // Ánh xạ thành từng dòng riêng biệt
+        const charts = series.map((e, index) => ({
+            value: e.data.map(d => Math.round((d / 10000)) / 100), // Chia nhỏ dữ liệu
+            color: ['#2ba0fc', '#00ff96', '#ff4560'][index % 3] // Màu khác nhau cho 3 line
+        }));
+
+        // Chuyển đổi dữ liệu thành định dạng biểu đồ
+        const transformedData = charts.map(chart =>
+            chart.value.map((val, index) => ({
+                value: val,
+                label: `T${index + 1}`,
+                dataPointText: `${val}`,
+                color: chart.color
+            }))
+        );
+
+        // Cập nhật state cho từng dòng
+        setLineAgency1ChartOptions([...transformedData[0]]);
+        setLineAgency2ChartOptions([...transformedData[1]]);
+        setLineAgency3ChartOptions([...transformedData[2]]);
+    };
+    const barData1 = [
+        { value: 5830, label: '2022', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 5830, frontColor: '#00ff96', name: "Thực hiện", },
+        { value: 6240, label: '2023', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 6320, frontColor: '#00ff96', name: "Thực hiện", },
+        { value: 6240, label: '2024', frontColor: '#3b82f6', name: "Kế hoạch", },
+        { value: 6330, frontColor: '#00ff96', name: "Thực hiện", },
+    ];
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+            await getCurrentUser();
+        }, 2000);
+    }, []);
+    return (
+        <VStack className="p-4 h-full gap-4 bg-slate-100">
+            {/* <HStack className="justify-between items-center" >
+                <HStack space="md">
+                    <Avatar size="md" >
+                        <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
+                        <AvatarImage
+                            source={{
+                                uri: API_URL! + userRes?.imageUrl,
+                            }}
+                        />
+                    </Avatar>
+
+                    <VStack>
+                        <Text>{userRes?.fullName}</Text>
+                        <Text>{userRes?.email}</Text>
+                    </VStack>
+                </HStack>
+            </HStack> */}
+            {isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={onRefresh} /> : <ScrollView refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
+                {!isAction && <VStack className="gap-5">
+                    <VStack className="items-center bg-white shadow rounded-md p-5">
+                        <Text className="text-2xl font-bold text-blue-600 text-center">Tổng doanh thu 2024</Text>
+                        <Text className="text-4xl font-bold text-blue-600 text-center">5.013</Text>
+                        <Text className="text-2xl font-bold text-blue-600 text-center">Tổng doanh thu (tỷ đồng)</Text>
+                    </VStack>
+                    <VStack className="items-center bg-white shadow rounded-md p-5">
+                        <PieChart
+                            isAnimated
+                            data={pieData.map(item => ({
+                                ...item,
+                                text: `${((item.value / totalValue) * 100).toFixed(1)}%`, // Chỉ hiển thị phần trăm
+                            }))}
+                            // showText
+                            showTooltip={true}
+                            tooltipBackgroundColor={'#ffffffff'}
+                            textColor="black"
+                            textSize={10}
+                            focusOnPress
+                            showValuesAsLabels
+                            showTextBackground
+                            textBackgroundRadius={26}
+                        />
+                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                            {pieData.map((segment, index) => (
+                                <HStack
+                                    key={index}
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-full"
+                                        style={{ backgroundColor: segment.color }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{segment.label}: {toDotNumberUnit(segment.value)}</Text>
+                                </HStack>
+                            ))}
+
+                        </View>
+                    </VStack>
+                    <View className="flex flex-col space-y-6">
+                        <Text className="text-xl tsm:text-xl text-slate-800 font-bold">Báo cáo Xổ số Truyền thống</Text>
+                        <View className="flex flex-row justify-around">
+                            <Text className="flex-1 text-base">Đơn vị tính: Tỷ đồng</Text>
+
+                        </View>
+                    </View>
+                    <View className="flex flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0">
+                        <FlatList
+                            scrollEnabled={false}
+                            data={blocks}
+                            keyExtractor={(item, index) => index.toString()}
+                            renderItem={({ item }) => (
+                                <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                                    <Text className={`text-4xl font-bold text-center ${item.c}`}>{item.a}</Text>
+                                    <Text className={`text-3xl font-semibold text-center ${item.c}`}>{item.b}</Text>
+                                </VStack>
+                            )}
+                            ItemSeparatorComponent={() => <View className="h-4" />} // Thêm khoảng cách giữa các item
+                            horizontal={false}
+                        />
+                    </View>
+                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                            Kế hoạch vs Thực hiện (Tỷ đồng)
+                        </Text>
+                        <BarChart
+                            height={300}
+                            data={barData}
+                            barWidth={50}
+                            cappedBars
+                            capColor={'rgba(78, 0, 142)'}
+                            capThickness={10}
+                            gradientColor={'#93FCF8'}
+                            color={'#93FCF8'}
+                            autoCenterTooltip={true}
+                            stepValue={2000}
+                            maxValue={8000}
+                            renderTooltip={(item, index) => {
+                                return (
+                                    <VStack style={{
+                                        marginBottom: -100,
+                                        marginLeft: -6,
+                                        backgroundColor: '#ffffffff',
+                                        paddingHorizontal: 6,
+                                        paddingVertical: 4,
+                                        borderRadius: 4,
+                                    }}
+                                    >
+                                        <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
+                                    </VStack>
+                                );
+                            }}
+                        />
+                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                            <HStack
+                                className="flex-row items-start mx-2"
+                            >
+                                <View
+                                    className="w-4 h-4 rounded-sm"
+                                    style={{ backgroundColor: barData[0].frontColor }}
+                                />
+                                <Text className="ml-2 text-sm text-gray-700">{barData[0].name}</Text>
+                            </HStack>
+                            <HStack
+                                className="flex-row items-start mx-2"
+                            >
+                                <View
+                                    className="w-4 h-4 rounded-sm"
+                                    style={{ backgroundColor: barData[1].frontColor }}
+                                />
+                                <Text className="ml-2 text-sm text-gray-700">{barData[1].name}</Text>
+                            </HStack>
+                        </View>
+                    </VStack>
+                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                            Doanh thu tiêu thụ
+                        </Text>
+                        <BarChart
+                            height={300}
+                            data={barData2}
+                            barWidth={50}
+                            cappedBars
+                            capColor={'rgba(78, 0, 142)'}
+                            capThickness={10}
+                            gradientColor={'#93FCF8'}
+                            color={'#93FCF8'}
+                            autoCenterTooltip={true}
+                            stepValue={1000}
+                            maxValue={5000}
+                            renderTooltip={(item, index) => {
+                                return (
+                                    <VStack style={{
+                                        marginBottom: -100,
+                                        marginLeft: -6,
+                                        backgroundColor: '#ffffffff',
+                                        paddingHorizontal: 6,
+                                        paddingVertical: 4,
+                                        borderRadius: 4,
+                                    }}
+                                    >
+                                        <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
+                                    </VStack>
+                                );
+                            }}
+                        />
+                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                            <HStack
+                                className="flex-row items-start mx-2"
+                            >
+                                <View
+                                    className="w-4 h-4 rounded-sm"
+                                    style={{ backgroundColor: barData2[0].frontColor }}
+                                />
+                                <Text className="ml-2 text-sm text-gray-700">{barData2[0].name}</Text>
+                            </HStack>
+                            <HStack
+                                className="flex-row items-start mx-2"
+                            >
+                                <View
+                                    className="w-4 h-4 rounded-sm"
+                                    style={{ backgroundColor: barData2[1].frontColor }}
+                                />
+                                <Text className="ml-2 text-sm text-gray-700">{barData2[1].name}</Text>
+                            </HStack>
+                        </View>
+                    </VStack>
+                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                            Lợi nhuận
+                        </Text>
+                        <BarChart
+
+                            height={300}
+                            data={column3ChartOptions}
+                            barWidth={50}
+                            cappedBars
+                            capColor={'rgba(78, 0, 142)'}
+                            capThickness={10}
+                            gradientColor={'#93FCF8'}
+                            color={'#93FCF8'}
+                            autoCenterTooltip={true}
+                            stepValue={100}
+                            maxValue={600}
+                            renderTooltip={(item, index) => {
+                                return (
+                                    <VStack style={{
+                                        marginBottom: -100,
+                                        marginLeft: -6,
+                                        backgroundColor: '#ffffffff',
+                                        paddingHorizontal: 6,
+                                        paddingVertical: 4,
+                                        borderRadius: 4,
+                                    }}
+                                    >
+                                        <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
+                                    </VStack>
+                                );
+                            }}
+                        />
+                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                            <HStack
+                                className="flex-row items-start mx-2"
+                            >
+                                <View
+                                    className="w-4 h-4 rounded-sm"
+                                    style={{ backgroundColor: column3ChartOptions[0].frontColor }}
+                                />
+                                <Text className="ml-2 text-sm text-gray-700">{column3ChartOptions[0].name}</Text>
+                            </HStack>
+                            <HStack
+                                className="flex-row items-start mx-2"
+                            >
+                                <View
+                                    className="w-4 h-4 rounded-sm"
+                                    style={{ backgroundColor: column3ChartOptions[1].frontColor }}
+                                />
+                                <Text className="ml-2 text-sm text-gray-700">{column3ChartOptions[1].name}</Text>
+                            </HStack>
+                        </View>
+                    </VStack>
+                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                            Nhà sách ngân sách nước
+                        </Text>
+                        <BarChart
+                            height={300}
+                            data={column6ChartOptions}
+                            barWidth={50}
+                            cappedBars
+                            capColor={'rgba(78, 0, 142)'}
+                            capThickness={10}
+                            gradientColor={'#93FCF8'}
+                            color={'#93FCF8'}
+                            autoCenterTooltip={true}
+                            stepValue={200}
+                            maxValue={1600}
+                            renderTooltip={(item, index) => {
+                                return (
+                                    <VStack style={{
+                                        marginBottom: -100,
+                                        marginLeft: -6,
+                                        backgroundColor: '#ffffffff',
+                                        paddingHorizontal: 6,
+                                        paddingVertical: 4,
+                                        borderRadius: 4,
+                                    }}
+                                    >
+                                        <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
+                                    </VStack>
+                                );
+                            }}
+                        />
+                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                            <HStack
+                                className="flex-row items-start mx-2"
+                            >
+                                <View
+                                    className="w-4 h-4 rounded-sm"
+                                    style={{ backgroundColor: column6ChartOptions[0].frontColor }}
+                                />
+                                <Text className="ml-2 text-sm text-gray-700">{column6ChartOptions[0].name}</Text>
+                            </HStack>
+                            <HStack
+                                className="flex-row items-start mx-2"
+                            >
+                                <View
+                                    className="w-4 h-4 rounded-sm"
+                                    style={{ backgroundColor: column6ChartOptions[1].frontColor }}
+                                />
+                                <Text className="ml-2 text-sm text-gray-700">{column6ChartOptions[1].name}</Text>
+                            </HStack>
+                        </View>
+                    </VStack>
+                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                            Doanh thu thụ động/phân phát giữa các kế hoạch và thực hiện
+                        </Text>
+                        <BarChart
+                            showValuesAsTopLabel
+                            showFractionalValues
+                            height={300}
+                            dashWidth={50}
+                            width={300}
+                            barWidth={50}
+                            rotateLabel
+                            noOfSections={4}
+                            stackData={groupStackChartOptions}
+                            stepValue={3000}
+                            maxValue={12000}
+                            renderTooltip={(item) => (
+                                <View style={{
+                                    backgroundColor: 'white',
+                                    paddingHorizontal: 6,
+                                    paddingVertical: 4,
+                                    borderRadius: 4,
+                                    shadowColor: '#000',
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 4,
+                                    elevation: 3,
+                                }}>
+                                    {item.stacks.map((e, i) => (
+                                        <HStack key={i}>
+                                            <View
+                                                className="w-4 h-4 rounded-sm items-center mx-5"
+                                                style={{ backgroundColor: e.color }}
+                                            />
+                                            <Text key={i} className="text-md font-bold">
+                                                {toDotNumberUnit(e.value)}
+                                            </Text>
+                                        </HStack>
+                                    ))}
+                                </View>
+                            )}
+                        />
+                        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 10 }}>
+                            {[
+                                { color: '#80c7fd', label: 'Doanh thu tiêu thụ kế hoạch' },
+                                { color: '#008FFB', label: 'Doanh thu tiêu thụ thực hiện' },
+                                { color: '#80f1cb', label: 'Doanh thu phát hành kế hoạch' },
+                                { color: '#00E396', label: 'Doanh thu phát hành thực hiện' },
+                            ].map((item, index) => (
+                                <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
+                                    <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
+                                    <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
+                                </View>
+                            ))}
+                        </View>
+                    </VStack>
+                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                            Tỷ lệ Doanh thu/Phát hành (%)
+                        </Text>
+                        <BarChart
+                            showValuesAsTopLabel
+                            showFractionalValues
+                            height={300}
+                            dashWidth={50}
+                            width={300}
+                            barWidth={50}
+                            rotateLabel
+                            noOfSections={4}
+                            stepValue={400}
+                            maxValue={1700}
+                            stackData={groupStack2ChartOptions}
+                            renderTooltip={(item) => (
+                                <View style={{
+                                    backgroundColor: 'white',
+                                    paddingHorizontal: 6,
+                                    paddingVertical: 4,
+                                    borderRadius: 4,
+                                    shadowColor: '#000',
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 4,
+                                    elevation: 3,
+                                }}>
+                                    {item.stacks.map((e, i) => (
+                                        <HStack key={i}>
+                                            <View
+                                                className="w-4 h-4 rounded-sm items-center mx-5"
+                                                style={{ backgroundColor: e.color }}
+                                            />
+                                            <Text className="text-md font-bold">
+                                                {e.value.toString().slice(0, 2)},{e.value.toString().slice(2)}%
+                                            </Text>
+                                        </HStack>
+                                    ))}
+                                </View>
+                            )}
+                        />
+                        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 10 }}>
+                            {[
+                                { color: '#d00000', label: 'Tỷ lệ DT/PH kế hoạch' },
+                                { color: '#ffba0a', label: 'Tỷ lệ DT/PH thực hiện' },
+
+                            ].map((item, index) => (
+                                <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
+                                    <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
+                                    <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
+                                </View>
+                            ))}
+                        </View>
+                    </VStack>
+                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                            Trả thưởng
+                        </Text>
+                        <BarChart
+                            showLine
+                            lineConfig={{
+                                color: "#80f1cb", // Màu xanh cho line
+                                thickness: 3,
+                                curved: true,
+                                dataPointsColor: "#80f1cb", // Màu của chấm
+                                dataPointsWidth: 20, // Kích thước của chấm
+                            }}
+                            verticalLinesHeight={20}
+                            showValuesAsTopLabel
+                            showFractionalValues
+                            height={300}
+                            dashWidth={80}
+                            width={300}
+                            barWidth={80}
+                            rotateLabel
+                            noOfSections={4}
+                            //  yAxisLabelTexts={["Tỷ đồng"]}
+                            stepValue={300}
+                            maxValue={2700}
+                            data={column4ChartOptions} // Dữ liệu cột chính
+                            lineData={column4ChartOptions2} // Dữ liệu đường
+                            renderTooltip={(item) => (
+                                <View style={{
+                                    backgroundColor: 'white',
+                                    paddingHorizontal: 6,
+                                    paddingVertical: 4,
+                                    borderRadius: 4,
+                                    shadowColor: '#000',
+                                    shadowOpacity: 0.2,
+                                    shadowRadius: 4,
+                                    elevation: 3,
+                                }}>
+                                    {column4ChartOptions.map((e, i) => (
+                                        item.value === e.value ? (
+                                            <HStack key={`bar-${i}`}>
+                                                <View style={{ width: 16, height: 16, backgroundColor: e.frontColor, borderRadius: 4, marginRight: 8 }} />
+                                                <Text className="text-md font-bold">
+                                                    {e.value.toLocaleString()} tỷ
+                                                </Text>
+                                            </HStack>
+                                        ) : null
+                                    ))}
+
+                                    {/* Hiển thị dữ liệu line */}
+                                    {column4ChartOptions2.map((e, i) => (
+                                        item.id === e.id ? (
+                                            <HStack key={`line-${i}`}>
+                                                <View style={{ width: 16, height: 16, backgroundColor: e.frontColor, borderRadius: 4, marginRight: 8 }} />
+                                                <Text className="text-md font-bold">
+                                                    {e.value.toLocaleString()} tỷ
+                                                </Text>
+                                            </HStack>
+                                        ) : null
+                                    ))}
+                                </View>
+                            )}
+                        />
+
+                        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 15 }}>
+                            {[
+                                { color: '#008FFB', label: 'Thực hiện' },
+                                { color: '#00E396', label: 'Kế hoạch' },
+                            ].map((item, index) => (
+                                <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
+                                    <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
+                                    <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
+                                </View>
+                            ))}
+                        </View>
+                    </VStack>
+                </VStack>}
+                {
+                    isAction && <VStack className="gap-5">
+                        <HStack className=" bg-white shadow rounded-sm p-5 gap-2">
+                            <CmInput
+                                isReadOnly={isLoading}
+                                className="flex-1"
+                                type="select"
+                                isRequired={true}
+                                onInputChange={(value: string) => {
+                                    setFilter((prev) => {
+                                        const updatedFilter = { ...prev, year: value };
+                                        console.log("Updated filter:", updatedFilter);
+                                        return updatedFilter;
+                                    });
+
+                                    onFilter({ id: filter.id, year: value }); // Gọi hàm lọc ngay sau khi cập nhật
+                                }}
+                                options={listYear?.map((e) => ({
+                                    label: e.name,
+                                    value: e.id,
+                                }))}
+                                inputText={filter.year ?? ""}
+                            />
+
+                            <CmInput
+                                isReadOnly={isLoading}
+                                className="flex-1"
+                                type="select"
+                                isRequired={true}
+                                onInputChange={function (value: string): void {
+                                    setFilter((prev) => {
+                                        const updatedFilter = { ...prev, id: value };
+                                        console.log("Updated filter:", updatedFilter);
+                                        return updatedFilter;
+                                    });
+
+                                    onFilter({ id: value, year: filter.year }); // Gọi hàm lọc ngay sau khi cập nhật
+                                }}
+                                options={listAgency?.map((e) => ({
+                                    label: e.name,
+                                    value: e.id,
+                                }))}
+                                inputText={filter.id ?? ""}
+                            />
+                        </HStack>
+                        <Text className="flex-1 text-base">Đơn vị tính: Triệu đồng</Text>
+                        <View className="flex flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0">
+                            <FlatList
+                                scrollEnabled={false}
+                                data={blockAgency}
+                                keyExtractor={(item, index) => index.toString()}
+                                renderItem={({ item }) => (
+                                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                                        <Text className={`text-3xl font-bold text-center ${item.c}`}>{item.a}</Text>
+                                        <Text className={`text-2xl font-semibold text-center ${item.c}`}>{item.b}</Text>
+                                    </VStack>
+                                )}
+                                ItemSeparatorComponent={() => <View className="h-4" />} // Thêm khoảng cách giữa các item
+                                horizontal={false}
+                            />
+                        </View>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                DOANH SỐ TIÊU THỤ
+                            </Text>
+                            <BarChart
+                                verticalLinesHeight={20}
+                                showValuesAsTopLabel
+                                showFractionalValues
+                                height={350}
+                                dashWidth={80}
+                                width={300}
+                                data={columnAgencyChartOptions}
+                                barWidth={50}
+                                autoCenterTooltip={true}
+                                stepValue={2000}
+                                maxValue={15000}
+                                renderTooltip={(item, index) => {
+                                    return (
+                                        <VStack style={{
+                                            marginBottom: -100,
+                                            marginLeft: -6,
+                                            backgroundColor: '#ffffffff',
+                                            paddingHorizontal: 6,
+                                            paddingVertical: 4,
+                                            borderRadius: 4,
+                                        }}
+                                        >
+                                            <Text>{item.value} triệu đồng</Text>
+                                        </VStack>
+                                    );
+                                }}
+                            />
+                        </VStack>
+
+                        <View className="flex flex-col flex-1 p-4 gap-2 justify-start items-center  bg-white shadow rounded-md ">
+                            <View className="flex flex-col flex-1 sm:space-y-0 p-5 w-full justify-center bg-indigo-50 shadow rounded-md">
+                                <Text className="text-5xl text-indigo-800 font-semibold text-center">{ratio} %</Text>
+                                <Text className="text-lg text-indigo-800 font-medium text-center">TỈ LỆ TIÊU THỤ SO VỚI NĂM TRƯỚC</Text>
+                            </View>
+                            <View className="flex flex-col flex-1 sm:space-y-0 p-5 w-full justify-center bg-gray-100 shadow rounded-md">
+                                <Text className="text-5xl text-slate-500 font-semibold text-center">{total / 1000000000} Tỷ</Text>
+                                <Text className="text-lg text-slate-500 font-medium text-center">TỔNG DOANH SỐ TIÊU THỤ</Text>
+                            </View>
+                        </View>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                DOANH SỐ VÉ NHẬN BÁN
+                            </Text>
+                            <LineChart
+                                // isAnimated
+                                initialSpacing={10}
+                                data={lineAgencyChartOptions}
+                                spacing={100}
+                                height={300}
+                                textColor1="black"
+                                stepValue={2000}
+                                maxValue={10000}
+                                textFontSize={13}
+                                width={300}
+                                thickness={5}
+                                color='#2ba0fc'
+                                renderTooltip={(item, index) => {
+                                    if (!item || !item.value) return null; // Kiểm tra dữ liệu hợp lệ trước khi hiển thị tooltip
+                                    return (
+                                        <View
+                                            style={{
+                                                position: "absolute",
+                                                top: -40, // Điều chỉnh vị trí hiển thị tooltip
+                                                left: -20,
+                                                backgroundColor: "#fff",
+                                                paddingHorizontal: 8,
+                                                paddingVertical: 4,
+                                                borderRadius: 4,
+                                                shadowColor: "#000",
+                                                shadowOffset: { width: 0, height: 2 },
+                                                shadowOpacity: 0.2,
+                                                shadowRadius: 4,
+                                                elevation: 5, // Đổ bóng trên Android
+                                            }}
+                                        >
+                                            <Text className="text-black font-bold">
+                                                {item.value.toFixed(2)} triệu đồng
+                                            </Text>
+                                        </View>
+                                    );
+                                }}
+                            />
+                        </VStack>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                DOANH SỐ VÉ NHẬN BÁN (3 năm gần nhất)
+                            </Text>
+                            <LineChart
+                                initialSpacing={10}
+                                data={lineAgency1ChartOptions} // Line 1 (Solid)
+                                data2={lineAgency2ChartOptions} // Line 2 (Dashed)
+                                data3={lineAgency3ChartOptions} // Line 3 (Dashed)
+                                // hideDataPoints
+                                spacing={100}
+                                height={300}
+                                textColor1="black"
+                                stepValue={2000}
+                                maxValue={10000}
+                                textFontSize={13}
+                                width={300}
+                                thickness={5}
+                                color='#2ba0fc' // Màu line chính
+                                // data2Thickness={3} // Độ dày của line 2
+                                //  data3Thickness={3} // Độ dày của line 3
+                                //  data2Color='#00ff96' // Màu của line 2
+                                //  data3Color='#ff4560' // Màu của line 3
+                                // data2StrokeDashArray={[10, 5]} // Cấu hình nét đứt cho line 2
+                                //   data3StrokeDashArray={[10, 5]} // Cấu hình nét đứt cho line 3
+                                strokeDashArray2={[10, 5]}
+                                strokeDashArray3={[10, 5]}
+                                color2="#00ff96"
+                                color3="#febc42"
+                                renderTooltip2={(item, index) => {
+                                    console.log(item);
+
+                                    //  if (!item || !item.value) return null; // Kiểm tra dữ liệu hợp lệ trước khi hiển thị tooltip
+                                    return (
+                                        <View
+                                            style={{
+                                                position: "absolute",
+                                                top: -40, // Điều chỉnh vị trí hiển thị tooltip
+                                                left: -20,
+                                                backgroundColor: "#fff",
+                                                paddingHorizontal: 8,
+                                                paddingVertical: 4,
+                                                borderRadius: 4,
+                                                shadowColor: "#000",
+                                                shadowOffset: { width: 0, height: 2 },
+                                                shadowOpacity: 0.2,
+                                                shadowRadius: 4,
+                                                elevation: 5, // Đổ bóng trên Android
+                                            }}
+                                        >
+                                            <Text className="text-black font-bold">
+                                                {item.value.toFixed(2)} triệu đồng
+                                            </Text>
+                                        </View>
+                                    );
+                                }}
+                            />
+
+                        </VStack>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                THÔNG TIN ĐỔI VÉ TRÚNG THƯỞNG
+                            </Text>
+                            <BarChart
+                                verticalLinesHeight={20}
+                                showValuesAsTopLabel
+                                showFractionalValues
+                                height={350}
+                                dashWidth={80}
+                                width={300}
+                                data={columnAgencyChart2Options}
+                                barWidth={50}
+                                autoCenterTooltip={true}
+                                stepValue={400}
+                                maxValue={1600}
+                                renderTooltip={(item, index) => {
+                                    return (
+                                        <VStack style={{
+                                            marginBottom: -100,
+                                            marginLeft: -6,
+                                            backgroundColor: '#ffffffff',
+                                            paddingHorizontal: 6,
+                                            paddingVertical: 4,
+                                            borderRadius: 4,
+                                        }}
+                                        >
+                                            <Text>{item.value} triệu đồng</Text>
+                                        </VStack>
+                                    );
+                                }}
+                            />
+                        </VStack>
+                        <VStack className="bg-white shadow rounded-md w-full">
+                            <HStack className="items-center justify-center w-full">
+                                <Text className="text-md tsm:text-xl text-slate-800 font-bold text-center pt-5">
+                                    THÔNG TIN UQTT
+                                </Text>
+                            </HStack>
+                            <BarChart
+                                horizontal
+                                verticalLinesHeight={20}
+                                showValuesAsTopLabel
+                                showFractionalValues
+                                height={300}
+                                //  dashWidth={60}
+                                width={350}
+                                barWidth={30}
+                                autoCenterTooltip={true}
+                                stepValue={1}
+                                maxValue={4}
+                                data={groupStackAgencyChartOptions}
+                                renderTooltip={(item, index) => {
+                                    return (
+                                        <VStack style={{
+                                            marginBottom: -40,
+                                            marginLeft: -10,
+                                            backgroundColor: 'white',
+                                            paddingHorizontal: 8,
+                                            paddingVertical: 6,
+                                            borderRadius: 6,
+                                            shadowColor: '#000',
+                                            shadowOffset: { width: 0, height: 2 },
+                                            shadowOpacity: 0.2,
+                                            shadowRadius: 4,
+                                            elevation: 5,
+                                        }}>
+                                            <Text className="text-black font-bold">
+                                                {item.value} triệu đồng
+                                            </Text>
+                                        </VStack>
+                                    );
+                                }}
+                            />
+                        </VStack>
+
+
+                        <VStack className="bg-white shadow rounded-md w-full">
+                            <HStack className="items-center justify-center w-full">
+                                <Text className="text-md tsm:text-xl text-slate-800 font-bold text-center pt-5">
+                                    THÔNG TIN THUẾ ĐẠI LÝ ĐÃ NỘP
+                                </Text>
+                            </HStack>
+                            <BarChart
+                                horizontal
+                                verticalLinesHeight={20}
+                                showValuesAsTopLabel
+                                showFractionalValues
+                                height={300}
+                                //  dashWidth={60}
+                                width={350}
+                                barWidth={30}
+                                autoCenterTooltip={true}
+                                stepValue={10}
+                                maxValue={70}
+                                data={groupStackAgency2ChartOptions}
+                                renderTooltip={(item, index) => {
+                                    return (
+                                        <VStack style={{
+                                            marginBottom: -40,
+                                            marginLeft: -10,
+                                            backgroundColor: 'white',
+                                            paddingHorizontal: 8,
+                                            paddingVertical: 6,
+                                            borderRadius: 6,
+                                            shadowColor: '#000',
+                                            shadowOffset: { width: 0, height: 2 },
+                                            shadowOpacity: 0.2,
+                                            shadowRadius: 4,
+                                            elevation: 5,
+                                        }}>
+                                            <Text className="text-black font-bold">
+                                                {item.value} triệu đồng
+                                            </Text>
+                                        </VStack>
+                                    );
+                                }}
+                            />
+                        </VStack>
+
+
+                    </VStack>
+                }
+            </ScrollView>}
+        </VStack>
+    )
+}
+export default HomeScreen;

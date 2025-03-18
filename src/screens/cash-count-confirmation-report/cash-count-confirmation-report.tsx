@@ -12,7 +12,6 @@ import { debounce } from 'lodash';
 import { useAgency } from '../../hooks/domain/agency/use-agency';
 import { toDotNumberUnit } from '../../common/util/util';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
-import { CommonActionSheet } from '../../components/ui/common-action-sheet/common-action-sheet';
 import { CmSelectType } from '../../hooks/domain/common-code/types';
 import { useCashCountingOrder } from '../../hooks/domain/cash-counting-order/useCashCountingOrder';
 import { CashCountConfirmationReportRes, CashCountingOrderDetailReq, CashCountingOrderReportParam } from '../../hooks/domain/cash-counting-order/types';
@@ -20,6 +19,7 @@ import moment from 'moment';
 import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
 import { useUser } from '../../hooks';
 import AccessControl from '../../components/system/asscess-control/access-control';
+import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
 
 const CashCountConfirmationReport = () => {
     const [cashCountingOrderDetailId, setCashCountingOrderDetailId] = useState<string>(null);
@@ -50,15 +50,7 @@ const CashCountConfirmationReport = () => {
             statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
         }
     );
-    const [localParams, setLocalParams] = useState<CashCountingOrderReportParam>(
-        {
-            startDate: moment().startOf('week').toISOString(),
-            endDate: moment().endOf('week').toISOString(),
-            textSearch: null,
-            zoneId: null,
-            statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
-        }
-    );
+
     // @ ------------------ Queries & Mutations ------------------ @ //
 
     const { useCashCountConfirmationReport, useUpdateCashCountingOrderDetail, useCashCountingOrderDetailByIdAgency } = useCashCountingOrder();
@@ -85,11 +77,7 @@ const CashCountConfirmationReport = () => {
 
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
-    const handleFilter = () => {
-        setParams(localParams);
-        setShowActionsheet(false);
-        setFilterActionSheet(false);
-    };
+
     const sumColumn = (columnName: keyof CashCountConfirmationReportRes) => {
         if (!res || !Array.isArray(res) || res.length === 0) return 0;
 
@@ -419,116 +407,72 @@ const CashCountConfirmationReport = () => {
 
             </VStack>
 
-            <CommonActionSheet isOpen={filterActionSheet} onClose={handleClose}>
-                <VStack className="w-full gap-3 my-3">
-                    <HStack
-                        className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                        space="md"
-                    >
-                        <HStack className="items-center" space="xl">
-                            <Icon onPress={() => {
-                                setShowActionsheet(false)
-                            }} as={ChevronLeftIcon} className="text-slate-900" />
-                            <Text className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
-                        </HStack>
-                        <Text onPress={() => {
-                            setLocalParams((prevParams) => ({
-                                ...prevParams,
-                                agencyId: null,
-                                startDate: moment().startOf('week').toISOString(),
-                                endDate: moment().endOf('week').toISOString(),
-                                statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
-                            }));
-                            setParams((prevParams) => ({
-                                ...prevParams,
-                                agencyId: null,
-                                startDate: moment().startOf('week').toISOString(),
-                                endDate: moment().endOf('week').toISOString(),
-                                statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
-                            }));
-                        }}>{t("lottery.reset")}</Text>
-                    </HStack>
-                </VStack>
-                <VStack className="w-full gap-3">
-                    <HStack className="w-full justify-between gap-5 pb-3">
-                        <CmInput
-                            className="flex-1"
-                            label={t("lottery.fromDate")}
-                            type="datepicker"
-                            inputText={localParams.startDate ?? ''}
-                            onInputChange={function (value: string): void {
-                                localParams.startDate = value;
-                            }}
-                        />
-                        <CmInput
-                            className="flex-1"
-                            inputText={localParams.endDate ?? ''}
-                            label={t("lottery.toDate")}
-                            type="datepicker"
-                            onInputChange={function (value: string): void {
-                                localParams.endDate = value;
-                            }}
-                        />
-                    </HStack>
-                    <HStack className="w-full justify-between gap-5 pb-3">
-                        <CmInput
-                            className="flex-1"
-                            placeholder={t("lottery.selectRegion")}
-                            type="select"
-                            defaultValue={localParams.zoneId}
-                            options={zones?.map((e) => ({
-                                label: e.name ?? '',
-                                value: e.id ?? "",
-                            }))}
-                            onInputChange={function (value: string): void {
-                                setLocalParams(prev => ({
-                                    ...prev,
-                                    zoneId: value
-                                }));
-                            }}
-                        />
-                    </HStack>
-                    <HStack className="w-full justify-between gap-5 pb-3">
-                        <CmInput
-                            className="flex-1"
-                            placeholder={t("lottery.selectCondition")}
-                            type="select"
-                            defaultValue={localParams.statusId}
-                            options={status?.map((e) => ({
-                                label: `${e.name}`,
-                                value: e.id ?? "",
-                            }))}
-                            onInputChange={function (value: string): void {
-                                setLocalParams(prev => ({
-                                    ...prev,
-                                    statusId: value
-                                }));
-                            }}
-                        />
-                    </HStack>
-                    <Button
+            <CommonActionSheet isShowReset={true} title={t('com.filterKit')} isOpen={filterActionSheet} onClose={handleClose} onReset={() => {
+                setParams((prevParams) => ({
+                    ...prevParams,
+                    agencyId: null,
+                    startDate: moment().startOf('week').toISOString(),
+                    endDate: moment().endOf('week').toISOString(),
+                    statusId: 'CASH_COUNTING_ORDER_DETAILS_STATUS_PENDING'
+                }));
+
+            }}>
+
+                <CmInput
+                    label={t('lottery.fromDate')}
+                    className="flex-1"
+                    type="daterangepicker"
+                    inputText={`${moment(params.startDate).format('DD/MM/YYY')} - ${moment(params.endDate).format('DD/MM/YYY')}`}
+                    onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                        setParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
+                    }}
+                />
+                <CmInput
+                    className="flex-1"
+                    placeholder={t("lottery.selectRegion")}
+                    type="select"
+                    defaultValue={params.zoneId}
+                    options={zones?.map((e) => ({
+                        label: e.name ?? '',
+                        value: e.id ?? "",
+                    }))}
+                    onInputChange={function (value: string): void {
+                        setParams(prev => ({
+                            ...prev,
+                            zoneId: value
+                        }));
+                    }}
+                />
+                <CmInput
+                    className="flex-1"
+                    placeholder={t("lottery.selectCondition")}
+                    type="select"
+                    defaultValue={params.statusId}
+                    options={status?.map((e) => ({
+                        label: `${e.name}`,
+                        value: e.id ?? "",
+                    }))}
+                    onInputChange={function (value: string): void {
+                        setParams(prev => ({
+                            ...prev,
+                            statusId: value
+                        }));
+                    }}
+                />
+                {/* <Button
                         className="w-full"
                         size="md"
                         variant="solid"
                         onPress={handleFilter}
                     >
                         <ButtonText>{t('lottery.choose')}</ButtonText>
-                    </Button>
-                </VStack>
+                    </Button> */}
 
 
             </CommonActionSheet>
 
             <CommonActionSheet isOpen={showActionsheet} onClose={handleClose}>
                 <VStack className="w-full gap-3 my-3">
-                    <HStack className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between">
-                        <Pressable onPress={handleClose}>
-                            <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                        </Pressable>
-                    </HStack>
-                </VStack>
-                <VStack className="w-full gap-3 my-3">
-
                     <VStack className="w-full gap-1">
                         <Text className="font-medium text-slate-500">{t('lottery.cashAccordingToStatement')}</Text>
                         <Text numberOfLines={1} ellipsizeMode="tail" className="font-bold">
@@ -591,9 +535,9 @@ const CashCountConfirmationReport = () => {
 
                     </VStack>
                 </VStack>
-                <Button className="w-full mx-10 mt-10" size="md" variant="solid" onPress={handleClose}>
+                {/* <Button className="w-full mx-10 mt-10" size="md" variant="solid" onPress={handleClose}>
                     <ButtonText>{t('lottery.close')}</ButtonText>
-                </Button>
+                </Button> */}
             </CommonActionSheet>
             <CustomAlertDialog
                 isOpen={showConfirm}

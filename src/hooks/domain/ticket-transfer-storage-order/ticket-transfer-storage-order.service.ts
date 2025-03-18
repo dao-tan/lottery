@@ -8,10 +8,12 @@ export const TicketTransferStorageOrderService = {
     //     return (await apiClient.get<Response<TicketTransferStorageOrderRes[]>>(`api/ticket-transfer-storage-orders`, { params })).data.data;
     // },
 
-    async getAll(params: SearchParam) {
-        return (await apiClient.get<Response<TicketTransferStorageOrderRes[]>>(`api/ticket-transfer-storage-orders`, {
-            params: { ...params }
+    async getAll(params: { startDate?: string, endDate?: string, status?: string, textSearch?: string, isUsed?: boolean, isUseByTicketRewardedStockIn?: boolean, isStorageDepartmentReturnStatusDone?: boolean}) {
+        var res = (await apiClient.get<Response<TicketTransferStorageOrderRes[]>>(`api/ticket-transfer-storage-orders`, {
+            params: params
         })).data.data;
+        console.log(res);
+        return res;
     },
 
     async getById(ticketTransferStorageOrderId : string) {

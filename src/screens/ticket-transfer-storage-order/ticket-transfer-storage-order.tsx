@@ -49,7 +49,6 @@ import Refresh from "../../components/ui/error/error";
 import { getDefaultDates } from "../../common/time/time";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { useTicketTransferStorageOrder } from "@/src/hooks/domain/ticket-transfer-storage-order/use-ticket-transfer-storage-order";
-import { SearchParam } from "@/src/hooks/domain/ticket-transfer-storage-order/types";
 
 const TicketTransferStorageOrderScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -58,26 +57,20 @@ const TicketTransferStorageOrderScreen = () => {
     const handleClose = () => setShowActionsheet(false);
     const handleCloseStatus = () => setShowActionsheetStatus(false);
     const { useGetAllTicketTransferStorageOrderQuery } = useTicketTransferStorageOrder();
-    const [localParams, setLocalParams] = useState<SearchParam>({
+    const [localParams, setLocalParams] = useState<{ startDate?: string, endDate?: string, status?: string, textSearch?: string, isUsed?: boolean, isUseByTicketRewardedStockIn?: boolean, isStorageDepartmentReturnStatusDone?: boolean }>({
         textSearch: null,
         startDate: null,
         endDate: null,
         status: null,
-        customerTypeId: null,
-        deliveryBys: null,
-        receivedBys: null,
         isUsed: true,
         isUseByTicketRewardedStockIn: null,
         isStorageDepartmentReturnStatusDone: null,
     });
-    const [params, setParams] = useState<SearchParam>({
+    const [params, setParams] = useState<{ startDate?: string, endDate?: string, status?: string, textSearch?: string, isUsed?: boolean, isUseByTicketRewardedStockIn?: boolean, isStorageDepartmentReturnStatusDone?: boolean }>({
         textSearch: null,
         startDate: null,
         endDate: null,
         status: null,
-        customerTypeId: null,
-        deliveryBys: null,
-        receivedBys: null,
         isUsed: true,
         isUseByTicketRewardedStockIn: null,
         isStorageDepartmentReturnStatusDone: null,

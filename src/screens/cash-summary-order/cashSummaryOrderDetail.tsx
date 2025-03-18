@@ -25,7 +25,7 @@ import MobileHeader from "../../components/ui/header/header";
 import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { Edit } from "lucide-react-native";
+import { Edit, SendIcon } from "lucide-react-native";
 import moment from "moment/moment";
 import { toDotNumberUnit } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
@@ -33,11 +33,14 @@ import { CmDocument } from "../../components/system/document/document";
 import Refresh from "../../components/ui/error/error";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
-import { CashFlowStatementAgencyDataRes, CashFlowStatementDepositOrderDetailRes, CashFlowStatementInternalDataRes } from "@/src/hooks/domain/cash-summary-order/types";
+import { CashFlowStatementAgencyDataRes, CashFlowStatementDepositOrderDetailRes, CashFlowStatementInternalDataRes, CashFlowStatementReq, CashFlowStatementWorkflowUpdateReq } from "@/src/hooks/domain/cash-summary-order/types";
 import { useCashSummaryOrder } from "@/src/hooks/domain/cash-summary-order/useCashSummaryOrder";
 import CustomSegmentedControl from "../../components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { CashDepositOrderInternalRes } from "../../hooks/domain/summary-cash-deposit-order-internal/types";
 import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
+import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";
+import CmProcess from "../../components/system/system-approval-list/cm-process";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 
 interface AgencyTable {
     index: string;
@@ -59,12 +62,13 @@ const DetailCashSummaryOrder = ({ route }: { route: RouteProp<RootStackParamList
     const [internalDataOld, setInternalDataOld] = useState<CashFlowStatementInternalDataRes>(null)//CashFlowStatementInternalDataRes
     const [agencyDatas, setAgencyDatas] = useState<AgencyTable[]>([]);
     const [internalData, setInternalData] = useState<InternalTable[]>([]);
-    const [isEdit, setIsEdit] = useState(false);
     const [isShare, setIsShare] = useState(false);
-    const { useCashSummaryOrderByIdQuery, useDeleteCashSummaryOrder, useGetAgencyCashSummaryOrderQuery, useInternalCashSummaryOrderQuery } = useCashSummaryOrder();
+    const { useCashSummaryOrderByIdQuery, useUpdateWorkflowRequestMutation, useCashSummaryOrderUpdateMutation, useDeleteCashSummaryOrder, useGetAgencyCashSummaryOrderQuery, useInternalCashSummaryOrderQuery } = useCashSummaryOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashSummaryOrderByIdQuery(route.params.id);
     const { isLoading: isAgencyCashSummaryOrderLoading, isError: isAgencyCashSummaryOrderError, refetch: getAgencyCashSummaryOrder } = useGetAgencyCashSummaryOrderQuery(route.params.id, startDate, endDate);
     const { isLoading: isInternalCashSummaryOrderLoading, isError: isInternalCashSummaryOrderError, refetch: getInternalCashSummaryOrder } = useInternalCashSummaryOrderQuery(route.params.id, startDate, endDate);
+    const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
+    const { mutateAsync: updateAsync } = useCashSummaryOrderUpdateMutation();
 
     // const {
     //     mutateAsync: updateAsync
@@ -183,12 +187,18 @@ const DetailCashSummaryOrder = ({ route }: { route: RouteProp<RootStackParamList
             });
 
             // Thêm 3 dòng cuối cố định
+            // newInternalData.push(
+            //     { index: currentIndex.toString(), category: "Tiền đại lý thừa", amount: data.totalAgencyMissing },
+            //     { index: (currentIndex + 1).toString(), category: "Tiền đại lý thiếu", amount: data.totalAgencySurplus },
+            //     { index: (currentIndex + 2).toString(), category: "Rút tiền gửi ngân hàng", amount: data.totalWithdrawSendToBank }
+            // );
             newInternalData.push(
-                { index: currentIndex.toString(), category: "Tiền đại lý thừa", amount: data.totalAgencyMissing },
-                { index: (currentIndex + 1).toString(), category: "Tiền đại lý thiếu", amount: data.totalAgencySurplus },
-                { index: (currentIndex + 2).toString(), category: "Rút tiền gửi ngân hàng", amount: data.totalWithdrawSendToBank }
+                { index: currentIndex.toString(), category: 'Tiền đại lý thừa', amount: data.totalAgencySurplus },
+                { index: (currentIndex + 1).toString(), category: 'Tiền đại lý thiếu', amount: data.totalAgencyMissing, },
+                // { index: (currentIndex+2).toString(), category: 'Rút tiền gửi ngân hàng', amount: data.totalWithdrawSendToBank },
+                { index: (currentIndex + 2).toString(), category: 'Rút tiền gửi ngân hàng TP.Hồ Chí Minh', amount: data.totalWithdrawSendToBank },
+                { index: (currentIndex + 3).toString(), category: 'Nộp tiền gửi ngân hàng TP.Hồ Chí Minh', amount: data.totalCashSendToBank }
             );
-
             setInternalData(newInternalData);
             setInternalDataOld(data);
             //setTotalBalanceInternal(data.totalInternalAmount);
@@ -196,6 +206,37 @@ const DetailCashSummaryOrder = ({ route }: { route: RouteProp<RootStackParamList
             console.error("Error fetching internal data:", error);
         }
     };
+    const handleUpdateWorkflow = async (requestId?: string) => {
+        const req = {
+            requestId
+        } as CashFlowStatementWorkflowUpdateReq;
+        if (!res?.cashFlowStatementId) {
+            alert('Mã phiếu chưa hợp lệ');
+            return;
+        };
+        try {
+            await updateProcess({ id: res?.cashFlowStatementId!, req: req });
+            setIsDialogOpen(false);
+        } catch (e) {
+            console.log(e);
+        }
+    }
+    const handleRecall = async () => {
+        const req = res as CashFlowStatementReq;
+        req.requestId = null;
+        req.statusId = 'CASH_FLOW_STATEMENTS_STATUS_NEW';
+        if (!req.cashFlowStatementId) {
+            alert('Lỗi dữ liệu, vui lòng thử lại sau');
+        }
+        try {
+            await updateAsync({ id: req.cashFlowStatementId!, body: req });
+            setIsDialogOpen(false);
+            if (isRecall) setIsRecall(false)
+        } catch (e) {
+            alert('Vui lòng thử lại sau');
+            console.log(e);
+        }
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-2">
@@ -203,7 +244,7 @@ const DetailCashSummaryOrder = ({ route }: { route: RouteProp<RootStackParamList
                     <MobileHeader
                         title={t('lottery.cashDepositOrderInternal')}
                     // rightComponent={
-                    //     res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_DONE"
+                    //     res?.statusId === "CASH_FLOW_STATEMENTS_STATUS_APPROVED" || res?.statusId === "CASH_FLOW_STATEMENTS_STATUS_DONE"
                     //         ? null
                     //         :
                     //         res?.cashFlowStatementId != null ? (
@@ -248,6 +289,19 @@ const DetailCashSummaryOrder = ({ route }: { route: RouteProp<RootStackParamList
                                         {t('lottery.general')}
                                     </Text>
                                     <Divider />
+                                    {
+                                        res?.requestId != null ?
+                                            <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
+                                                if (value == 'DONE') {
+                                                    handleUpdateStatus('CASH_FLOW_STATEMENTS_STATUS_DONE');
+                                                    return;
+                                                }
+                                                if (value == 'RETURN') {
+                                                    handleUpdateStatus('CASH_FLOW_STATEMENTS_STATUS_NEW');
+                                                    return;
+                                                }
+                                                console.log(value, 'QUY TRINH')
+                                            }} /> : null}
                                     <HStack className="gap-2">
                                         <VStack className="flex-1 gap-2">
                                             <Text
@@ -486,7 +540,7 @@ const DetailCashSummaryOrder = ({ route }: { route: RouteProp<RootStackParamList
                     {
                         <HStack className="justify-evenly items-center">
                             {
-                                res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED" || res?.statusId === "CASH_TRANSFER_FUND_ORDER_STATUS_DONE"
+                                res?.statusId === "CASH_FLOW_STATEMENTS_STATUS_APPROVED" || res?.statusId === "CASH_FLOW_STATEMENTS_STATUS_DONE"
                                     ? null
                                     : (
                                         <VStack className="gap-2 items-center">
@@ -497,6 +551,30 @@ const DetailCashSummaryOrder = ({ route }: { route: RouteProp<RootStackParamList
                                                 {t('lottery.delete')}
                                             </Text>
                                         </VStack>
+                                    )
+                            }
+                            {
+                                !res?.requestId
+                                    ? (
+                                        <Pressable onPress={() => setIsDialogOpen(true)}>
+                                            <VStack className="gap-2 items-center">
+                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                <Text>
+                                                    {t('lottery.sendForApproval')}
+                                                </Text>
+                                            </VStack>
+                                        </Pressable>
+
+                                    )
+                                    : (
+                                        <Pressable onPress={() => setIsRecall(true)}>
+                                            <VStack className="gap-2 items-center">
+                                                <Icon as={SendIcon} className="text-gray-600" size='xl' />
+                                                <Text>
+                                                    {t('lottery.recallRequest')}
+                                                </Text>
+                                            </VStack>
+                                        </Pressable>
                                     )
                             }
                             {/* <VStack
@@ -514,13 +592,34 @@ const DetailCashSummaryOrder = ({ route }: { route: RouteProp<RootStackParamList
                                 </HStack>
                             </VStack> */}
                         </HStack>
-
-
-
                     }
                 </View>
                 }
             </Footer>
+            < SystemApprovalListPopup
+                isOpen={isDialogOpen}
+                onClose={() => setIsDialogOpen(false)}
+                title={t('lottery.resend')}
+                description={t('message.pleaseTryAgainLater')}
+                cancelText={t('lottery.close')}
+                onRequestIdReceived={async (requestId: string) => {
+                    console.log("Received Request ID:", requestId);
+                    if (requestId) {
+                        // await  getPrizeStructure();
+                        await handleUpdateWorkflow(requestId);
+                    }
+                }}
+                processTypeId={'PAGE_COLUMN_CONFIG_CASH_FLOW_STATEMENT'} />
+            <CustomAlertDialog
+                isOpen={isRecall}
+                onClose={() => setIsRecall(false)}
+                title={t('lottery.recallRequest')}
+                description={t('lottery.doYouWantToSaveChange')}
+                cancelText={t('lottery.close')}
+                onCancel={() => setIsRecall(false)}
+                confirmText={t('lottery.save')}
+                onConfirm={() => handleRecall()}
+            />
 
         </View>
 
@@ -538,9 +637,9 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
                 <Button
                     className={`border border-border-300 rounded-lg py-2 px-5 ${statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_NEW'
                         ? 'bg-gray-700'
-                        : statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED'
+                        : statusId === 'CASH_FLOW_STATEMENTS_STATUS_APPROVED'
                             ? 'bg-cyan-700'
-                            : statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE'
+                            : statusId === 'CASH_FLOW_STATEMENTS_STATUS_DONE'
                                 ? 'bg-green-600'
                                 : ''
                         }`}
@@ -557,8 +656,8 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
                 <MenuItemLabel size="xl">{t('com.new')}</MenuItemLabel>
             </MenuItem>
             <MenuItem
-                onPress={() => onStatusChange('CASH_TRANSFER_FUND_ORDER_STATUS_DONE')}
-                key="CASH_TRANSFER_FUND_ORDER_STATUS_DONE"
+                onPress={() => onStatusChange('CASH_FLOW_STATEMENTS_STATUS_DONE')}
+                key="CASH_FLOW_STATEMENTS_STATUS_DONE"
             >
                 <MenuItemLabel size="xl">{t('com.done')}</MenuItemLabel>
             </MenuItem>

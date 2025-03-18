@@ -26,8 +26,8 @@ import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permis
 const AgencyScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    const { useGetCurrentUserQuery } = useUser();
-    const { data: userRes, } = useGetCurrentUserQuery();
+    // const { useGetCurrentUserQuery } = useUser();
+    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         {
             icon: BookCheckIcon,
@@ -51,13 +51,14 @@ const AgencyScreen = () => {
     ];
 
     const options2 = [
+        //Báo cáo bảng kê chi tiết vé trả lại
         {
             icon: BarChartIcon,
             label: t("lottery.ticketReturnCountingByAgencyReport"),
             path: Paths.TicketReturnCountingCurrentAgencyReportScreen,
             link: '/ticket-return-counting-current-agency-report'
         },
-
+        //Báo cáo kết quả kiếm đếm vé XSTT khônng tiêu thụ hết
         {
             icon: PieChartIcon,
             label: t("lottery.agencyTraditionalTicketNonConsumedResultReport"),
@@ -65,6 +66,7 @@ const AgencyScreen = () => {
             link: '/ticket-non-consumpted-result-by-ticket-period-report'
 
         },
+        //Báo cáo tiêu thụ đại lý
         {
             icon: PieChartIcon,
             label: t("lottery.consumedReportAgency"),
@@ -72,7 +74,7 @@ const AgencyScreen = () => {
             link: '/consumed-report-agency'
 
         },
-        //
+        //báo cáo phân phối vé XSTT
         {
             icon: BarChart3Icon,
             label: t("lottery.ticketDistributionPlanReportAgency"),
@@ -129,7 +131,7 @@ const AgencyScreen = () => {
     }, []);
     return (
         <VStack className="p-4 h-full gap-4">
-            <HStack className="justify-between items-center" >
+            {/* <HStack className="justify-between items-center" >
                 <HStack space="md">
                     <Avatar size="md" >
                         <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
@@ -145,7 +147,7 @@ const AgencyScreen = () => {
                         <Text>{userRes?.email}</Text>
                     </VStack>
                 </HStack>
-            </HStack>
+            </HStack> */}
             <ScrollView refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }>

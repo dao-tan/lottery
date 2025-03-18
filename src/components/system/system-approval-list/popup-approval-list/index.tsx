@@ -149,6 +149,7 @@ const SystemApprovalListPopup: React.FC<CustomSystemApprovalListProps> = ({
               label={t("lottery.approvalProcess")}
               type="select"
               isReadOnly={isLoading}
+              isShowNotSelectedOption={false}
               isRequired={true}
               onInputChange={(value: string) => {
                 handleChange(value);

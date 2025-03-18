@@ -24,7 +24,7 @@ import {
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "i18next";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ActivityIndicator, Keyboard, KeyboardAvoidingView } from "react-native";
 import { z } from "zod";
@@ -52,7 +52,8 @@ import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Platform } from "react-native";
-interface TableChildrendData {
+import Refresh from "../../components/ui/error/error";
+interface TableChildrenData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
     quantity: number | null;
@@ -105,10 +106,10 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     const { data: users } = useGetAllUserQuery({ activeFlag: 'Y' });
     const { useCreateTicketTransferExpertiseMutation,
         useGetDetailsFromTicketRewardedWorkOrderDetailTickets, useUpdateTicketTransferExpertiseMutation, useTicketTransferExpertiseByIdQuery } = useTicketTransferExpertise();
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const [tabIndex, setTabIndex] = useState(0);
     const { data: paymentProposalTicketUnusual, isSuccess: isPaymentProposalTicketUnusualSuccess, isLoading: isPaymentProposalTicketUnusualLoading, isError: isPaymentProposalTicketUnusualError, refetch: getAllPaymentProposalTicketUnusual } = useGetAllPaymentProposalTicketUnusualQuery({ isUsed: true });
 
-    const { data: details, isSuccess: isGetDetailSucess, isLoading: isGetDetailLoading, refetch: getDetail } = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ ticketTypePriceId: createReq.ticketTypePriceId, startDate: createReq.stubsComparedDateStartDate, endDate: createReq.stubsComparedDateEndDate });
+    const { data: details, isSuccess: isGetDetailSuccess, isLoading: isGetDetailLoading, refetch: getDetail } = useGetDetailsFromTicketRewardedWorkOrderDetailTickets({ ticketTypePriceId: createReq.ticketTypePriceId, startDate: createReq.stubsComparedDateStartDate, endDate: createReq.stubsComparedDateEndDate });
     const mapDataToTable = (data: TicketTransferExpertiseOrderDetailRes[]) => {
         const groupedDataMap = data.reduce((acc, item) => {
             if (!acc[item.ticketPeriodId]) {
@@ -124,7 +125,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                 quantity: item.quantity
             });
             return acc;
-        }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] } });
+        }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrenData[] } });
         setGroupedData(Object.values(groupedDataMap));
     };
     const calculateDetail = (data: TicketTransferExpertiseOrderDetailRes[]) => {
@@ -134,8 +135,8 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         const totalValue = data.reduce((acc, item) => {
             return acc + (item.prizePrice * (item.quantity ?? 0));
         }, 0);
-        settotalDetailQuantity(totalQuantity);
-        settotalDetailValue(totalValue);
+        setTotalDetailQuantity(totalQuantity);
+        setTotalDetailValue(totalValue);
     }
     const toast = useToast();
 
@@ -149,7 +150,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     render: ({ id }) => {
                         return (
                             <Toast nativeID={id} action="success">
-                                <ToastTitle>{t('lottery.pleaseSelectTicketTypePriceAndstubsComparedDate')}</ToastTitle>
+                                <ToastTitle>{t('lottery.pleaseSelectTicketTypePriceAndStubsComparedDate')}</ToastTitle>
                             </Toast>
                         );
                     },
@@ -169,8 +170,8 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         }
 
     }
-    const [refreshing, setRefreshing] = React.useState(false);
-    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);
+    const [refreshing, setRefreshing] = useState(false);
+    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrenData[] }[]>([]);
 
     const { mutateAsync: create } = useCreateTicketTransferExpertiseMutation();
     const { mutateAsync: update } = useUpdateTicketTransferExpertiseMutation();
@@ -179,11 +180,11 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     const { useGetAllAgencyQuery } = useAgency();
     const [totalChildQuantity, setTotalChildQuantity] = useState<number>(0);
     const [totalChildValue, setTotalChildValue] = useState<number>(0);
-    const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
+    const [childrendDatas, setChildrendData] = useState<TableChildrenData[]>([]);
     const [modalVisible, setModalVisible] = useState(false);
 
-    const [totalDetailQuantity, settotalDetailQuantity] = useState<number>(0);
-    const [totalDetailValue, settotalDetailValue] = useState<number>(0);
+    const [totalDetailQuantity, setTotalDetailQuantity] = useState<number>(0);
+    const [totalDetailValue, setTotalDetailValue] = useState<number>(0);
 
     const { control, handleSubmit, getValues, setValue, formState: { errors }, reset } = useForm<ticketTransferExpertiseSchemaType>({
         resolver: zodResolver(ticketTransferExpertiseCreateSchema),
@@ -197,7 +198,6 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     const isNullOrWhiteSpace = (str: string | null) => {
         return !str || /^\s*$/.test(str);
     }
-
     type ticketTransferExpertiseSchemaType = z.infer<typeof ticketTransferExpertiseCreateSchema>;
     const [memberAgency, setMemberAgency] = useState<AgencyMemberRes[]>([]);
     const onSubmit = async () => {
@@ -278,7 +278,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         setIsDialogOpen(false);
         navigation.goBack();
     }
-    const calculateChild = (data: TableChildrendData[]) => {
+    const calculateChild = (data: TableChildrenData[]) => {
         const totalQuantity = data.reduce((acc, item) => {
             return acc + (item.quantity ?? 0);
         }, 0);
@@ -288,7 +288,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         setTotalChildQuantity(totalQuantity);
         setTotalChildValue(totalValue);
     }
-    const onPressDetail = (childDatas: TableChildrendData[]) => {
+    const onPressDetail = (childDatas: TableChildrenData[]) => {
         calculateChild(childDatas);
         setChildrendData(childDatas)
         setModalVisible(true);
@@ -344,7 +344,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         setCalendarEndDateVisible(true);
     };
 
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -405,7 +405,11 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
                     <View className="h-full w-full bg-background-0">
                         <VStack className="flex-1">
                             <VStack className="h-full w-full bg-background-0">
-                                {isLoading || isPaymentProposalTicketUnusualLoading ? <ActivityIndicator className="items-center" size="small" /> : (isAgencyError) ? <Heading>Vui lòng kiểm tra kết nối</Heading> : (
+                                {isLoading || isPaymentProposalTicketUnusualLoading ? <ActivityIndicator className="items-center" size="small" /> : (isPaymentProposalTicketUnusualError) ? <Refresh onPress={function (): void {
+                                    getAllPaymentProposalTicketUnusual();
+                                    getDetail();
+
+                                }} /> : (
                                     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
                                         style={{ flex: 1 }}>
                                         <ScrollView showsVerticalScrollIndicator={false}

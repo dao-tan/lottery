@@ -34,7 +34,7 @@ import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { debounce } from "lodash";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
-import { ActivityIndicator, FlatList, Pressable } from "react-native";
+import { FlatList, Pressable } from "react-native";
 import { FilterIcon, QrCodeIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
@@ -44,6 +44,7 @@ import { useCashCountingOrder } from '../../hooks/domain/cash-counting-order/use
 import { CashCountingOrderParam, CashCountingOrderRes } from '../../hooks/domain/cash-counting-order/types';
 import { toDotNumberUnit } from '../../common/util/util';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
+import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
 
 const CashCountingOrder = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -52,15 +53,6 @@ const CashCountingOrder = () => {
     const handleClose = () => setShowActionsheet(false);
     const handleCloseStatus = () => setShowActionsheetStatus(false);
     const { useGetAllCashCountingOrder } = useCashCountingOrder();
-    const [localParams, setLocalParams] = useState<CashCountingOrderParam>({
-        textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
-        status: null,
-        zoneId: null,
-        isUsed: true,
-        hasCashCountingOrder: true
-    });
     const [params, setParams] = useState<CashCountingOrderParam>({
         textSearch: null,
         startDate: startOfMonth,
@@ -86,11 +78,6 @@ const CashCountingOrder = () => {
 
     const handleSearch = (text: string) => {
         debouncedSearch(text);
-    };
-    const handleFilter = () => {
-        console.log(localParams);
-        setParams(localParams);
-        setShowActionsheet(false);
     };
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -248,91 +235,40 @@ const CashCountingOrder = () => {
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
             </Fab>
-            {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
-                <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <Box className=" w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-
-                                        setShowActionsheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
+            {showActionsheet && <CommonActionSheet title={t("lottery.reset")} onReset={() => {
+                setParams((prevParams) => ({
+                    ...prevParams,
+                    status: null,
+                    startDate: startOfMonth,
+                    endDate: endOfMonth,
+                    textSearch: null,
+                    used: true,
+                }));
+            }} isOpen={showActionsheet} onClose={handleClose} >
+                <CmInput
+                    label={t('lottery.fromDate')}
+                    className="flex-1"
+                    type="daterangepicker"
+                    inputText={`${moment(params.startDate).format('DD/MM/YYY')} - ${moment(params.endDate).format('DD/MM/YYY')}`}
+                    onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                        setParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
+                    }}
+                />
+                <VStack className="gap-5">
+                    <Divider />
+                    <Pressable onPress={() => setShowActionsheetStatus(true)}>
+                        <HStack className="w-full justify-between gap-2">
+                            <Text>{t('lottery.status')}</Text>
+                            <HStack className="gap-3">
+                                <Text>{params.status == "CASH_COUNTING_ORDER_STATUS_NEW" ? t("lottery.new") : params.status == "CASH_COUNTING_ORDER_STATUS_DONE" ? t("lottery.done") : t("lottery.all")}</Text>
+                                <Icon as={ChevronRightIcon} className="text-slate-900" />
 
                             </HStack>
-                            <Text className="text-primary text-md" onPress={() => {
-                                setLocalParams((prevParams) => ({
-                                    ...prevParams,
-                                    status: null,
-                                    startDate: startOfMonth,
-                                    endDate: endOfMonth,
-                                    textSearch: null,
-                                    used: true,
-                                }));
-                            }}>{t("lottery.reset")}</Text>
                         </HStack>
-                    </Box>
-                    <VStack className="py-5 gap-3">
-                        <HStack className="w-full justify-between gap-5 pb-3">
-                            <CmInput
-                                className="flex-1"
-                                label={t("lottery.fromDate")}
-                                type="datepicker"
-                                inputText={localParams.startDate ?? ''}
-                                onInputChange={function (value: string): void {
-                                    localParams.startDate = value;
-                                }}
-                            />
-                            <CmInput
-                                className="flex-1"
-                                inputText={localParams.endDate ?? ''}
-                                label={t("lottery.toDate")}
-                                type="datepicker"
-                                onInputChange={function (value: string): void {
-                                    localParams.endDate = value;
-                                }}
-                            />
-
-                        </HStack>
-                        <VStack className="gap-5">
-                            <Divider />
-                            <Pressable onPress={() => setShowActionsheetStatus(true)}>
-                                <HStack className="w-full justify-between gap-2">
-                                    <Text>{t('lottery.status')}</Text>
-                                    <HStack className="gap-3">
-                                        <Text>{localParams.status == "CASH_COUNTING_ORDER_STATUS_NEW" ? t("lottery.new") : localParams.status == "CASH_COUNTING_ORDER_STATUS_DONE" ? t("lottery.done") : t("lottery.all")}</Text>
-                                        <Icon as={ChevronRightIcon} className="text-slate-900" />
-
-                                    </HStack>
-                                </HStack>
-                            </Pressable>
-
-                            <Divider />
-                        </VStack>
-                    </VStack>
-
-                    <Button
-                        className="w-full mx-10 mt-10  "
-                        size="md"
-                        variant="solid"
-                        onPress={handleFilter}
-                    >
-                        <ButtonText>{t('lottery.choose')}</ButtonText>
-                    </Button>
-                </ActionsheetContent>
-            </Actionsheet>}
-
-
+                    </Pressable>
+                    <Divider />
+                </VStack>
+            </CommonActionSheet>}
             {showActionsheetStatus && <Actionsheet isOpen={showActionsheetStatus} onClose={handleCloseStatus}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
@@ -358,7 +294,7 @@ const CashCountingOrder = () => {
                     </Box>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();
-                        setLocalParams((prevParams) => ({
+                        setParams((prevParams) => ({
                             ...prevParams,
                             status: null,
                         }));
@@ -368,7 +304,7 @@ const CashCountingOrder = () => {
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();
-                        setLocalParams((prevParams) => ({
+                        setParams((prevParams) => ({
                             ...prevParams,
                             status: 'CASH_COUNTING_ORDER_STATUS_NEW',
                         }));
@@ -378,7 +314,7 @@ const CashCountingOrder = () => {
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();
-                        setLocalParams((prevParams) => ({
+                        setParams((prevParams) => ({
                             ...prevParams,
                             status: 'CASH_COUNTING_ORDER_STATUS_DONE',
                         }));

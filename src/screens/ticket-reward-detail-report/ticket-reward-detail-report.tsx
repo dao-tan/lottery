@@ -10,6 +10,7 @@ import { RootStackParamList } from "@/src/navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "expo-router";
 import { t } from "i18next";
+import moment from "moment";
 import React, { useCallback, useEffect, useState } from "react";
 import { View, ActivityIndicator, RefreshControl } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
@@ -164,50 +165,33 @@ const TicketRewardDetailReportScreen = () => {
                 space="xl">
                 <MobileHeader title={t('lottery.detailRewardReport')} />
 
-                <VStack space="md" className="items-center w-full px-4">
-                    <CmInput
-                        isReadOnly={isLoading}
-                        className="w-full ios:pb-20 android:pb-10"
-                        type="select"
-                        placeholder={t("lottery.chooseTicketPeriod")}
-                        isRequired={true}
-                        inputText={typeName}
-                        isShowNotSelectedOption={false}
-                        onInputChange={function (value: string): void {
-                            // localParams.ticketPeriodId = value;
-                            setLocalParams((prev) => ({ ...prev, ticketTypePriceId: value }));
-                            handleSearch();
-                        }}
-                        options={ticketTypePrices?.map((e) => ({
-                            label: e.name,
-                            value: e.ticketTypePriceId ?? "",
-                        }))}
-                    />
-                </VStack>
+                <CmInput
+                    isReadOnly={isLoading}
+                    className="w-full ios:pb-20 android:pb-10 px-4"
+                    type="select"
+                    placeholder={t("lottery.chooseTicketPeriod")}
+                    isRequired={true}
+                    inputText={typeName}
+                    isShowNotSelectedOption={false}
+                    onInputChange={function (value: string): void {
+                        // localParams.ticketPeriodId = value;
+                        setLocalParams((prev) => ({ ...prev, ticketTypePriceId: value }));
+                        handleSearch();
+                    }}
+                    options={ticketTypePrices?.map((e) => ({
+                        label: e.name,
+                        value: e.ticketTypePriceId ?? "",
+                    }))}
+                />
 
-                <HStack space="md" className="items-center w-full px-4">
-                    <CmInput
-                        className="flex-1"
-                        type="datepicker"
-                        inputText={localParams.start ?? ''}
-                        onInputChange={function (value: string): void {
-                            // localParams.startDate = value;
-                            setLocalParams((prev) => ({ ...prev, startDate: value }));
-                            handleSearch();
-                        }}
-                    />
-                    <CmInput
-                        className="flex-1"
-                        inputText={localParams.end ?? ''}
-                        type="datepicker"
-                        placeholder={t("lottery.toDate")}
-                        onInputChange={function (value: string): void {
-                            // localParams.endDate = value;
-                            setLocalParams((prev) => ({ ...prev, endDate: value }));
-                            handleSearch();
-                        }}
-                    />
-                </HStack>
+                <CmInput
+                    className="flex-1 px-4"
+                    type="daterangepicker"
+                    inputText={`${moment(params.start).format('DD/MM/YYY')} - ${moment(params.end).format('DD/MM/YYY')}`}
+                    onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                        setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
+                    }}
+                />
 
 
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (

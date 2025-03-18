@@ -12,6 +12,8 @@ import {
     AlertDialogFooter,
 } from '../../ui';
 import { t } from 'i18next';
+import { Dimensions } from 'react-native';
+const screenHeight = Dimensions.get('window').height;
 
 interface CustomAlertDialogProps {
     isOpen: boolean;
@@ -43,29 +45,33 @@ const CustomAlertDialog: React.FC<CustomAlertDialogProps> = ({
 
     const handleCancel = () => {
         if (onCancel) onCancel();
-        onClose();
+        if (onClose) {
+            onClose();
+        }
     };
 
     return (
         <AlertDialog isOpen={isOpen} onClose={onClose} size="lg">
             <AlertDialogBackdrop />
-            <AlertDialogContent>
+            <AlertDialogContent style={{ maxHeight: screenHeight * (2 / 3) }}>
                 <AlertDialogHeader>
                     <Heading size="md" className="font-semibold">
                         {title}
                     </Heading>
                 </AlertDialogHeader>
-                <AlertDialogBody className="my-2 mb-4">
-                    <Text size="sm">{description}</Text>
+                <AlertDialogBody className="my-2 mb-4" style={{ flexGrow: 1, overflowY: 'auto' }}>
+                    {description && <Text size="sm">{description}</Text>}
                     {children != null && children}
                 </AlertDialogBody>
                 <AlertDialogFooter>
                     <Button variant="outline" action="secondary" onPress={handleCancel} size="sm">
                         <ButtonText>{cancelText}</ButtonText>
                     </Button>
-                    {onConfirm != null ? <Button size="sm" onPress={handleConfirm}>
-                        <ButtonText>{confirmText}</ButtonText>
-                    </Button> : null}
+                    {onConfirm != null ? (
+                        <Button size="sm" onPress={handleConfirm}>
+                            <ButtonText>{confirmText}</ButtonText>
+                        </Button>
+                    ) : null}
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>

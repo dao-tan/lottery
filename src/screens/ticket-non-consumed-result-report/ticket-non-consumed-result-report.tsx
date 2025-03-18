@@ -3,7 +3,6 @@
     Text,
     VStack,
     ScrollView,
-    Box,
     RefreshControl,
     View,
     Button,
@@ -23,11 +22,9 @@ import { ActivityIndicator, Pressable } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { toDotNumberUnit } from "@/src/common/util/util";
-import { debounce } from 'lodash';
 import CmScannerQrCode from '../../components/system/scanner/scaner';
 import { useTicketReturnCounting2stOrder } from '../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder';
-import { getDefaultDates } from '../../common/time/time';
-import { ReturnOrderReportParams, TicketReturnCounting2stOrderDetailRes } from '../../hooks/domain/ticket-return-counting-2st-order/types';
+import { ReturnOrderReportParams } from '../../hooks/domain/ticket-return-counting-2st-order/types';
 import { Footer } from '@expo/html-elements';
 import { useTicketPeriod } from '../../hooks/domain/ticket-period/use-ticket-period';
 import { FileIcon } from 'lucide-react-native';
@@ -38,6 +35,7 @@ import { Paths } from '../../navigation/paths';
 import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import moment from 'moment';
 import { CmSelectType } from '../../hooks/domain/common-code/types';
+import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 
 const TicketNonConsumedResultReport = () => {
     const [selectedMonth] = useState<string>((moment().month() + 1).toString());
@@ -60,15 +58,14 @@ const TicketNonConsumedResultReport = () => {
     const [tabIndex, setTabIndex] = useState(0);
     const [showTotal, setShowTotal] = useState(false)
     const handleClose = () => { setShowTotal(false) };
-    const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({
+    const [params, setParams] = useState<ReturnOrderReportParams>({
         ticketPeriodId: null,
         startDate: null,
         endDate: null,
-    }); const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
+    });
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isGetAllTicketPeriodSuccess, refetch: getAllTicketPeriod } = userGetAllTicketPeriod();
     // --------- USE STATES --------- //
-    const [textSearch, setTextSearch] = useState<string | null>(null);
     const [refreshing, setRefreshing] = useState(false);
 
     // --------- USE STATES --------- //
@@ -76,18 +73,24 @@ const TicketNonConsumedResultReport = () => {
     // --------- USE QUERIES, MUTATIONS --------- //
     const { useGetNonConsumedResultReport, useExportReportByTicketPeriodExcelQuery, useExportReportByTicketPeriodPdfQuery } = useTicketReturnCounting2stOrder();
     const { data: listOfData, error, isLoading, isError, refetch, isSuccess } = useGetNonConsumedResultReport(
-        localParams,
+        params,
     );
     const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportReportByTicketPeriodExcelQuery(
-        localParams,
+        params,
     );
     const { refetch: exportPdf, isLoading: isExportPdfLoading, isSuccess: isExportPdfSuccess, isError: isExportPdfError } = useExportReportByTicketPeriodPdfQuery(
-        localParams,
+        params,
     );
     // --------- USE QUERIES, MUTATIONS --------- //
     useEffect(() => {
-        if (ticketPeriods || isGetAllTicketPeriodSuccess) {
-            setLocalParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
+        if (ticketPeriods && isGetAllTicketPeriodSuccess) {
+            const now = moment();
+            const closestTicketPeriod = ticketPeriods.reduce((prev, curr) => {
+                return Math.abs(moment(curr.rewardDate).diff(now)) < Math.abs(moment(prev.rewardDate).diff(now))
+                    ? curr
+                    : prev;
+            });
+            setParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
         }
     }, [isGetAllTicketPeriodSuccess, ticketPeriods])
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -156,12 +159,6 @@ const TicketNonConsumedResultReport = () => {
     }, []);
     // --------- USE CALLBACK --------- //
 
-    if (isScannerOpen) {
-        return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
-            setTextSearch(e);
-        }} onClose={() => setScannerOpen(false)} />)
-    }
-
     const handleSumTotalRewardOrder = () => {
         if (!listOfData || !Array.isArray(listOfData)) {
             return {
@@ -190,7 +187,7 @@ const TicketNonConsumedResultReport = () => {
         }
         const year = parseInt(selectedYear, 10);
         const month = parseInt(selectedMonth, 10) - 1; // Moment.js months are 0-based
-        setLocalParams({
+        setParams({
             ticketPeriodId: null,
             startDate: moment().year(year).month(month).startOf('month').toISOString(),
             endDate: moment().year(year).month(month).endOf('month').toISOString(),
@@ -203,10 +200,10 @@ const TicketNonConsumedResultReport = () => {
 
         const year = parseInt(selectedYear, 10);
         const quarter = parseInt(selectedQuarter, 10);
-        setLocalParams({
+        setParams({
             ticketPeriodId: null,
-            startDate: moment().year(year).month(quarter).startOf('quarter').toISOString(),
-            endDate: moment().year(year).month(quarter).endOf('quarter').toISOString(),
+            startDate: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
+            endDate: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
         });
     }
     const onChangeYear = (selectedYear: string) => {
@@ -214,7 +211,7 @@ const TicketNonConsumedResultReport = () => {
             return;
         }
         const year = parseInt(selectedYear, 10);
-        setLocalParams({
+        setParams({
             ticketPeriodId: null,
             startDate: moment().year(year).startOf('year').toISOString(),
             endDate: moment().year(year).endOf('year').toISOString(),
@@ -225,7 +222,6 @@ const TicketNonConsumedResultReport = () => {
             <VStack className="flex-1 gap-3">
                 <MobileHeader title={t('lottery.traditionalTicketNonConsumedResultReport')} />
                 <CustomSegmentedControl
-
                     values={[t('lottery.byTicketPeriodId'), t('lottery.byMonth'), t('lottery.byQuarter'), t('lottery.byYear')]}
                     selectedIndex={tabIndex}
                     onChange={
@@ -234,7 +230,7 @@ const TicketNonConsumedResultReport = () => {
                             const year = moment().year();   // Lấy năm hiện tại
                             const month = moment().month(); // Lấy tháng hiện tại (0-11, cần +1 nếu cần 1-12)
                             if (index == 1) {
-                                setLocalParams({
+                                setParams({
                                     ticketPeriodId: null,
                                     startDate: moment().year(year).month(month).startOf('month').toISOString(),
                                     endDate: moment().year(year).month(month).endOf('month').toISOString(),
@@ -242,7 +238,7 @@ const TicketNonConsumedResultReport = () => {
                                 return;
                             }
                             if (index == 0 && ticketPeriods) {
-                                setLocalParams((prev) => ({
+                                setParams((prev) => ({
                                     ...prev,
                                     startDate: null,
                                     endDate: null,
@@ -251,7 +247,7 @@ const TicketNonConsumedResultReport = () => {
                                 return;
                             }
                             if (index == 2) {
-                                setLocalParams((prev) => ({
+                                setParams((prev) => ({
                                     ...prev,
                                     startDate: moment().year(year).month(selectedQuarter).startOf('quarter').toISOString(),
                                     endDate: moment().year(year).month(selectedQuarter).endOf('quarter').toISOString(),
@@ -260,7 +256,7 @@ const TicketNonConsumedResultReport = () => {
                                 return;
                             }
                             if (index == 3) {
-                                setLocalParams({
+                                setParams({
                                     startDate: moment().year(year).month(selectedQuarter).startOf('year').toISOString(),
                                     endDate: moment().year(year).month(selectedQuarter).endOf('year').toISOString(),
                                     ticketPeriodId: null
@@ -273,14 +269,15 @@ const TicketNonConsumedResultReport = () => {
                     {tabIndex == 0 && <CmInput
                         className="w-full"
                         // label={t("lottery.ticketPeriod")}
+                        isShowNotSelectedOption={false}
                         type="select"
-                        defaultValue={localParams.ticketPeriodId}
+                        inputText={params.ticketPeriodId}
                         options={ticketPeriods?.map((e) => ({
                             label: e.ticketPeriodId ?? "",
                             value: e.ticketPeriodId ?? "",
                         }))}
                         onInputChange={function (value: string): void {
-                            setLocalParams((prev) => ({ ...prev, ticketPeriodId: value }));
+                            setParams((prev) => ({ ...prev, ticketPeriodId: value }));
                         }}
                     />}
                     {tabIndex == 1 && <HStack className='w-full gap-2'>
@@ -354,22 +351,22 @@ const TicketNonConsumedResultReport = () => {
                     <CmInput
                         className="flex-1"
                         type="datepicker"
-                        inputText={localParams.startDate ?? ''}
+                        inputText={params.startDate ?? ''}
                         onInputChange={function (value: string): void {
-                            setLocalParams((prev) => ({ ...prev, startDate: value }));
+                            setParams((prev) => ({ ...prev, startDate: value }));
                         }}
                     />
                     <CmInput
                         className="flex-1"
-                        inputText={localParams.endDate ?? ''}
+                        inputText={params.endDate ?? ''}
                         type="datepicker"
                         placeholder={t("lottery.toDate")}
                         onInputChange={function (value: string): void {
-                            setLocalParams((prev) => ({ ...prev, endDate: value }));
+                            setParams((prev) => ({ ...prev, endDate: value }));
                         }}
                     />
                 </HStack> */}
-                {isLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || isTicketPeriodError) ? <Refresh onPress={onRefresh} /> : (
+                {isLoading || isTicketPeriodLoading ? <RotatingLogoLoading /> : (isError || isTicketPeriodError) ? <Refresh onPress={onRefresh} /> : (
                     listOfData && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>

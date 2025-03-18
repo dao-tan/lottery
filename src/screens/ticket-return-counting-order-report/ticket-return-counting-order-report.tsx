@@ -15,18 +15,14 @@ import { useTicketReturnCounting2stOrder } from "../../hooks/domain/ticket-retur
 import { Paths } from "@/src/navigation/paths";
 import { Footer } from "@expo/html-elements";
 import { FileIcon } from "lucide-react-native";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const TicketReturnCounting2ndOrderScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
     const { useGetReportDetailQuery, useExportExcelTicketReturnCounting2StOrderQuery } = useTicketReturnCounting2stOrder();
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" });
+    const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading, refetch: getAllTicketPeriod } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" });
     const [localParams, setLocalParams] = useState<ReturnOrderReportParams>({
-        ticketPeriodId: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
-    });
-    const [params, setParams] = useState<ReturnOrderReportParams>({
         ticketPeriodId: null,
         startDate: startOfMonth,
         endDate: endOfMonth,
@@ -47,6 +43,7 @@ const TicketReturnCounting2ndOrderScreen = () => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
+            await getAllTicketPeriod();
             await refetch();
         }, 2000);
     }, []);
@@ -138,7 +135,7 @@ const TicketReturnCounting2ndOrderScreen = () => {
                 </HStack>
 
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError) ? <Refresh onPress={onRefresh} /> : (
                     res && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>

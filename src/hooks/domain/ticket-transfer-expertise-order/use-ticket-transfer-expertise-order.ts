@@ -116,7 +116,7 @@ const useCreateTicketTransferExpertiseMutation = () => {
 };
 const useGetTransferExpertiseReports = (params?: {start?: string, end?: string, ticketTypePriceId?: string}) => {
   return useQuery({
-    queryKey: [TicketTransferExpertiseKey.getTransferExpertiseReports,params],
+    queryKey: [TicketTransferExpertiseKey.getTransferExpertiseReports,params.start, params.end, params.ticketTypePriceId],
     queryFn: () => TicketTransferExpertiseOrderService.getTransferExpertiseReports(params),
     enabled: !!params.ticketTypePriceId && !!params.start && !!params.end,
   });

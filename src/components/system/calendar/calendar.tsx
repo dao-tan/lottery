@@ -77,6 +77,8 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
     const [selected, setSelected] = useState<string | null>(null);
     const [startDate, setStartDate] = useState<string | null>(null);
     const [endDate, setEndDate] = useState<string | null>(null);
+    const [makeDateStart, setMakeDateStart] = useState<string | null>(null);
+    const [makeDateEnd, setMakeDateEnd] = useState<string | null>(null);
 
     useEffect(() => {
         if (selectedDate) {
@@ -85,24 +87,40 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
     }, [selectedDate]);
 
     const handleDayPress = (date: DateData) => {
-        const selectedDate = moment(date.dateString).utc(); // convert UTC
-        const utcDateString = selectedDate.toISOString();
+        const formattedDate = moment.utc(date.dateString).toISOString();
+
         if (typeCalendar === 'single') {
-            onDateSelect(utcDateString)
-            setSelected(date.dateString)
+            onDateSelect(formattedDate);
+            setSelected(formattedDate);
         } else if (typeCalendar === 'range') {
-            const formattedDate = moment(date.dateString).format('YYYY-MM-DD');
-            if (!startDate) {
+            if (!startDate || (startDate && endDate)) {
+                // Khi chọn ngày bắt đầu mới
                 setStartDate(formattedDate);
-            } else if (!endDate) {
-                setEndDate(formattedDate);
-                onDateSelect([startDate, formattedDate]); // Trả về mảng 2 ngày
-            } else {
-                setStartDate(formattedDate);
+                setMakeDateStart(date.dateString);
                 setEndDate(null);
+                setMakeDateEnd(null);
+            } else if (!endDate) {
+                // Khi chọn ngày kết thúc
+                if (moment(formattedDate).isBefore(moment(startDate))) {
+                    // Nếu ngày kết thúc nhỏ hơn ngày bắt đầu, hoán đổi chúng
+                    setEndDate(startDate);
+                    setMakeDateEnd(makeDateStart);
+                    setStartDate(formattedDate);
+                    setMakeDateStart(date.dateString);
+                    onDateSelect([formattedDate, startDate]);
+                } else {
+                    setEndDate(formattedDate);
+                    setMakeDateEnd(date.dateString);
+                    onDateSelect([startDate, formattedDate]);
+                }
+
+                console.log('📅 Date Selected:', date);
+                console.log('✅ Start:', startDate);
+                console.log('✅ End:', formattedDate);
             }
         }
     };
+
 
     return (
         <Modal transparent={true} visible={visible} animationType="slide" onRequestClose={onClose}>
@@ -112,9 +130,10 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({
                         <Calendar
                             onDayPress={handleDayPress}
                             markedDates={{
-                                ...(startDate && { [startDate]: { selected: true, selectedColor: '#2563eb' } }),
-                                ...(endDate && { [endDate]: { selected: true, selectedColor: '#2563eb' } }),
+                                ...(makeDateStart && { [makeDateStart]: { selected: true, selectedColor: '#2563eb' } }),
+                                ...(makeDateEnd && { [makeDateEnd]: { selected: true, selectedColor: '#2563eb' } }),
                             }}
+                            markingType={makeDateStart && makeDateEnd ? 'multi-period' : null}
                             theme={{
                                 selectedDayBackgroundColor: '#2563eb',
                                 selectedDayTextColor: '#ffffff',
@@ -168,126 +187,3 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
 });
-// import React, { useState } from 'react';
-// import {
-//     Modal,
-//     View,
-//     StyleSheet,
-// } from 'react-native';
-// import { Calendar } from 'react-native-calendars';
-
-// interface CalendarPickerProps {
-//     visible: boolean;
-//     onClose: () => void;
-//     onDateSelect: (startDate: string, endDate: string) => void;
-//     selectedDate?: string;
-//     viewMode: 'day' | 'week'; // Chỉ cần hỗ trợ 2 chế độ: ngày và tuần
-// }
-
-// const CalendarPicker: React.FC<CalendarPickerProps> = ({
-//     visible,
-//     onClose,
-//     onDateSelect,
-//     selectedDate,
-//     viewMode = 'day', // Mặc định là chế độ ngày
-// }) => {
-//     const [markedDates, setMarkedDates] = useState({});
-
-//     // Hàm tính ngày bắt đầu (chủ nhật) và ngày kết thúc (thứ bảy) của tuần
-//     const getWeekRange = (dateString: string) => {
-//         const selectedDate = new Date(dateString);
-//         const dayOfWeek = selectedDate.getDay(); // 0: Chủ nhật, 6: Thứ bảy
-//         const startDate = new Date(selectedDate); // Ngày bắt đầu tuần
-//         const endDate = new Date(selectedDate); // Ngày kết thúc tuần
-
-//         // Tính ngày bắt đầu và ngày kết thúc tuần
-//         startDate.setDate(selectedDate.getDate() - dayOfWeek); // Về Chủ nhật
-//         endDate.setDate(selectedDate.getDate() + (6 - dayOfWeek)); // Tới Thứ bảy
-
-//         return {
-//             start: startDate.toISOString().split('T')[0], // YYYY-MM-DD
-//             end: endDate.toISOString().split('T')[0], // YYYY-MM-DD
-//         };
-//     };
-
-//     const handleDayPress = (date: any) => {
-//         if (viewMode === 'day') {
-//             // Chọn theo ngày
-//             const selectedDate = date.dateString;
-//             setMarkedDates({
-//                 [selectedDate]: { selected: true, selectedDotColor: '#2563eb' },
-//             });
-//             onDateSelect(selectedDate, selectedDate); // Trả về cùng 1 ngày
-//         } else if (viewMode === 'week') {
-//             // Chọn theo tuần
-//             const { start, end } = getWeekRange(date.dateString);
-
-//             // Đánh dấu ngày từ start đến end trong tuần
-//             let newMarkedDates: { [key: string]: { selected: boolean; selectedDotColor: string; selectedTextColor: string } } = {};
-//             let currentDate = new Date(start);
-
-//             while (currentDate <= new Date(end)) {
-//                 const dateString = currentDate.toISOString().split('T')[0];
-//                 newMarkedDates[dateString] = {
-//                     selected: true,
-//                     selectedDotColor: '#2563eb',
-//                     selectedTextColor: '#ffffff',
-//                 };
-//                 currentDate.setDate(currentDate.getDate() + 1); // Tiến 1 ngày
-//             }
-
-//             setMarkedDates(newMarkedDates);
-//             onDateSelect(start, end); // Trả về khoảng thời gian (start, end)
-//         }
-
-//         onClose(); // Đóng modal sau khi chọn
-//     };
-
-//     return (
-//         <Modal
-//             transparent={true}
-//             visible={visible}
-//             animationType="slide"
-//             onRequestClose={onClose}
-//         >
-//             <View style={styles.modalBackground}>
-//                 <View style={styles.calendarContainer}>
-//                     <Calendar
-//                         onDayPress={handleDayPress}
-//                         markedDates={markedDates}
-//                         theme={{
-//                             selectedDayBackgroundColor: '#2563eb',
-//                             selectedDayTextColor: '#ffffff',
-//                             todayTextColor: '#2563eb',
-//                             arrowColor: '#2563eb',
-//                             monthTextColor: '#333',
-//                             textMonthFontWeight: 'bold',
-//                             textDayFontSize: 16,
-//                             textMonthFontSize: 18,
-//                             textDayHeaderFontSize: 14,
-//                         }}
-//                         enableSwipeMonths={true}
-//                     />
-//                 </View>
-//             </View>
-//         </Modal>
-//     );
-// };
-
-// export default CalendarPicker;
-
-// const styles = StyleSheet.create({
-//     modalBackground: {
-//         flex: 1,
-//         justifyContent: 'center',
-//         alignItems: 'center',
-//         backgroundColor: 'rgba(0, 0, 0, 0.5)',
-//     },
-//     calendarContainer: {
-//         width: '90%',
-//         backgroundColor: 'white',
-//         borderRadius: 5,
-//         padding: 10,
-//         alignItems: 'center',
-//     },
-// });

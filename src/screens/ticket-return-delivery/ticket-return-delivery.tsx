@@ -123,26 +123,16 @@ const TicketReturnDeliveryScreen = () => {
             }));
         }} onClose={() => setScannerOpen(false)} />)
     }
-
-    //
-
-
-
-
-
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box>
-                    <MobileHeader title={t('lottery.ticketReturnDelivery')} rightComponent={
-                        <Pressable onPress={() => setShowActionsheet(true)
-                        }>
-                            <Icon as={FilterIcon} className="text-blue-500" size='xl' />
-                        </Pressable>
-                    } />
-
-                </Box>
+                <MobileHeader title={t('lottery.ticketReturnDelivery')} rightComponent={
+                    <Pressable onPress={() => setShowActionsheet(true)
+                    }>
+                        <Icon as={FilterIcon} className="text-blue-500" size='xl' />
+                    </Pressable>
+                } />
                 <HStack space="md" className="items-center w-full px-4">
                     <Input size="xl" className="text-center  border-border-100 flex-1">
                         <InputField
@@ -160,7 +150,7 @@ const TicketReturnDeliveryScreen = () => {
                     </Input>
                 </HStack>
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res ? <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>

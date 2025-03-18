@@ -16,6 +16,7 @@ import MobileHeader from "../../ui/header/header";
 import * as FileSystem from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import { ActivityIndicator, Linking, Platform } from "react-native";
+import { getItem } from "../../../common/local_storage";
 export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths.FileView> }) => {
     const url = route.params.url;
     const [isDownloading, setIsDownloading] = useState<boolean>(false);
@@ -53,9 +54,7 @@ export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths
         <View className="bg-background-0">
             <VStack className="h-full w-full"
                 space="xl">
-                <Box>
-                    <MobileHeader title={route.params.title} />
-                </Box>
+                <MobileHeader title={route.params.title} />
                 {!Platform.OS ? <Text className="text-blue-500" onPress={() => handleClick(url)}>{t('lottery.openFile')}
                 </Text> : <WebView on className="w-full p-0 m-0" source={{ uri: `${url}` }} onLoadProgress={({ nativeEvent }) => {
                     if (nativeEvent.progress != 1 && isLoading == false) {
@@ -84,3 +83,4 @@ export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths
         </View>
     )
 }
+

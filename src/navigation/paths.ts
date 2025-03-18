@@ -190,5 +190,15 @@ export const enum Paths {
   TotalRewardReportAgency = "TotalRewardReportAgency",
   PaymentReductionAdjustmentReportAgency = "PaymentReductionAdjustmentReportAgency",
   //Báo cáo vé trúng thưởng nhập kho
-  TicketRewardStockInReport = "TicketRewardStockInReport"
+  TicketRewardStockInReport = "TicketRewardStockInReport",
+  //Bảng tổng hợp lưu trữ vé trúng thưởng đã thẩm định
+  TicketRewardInventory = "TicketRewardInventory",
+  //Tờ trình tiêu hủy vé xổ số đã hết thời hạn lưu trữ
+  TicketReturnLiquidatorRequestOrder = "TicketReturnLiquidatorRequestOrder",
+  DetailTicketReturnLiquidatorRequestOrder = "DetailTicketReturnLiquidatorRequestOrder",
+  CreateTicketReturnLiquidatorRequestOrder = "CreateTicketReturnLiquidatorRequestOrder",
+  //Tờ trình tiêu hủy vé xổ số đã hết thời hạn lưu trữ
+  RequestDestroyTicketOrder = "RequestDestroyTicketOrder",
+  DetailRequestDestroyTicketOrder = "DetailRequestDestroyTicketOrder",
+  CreateRequestDestroyTicketOrder = "CreateRequestDestroyTicketOrder",
 }

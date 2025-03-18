@@ -32,8 +32,8 @@ import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 const ReleasePlanManagementSubsystem = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    const { useGetCurrentUserQuery } = useUser();
-    const { data: userRes, } = useGetCurrentUserQuery();
+    // const { useGetCurrentUserQuery } = useUser();
+    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         //Kế hoạch in vé xổ số truyền thống
 
@@ -82,7 +82,7 @@ const ReleasePlanManagementSubsystem = () => {
     }, []);
     return (
         <VStack className="p-4 h-full gap-4">
-            <HStack className="justify-between items-center" >
+            {/* <HStack className="justify-between items-center" >
                 <HStack space="md">
                     <Avatar size="md" >
                         <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
@@ -98,7 +98,7 @@ const ReleasePlanManagementSubsystem = () => {
                         <Text>{userRes?.email}</Text>
                     </VStack>
                 </HStack>
-            </HStack>
+            </HStack> */}
             <ScrollView refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }>

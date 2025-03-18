@@ -38,6 +38,8 @@ interface CmFormInputProps {
     onInputChange?: (name: string,) => void;
     maxLength?: number,
     maxLines?: number,
+    isShowNotSelectedOption?: boolean;
+
     formatDate?: 'DD/MM/YYYY' | 'YYYY-MM-DD' | 'YYYY-MM-DDTHH:mm:ss' | 'YYYY-MM-DDTHH:mm:ssZ' | 'DD/MM/YYYY HH:mm'
 }
 
@@ -62,7 +64,9 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
     keyboardType,
     maxLines,
     maxLength,
-    formatDate = 'DD/MM/YYYY'
+    formatDate = 'DD/MM/YYYY',
+    isShowNotSelectedOption = true,
+
 }) => {
     const { t } = useTranslation();
     const itemsPerPage = 10; // Số item mỗi trang
@@ -139,6 +143,9 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                 </Input>
 
                                 {/* Danh sách option */}
+                                {
+                                    isShowNotSelectedOption && <SelectItem className="px-15" label={`- ${t('lottery.notSelected')} - `} value={null} />
+                                }
                                 <FlatList
                                     data={filteredOptions}
                                     keyExtractor={(item) => item.value}

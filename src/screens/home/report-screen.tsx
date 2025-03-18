@@ -37,8 +37,8 @@ import { API_URL } from "../../services/instance";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 const ReportScreen = () => {
-    const { useGetCurrentUserQuery } = useUser();
-    const { data: userRes, } = useGetCurrentUserQuery();
+    // const { useGetCurrentUserQuery } = useUser();
+    // const { data: userRes, } = useGetCurrentUserQuery();
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const options = [
@@ -129,12 +129,12 @@ const ReportScreen = () => {
             link: "/ticket-stock-in-report"
         },
         //Báo cáo tổng hợp vé trúng thưởng nhập kho
-        {
-            icon: LucideBarChartHorizontalBig,
-            label: t('lottery.totalTicketRewardStockInReport'),
-            path: Paths.TotalTicketStockInReport,
-            link: "/total-ticket-stock-in-report"
-        },
+        // {
+        //     icon: LucideBarChartHorizontalBig,
+        //     label: t('lottery.totalTicketRewardStockInReport'),
+        //     path: Paths.TotalTicketStockInReport,
+        //     link: "/total-ticket-stock-in-report"
+        // },
     ];
 
     const filteredOptions = filterOptionsBasedOnPermissions({
@@ -157,7 +157,7 @@ const ReportScreen = () => {
     }, []);
     return (
         <VStack className="p-4 h-full gap-4">
-            <HStack className="justify-between items-center" >
+            {/* <HStack className="justify-between items-center" >
                 <HStack space="md">
                     <Avatar size="md" >
                         <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
@@ -173,7 +173,7 @@ const ReportScreen = () => {
                         <Text>{userRes?.email}</Text>
                     </VStack>
                 </HStack>
-            </HStack>
+            </HStack> */}
             <ScrollView refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }>

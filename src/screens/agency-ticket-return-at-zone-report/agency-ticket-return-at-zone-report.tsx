@@ -20,7 +20,7 @@ import { useTicketReturnCounting1StOrder } from '../../hooks/domain/ticket-retur
 import { useTicketReturnOrderCompany } from '../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company';
 import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import { Footer } from '@expo/html-elements';
-import { CommonActionSheet } from '../../components/ui/common-action-sheet/common-action-sheet';
+import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
 
 const AgencyTicketReturnAtZoneReport = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -446,21 +446,6 @@ const AgencyTicketReturnAtZoneReport = () => {
                 onCancel={() => { setIsDialogOpenUserNotExistAgency(false); navigation.goBack(); }}
             />
             {Array.isArray(res) && res.length > 0 && isSuccess && < CommonActionSheet isOpen={isShowTotalZone} onClose={() => setIsShowTotalZone(false)}>
-                <VStack className="w-full">
-                    <HStack
-                        className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                        space="md"
-                    >
-                        <HStack className="items-center" space="xl">
-                            <Pressable
-                                onPress={() => setIsShowTotalZone(false)}
-                            >
-                                <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                            </Pressable>
-                        </HStack>
-
-                    </HStack>
-                </VStack>
                 <VStack className='w-full items-start'>
                     <Text
                         className="font-medium text-typography-900"

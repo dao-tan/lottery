@@ -47,7 +47,7 @@ import { useTicketType } from "../../hooks/domain/ticket-type/use-ticket-type";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Platform } from "react-native";
-interface TableChildrendData {
+interface TableChildrenData {
     prizeStructureDetailId: string | null;
     prizePrice: number;
     quantity: number | null;
@@ -88,7 +88,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
     const { data: ticketTypes } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const [totalChildQuantity, setTotalChildQuantity] = useState<number>(0);
     const [totalChildValue, setTotalChildValue] = useState<number>(0);
-    const [childrendDatas, setChildrendData] = useState<TableChildrendData[]>([]);
+    const [childrendDatas, setChildrendData] = useState<TableChildrenData[]>([]);
     const [modalVisible, setModalVisible] = useState(false);
     const [tabIndex, setTabIndex] = React.useState(0);
     const [totalDetailQuantity, settotalDetailQuantity] = useState<number>(0);
@@ -107,19 +107,22 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         ticketTransferStorageOrderId: '',
         ticketTransferStorageOrderDate: new Date().toISOString(),
         statusId: 'TICKET_TRANSFER_STORAGE_ORDER_NEW',
-        ticketTypeId: 'ITEM_TYPE_VTT',
-        ticketTypePriceId: '',
-        deliveryById: '',
-        receivedById: '',
-        stubsExpertiseStartDate: new Date().toISOString(),
-        stubsExpertiseEndDate: new Date().toISOString(),
+        ticketTransferExpertiseOrderId: '',
+        stubsComparedDateStartDate: new Date().toISOString(),
+        stubsComparedDateEndDate: new Date().toISOString(),
+        // ticketTypeId: 'ITEM_TYPE_VTT',
+        // ticketTypePriceId: '',
+        //  deliveryById: '',
+        //  receivedById: '',
+        //   stubsExpertiseStartDate: new Date().toISOString(),
+        //stubsExpertiseEndDate: new Date().toISOString(),
         remark: null,
         requestId: null,
         isUsed: true,
         details: [],
     });
 
-    const { data: details, isSuccess: isGetDetailSucess, isLoading: isGetDetailLoading, refetch: getDetail } = useGetAllTicketTransferExpertiseQuery({ startDate: ticketTransferStorageOrderReq.stubsExpertiseStartDate, endDate: ticketTransferStorageOrderReq.stubsExpertiseEndDate, statusId: "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE" });
+    const { data: details, isSuccess: isGetDetailSucess, isLoading: isGetDetailLoading, refetch: getDetail } = useGetAllTicketTransferExpertiseQuery({ startDate: ticketTransferStorageOrderReq.stubsComparedDateEndDate, endDate: ticketTransferStorageOrderReq.stubsComparedDateEndDate, statusId: "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE" });
     const mapDataToTable = (data: TicketTransferStorageOrderDetailRes[]) => {
         const groupedDataMap = data.reduce((acc, item) => {
             if (!acc[item.ticketPeriodId]) {
@@ -135,7 +138,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                 quantity: item.quantity
             });
             return acc;
-        }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] } });
+        }, {} as { [key: string]: { ticketPeriodId: string, rewardDate: string, details: TableChildrenData[] } });
         setGroupedData(Object.values(groupedDataMap));
     };
     const calculateDetail = (data: TicketTransferStorageOrderDetailRes[]) => {
@@ -152,20 +155,20 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
 
     const getComparedTicketData = async () => {
         try {
-            if (isNullOrWhiteSpace(ticketTransferStorageOrderReq.stubsExpertiseEndDate)
-                || isNullOrWhiteSpace(ticketTransferStorageOrderReq.stubsExpertiseStartDate)
-                || isNullOrWhiteSpace(ticketTransferStorageOrderReq.ticketTypePriceId)) {
-                toast.show({
-                    placement: "top right",
-                    render: ({ id }) => {
-                        return (
-                            <Toast nativeID={id} action="success">
-                                <ToastTitle>{t('lottery.pleaseSelectTicketTypePriceAndstubsAppraisedDate')}</ToastTitle>
-                            </Toast>
-                        );
-                    },
-                }); return;
-            }
+            // if (isNullOrWhiteSpace(ticketTransferStorageOrderReq.stubsExpertiseEndDate)
+            //     || isNullOrWhiteSpace(ticketTransferStorageOrderReq.stubsExpertiseStartDate)
+            //     || isNullOrWhiteSpace(ticketTransferStorageOrderReq.ticketTypePriceId)) {
+            //     toast.show({
+            //         placement: "top right",
+            //         render: ({ id }) => {
+            //             return (
+            //                 <Toast nativeID={id} action="success">
+            //                     <ToastTitle>{t('lottery.pleaseSelectTicketTypePriceAndstubsAppraisedDate')}</ToastTitle>
+            //                 </Toast>
+            //             );
+            //         },
+            //     }); return;
+            // }
             await getDetail();
             if (details) {
                 let ticketTransferStorageOrderDetail = details.flatMap((item) => item.ticketTransferExpertiseOrderDetails || []);
@@ -187,8 +190,8 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         }
     }
     const [refreshing, setRefreshing] = React.useState(false);
-    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrendData[] }[]>([]);
-    const calculateChild = (data: TableChildrendData[]) => {
+    const [groupedData, setGroupedData] = useState<{ ticketPeriodId: string, rewardDate: string, details: TableChildrenData[] }[]>([]);
+    const calculateChild = (data: TableChildrenData[]) => {
         const totalQuantity = data.reduce((acc, item) => {
             return acc + (item.quantity ?? 0);
         }, 0);
@@ -198,7 +201,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
         setTotalChildQuantity(totalQuantity);
         setTotalChildValue(totalValue);
     }
-    const onPressDetail = (childDatas: TableChildrendData[]) => {
+    const onPressDetail = (childDatas: TableChildrenData[]) => {
         calculateChild(childDatas);
         setChildrendData(childDatas)
         setModalVisible(true);
@@ -255,33 +258,33 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
 
     useEffect(() => {
         if (isDetailSuccess && res && action == Actions.Edit) {
-            reset({
-                ticketTransferStorageOrderId: res.ticketTransferStorageOrderId,
-                ticketTransferStorageOrderDate: res.ticketTransferStorageOrderDate,
-                stubsExpertiseStartDate: res.stubsExpertiseStartDate,
-                stubsExpertiseEndDate: res.stubsExpertiseEndDate,
-                ticketTypeId: res.ticketTypeId ?? null,
-                ticketTypeName: res.ticketTypeName ?? '',
-                ticketTypePriceId: res.ticketTypePriceId,
-                ticketTypePriceName: res.ticketTypePriceName ?? '',
-                deliveryById: res.deliveryById,
-                deliveryByName: res.deliveryByName,
-                receivedById: res.receivedById,
-                receivedByName: res.receivedByName,
-                deliveryByDepartmentName: res.deliveryByDepartmentName ?? '',
-                receivedByDepartmentName: res.receivedByDepartmentName ?? '',
-                remark: res.remark ?? '',
-                requestId: res.requestId,
-                isUsed: res.isUsed,
-            });
-            ticketTransferStorageOrderReq.ticketTransferStorageOrderId = res.ticketTransferStorageOrderId
-            ticketTransferStorageOrderReq.ticketTransferStorageOrderDate = res.ticketTransferStorageOrderDate
-            ticketTransferStorageOrderReq.stubsExpertiseStartDate = res.stubsExpertiseStartDate
-            ticketTransferStorageOrderReq.stubsExpertiseEndDate = res.stubsExpertiseEndDate
-            ticketTransferStorageOrderReq.ticketTypeId = res.ticketTypeId
-            ticketTransferStorageOrderReq.ticketTypePriceId = res.ticketTypePriceId
-            ticketTransferStorageOrderReq.deliveryById = res.deliveryById
-            ticketTransferStorageOrderReq.receivedById = res.receivedById
+            // reset({
+            //     ticketTransferStorageOrderId: res.ticketTransferStorageOrderId,
+            //     ticketTransferStorageOrderDate: res.ticketTransferStorageOrderDate,
+            //     stubsExpertiseStartDate: res.stubsExpertiseStartDate,
+            //     stubsExpertiseEndDate: res.stubsExpertiseEndDate,
+            //     ticketTypeId: res.ticketTypeId ?? null,
+            //     ticketTypeName: res.ticketTypeName ?? '',
+            //     ticketTypePriceId: res.ticketTypePriceId,
+            //     ticketTypePriceName: res.ticketTypePriceName ?? '',
+            //     deliveryById: res.deliveryById,
+            //     deliveryByName: res.deliveryByName,
+            //     receivedById: res.receivedById,
+            //     receivedByName: res.receivedByName,
+            //     deliveryByDepartmentName: res.deliveryByDepartmentName ?? '',
+            //     receivedByDepartmentName: res.receivedByDepartmentName ?? '',
+            //     remark: res.remark ?? '',
+            //     requestId: res.requestId,
+            //     isUsed: res.isUsed,
+            // });
+            // ticketTransferStorageOrderReq.ticketTransferStorageOrderId = res.ticketTransferStorageOrderId
+            // ticketTransferStorageOrderReq.ticketTransferStorageOrderDate = res.ticketTransferStorageOrderDate
+            // ticketTransferStorageOrderReq.stubsExpertiseStartDate = res.stubsExpertiseStartDate
+            // ticketTransferStorageOrderReq.stubsExpertiseEndDate = res.stubsExpertiseEndDate
+            // ticketTransferStorageOrderReq.ticketTypeId = res.ticketTypeId
+            // ticketTransferStorageOrderReq.ticketTypePriceId = res.ticketTypePriceId
+            // ticketTransferStorageOrderReq.deliveryById = res.deliveryById
+            // ticketTransferStorageOrderReq.receivedById = res.receivedById
             ticketTransferStorageOrderReq.remark = res.remark
             ticketTransferStorageOrderReq.requestId = res.requestId
             ticketTransferStorageOrderReq.isUsed = res.isUsed
@@ -297,13 +300,13 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
     }, [isDetailSuccess]);
 
     const onSubmit = async () => {
-        setIsLoading(true);
-        if (!ticketTransferStorageOrderReq.ticketTransferStorageOrderDate || !ticketTransferStorageOrderReq.stubsExpertiseStartDate
-            || !ticketTransferStorageOrderReq.stubsExpertiseEndDate || !ticketTransferStorageOrderReq.ticketTypePriceId
-            || !ticketTransferStorageOrderReq.deliveryById || !ticketTransferStorageOrderReq.receivedById) {
-            alert(t('lottery.pleaseEnterFullRequired'));
-            return;
-        }
+        // setIsLoading(true);
+        // if (!ticketTransferStorageOrderReq.ticketTransferStorageOrderDate || !ticketTransferStorageOrderReq.stubsExpertiseStartDate
+        //     || !ticketTransferStorageOrderReq.stubsExpertiseEndDate || !ticketTransferStorageOrderReq.ticketTypePriceId
+        //     || !ticketTransferStorageOrderReq.deliveryById || !ticketTransferStorageOrderReq.receivedById) {
+        //     alert(t('lottery.pleaseEnterFullRequired'));
+        //     return;
+        // }
 
         if (details) {
             const ticketTransferStorageOrderDetails: TicketTransferStorageOrderDetailReq[] = details.flatMap
@@ -461,7 +464,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                             type="select"
                                             isRequired={true}
                                             onInputChange={function (value: string): void {
-                                                ticketTransferStorageOrderReq.ticketTypePriceId = value;
+                                                //ticketTransferStorageOrderReq.ticketTypePriceId = value;
                                             }}
                                             validationSchema={customerCreateSchema}
                                             options={ticketTypes?.map((e) => ({
@@ -481,7 +484,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                             type="select"
                                             isRequired={true}
                                             onInputChange={function (value: string): void {
-                                                ticketTransferStorageOrderReq.deliveryById = value;
+                                                //ticketTransferStorageOrderReq.deliveryById = value;
                                                 handleDepartmentUserDelivery(value);
                                             }}
                                             validationSchema={customerCreateSchema}
@@ -514,7 +517,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                             type="select"
                                             isRequired={true}
                                             onInputChange={function (value: string): void {
-                                                ticketTransferStorageOrderReq.receivedById = value;
+                                                //   ticketTransferStorageOrderReq.receivedById = value;
                                                 handleDepartmentUserReceive(value);
                                             }}
                                             validationSchema={customerCreateSchema}
@@ -723,7 +726,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                 setCalendarVisible2(false)
             }} onDateSelect={function (date: string): void {
                 setValue('stubsExpertiseStartDate', date)
-                ticketTransferStorageOrderReq.stubsExpertiseStartDate = date;
+                //  ticketTransferStorageOrderReq.stubsExpertiseStartDate = date;
                 setCalendarVisible2(false)
             }} />
 
@@ -731,7 +734,7 @@ const CreateTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                 setCalendarVisible3(false)
             }} onDateSelect={function (date: string): void {
                 setValue('stubsExpertiseEndDate', date)
-                ticketTransferStorageOrderReq.stubsExpertiseEndDate = date;
+                // ticketTransferStorageOrderReq.stubsExpertiseEndDate = date;
                 setCalendarVisible3(false)
             }} />
             <CustomAlertDialog

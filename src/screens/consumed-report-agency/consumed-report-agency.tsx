@@ -53,33 +53,33 @@ const ConsumedReportAgency = () => {
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<{ ticketPeriodId: string, agencyId: string }>({ ticketPeriodId: null, agencyId: null });
     const [filterTicketPeriods, setFilterTicketPeriods] = useState<{ ticketPeriodId?: string, agencyId?: string, provinceId?: string, isAgency?: boolean }>({
-        ticketPeriodId: null, 
-        agencyId: null, 
-        provinceId: null, 
+        ticketPeriodId: null,
+        agencyId: null,
+        provinceId: null,
         isAgency: true
     })
     const [filterMonthlies, setFilterMonthlies] = useState<{ startDate?: string, endDate?: string, provinceId?: string, agencyId?: string, ticketTypePriceId?: string, isAgency?: boolean }>({
-        startDate: null, 
-        endDate: null, 
-        provinceId: null, 
-        agencyId: null, 
-        ticketTypePriceId: null, 
+        startDate: null,
+        endDate: null,
+        provinceId: null,
+        agencyId: null,
+        ticketTypePriceId: null,
         isAgency: true
     })
     const [filterQuarters, setFilterQuarters] = useState<{ startDate?: string, endDate?: string, provinceId?: string, agencyId?: string, ticketTypePriceId?: string, isAgency?: boolean }>({
-        startDate: null, 
-        endDate: null, 
-        provinceId: null, 
-        agencyId: null, 
-        ticketTypePriceId: null, 
+        startDate: null,
+        endDate: null,
+        provinceId: null,
+        agencyId: null,
+        ticketTypePriceId: null,
         isAgency: true
     })
     const [filterYears, setFilterYears] = useState<{ startDate?: string, endDate?: string, provinceId?: string, agencyId?: string, ticketTypePriceId?: string, isAgency?: boolean }>({
-        startDate: null, 
-        endDate: null, 
-        provinceId: null, 
-        agencyId: null, 
-        ticketTypePriceId: null, 
+        startDate: null,
+        endDate: null,
+        provinceId: null,
+        agencyId: null,
+        ticketTypePriceId: null,
         isAgency: true
     })
     // @ ------------------ States ------------------ @ //
@@ -159,8 +159,8 @@ const ConsumedReportAgency = () => {
             isAgency: true,
             provinceId: null,
             ticketTypePriceId: ticketTypePrices[0].ticketTypePriceId,
-            startDate: moment().year(year).month(quarter).startOf('quarter').toISOString(),
-            endDate: moment().year(year).month(quarter).endOf('quarter').toISOString(),
+            startDate: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
+            endDate: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
         });
     }
     const onChangeYear = (selectedYear: string) => {
@@ -440,7 +440,7 @@ const ConsumedReportAgency = () => {
                                     }))}
                                     onInputChange={function (value: string): void {
                                         onChangeYearMonth(selectedYear, value);
-                                        
+
                                     }}
                                 />
                             </HStack>
@@ -531,7 +531,7 @@ const ConsumedReportAgency = () => {
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {(item?.ticketIssuanceRate*100).toFixed(2) ?? '_'}
+                                                    {(item?.ticketIssuanceRate * 100).toFixed(2) ?? '_'}
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -673,7 +673,7 @@ const ConsumedReportAgency = () => {
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {(item?.ticketIssuanceRate*100).toFixed(2) ?? '_'}
+                                                    {(item?.ticketIssuanceRate * 100).toFixed(2) ?? '_'}
                                                 </Text>
                                             </VStack>
                                         </HStack>
@@ -787,7 +787,7 @@ const ConsumedReportAgency = () => {
                                                     numberOfLines={2} // Limit to 2 lines
                                                     ellipsizeMode="tail" // Add "..." at the end if truncated
                                                 >
-                                                    {(item?.ticketIssuanceRate*100).toFixed(2) ?? '_'}
+                                                    {(item?.ticketIssuanceRate * 100).toFixed(2) ?? '_'}
                                                 </Text>
                                             </VStack>
                                         </HStack>

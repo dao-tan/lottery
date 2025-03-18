@@ -8,9 +8,17 @@ import {
   PrinterIcon,
   PieChartIcon,
   FolderIcon,
+  HomeIcon,
+  DatabaseBackupIcon,
 } from "lucide-react-native";
 import {
-  Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText
+  Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText,
+  HStack,
+  Avatar,
+  AvatarFallbackText,
+  AvatarImage,
+  VStack,
+  Pressable
 } from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
@@ -24,17 +32,27 @@ import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
 import ReportScreen from "./report-screen";
 import * as Updates from 'expo-updates';
 import BudgetScreen from "./budget";
+import HomeScreen from "./home-screen";
+import StorageScreen from "./storage";
+import { API_URL } from "../../services/instance";
+import { useUser } from "../../hooks";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "../../navigation/types";
+import { useNavigation } from "expo-router";
+import { Paths } from "../../navigation/paths";
+import { UserRes } from "../../hooks/domain/user/types";
+import Refresh from "../../components/ui/error/error";
 // import DeviceInfo from 'react-native-device-info';
 // import messaging from '@react-native-firebase/messaging';
 
 
 const bottomTabs = [
-  // {
-  //   icon: HomeIcon,
-  //   label: t('lottery.home'),
-  //   screen: <Home />,
-  //   permission: null, // Requires `nav.rewardControl` permission
-  // },
+  {
+    icon: HomeIcon,
+    label: t('lottery.home'),
+    screen: <HomeScreen />,
+    permission: null, // Requires `nav.rewardControl` permission
+  },
   {
     icon: SlidersHorizontal,
     label: t('lottery.reward'),
@@ -73,6 +91,12 @@ const bottomTabs = [
     permission: "Ngân Quỹ", // Always visible
   },
   {
+    icon: DatabaseBackupIcon,
+    label: t('lottery.storage'),
+    screen: <StorageScreen />,//tu them vao
+    permission: t('lottery.storage') || t('master.archive'), // Always visible
+  },
+  {
     icon: User,
     label: t('lottery.another'),
     screen: <MobileProfilePage />,
@@ -85,8 +109,11 @@ const BottomTab = () => {
   const { useGetMenuPage } = useMenuPage();
   const { data: menuPermissions, isLoading, isSuccess: isGetMenuSuccess } = useGetMenuPage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [showDrawer, setShowDrawer] = useState(false)
   const [isLoadingUpdate, setIsLoadingUpdate] = useState(false);
+  const { useGetCurrentUserQuery } = useUser();
+  const { data: userRes, isLoading: isCurrentUserLoading, isError: isCurrentUserError, refetch } = useGetCurrentUserQuery();
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+
   // useEffect(() => {
   //   const fetchUniqueId = async () => {
   //     const id = await DeviceInfo.getUniqueId();
@@ -137,7 +164,7 @@ const BottomTab = () => {
       menuPermissions?.some((permission) => permission.title === tab.permission)
   );
   const [activeTab, setActiveTab] = useState(
-    filteredTabs.length > 0 ? filteredTabs[0].label : t('lottery.profile')
+    filteredTabs.length > 0 ? filteredTabs[0].label : t('lottery.home')
   );
   const activeScreen = filteredTabs.find((tab) => tab.label === activeTab)?.screen;
 
@@ -172,15 +199,38 @@ const BottomTab = () => {
       setIsLoadingUpdate(false)
     }
   }
+  const navigationToProfileDetail = (userDetailRes: UserRes) => {
+    navigation.navigate(Paths.ProfileDetailScreen, { userDetailRes })
+  }
   return (
     <Box className="flex-1 w-full">
       <StatusBar />
+
       <Image
         source={require("@/assets/images/banner.jpg")}
         className="w-full"
         alt="Radial Gradient"
         resizeMode="contain"
       />
+      {isCurrentUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCurrentUserError) ? <Refresh onPress={refetch} /> : <Pressable onPress={() => userRes ? navigationToProfileDetail(userRes) : null}>
+        <HStack className="justify-between items-center px-5 py-2">
+          <HStack space="md">
+            <Avatar size="md" >
+              <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
+              <AvatarImage
+                source={{
+                  uri: API_URL! + userRes?.imageUrl,
+                }}
+              />
+            </Avatar>
+
+            <VStack>
+              <Text>{userRes?.fullName}</Text>
+              <Text>{userRes?.email}</Text>
+            </VStack>
+          </HStack>
+        </HStack>
+      </Pressable>}
       <Box className="flex-1">{activeScreen}</Box>
       <Box className="p-4 items-center w-full flex border-t border-outline-50">
 

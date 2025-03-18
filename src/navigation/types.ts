@@ -170,28 +170,28 @@ export type RootStackParamList = {
   [Paths.CashDifferenceSummaryReport]: undefined;
   //Báo cáo xác nhận kiểm đếm tiền mặt
   [Paths.CashCountConfirmationReport]: undefined;
-   //Bảng kê nộp tiền - Nội bộ
+  //Bảng kê nộp tiền - Nội bộ
   [Paths.SummaryCashDepositOrderInternal]: undefined;
-  [Paths.DetailSummaryCashDepositOrderInternal]:  { id: string };
+  [Paths.DetailSummaryCashDepositOrderInternal]: { id: string };
   [Paths.CreateSummaryCashDepositOrderInternal]: { action: Actions, id?: string };
   [Paths.CreateSummaryCashDepositOrderInternalDetail]: { action: Actions, id?: string, summaryCashDepositOrderInternalId: string };
-   //Bảng kê Chi tiền - Nội bộ
+  //Bảng kê Chi tiền - Nội bộ
   [Paths.SummaryCashPaymentOrderInternal]: undefined;
-  [Paths.DetailSummaryCashPaymentOrderInternal]:  { id: string };
+  [Paths.DetailSummaryCashPaymentOrderInternal]: { id: string };
   [Paths.CreateSummaryCashPaymentOrderInternal]: { action: Actions, id?: string };
-  [Paths.CreateSummaryCashPaymentOrderInternalDetail]: { action: Actions, id?: string, summaryCashPaymentOrderInternalId:string };
+  [Paths.CreateSummaryCashPaymentOrderInternalDetail]: { action: Actions, id?: string, summaryCashPaymentOrderInternalId: string };
   //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
-  [Paths.CashTransferFundOrder]:undefined;
+  [Paths.CashTransferFundOrder]: undefined;
   [Paths.DetailCashTransferFundOrder]: { id: string };
   [Paths.CreateCashTransferFundOrder]: { action: Actions, id?: string };
   //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
-  [Paths.CashCountingOrder]:undefined;
+  [Paths.CashCountingOrder]: undefined;
   [Paths.DetailCashCountingOrder]: { id: string };
   [Paths.CreateCashCountingOrder]: { action: Actions, id?: string };
   [Paths.DetailCashCountingOrderAgency]: { id: string };
-  [Paths.CreateCashTransferFundOrder]:{ action: Actions, id?: string};
+  [Paths.CreateCashTransferFundOrder]: { action: Actions, id?: string };
   //Phiếu tổng hợp bảng kê tiền mặt
-  [Paths.CashSummaryOrder]:undefined;
+  [Paths.CashSummaryOrder]: undefined;
   [Paths.DetailCashSummaryOrder]: { id: string };
   [Paths.CreateCashSummaryOrder]: { action: Actions, id?: string };
   [Paths.ConsumedReportAgency]: undefined;
@@ -202,6 +202,16 @@ export type RootStackParamList = {
   [Paths.PaymentReductionAdjustmentReportAgency]: undefined;
   //Báo cáo vé trúng thưởng nhập kho
   [Paths.TicketRewardStockInReport]: undefined;
+  //Bảng tổng hợp lưu trữ vé trúng thưởng đã thẩm định
+  [Paths.TicketRewardInventory]: undefined;
+  //Tờ trình tiêu hủy vé xổ số đã hết thời hạn lưu trữ
+  [Paths.TicketReturnLiquidatorRequestOrder]: undefined;
+  [Paths.DetailTicketReturnLiquidatorRequestOrder]: { id: string };
+  [Paths.CreateTicketReturnLiquidatorRequestOrder]: { action: Actions, id?: string };
+  //Tờ trình tiêu hủy vé xổ số đã hết thời hạn lưu trữ
+  [Paths.RequestDestroyTicketOrder]: undefined;
+  [Paths.DetailRequestDestroyTicketOrder]: { id: string };
+  [Paths.CreateRequestDestroyTicketOrder]: { action: Actions, id?: string };
 };
 
 

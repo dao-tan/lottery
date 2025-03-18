@@ -37,4 +37,7 @@ export const AgencyService = {
     async getAllChildAgency(agencyId: string, params?: { textSearch?: string, isUsed?: boolean }) {
         return (await apiClient.get<Response<AgencyRes[]>>(`/api/agencies/${agencyId}/child`, { params })).data.data;
     },
+    async getCurrentUserAgencyNone() {
+        return (await apiClient.get<Response<AgencyDetailRes>>(`api/agencies/current-user-notifications`)).data.data;
+    }
 };

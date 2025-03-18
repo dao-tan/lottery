@@ -18,6 +18,7 @@ import { FileIcon } from "lucide-react-native";
 import { toDotNumberUnit } from "../../common/util/util";
 import { Paths } from "@/src/navigation/paths";
 import { Footer } from "@expo/html-elements";
+import moment from "moment";
 interface TicketReturnAtZoneByPeriodReportGroup extends TicketReturnAtZoneByPeriodReportRes {
     isHeader: boolean;
     child?: TicketReturnAtZoneByPeriodReportRes[];
@@ -38,7 +39,6 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
     const { data: res, error, isLoading, isError, refetch } = useGetReturnAtZoneReportReturnAtZoneReport(
         localParams,
     );
-    const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
     const { useGetAllAgencyQuery } = useAgency();
     const { useGetProvinceCitiesQuery } = useAddress();
 
@@ -60,14 +60,17 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
             transformData(res)
         }
     }, [res])
-
     useEffect(() => {
-        if (ticketPeriods) {
-            setSelectedPeriod(ticketPeriods[0]?.ticketPeriodId)
-            setLocalParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
+        if (ticketPeriods && isGetAllTicketPeriodSuccess) {
+            const now = moment();
+            const closestTicketPeriod = ticketPeriods.reduce((prev, curr) => {
+                return Math.abs(moment(curr.rewardDate).diff(now)) < Math.abs(moment(prev.rewardDate).diff(now))
+                    ? curr
+                    : prev;
+            });
+            setLocalParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
         }
-    }, [ticketPeriods])
-
+    }, [isGetAllTicketPeriodSuccess, ticketPeriods])
     const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
@@ -91,7 +94,7 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
             oldTTicketPeriodId: platform[0].oldTTicketPeriodId,
             rewardedOrderReturnDifference: sumBy(platform, e => e.rewardedOrderReturnDifference),
             ticketReturnDifference: sumBy(platform, e => e.ticketReturnDifference),
-        }))
+        })).orderBy(d => d.orderIndex)
             .value();
         setTableData(grouped)
     }
@@ -274,7 +277,7 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
                             label: e.ticketPeriodId,
                             value: e.ticketPeriodId ?? "",
                         }))}
-                        inputText={selectedPeriod ?? ""}
+                        inputText={localParams.ticketPeriodId ?? ""}
                     />
                     <CmInput
                         isReadOnly={isLoading}
@@ -318,7 +321,7 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
 
 
                 {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
-                    (tableData && res) && <FlatList
+                    (Array.isArray(tableData)) && <FlatList
                         data={tableData}
                         renderItem={renderSummaryItem}
                         keyExtractor={(item, index) => `${index}`}

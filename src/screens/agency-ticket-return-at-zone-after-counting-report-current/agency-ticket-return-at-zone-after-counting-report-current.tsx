@@ -13,8 +13,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from 'expo-router';
 import { RootStackParamList } from '../../navigation/types';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
-import { CommonActionSheet } from '../../components/ui/common-action-sheet/common-action-sheet';
 import { useTicketReturnCounting2stOrder } from '../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder';
+import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
 
 const TicketReturnAtZoneAfterCountingCurrentAgencyReport = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -280,21 +280,6 @@ const TicketReturnAtZoneAfterCountingCurrentAgencyReport = () => {
                 onCancel={() => { setIsDialogOpenUserNotExistAgency(false); navigation.goBack(); }}
             />
             {Array.isArray(res) && res.length > 0 && isSuccess && < CommonActionSheet isOpen={isShowTotalZone} onClose={() => setIsShowTotalZone(false)}>
-                <VStack className="w-full">
-                    <HStack
-                        className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                        space="md"
-                    >
-                        <HStack className="items-center" space="xl">
-                            <Pressable
-                                onPress={() => setIsShowTotalZone(false)}
-                            >
-                                <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                            </Pressable>
-                        </HStack>
-
-                    </HStack>
-                </VStack>
                 <VStack className='w-full items-start'>
                     <Text
                         className="font-medium text-typography-900"

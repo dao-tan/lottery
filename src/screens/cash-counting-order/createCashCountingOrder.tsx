@@ -414,7 +414,7 @@ const CreateCashCountingOrder = ({ route }: { route: RouteProp<RootStackParamLis
                 <CustomSegmentedControl
                     values={[
                         t('lottery.general'),
-                        t('lottery.excess/lack'),
+                        t('lottery.handoverInformation*'),
                     ]}
                     selectedIndex={tabIndex}
                     onChange={setTabIndex}

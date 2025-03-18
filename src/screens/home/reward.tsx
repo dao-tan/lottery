@@ -53,8 +53,8 @@ import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/r
 const RewardScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    const { useGetCurrentUserQuery } = useUser();
-    const { data: userRes, } = useGetCurrentUserQuery();
+    // const { useGetCurrentUserQuery } = useUser();
+    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         {
             icon: BookCheckIcon,
@@ -188,25 +188,23 @@ const RewardScreen = () => {
     }, []);
     return (
         <VStack className="p-4 h-full gap-4">
-            <Pressable onPress={navigationToProfileDetail}>
-                <HStack className="justify-between items-center" >
-                    <HStack space="md">
-                        <Avatar size="md" >
-                            <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
-                            <AvatarImage
-                                source={{
-                                    uri: API_URL! + userRes?.imageUrl,
-                                }}
-                            />
-                        </Avatar>
+            {/* <HStack className="justify-between items-center" >
+                <HStack space="md">
+                    <Avatar size="md" >
+                        <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
+                        <AvatarImage
+                            source={{
+                                uri: API_URL! + userRes?.imageUrl,
+                            }}
+                        />
+                    </Avatar>
 
-                        <VStack>
-                            <Text>{userRes?.fullName}</Text>
-                            <Text>{userRes?.email}</Text>
-                        </VStack>
-                    </HStack>
+                    <VStack>
+                        <Text>{userRes?.fullName}</Text>
+                        <Text>{userRes?.email}</Text>
+                    </VStack>
                 </HStack>
-            </Pressable>
+            </HStack> */}
             <ScrollView refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }>

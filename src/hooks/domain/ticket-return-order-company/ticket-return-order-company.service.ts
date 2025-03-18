@@ -42,7 +42,13 @@ export const TicketReturnOrderCompanyService = {
             params: query
         }))).data.data;
     },
-    async getTicketConsumptionResultSummaryReport(query : {ticketPeriodId: string}){
+    async getTicketConsumptionResultSummaryReport(query : {
+        ticketPeriodId?: string,
+        startDate?: string,
+        endDate?: string
+    }) {
+        console.log(query);
+
         return (await apiClient.get<Response<TicketConsumptionResultSummaryReportRes>>(`/api/company-ticket-return-orders/ticket-consumption-result-summary-report`, {params: {...query}})).data.data;
     },
       async getTicketPeriodConsumedReport(query : {

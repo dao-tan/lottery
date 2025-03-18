@@ -70,7 +70,7 @@ const ReturnTicketCountingScreenAccounting = () => {
         }
     );
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod();
+    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isGetAllTicketPeriodSuccess, refetch: getAllTicketPeriod } = userGetAllTicketPeriod();
     const { useCommonCodeById } = useCommonCode();
     const { data: statuses, refetch: getZone } = useCommonCodeById('CODE_NUMBER_STATUS')
 
@@ -171,7 +171,7 @@ const ReturnTicketCountingScreenAccounting = () => {
         setShowActionsheet(false);
     };
     const renderSummaryItem = ({ item, index }: { item: TicketReturnCounting2stOrderDetailReturnCountingScreenRes; index: number }) => (
-        <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-3" space="sm">
+        <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
             <Text className="text-slate-800 font-semibold text-lg"
             >
                 {t('lottery.general')}
@@ -363,19 +363,16 @@ const ReturnTicketCountingScreenAccounting = () => {
     )
     return (
         <View className="h-full w-full bg-background-0">
-            <VStack className="w-full pb-2 self-center mb-2 md:mb-2"
+            <VStack className="pb-2 self-center"
                 space="xl">
-                <Box>
-                    <MobileHeader title={t('lottery.returnTicketCountingScreenAccounting')}
-                        rightComponent={
-                            <Pressable onPress={() => setShowActionsheet(true)
-                            }>
-                                <Icon as={FilterIcon} className="text-primary" size='xl' />
-                            </Pressable>
-                        } />
-
-                </Box>
-                <HStack space="md" className="items-center px-4">
+                <MobileHeader title={t('lottery.returnTicketCountingScreenAccounting')}
+                    rightComponent={
+                        <Pressable onPress={() => setShowActionsheet(true)
+                        }>
+                            <Icon as={FilterIcon} className="text-primary" size='xl' />
+                        </Pressable>
+                    } />
+                <HStack className='w-full px-3'>
                     <CmInput
                         className="flex-1"
                         placeholder={t("placeholder.enterEncodedBallotCountForCounting")}

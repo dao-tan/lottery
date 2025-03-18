@@ -49,6 +49,7 @@ import { sampleImageBase64 } from "../../common/util/util";
 import { PaymentOrderDetailRes, PaymentOrderRes, PaymentOrderUpdateReq, PaymentOrderUpdateWorkflowRequestReq } from "../../hooks/domain/paymen-order/types";
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import * as SunmiPrinterLibrary from '../../index';
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketRewardOrderScreen> }) => {
     const [tabIndex, setTabIndex] = React.useState(0);
@@ -334,7 +335,7 @@ const DetailPaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
                 />
                 {tabIndex == 0 && (
                     <VStack>
-                        {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                        {isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={refetch} /> : (
                             <VStack className="h-full">
                                 <ScrollView className="flex-1" refreshControl={
                                     <RefreshControl refreshing={refreshing} onRefresh={onPressPrepare} />

@@ -56,9 +56,9 @@ const MobileProfilePage = () => {
     useState(false);
   const [openDeleteAlertDialog, setOpenDeleteAlertDialog] =
     useState(false);
-  const { useGetCurrentUserQuery } = useUser();
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-  const { data: userRes, error, isLoading } = useGetCurrentUserQuery();
+  // const { useGetCurrentUserQuery } = useUser();
+  // const { data: userRes, error, isLoading } = useGetCurrentUserQuery();
   const handleLogout = () => {
     removeItem('tokenUser');
     setOpenLogoutAlertDialog(false);
@@ -91,24 +91,19 @@ const MobileProfilePage = () => {
     }
     >
       <VStack className="p-4" space="lg">
-        {userRes != null ? <ProfileCard userDetailRes={userRes} /> : null}
+        {/* {userRes != null ? <ProfileCard userDetailRes={userRes} /> : null} */}
         <Divider className="my-2" />
         <LogoutButton
           openLogoutAlertDialog={openLogoutAlertDialog}
           setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
         />
-        <Button
+        {/* <Button
           onPress={() => {
             setOpenDeleteAlertDialog(true);
           }}
         >
           <ButtonText>{t("lottery.deleteAccount")}</ButtonText>
-        </Button>
-        {/* <Button variant="link" className="w-full border border-primary" onPress={() => setScannerOpen(true)}>
-          <ButtonIcon className="mr-2 text-primary" as={QrCodeIcon} />
-          <ButtonText className="text-primary">{t('lottery.checkTicket')}</ButtonText>
         </Button> */}
-
       </VStack>
       <LogoutAlertDialog
         setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
@@ -168,82 +163,7 @@ const ProfileCard = ({ userDetailRes }: { userDetailRes: UserRes }) => {
     </Pressable>
   );
 };
-const PersonalInfoSection = () => {
-  return (
-    <VStack >
-      <HStack className="justify-between">
-        <HStack space="md">
-          <Icon as={User} />
-          <Text>Personal Info</Text>
-        </HStack>
-        <Pressable>
-          <Icon as={ChevronRight} />
-        </Pressable>
-      </HStack>
-      <HStack className="justify-between">
-        <HStack space="md">
-          <Icon as={Settings} />
-          <Text>Account</Text>
-        </HStack>
-        <Pressable>
-          <Icon as={ChevronRight} />
-        </Pressable>
-      </HStack>
-    </VStack>
-  );
-};
 
-const HostingSection = () => {
-  return (
-    <VStack space="lg">
-      <Heading className="mb-1">Hosting</Heading>
-      <HStack className="justify-between">
-        <HStack space="md">
-          <Icon as={Blinds} />
-          <Text>Host a home</Text>
-        </HStack>
-        <Pressable>
-          <Icon as={ChevronRight} />
-        </Pressable>
-      </HStack>
-      <HStack className="justify-between">
-        <HStack space="md">
-          <Icon as={Tablets} />
-          <Text>Host an experience</Text>
-        </HStack>
-        <Pressable>
-          <Icon as={ChevronRight} />
-        </Pressable>
-      </HStack>
-    </VStack>
-  );
-};
-
-const SupportSection = () => {
-  return (
-    <VStack space="lg">
-      <Heading className="mb-1">Support</Heading>
-      <HStack className="justify-between">
-        <HStack space="md">
-          <Icon as={MessageCircleQuestionIcon} />
-          <Text>Get Help</Text>
-        </HStack>
-        <Pressable>
-          <Icon as={ChevronRight} />
-        </Pressable>
-      </HStack>
-      <HStack className="justify-between">
-        <HStack space="md">
-          <Icon as={HeadsetIcon} />
-          <Text>Contact Support</Text>
-        </HStack>
-        <Pressable>
-          <Icon as={ChevronRight} />
-        </Pressable>
-      </HStack>
-    </VStack>
-  );
-};
 
 const LogoutButton = ({ setOpenLogoutAlertDialog }: any) => {
   return (

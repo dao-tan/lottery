@@ -22,7 +22,7 @@ const useGetTicketRewardStockInReport = (params: { ticketTypePriceId?: string, s
     queryFn: () => TicketTransferStorageOrderService.getTicketRewardStockInReport(params),
   });
 };
-const useGetAllTicketTransferStorageOrderQuery = (param: SearchParam) => {
+const useGetAllTicketTransferStorageOrderQuery = (param:  { startDate?: string, endDate?: string, status?: string, textSearch?: string, isUsed?: boolean, isUseByTicketRewardedStockIn?: boolean, isStorageDepartmentReturnStatusDone?: boolean}) => {
   return useQuery({
     queryKey: [ticketTransferStorageOrderKey.getAllTicketTransferStorageOrder, param],
     queryFn: () => TicketTransferStorageOrderService.getAll(param),

@@ -51,6 +51,7 @@ import { getDefaultDates } from "../../common/time/time";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { usePaymentOrder } from "../../hooks/domain/paymen-order/use-payment-order";
 import { SearchParam } from "../../hooks/domain/paymen-order/types";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const PaymentOrderScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -168,7 +169,7 @@ const PaymentOrderScreen = () => {
                     </Input>
                 </HStack>
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
                     res && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
