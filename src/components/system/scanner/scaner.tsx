@@ -51,9 +51,19 @@ const CmScannerQrCode: React.FC<ScannerProps> = ({ onClose, isOpen, onInputChang
                     barcodeScannerSettings={{
                         barcodeTypes: ["qr"],
                     }}
+                    // onBarcodeScanned={(e) => {
+                    //     if (onInputChange) {
+                    //         onInputChange(e.data);
+                    //         handleCancel();
+                    //     }
+                    // }}
                     onBarcodeScanned={(e) => {
-                        if (onInputChange) {
-                            onInputChange(e.data);
+                        if (!isOpen) return; // Ngăn gọi callback khi scanner đã đóng
+                        try {
+                            onInputChange?.(e.data);
+                        } catch (error) {
+                            console.error("Lỗi xử lý QR code:", error);
+                        } finally {
                             handleCancel();
                         }
                     }}

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, Text, Toast, ToastTitle, useToast, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
@@ -68,6 +68,7 @@ const TicketRewardInventory = () => {
     const [showTotal, setShowTotal] = useState(false)
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const [ticketRewardedInventoryId, setTicketRewardedInventoryId] = useState<string>(null)
+    const [detail, setDetail] = useState<TicketRewardedInventoryRes>(null)
 
     const handleClose = () => {
         setShowActionsheet(false);
@@ -86,13 +87,13 @@ const TicketRewardInventory = () => {
             statusId: null,
         }
     );
-
+    const toast = useToast()
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetAllTicketRewardedInventory, useGetTicketRewardedInventoryById } = useTicketRewardedInventory();
     const { data: res, error, isLoading, isError, refetch, isSuccess: isGetTicketRewardInventorySuccess } = useGetAllTicketRewardedInventory(
         params,
     );
-    const { data: detail, isSuccess: isGetDetailSuccess, isLoading: isGetDetailLoading, isError: isGetDetailError, refetch: getDetail } = useGetTicketRewardedInventoryById(ticketRewardedInventoryId);
+    const { data: detailRes, isSuccess: isGetDetailSuccess, isLoading: isGetDetailLoading, isError: isGetDetailError, refetch: getDetail } = useGetTicketRewardedInventoryById(ticketRewardedInventoryId);
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading, } = userGetAllTicketPeriod({ ticketPeriodStatusId: 'TICKET_PERIOD_STATUS_CONFIRMED' });
     const [selected, setSelected] = useState<TicketRewardedInventoryRes>(null)
@@ -109,6 +110,9 @@ const TicketRewardInventory = () => {
             await refetch();
         }, 2000);
     }, []);
+    useEffect(() => {
+        if (detailRes) setDetail(detailRes)
+    }, [detailRes])
     useEffect(() => {
         if (isGetTicketRewardInventorySuccess && res) {
             const transformedData = res.map(item => ({
@@ -206,9 +210,15 @@ const TicketRewardInventory = () => {
     }
     if (isScannerOpen) {
         return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
-            console.log(e);
-            setTicketRewardedInventoryId(e.split('/').pop())
-        }} onClose={() => setScannerOpen(false)} />)
+            const value = typeof e === 'string' && e.includes('/') ? e.split('/').pop() : null;
+            if (value) {
+                console.log(value, ticketRewardedInventoryId);
+                setTicketRewardedInventoryId(value);
+            } else {
+                console.warn('Invalid ticket ID:', e);
+            }
+        }}
+            onClose={() => setScannerOpen(false)} />)
     }
     const renderSummaryItem = ({ item, index }: { item: TicketRewardedInventoryRes; index: number }) => (
         <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
@@ -649,92 +659,98 @@ const TicketRewardInventory = () => {
                     <ButtonText>{t('lottery.close')}</ButtonText>
                 </Button> */}
             </CommonActionSheet>}
-            {ticketRewardedInventoryId && <CustomAlertDialog
-                isOpen={!!ticketRewardedInventoryId}
-                onClose={null}
-                title={t('Chi tiết bao vé')}
-                description={t('')}
-                cancelText={t('lottery.close')}
-                onCancel={handleClose}
-            >
-                {isGetDetailLoading ? (
-                    <RotatingLogoLoading />
-                ) : isGetDetailError ? (
-                    <Refresh onPress={getDetail} />
-                ) : ( // Kiểm tra result trước
-                    <VStack className='gap-3'>
-                        <HStack className='justify-between'>
-                            <VStack className="gap-1">
-                                <Text numberOfLines={1} ellipsizeMode="tail" className="font-medium text-slate-800">
-                                    {t('lottery.ticketPeriod')}
-                                </Text>
-                                <Text numberOfLines={1} ellipsizeMode="tail">
-                                    {detail?.ticketPeriodId ?? '_'}
-                                </Text>
-                            </VStack>
-                            <VStack className="gap-1">
-                                <Text numberOfLines={1} ellipsizeMode="tail" className="font-medium text-slate-800">
-                                    {t('lottery.rewardDate')}
-                                </Text>
-                                <Text numberOfLines={1} ellipsizeMode="tail">
-                                    {detail?.rewardDate ? moment(detail.rewardDate).format('DD/MM/YYYY') : '_'}
-                                </Text>
-                            </VStack>
-                            <VStack className="gap-1">
-                                <Text numberOfLines={1} ellipsizeMode="tail" className="font-medium text-slate-800">
-                                    {t('lottery.warehouseEntryDate')}
-                                </Text>
-                                <Text numberOfLines={1} ellipsizeMode="tail">
-                                    {detail?.inventoryDate ? moment(detail.inventoryDate).format('DD/MM/YYYY') : '_'}
+            {ticketRewardedInventoryId && (
+                <CustomAlertDialog
+                    isOpen={!!ticketRewardedInventoryId}
+                    onClose={null} // Ensure this function exists
+                    title={t("lottery.ticketDetails")}
+                    description=""
+                    cancelText={t("lottery.close")}
+                    onCancel={handleClose}
+                >
+                    {isGetDetailLoading ? (
+                        <RotatingLogoLoading />
+                    ) : isGetDetailError ? (
+                        <Refresh onPress={getDetail} />
+                    ) : detail ? ( // Ensure `detail` exists
+                        <VStack className="gap-3">
+                            <HStack className="justify-between">
+                                <VStack className="gap-1">
+                                    <Text numberOfLines={1} ellipsizeMode="tail" className="font-medium text-slate-800">
+                                        {t("lottery.ticketPeriod")}
+                                    </Text>
+                                    <Text numberOfLines={1} ellipsizeMode="tail">
+                                        {detail?.ticketPeriodId ?? "_"}
+                                    </Text>
+                                </VStack>
+                                <VStack className="gap-1">
+                                    <Text numberOfLines={1} ellipsizeMode="tail" className="font-medium text-slate-800">
+                                        {t("lottery.rewardDate")}
+                                    </Text>
+                                    <Text numberOfLines={1} ellipsizeMode="tail">
+                                        {detail?.rewardDate ? moment(detail.rewardDate).format("DD/MM/YYYY") : "_"}
+                                    </Text>
+                                </VStack>
+                                <VStack className="gap-1">
+                                    <Text numberOfLines={1} ellipsizeMode="tail" className="font-medium text-slate-800">
+                                        {t("lottery.warehouseEntryDate")}
+                                    </Text>
+                                    <Text numberOfLines={1} ellipsizeMode="tail">
+                                        {detail?.inventoryDate ? moment(detail.inventoryDate).format("DD/MM/YYYY") : "_"}
+                                    </Text>
+                                </VStack>
+                            </HStack>
 
-                                </Text>
-                            </VStack>
-                        </HStack>
-                        <HStack className='justify-between'>
-                            <Text className="w-20 text-lg font-medium text-typography-900">
-                                STT
-                            </Text>
-                            <Text className="text-lg font-medium text-typography-900">
-                                {t('com.winPrize')}
-                            </Text>
-                            <Text className="text-lg font-medium text-typography-900">
-                                {t('lottery.ticketPrize')}
-                            </Text>
-                        </HStack>
-                        <Divider />
-                        <FlatList
-                            scrollEnabled={false}
-                            data={[...detail.ticketRewardedInventoryDetails, ...detail.ticketRewardedInventoryDetails]}
-                            renderItem={({ item, index }) => (
-                                <HStack className='justify-between py-3'>
-                                    <Text className="text-xl font-medium">
-                                        {index + 1}
-                                    </Text>
-                                    <Text className="text-xl font-medium">
-                                        {item.prizePrice ? toDotNumberUnit(item.prizePrice) : '_'}
-                                    </Text>
-                                    <Text className="text-xl font-medium">
-                                        {item.quantity ? toDotNumberUnit(item.quantity) : '_'}
-                                    </Text>
-                                </HStack>
+                            <HStack className="justify-between">
+                                <Text className="w-20 text-lg font-medium text-typography-900">STT</Text>
+                                <Text className="text-lg font-medium text-typography-900">{t("com.winPrize")}</Text>
+                                <Text className="text-lg font-medium text-typography-900">{t("lottery.ticketPrize")}</Text>
+                            </HStack>
+                            <Divider />
+
+                            {Array.isArray(detail?.ticketRewardedInventoryDetails) && detail.ticketRewardedInventoryDetails.length > 0 ? (
+                                <FlatList
+                                    scrollEnabled={false}
+                                    data={detail.ticketRewardedInventoryDetails}
+                                    keyExtractor={(item, index) =>
+                                        item?.ticketRewardedInventoryDetailId
+                                            ? item.ticketRewardedInventoryDetailId.toString()
+                                            : `index-${index}`
+                                    }
+                                    renderItem={({ item, index }) => (
+                                        <HStack key={index} className="justify-between py-3">
+                                            <Text className="text-xl font-medium">{index + 1}</Text>
+                                            <Text className="text-xl font-medium">
+                                                {item?.prizePrice ? toDotNumberUnit(item.prizePrice) : "_"}
+                                            </Text>
+                                            <Text className="text-xl font-medium">
+                                                {item?.quantity ? toDotNumberUnit(item.quantity) : "_"}
+                                            </Text>
+                                        </HStack>
+                                    )}
+                                    ItemSeparatorComponent={() => <Divider style={{ backgroundColor: "#ccc", height: 1 }} />}
+                                    refreshControl={
+                                        refreshing !== undefined && onRefresh ? (
+                                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                        ) : null
+                                    }
+                                />
+                            ) : (
+                                <Text className="text-center py-4 text-lg">Không có dữ liệu</Text>
                             )}
-                            keyExtractor={(item, index) => `${index}`}
-                            ItemSeparatorComponent={() => <Divider style={{ backgroundColor: '#ccc', height: 1 }} />}
-                            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-                        />
-                        <Divider />
-                        <HStack className='justify-between'>
-                            <Text className="text-lg  font-medium text-typography-900">
-                                {t('lottery.total')}
-                            </Text>
-                            <Text className="text-xl font-bold text-typography-900">
-                                {detail.totalQuantity ? toDotNumberUnit(detail.totalQuantity) : '_'}
-                            </Text>
-                        </HStack>
-                    </VStack>
 
-                )}
-            </CustomAlertDialog>}
+                            <Divider />
+                            <HStack className="justify-between">
+                                <Text className="text-lg font-medium text-typography-900">{t("lottery.total")}</Text>
+                                <Text className="text-xl font-bold text-typography-900">
+                                    {detail?.totalQuantity ? toDotNumberUnit(detail.totalQuantity) : "_"}
+                                </Text>
+                            </HStack>
+                        </VStack>
+                    ) : null}
+                </CustomAlertDialog>
+            )}
+
         </View>
     );
 };

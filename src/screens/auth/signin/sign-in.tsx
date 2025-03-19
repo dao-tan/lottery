@@ -8,13 +8,12 @@ import { Image } from "@/src/components/ui/image";
 import { Input, InputField, InputIcon, InputSlot } from "@/src/components/ui/input";
 import {
   CloseIcon,
-  MailIcon,
 } from "@/src/components/ui/icon";
 import { Button, ButtonText, ButtonIcon } from "@/src/components/ui/button";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, CalendarIcon, CheckCircleIcon, QrCodeIcon } from "lucide-react-native";
+import { CalendarIcon, CheckCircleIcon, QrCodeIcon } from "lucide-react-native";
 import { AuthLayout } from "../layout";
 import { StackNavigationProp } from "@react-navigation/stack/lib/typescript/src/types";
 import { CommonActions, useNavigation } from '@react-navigation/native';

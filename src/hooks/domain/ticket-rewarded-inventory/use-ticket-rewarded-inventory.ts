@@ -15,7 +15,7 @@ const useGetAllTicketRewardedInventory = (params?: { startDate?: string, endDate
 const useGetTicketRewardedInventoryById = (id: string) => {
   return useQuery({
     queryKey: [TicketRewardedInventoryKey.getTicketRewardedInventoryById, id],
-    queryFn: () => TicketRewardedInventoryRepo.getById(id),
+    queryFn: async () => await TicketRewardedInventoryRepo.getById(id),
     enabled: !!id
   });
 };

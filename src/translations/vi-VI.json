@@ -661,6 +661,7 @@
       "ticketPrize": "Số lượng(vé)",
       "stockInAmount": "Giá trị nhập kho",
       "ticketNotMetConditionAmount": "Số tiền vé không đủ điều kiện lĩnh thưởng",
+      "ticketDetails": "Chi tiết bao vé"
     },
     "com": {
       "redundant": "Thừa",
