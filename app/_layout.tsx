@@ -1,6 +1,6 @@
 import { GluestackUIProvider } from "@/src/components/ui/gluestack-ui-provider";
 import '@/src/translations';
-import { DefaultTheme, NavigationContainer, NavigationIndependentTree } from "@react-navigation/native";
+import { CommonActions, createNavigationContainerRef, DefaultTheme, NavigationContainer, NavigationIndependentTree } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
@@ -51,9 +51,7 @@ import TicketTransferStorageOrderScreen
     from "@/src/screens/ticket-transfer-storage-order/ticket-transfer-storage-order";
 import DetailTicketTransferStorageOrderScreen
     from "@/src/screens/ticket-transfer-storage-order/detail-ticket-transfer-storage-order";
-import {
-    CreateTicketTransferStorageOrderScreen
-} from "@/src/screens/ticket-transfer-storage-order/create-ticket-transfer-storage-order";
+
 import TicketTransferExpertiseOrderScreen
     from "@/src/screens/ticket-transfer-expertise-order/ticket-transfer-expertise-order";
 import TicketTransferExpertiseOrderDetailScreen
@@ -177,8 +175,21 @@ import CreateTicketReturnLiquidatorRequestOrder from "../src/screens/ticket-retu
 import RequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-order/ticketRequestDestroyTicketOrder";
 import DetailRequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-order/detailRequestDestroyTicketOrder";
 import CreateRequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-order/createRequestDestroyTicketOrder";
+import { CreateTicketTransferStorageOrderScreen } from "../src/screens/ticket-transfer-expertise-order/create-ticket-transfer-storage-order";
+
+export const navigationRef = createNavigationContainerRef();
 
 
+export function resetToSignIn() {
+    if (navigationRef.isReady()) {
+        navigationRef.dispatch(
+            CommonActions.reset({
+                index: 0,
+                routes: [{ name: 'SignIn' }], // Đảm bảo tên route đúng với navigation của bạn
+            })
+        );
+    }
+}
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -240,7 +251,7 @@ function MainAppComponent() {
                     >
                         {
                             <NavigationIndependentTree>
-                                <NavigationContainer theme={MyTheme} i18nIsDynamicList={true}>
+                                <NavigationContainer theme={MyTheme} i18nIsDynamicList={true} ref={navigationRef}>
                                     <Stack.Navigator screenOptions={{ headerShown: false }}>
                                         <Stack.Screen component={SignIn} name={Paths.SignIn} />
                                         <Stack.Screen component={Feedback} name={Paths.Feedback} />

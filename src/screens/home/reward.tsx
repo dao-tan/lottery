@@ -137,20 +137,21 @@ const RewardScreen = () => {
     ];
 
     const options3 = [
+        //Báo cáo so cùi theo kì mở thưởng
         {
             icon: BarChart2Icon,
             label: t('lottery.ticketStubCompareReport'),
             path: Paths.TicketStubCompareReportScreen,
             link: "/ticket-stub-compare-report"
         },
-
+        //Báo cáo so cùi theo người thực hiện
         {
             icon: BarChart4Icon,
             label: t('lottery.ticketStubCompareReportByCreatedUser'),
             path: Paths.TicketStubCompareReportCreatedByUserScreen,
             link: "/ticket-stub-compare-report-by-created-user"
         },
-
+        //Báo cáo kiểm đếm theo người thực hiện
         {
             icon: BarChartBigIcon,
             label: t('lottery.ticketCountingScreenReport'),
@@ -158,10 +159,6 @@ const RewardScreen = () => {
             link: "/ticket-counting-screen-report"
         },
     ];
-
-    const navigationToProfileDetail = () => {
-
-    }
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const filteredOptions = filterOptionsBasedOnPermissions({
         options: options,  // Array of options

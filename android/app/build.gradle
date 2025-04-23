@@ -90,10 +90,10 @@ android {
 
     namespace 'com.techpro.lottery'
     defaultConfig {
-        applicationId 'com.techpro.xosobinhphuoc'
+        applicationId 'com.techpro.xosobinhphuoc.v2'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 11
+        versionCode 12
         versionName "1.0.1"
     }
     signingConfigs {

@@ -19,15 +19,15 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.techpro.xosobinhphuoc",
-      "buildNumber": "35"
+      "buildNumber": "36"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/app-icon.jpg",
         "backgroundColor": "#ffffff"
       },
-      "versionCode": 11,
-      "package": "com.techpro.xosobinhphuoc",
+      "versionCode": 12,
+      "package": "com.techpro.xosobinhphuoc.v2",
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO"

@@ -16,6 +16,7 @@ import { TicketReturnReportByZoneRes } from "@/src/hooks/domain/ticket-return-co
 import { Paths } from '../../navigation/paths';
 import { Footer } from '@expo/html-elements';
 import { FileIcon, FilterIcon } from 'lucide-react-native';
+import moment from "moment";
 
 const TicketReturnByZoneReportScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -129,7 +130,16 @@ const TicketReturnByZoneReportScreen = () => {
                         <Icon as={FilterIcon} className="text-primary" size='xl' />
                     </Pressable>
                 } />
-
+                <HStack className='w-full px-3'>
+                    <CmInput
+                        className="flex-1"
+                        type="daterangepicker"
+                        inputText={`${moment().startOf('month').format('DD/MM/YYYY')} - ${moment().endOf('month').format('DD/MM/YYYY')}`}
+                        onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                            setLocalParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
+                        }}
+                    />
+                </HStack>
                 {/* <VStack space="md" className="items-center w-full px-4">
                     <CmInput
                         isReadOnly={isLoading}
@@ -298,27 +308,6 @@ const TicketReturnByZoneReportScreen = () => {
                         </HStack>
                     </Box>
                     <VStack className="py-5 gap-3">
-                        <HStack className="w-full justify-between gap-5 pb-3">
-                            <CmInput
-                                className="flex-1"
-                                placeholder={t("lottery.fromDate")}
-                                label={t("lottery.fromDate")}
-                                type="datepicker"
-                                inputText={localParams.startDate ?? ''}
-                                onInputChange={function (value: string): void {
-                                    localParams.startDate = value;
-                                }}
-                            />
-                            <CmInput
-                                className="flex-1"
-                                inputText={localParams.endDate ?? ''}
-                                label={t("lottery.toDate")}
-                                type="datepicker"
-                                onInputChange={function (value: string): void {
-                                    localParams.endDate = value;
-                                }}
-                            />
-                        </HStack>
                         <HStack space="md" className="items-center w-full">
                             <CmInput
                                 isReadOnly={isLoading}

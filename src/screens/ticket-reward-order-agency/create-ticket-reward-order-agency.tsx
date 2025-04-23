@@ -614,83 +614,8 @@ const CreateTicketRewardOrderAgencyScreen = ({ route }: { route: RouteProp<RootS
                                             </HStack>
                                         </Pressable>
                                     </HStack>
-
-
                                     <HStack className="flex-1 gap-2 items-center">
-                                        {/* <Pressable
-                                            onPress={() => {
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.map((item) =>
-                                                        item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                            ? {
-                                                                ...item,
-                                                                ticketQuantity: Math.max((item.ticketQuantity ?? 0) - 1, 0), // Không cho giảm dưới 0
-                                                            }
-                                                            : item
-                                                    )
-                                                );
-                                            }}
-                                        >
-                                            <Icon as={CircleMinus} className="text-typography-500 w-7 h-7" />
-                                        </Pressable>
-
-                                        <TextInput
-                                            style={{
-                                                width: 100,
-                                                height: 35,
-                                                borderWidth: 1,
-                                                borderColor: values.includes(e.prizeStructureDetailId)
-                                                    ? 'gray'
-                                                    : 'lightgray',
-                                                borderRadius: 4,
-                                                paddingLeft: 10,
-                                                paddingRight: 10,
-                                                backgroundColor: values.includes(e.prizeStructureDetailId)
-                                                    ? 'white'
-                                                    : '#f0f0f0',
-                                            }}
-                                            value={
-                                                filterQuantity(e.prizeStructureDetailId)
-                                            }
-                                            editable={values.includes(e.prizeStructureDetailId)}
-                                            onChangeText={(text) => {
-                                                const value = parseInt(text, 10);
-                                                if (!text) {
-                                                    setSelectedRewards((prevState) =>
-                                                        prevState.map((item) =>
-                                                            item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                                ? { ...item, ticketQuantity: 0 }
-                                                                : item
-                                                        )
-                                                    );
-                                                    return;
-                                                }
-                                                if (!isNaN(value)) {
-                                                    setSelectedRewards((prevState) =>
-                                                        prevState.map((item) =>
-                                                            item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                                ? { ...item, ticketQuantity: value }
-                                                                : item
-                                                        )
-                                                    );
-                                                }
-                                            }}
-                                            keyboardType="numeric"
-                                        />
-                                        <Pressable
-                                            onPress={() => {
-                                                setSelectedRewards((prevState) =>
-                                                    prevState.map((item) =>
-                                                        item.prizeStructureDetailId === e.prizeStructureDetailId
-                                                            ? { ...item, ticketQuantity: (item.ticketQuantity ?? 0) + 1 }
-                                                            : item
-                                                    )
-                                                );
-                                            }}
-                                        >
-                                            <Icon as={CirclePlus} className="text-typography-500 w-7 h-7" />
-                                        </Pressable> */}
-                                        <CurrencyInput isDisabled={values.includes(e.prizeStructureDetailId)} className="w-full" value={
+                                        <CurrencyInput isDisabled={!values.includes(e.prizeStructureDetailId)} className="w-full" value={
                                             filterQuantity(e.prizeStructureDetailId) ?? 0
                                         } onChange={(value) => {
                                             setSelectedRewards((prevState) =>

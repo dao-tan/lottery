@@ -32,7 +32,7 @@
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="lottery"/>
-        <data android:scheme="com.techpro.xosobinhphuoc"/>
+        <data android:scheme="com.techpro.xosobinhphuoc.v2"/>
       </intent-filter>
     </activity>
   </application>

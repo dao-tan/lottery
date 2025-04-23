@@ -641,7 +641,8 @@
       "ticketPrize": "Quantity (tickets)",
       "stockInAmount": "Warehouse entry value",
       "ticketNotMetConditionAmount": "Amount of tickets not eligible for prize claims",
-      "ticketDetails": "Lottery ticket details"
+      "ticketDetails": "Lottery ticket details",
+      "version": "Version"
     },
     "com": {
       "redundant": "Excess",
@@ -732,7 +733,8 @@
       "confirmDeleteCashSummaryOrder": "Confirm deletion of cash summary order",
       "confirmDeleteCashSummaryOrderDes": "Are you sure you want to delete the summary order #{{number}}?",
       "confirmDeleteCashDepositOrderInternal": "Confirm deletion of internal cash deposit summary order",
-      "confirmDeleteCashPaymentOrderInternal": "Confirm deletion of internal cash payment summary order"
+      "confirmDeleteCashPaymentOrderInternal": "Confirm deletion of internal cash payment summary order",
+      "tokenExpired": "Your session has expired. Please login again"
     }
   }
 }

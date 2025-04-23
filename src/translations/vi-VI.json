@@ -158,8 +158,8 @@
       "bonusPayment": "Chi trả thưởng",
       "done2": "Xong",
       "paymentOrderDetail": "Chi tiết phiếu TT",
-      "userIsNotInTheAgent": "Người dùng không có trong đại lí",
-      "uerCurrentlyLoggedInIsNotInTheAgent": "Người dùng đang đăng nhập không có trong đại lí",
+      "userIsNotInTheAgent": "Người dùng không có trong đại lý",
+      "uerCurrentlyLoggedInIsNotInTheAgent": "Người dùng đang đăng nhập không có trong đại lý",
       "previous": "Trước",
       "next": "Tiếp",
       "searchDescription": "Tìm theo mã hoặc theo mô tả",
@@ -661,7 +661,8 @@
       "ticketPrize": "Số lượng(vé)",
       "stockInAmount": "Giá trị nhập kho",
       "ticketNotMetConditionAmount": "Số tiền vé không đủ điều kiện lĩnh thưởng",
-      "ticketDetails": "Chi tiết bao vé"
+      "ticketDetails": "Chi tiết bao vé",
+      "version": "Phiên bản"
     },
     "com": {
       "redundant": "Thừa",
@@ -778,7 +779,8 @@
       "confirmDeleteCashSummaryOrder": "Xác nhận xoá Phiếu tổng hợp BK tiền mặt",
       "confirmDeleteCashSummaryOrderDes": "Bạn có chắc muốc xoá phiếu tổng hợp #{{number}}?",
       "confirmDeleteCashDepositOrderInternal": "Xác nhận xoá Phiếu tổng hợp BK thu tiền mặt nội bộ",
-      "confirmDeleteCashPaymentOrderInternal": "Xác nhận xoá Phiếu tổng hợp BK chi tiền mặt nội bộ"
+      "confirmDeleteCashPaymentOrderInternal": "Xác nhận xoá Phiếu tổng hợp BK chi tiền mặt nội bộ",
+      "tokenExpired": "Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại"
     }
   }
 }

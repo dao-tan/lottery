@@ -18,23 +18,10 @@ import {
   AlertDialogContent,
   AlertDialogCloseButton,
   CloseIcon,
-  AlertDialogBody,
   AlertDialogFooter,
-  ButtonIcon,
   RefreshControl,
 } from "@common-ui";
-import {
-  Blinds,
-  ChevronRight,
-  Settings,
-  Tablets,
-  User,
-  MessageCircleQuestionIcon,
-  HeadsetIcon,
-  QrCodeIcon,
-} from "lucide-react-native";
 import LogoutAlertDialog from "./logout-alert-dialog";
-import { useUser } from "../../hooks/domain/user/use-user";
 import { API_URL } from "../../services/instance";
 import { CommonActions, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -46,6 +33,7 @@ import { t } from "i18next";
 import { removeItem } from "../../common/local_storage";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
+import { versionNumber } from "../../common/util/util";
 
 const MobileProfilePage = () => {
   const { useGetMenuPage } = useMenuPage();
@@ -91,20 +79,19 @@ const MobileProfilePage = () => {
     }
     >
       <VStack className="p-4" space="lg">
-        {/* {userRes != null ? <ProfileCard userDetailRes={userRes} /> : null} */}
         <Divider className="my-2" />
-        <LogoutButton
-          openLogoutAlertDialog={openLogoutAlertDialog}
-          setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
-        />
-        {/* <Button
-          onPress={() => {
-            setOpenDeleteAlertDialog(true);
-          }}
-        >
-          <ButtonText>{t("lottery.deleteAccount")}</ButtonText>
-        </Button> */}
+        <VStack className="w-full items-center">
+          <LogoutButton
+            openLogoutAlertDialog={openLogoutAlertDialog}
+            setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
+          />
+          <Text className="text-red-500 text-md text-center pt-3">
+            {t("lottery.version")}: {versionNumber}
+          </Text>
+        </VStack>
       </VStack>
+
+
       <LogoutAlertDialog
         setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
         openLogoutAlertDialog={openLogoutAlertDialog}
@@ -167,7 +154,7 @@ const ProfileCard = ({ userDetailRes }: { userDetailRes: UserRes }) => {
 
 const LogoutButton = ({ setOpenLogoutAlertDialog }: any) => {
   return (
-    <Button
+    <Button className="w-full"
       action="secondary"
       variant="outline"
       onPress={() => {

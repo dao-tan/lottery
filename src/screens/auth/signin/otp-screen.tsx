@@ -75,9 +75,9 @@ const OtpScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.OtpSc
             console.log(req);
             const data = await mutateLoginOtpAsync(req);
             await setItem('tokenUser', data.accessToken);
+            await setItem('refreshToken', data.refreshToken);
             setLoading(false);
             setValidated({ otpValid: true });
-            //  navigation.navigate(Paths.Home);
             navigation.dispatch(
                 CommonActions.reset({
                     index: 0,
