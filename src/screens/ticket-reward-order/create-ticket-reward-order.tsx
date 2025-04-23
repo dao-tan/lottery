@@ -372,7 +372,7 @@ const CreateTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
                             const ids = ticketRewardedOrderReq.ticketRewardedOrderDetails
                                 .map((e) => e.prizeStructureDetailId)
                                 .filter((id) => id !== null) as string[]; // Filters out null and ensures the type is string[]
-                            setValues((prev) => [...new Set([...prev, ...ids])]); // Ensures uniqueness and updates the state
+                            setValues((prev) => Array.from(new Set([...prev, ...ids])));
                         } else {
                             setValues((prev) => prev.filter((item) => item !== ticketId!)); // Removes ticketId if it exists
                         }
