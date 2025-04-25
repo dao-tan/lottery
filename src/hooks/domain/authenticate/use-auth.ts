@@ -6,7 +6,7 @@ import { AxiosError } from 'axios';
 
 const enum AuthQueryKey {
   login = 'loginUser',
-  checkPhone = 'checkPhoneUser',
+  checkPhone = 'checkPhone',
   getEmail = 'getEmail',
   checkDomain = 'checkDomain'
 }
@@ -48,18 +48,20 @@ const useGetEmailUserQuery = (phoneNumber: string) => {
     queryKey: [AuthQueryKey.getEmail,phoneNumber],
     queryFn: () => AuthService.getEmailUser(phoneNumber),
     enabled: !!phoneNumber,
-    retry: false, // Disable automatic retries
   });
 };
 
 const useCheckPhoneQuery = (phoneNumber: string) => {
   return useQuery({
-    queryKey: [AuthQueryKey.checkPhone,phoneNumber],
-    queryFn: () => AuthService.isCheckPhoneUser(phoneNumber),
+    queryKey: [AuthQueryKey.checkPhone, phoneNumber],
+    queryFn: async () => {
+      const res = await AuthService.isCheckPhoneUser(phoneNumber);
+      return res ?? null; // đảm bảo không trả về undefined
+    },
     enabled: !!phoneNumber,
-    retry: false, // Disable automatic retries
   });
 };
+
 // Hook for login mutation
 const useLoginMutation = () => {
   return useMutation({

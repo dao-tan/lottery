@@ -9,7 +9,11 @@ const enum TicketRewardWorkOrderKey {
   getAllTicketRewardWordOrder = 'getAllTicketRewardWordOrder',
   getTicketRewardWordOrderById = 'getTicketRewardWordOrderById',
   getTotalRewardReport = 'getTotalRewardReport',
-  getTotalRewardReportAgency = 'getTotalRewardReportAgency'
+  getTotalRewardReportAgency = 'getTotalRewardReportAgency',
+  getTotalRewardReportAgencyByWeek = 'getTotalRewardReportAgencyByWeek',
+  getTotalRewardReportAgencyByMonth = 'getTotalRewardReportAgencyByMonth',
+  getTotalRewardReportAgencyByQuarter = 'getTotalRewardReportAgencyByQuarter',
+  getTotalRewardReportAgencyByYear = 'getTotalRewardReportAgencyByYear'
 
 }
 
@@ -144,6 +148,34 @@ const useGetTotalRewardReportAgency = (params?: { ticketTypePriceId?: string, st
     enabled: !!params.ticketTypePriceId && !!params.startDate && !!params.endDate && !!params.agencyId,
   });
 };
+const useGetTotalRewardReportByWeekAgency = (params?: { ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }) => {
+  return useQuery({
+    queryKey: [TicketRewardWorkOrderKey.getTotalRewardReportAgencyByWeek, params],
+    queryFn: () => TicketRewardWorkOrderService.getTotalRewardReport(params),
+    enabled:  !!params.startDate && !!params.endDate && !!params.agencyId,
+  });
+};
+const useGetTotalRewardReportByMonthAgency = (params?: { ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }) => {
+  return useQuery({
+    queryKey: [TicketRewardWorkOrderKey.getTotalRewardReportAgencyByMonth, params],
+    queryFn: () => TicketRewardWorkOrderService.getTotalRewardReport(params),
+    enabled:  !!params.startDate && !!params.endDate && !!params.agencyId,
+  });
+};
+const useGetTotalRewardReportByQuarterAgency = (params?: { ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }) => {
+  return useQuery({
+    queryKey: [TicketRewardWorkOrderKey.getTotalRewardReportAgencyByQuarter, params],
+    queryFn: () => TicketRewardWorkOrderService.getTotalRewardReport(params),
+    enabled:  !!params.startDate && !!params.endDate && !!params.agencyId,
+  });
+};
+const useGetTotalRewardReportByYearAgency = (params?: { ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }) => {
+  return useQuery({
+    queryKey: [TicketRewardWorkOrderKey.getTotalRewardReportAgencyByQuarter, params],
+    queryFn: () => TicketRewardWorkOrderService.getTotalRewardReport(params),
+    enabled:  !!params.startDate && !!params.endDate && !!params.agencyId,
+  });
+};
 export const useTicketRewardWorkOrder = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: TicketRewardWorkOrderKey[]) =>
@@ -159,7 +191,10 @@ export const useTicketRewardWorkOrder = () => {
     useCreateTicketRewardWorkOrderMutation,
     useUpdateStatusMutation,
     useGetTotalRewardReport,
-    useGetTotalRewardReportAgency
-
+    useGetTotalRewardReportAgency,
+    useGetTotalRewardReportByWeekAgency,
+    useGetTotalRewardReportByMonthAgency,
+    useGetTotalRewardReportByQuarterAgency,
+    useGetTotalRewardReportByYearAgency
   };
 };

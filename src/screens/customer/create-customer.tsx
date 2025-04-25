@@ -5,14 +5,6 @@ import {
     Button,
     ButtonText,
     ScrollView,
-    Input,
-    InputField,
-    FormControl,
-    FormControlError,
-    FormControlErrorIcon,
-    FormControlErrorText,
-    FormControlLabel,
-    FormControlLabelText,
     Select,
     SelectBackdrop,
     SelectContent,
@@ -31,11 +23,10 @@ import { t } from "i18next";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import React, { useEffect, useState } from "react";
 import { CustomerCreateReq } from "../../hooks/domain/customer/types";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Keyboard } from "react-native";
-import { AlertTriangle } from "lucide-react-native";
 import { theme } from "../../common/color/theme";
 import CmFormInput from "../../components/ui/cm-input/cm-form-input";
 

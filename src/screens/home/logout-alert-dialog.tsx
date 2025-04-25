@@ -27,7 +27,6 @@ const LogoutAlertDialog = ({
 }: any) => {
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const handleClose = () => {
-    removeItem('tokenUser');
     setOpenLogoutAlertDialog(false);
   };
   const handleLogout = () => {
@@ -42,7 +41,7 @@ const LogoutAlertDialog = ({
     );
   };
   return (
-    <AlertDialog isOpen={openLogoutAlertDialog} onClose={handleClose}>
+    <AlertDialog closeOnOverlayClick={false} isOpen={openLogoutAlertDialog} onClose={handleClose}>
       <AlertDialogBackdrop />
       <AlertDialogContent className="p-4">
         <AlertDialogHeader>

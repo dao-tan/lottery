@@ -175,7 +175,7 @@ function LoginWithOTP() {
                 //     handleSearch(value);
                 //   }}
                 // />
-                <Input size="md"
+                <Input size="xl"
                   className="text-center border-border-100"
                   style={{ flex: 1 }}
                 >

@@ -6,7 +6,6 @@ import { ActivityIndicator, FlatList, ScrollView } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import moment from 'moment';
-import { useUser } from '../../hooks';
 import { debounce } from 'lodash';
 import { useMoneyType } from '../../hooks/domain/money-type/use-activity';
 import { MoneyTypeReq, MoneyTypeRes } from '../../hooks/domain/money-type/types';

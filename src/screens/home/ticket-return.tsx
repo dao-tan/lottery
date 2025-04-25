@@ -2,12 +2,9 @@ import React, { useCallback, useState } from "react";
 import {
     HStack,
     Text,
-    Avatar,
     VStack,
     Icon,
     Pressable,
-    AvatarFallbackText,
-    AvatarImage,
     ScrollView,
     Box,
     RefreshControl,
@@ -26,13 +23,11 @@ import {
     BarChartIcon,
     PieChartIcon,
 } from "lucide-react-native";
-import { useUser } from "../../hooks/domain/user/use-user";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { API_URL } from "../../services/instance";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 

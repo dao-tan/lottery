@@ -42,7 +42,6 @@ import { Footer } from "@expo/html-elements";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Edit, PrinterIcon, SendIcon } from "lucide-react-native";
-import { sampleImageBase64 } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
 import { CmDocument } from "../../components/system/document/document";
 import CmProcess from "../../components/system/system-approval-list/cm-process";
@@ -164,7 +163,7 @@ const DetailTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
             setIsLoadingPrint(true);
             await onPressPrepare();
             SunmiPrinterLibrary.setAlignment('center');
-            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
+            //  SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
             SunmiPrinterLibrary.lineWrap(1);
             SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');

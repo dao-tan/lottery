@@ -11,17 +11,12 @@ import {
     InputField,
     InputIcon,
     InputSlot,
-    Box,
-    Icon,
     Button,
     ButtonText,
 } from "../../components/ui";
 
 import {
-    Blinds,
-    ChevronRight,
     SearchIcon,
-    View,
 } from "lucide-react-native";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -34,7 +29,7 @@ import { useCustomer } from "../../hooks/domain/customer/use-customer";
 import { API_URL } from "../../services/instance";
 import { useState } from "react";
 import React from "react";
-import { ActivityIndicator, Pressable } from "react-native";
+import { ActivityIndicator } from "react-native";
 import { t } from "i18next";
 
 const CustomerListScreen = () => {

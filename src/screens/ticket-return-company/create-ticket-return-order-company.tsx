@@ -14,7 +14,6 @@ import {
     TextareaInput,
     HStack,
     View,
-    Pressable,
 } from "../../components/ui";
 
 import { useForm } from "react-hook-form";
@@ -244,139 +243,139 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
         <View className="h-full w-full bg-background-0">
             <Box>
                 <MobileHeader title={t('lottery.ticketReturnOrder')} />
-            </Box>  
+            </Box>
             <VStack className="bg-background-0 flex-1">
                 {isUserLoading || isAgencyLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketPeriodError || userError || isAgencyError) ? <Refresh onPress={refetch} /> : (
 
                     // {isUserCurrentAgencyLoading || isTicketPeriodLoading ? <ActivityIndicator className="items-center" size="small" /> : (isTicketPeriodError || isUserCurrentAgencyError) ? <Refresh onPress={onRefresh} /> : (
                     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
-                                                                                    style={{ flex: 1 }}>
+                        style={{ flex: 1 }}>
                         <ScrollView showsVerticalScrollIndicator={false}
-                        refreshControl={
-                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                        }
-                        contentContainerStyle={{
-                            paddingBottom: 160,
-                            flexGrow: 1,
-                        }}>
-                        <VStack className="gap-3 p-4 w-full">
-                            <CmFormInput
-                                className="w-full"
-                                name="ticketReturnOrderId"
-                                control={control}
-                                placeholder="lottery.autoGenerateCode"
-                                label="lottery.ticketRewardOrderCode"
-                                handleKeyPress={handleKeyPress}
-                                errors={errors}
-                                isReadOnly={isLoading || action == Actions.Edit}
-                                validationSchema={customerCreateSchema}
-                                onInputChange={function (value: string): void {
-                                    ticketReturnOrderCreateReq.ticketReturnOrderId = value.trim();
-                                }}
-                            />
-                            <CmFormInput
-                                className="w-full"
-                                name="ticketReturnOrderDate"
-                                control={control}
-                                label="lottery.ticketRewardOrderDate"
-                                handleKeyPress={handleKeyPress}
-                                errors={errors}
-                                isReadOnly={true}
-                                validationSchema={customerCreateSchema}
-                                isRequired={true}
-                                handleInPutPress={() => showCalendar()}
-                                type="datepicker" />
-                            <HStack className="gap-5">
+                            refreshControl={
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            }
+                            contentContainerStyle={{
+                                paddingBottom: 160,
+                                flexGrow: 1,
+                            }}>
+                            <VStack className="gap-3 p-4 w-full">
                                 <CmFormInput
-                                    isReadOnly={isLoading}
-                                    className="flex-1 ios:pb-20 android:pb-10"
-                                    name="ticketPeriod"
+                                    className="w-full"
+                                    name="ticketReturnOrderId"
                                     control={control}
-
-                                    label="lottery.ticketPeriod"
-                                    type="select"
-                                    isRequired={true}
-                                    onInputChange={function (value: string): void {
-                                        ticketReturnOrderCreateReq.ticketPeriodId = value;
-                                        handleRewardDate(value);
-                                    }}
-                                    validationSchema={customerCreateSchema}
-                                    options={ticketPeriods?.map((e) => ({
-                                        label: e.ticketPeriodId ?? '',
-                                        value: e.ticketPeriodId ?? "",
-                                    }))}
+                                    placeholder="lottery.autoGenerateCode"
+                                    label="lottery.ticketRewardOrderCode"
+                                    handleKeyPress={handleKeyPress}
                                     errors={errors}
+                                    isReadOnly={isLoading || action == Actions.Edit}
+                                    validationSchema={customerCreateSchema}
+                                    onInputChange={function (value: string): void {
+                                        ticketReturnOrderCreateReq.ticketReturnOrderId = value.trim();
+                                    }}
                                 />
                                 <CmFormInput
-                                    className="flex-1"
-                                    name="rewardDate"
+                                    className="w-full"
+                                    name="ticketReturnOrderDate"
                                     control={control}
-
-                                    label="lottery.rewardDate"
+                                    label="lottery.ticketRewardOrderDate"
                                     handleKeyPress={handleKeyPress}
                                     errors={errors}
                                     isReadOnly={true}
                                     validationSchema={customerCreateSchema}
-                                    onInputChange={function (value: string): void {
-                                        ticketReturnOrderCreateReq.ticketPeriodId = value
-                                    }}
-                                />
-                            </HStack>
-                            <HStack className="gap-5">
+                                    isRequired={true}
+                                    handleInPutPress={() => showCalendar()}
+                                    type="datepicker" />
+                                <HStack className="gap-5">
+                                    <CmFormInput
+                                        isReadOnly={isLoading}
+                                        className="flex-1 ios:pb-20 android:pb-10"
+                                        name="ticketPeriod"
+                                        control={control}
+
+                                        label="lottery.ticketPeriod"
+                                        type="select"
+                                        isRequired={true}
+                                        onInputChange={function (value: string): void {
+                                            ticketReturnOrderCreateReq.ticketPeriodId = value;
+                                            handleRewardDate(value);
+                                        }}
+                                        validationSchema={customerCreateSchema}
+                                        options={ticketPeriods?.map((e) => ({
+                                            label: e.ticketPeriodId ?? '',
+                                            value: e.ticketPeriodId ?? "",
+                                        }))}
+                                        errors={errors}
+                                    />
+                                    <CmFormInput
+                                        className="flex-1"
+                                        name="rewardDate"
+                                        control={control}
+
+                                        label="lottery.rewardDate"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                            ticketReturnOrderCreateReq.ticketPeriodId = value
+                                        }}
+                                    />
+                                </HStack>
+                                <HStack className="gap-5">
+                                    <CmFormInput
+                                        className="flex-1"
+                                        name="faceValue"
+                                        control={control}
+
+                                        label="lottery.faceValue"
+                                        handleKeyPress={handleKeyPress}
+                                        errors={errors}
+                                        isReadOnly={true}
+                                        validationSchema={customerCreateSchema}
+                                        onInputChange={function (value: string): void {
+                                            ticketReturnOrderCreateReq.ticketPeriodId = value
+                                        }}
+                                    />
+                                    <CmFormInput
+                                        className="flex-1"
+                                        name="quantity"
+                                        control={control}
+
+                                        label="lottery.qtyByAgency"
+                                        handleKeyPress={handleKeyPress}
+                                        keyboardType="numeric"
+                                        errors={errors}
+                                        isRequired={true}
+                                        isReadOnly={isLoading || !faceValue}
+                                        validationSchema={customerCreateSchema}
+                                        maxLength={8}
+                                        onInputChange={function (value: string): void {
+                                            const quantity = parseInt(value.trim(), 10);
+                                            if (!value || !quantity) {
+
+                                                handleIntoMoney(0);
+                                                ticketReturnOrderCreateReq.quantity = 0;
+                                                return;
+                                            }
+                                            if (!isNaN(quantity)) {
+                                                ticketReturnOrderCreateReq.quantity = quantity;
+                                                handleIntoMoney(quantity);
+                                            }
+                                        }}
+                                    />
+                                </HStack>
                                 <CmFormInput
                                     className="flex-1"
-                                    name="faceValue"
+                                    name="intoMoney"
                                     control={control}
-
-                                    label="lottery.faceValue"
+                                    label="lottery.intoMoney"
                                     handleKeyPress={handleKeyPress}
                                     errors={errors}
                                     isReadOnly={true}
                                     validationSchema={customerCreateSchema}
-                                    onInputChange={function (value: string): void {
-                                        ticketReturnOrderCreateReq.ticketPeriodId = value
-                                    }}
+
                                 />
-                                <CmFormInput
-                                    className="flex-1"
-                                    name="quantity"
-                                    control={control}
-
-                                    label="lottery.qtyByAgency"
-                                    handleKeyPress={handleKeyPress}
-                                    keyboardType="numeric"
-                                    errors={errors}
-                                    isRequired={true}
-                                    isReadOnly={isLoading || !faceValue}
-                                    validationSchema={customerCreateSchema}
-                                    maxLength={8}
-                                    onInputChange={function (value: string): void {
-                                        const quantity = parseInt(value.trim(), 10);
-                                        if (!value || !quantity) {
-
-                                            handleIntoMoney(0);
-                                            ticketReturnOrderCreateReq.quantity = 0;
-                                            return;
-                                        }
-                                        if (!isNaN(quantity)) {
-                                            ticketReturnOrderCreateReq.quantity = quantity;
-                                            handleIntoMoney(quantity);
-                                        }
-                                    }}
-                                />
-                            </HStack>
-                            <CmFormInput
-                                className="flex-1"
-                                name="intoMoney"
-                                control={control}
-                                label="lottery.intoMoney"
-                                handleKeyPress={handleKeyPress}
-                                errors={errors}
-                                isReadOnly={true}
-                                validationSchema={customerCreateSchema}
-
-                            />
-                            {/* <CmFormInput
+                                {/* <CmFormInput
                                 isReadOnly={isLoading}
                                 className="w-full ios:pb-20 android:pb-10"
                                 name="payer"
@@ -395,82 +394,82 @@ const CreateTicketReturnOrderCompanyScreen = ({ route }: { route: RouteProp<Root
                                 }))}
                                 errors={errors}
                             /> */}
-                            <CmFormInput
-                                className="flex-1"
-                                name="customer"
-                                control={control}
-                                label={t("lottery.agency")}
-                                type="select"
-                                isReadOnly={isLoading}
-                                isRequired={true}
-                                onInputChange={(value: string) => {
-                                    ticketReturnOrderCreateReq.businessAgencyId = value;
-                                    onChooseAgency();
-                                }}
-                                validationSchema={customerCreateSchema}
-                                options={agencies?.map((e) => ({
-                                    label: `[${e.businessAgencyId}] ${e.name}`,
-                                    value: e.businessAgencyId ?? "",
-                                }))}
-                                errors={errors}
-                            />
-                            <CmFormInput
-                                isReadOnly={isLoading}
-                                className="w-full ios:pb-20 android:pb-10"
-                                name="payer"
-                                control={control}
-                                label="lottery.payer"
-                                //  type="select"
-                                isRequired={true}
-                                onInputChange={function (value: string): void {
-                                    ticketReturnOrderCreateReq.businessAgencyMemberName = value;
-                                }}
-                                validationSchema={customerCreateSchema}
-                                // options={userCurrentAgency?.members?.map((e) => ({
-                                //     label: e.fullName ?? '',
-                                //     value: e.businessAgencyMemberId ?? "",
-                                // }))}
-                                errors={errors}
-                            />
-                            <CmFormInput
-                                className="flex-1"
-                                name="receive"
-                                control={control}
-                                isReadOnly={isLoading}
-                                label="lottery.receiveBy"
-                                type="select"
-                                onInputChange={function (value: string): void {
-                                    ticketReturnOrderCreateReq.receivedById = value;
-                                    initializeReceivedDepartment()
-                                }}
-                                validationSchema={customerCreateSchema}
-                                options={users?.map((e) => ({
-                                    label: e.fullName ?? "",
-                                    value: e.id ?? "",
-                                }))}
-                                errors={errors}
-                            />
-                            <FormControl size="lg" className="flex-1" isReadOnly={isLoading} >
-                                <FormControlLabel>
-                                    <FormControlLabelText>{t('lottery.receivedByUnit')}</FormControlLabelText>
-                                </FormControlLabel>
-                                <Input variant="outline" size="lg" isReadOnly={true} >
-                                    <InputField
-                                        value={receivedDepartmentName}
-                                    />
-                                </Input>
-                            </FormControl>
-                            <Text className="text-lg text-black font-medium">
-                                {t('lottery.note')}
-                            </Text>
-                            <Textarea size="lg" isReadOnly={isLoading}>
-                                <TextareaInput defaultValue={ticketReturnOrderCreateReq.description ?? ''}
-                                    onChangeText={(value) => {
-                                        ticketReturnOrderCreateReq.description = value.trim();
+                                <CmFormInput
+                                    className="flex-1"
+                                    name="customer"
+                                    control={control}
+                                    label={t("lottery.agency")}
+                                    type="select"
+                                    isReadOnly={isLoading}
+                                    isRequired={true}
+                                    onInputChange={(value: string) => {
+                                        ticketReturnOrderCreateReq.businessAgencyId = value;
+                                        onChooseAgency();
                                     }}
+                                    validationSchema={customerCreateSchema}
+                                    options={agencies?.map((e) => ({
+                                        label: `[${e.businessAgencyId}] ${e.name}`,
+                                        value: e.businessAgencyId ?? "",
+                                    }))}
+                                    errors={errors}
                                 />
-                            </Textarea>
-                        </VStack>
+                                <CmFormInput
+                                    isReadOnly={isLoading}
+                                    className="w-full ios:pb-20 android:pb-10"
+                                    name="payer"
+                                    control={control}
+                                    label="lottery.payer"
+                                    //  type="select"
+                                    isRequired={true}
+                                    onInputChange={function (value: string): void {
+                                        ticketReturnOrderCreateReq.businessAgencyMemberName = value;
+                                    }}
+                                    validationSchema={customerCreateSchema}
+                                    // options={userCurrentAgency?.members?.map((e) => ({
+                                    //     label: e.fullName ?? '',
+                                    //     value: e.businessAgencyMemberId ?? "",
+                                    // }))}
+                                    errors={errors}
+                                />
+                                <CmFormInput
+                                    className="flex-1"
+                                    name="receive"
+                                    control={control}
+                                    isReadOnly={isLoading}
+                                    label="lottery.receiveBy"
+                                    type="select"
+                                    onInputChange={function (value: string): void {
+                                        ticketReturnOrderCreateReq.receivedById = value;
+                                        initializeReceivedDepartment()
+                                    }}
+                                    validationSchema={customerCreateSchema}
+                                    options={users?.map((e) => ({
+                                        label: e.fullName ?? "",
+                                        value: e.id ?? "",
+                                    }))}
+                                    errors={errors}
+                                />
+                                <FormControl size="lg" className="flex-1" isReadOnly={isLoading} >
+                                    <FormControlLabel>
+                                        <FormControlLabelText>{t('lottery.receivedByUnit')}</FormControlLabelText>
+                                    </FormControlLabel>
+                                    <Input variant="outline" size="lg" isReadOnly={true} >
+                                        <InputField
+                                            value={receivedDepartmentName}
+                                        />
+                                    </Input>
+                                </FormControl>
+                                <Text className="text-lg text-black font-medium">
+                                    {t('lottery.note')}
+                                </Text>
+                                <Textarea size="lg" isReadOnly={isLoading}>
+                                    <TextareaInput defaultValue={ticketReturnOrderCreateReq.description ?? ''}
+                                        onChangeText={(value) => {
+                                            ticketReturnOrderCreateReq.description = value.trim();
+                                        }}
+                                    />
+                                </Textarea>
+                            </VStack>
 
                         </ScrollView>
                     </KeyboardAvoidingView>

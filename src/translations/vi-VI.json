@@ -653,7 +653,7 @@
       "destroyType": "Hình thức tiêu hủy",
       "vttByYearSession": "Vé truyền thống trúng thưởng đã trả thưởng niên độ năm",
       "parValueTicket": "Mệnh giá (đồng/vé)",
-      "totalTicket": "Tổng số lượng (vé)",
+      "totalTicket": "Số lượng (vé)",
       "totalTicketPrize": "Tổng số lượng giải",
       "totalTicketReward": "Tổng số lượng (giải)",
       "totalVND": "Tổng tiền(VNĐ)",
@@ -662,7 +662,11 @@
       "stockInAmount": "Giá trị nhập kho",
       "ticketNotMetConditionAmount": "Số tiền vé không đủ điều kiện lĩnh thưởng",
       "ticketDetails": "Chi tiết bao vé",
-      "version": "Phiên bản"
+      "version": "Phiên bản",
+      "winningTicketsAccordingToTheList": "Vé trúng thưởng theo bảng kê",
+      "winningTicketsAreNotEligibleForPayout": "Vé trúng thưởng không đủ điều kiện trả thưởng",
+      "winningTicketsActuallyPayOut": "Vé trúng thưởng thực chi trả thưởng",
+      "personalIncomeTaxWinners": "Thuế thu nhập cá nhân người trúng thưởng"
     },
     "com": {
       "redundant": "Thừa",

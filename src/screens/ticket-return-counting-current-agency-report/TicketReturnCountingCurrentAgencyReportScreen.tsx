@@ -6,7 +6,6 @@ import { ActivityIndicator } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
-import { PrizeStructureDetailRes } from "@/src/hooks/domain/prize-structure/types";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { formatCurrency } from "@/src/common/util/currency-format";
 import {

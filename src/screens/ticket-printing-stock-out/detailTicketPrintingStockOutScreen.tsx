@@ -7,6 +7,7 @@ import Refresh from "@/src/components/ui/error/error";
 import MobileHeader from "@/src/components/ui/header/header";
 import { TicketPrintingPlanUpdateWorkflowRequestReq } from "@/src/hooks/domain/ticket-printing-plan/types";
 import {
+    StockOutNumberPrefix,
     TicketPrintingStockOutDetailRes,
     TicketPrintingStockOutRes,
     TicketPrintingStockOutUpdateReq
@@ -50,7 +51,7 @@ import { t } from "i18next";
 import { uniq } from "lodash";
 import { Edit, SendIcon, TrashIcon } from "lucide-react-native";
 import moment from "moment";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, RefreshControl } from "react-native";
 
 const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailTicketPrintingStockOut> }) => {
@@ -61,11 +62,14 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
     const [refreshing, setRefreshing] = React.useState(false);
     const [showActionsheet, setShowActionsheet] = React.useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [ticketPrintingStockOut, setTicketPrintingStockOut] = useState<TicketPrintingStockOutRes>(null);
+    const [details, setDetails] = useState<TicketPrintingStockOutDetailRes[]>(Array(10).fill({ prefixNumbers: [] }));
+
     // @ ------------------ States ------------------ @ //
 
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetByIdTicketPrintingStockOutQuery, useUpdateWorkflowRequestMutation, useTicketPrintingStockOutUpdateMutation } = useTicketPrintingStockOut()
-    const { data: res, error, isLoading, isError, refetch } = useGetByIdTicketPrintingStockOutQuery(route.params.id);
+    const { data: ticketPrintingStockOutRes, error, isLoading, isError, refetch, isSuccess } = useGetByIdTicketPrintingStockOutQuery(route.params.id);
     const { mutateAsync } = useTicketPrintingStockOutUpdateMutation();
     const { mutateAsync: updateProcess } = useUpdateWorkflowRequestMutation();
     // @ ------------------ Queries & Mutations ------------------ @ //
@@ -87,11 +91,11 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
             return 0;
         }
 
-        if (!res.totalTicket || !res.totalTicketTree) {
+        if (!ticketPrintingStockOut.totalTicket || !ticketPrintingStockOut.totalTicketTree) {
             return 0;
         }
 
-        return Math.round(res.totalTicket / res.totalTicketTree)
+        return Math.round(ticketPrintingStockOut.totalTicket / ticketPrintingStockOut.totalTicketTree)
     }
 
     const visibleRowNumbers = (details: TicketPrintingStockOutDetailRes[]) => {
@@ -111,7 +115,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
     // @ ------------------ Functions & Callback functions ------------------ @ //
 
     const handleUpdateStatus = async (status: string) => {
-        const req = res as TicketPrintingStockOutUpdateReq;
+        const req = ticketPrintingStockOut as TicketPrintingStockOutUpdateReq;
         req.statusId = status ?? 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW';
 
         if (!req.ticketPrintingStockOutId) {
@@ -140,13 +144,13 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
             requestId
         } as TicketPrintingPlanUpdateWorkflowRequestReq;
 
-        if (!res?.ticketPrintingStockOutId) {
+        if (!ticketPrintingStockOut?.ticketPrintingStockOutId) {
             alert('Mã phiếu chưa hợp lệ');
             return;
         }
 
         try {
-            await updateProcess({ id: res?.ticketPrintingStockOutId!, request: req });
+            await updateProcess({ id: ticketPrintingStockOut?.ticketPrintingStockOutId!, request: req });
             if (!requestId) handleUpdateStatus('TICKET_PRINTING_STOCK_OUT_STATUS_NEW');
             setIsDialogOpen(false);
             setIsRecall(false);
@@ -157,7 +161,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
     }
 
     const handleDelete = async () => {
-        const updateReq = res as TicketPrintingStockOutUpdateReq;
+        const updateReq = ticketPrintingStockOut as TicketPrintingStockOutUpdateReq;
         updateReq.isUsed = false;
         if (!updateReq.ticketPrintingStockOutId) {
             alert('Lỗi dữ liệu, vui lòng thử lại sau');
@@ -174,6 +178,107 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
 
 
     // @ ------------------ Rendering ------------------ @ //
+    useEffect(() => {
+        if (isSuccess && ticketPrintingStockOutRes) {
+            const updatedDetails = ticketPrintingStockOutRes.details?.map(detail => {
+                let prefixNumbers = Array(10).fill({} as StockOutNumberPrefix);
+                if (detail.prefixNumbers && detail.prefixNumbers.length) {
+                    detail.prefixNumbers.forEach(prefix => {
+                        if (prefix.numberIndex <= 10) {
+                            prefixNumbers[prefix.numberIndex - 1] = prefix;
+                        }
+                    });
+                }
+                prefixNumbers = prefixNumbers.map((prefix, index) => prefix.numberIndex ? prefix : { numberIndex: index + 1 } as StockOutNumberPrefix);
+                prefixNumbers.sort((a, b) => a.numberIndex - b.numberIndex);
+                return {
+                    ...detail,
+                    numberPrefixCode: detail.prefixNumbers.map(e => e.numberPrefixCode)[0],
+                    rowNumber: detail.prefixNumbers.map(e => e.rowNumber)[0],
+                    prefixNumbers
+                };
+            }).sort((a, b) => a.rowNumber - b.rowNumber);
+            const mergedDetails: TicketPrintingStockOutDetailRes[] = [];
+            let groupMap = new Map<string, any[]>();
+            updatedDetails.forEach(detail => {
+                const match = detail.numberPrefixCode.match(/^(\d+)c(\d+)$/);
+                if (!match) return;
+                const groupKey = match[1];
+                if (!groupMap.has(groupKey)) groupMap.set(groupKey, []);
+                groupMap.get(groupKey)!.push(detail);
+            });
+            groupMap.forEach((group, key) => {
+                group.sort((a, b) => {
+                    const aSuffix = parseInt(a.numberPrefixCode.split("c")[1]);
+                    const bSuffix = parseInt(b.numberPrefixCode.split("c")[1]);
+                    return aSuffix - bSuffix;
+                });
+                const isFullRange = group.length === 10 &&
+                    group.every((d, i) => d.numberPrefixCode === `${key}c${i + 1}`);
+                if (isFullRange) {
+                    const limitedPrefixNumbers: StockOutNumberPrefix[] = [];
+                    for (const detail of group) {
+                        for (const prefix of detail.prefixNumbers) {
+                            if (limitedPrefixNumbers.length >= 10) break;
+                            limitedPrefixNumbers.push(prefix);
+                        }
+                        if (limitedPrefixNumbers.length >= 10) break;
+                    }
+                    const allNumbers = group.flatMap(d => {
+                        const prefix = d.prefixNumbers.find(p => p.numberPrefixDetails);
+                        return prefix?.numberPrefixDetails || [];
+                    });
+                    const sorted = allNumbers.sort();
+                    const newDetail = {
+                        ticketPrintingStockOutId: group[0].ticketPrintingStockOutId,
+                        numberPrefixCode: `${key}`,
+                        numberPrefixName: `${sorted[0]}-${sorted[sorted.length - 1]}`,
+                        rowNumber: group[0].rowNumber,
+                        prefixNumbers: limitedPrefixNumbers
+                    } as unknown as TicketPrintingStockOutDetailRes;
+                    mergedDetails.push(newDetail);
+                } else {
+                    mergedDetails.push(...group);
+                }
+            });
+            var details = mergedDetails.sort((a, b) => a.rowNumber - b.rowNumber);
+            console.log('details', details);
+            setDetails(details);
+            setTicketPrintingStockOut(ticketPrintingStockOutRes);
+
+        }
+    }, [isSuccess])
+    const getFormattedDetails = (
+        prefixDetails: string[],
+        prefixName: string,
+        numberPrefixName?: string
+    ): string => {
+        if (!prefixDetails) {
+            return '';
+        }
+
+        if (prefixDetails.length === 10 && !numberPrefixName) {
+            return prefixName;
+        }
+
+        if (prefixDetails.length < 10) {
+            return prefixDetails.join(', ');
+        }
+
+        if (numberPrefixName) {
+            return normalizeRange(prefixName); // Define this function below or import it
+        }
+
+        return '';
+    };
+    const normalizeRange = (input: string): string => {
+        const match = input.match(/(X\d{3})\d{2}-\1\d{2}/);
+        if (!match) return input;
+
+        const base = match[1];
+        return `${base}00-${base}99`;
+    };
+
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1 gap-3">
@@ -181,11 +286,11 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                     <MobileHeader
                         title={t('lottery.ticketPrintingStockOut')}
                         rightComponent={
-                            res?.statusId === "TICKET_PRINTING_STOCK_OUT_STATUS_DONE"
+                            ticketPrintingStockOut?.statusId === "TICKET_PRINTING_STOCK_OUT_STATUS_DONE"
                                 ? null
                                 :
-                                res?.ticketPrintingStockOutId != null ? (
-                                    <Pressable onPress={() => navigateToEdit(res.ticketPrintingStockOutId)}>
+                                ticketPrintingStockOut?.ticketPrintingStockOutId != null ? (
+                                    <Pressable onPress={() => navigateToEdit(ticketPrintingStockOut.ticketPrintingStockOutId)}>
                                         <Icon as={Edit} className="text-primary" size='xl' />
                                     </Pressable>
                                 ) : null
@@ -201,7 +306,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                 />
                 {tabIndex == 0 && (
                     <VStack className="w-full h-full flex-1">
-                        {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
+                        {isLoading || ticketPrintingStockOut == null ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
 
                             <VStack className="h-full w-full flex-1">
                                 <ScrollView refreshControl={
@@ -226,8 +331,8 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                         </HStack>
                                         <Divider />
                                         {
-                                            res?.requestId != null ?
-                                                <CmProcess requestId={res?.requestId!} modelChange={function (value: string): void {
+                                            ticketPrintingStockOut?.requestId != null ?
+                                                <CmProcess requestId={ticketPrintingStockOut?.requestId!} modelChange={function (value: string): void {
                                                     if (value == 'DONE') {
                                                         handleUpdateStatus('TICKET_PRINTING_STOCK_OUT_STATUS_DONE');
                                                         return;
@@ -241,74 +346,59 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                         <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                numberOfLines={2}
+                                                ellipsizeMode="tail"
                                             >
-                                                {t('lottery.voteNumber')}  #{res.ticketPrintingStockOutId}
+                                                {t('lottery.voteNumber')}  #{ticketPrintingStockOut?.ticketPrintingStockOutId}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.deliveryDate')}: {res?.ticketPrintingStockOutDate ? moment(res?.ticketPrintingStockOutDate).format('DD/MM/yyyy') : '_'}
+                                                {t('lottery.deliveryDate')}: {ticketPrintingStockOut?.ticketPrintingStockOutDate ? moment(ticketPrintingStockOut?.ticketPrintingStockOutDate).format('DD/MM/yyyy') : '_'}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.remark')}: {res?.description ? res.description : '_'}
+                                                {t('lottery.remark')}: {ticketPrintingStockOut?.description ? ticketPrintingStockOut.description : '_'}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.distributionPlan')}: {res?.ticketDistributionPlanId ? res.ticketDistributionPlanId : '_'}
+                                                {t('lottery.distributionPlan')}: {ticketPrintingStockOut?.ticketDistributionPlanId ? ticketPrintingStockOut.ticketDistributionPlanId : '_'}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.ticketPeriod')}: {res?.ticketPeriodId ? res.ticketPeriodId : '_'}
+                                                {t('lottery.ticketPeriod')}: {ticketPrintingStockOut?.ticketPeriodId ? ticketPrintingStockOut.ticketPeriodId : '_'}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.rewardDate')}: {res?.rewardDate ? moment(res.rewardDate).format('DD/MM/yyyy') : '_'}
+                                                {t('lottery.rewardDate')}: {ticketPrintingStockOut?.rewardDate ? moment(ticketPrintingStockOut.rewardDate).format('DD/MM/yyyy') : '_'}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.deliveredBy')}: {res?.deliveryByName ? res?.deliveryByName : '_'}
+                                                {t('lottery.deliveredBy')}: {ticketPrintingStockOut?.deliveryByName ? ticketPrintingStockOut?.deliveryByName : '_'}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('com.department')}: {res?.deliveryByDepartmentName ? res?.deliveryByDepartmentName : '_'}
-                                            </Text>
-
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.warehouse')}: {res?.stockZoneName ? res?.stockZoneName : '_'}
-                                            </Text>
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.agency')}: {res?.businessAgencyName ? res?.businessAgencyName : '_'}
+                                                {t('com.department')}: {ticketPrintingStockOut?.deliveryByDepartmentName ? ticketPrintingStockOut?.deliveryByDepartmentName : '_'}
                                             </Text>
 
                                             <Text
@@ -316,22 +406,14 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.receiveBy')}: {res?.receiveByName ? res?.receiveByName : '_'}
+                                                {t('lottery.warehouse')}: {ticketPrintingStockOut?.stockZoneName ? ticketPrintingStockOut?.stockZoneName : '_'}
                                             </Text>
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.phoneNumber')}: {res?.receiveByPhoneNumber ? res?.receiveByPhoneNumber : '_'}
-                                            </Text>
-
-                                            <Text
-                                                className="text-md"
-                                                numberOfLines={1} // Single line with ellipses
-                                                ellipsizeMode="tail"
-                                            >
-                                                {t('lottery.address')}: {res?.receiveByAddress ? res?.receiveByAddress : '_'}
+                                                {t('lottery.agency')}: {ticketPrintingStockOut?.businessAgencyName ? ticketPrintingStockOut?.businessAgencyName : '_'}
                                             </Text>
 
                                             <Text
@@ -339,7 +421,14 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.note')}: {res?.remark ? res?.remark : '_'}
+                                                {t('lottery.receiveBy')}: {ticketPrintingStockOut?.receiveByName ? ticketPrintingStockOut?.receiveByName : '_'}
+                                            </Text>
+                                            <Text
+                                                className="text-md"
+                                                numberOfLines={1} // Single line with ellipses
+                                                ellipsizeMode="tail"
+                                            >
+                                                {t('lottery.phoneNumber')}: {ticketPrintingStockOut?.receiveByPhoneNumber ? ticketPrintingStockOut?.receiveByPhoneNumber : '_'}
                                             </Text>
 
                                             <Text
@@ -347,7 +436,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.createdBy')}: {res?.createdUserName ? res?.createdUserName : '_'}
+                                                {t('lottery.address')}: {ticketPrintingStockOut?.receiveByAddress ? ticketPrintingStockOut?.receiveByAddress : '_'}
                                             </Text>
 
                                             <Text
@@ -355,19 +444,35 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.createdDate')}: {res?.createDate ? moment(res?.createDate).format('DD/MM/yyyy HH:mm') : '_'}
+                                                {t('lottery.note')}: {ticketPrintingStockOut?.remark ? ticketPrintingStockOut?.remark : '_'}
+                                            </Text>
+
+                                            <Text
+                                                className="text-md"
+                                                numberOfLines={1} // Single line with ellipses
+                                                ellipsizeMode="tail"
+                                            >
+                                                {t('lottery.createdBy')}: {ticketPrintingStockOut?.createdUserName ? ticketPrintingStockOut?.createdUserName : '_'}
+                                            </Text>
+
+                                            <Text
+                                                className="text-md"
+                                                numberOfLines={1} // Single line with ellipses
+                                                ellipsizeMode="tail"
+                                            >
+                                                {t('lottery.createdDate')}: {ticketPrintingStockOut?.createDate ? moment(ticketPrintingStockOut?.createDate).format('DD/MM/yyyy HH:mm') : '_'}
                                             </Text>
 
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
-                                                    className={`border border-border-300 rounded-lg  py-2 px-5 ${res.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW'
-                                                        ? "bg-primary-500" : res.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
+                                                    className={`border border-border-300 rounded-lg  py-2 px-5 ${ticketPrintingStockOut.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW'
+                                                        ? "bg-primary-500" : ticketPrintingStockOut.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
                                                             : ""
                                                         }`}
                                                 >
                                                     <Text className='text-typography-0'>
                                                         {
-                                                            res?.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW' ? t('lottery.new') : res?.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? t('lottery.done') : ''
+                                                            ticketPrintingStockOut?.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW' ? t('lottery.new') : ticketPrintingStockOut?.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? t('lottery.done') : ''
                                                         }
                                                     </Text>
                                                 </Box>
@@ -387,42 +492,42 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                         <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                numberOfLines={2}
+                                                ellipsizeMode="tail"
                                             >
-                                                {t('lottery.ticketType')}: {res.ticketTypeName}
+                                                {t('lottery.ticketType')}: {ticketPrintingStockOut.ticketTypeName}
                                             </Text>
 
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                numberOfLines={2}
+                                                ellipsizeMode="tail"
                                             >
-                                                {t('com.parValue')}: {res.ticketTypePriceName}
+                                                {t('com.parValue')}: {ticketPrintingStockOut.ticketTypePriceName}
                                             </Text>
 
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                numberOfLines={2}
+                                                ellipsizeMode="tail"
                                             >
-                                                {t('lottery.ticketBranch')}: {res.totalTicketTree}
+                                                {t('lottery.ticketBranch')}: {ticketPrintingStockOut.totalTicketTree}
                                             </Text>
 
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                numberOfLines={2}
+                                                ellipsizeMode="tail"
                                             >
-                                                {t('lottery.qtyTicketEachBranch')}: {calculateTicketEachBranch(res)}
+                                                {t('lottery.qtyTicketEachBranch')}: {calculateTicketEachBranch(ticketPrintingStockOut)}
                                             </Text>
 
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
-                                                numberOfLines={2} // Limit to 2 lines
-                                                ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                numberOfLines={2}
+                                                ellipsizeMode="tail"
                                             >
-                                                {t('lottery.qtyTicketReceive')}: {res.totalTicketTree}
+                                                {t('lottery.qtyTicketReceive')}: {ticketPrintingStockOut.totalTicketTree}
                                             </Text>
 
                                         </VStack>
@@ -438,95 +543,102 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                         </HStack>
                                         <Divider />
 
-                                        {visibleRowNumbers(res?.details).map(rowNumber => (
-                                            <VStack key={rowNumber} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                        {details.map((rowNumber, index) => (
+                                            <VStack key={index} className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.numberTreeTicket')}: {rowNumber}
+                                                    {t('lottery.numberTreeTicket')}: {rowNumber.rowNumber}
+                                                </Text>
+                                                {rowNumber.prefixNumbers.map((e) => <Text
+                                                    className="text-typography-900 text-base font-medium"
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.prefixNumber', { number: e.numberIndex })}: {getFormattedDetails(e.numberPrefixDetails, e.numberPrefixName, e.numberPrefixName)}
+                                                </Text>)}
+
+                                                {/* <Text
+                                                    className="text-typography-900 text-base font-medium"
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.prefixNumber', { number: '01' })}: {joinPrefixNumber(rowNumber.rowNumber, 1, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '01' })}: {joinPrefixNumber(rowNumber, 1, res.details)}
+                                                    {t('lottery.prefixNumber', { number: '02' })}: {joinPrefixNumber(rowNumber.rowNumber, 2, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '02' })}: {joinPrefixNumber(rowNumber, 2, res.details)}
+                                                    {t('lottery.prefixNumber', { number: '03' })}: {joinPrefixNumber(rowNumber.rowNumber, 3, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '03' })}: {joinPrefixNumber(rowNumber, 3, res.details)}
+                                                    {t('lottery.prefixNumber', { number: '04' })}: {joinPrefixNumber(rowNumber.rowNumber, 4, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '04' })}: {joinPrefixNumber(rowNumber, 4, res.details)}
+                                                    {t('lottery.prefixNumber', { number: '05' })}: {joinPrefixNumber(rowNumber.rowNumber, 5, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '05' })}: {joinPrefixNumber(rowNumber, 5, res.details)}
+                                                    {t('lottery.prefixNumber', { number: '06' })}: {joinPrefixNumber(rowNumber.rowNumber, 6, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '06' })}: {joinPrefixNumber(rowNumber, 6, res.details)}
+                                                    {t('lottery.prefixNumber', { number: '07' })}: {joinPrefixNumber(rowNumber.rowNumber, 7, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '07' })}: {joinPrefixNumber(rowNumber, 7, res.details)}
+                                                    {t('lottery.prefixNumber', { number: '08' })}: {joinPrefixNumber(rowNumber.rowNumber, 8, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '08' })}: {joinPrefixNumber(rowNumber, 8, res.details)}
+                                                    {t('lottery.prefixNumber', { number: '09' })}: {joinPrefixNumber(rowNumber.rowNumber, 9, ticketPrintingStockOut.details)}
                                                 </Text>
 
                                                 <Text
                                                     className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
+                                                    numberOfLines={2}
+                                                    ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: '09' })}: {joinPrefixNumber(rowNumber, 9, res.details)}
-                                                </Text>
-
-                                                <Text
-                                                    className="text-typography-900 text-base font-medium"
-                                                    numberOfLines={2} // Limit to 2 lines
-                                                    ellipsizeMode="tail" // Add "..." at the end if truncated
-                                                >
-                                                    {t('lottery.prefixNumber', { number: '10' })}: {joinPrefixNumber(rowNumber, 10, res.details)}
-                                                </Text>
+                                                    {t('lottery.prefixNumber', { number: '10' })}: {joinPrefixNumber(rowNumber.rowNumber, 10, ticketPrintingStockOut.details)}
+                                                </Text> */}
 
                                             </VStack>
 
@@ -541,16 +653,16 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                 {tabIndex == 1 && (
 
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                        res?.ticketPrintingStockOutId ?
-                            <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_PRINTING_STOCK_OUT' pageKey={res?.ticketPrintingStockOutId ?? ''} />
+                        ticketPrintingStockOut?.ticketPrintingStockOutId ?
+                            <CmDocument pageId='PAGE_COLUMN_CONFIG_TICKET_PRINTING_STOCK_OUT' pageKey={ticketPrintingStockOut?.ticketPrintingStockOutId ?? ''} />
                             : null
                     )
                 )
                 }
                 {tabIndex == 2 && (
                     isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ? <Refresh onPress={refetch} /> : (
-                        res?.ticketPrintingStockOutId ?
-                            <CmActivity pageId={"PAGE_COLUMN_CONFIG_TICKET_PRINTING_STOCK_OUT"} pageKey={res?.ticketPrintingStockOutId ?? ''} />
+                        ticketPrintingStockOut?.ticketPrintingStockOutId ?
+                            <CmActivity pageId={"PAGE_COLUMN_CONFIG_TICKET_PRINTING_STOCK_OUT"} pageKey={ticketPrintingStockOut?.ticketPrintingStockOutId ?? ''} />
                             : null
                     )
 
@@ -560,7 +672,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
             </VStack>
             <Footer>
                 {
-                    res?.statusId === "TICKET_PRINTING_STOCK_OUT_STATUS_DONE"
+                    ticketPrintingStockOut?.statusId === "TICKET_PRINTING_STOCK_OUT_STATUS_DONE"
                         ? null
                         : <View className="pt-4  bg-white border-t border-border-300">
                             {
@@ -586,7 +698,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
 
                                     {/* Nút Send for Approval hoặc Recall Request */}
                                     {
-                                        !res?.requestId
+                                        !ticketPrintingStockOut?.requestId
                                             ? (
                                                 <VStack className="gap-2 items-center">
                                                     <Pressable onPress={() => setIsDialogOpen(true)}>

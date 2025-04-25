@@ -1,19 +1,16 @@
 ﻿import React, { useCallback, useEffect, useState } from 'react';
-import { Box, Divider, HStack, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
+import { HStack, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
-import { ActivityIndicator, FlatList } from "react-native";
+import { FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
-import { PrizeStructureDetailRes } from "@/src/hooks/domain/prize-structure/types";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
-import { formatCurrency } from "@/src/common/util/currency-format";
 import {
     useTicketReturnCountingScreen
 } from "@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen";
 import { isNullOrWhiteSpace, toDotNumberUnit } from "@/src/common/util/util";
-import { TicketReturnCountingByAgencyReportRes } from "@/src/hooks/domain/return-ticket-counting-screen/types";
 import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from 'expo-router';
@@ -24,13 +21,13 @@ import { useTicketReturnOrderCompany } from '@/src/hooks/domain/ticket-return-or
 import moment from 'moment';
 import { CmSelectType } from '@/src/hooks/domain/common-code/types';
 import CustomSegmentedControl from '@/src/components/ui/CustomSegmentedControl/CustomSegmentedControl';
-import { date } from 'zod';
 
 const ConsumedReportAgency = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod({ ticketPeriodStatusId: 'TICKET_PERIOD_STATUS_CONFIRMED' });
+    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isTicketPeriodSuccess } = userGetAllTicketPeriod({ ticketPeriodStatusId: 'TICKET_PERIOD_STATUS_CONFIRMED' });
     const [selectedMonth] = useState<string>((moment().month() + 1).toString());
+    const [selectedTicketPeriod, setSelectedTicketPeriod] = useState<string>(null);
     const [selectedQuarter] = useState<string>(moment().quarter().toString());
     const [selectedYear] = useState<string>(moment().year().toString());
     const [listYears] = useState<CmSelectType[]>(Array.from({ length: 5 }, (_, i) => ({
@@ -111,7 +108,20 @@ const ConsumedReportAgency = () => {
             await refetch();
         }, 2000);
     }, []);
+    useEffect(() => {
+        if (ticketPeriods?.length > 0 && isTicketPeriodSuccess && currentAgency) {
 
+            setFilterTicketPeriods(prev => {
+                if (prev.ticketPeriodId !== ticketPeriods[0].ticketPeriodId) {
+                    setSelectedTicketPeriod(ticketPeriods[0].ticketPeriodId)
+                    return { ...prev, ticketPeriodId: ticketPeriods[0].ticketPeriodId, agencyId: currentAgency.businessAgencyId };
+                }
+                return prev;
+            });
+            console.log(filterTicketPeriods);
+
+        }
+    }, [ticketPeriods, isTicketPeriodSuccess, currentAgency]);
 
     useEffect(() => {
         if (currentAgency && !isNullOrWhiteSpace(currentAgency.businessAgencyId)) {
@@ -191,7 +201,6 @@ const ConsumedReportAgency = () => {
             <VStack className="flex-1 gap-3">
                 <MobileHeader title={t('lottery.consumedReportAgency')} />
                 <CustomSegmentedControl
-
                     values={[t('lottery.byTicketPeriodId'), t('lottery.byMonth'), t('lottery.byQuarter'), t('lottery.byYear')]}
                     selectedIndex={tabIndex}
                     onChange={
@@ -213,15 +222,16 @@ const ConsumedReportAgency = () => {
                                     ...prev,
                                     startDate: null,
                                     endDate: null,
-                                    ticketPeriodId: ticketPeriods[0]?.ticketPeriodId
                                 }));
                                 return;
                             }
                             if (index == 2) {
+                                const currentQuarter = moment().quarter(); // quý hiện tại: 1, 2, 3, 4
+                                const currentYear = moment().year();
                                 setFilterQuarters((prev) => ({
                                     ...prev,
-                                    startDate: moment().year(year).month(selectedQuarter).startOf('quarter').toISOString(),
-                                    endDate: moment().year(year).month(selectedQuarter).endOf('quarter').toISOString(),
+                                    startDate: moment().year(currentYear).quarter(currentQuarter).startOf('quarter').toISOString(),
+                                    endDate: moment().year(currentYear).quarter(currentQuarter).endOf('quarter').toISOString(),
                                     ticketTypePriceId: ticketTypePrices[0].ticketTypePriceId
                                 }));
                                 return;
@@ -244,7 +254,7 @@ const ConsumedReportAgency = () => {
                                 className="w-full"
                                 // label={t("lottery.ticketPeriod")}
                                 type="select"
-                                defaultValue={filterTicketPeriods.ticketPeriodId}
+                                inputText={filterTicketPeriods.ticketPeriodId}
                                 options={ticketPeriods?.map((e) => ({
                                     label: e.ticketPeriodId ?? "",
                                     value: e.ticketPeriodId ?? "",
@@ -421,7 +431,7 @@ const ConsumedReportAgency = () => {
                                 <CmInput
                                     className="flex-1"
                                     type="select"
-                                    defaultValue={selectedYear}
+                                    inputText={selectedYear}
                                     options={listYears?.map((e) => ({
                                         label: e.name ?? "",
                                         value: e.id ?? "",
@@ -433,7 +443,7 @@ const ConsumedReportAgency = () => {
                                 <CmInput
                                     className="flex-1"
                                     type="select"
-                                    defaultValue={selectedMonth}
+                                    inputText={selectedMonth}
                                     options={listMonths?.map((e) => ({
                                         label: e.name ?? "",
                                         value: e.id ?? "",
@@ -564,7 +574,7 @@ const ConsumedReportAgency = () => {
                                 <CmInput
                                     className="flex-1"
                                     type="select"
-                                    defaultValue={selectedYear}
+                                    inputText={selectedYear}
                                     options={listYears?.map((e) => ({
                                         label: e.name ?? "",
                                         value: e.id ?? "",
@@ -576,7 +586,7 @@ const ConsumedReportAgency = () => {
                                 <CmInput
                                     className="flex-1"
                                     type="select"
-                                    defaultValue={selectedQuarter}
+                                    inputText={selectedQuarter}
                                     options={listQuarters?.map((e) => ({
                                         label: e.name ?? "",
                                         value: e.id ?? "",
@@ -690,7 +700,7 @@ const ConsumedReportAgency = () => {
                                 <CmInput
                                     className="w-full"
                                     type="select"
-                                    defaultValue={selectedYear}
+                                    inputText={selectedYear}
                                     options={listYears?.map((e) => ({
                                         label: e.name ?? "",
                                         value: e.id ?? "",

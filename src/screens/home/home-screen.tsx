@@ -2,29 +2,21 @@ import React, { useCallback, useEffect, useState } from "react";
 import {
     HStack,
     Text,
-    Avatar,
     VStack,
-    AvatarFallbackText,
-    AvatarImage,
     ScrollView,
     RefreshControl,
     View,
     FlatList,
 } from "../../components/ui";
-import { BarChart, LineChart, PieChart, PopulationPyramid } from "react-native-gifted-charts";
+import { BarChart, LineChart, PieChart } from "react-native-gifted-charts";
 
 import { useUser } from "../../hooks/domain/user/use-user";
-import { API_URL } from "../../services/instance";
 import { toDotNumberUnit } from "../../common/util/util";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 import Refresh from "../../components/ui/error/error";
 import CmInput from "../../components/ui/cm-input/cm-input";
-const formatNumber = (value) => {
-    if (!value) return "0";
-    let formattedValue = (value / 1000000).toFixed(2); // Giữ 2 số thập phân
-    return formattedValue.replace(/\./g, "#").replace(/,/g, ".").replace(/#/g, ",");
-};
+
 const HomeScreen = () => {
     const [refreshing, setRefreshing] = useState(false);
     const [blockAgency, setBlockAgency] = useState([]);

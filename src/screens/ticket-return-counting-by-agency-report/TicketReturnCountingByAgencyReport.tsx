@@ -1,19 +1,17 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
-import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
+﻿import React, { useCallback, useState } from 'react';
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
-import { PrizeStructureDetailRes } from "@/src/hooks/domain/prize-structure/types";
 import { useTicketPeriod } from "@/src/hooks/domain/ticket-period/use-ticket-period";
 import { formatCurrency } from "@/src/common/util/currency-format";
 import {
     useTicketReturnCountingScreen
 } from "@/src/hooks/domain/return-ticket-counting-screen/useTicketReturnCountingScreen";
 import { TicketReturnCountingByAgencyReportRes } from "@/src/hooks/domain/return-ticket-counting-screen/types";
-import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from 'expo-router';
 import { RootStackParamList } from '../../navigation/types';

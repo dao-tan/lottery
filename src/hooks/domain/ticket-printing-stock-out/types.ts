@@ -1,6 +1,9 @@
+
 export interface TicketPrintingStockOutDetailRes {
     ticketPrintingStockOutDetailId: string;
     ticketPrintingStockOutId: string;
+    numberPrefixCode?: string;
+    rowNumber?: number;
     prefixNumbers: StockOutNumberPrefix[];
 }
 export interface TicketPrintingStockOutDetailUpdateReq {

@@ -130,7 +130,7 @@ const useGetTicketPeriodConsumedReport = (query: {
   return useQuery({
     queryKey: [TicketReturnOrderQueryKey.getTicketPeriodConsumedReport,query],
     queryFn: () => TicketReturnOrderCompanyService.getTicketPeriodConsumedReport(query),
-    enabled: !!query.ticketPeriodId,
+    enabled: !!query.ticketPeriodId ,
   });
 };
 const useGetMonthlyConsumedReport = (query: {

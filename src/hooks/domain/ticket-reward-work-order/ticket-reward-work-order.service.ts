@@ -48,6 +48,8 @@ export const TicketRewardWorkOrderService = {
    },
      async getTotalRewardReport(params?: {ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean })
      {
+       console.log(params.startDate, 'aaa');
+
        var res = (await apiClient.get<Response<PrizeStructureTotalRewardReportRes[]>>(`api/ticket-rewarded-work-orders/total-reward-report`, { params })).data.data;
        return res;
     }

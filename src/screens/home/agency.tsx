@@ -1,8 +1,5 @@
 import React, { useCallback, useState } from "react";
 import {
-    Avatar,
-    AvatarFallbackText,
-    AvatarImage,
     Box,
     HStack,
     Icon,
@@ -12,14 +9,12 @@ import {
     Text,
     VStack,
 } from "../../components/ui";
-import { BarChart3, BarChart3Icon, BarChartIcon, BookCheckIcon, CalendarHeart, ClipboardCheck, FileLineChartIcon, LucideFileBarChart2, LucideGanttChart, LucideIcon, PieChartIcon, ScatterChartIcon, SquareArrowDownLeft, } from "lucide-react-native";
-import { useUser } from "../../hooks/domain/user/use-user";
+import { BarChart3Icon, BarChartIcon, BookCheckIcon, ClipboardCheck, FileLineChartIcon, LucideFileBarChart2, LucideGanttChart, LucideIcon, PieChartIcon, ScatterChartIcon, SquareArrowDownLeft, } from "lucide-react-native";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { API_URL } from "../../services/instance";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 

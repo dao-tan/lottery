@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -6,9 +6,6 @@ import {
     AlertDialogContent,
     AlertDialogFooter,
     AlertDialogHeader,
-    Avatar,
-    AvatarFallbackText,
-    AvatarImage,
     Box,
     Button,
     ButtonText,
@@ -18,7 +15,7 @@ import {
     Pressable,
     ScrollView,
     Text,
-    VStack, Image,
+    VStack,
     RefreshControl
 } from "../../components/ui";
 import {
@@ -37,18 +34,14 @@ import {
     TruckIcon,
     WarehouseIcon,
 } from "lucide-react-native";
-import { useUser } from "@/src/hooks";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
-import { API_URL } from "../../services/instance";
 import * as Updates from 'expo-updates';
-import { ChildElement } from "../../hooks/domain/menu-page/types";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
-import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const RewardScreen = () => {
     const { useGetMenuPage } = useMenuPage();

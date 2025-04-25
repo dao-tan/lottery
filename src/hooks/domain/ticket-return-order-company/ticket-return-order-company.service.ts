@@ -53,7 +53,9 @@ export const TicketReturnOrderCompanyService = {
     },
       async getTicketPeriodConsumedReport(query : {
         ticketPeriodId?: string, agencyId?: string, provinceId?: string, isAgency?: boolean
-    }) {
+      }) {
+          console.log(query.ticketPeriodId, query.agencyId);
+
         return (await apiClient.get<Response<TicketPeriodConsumedReportRes[]>>(`api/company-ticket-return-orders/ticket-period-consumed-report`, {
             params: query
         })).data.data;
@@ -77,7 +79,9 @@ export const TicketReturnOrderCompanyService = {
         agencyId?: string,
         ticketTypePriceId?: string,
         isAgency?: boolean
-    }) {
+      }) {
+          console.log(query.startDate, query.endDate);
+
         return (await apiClient.get<Response<ConsumedReportByTimeFilterRes[]>>(`api/company-ticket-return-orders/consumed-report-by-time-filter`, {
             params: query
         })).data.data;

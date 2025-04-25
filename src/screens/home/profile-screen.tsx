@@ -96,7 +96,7 @@ const MobileProfilePage = () => {
         setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
         openLogoutAlertDialog={openLogoutAlertDialog}
       />
-      <AlertDialog isOpen={openDeleteAlertDialog} onClose={() => setOpenDeleteAlertDialog(false)}>
+      <AlertDialog closeOnOverlayClick={false} isOpen={openDeleteAlertDialog} onClose={() => setOpenDeleteAlertDialog(false)}>
         <AlertDialogBackdrop />
         <AlertDialogContent className="p-4">
           <AlertDialogHeader>
@@ -105,9 +105,6 @@ const MobileProfilePage = () => {
               <Icon as={CloseIcon} />
             </AlertDialogCloseButton>
           </AlertDialogHeader>
-          {/* <AlertDialogBody className="" contentContainerClassName="">
-            <Text className="mb-6">{t("lottery.logOutDes")}</Text>
-          </AlertDialogBody> */}
           <AlertDialogFooter>
             <Button variant="outline" action="secondary" onPress={() => setOpenDeleteAlertDialog(false)}>
               <ButtonText>{t("lottery.cancel")}</ButtonText>
