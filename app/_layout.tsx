@@ -176,6 +176,8 @@ import RequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-ord
 import DetailRequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-order/detailRequestDestroyTicketOrder";
 import CreateRequestDestroyTicketOrder from "../src/screens/request-destroy-ticket-order/createRequestDestroyTicketOrder";
 import { CreateTicketTransferStorageOrderScreen } from "../src/screens/ticket-transfer-expertise-order/create-ticket-transfer-storage-order";
+import AgencyTicketPrintingStockOutScreen from "@/src/screens/agency-ticket-printing-stock-out/agencyTicketPrintingStockOutScreen";
+import DetailAgencyTicketPrintingStockOutScreen from "@/src/screens/agency-ticket-printing-stock-out/detailAgencyTicketPrintingStockOutScreen";
 
 export const navigationRef = createNavigationContainerRef();
 
@@ -334,6 +336,9 @@ function MainAppComponent() {
                                         <Stack.Screen component={DetailTicketPrintingStockOutScreen} name={Paths.DetailTicketPrintingStockOut} />
                                         <Stack.Screen component={CreateTicketPrintingStockOut} name={Paths.CreateTicketPrintingStockOut} />
 
+                                        {/* Phiếu giao nhận đại lý */}
+                                        <Stack.Screen component={AgencyTicketPrintingStockOutScreen} name={Paths.AgencyTicketPrintingStockOut} />
+                                        <Stack.Screen component={DetailAgencyTicketPrintingStockOutScreen} name={Paths.DetailAgencyTicketPrintingStockOut} />
 
                                         {/* Kế hoạch phân phối vé xổ số truyền thống */}
                                         <Stack.Screen component={CreateTicketDistributionPlanScreen} name={Paths.CreateTicketDistributionPlanScreen} />

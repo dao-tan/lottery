@@ -13,6 +13,9 @@ export const TicketPrintingStockOutRepo = {
     async getAll(params?: { textSearch?: string, startDate?: string, endDate?: string, statusId?: string, isUsed?: boolean, agencyId?: string }) {
         return (await apiClient.get<Response<TicketPrintingStockOutRes[]>>('api/ticket-printing-stock-out', { params })).data.data;
     },
+    async getAllAgency(params?: { textSearch?: string, startDate?: string, endDate?: string, statusId?: string, isUsed?: boolean, agencyId?: string }) {
+        return (await apiClient.get<Response<TicketPrintingStockOutRes[]>>('api/ticket-printing-stock-out/agency', { params })).data.data;
+    },
     async getById(id: string) {
         return (await apiClient.get<Response<TicketPrintingStockOutRes>>(`api/ticket-printing-stock-out/${encodeURIComponent(id)}`)).data.data;
     },

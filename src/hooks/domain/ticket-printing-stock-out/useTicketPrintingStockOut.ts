@@ -5,6 +5,7 @@ import {TicketPrintingStockOutCreateReq, TicketPrintingStockOutUpdateReq} from "
 
 const enum TicketPrintingStockOutQueryKey {
     getAll = "getAll",
+    getAllAgency = "getAllAgency",
     getById = "getById",
 }
 
@@ -13,6 +14,14 @@ const useGetAllTicketPrintingStockOutQuery = (params?: { textSearch?: string, st
         queryKey: [TicketPrintingStockOutQueryKey.getAll, params],
         queryFn: () => TicketPrintingStockOutRepo.getAll(params),
     });
+};
+
+const useGetAllTicketPrintingStockOutAgencyQuery = (params?: { textSearch?: string, startDate?: string, endDate?: string, statusId?: string, isUsed?: boolean, agencyId?: string }) => {
+  return useQuery({
+   enabled: !!params.agencyId,
+    queryKey: [TicketPrintingStockOutQueryKey.getAllAgency,params],
+    queryFn: () => TicketPrintingStockOutRepo.getAllAgency(params),
+  });
 };
 
 const useGetByIdTicketPrintingStockOutQuery = (id: string) => {
@@ -99,6 +108,7 @@ const useTicketPrintingStockOutCreateMutation = () => {
 
 export const useTicketPrintingStockOut = () => {
     return {
+        useGetAllTicketPrintingStockOutAgencyQuery,
         useGetAllTicketPrintingStockOutQuery,
         useGetByIdTicketPrintingStockOutQuery,
         useUpdateWorkflowRequestMutation,
