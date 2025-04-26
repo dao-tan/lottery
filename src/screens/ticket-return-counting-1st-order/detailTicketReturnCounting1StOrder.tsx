@@ -531,7 +531,7 @@ const DetailTicketReturnCounting1StOrder = ({ route }: {
                                                     </HStack>
 
                                                     <HStack className="gap-2">
-                                                        {(!r.isConfirmed && r.userId === userRes.id) && (
+                                                        {(!r.isConfirmed && r.userId === userRes.user.id) && (
                                                             <VStack className="flex-1 gap-2">
                                                                 <Button onPress={() => onPressConfirm(r.ticketReturnCounting1stOrderMemberId)} className="w-full bg-primary">
                                                                     <ButtonText className="font-medium">{t('com.confirm')}</ButtonText>

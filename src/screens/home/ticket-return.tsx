@@ -34,8 +34,6 @@ import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 const TicketReturnScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    // const { useGetCurrentUserQuery } = useUser();
-    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         //Bảng kê vé trả lại
 

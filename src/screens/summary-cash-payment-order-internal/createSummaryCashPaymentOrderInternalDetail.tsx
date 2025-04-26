@@ -223,8 +223,8 @@ const CreateSummaryCashPaymentOrderInternalDetail = ({ route }: { route: RoutePr
     };
     useEffect(() => {
         if (action == Actions.New && userRes && users) {
-            setValue('receivedById', userRes.id);
-            var res = handleUserDepartment(userRes.id);
+            setValue('receivedById', userRes.user.id);
+            var res = handleUserDepartment(userRes.user.id);
             setValue('receivedByPosition', res);
         }
     }, [action == Actions.Edit, userRes, users])

@@ -21,8 +21,6 @@ import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permis
 const AgencyScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    // const { useGetCurrentUserQuery } = useUser();
-    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         {
             icon: BookCheckIcon,

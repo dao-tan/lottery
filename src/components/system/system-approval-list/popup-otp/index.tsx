@@ -202,11 +202,11 @@ const SystemOtpPopup: React.FC<CustomPopupOtpProps> = ({
                             </Heading>
                             <HStack >
                                 <Text>{t('lottery.codeIsSentViaPhoneNumber')}:</Text>
-                                <Text className="text-red-500"> {userRes?.phoneNumber} </Text>
+                                <Text className="text-red-500"> {userRes?.user.phoneNumber} </Text>
                             </HStack>
                             <HStack >
                                 <Text>{t('lottery.orEmail')}:</Text>
-                                <Text className="text-red-500"> {userRes?.email} </Text>
+                                <Text className="text-red-500"> {userRes?.user.email} </Text>
                             </HStack>
                         </VStack>
                         <ModalCloseButton onPress={onClose}>

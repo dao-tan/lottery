@@ -115,7 +115,7 @@ function ReturnTicketOrderPopup({
     });
     useEffect(() => {
         if (userRes && users) {
-            var id = users.find((f) => f.id == userRes.id).id;
+            var id = users.find((f) => f.id == userRes.user.id).id;
             setValue('receivedById', id)
 
         }

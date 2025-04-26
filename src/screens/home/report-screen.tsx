@@ -31,8 +31,6 @@ import { Paths } from "../../navigation/paths";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 const ReportScreen = () => {
-    // const { useGetCurrentUserQuery } = useUser();
-    // const { data: userRes, } = useGetCurrentUserQuery();
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const options = [

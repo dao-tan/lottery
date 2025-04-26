@@ -41,8 +41,6 @@ import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permis
 const BudgetScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    // const { useGetCurrentUserQuery } = useUser();
-    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         {
             icon: CircleDollarSignIcon,

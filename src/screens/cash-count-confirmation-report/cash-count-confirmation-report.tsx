@@ -102,7 +102,7 @@ const CashCountConfirmationReport = () => {
             // Tạo request object từ dữ liệu mới nhất
             let req: CashCountingOrderDetailReq = {
                 ...res,
-                reviewer2: userRes.fullName,
+                reviewer2: userRes.user.fullName,
                 review2Date: moment().toISOString(),
                 statusId: "CASH_COUNTING_ORDER_DETAILS_STATUS_DONE"
             };
@@ -137,7 +137,7 @@ const CashCountConfirmationReport = () => {
             // Tạo request object từ dữ liệu mới nhất
             let req: CashCountingOrderDetailReq = {
                 ...res,
-                reviewer2: userRes.fullName,
+                reviewer2: userRes.user.fullName,
                 reviewDate: moment().toISOString(),
                 statusId: "CASH_COUNTING_ORDER_DETAILS_STATUS_REJECTED",
                 reason: reason,

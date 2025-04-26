@@ -134,7 +134,7 @@ const DetailCashCountingOrderAgency = ({ route }: { route: RouteProp<RootStackPa
     const performCounting = async () => {
         try {
             setIsLoadingPerform(true);
-            performReq.performerId = userRes.id;
+            performReq.performerId = userRes.user.id;
             performReq.statusId = "CASH_COUNTING_ORDER_DETAILS_STATUS_NEW";
             await updatePerformCounting({ cashCountingOrderDetailId: route.params.id!, req: performReq });
             setIsView(false);//chuyen sang edit

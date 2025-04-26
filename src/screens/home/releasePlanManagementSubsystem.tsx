@@ -27,8 +27,6 @@ import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 const ReleasePlanManagementSubsystem = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    // const { useGetCurrentUserQuery } = useUser();
-    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         //Kế hoạch in vé xổ số truyền thống
 

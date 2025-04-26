@@ -190,7 +190,7 @@ const DetailReturnCountingTicketResult = ({ route }: {
     const handleConfirm = async (returnTicketCountingResultMemberId: string) => {
         let req: ReturnTicketCountingResultApproveReq = {
             returnTicketCountingResultId: res.returnTicketCountingResultId!,
-            userId: userRes.id!,
+            userId: userRes.user.id!,
             approvedDate: new Date().toISOString(),
             returnTicketCountingResultMemberId: returnTicketCountingResultMemberId
         }
@@ -413,28 +413,28 @@ const DetailReturnCountingTicketResult = ({ route }: {
                                                     label={'lottery.departmentOfFinance'}
                                                     onOpenConfirmDialog={handleOpenApproveDialog}
                                                     getMemberByType={getMemberByType}
-                                                    currentUserId={userRes.id!}
+                                                    currentUserId={userRes.user.id!}
                                                 />
                                                 <RenderMemberSection
                                                     type={'STP'}
                                                     label={'lottery.departmentOfJustice'}
                                                     onOpenConfirmDialog={handleOpenApproveDialog}
                                                     getMemberByType={getMemberByType}
-                                                    currentUserId={userRes.id!}
+                                                    currentUserId={userRes.user.id!}
                                                 />
                                                 <RenderMemberSection
                                                     type={'TTT'}
                                                     label={'lottery.provincialInspector'}
                                                     onOpenConfirmDialog={handleOpenApproveDialog}
                                                     getMemberByType={getMemberByType}
-                                                    currentUserId={userRes.id!}
+                                                    currentUserId={userRes.user.id!}
                                                 />
                                                 <RenderMemberSection
                                                     type={'MTTQT'}
                                                     label={'lottery.provincialFatherlandFront'}
                                                     onOpenConfirmDialog={handleOpenApproveDialog}
                                                     getMemberByType={getMemberByType}
-                                                    currentUserId={userRes.id!}
+                                                    currentUserId={userRes.user.id!}
                                                 />
                                             </VStack>
                                         </VStack>

@@ -45,8 +45,6 @@ const MobileProfilePage = () => {
   const [openDeleteAlertDialog, setOpenDeleteAlertDialog] =
     useState(false);
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-  // const { useGetCurrentUserQuery } = useUser();
-  // const { data: userRes, error, isLoading } = useGetCurrentUserQuery();
   const handleLogout = () => {
     removeItem('tokenUser');
     setOpenLogoutAlertDialog(false);

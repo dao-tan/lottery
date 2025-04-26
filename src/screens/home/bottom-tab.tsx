@@ -232,21 +232,21 @@ const BottomTab = () => {
         alt="Radial Gradient"
         resizeMode="contain"
       />
-      {isCurrentUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCurrentUserError) ? <Refresh onPress={refetch} /> : <Pressable onPress={() => userRes ? navigationToProfileDetail(userRes) : null}>
+      {isCurrentUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCurrentUserError) ? <Refresh onPress={refetch} /> : <Pressable onPress={() => userRes ? navigationToProfileDetail(userRes.user) : null}>
         <HStack className="justify-between items-center px-5 py-2">
           <HStack space="md">
             <Avatar size="md" >
-              <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
+              <AvatarFallbackText>{userRes?.user.fullName}</AvatarFallbackText>
               <AvatarImage
                 source={{
-                  uri: API_URL! + userRes?.imageUrl,
+                  uri: API_URL! + userRes?.user.imageUrl,
                 }}
               />
             </Avatar>
 
             <VStack>
-              <Text>{userRes?.fullName}</Text>
-              <Text>{userRes?.email}</Text>
+              <Text className="text-lg font-semibold">{userRes?.user.fullName}</Text>
+              <Text>{userRes?.agencyName ?? userRes.user.jobTitleName ?? userRes.user.email}</Text>
             </VStack>
           </HStack>
           <HStack space="md">

@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from "react";
 import {
     Box,
-    Divider,
     HStack,
     Icon,
     Pressable,
@@ -11,7 +10,7 @@ import {
     View,
     VStack,
 } from "@common-ui";
-import { BarChart3Icon, BarChartIcon, BookCheckIcon, ClipboardCheck, FileLineChartIcon, FolderSyncIcon, LucideFileBarChart2, LucideGanttChart, LucideIcon, PieChartIcon, Receipt, ScatterChartIcon, SquareArrowDownLeft, } from "lucide-react-native";
+import { BarChartIcon, ClipboardCheck, FileLineChartIcon, FolderSyncIcon, LucideFileBarChart2, LucideGanttChart, LucideIcon, PieChartIcon, ScatterChartIcon, } from "lucide-react-native";
 import { t } from "i18next";
 import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -23,8 +22,6 @@ import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permis
 const AgencyOverviewScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    // const { useGetCurrentUserQuery } = useUser();
-    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         {
             icon: FileLineChartIcon,

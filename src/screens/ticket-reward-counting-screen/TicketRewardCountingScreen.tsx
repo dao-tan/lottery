@@ -1,4 +1,4 @@
-﻿import React, {useCallback, useState} from 'react';
+﻿import React, { useCallback, useState } from 'react';
 import {
     AlertDialog,
     AlertDialogBackdrop,
@@ -25,19 +25,19 @@ import {
     VStack,
 } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
-import {t} from "i18next";
-import {QrCodeIcon} from "lucide-react-native";
-import {ActivityIndicator} from "react-native";
+import { t } from "i18next";
+import { QrCodeIcon } from "lucide-react-native";
+import { ActivityIndicator } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
-import {debounce} from "lodash";
-import {Paths} from "@/src/navigation/paths";
-import {useNavigation} from "@react-navigation/native";
-import {StackNavigationProp} from "@react-navigation/stack";
-import {RootStackParamList} from "@/src/navigation/types";
-import {TicketRewardedWorkOrderDetailItemPerformReq} from "@/src/hooks/domain/ticket-reward-counting-screen/types";
+import { debounce } from "lodash";
+import { Paths } from "@/src/navigation/paths";
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "@/src/navigation/types";
+import { TicketRewardedWorkOrderDetailItemPerformReq } from "@/src/hooks/domain/ticket-reward-counting-screen/types";
 import moment from "moment";
-import {useUser} from "@/src/hooks";
+import { useUser } from "@/src/hooks";
 import {
     useTicketRewardCountingScreen
 } from "@/src/hooks/domain/ticket-reward-counting-screen/useTicketRewardCountingScreen";
@@ -119,7 +119,7 @@ const TicketRewardCountingScreen = () => {
 
         const performReq: TicketRewardedWorkOrderDetailItemPerformReq = {
             ticketRewardedWorkOrderDetailId: element.ticketRewardedWorkOrderDetailId,
-            performerId: userRes.id,
+            performerId: userRes.user.id,
             performDate: moment().toISOString()
         };
         await performCountingAsync({
@@ -257,7 +257,7 @@ const TicketRewardCountingScreen = () => {
                                             onPress={() => perform(item.ticketRewardedWorkOrderDetailId)}
                                         >
                                             <ButtonIcon as={PlayIcon} variant="solid"
-                                                        className="text-white" />
+                                                className="text-white" />
 
                                             <ButtonText className="ml-2.5">
                                                 {

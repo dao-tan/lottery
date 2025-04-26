@@ -103,9 +103,9 @@ const CreatePaymentProposalTicketUnusualScreen = ({ route }: { route: RouteProp<
     const { useGetCurrentUserQuery } = useUser();
     const { data: currentUser, } = useGetCurrentUserQuery();
     useEffect(() => {
-        createReq.requestById = currentUser.id
-        createReq.requestByName = currentUser?.fullName
-        createReq.requestByDepartmentName = currentUser?.department?.departmentName;
+        createReq.requestById = currentUser.user.id
+        createReq.requestByName = currentUser?.user.fullName
+        createReq.requestByDepartmentName = currentUser?.user.department?.departmentName;
         setValue('requestByName', createReq.requestByName)
         setValue('requestByDepartmentName', createReq.requestByDepartmentName)
     }, [currentUser])

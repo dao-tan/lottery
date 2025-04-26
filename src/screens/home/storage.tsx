@@ -26,8 +26,6 @@ import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permis
 const StorageScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
-    // const { useGetCurrentUserQuery } = useUser();
-    // const { data: userRes, } = useGetCurrentUserQuery();
     const options = [
         {
             icon: FolderCheckIcon,
