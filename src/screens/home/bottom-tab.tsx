@@ -8,8 +8,9 @@ import {
   PrinterIcon,
   PieChartIcon,
   FolderIcon,
-  HomeIcon,
   DatabaseBackupIcon,
+  LayoutDashboardIcon,
+  BellIcon,
 } from "lucide-react-native";
 import {
   Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText,
@@ -18,7 +19,9 @@ import {
   AvatarFallbackText,
   AvatarImage,
   VStack,
-  Pressable
+  Pressable,
+  AddIcon,
+  Icon
 } from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
@@ -42,17 +45,18 @@ import { useNavigation } from "expo-router";
 import { Paths } from "../../navigation/paths";
 import { UserRes } from "../../hooks/domain/user/types";
 import Refresh from "../../components/ui/error/error";
+import AgencyOverviewScreen from "./agency_overview";
 // import DeviceInfo from 'react-native-device-info';
 // import messaging from '@react-native-firebase/messaging';
 
 
 const bottomTabs = [
-  {
-    icon: HomeIcon,
-    label: t('lottery.home'),
-    screen: <HomeScreen />,
-    permission: null, // Requires `nav.rewardControl` permission
-  },
+  // {
+  //   icon: HomeIcon,
+  //   label: t('lottery.home'),
+  //   screen: <HomeScreen />,
+  //   permission: null, // Requires `nav.rewardControl` permission
+  // },
   {
     icon: SlidersHorizontal,
     label: t('lottery.reward'),
@@ -64,6 +68,12 @@ const bottomTabs = [
     label: t('lottery.ticketReturn'),
     screen: <TicketReturnScreen />,
     permission: 'nav.recoverUnsoldTicketsFromAgents', // Requires `nav.recoverUnsoldTicketsFromAgents` permission
+  },
+  {
+    icon: LayoutDashboardIcon,
+    label: t('lottery.agencyOverview'),
+    screen: <AgencyOverviewScreen />,
+    permission: 'nav.agency', // Requires `nav.agency` permission
   },
   {
     icon: MessageCircle,
@@ -163,9 +173,14 @@ const BottomTab = () => {
       !tab.permission || // Include if no specific permission is required
       menuPermissions?.some((permission) => permission.title === tab.permission)
   );
-  const [activeTab, setActiveTab] = useState(
-    filteredTabs.length > 0 ? filteredTabs[0].label : t('lottery.home')
-  );
+  const [activeTab, setActiveTab] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (filteredTabs.length > 0 && !activeTab) {
+      setActiveTab(filteredTabs[0].label);
+    }
+  }, [filteredTabs, activeTab]);
+
   const activeScreen = filteredTabs.find((tab) => tab.label === activeTab)?.screen;
 
   const checkForUpdates = async () => {
@@ -202,6 +217,11 @@ const BottomTab = () => {
   const navigationToProfileDetail = (userDetailRes: UserRes) => {
     navigation.navigate(Paths.ProfileDetailScreen, { userDetailRes })
   }
+  const navigatorToDashboard = () => {
+    console.log('aaa');
+
+    navigation.navigate(Paths.Dashboard,)
+  }
   return (
     <Box className="flex-1 w-full">
       <StatusBar />
@@ -229,11 +249,19 @@ const BottomTab = () => {
               <Text>{userRes?.email}</Text>
             </VStack>
           </HStack>
+          <HStack space="md">
+            <Pressable onPress={navigatorToDashboard} className="p-3 rounded-xl border border-border-300">
+              <Icon as={PieChartIcon} className="text-typography-800 w-6 h-6" />
+            </Pressable>
+
+            <Pressable className="p-3 rounded-xl border border-border-300">
+              <Icon as={BellIcon} className="text-typography-800 w-6 h-6" />
+            </Pressable>
+          </HStack>
         </HStack>
       </Pressable>}
       <Box className="flex-1">{activeScreen}</Box>
       <Box className="p-4 items-center w-full flex border-t border-outline-50">
-
         {isLoading ? <ActivityIndicator className="items-center" size="small" /> : <MobileBottomTabs
           activeTab={activeTab}
           setActiveTab={setActiveTab}

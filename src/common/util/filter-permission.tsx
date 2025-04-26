@@ -11,7 +11,10 @@ export function filterOptionsBasedOnPermissions({
         icon: LucideIcon;
         label: string;
         path: Paths;
-        link: string
+        link: string;
+        bgColor?: string;
+        iconColor?: string;
+        textColor?: string;
     }[];
     menuPermissions: ChildElement[];
     menu: 'nav.agency' | 'nav.rewardControl' | 'nav.releasePlanManagementSubsystem' | 'nav.reports' | 'nav.recoverUnsoldTicketsFromAgents'

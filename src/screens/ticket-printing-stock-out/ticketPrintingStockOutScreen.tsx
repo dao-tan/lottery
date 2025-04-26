@@ -173,13 +173,13 @@ const TicketPrintingStockOutScreen = () => {
                                             >
                                                 {t('lottery.voteNumber')}  #{item.ticketPrintingStockOutId}
                                             </Text>
-                                            <Text
+                                            {/* <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
                                                 {t('lottery.deliveryDate')}: {item?.ticketPrintingStockOutDate ? moment(item?.ticketPrintingStockOutDate).format('DD/MM/yyyy') : '_'}
-                                            </Text>
+                                            </Text> */}
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses

@@ -43,6 +43,12 @@ const AgencyScreen = () => {
             path: Paths.TicketReturnOrderAgencyScreen,
             link: "/agency-ticket-return-order"
         },
+        {
+            icon: ClipboardCheck,
+            label: t("lottery.ticketPrintingStockOut"),
+            path: Paths.AgencyTicketPrintingStockOut,
+            link: "/agency-ticket-printing-stock-out"
+        },
     ];
 
     const options2 = [

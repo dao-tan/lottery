@@ -8,6 +8,7 @@ export type RootStackParamList = {
   [Paths.Feedback]: undefined;
   [Paths.SignUp]: undefined;
   [Paths.Home]: undefined;
+  [Paths.Dashboard]: undefined;
   [Paths.OtpScreen]: { phoneNumber: string };
   [Paths.ProfileDetailScreen]: { userDetailRes: UserRes }
   [Paths.DetailPrizeStructure]: { id: string }
@@ -84,6 +85,9 @@ export type RootStackParamList = {
   [Paths.TicketPrintingStockOut]: undefined;
   [Paths.DetailTicketPrintingStockOut]: { id: string };
   [Paths.CreateTicketPrintingStockOut]: { action: Actions, id?: string };
+  // Phiếu giao nhận đại lý
+  [Paths.AgencyTicketPrintingStockOut]: undefined;
+  [Paths.DetailAgencyTicketPrintingStockOut]: { id: string };
   // Kế hoạch phân phối vé xổ số truyền thống
   [Paths.TicketDistributionPlanScreen]: undefined;
   [Paths.DetailTicketDistributionPlanScreen]: { id: string };

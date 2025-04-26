@@ -56,6 +56,7 @@ export interface TicketPrintingStockOutRes {
     stockZoneName?: string;
     businessAgencyId: string;
     businessAgencyName?: string;
+    businessAgencyAddress?: string;
     receiveById?: string;
     receiveByName?: string;
     receiveByPhoneNumber?: string;

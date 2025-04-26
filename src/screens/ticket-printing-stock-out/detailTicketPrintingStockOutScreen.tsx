@@ -351,7 +351,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                             >
                                                 {t('lottery.voteNumber')}  #{ticketPrintingStockOut?.ticketPrintingStockOutId}
                                             </Text>
-                                            <Text
+                                            {/* <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
@@ -364,7 +364,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 ellipsizeMode="tail"
                                             >
                                                 {t('lottery.remark')}: {ticketPrintingStockOut?.description ? ticketPrintingStockOut.description : '_'}
-                                            </Text>
+                                            </Text> */}
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
@@ -386,7 +386,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                             >
                                                 {t('lottery.rewardDate')}: {ticketPrintingStockOut?.rewardDate ? moment(ticketPrintingStockOut.rewardDate).format('DD/MM/yyyy') : '_'}
                                             </Text>
-                                            <Text
+                                            {/* <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
@@ -407,7 +407,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 ellipsizeMode="tail"
                                             >
                                                 {t('lottery.warehouse')}: {ticketPrintingStockOut?.stockZoneName ? ticketPrintingStockOut?.stockZoneName : '_'}
-                                            </Text>
+                                            </Text> */}
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
@@ -416,7 +416,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 {t('lottery.agency')}: {ticketPrintingStockOut?.businessAgencyName ? ticketPrintingStockOut?.businessAgencyName : '_'}
                                             </Text>
 
-                                            <Text
+                                            {/* <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
@@ -429,17 +429,17 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 ellipsizeMode="tail"
                                             >
                                                 {t('lottery.phoneNumber')}: {ticketPrintingStockOut?.receiveByPhoneNumber ? ticketPrintingStockOut?.receiveByPhoneNumber : '_'}
-                                            </Text>
+                                            </Text> */}
 
                                             <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.address')}: {ticketPrintingStockOut?.receiveByAddress ? ticketPrintingStockOut?.receiveByAddress : '_'}
+                                                {t('lottery.address')}: {ticketPrintingStockOut?.businessAgencyAddress ? ticketPrintingStockOut?.businessAgencyAddress : '_'}
                                             </Text>
 
-                                            <Text
+                                            {/* <Text
                                                 className="text-md"
                                                 numberOfLines={1} // Single line with ellipses
                                                 ellipsizeMode="tail"
@@ -461,7 +461,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 ellipsizeMode="tail"
                                             >
                                                 {t('lottery.createdDate')}: {ticketPrintingStockOut?.createDate ? moment(ticketPrintingStockOut?.createDate).format('DD/MM/yyyy HH:mm') : '_'}
-                                            </Text>
+                                            </Text> */}
 
                                             <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
@@ -552,7 +552,7 @@ const DetailTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<RootSt
                                                 >
                                                     {t('lottery.numberTreeTicket')}: {rowNumber.rowNumber}
                                                 </Text>
-                                                {rowNumber.prefixNumbers.map((e) => <Text
+                                                {rowNumber.prefixNumbers.map((e, i) => <Text key={i}
                                                     className="text-typography-900 text-base font-medium"
                                                     numberOfLines={2}
                                                     ellipsizeMode="tail"

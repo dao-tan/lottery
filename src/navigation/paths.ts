@@ -4,6 +4,7 @@ export const enum Paths {
   Feedback = 'Feedback',
   SignUp = 'SignUp',
   Home = 'Home',
+  Dashboard = 'Dashboard',
   OtpScreen = 'OtpScreen',
   ProfileDetailScreen = 'ProfileDetailScreen',
   DetailPrizeStructure = 'DetailPrizeStructure',
@@ -73,6 +74,10 @@ export const enum Paths {
   TicketPrintingStockOut = "TicketPrintingStockOut",
   DetailTicketPrintingStockOut = "DetailTicketPrintingStockOut",
   CreateTicketPrintingStockOut = "CreateTicketPrintingStockOut",
+
+  // Phiếu giao nhận đại lý
+  AgencyTicketPrintingStockOut = "AgencyTicketPrintingStockOut",
+  DetailAgencyTicketPrintingStockOut = "DetailAgencyTicketPrintingStockOut",
 
   //Báo cáo tổng hợp kiểm đếm vé không tiêu thụ hết
   TicketReturnCounting2ndOrderReportScreen = "TicketReturnCounting2ndOrderReportScreen",
