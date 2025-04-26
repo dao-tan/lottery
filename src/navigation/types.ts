@@ -8,6 +8,7 @@ export type RootStackParamList = {
   [Paths.Feedback]: undefined;
   [Paths.SignUp]: undefined;
   [Paths.Home]: undefined;
+  [Paths.Dashboard]: undefined;
   [Paths.OtpScreen]: { phoneNumber: string };
   [Paths.ProfileDetailScreen]: { userDetailRes: UserRes }
   [Paths.DetailPrizeStructure]: { id: string }

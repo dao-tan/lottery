@@ -16,6 +16,8 @@ import { useAgency } from "../../hooks/domain/agency/use-agency";
 import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 import Refresh from "../../components/ui/error/error";
 import CmInput from "../../components/ui/cm-input/cm-input";
+import { t } from "i18next";
+import MobileHeader from "../../components/ui/header/header";
 
 const HomeScreen = () => {
     const [refreshing, setRefreshing] = useState(false);
@@ -659,542 +661,68 @@ const HomeScreen = () => {
         }, 2000);
     }, []);
     return (
-        <VStack className="p-4 h-full gap-4 bg-slate-100">
-            {/* <HStack className="justify-between items-center" >
-                <HStack space="md">
-                    <Avatar size="md" >
-                        <AvatarFallbackText>{userRes?.fullName}</AvatarFallbackText>
-                        <AvatarImage
-                            source={{
-                                uri: API_URL! + userRes?.imageUrl,
-                            }}
-                        />
-                    </Avatar>
+        <View className="h-full w-full bg-background-0 flex-1">
+            <MobileHeader title={t('lottery.report')} />
 
-                    <VStack>
-                        <Text>{userRes?.fullName}</Text>
-                        <Text>{userRes?.email}</Text>
-                    </VStack>
-                </HStack>
-            </HStack> */}
-            {isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={onRefresh} /> : <ScrollView refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-            }>
-                {!isAction && <VStack className="gap-5">
-                    <VStack className="items-center bg-white shadow rounded-md p-5">
-                        <Text className="text-2xl font-bold text-blue-600 text-center">Tổng doanh thu 2024</Text>
-                        <Text className="text-4xl font-bold text-blue-600 text-center">5.013</Text>
-                        <Text className="text-2xl font-bold text-blue-600 text-center">Tổng doanh thu (tỷ đồng)</Text>
-                    </VStack>
-                    <VStack className="items-center bg-white shadow rounded-md p-5">
-                        <PieChart
-                            isAnimated
-                            data={pieData.map(item => ({
-                                ...item,
-                                text: `${((item.value / totalValue) * 100).toFixed(1)}%`, // Chỉ hiển thị phần trăm
-                            }))}
-                            // showText
-                            showTooltip={true}
-                            tooltipBackgroundColor={'#ffffffff'}
-                            textColor="black"
-                            textSize={10}
-                            focusOnPress
-                            showValuesAsLabels
-                            showTextBackground
-                            textBackgroundRadius={26}
-                        />
-                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
-                            {pieData.map((segment, index) => (
-                                <HStack
-                                    key={index}
-                                    className="flex-row items-start mx-2"
-                                >
-                                    <View
-                                        className="w-4 h-4 rounded-full"
-                                        style={{ backgroundColor: segment.color }}
-                                    />
-                                    <Text className="ml-2 text-sm text-gray-700">{segment.label}: {toDotNumberUnit(segment.value)}</Text>
-                                </HStack>
-                            ))}
-
-                        </View>
-                    </VStack>
-                    <View className="flex flex-col space-y-6">
-                        <Text className="text-xl tsm:text-xl text-slate-800 font-bold">Báo cáo Xổ số Truyền thống</Text>
-                        <View className="flex flex-row justify-around">
-                            <Text className="flex-1 text-base">Đơn vị tính: Tỷ đồng</Text>
-
-                        </View>
-                    </View>
-                    <View className="flex flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0">
-                        <FlatList
-                            scrollEnabled={false}
-                            data={blocks}
-                            keyExtractor={(item, index) => index.toString()}
-                            renderItem={({ item }) => (
-                                <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                                    <Text className={`text-4xl font-bold text-center ${item.c}`}>{item.a}</Text>
-                                    <Text className={`text-3xl font-semibold text-center ${item.c}`}>{item.b}</Text>
-                                </VStack>
-                            )}
-                            ItemSeparatorComponent={() => <View className="h-4" />} // Thêm khoảng cách giữa các item
-                            horizontal={false}
-                        />
-                    </View>
-                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                            Kế hoạch vs Thực hiện(Tỷ đồng)
-                        </Text>
-                        <BarChart
-                            height={300}
-                            data={barData}
-                            barWidth={50}
-                            cappedBars
-                            capColor={'rgba(78, 0, 142)'}
-                            capThickness={10}
-                            gradientColor={'#93FCF8'}
-                            color={'#93FCF8'}
-                            autoCenterTooltip={true}
-                            stepValue={2000}
-                            maxValue={8000}
-                            renderTooltip={(item, index) => {
-                                return (
-                                    <VStack style={{
-                                        marginBottom: -100,
-                                        marginLeft: -6,
-                                        backgroundColor: '#ffffffff',
-                                        paddingHorizontal: 6,
-                                        paddingVertical: 4,
-                                        borderRadius: 4,
-                                    }}
-                                    >
-                                        <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
-                                    </VStack>
-                                );
-                            }}
-                        />
-                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
-                            <HStack
-                                className="flex-row items-start mx-2"
-                            >
-                                <View
-                                    className="w-4 h-4 rounded-sm"
-                                    style={{ backgroundColor: barData[0].frontColor }}
-                                />
-                                <Text className="ml-2 text-sm text-gray-700">{barData[0].name}</Text>
-                            </HStack>
-                            <HStack
-                                className="flex-row items-start mx-2"
-                            >
-                                <View
-                                    className="w-4 h-4 rounded-sm"
-                                    style={{ backgroundColor: barData[1].frontColor }}
-                                />
-                                <Text className="ml-2 text-sm text-gray-700">{barData[1].name}</Text>
-                            </HStack>
-                        </View>
-                    </VStack>
-                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                            Doanh thu tiêu thụ
-                        </Text>
-                        <BarChart
-                            height={300}
-                            data={barData2}
-                            barWidth={50}
-                            cappedBars
-                            capColor={'rgba(78, 0, 142)'}
-                            capThickness={10}
-                            gradientColor={'#93FCF8'}
-                            color={'#93FCF8'}
-                            autoCenterTooltip={true}
-                            stepValue={1000}
-                            maxValue={5000}
-                            renderTooltip={(item, index) => {
-                                return (
-                                    <VStack style={{
-                                        marginBottom: -100,
-                                        marginLeft: -6,
-                                        backgroundColor: '#ffffffff',
-                                        paddingHorizontal: 6,
-                                        paddingVertical: 4,
-                                        borderRadius: 4,
-                                    }}
-                                    >
-                                        <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
-                                    </VStack>
-                                );
-                            }}
-                        />
-                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
-                            <HStack
-                                className="flex-row items-start mx-2"
-                            >
-                                <View
-                                    className="w-4 h-4 rounded-sm"
-                                    style={{ backgroundColor: barData2[0].frontColor }}
-                                />
-                                <Text className="ml-2 text-sm text-gray-700">{barData2[0].name}</Text>
-                            </HStack>
-                            <HStack
-                                className="flex-row items-start mx-2"
-                            >
-                                <View
-                                    className="w-4 h-4 rounded-sm"
-                                    style={{ backgroundColor: barData2[1].frontColor }}
-                                />
-                                <Text className="ml-2 text-sm text-gray-700">{barData2[1].name}</Text>
-                            </HStack>
-                        </View>
-                    </VStack>
-                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                            Lợi nhuận
-                        </Text>
-                        <BarChart
-
-                            height={300}
-                            data={column3ChartOptions}
-                            barWidth={50}
-                            cappedBars
-                            capColor={'rgba(78, 0, 142)'}
-                            capThickness={10}
-                            gradientColor={'#93FCF8'}
-                            color={'#93FCF8'}
-                            autoCenterTooltip={true}
-                            stepValue={100}
-                            maxValue={600}
-                            renderTooltip={(item, index) => {
-                                return (
-                                    <VStack style={{
-                                        marginBottom: -100,
-                                        marginLeft: -6,
-                                        backgroundColor: '#ffffffff',
-                                        paddingHorizontal: 6,
-                                        paddingVertical: 4,
-                                        borderRadius: 4,
-                                    }}
-                                    >
-                                        <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
-                                    </VStack>
-                                );
-                            }}
-                        />
-                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
-                            <HStack
-                                className="flex-row items-start mx-2"
-                            >
-                                <View
-                                    className="w-4 h-4 rounded-sm"
-                                    style={{ backgroundColor: column3ChartOptions[0].frontColor }}
-                                />
-                                <Text className="ml-2 text-sm text-gray-700">{column3ChartOptions[0].name}</Text>
-                            </HStack>
-                            <HStack
-                                className="flex-row items-start mx-2"
-                            >
-                                <View
-                                    className="w-4 h-4 rounded-sm"
-                                    style={{ backgroundColor: column3ChartOptions[1].frontColor }}
-                                />
-                                <Text className="ml-2 text-sm text-gray-700">{column3ChartOptions[1].name}</Text>
-                            </HStack>
-                        </View>
-                    </VStack>
-                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                            Nhà sách ngân sách nước
-                        </Text>
-                        <BarChart
-                            height={300}
-                            data={column6ChartOptions}
-                            barWidth={50}
-                            cappedBars
-                            capColor={'rgba(78, 0, 142)'}
-                            capThickness={10}
-                            gradientColor={'#93FCF8'}
-                            color={'#93FCF8'}
-                            autoCenterTooltip={true}
-                            stepValue={200}
-                            maxValue={1600}
-                            renderTooltip={(item, index) => {
-                                return (
-                                    <VStack style={{
-                                        marginBottom: -100,
-                                        marginLeft: -6,
-                                        backgroundColor: '#ffffffff',
-                                        paddingHorizontal: 6,
-                                        paddingVertical: 4,
-                                        borderRadius: 4,
-                                    }}
-                                    >
-                                        <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
-                                    </VStack>
-                                );
-                            }}
-                        />
-                        <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
-                            <HStack
-                                className="flex-row items-start mx-2"
-                            >
-                                <View
-                                    className="w-4 h-4 rounded-sm"
-                                    style={{ backgroundColor: column6ChartOptions[0].frontColor }}
-                                />
-                                <Text className="ml-2 text-sm text-gray-700">{column6ChartOptions[0].name}</Text>
-                            </HStack>
-                            <HStack
-                                className="flex-row items-start mx-2"
-                            >
-                                <View
-                                    className="w-4 h-4 rounded-sm"
-                                    style={{ backgroundColor: column6ChartOptions[1].frontColor }}
-                                />
-                                <Text className="ml-2 text-sm text-gray-700">{column6ChartOptions[1].name}</Text>
-                            </HStack>
-                        </View>
-                    </VStack>
-                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                            Doanh thu thụ động/phân phát giữa các kế hoạch và thực hiện
-                        </Text>
-                        <BarChart
-                            showValuesAsTopLabel
-                            showFractionalValues
-                            height={300}
-                            dashWidth={50}
-                            width={300}
-                            barWidth={50}
-                            rotateLabel
-                            noOfSections={4}
-                            stackData={groupStackChartOptions}
-                            stepValue={3000}
-                            maxValue={12000}
-                            renderTooltip={(item) => (
-                                <View style={{
-                                    backgroundColor: 'white',
-                                    paddingHorizontal: 6,
-                                    paddingVertical: 4,
-                                    borderRadius: 4,
-                                    shadowColor: '#000',
-                                    shadowOpacity: 0.2,
-                                    shadowRadius: 4,
-                                    elevation: 3,
-                                }}>
-                                    {item.stacks.map((e, i) => (
-                                        <HStack key={i}>
-                                            <View
-                                                className="w-4 h-4 rounded-sm items-center mx-5"
-                                                style={{ backgroundColor: e.color }}
-                                            />
-                                            <Text key={i} className="text-md font-bold">
-                                                {toDotNumberUnit(e.value)}
-                                            </Text>
-                                        </HStack>
-                                    ))}
-                                </View>
-                            )}
-                        />
-                        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 10 }}>
-                            {[
-                                { color: '#80c7fd', label: 'Doanh thu tiêu thụ kế hoạch' },
-                                { color: '#008FFB', label: 'Doanh thu tiêu thụ thực hiện' },
-                                { color: '#80f1cb', label: 'Doanh thu phát hành kế hoạch' },
-                                { color: '#00E396', label: 'Doanh thu phát hành thực hiện' },
-                            ].map((item, index) => (
-                                <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
-                                    <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
-                                    <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
-                                </View>
-                            ))}
-                        </View>
-                    </VStack>
-                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                            Tỷ lệ Doanh thu/Phát hành (%)
-                        </Text>
-                        <BarChart
-                            showValuesAsTopLabel
-                            showFractionalValues
-                            height={300}
-                            dashWidth={50}
-                            width={300}
-                            barWidth={50}
-                            rotateLabel
-                            noOfSections={4}
-                            stepValue={400}
-                            maxValue={1700}
-                            stackData={groupStack2ChartOptions}
-                            renderTooltip={(item) => (
-                                <View style={{
-                                    backgroundColor: 'white',
-                                    paddingHorizontal: 6,
-                                    paddingVertical: 4,
-                                    borderRadius: 4,
-                                    shadowColor: '#000',
-                                    shadowOpacity: 0.2,
-                                    shadowRadius: 4,
-                                    elevation: 3,
-                                }}>
-                                    {item.stacks.map((e, i) => (
-                                        <HStack key={i}>
-                                            <View
-                                                className="w-4 h-4 rounded-sm items-center mx-5"
-                                                style={{ backgroundColor: e.color }}
-                                            />
-                                            <Text className="text-md font-bold">
-                                                {e.value.toString().slice(0, 2)},{e.value.toString().slice(2)}%
-                                            </Text>
-                                        </HStack>
-                                    ))}
-                                </View>
-                            )}
-                        />
-                        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 10 }}>
-                            {[
-                                { color: '#d00000', label: 'Tỷ lệ DT/PH kế hoạch' },
-                                { color: '#ffba0a', label: 'Tỷ lệ DT/PH thực hiện' },
-
-                            ].map((item, index) => (
-                                <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
-                                    <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
-                                    <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
-                                </View>
-                            ))}
-                        </View>
-                    </VStack>
-                    <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                        <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                            Trả thưởng
-                        </Text>
-                        <BarChart
-                            showLine
-                            lineConfig={{
-                                color: "#80f1cb", // Màu xanh cho line
-                                thickness: 3,
-                                curved: true,
-                                dataPointsColor: "#80f1cb", // Màu của chấm
-                                dataPointsWidth: 20, // Kích thước của chấm
-                            }}
-                            verticalLinesHeight={20}
-                            showValuesAsTopLabel
-                            showFractionalValues
-                            height={300}
-                            dashWidth={80}
-                            width={300}
-                            barWidth={80}
-                            rotateLabel
-                            noOfSections={4}
-                            //  yAxisLabelTexts={["Tỷ đồng"]}
-                            stepValue={300}
-                            maxValue={2700}
-                            data={column4ChartOptions} // Dữ liệu cột chính
-                            lineData={column4ChartOptions2} // Dữ liệu đường
-                            renderTooltip={(item) => (
-                                <View style={{
-                                    backgroundColor: 'white',
-                                    paddingHorizontal: 6,
-                                    paddingVertical: 4,
-                                    borderRadius: 4,
-                                    shadowColor: '#000',
-                                    shadowOpacity: 0.2,
-                                    shadowRadius: 4,
-                                    elevation: 3,
-                                }}>
-                                    {column4ChartOptions.map((e, i) => (
-                                        item.value === e.value ? (
-                                            <HStack key={`bar-${i}`}>
-                                                <View style={{ width: 16, height: 16, backgroundColor: e.frontColor, borderRadius: 4, marginRight: 8 }} />
-                                                <Text className="text-md font-bold">
-                                                    {e.value.toLocaleString()} tỷ
-                                                </Text>
-                                            </HStack>
-                                        ) : null
-                                    ))}
-
-                                    {/* Hiển thị dữ liệu line */}
-                                    {column4ChartOptions2.map((e, i) => (
-                                        item.id === e.id ? (
-                                            <HStack key={`line-${i}`}>
-                                                <View style={{ width: 16, height: 16, backgroundColor: e.frontColor, borderRadius: 4, marginRight: 8 }} />
-                                                <Text className="text-md font-bold">
-                                                    {e.value.toLocaleString()} tỷ
-                                                </Text>
-                                            </HStack>
-                                        ) : null
-                                    ))}
-                                </View>
-                            )}
-                        />
-
-                        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 15 }}>
-                            {[
-                                { color: '#008FFB', label: 'Thực hiện' },
-                                { color: '#00E396', label: 'Kế hoạch' },
-                            ].map((item, index) => (
-                                <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
-                                    <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
-                                    <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
-                                </View>
-                            ))}
-                        </View>
-                    </VStack>
-                </VStack>}
-                {
-                    isAction && <VStack className="gap-5">
-                        <HStack className=" bg-white shadow rounded-sm p-5 gap-2">
-                            <CmInput
-                                isReadOnly={isLoading}
-                                className="flex-1"
-                                type="select"
-                                isRequired={true}
-                                onInputChange={(value: string) => {
-                                    setFilter((prev) => {
-                                        const updatedFilter = { ...prev, year: value };
-                                        console.log("Updated filter:", updatedFilter);
-                                        return updatedFilter;
-                                    });
-
-                                    onFilter({ id: filter.id, year: value }); // Gọi hàm lọc ngay sau khi cập nhật
-                                }}
-                                options={listYear?.map((e) => ({
-                                    label: e.name,
-                                    value: e.id,
+            <VStack className="flex-1 p-4 h-full gap-4 bg-slate-100">
+                {isLoading ? <RotatingLogoLoading /> : isError ? <Refresh onPress={onRefresh} /> : <ScrollView refreshControl={
+                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                }>
+                    {!isAction && <VStack className="gap-5">
+                        <VStack className="items-center bg-white shadow rounded-md p-5">
+                            <Text className="text-2xl font-bold text-blue-600 text-center">Tổng doanh thu 2024</Text>
+                            <Text className="text-4xl font-bold text-blue-600 text-center">5.013</Text>
+                            <Text className="text-2xl font-bold text-blue-600 text-center">Tổng doanh thu (tỷ đồng)</Text>
+                        </VStack>
+                        <VStack className="items-center bg-white shadow rounded-md p-5">
+                            <PieChart
+                                isAnimated
+                                data={pieData.map(item => ({
+                                    ...item,
+                                    text: `${((item.value / totalValue) * 100).toFixed(1)}%`, // Chỉ hiển thị phần trăm
                                 }))}
-                                inputText={filter.year ?? ""}
+                                // showText
+                                showTooltip={true}
+                                tooltipBackgroundColor={'#ffffffff'}
+                                textColor="black"
+                                textSize={10}
+                                focusOnPress
+                                showValuesAsLabels
+                                showTextBackground
+                                textBackgroundRadius={26}
                             />
+                            <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                                {pieData.map((segment, index) => (
+                                    <HStack
+                                        key={index}
+                                        className="flex-row items-start mx-2"
+                                    >
+                                        <View
+                                            className="w-4 h-4 rounded-full"
+                                            style={{ backgroundColor: segment.color }}
+                                        />
+                                        <Text className="ml-2 text-sm text-gray-700">{segment.label}: {toDotNumberUnit(segment.value)}</Text>
+                                    </HStack>
+                                ))}
 
-                            <CmInput
-                                isReadOnly={isLoading}
-                                className="flex-1"
-                                type="select"
-                                isRequired={true}
-                                onInputChange={function (value: string): void {
-                                    setFilter((prev) => {
-                                        const updatedFilter = { ...prev, id: value };
-                                        console.log("Updated filter:", updatedFilter);
-                                        return updatedFilter;
-                                    });
+                            </View>
+                        </VStack>
+                        <View className="flex flex-col space-y-6">
+                            <Text className="text-xl tsm:text-xl text-slate-800 font-bold">Báo cáo Xổ số Truyền thống</Text>
+                            <View className="flex flex-row justify-around">
+                                <Text className="flex-1 text-base">Đơn vị tính: Tỷ đồng</Text>
 
-                                    onFilter({ id: value, year: filter.year }); // Gọi hàm lọc ngay sau khi cập nhật
-                                }}
-                                options={listAgency?.map((e) => ({
-                                    label: e.name,
-                                    value: e.id,
-                                }))}
-                                inputText={filter.id ?? ""}
-                            />
-                        </HStack>
-                        <Text className="flex-1 text-base">Đơn vị tính: Triệu đồng</Text>
+                            </View>
+                        </View>
                         <View className="flex flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0">
                             <FlatList
                                 scrollEnabled={false}
-                                data={blockAgency}
+                                data={blocks}
                                 keyExtractor={(item, index) => index.toString()}
                                 renderItem={({ item }) => (
                                     <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                                        <Text className={`text-3xl font-bold text-center ${item.c}`}>{item.a}</Text>
-                                        <Text className={`text-2xl font-semibold text-center ${item.c}`}>{item.b}</Text>
+                                        <Text className={`text-4xl font-bold text-center ${item.c}`}>{item.a}</Text>
+                                        <Text className={`text-3xl font-semibold text-center ${item.c}`}>{item.b}</Text>
                                     </VStack>
                                 )}
                                 ItemSeparatorComponent={() => <View className="h-4" />} // Thêm khoảng cách giữa các item
@@ -1203,20 +731,20 @@ const HomeScreen = () => {
                         </View>
                         <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
                             <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                                DOANH SỐ TIÊU THỤ
+                                Kế hoạch vs Thực hiện(Tỷ đồng)
                             </Text>
                             <BarChart
-                                verticalLinesHeight={20}
-                                showValuesAsTopLabel
-                                showFractionalValues
-                                height={350}
-                                dashWidth={80}
-                                width={300}
-                                data={columnAgencyChartOptions}
+                                height={300}
+                                data={barData}
                                 barWidth={50}
+                                cappedBars
+                                capColor={'rgba(78, 0, 142)'}
+                                capThickness={10}
+                                gradientColor={'#93FCF8'}
+                                color={'#93FCF8'}
                                 autoCenterTooltip={true}
                                 stepValue={2000}
-                                maxValue={15000}
+                                maxValue={8000}
                                 renderTooltip={(item, index) => {
                                     return (
                                         <VStack style={{
@@ -1228,141 +756,154 @@ const HomeScreen = () => {
                                             borderRadius: 4,
                                         }}
                                         >
-                                            <Text>{item.value} triệu đồng</Text>
+                                            <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
                                         </VStack>
                                     );
                                 }}
                             />
-                        </VStack>
-
-                        <View className="flex flex-col flex-1 p-4 gap-2 justify-start items-center  bg-white shadow rounded-md ">
-                            <View className="flex flex-col flex-1 sm:space-y-0 p-5 w-full justify-center bg-indigo-50 shadow rounded-md">
-                                <Text className="text-5xl text-indigo-800 font-semibold text-center">{ratio} %</Text>
-                                <Text className="text-lg text-indigo-800 font-medium text-center">TỈ LỆ TIÊU THỤ SO VỚI NĂM TRƯỚC</Text>
+                            <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                                <HStack
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-sm"
+                                        style={{ backgroundColor: barData[0].frontColor }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{barData[0].name}</Text>
+                                </HStack>
+                                <HStack
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-sm"
+                                        style={{ backgroundColor: barData[1].frontColor }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{barData[1].name}</Text>
+                                </HStack>
                             </View>
-                            <View className="flex flex-col flex-1 sm:space-y-0 p-5 w-full justify-center bg-gray-100 shadow rounded-md">
-                                <Text className="text-5xl text-slate-500 font-semibold text-center">{total / 1000000000} Tỷ</Text>
-                                <Text className="text-lg text-slate-500 font-medium text-center">TỔNG DOANH SỐ TIÊU THỤ</Text>
-                            </View>
-                        </View>
-                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                                DOANH SỐ VÉ NHẬN BÁN
-                            </Text>
-                            <LineChart
-                                // isAnimated
-                                initialSpacing={10}
-                                data={lineAgencyChartOptions}
-                                spacing={100}
-                                height={300}
-                                textColor1="black"
-                                stepValue={2000}
-                                maxValue={10000}
-                                textFontSize={13}
-                                width={300}
-                                thickness={5}
-                                color='#2ba0fc'
-                                renderTooltip={(item, index) => {
-                                    if (!item || !item.value) return null; // Kiểm tra dữ liệu hợp lệ trước khi hiển thị tooltip
-                                    return (
-                                        <View
-                                            style={{
-                                                position: "absolute",
-                                                top: -40, // Điều chỉnh vị trí hiển thị tooltip
-                                                left: -20,
-                                                backgroundColor: "#fff",
-                                                paddingHorizontal: 8,
-                                                paddingVertical: 4,
-                                                borderRadius: 4,
-                                                shadowColor: "#000",
-                                                shadowOffset: { width: 0, height: 2 },
-                                                shadowOpacity: 0.2,
-                                                shadowRadius: 4,
-                                                elevation: 5, // Đổ bóng trên Android
-                                            }}
-                                        >
-                                            <Text className="text-black font-bold">
-                                                {item.value.toFixed(2)} triệu đồng
-                                            </Text>
-                                        </View>
-                                    );
-                                }}
-                            />
                         </VStack>
                         <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
                             <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                                DOANH SỐ VÉ NHẬN BÁN (3 năm gần nhất)
-                            </Text>
-                            <LineChart
-                                initialSpacing={10}
-                                data={lineAgency1ChartOptions} // Line 1 (Solid)
-                                data2={lineAgency2ChartOptions} // Line 2 (Dashed)
-                                data3={lineAgency3ChartOptions} // Line 3 (Dashed)
-                                // hideDataPoints
-                                spacing={100}
-                                height={300}
-                                textColor1="black"
-                                stepValue={2000}
-                                maxValue={10000}
-                                textFontSize={13}
-                                width={300}
-                                thickness={5}
-                                color='#2ba0fc' // Màu line chính
-                                // data2Thickness={3} // Độ dày của line 2
-                                //  data3Thickness={3} // Độ dày của line 3
-                                //  data2Color='#00ff96' // Màu của line 2
-                                //  data3Color='#ff4560' // Màu của line 3
-                                // data2StrokeDashArray={[10, 5]} // Cấu hình nét đứt cho line 2
-                                //   data3StrokeDashArray={[10, 5]} // Cấu hình nét đứt cho line 3
-                                strokeDashArray2={[10, 5]}
-                                strokeDashArray3={[10, 5]}
-                                color2="#00ff96"
-                                color3="#febc42"
-                                renderTooltip2={(item, index) => {
-                                    console.log(item);
-
-                                    //  if (!item || !item.value) return null; // Kiểm tra dữ liệu hợp lệ trước khi hiển thị tooltip
-                                    return (
-                                        <View
-                                            style={{
-                                                position: "absolute",
-                                                top: -40, // Điều chỉnh vị trí hiển thị tooltip
-                                                left: -20,
-                                                backgroundColor: "#fff",
-                                                paddingHorizontal: 8,
-                                                paddingVertical: 4,
-                                                borderRadius: 4,
-                                                shadowColor: "#000",
-                                                shadowOffset: { width: 0, height: 2 },
-                                                shadowOpacity: 0.2,
-                                                shadowRadius: 4,
-                                                elevation: 5, // Đổ bóng trên Android
-                                            }}
-                                        >
-                                            <Text className="text-black font-bold">
-                                                {item.value.toFixed(2)} triệu đồng
-                                            </Text>
-                                        </View>
-                                    );
-                                }}
-                            />
-
-                        </VStack>
-                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
-                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
-                                THÔNG TIN ĐỔI VÉ TRÚNG THƯỞNG
+                                Doanh thu tiêu thụ
                             </Text>
                             <BarChart
-                                verticalLinesHeight={20}
-                                showValuesAsTopLabel
-                                showFractionalValues
-                                height={350}
-                                dashWidth={80}
-                                width={300}
-                                data={columnAgencyChart2Options}
+                                height={300}
+                                data={barData2}
                                 barWidth={50}
+                                cappedBars
+                                capColor={'rgba(78, 0, 142)'}
+                                capThickness={10}
+                                gradientColor={'#93FCF8'}
+                                color={'#93FCF8'}
                                 autoCenterTooltip={true}
-                                stepValue={400}
+                                stepValue={1000}
+                                maxValue={5000}
+                                renderTooltip={(item, index) => {
+                                    return (
+                                        <VStack style={{
+                                            marginBottom: -100,
+                                            marginLeft: -6,
+                                            backgroundColor: '#ffffffff',
+                                            paddingHorizontal: 6,
+                                            paddingVertical: 4,
+                                            borderRadius: 4,
+                                        }}
+                                        >
+                                            <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
+                                        </VStack>
+                                    );
+                                }}
+                            />
+                            <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                                <HStack
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-sm"
+                                        style={{ backgroundColor: barData2[0].frontColor }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{barData2[0].name}</Text>
+                                </HStack>
+                                <HStack
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-sm"
+                                        style={{ backgroundColor: barData2[1].frontColor }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{barData2[1].name}</Text>
+                                </HStack>
+                            </View>
+                        </VStack>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                Lợi nhuận
+                            </Text>
+                            <BarChart
+
+                                height={300}
+                                data={column3ChartOptions}
+                                barWidth={50}
+                                cappedBars
+                                capColor={'rgba(78, 0, 142)'}
+                                capThickness={10}
+                                gradientColor={'#93FCF8'}
+                                color={'#93FCF8'}
+                                autoCenterTooltip={true}
+                                stepValue={100}
+                                maxValue={600}
+                                renderTooltip={(item, index) => {
+                                    return (
+                                        <VStack style={{
+                                            marginBottom: -100,
+                                            marginLeft: -6,
+                                            backgroundColor: '#ffffffff',
+                                            paddingHorizontal: 6,
+                                            paddingVertical: 4,
+                                            borderRadius: 4,
+                                        }}
+                                        >
+                                            <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
+                                        </VStack>
+                                    );
+                                }}
+                            />
+                            <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                                <HStack
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-sm"
+                                        style={{ backgroundColor: column3ChartOptions[0].frontColor }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{column3ChartOptions[0].name}</Text>
+                                </HStack>
+                                <HStack
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-sm"
+                                        style={{ backgroundColor: column3ChartOptions[1].frontColor }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{column3ChartOptions[1].name}</Text>
+                                </HStack>
+                            </View>
+                        </VStack>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                Nhà sách ngân sách nước
+                            </Text>
+                            <BarChart
+                                height={300}
+                                data={column6ChartOptions}
+                                barWidth={50}
+                                cappedBars
+                                capColor={'rgba(78, 0, 142)'}
+                                capThickness={10}
+                                gradientColor={'#93FCF8'}
+                                color={'#93FCF8'}
+                                autoCenterTooltip={true}
+                                stepValue={200}
                                 maxValue={1600}
                                 renderTooltip={(item, index) => {
                                     return (
@@ -1375,104 +916,552 @@ const HomeScreen = () => {
                                             borderRadius: 4,
                                         }}
                                         >
-                                            <Text>{item.value} triệu đồng</Text>
+                                            <Text>{toDotNumberUnit(item.value)} tỷ đồng</Text>
                                         </VStack>
                                     );
                                 }}
                             />
+                            <View className="flex flex-row justify-center mt-5 gap-2 flex-wrap">
+                                <HStack
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-sm"
+                                        style={{ backgroundColor: column6ChartOptions[0].frontColor }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{column6ChartOptions[0].name}</Text>
+                                </HStack>
+                                <HStack
+                                    className="flex-row items-start mx-2"
+                                >
+                                    <View
+                                        className="w-4 h-4 rounded-sm"
+                                        style={{ backgroundColor: column6ChartOptions[1].frontColor }}
+                                    />
+                                    <Text className="ml-2 text-sm text-gray-700">{column6ChartOptions[1].name}</Text>
+                                </HStack>
+                            </View>
                         </VStack>
-                        <VStack className="bg-white shadow rounded-md w-full">
-                            <HStack className="items-center justify-center w-full">
-                                <Text className="text-md tsm:text-xl text-slate-800 font-bold text-center pt-5">
-                                    THÔNG TIN UQTT
-                                </Text>
-                            </HStack>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                Doanh thu thụ động/phân phát giữa các kế hoạch và thực hiện
+                            </Text>
                             <BarChart
-                                horizontal
+                                showValuesAsTopLabel
+                                showFractionalValues
+                                height={300}
+                                dashWidth={50}
+                                width={300}
+                                barWidth={50}
+                                rotateLabel
+                                noOfSections={4}
+                                stackData={groupStackChartOptions}
+                                stepValue={3000}
+                                maxValue={12000}
+                                renderTooltip={(item) => (
+                                    <View style={{
+                                        backgroundColor: 'white',
+                                        paddingHorizontal: 6,
+                                        paddingVertical: 4,
+                                        borderRadius: 4,
+                                        shadowColor: '#000',
+                                        shadowOpacity: 0.2,
+                                        shadowRadius: 4,
+                                        elevation: 3,
+                                    }}>
+                                        {item.stacks.map((e, i) => (
+                                            <HStack key={i}>
+                                                <View
+                                                    className="w-4 h-4 rounded-sm items-center mx-5"
+                                                    style={{ backgroundColor: e.color }}
+                                                />
+                                                <Text key={i} className="text-md font-bold">
+                                                    {toDotNumberUnit(e.value)}
+                                                </Text>
+                                            </HStack>
+                                        ))}
+                                    </View>
+                                )}
+                            />
+                            <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 10 }}>
+                                {[
+                                    { color: '#80c7fd', label: 'Doanh thu tiêu thụ kế hoạch' },
+                                    { color: '#008FFB', label: 'Doanh thu tiêu thụ thực hiện' },
+                                    { color: '#80f1cb', label: 'Doanh thu phát hành kế hoạch' },
+                                    { color: '#00E396', label: 'Doanh thu phát hành thực hiện' },
+                                ].map((item, index) => (
+                                    <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
+                                        <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
+                                        <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
+                                    </View>
+                                ))}
+                            </View>
+                        </VStack>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                Tỷ lệ Doanh thu/Phát hành (%)
+                            </Text>
+                            <BarChart
+                                showValuesAsTopLabel
+                                showFractionalValues
+                                height={300}
+                                dashWidth={50}
+                                width={300}
+                                barWidth={50}
+                                rotateLabel
+                                noOfSections={4}
+                                stepValue={400}
+                                maxValue={1700}
+                                stackData={groupStack2ChartOptions}
+                                renderTooltip={(item) => (
+                                    <View style={{
+                                        backgroundColor: 'white',
+                                        paddingHorizontal: 6,
+                                        paddingVertical: 4,
+                                        borderRadius: 4,
+                                        shadowColor: '#000',
+                                        shadowOpacity: 0.2,
+                                        shadowRadius: 4,
+                                        elevation: 3,
+                                    }}>
+                                        {item.stacks.map((e, i) => (
+                                            <HStack key={i}>
+                                                <View
+                                                    className="w-4 h-4 rounded-sm items-center mx-5"
+                                                    style={{ backgroundColor: e.color }}
+                                                />
+                                                <Text className="text-md font-bold">
+                                                    {e.value.toString().slice(0, 2)},{e.value.toString().slice(2)}%
+                                                </Text>
+                                            </HStack>
+                                        ))}
+                                    </View>
+                                )}
+                            />
+                            <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 10 }}>
+                                {[
+                                    { color: '#d00000', label: 'Tỷ lệ DT/PH kế hoạch' },
+                                    { color: '#ffba0a', label: 'Tỷ lệ DT/PH thực hiện' },
+
+                                ].map((item, index) => (
+                                    <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
+                                        <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
+                                        <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
+                                    </View>
+                                ))}
+                            </View>
+                        </VStack>
+                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                            <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                Trả thưởng
+                            </Text>
+                            <BarChart
+                                showLine
+                                lineConfig={{
+                                    color: "#80f1cb", // Màu xanh cho line
+                                    thickness: 3,
+                                    curved: true,
+                                    dataPointsColor: "#80f1cb", // Màu của chấm
+                                    dataPointsWidth: 20, // Kích thước của chấm
+                                }}
                                 verticalLinesHeight={20}
                                 showValuesAsTopLabel
                                 showFractionalValues
                                 height={300}
-                                //  dashWidth={60}
-                                width={350}
-                                barWidth={30}
-                                autoCenterTooltip={true}
-                                stepValue={1}
-                                maxValue={4}
-                                data={groupStackAgencyChartOptions}
-                                renderTooltip={(item, index) => {
-                                    return (
-                                        <VStack style={{
-                                            marginBottom: -40,
-                                            marginLeft: -10,
-                                            backgroundColor: 'white',
-                                            paddingHorizontal: 8,
-                                            paddingVertical: 6,
-                                            borderRadius: 6,
-                                            shadowColor: '#000',
-                                            shadowOffset: { width: 0, height: 2 },
-                                            shadowOpacity: 0.2,
-                                            shadowRadius: 4,
-                                            elevation: 5,
-                                        }}>
-                                            <Text className="text-black font-bold">
-                                                {item.value} triệu đồng
-                                            </Text>
-                                        </VStack>
-                                    );
-                                }}
+                                dashWidth={80}
+                                width={300}
+                                barWidth={80}
+                                rotateLabel
+                                noOfSections={4}
+                                //  yAxisLabelTexts={["Tỷ đồng"]}
+                                stepValue={300}
+                                maxValue={2700}
+                                data={column4ChartOptions} // Dữ liệu cột chính
+                                lineData={column4ChartOptions2} // Dữ liệu đường
+                                renderTooltip={(item) => (
+                                    <View style={{
+                                        backgroundColor: 'white',
+                                        paddingHorizontal: 6,
+                                        paddingVertical: 4,
+                                        borderRadius: 4,
+                                        shadowColor: '#000',
+                                        shadowOpacity: 0.2,
+                                        shadowRadius: 4,
+                                        elevation: 3,
+                                    }}>
+                                        {column4ChartOptions.map((e, i) => (
+                                            item.value === e.value ? (
+                                                <HStack key={`bar-${i}`}>
+                                                    <View style={{ width: 16, height: 16, backgroundColor: e.frontColor, borderRadius: 4, marginRight: 8 }} />
+                                                    <Text className="text-md font-bold">
+                                                        {e.value.toLocaleString()} tỷ
+                                                    </Text>
+                                                </HStack>
+                                            ) : null
+                                        ))}
+
+                                        {/* Hiển thị dữ liệu line */}
+                                        {column4ChartOptions2.map((e, i) => (
+                                            item.id === e.id ? (
+                                                <HStack key={`line-${i}`}>
+                                                    <View style={{ width: 16, height: 16, backgroundColor: e.frontColor, borderRadius: 4, marginRight: 8 }} />
+                                                    <Text className="text-md font-bold">
+                                                        {e.value.toLocaleString()} tỷ
+                                                    </Text>
+                                                </HStack>
+                                            ) : null
+                                        ))}
+                                    </View>
+                                )}
                             />
+
+                            <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 15 }}>
+                                {[
+                                    { color: '#008FFB', label: 'Thực hiện' },
+                                    { color: '#00E396', label: 'Kế hoạch' },
+                                ].map((item, index) => (
+                                    <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 10 }}>
+                                        <View style={{ width: 16, height: 16, backgroundColor: item.color, borderRadius: 4 }} />
+                                        <Text style={{ marginLeft: 6, fontSize: 12, color: 'gray' }}>{item.label}</Text>
+                                    </View>
+                                ))}
+                            </View>
                         </VStack>
+                    </VStack>}
+                    {
+                        isAction && <VStack className="gap-5">
+                            <HStack className=" bg-white shadow rounded-sm p-5 gap-2">
+                                <CmInput
+                                    isReadOnly={isLoading}
+                                    className="flex-1"
+                                    type="select"
+                                    isRequired={true}
+                                    onInputChange={(value: string) => {
+                                        setFilter((prev) => {
+                                            const updatedFilter = { ...prev, year: value };
+                                            console.log("Updated filter:", updatedFilter);
+                                            return updatedFilter;
+                                        });
 
+                                        onFilter({ id: filter.id, year: value }); // Gọi hàm lọc ngay sau khi cập nhật
+                                    }}
+                                    options={listYear?.map((e) => ({
+                                        label: e.name,
+                                        value: e.id,
+                                    }))}
+                                    inputText={filter.year ?? ""}
+                                />
 
-                        <VStack className="bg-white shadow rounded-md w-full">
-                            <HStack className="items-center justify-center w-full">
-                                <Text className="text-md tsm:text-xl text-slate-800 font-bold text-center pt-5">
-                                    THÔNG TIN THUẾ ĐẠI LÝ ĐÃ NỘP
-                                </Text>
+                                <CmInput
+                                    isReadOnly={isLoading}
+                                    className="flex-1"
+                                    type="select"
+                                    isRequired={true}
+                                    onInputChange={function (value: string): void {
+                                        setFilter((prev) => {
+                                            const updatedFilter = { ...prev, id: value };
+                                            console.log("Updated filter:", updatedFilter);
+                                            return updatedFilter;
+                                        });
+
+                                        onFilter({ id: value, year: filter.year }); // Gọi hàm lọc ngay sau khi cập nhật
+                                    }}
+                                    options={listAgency?.map((e) => ({
+                                        label: e.name,
+                                        value: e.id,
+                                    }))}
+                                    inputText={filter.id ?? ""}
+                                />
                             </HStack>
-                            <BarChart
-                                horizontal
-                                verticalLinesHeight={20}
-                                showValuesAsTopLabel
-                                showFractionalValues
-                                height={300}
-                                //  dashWidth={60}
-                                width={350}
-                                barWidth={30}
-                                autoCenterTooltip={true}
-                                stepValue={10}
-                                maxValue={70}
-                                data={groupStackAgency2ChartOptions}
-                                renderTooltip={(item, index) => {
-                                    return (
-                                        <VStack style={{
-                                            marginBottom: -40,
-                                            marginLeft: -10,
-                                            backgroundColor: 'white',
-                                            paddingHorizontal: 8,
-                                            paddingVertical: 6,
-                                            borderRadius: 6,
-                                            shadowColor: '#000',
-                                            shadowOffset: { width: 0, height: 2 },
-                                            shadowOpacity: 0.2,
-                                            shadowRadius: 4,
-                                            elevation: 5,
-                                        }}>
-                                            <Text className="text-black font-bold">
-                                                {item.value} triệu đồng
-                                            </Text>
+                            <Text className="flex-1 text-base">Đơn vị tính: Triệu đồng</Text>
+                            <View className="flex flex-col sm:flex-row sm:space-x-6 space-y-3 sm:space-y-0">
+                                <FlatList
+                                    scrollEnabled={false}
+                                    data={blockAgency}
+                                    keyExtractor={(item, index) => index.toString()}
+                                    renderItem={({ item }) => (
+                                        <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                                            <Text className={`text-3xl font-bold text-center ${item.c}`}>{item.a}</Text>
+                                            <Text className={`text-2xl font-semibold text-center ${item.c}`}>{item.b}</Text>
                                         </VStack>
-                                    );
-                                }}
-                            />
+                                    )}
+                                    ItemSeparatorComponent={() => <View className="h-4" />} // Thêm khoảng cách giữa các item
+                                    horizontal={false}
+                                />
+                            </View>
+                            <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                                <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                    DOANH SỐ TIÊU THỤ
+                                </Text>
+                                <BarChart
+                                    verticalLinesHeight={20}
+                                    showValuesAsTopLabel
+                                    showFractionalValues
+                                    height={350}
+                                    dashWidth={80}
+                                    width={300}
+                                    data={columnAgencyChartOptions}
+                                    barWidth={50}
+                                    autoCenterTooltip={true}
+                                    stepValue={2000}
+                                    maxValue={15000}
+                                    renderTooltip={(item, index) => {
+                                        return (
+                                            <VStack style={{
+                                                marginBottom: -100,
+                                                marginLeft: -6,
+                                                backgroundColor: '#ffffffff',
+                                                paddingHorizontal: 6,
+                                                paddingVertical: 4,
+                                                borderRadius: 4,
+                                            }}
+                                            >
+                                                <Text>{item.value} triệu đồng</Text>
+                                            </VStack>
+                                        );
+                                    }}
+                                />
+                            </VStack>
+
+                            <View className="flex flex-col flex-1 p-4 gap-2 justify-start items-center  bg-white shadow rounded-md ">
+                                <View className="flex flex-col flex-1 sm:space-y-0 p-5 w-full justify-center bg-indigo-50 shadow rounded-md">
+                                    <Text className="text-5xl text-indigo-800 font-semibold text-center">{ratio} %</Text>
+                                    <Text className="text-lg text-indigo-800 font-medium text-center">TỈ LỆ TIÊU THỤ SO VỚI NĂM TRƯỚC</Text>
+                                </View>
+                                <View className="flex flex-col flex-1 sm:space-y-0 p-5 w-full justify-center bg-gray-100 shadow rounded-md">
+                                    <Text className="text-5xl text-slate-500 font-semibold text-center">{total / 1000000000} Tỷ</Text>
+                                    <Text className="text-lg text-slate-500 font-medium text-center">TỔNG DOANH SỐ TIÊU THỤ</Text>
+                                </View>
+                            </View>
+                            <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                                <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                    DOANH SỐ VÉ NHẬN BÁN
+                                </Text>
+                                <LineChart
+                                    // isAnimated
+                                    initialSpacing={10}
+                                    data={lineAgencyChartOptions}
+                                    spacing={100}
+                                    height={300}
+                                    textColor1="black"
+                                    stepValue={2000}
+                                    maxValue={10000}
+                                    textFontSize={13}
+                                    width={300}
+                                    thickness={5}
+                                    color='#2ba0fc'
+                                    renderTooltip={(item, index) => {
+                                        if (!item || !item.value) return null; // Kiểm tra dữ liệu hợp lệ trước khi hiển thị tooltip
+                                        return (
+                                            <View
+                                                style={{
+                                                    position: "absolute",
+                                                    top: -40, // Điều chỉnh vị trí hiển thị tooltip
+                                                    left: -20,
+                                                    backgroundColor: "#fff",
+                                                    paddingHorizontal: 8,
+                                                    paddingVertical: 4,
+                                                    borderRadius: 4,
+                                                    shadowColor: "#000",
+                                                    shadowOffset: { width: 0, height: 2 },
+                                                    shadowOpacity: 0.2,
+                                                    shadowRadius: 4,
+                                                    elevation: 5, // Đổ bóng trên Android
+                                                }}
+                                            >
+                                                <Text className="text-black font-bold">
+                                                    {item.value.toFixed(2)} triệu đồng
+                                                </Text>
+                                            </View>
+                                        );
+                                    }}
+                                />
+                            </VStack>
+                            <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                                <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                    DOANH SỐ VÉ NHẬN BÁN (3 năm gần nhất)
+                                </Text>
+                                <LineChart
+                                    initialSpacing={10}
+                                    data={lineAgency1ChartOptions} // Line 1 (Solid)
+                                    data2={lineAgency2ChartOptions} // Line 2 (Dashed)
+                                    data3={lineAgency3ChartOptions} // Line 3 (Dashed)
+                                    // hideDataPoints
+                                    spacing={100}
+                                    height={300}
+                                    textColor1="black"
+                                    stepValue={2000}
+                                    maxValue={10000}
+                                    textFontSize={13}
+                                    width={300}
+                                    thickness={5}
+                                    color='#2ba0fc' // Màu line chính
+                                    // data2Thickness={3} // Độ dày của line 2
+                                    //  data3Thickness={3} // Độ dày của line 3
+                                    //  data2Color='#00ff96' // Màu của line 2
+                                    //  data3Color='#ff4560' // Màu của line 3
+                                    // data2StrokeDashArray={[10, 5]} // Cấu hình nét đứt cho line 2
+                                    //   data3StrokeDashArray={[10, 5]} // Cấu hình nét đứt cho line 3
+                                    strokeDashArray2={[10, 5]}
+                                    strokeDashArray3={[10, 5]}
+                                    color2="#00ff96"
+                                    color3="#febc42"
+                                    renderTooltip2={(item, index) => {
+                                        console.log(item);
+
+                                        //  if (!item || !item.value) return null; // Kiểm tra dữ liệu hợp lệ trước khi hiển thị tooltip
+                                        return (
+                                            <View
+                                                style={{
+                                                    position: "absolute",
+                                                    top: -40, // Điều chỉnh vị trí hiển thị tooltip
+                                                    left: -20,
+                                                    backgroundColor: "#fff",
+                                                    paddingHorizontal: 8,
+                                                    paddingVertical: 4,
+                                                    borderRadius: 4,
+                                                    shadowColor: "#000",
+                                                    shadowOffset: { width: 0, height: 2 },
+                                                    shadowOpacity: 0.2,
+                                                    shadowRadius: 4,
+                                                    elevation: 5, // Đổ bóng trên Android
+                                                }}
+                                            >
+                                                <Text className="text-black font-bold">
+                                                    {item.value.toFixed(2)} triệu đồng
+                                                </Text>
+                                            </View>
+                                        );
+                                    }}
+                                />
+
+                            </VStack>
+                            <VStack className="items-center gap-2 bg-white shadow rounded-md p-5">
+                                <Text className="text-md tsm:text-xl text-slate-800 font-bold">
+                                    THÔNG TIN ĐỔI VÉ TRÚNG THƯỞNG
+                                </Text>
+                                <BarChart
+                                    verticalLinesHeight={20}
+                                    showValuesAsTopLabel
+                                    showFractionalValues
+                                    height={350}
+                                    dashWidth={80}
+                                    width={300}
+                                    data={columnAgencyChart2Options}
+                                    barWidth={50}
+                                    autoCenterTooltip={true}
+                                    stepValue={400}
+                                    maxValue={1600}
+                                    renderTooltip={(item, index) => {
+                                        return (
+                                            <VStack style={{
+                                                marginBottom: -100,
+                                                marginLeft: -6,
+                                                backgroundColor: '#ffffffff',
+                                                paddingHorizontal: 6,
+                                                paddingVertical: 4,
+                                                borderRadius: 4,
+                                            }}
+                                            >
+                                                <Text>{item.value} triệu đồng</Text>
+                                            </VStack>
+                                        );
+                                    }}
+                                />
+                            </VStack>
+                            <VStack className="bg-white shadow rounded-md w-full">
+                                <HStack className="items-center justify-center w-full">
+                                    <Text className="text-md tsm:text-xl text-slate-800 font-bold text-center pt-5">
+                                        THÔNG TIN UQTT
+                                    </Text>
+                                </HStack>
+                                <BarChart
+                                    horizontal
+                                    verticalLinesHeight={20}
+                                    showValuesAsTopLabel
+                                    showFractionalValues
+                                    height={300}
+                                    //  dashWidth={60}
+                                    width={350}
+                                    barWidth={30}
+                                    autoCenterTooltip={true}
+                                    stepValue={1}
+                                    maxValue={4}
+                                    data={groupStackAgencyChartOptions}
+                                    renderTooltip={(item, index) => {
+                                        return (
+                                            <VStack style={{
+                                                marginBottom: -40,
+                                                marginLeft: -10,
+                                                backgroundColor: 'white',
+                                                paddingHorizontal: 8,
+                                                paddingVertical: 6,
+                                                borderRadius: 6,
+                                                shadowColor: '#000',
+                                                shadowOffset: { width: 0, height: 2 },
+                                                shadowOpacity: 0.2,
+                                                shadowRadius: 4,
+                                                elevation: 5,
+                                            }}>
+                                                <Text className="text-black font-bold">
+                                                    {item.value} triệu đồng
+                                                </Text>
+                                            </VStack>
+                                        );
+                                    }}
+                                />
+                            </VStack>
+
+
+                            <VStack className="bg-white shadow rounded-md w-full">
+                                <HStack className="items-center justify-center w-full">
+                                    <Text className="text-md tsm:text-xl text-slate-800 font-bold text-center pt-5">
+                                        THÔNG TIN THUẾ ĐẠI LÝ ĐÃ NỘP
+                                    </Text>
+                                </HStack>
+                                <BarChart
+                                    horizontal
+                                    verticalLinesHeight={20}
+                                    showValuesAsTopLabel
+                                    showFractionalValues
+                                    height={300}
+                                    //  dashWidth={60}
+                                    width={350}
+                                    barWidth={30}
+                                    autoCenterTooltip={true}
+                                    stepValue={10}
+                                    maxValue={70}
+                                    data={groupStackAgency2ChartOptions}
+                                    renderTooltip={(item, index) => {
+                                        return (
+                                            <VStack style={{
+                                                marginBottom: -40,
+                                                marginLeft: -10,
+                                                backgroundColor: 'white',
+                                                paddingHorizontal: 8,
+                                                paddingVertical: 6,
+                                                borderRadius: 6,
+                                                shadowColor: '#000',
+                                                shadowOffset: { width: 0, height: 2 },
+                                                shadowOpacity: 0.2,
+                                                shadowRadius: 4,
+                                                elevation: 5,
+                                            }}>
+                                                <Text className="text-black font-bold">
+                                                    {item.value} triệu đồng
+                                                </Text>
+                                            </VStack>
+                                        );
+                                    }}
+                                />
+                            </VStack>
+
+
                         </VStack>
-
-
-                    </VStack>
-                }
-            </ScrollView>}
-        </VStack>
+                    }
+                </ScrollView>}
+            </VStack>
+        </View>
     )
 }
 export default HomeScreen;

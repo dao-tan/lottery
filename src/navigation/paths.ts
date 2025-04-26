@@ -4,6 +4,7 @@ export const enum Paths {
   Feedback = 'Feedback',
   SignUp = 'SignUp',
   Home = 'Home',
+  Dashboard = 'Dashboard',
   OtpScreen = 'OtpScreen',
   ProfileDetailScreen = 'ProfileDetailScreen',
   DetailPrizeStructure = 'DetailPrizeStructure',

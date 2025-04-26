@@ -178,6 +178,7 @@ import CreateRequestDestroyTicketOrder from "../src/screens/request-destroy-tick
 import { CreateTicketTransferStorageOrderScreen } from "../src/screens/ticket-transfer-expertise-order/create-ticket-transfer-storage-order";
 import AgencyTicketPrintingStockOutScreen from "@/src/screens/agency-ticket-printing-stock-out/agencyTicketPrintingStockOutScreen";
 import DetailAgencyTicketPrintingStockOutScreen from "@/src/screens/agency-ticket-printing-stock-out/detailAgencyTicketPrintingStockOutScreen";
+import HomeScreen from "../src/screens/home/home-screen";
 
 export const navigationRef = createNavigationContainerRef();
 
@@ -260,6 +261,7 @@ function MainAppComponent() {
 
                                         <Stack.Screen component={SignUp} name={Paths.SignUp} />
                                         <Stack.Screen component={BottomTab} name={Paths.Home} />
+                                        <Stack.Screen component={HomeScreen} name={Paths.Dashboard} />
                                         <Stack.Screen component={OtpScreen} name={Paths.OtpScreen} />
                                         <Stack.Screen component={ProfileDetailScreen} name={Paths.ProfileDetailScreen} />
                                         <Stack.Screen component={DetailPrizeStructure} name={Paths.DetailPrizeStructure} />
