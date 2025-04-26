@@ -552,7 +552,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                                 >
                                                     {t('lottery.numberTreeTicket')}: {rowNumber.rowNumber}
                                                 </Text>
-                                                {rowNumber.prefixNumbers.map((e) => <Text
+                                                {rowNumber.prefixNumbers.map((e, i) => <Text key={i}
                                                     className="text-typography-900 text-base font-medium"
                                                     numberOfLines={2}
                                                     ellipsizeMode="tail"
