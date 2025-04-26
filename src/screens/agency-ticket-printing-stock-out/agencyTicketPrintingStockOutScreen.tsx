@@ -44,6 +44,7 @@ import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { useTicketPrintingStockOut } from "@/src/hooks/domain/ticket-printing-stock-out/useTicketPrintingStockOut";
 import { useAgency } from "@/src/hooks/domain/agency/use-agency";
 import CustomAlertDialog from '@/src/components/ui/custom_dialog/custom_dialog';
+import { toDotNumberUnit } from '@/src/common/util/util';
 
 const AgencyTicketPrintingStockOutScreen = () => {
     // @ ------------------ States ------------------ @ //
@@ -203,13 +204,13 @@ const AgencyTicketPrintingStockOutScreen = () => {
                                                 >
                                                     {t('lottery.deliveryDate')}: {item?.ticketPrintingStockOutDate ? moment(item?.ticketPrintingStockOutDate).format('DD/MM/yyyy') : '_'}
                                                 </Text> */}
-                                                <Text
+                                                {/* <Text
                                                     className="text-md"
                                                     numberOfLines={1} // Single line with ellipses
                                                     ellipsizeMode="tail"
                                                 >
                                                     {t('lottery.distributionPlan')}: {item?.ticketDistributionPlanId ? item.ticketDistributionPlanId : '_'}
-                                                </Text>
+                                                </Text> */}
                                                 <Text
                                                     className="text-md"
                                                     numberOfLines={1} // Single line with ellipses
@@ -224,8 +225,50 @@ const AgencyTicketPrintingStockOutScreen = () => {
                                                 >
                                                     {t('lottery.rewardDate')}: {item?.rewardDate ? moment(item.rewardDate).format('DD/MM/yyyy') : '_'}
                                                 </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.agencyCode')}: {item?.businessAgencyId ? item.businessAgencyId : '_'}
+                                                </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.agencyName')}: {item?.businessAgencyName ? item.businessAgencyName : '_'}
+                                                </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.address')}: {item?.businessAgencyAddress ? item.businessAgencyAddress : '_'}
+                                                </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.ticketBranch')}: {item?.totalTicketTree ?  toDotNumberUnit(item.totalTicketTree) : '_'}
+                                                </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.qtyTicketEachBranch')}: {(item?.totalTicket / item?.totalTicketTree) ?  toDotNumberUnit(item?.totalTicket / item?.totalTicketTree) : '_'}
+                                                </Text>
+                                                <Text
+                                                    className="text-md"
+                                                    numberOfLines={1} // Single line with ellipses
+                                                    ellipsizeMode="tail"
+                                                >
+                                                    {t('lottery.qtyTicketReceive')}: {item?.totalTicket ?  toDotNumberUnit(item.totalTicket) : '_'}
+                                                </Text>
     
-                                                <HStack className="justify-between" space="md" reversed={false} >
+                                                {/* <HStack className="justify-between" space="md" reversed={false} >
                                                     <Box
                                                         className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW'
                                                             ? "bg-gray-700" : item.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
@@ -238,7 +281,7 @@ const AgencyTicketPrintingStockOutScreen = () => {
                                                             }
                                                         </Text>
                                                     </Box>
-                                                </HStack>
+                                                </HStack> */}
                                             </VStack>
                                         </Pressable>
                                     );

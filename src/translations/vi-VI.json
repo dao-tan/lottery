@@ -667,7 +667,8 @@
       "winningTicketsAreNotEligibleForPayout": "Vé trúng thưởng không đủ điều kiện trả thưởng",
       "winningTicketsActuallyPayOut": "Vé trúng thưởng thực chi trả thưởng",
       "personalIncomeTaxWinners": "Thuế thu nhập cá nhân người trúng thưởng",
-      "agencyOverview": "Tổng quan"
+      "agencyOverview": "Tổng quan",
+      "treeTicketId": "Mã số cây vé"
     },
     "com": {
       "redundant": "Thừa",

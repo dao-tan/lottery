@@ -1,3 +1,4 @@
+import { toDotNumberUnit } from "@/src/common/util/util";
 import { CmActivity } from "@/src/components/system/activity/activity";
 import { CmDocument } from "@/src/components/system/document/document";
 import CmProcess from "@/src/components/system/system-approval-list/cm-process";
@@ -242,7 +243,6 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                 }
             });
             var details = mergedDetails.sort((a, b) => a.rowNumber - b.rowNumber);
-            console.log('details', details);
             setDetails(details);
             setTicketPrintingStockOut(ticketPrintingStockOutRes);
 
@@ -252,7 +252,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
         prefixDetails: string[],
         prefixName: string,
         numberPrefixName?: string
-    ): string => {
+    ): string => {  
         if (!prefixDetails) {
             return '';
         }
@@ -343,7 +343,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                                     }
                                                 }} /> : null}
 
-                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                        <VStack className="px-1 py-2 justify-between gap-3" space="sm">
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
                                                 numberOfLines={2}
@@ -463,7 +463,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                                 {t('lottery.createdDate')}: {ticketPrintingStockOut?.createDate ? moment(ticketPrintingStockOut?.createDate).format('DD/MM/yyyy HH:mm') : '_'}
                                             </Text> */}
 
-                                            <HStack className="justify-between" space="md" reversed={false} >
+                                            {/* <HStack className="justify-between" space="md" reversed={false} >
                                                 <Box
                                                     className={`border border-border-300 rounded-lg  py-2 px-5 ${ticketPrintingStockOut.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_NEW'
                                                         ? "bg-primary-500" : ticketPrintingStockOut.statusId === 'TICKET_PRINTING_STOCK_OUT_STATUS_DONE' ? "bg-green-600"
@@ -476,7 +476,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                                         }
                                                     </Text>
                                                 </Box>
-                                            </HStack>
+                                            </HStack> */}
                                         </VStack>
                                     </VStack>
 
@@ -489,7 +489,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                             </Text>
                                         </HStack>
                                         <Divider />
-                                        <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
+                                        <VStack className="px-1 py-2 justify-between gap-3" space="sm">
                                             <Text
                                                 className="text-typography-900 text-base font-medium"
                                                 numberOfLines={2}
@@ -511,7 +511,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                                 numberOfLines={2}
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.ticketBranch')}: {ticketPrintingStockOut.totalTicketTree}
+                                                {t('lottery.ticketBranch')}: {toDotNumberUnit(ticketPrintingStockOut.totalTicketTree)}
                                             </Text>
 
                                             <Text
@@ -519,7 +519,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                                 numberOfLines={2}
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.qtyTicketEachBranch')}: {calculateTicketEachBranch(ticketPrintingStockOut)}
+                                                {t('lottery.qtyTicketEachBranch')}: {toDotNumberUnit(ticketPrintingStockOut?.totalTicket / ticketPrintingStockOut?.totalTicketTree)}
                                             </Text>
 
                                             <Text
@@ -527,7 +527,7 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                                 numberOfLines={2}
                                                 ellipsizeMode="tail"
                                             >
-                                                {t('lottery.qtyTicketReceive')}: {ticketPrintingStockOut.totalTicketTree}
+                                                {t('lottery.qtyTicketReceive')}: {toDotNumberUnit(ticketPrintingStockOut.totalTicket)}
                                             </Text>
 
                                         </VStack>
@@ -550,14 +550,14 @@ const DetailAgencyTicketPrintingStockOutScreen = ({ route }: { route: RouteProp<
                                                     numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.numberTreeTicket')}: {rowNumber.rowNumber}
+                                                    {t('lottery.treeTicketId')}: {rowNumber.numberPrefixCode}
                                                 </Text>
                                                 {rowNumber.prefixNumbers.map((e, i) => <Text key={i}
                                                     className="text-typography-900 text-base font-medium"
                                                     numberOfLines={2}
                                                     ellipsizeMode="tail"
                                                 >
-                                                    {t('lottery.prefixNumber', { number: e.numberIndex })}: {getFormattedDetails(e.numberPrefixDetails, e.numberPrefixName, e.numberPrefixName)}
+                                                    {t('lottery.prefixNumber', { number: e.numberIndex })}: {getFormattedDetails(e.numberPrefixDetails, e.numberPrefixName, rowNumber.numberPrefixName)}
                                                 </Text>)}
 
                                                 {/* <Text
