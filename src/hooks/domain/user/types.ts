@@ -71,12 +71,19 @@ export interface UserRes {
     reportToUserId?: string ;
     jobTitleName?: string ;
     isSale?: boolean;
-department?:DepartmentRes
+    department?: DepartmentRes;
+    systemDepartments?: DepartmentRes[];
+    systemJobTitles?: JobTitleRes[];
+    jobTitle?: JobTitleRes;
 }
 export interface DepartmentRes {
     departmentName?: string | null;
     departmentId?: string | null;
 
+}
+export interface JobTitleRes {
+    jobTitleName?: string | null;
+    jobTitleId?: string | null;
 }
 export interface UserReq {
     id: string;

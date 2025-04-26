@@ -75,12 +75,12 @@ const bottomTabs = [
     screen: <AgencyOverviewScreen />,
     permission: 'nav.agency', // Requires `nav.agency` permission
   },
-  {
-    icon: MessageCircle,
-    label: t('lottery.agency'),
-    screen: <AgencyScreen />,
-    permission: 'nav.agency', // Requires `nav.agency` permission
-  },
+  // {
+  //   icon: MessageCircle,
+  //   label: t('lottery.agency'),
+  //   screen: <AgencyScreen />,
+  //   permission: 'nav.agency', // Requires `nav.agency` permission
+  // },
 
   {
     icon: PrinterIcon,
@@ -173,7 +173,7 @@ const BottomTab = () => {
       !tab.permission || // Include if no specific permission is required
       menuPermissions?.some((permission) => permission.title === tab.permission)
   );
-  const [activeTab, setActiveTab] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<string>(t('lottery.another'));
 
   useEffect(() => {
     if (filteredTabs.length > 0 && !activeTab) {
@@ -218,8 +218,6 @@ const BottomTab = () => {
     navigation.navigate(Paths.ProfileDetailScreen, { userDetailRes })
   }
   const navigatorToDashboard = () => {
-    console.log('aaa');
-
     navigation.navigate(Paths.Dashboard,)
   }
   return (
@@ -234,31 +232,45 @@ const BottomTab = () => {
       />
       {isCurrentUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCurrentUserError) ? <Refresh onPress={refetch} /> : <Pressable onPress={() => userRes ? navigationToProfileDetail(userRes.user) : null}>
         <HStack className="justify-between items-center px-5 py-2">
-          <HStack space="md">
-            <Avatar size="md" >
-              <AvatarFallbackText>{userRes?.user.fullName}</AvatarFallbackText>
+          <HStack space="md" className="flex-1">
+            <Avatar size="md">
+              <AvatarFallbackText>{userRes?.user?.fullName}</AvatarFallbackText>
               <AvatarImage
                 source={{
-                  uri: API_URL! + userRes?.user.imageUrl,
+                  uri: API_URL! + userRes?.user?.imageUrl,
                 }}
               />
             </Avatar>
 
-            <VStack>
-              <Text className="text-lg font-semibold">{userRes?.user.fullName}</Text>
-              <Text>{userRes?.agencyName ?? userRes.user.jobTitleName ?? userRes.user.email}</Text>
+            <VStack style={{ maxWidth: '70%' }}>
+              <Text
+                className="text-lg font-semibold text-black"
+                numberOfLines={1}
+                ellipsizeMode="tail"
+              >
+                {`${t('lottery.hi')}, ${userRes?.user?.fullName ?? ''}`}
+              </Text>
+              <Text
+                numberOfLines={1}
+                ellipsizeMode="tail"
+                className="text-base text-black"
+              >
+                {userRes?.agencyName ?? userRes.user?.jobTitle?.jobTitleName ?? userRes.user?.email}
+              </Text>
             </VStack>
           </HStack>
+
           <HStack space="md">
             <Pressable onPress={navigatorToDashboard} className="p-3 rounded-xl border border-border-300">
               <Icon as={PieChartIcon} className="text-typography-800 w-6 h-6" />
             </Pressable>
 
-            <Pressable className="p-3 rounded-xl border border-border-300">
+            {/* <Pressable className="p-3 rounded-xl border border-border-300">
               <Icon as={BellIcon} className="text-typography-800 w-6 h-6" />
-            </Pressable>
+            </Pressable> */}
           </HStack>
         </HStack>
+
       </Pressable>}
       <Box className="flex-1">{activeScreen}</Box>
       <Box className="p-4 items-center w-full flex border-t border-outline-50">

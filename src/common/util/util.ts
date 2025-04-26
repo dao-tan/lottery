@@ -125,4 +125,4 @@ export function timestampToUTCDate(timestamp: number): Date {
         new Date(timestamp).getUTCSeconds()
     ));
 }
-export const versionNumber: string = "1.2.8";
+export const versionNumber: string = "1.2.11";

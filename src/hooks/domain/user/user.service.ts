@@ -4,8 +4,10 @@ import { UserReq, UserRes } from './types';
 import {Response} from '../../response.types'
 export const UserServices = {
 async getUserCurrent ()  {
-    const response = await apiClient.get<Response<{ isAuthenticated: boolean; user: UserRes, agencyName?:string }>>(`/api/auth/GetCurrentUser`);
-    return {user: response.data.data.user, isAuthenticated: response.data.data.isAuthenticated, agencyName: response.data.data.agencyName};
+        const response = await apiClient.get<Response<{ user: UserRes, agencyName?: string }>>(`/api/current-user`);
+        console.log(response.data.data.user);
+
+    return {user: response.data.data.user, agencyName: response.data.data.agencyName};
 },
 
     async userEdit(id: string, req: UserReq) {

@@ -18,6 +18,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
+import DashboardOptions from "../../components/ui/dashboard/dash-board-option";
 
 const AgencyOverviewScreen = () => {
     const { useGetMenuPage } = useMenuPage();
@@ -102,7 +103,8 @@ const AgencyOverviewScreen = () => {
             icon: LucideGanttChart,
             label: t('lottery.ticketReturnByZoneAfterCountingCurrentAgencyReport'),
             path: Paths.TicketReturnAtZoneAfterCountingCurrentAgencyReport,
-            link: "/ticket-return-by-zone-after-counting-current-agency-report"
+            link: '/ticket-return-by-zone-after-counting-current-agency-report'
+
         },
     ];
     const filteredOptions = filterOptionsBasedOnPermissions({
@@ -148,95 +150,6 @@ const AgencyOverviewScreen = () => {
 };
 
 
-const DashboardOptions = ({
-    options,
-    title,
-}: {
-    options: { icon: LucideIcon; label: string; path: keyof RootStackParamList }[];
-    title?: string;
-}) => {
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const navigate = (path: keyof RootStackParamList) => {
-        if (path == null) return;
-        navigation.navigate(path);
-    };
-
-    return (
-        <Box className="rounded-xl border border-border-300 p-5 relative">
-            {title && <Text className="font-bold text-base text-black">{title}</Text>}
-
-            {/* Khu vực lưới 2x2 */}
-            <Box style={{ position: 'relative', height: 300 }}>
-                {/* Đường kẻ dọc */}
-                <View
-                    style={{
-                        position: 'absolute',
-                        top: 0,
-                        bottom: 0,
-                        left: '50%',
-                        width: 1,
-                        backgroundColor: '#E5E7EB',
-                        zIndex: 1,
-                    }}
-                />
-                {/* Đường kẻ ngang */}
-                <View
-                    style={{
-                        position: 'absolute',
-                        left: 0,
-                        right: 0,
-                        top: '50%',
-                        height: 1,
-                        backgroundColor: '#E5E7EB',
-                        zIndex: 1,
-                    }}
-                />
-
-                {/* Grid items */}
-                <Box
-                    style={{
-                        flexDirection: 'row',
-                        flexWrap: 'wrap',
-                        width: '100%',
-                        height: '100%',
-                    }}
-                >
-                    {options.map((e, index) => (
-                        <Box
-                            key={index}
-                            style={{
-                                width: '50%',
-                                height: '50%',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                            }}
-                        >
-                            <Pressable onPress={() => navigate(e.path)}>
-                                <VStack className="items-center gap-2">
-                                    <Box className="bg-blue-200 p-5 rounded-xl">
-                                        <Icon
-                                            as={e.icon}
-                                            size="2xl"
-                                            className="text-primary"
-                                        />
-                                    </Box>
-                                    <Text
-                                        className="text-center text-black"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {e.label}
-                                    </Text>
-                                </VStack>
-                            </Pressable>
-                        </Box>
-                    ))}
-                </Box>
-            </Box>
-        </Box>
-    );
-};
-
 const DashboardOptions2 = ({
     options,
 }: {
@@ -276,7 +189,7 @@ const DashboardOptions2 = ({
                             <Box
                                 style={{
                                     backgroundColor: item.bgColor,
-                                    borderRadius: 16,
+                                    borderRadius: 6,
                                     paddingVertical: 20,
                                     alignItems: "center",
                                     justifyContent: "center",
