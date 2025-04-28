@@ -1,5 +1,3 @@
-import { tap } from "lodash";
-import { setItem } from "../../../common/local_storage";
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
 import { SearchParam } from "../paymen-order/types";

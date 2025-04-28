@@ -49,7 +49,7 @@ import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { cloneDeep } from "lodash";
 import CalendarPicker from "@/src/components/system/calendar/calendar";
 import CurencyInput from "@/src/components/system/curency-input/curency-input";
-import { AxiosError } from "axios";
+
 import { Platform } from 'react-native';
 
 function CreateReturnCountingTicketResult({ route }: {

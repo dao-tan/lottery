@@ -61,7 +61,7 @@ import TicketReturnOrderPopup from "@/src/components/ticket/ticket-check-popup/t
 import { TicketRes } from "@/src/hooks/domain/lottery-tickets/types";
 import { set } from "lodash";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
-import { AxiosError } from "axios";
+
 import { useTicketReward } from "../../hooks/domain/ticket-reward/use-ticket-reward";
 import { Platform } from "react-native";
 

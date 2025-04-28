@@ -315,7 +315,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {new Date(res?.stubsExpertiseStartDate!).toLocaleDateString('vi-VN')} - {new Date(res?.stubsExpertiseEndDate!).toLocaleDateString('vi-VN')}
+                                                {/* {new Date(res?.stubsExpertiseStartDate!).toLocaleDateString('vi-VN')} - {new Date(res?.stubsExpertiseEndDate!).toLocaleDateString('vi-VN')} */}
                                             </Text>
                                         </VStack>
 
@@ -351,7 +351,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                 numberOfLines={1}
                                                 ellipsizeMode="tail"
                                             >
-                                                {res?.ticketTypeName}
+                                                {/* {res?.ticketTypeName} */}
                                             </Text>
                                         </VStack>
                                         <VStack className="flex-1 gap-3">
@@ -364,7 +364,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {res?.ticketTypePriceName}
+                                                {/* {res?.ticketTypePriceName} */}
                                             </Text>
                                         </VStack>
                                     </HStack>
@@ -379,8 +379,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                 numberOfLines={1}
                                                 ellipsizeMode="tail"
                                             >
-                                                {/* {new Intl.NumberFormat('de-DE').format(res?.totalAmount ?? 0)} */}
-                                                {res?.deliveryByName}
+                                                {/* {res?.deliveryByName} */}
                                             </Text>
                                         </VStack>
                                         <VStack className="flex-1 gap-3">
@@ -393,7 +392,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail"
                                             >
-                                                {res?.deliveryByDepartmentName}
+                                                {/* {res?.deliveryByDepartmentName} */}
                                             </Text>
                                         </VStack>
                                     </HStack>
@@ -408,7 +407,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                 numberOfLines={1}
                                                 ellipsizeMode="tail"
                                             >
-                                                {res?.receivedByName}
+                                                {/* {res?.receivedByName} */}
                                             </Text>
                                         </VStack>
                                         <VStack className="flex-1 gap-3">
@@ -421,7 +420,7 @@ const DetailTicketTransferStorageOrderScreen = ({ route }: { route: RouteProp<Ro
                                                 numberOfLines={1} // Limit to 2 lines
                                                 ellipsizeMode="tail" // Add "..." at the end if truncated
                                             >
-                                                {res?.receivedByDepartmentName ?? '_'}
+                                                {/* {res?.receivedByDepartmentName ?? '_'} */}
                                             </Text>
                                         </VStack>
                                     </HStack>
