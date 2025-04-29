@@ -669,7 +669,19 @@
       "winningTicketsActuallyPayOut": "Vé trúng thưởng thực chi trả thưởng",
       "personalIncomeTaxWinners": "Thuế thu nhập cá nhân người trúng thưởng",
       "agencyOverview": "Tổng quan",
-      "treeTicketId": "Mã số cây vé"
+      "treeTicketId": "Mã số cây vé",
+      "searchStatementCode": "Tìm theo mã bảng kê",
+      "sheet": "Tờ",
+      "quantity*": "Số lượng",
+      "total*": "Tổng",
+      "detailCashDepositOrderInternal": "Chi tiết bảng kê nộp tiền nội bộ",
+      "createCashDepositOrderInternal": "Tạo bảng kê nộp tiền nội bộ",
+      "editCashDepositOrderInternal": "Chỉnh sửa bảng kê nộp tiền nội bộ",
+      "detailCashPaymentOrderInternal": "Chi tiết bảng kê chi tiền nội bộ",
+      "createCashPaymentOrderInternal": "Tạo bảng kê chi tiền nội bộ",
+      "editCashPaymentOrderInternal": "Chỉnh sửa bảng kê chi tiền nội bộ",
+      "selectCurrency": "Chọn loại tiền",
+      "genusType": "Loại chi"
     },
     "com": {
       "redundant": "Thừa",

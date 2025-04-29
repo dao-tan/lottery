@@ -179,11 +179,19 @@ export type RootStackParamList = {
   [Paths.DetailSummaryCashDepositOrderInternal]: { id: string };
   [Paths.CreateSummaryCashDepositOrderInternal]: { action: Actions, id?: string };
   [Paths.CreateSummaryCashDepositOrderInternalDetail]: { action: Actions, id?: string, summaryCashDepositOrderInternalId: string };
+
+  [Paths.CashDepositOrderInternalScreen]: undefined;
+  [Paths.DetailCashDepositOrderInternalScreen]: { id: string };
+  [Paths.CreateCashDepositOrderInternalScreen]: { action: Actions, id?: string };
   //Bảng kê Chi tiền - Nội bộ
   [Paths.SummaryCashPaymentOrderInternal]: undefined;
   [Paths.DetailSummaryCashPaymentOrderInternal]: { id: string };
   [Paths.CreateSummaryCashPaymentOrderInternal]: { action: Actions, id?: string };
   [Paths.CreateSummaryCashPaymentOrderInternalDetail]: { action: Actions, id?: string, summaryCashPaymentOrderInternalId: string };
+
+  [Paths.CashPaymentOrderInternalScreen]: undefined;
+  [Paths.DetailCashPaymentOrderInternalScreen]: { id: string };
+  [Paths.CreateCashPaymentOrderInternalScreen]: { action: Actions, id?: string };
   //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
   [Paths.CashTransferFundOrder]: undefined;
   [Paths.DetailCashTransferFundOrder]: { id: string };
