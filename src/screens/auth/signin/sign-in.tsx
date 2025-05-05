@@ -140,7 +140,7 @@ function LoginWithOTP() {
     }} onClose={() => setScannerOpen(false)} />)
   }
   return (
-    <VStack className="">
+    <VStack className="w-full">
       <Image
         source={require("@/assets/images/banner.jpg")}
         className="w-full"
@@ -176,7 +176,7 @@ function LoginWithOTP() {
                 //   }}
                 // />
                 <Input size="xl"
-                  className="text-center border-border-100"
+                  className="w-full text-center border-border-100"
                   style={{ flex: 1 }}
                 >
                   <InputField defaultValue={API_URL}

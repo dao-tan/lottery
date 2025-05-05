@@ -61,20 +61,20 @@ const CashDepositOrderInternalScreen = () => {
     const handleCloseStatus = () => setShowActionsheetStatus(false);
     const { useGetAllCashDepositOrderInternalQuery } = useCashDepositOrderInternal();
     const [localParams, setLocalParams] = useState<{ textSearch?: string, startDate?: string, endDate?: string, statusId?: string, isUsed?: boolean }>({
-            textSearch: null,
-            startDate: startOfMonth,
-            endDate: endOfMonth,
-            statusId: null,
-            isUsed: true
-        });
-    
-        const [params, setParams] = useState<{ textSearch?: string, startDate?: string, endDate?: string, statusId?: string, isUsed?: boolean }>({
-            textSearch: null,
-            startDate: startOfMonth,
-            endDate: endOfMonth,
-            statusId: null,
-            isUsed: true
-        });
+        textSearch: null,
+        startDate: startOfMonth,
+        endDate: endOfMonth,
+        statusId: null,
+        isUsed: true
+    });
+
+    const [params, setParams] = useState<{ textSearch?: string, startDate?: string, endDate?: string, statusId?: string, isUsed?: boolean }>({
+        textSearch: null,
+        startDate: startOfMonth,
+        endDate: endOfMonth,
+        statusId: null,
+        isUsed: true
+    });
     const { data: res, error, isLoading, isError, refetch } = useGetAllCashDepositOrderInternalQuery(
         params,
     );
@@ -92,8 +92,7 @@ const CashDepositOrderInternalScreen = () => {
     }, 500); // Gọi API sau 500ms kể từ lần nhập cuối
 
     const totalTicket = (listOfData: CashDepositOrderInternalRes[]): number => {
-        if (!listOfData)
-        {
+        if (!listOfData) {
             return 0;
         } else {
             return listOfData.reduce(
@@ -163,22 +162,20 @@ const CashDepositOrderInternalScreen = () => {
                                                         {item.deliveryByFullName}
                                                     </Text>
                                                     <Box
-                                                        className={`rounded-lg py-2 px-5 ${
-                                                        item.incomeExpenditureId === 'TKQ' ? 'bg-green-50' :
-                                                        item.incomeExpenditureId === 'RTGNH' ? 'bg-violet-50' :
-                                                        item.incomeExpenditureId === 'TUTCL' ? 'bg-orange-50' :
-                                                        item.incomeExpenditureId === 'TNB' ? 'bg-info-50' : ''
-                                                        }`}
+                                                        className={`rounded-lg py-2 px-5 ${item.incomeExpenditureId === 'TKQ' ? 'bg-green-50' :
+                                                            item.incomeExpenditureId === 'RTGNH' ? 'bg-violet-50' :
+                                                                item.incomeExpenditureId === 'TUTCL' ? 'bg-orange-50' :
+                                                                    item.incomeExpenditureId === 'TNB' ? 'bg-info-50' : ''
+                                                            }`}
                                                     >
                                                         <Text
-                                                        className={`text-md font-medium ${
-                                                            item.incomeExpenditureId === 'TKQ' ? 'text-green-500' :
-                                                            item.incomeExpenditureId === 'RTGNH' ? 'text-violet-500' :
-                                                            item.incomeExpenditureId === 'TUTCL' ? 'text-orange-500' :
-                                                            item.incomeExpenditureId === 'TNB' ? 'text-info-500' : ''
-                                                        }`}
+                                                            className={`text-md font-medium ${item.incomeExpenditureId === 'TKQ' ? 'text-green-500' :
+                                                                item.incomeExpenditureId === 'RTGNH' ? 'text-violet-500' :
+                                                                    item.incomeExpenditureId === 'TUTCL' ? 'text-orange-500' :
+                                                                        item.incomeExpenditureId === 'TNB' ? 'text-info-500' : ''
+                                                                }`}
                                                         >
-                                                        {t(item.incomeExpenditureType ?? '_')}
+                                                            {t(item.incomeExpenditureType ?? '_')}
                                                         </Text>
                                                     </Box>
                                                 </HStack>
@@ -233,7 +230,6 @@ const CashDepositOrderInternalScreen = () => {
                             {new Intl.NumberFormat('de-DE').format(totalTicket(res))}
                         </Text>
                     </HStack>
-                    <View className="mt-3 w-10 h-1.5 bg-slate-400 rounded-full self-center" />
                 </View>
             </View>
             <Fab
