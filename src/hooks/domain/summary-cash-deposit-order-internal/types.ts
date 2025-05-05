@@ -70,6 +70,7 @@ export interface CashDepositOrderInternalRes {
     receivedByFullName?: string;
     receivedByPosition?: string;
     incomeExpenditureId: string;
+    incomeExpenditureType?: string;
     remark?: string;
     isUsed: boolean;
     cashDepositOrderInternalTotalAmount?: number;
@@ -86,6 +87,8 @@ export interface CashDepositOrderInternalCreateReq {
     incomeExpenditureId: string;
     remark?: string;
     isUsed: boolean;
+    receivedByName?: string;
+    masterBankId?: string;
     cashDepositOrderInternalTotalAmount?: number;
     odd?: number;
     cashDepositOrderInternalDetails: CashDepositOrderInternalDetailReq[];
@@ -101,6 +104,8 @@ export interface CashDepositOrderInternalUpdateReq {
     incomeExpenditureId: string;
     remark?: string;
     isUsed: boolean;
+    receivedByName?: string;
+    masterBankId?: string;
     cashDepositOrderInternalTotalAmount?: number;
     odd?: number;
     cashDepositOrderInternalDetails: CashDepositOrderInternalDetailReq[];
@@ -126,4 +131,8 @@ export interface CashDepositOrderInternalDetailReq {
     moneyQuantity?: number;
     totalAmount?: number;
     orderIndex?: number;
+}
+
+export interface CashDepositOrderInternalStatusUpdateReq {
+    statusId: string;
 }

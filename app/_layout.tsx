@@ -179,6 +179,12 @@ import { CreateTicketTransferStorageOrderScreen } from "../src/screens/ticket-tr
 import AgencyTicketPrintingStockOutScreen from "@/src/screens/agency-ticket-printing-stock-out/agencyTicketPrintingStockOutScreen";
 import DetailAgencyTicketPrintingStockOutScreen from "@/src/screens/agency-ticket-printing-stock-out/detailAgencyTicketPrintingStockOutScreen";
 import HomeScreen from "../src/screens/home/home-screen";
+import CashDepositOrderInternalScreen from "@/src/screens/cash-deposit-order-internal/cashDepositOrderInternal";
+import DetailCashDepositOrderInternalScreen from "@/src/screens/cash-deposit-order-internal/cashDepositOrderInternalDetail";
+import { CreateCashDepositOrderInternalScreen } from "@/src/screens/cash-deposit-order-internal/createCashDepositOrderInternal";
+import CashPaymentOrderInternalScreen from "@/src/screens/cash-payment-order-internal/cashPaymentOrderInternal";
+import DetailCashPaymentOrderInternalScreen from "@/src/screens/cash-payment-order-internal/cashPaymentOrderInternalDetail";
+import { CreateCashPaymentOrderInternalScreen } from "@/src/screens/cash-payment-order-internal/createCashPaymentOrderInternal";
 
 export const navigationRef = createNavigationContainerRef();
 
@@ -441,11 +447,19 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.DetailSummaryCashDepositOrderInternal} component={DetailSummaryCashDepositOrderInternal} />
                                         <Stack.Screen name={Paths.CreateSummaryCashDepositOrderInternal} component={CreateSummaryCashDepositOrderInternal} />
                                         <Stack.Screen name={Paths.CreateSummaryCashDepositOrderInternalDetail} component={CreateCashDepositOrderInternalDetail} />
+
+                                        <Stack.Screen name={Paths.CashDepositOrderInternalScreen} component={CashDepositOrderInternalScreen} />
+                                        <Stack.Screen name={Paths.DetailCashDepositOrderInternalScreen} component={DetailCashDepositOrderInternalScreen} />
+                                        <Stack.Screen name={Paths.CreateCashDepositOrderInternalScreen} component={CreateCashDepositOrderInternalScreen} />
                                         { /*Bảng kê chi tiền - Nội bộ*/}
                                         <Stack.Screen name={Paths.SummaryCashPaymentOrderInternal} component={SummaryCashPaymentOrderInternal} />
                                         <Stack.Screen name={Paths.DetailSummaryCashPaymentOrderInternal} component={DetailSummaryCashPaymentOrderInternal} />
                                         <Stack.Screen name={Paths.CreateSummaryCashPaymentOrderInternal} component={CreateSummaryCashPaymentOrderInternal} />
                                         <Stack.Screen name={Paths.CreateSummaryCashPaymentOrderInternalDetail} component={CreateSummaryCashPaymentOrderInternalDetail} />
+
+                                        <Stack.Screen name={Paths.CashPaymentOrderInternalScreen} component={CashPaymentOrderInternalScreen} />
+                                        <Stack.Screen name={Paths.DetailCashPaymentOrderInternalScreen} component={DetailCashPaymentOrderInternalScreen} />
+                                        <Stack.Screen name={Paths.CreateCashPaymentOrderInternalScreen} component={CreateCashPaymentOrderInternalScreen} />
                                         {/* Bảng kê chi tiền - Nội bộ */}
                                         {/* <Stack.Screen name={Paths.CashTransferFundOrder} component={CashTransferFundOrder} />
                                         <Stack.Screen name={Paths.DetailCashTransferFundOrder} component={DetailCashTransferFundOrder} />

@@ -175,11 +175,19 @@ export const enum Paths {
   DetailSummaryCashDepositOrderInternal = "DetailSummaryCashDepositOrderInternal",
   CreateSummaryCashDepositOrderInternal = "CreateSummaryCashDepositOrderInternal",
   CreateSummaryCashDepositOrderInternalDetail = "CreateCashDepositOrderInternalDetail",
-  //Bảng kê nộp tiền - Nội bộ
+  
+  CashDepositOrderInternalScreen = "CashDepositOrderInternalScreen",
+  DetailCashDepositOrderInternalScreen = "DetailCashDepositOrderInternalScreen",
+  CreateCashDepositOrderInternalScreen = "CreateCashDepositOrderInternalScreen",
+  //Bảng kê chi tiền - Nội bộ
   SummaryCashPaymentOrderInternal = "SummaryCashPaymentOrderInternal",
   DetailSummaryCashPaymentOrderInternal = "DetailSummaryCashPaymentOrderInternal",
   CreateSummaryCashPaymentOrderInternal = "CreateSummaryCashPaymentOrderInternal",
   CreateSummaryCashPaymentOrderInternalDetail = "CreateSummaryCashPaymentOrderInternalDetail",
+
+  CashPaymentOrderInternalScreen = "CashPaymentOrderInternalScreen",
+  DetailCashPaymentOrderInternalScreen = "DetailCashPaymentOrderInternalScreen",
+  CreateCashPaymentOrderInternalScreen = "CreateCashPaymentOrderInternalScreen",
   //Bảng kê chi tiền - Nội bộ
   CashPaymentOrderInternal = "CashPaymentOrderInternal",
   //Phiếu tổng hợp bảng kê tiền mặt

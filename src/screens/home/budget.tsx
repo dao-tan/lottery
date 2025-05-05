@@ -85,15 +85,15 @@ const BudgetScreen = () => {
         {
             icon: CircleDollarSignIcon,
             label: t('lottery.cashDepositOrderInternal'),
-            path: Paths.SummaryCashDepositOrderInternal,
-            link: "/summary-cash-deposit-order-internal"
+            path: Paths.CashDepositOrderInternalScreen,
+            link: "/cash-deposit-order-internal"
         },
         //Bảng kê chi tiền - Nội bộ
         {
             icon: GemIcon,
             label: t('lottery.cashPaymentOrderInternal'),
-            path: Paths.SummaryCashPaymentOrderInternal,
-            link: "/summary-cash-payment-order-internal"
+            path: Paths.CashPaymentOrderInternalScreen,
+            link: "/cash-payment-order-internal"
         },
         //Bảng kê chi tiền - Nội bộ
         // {

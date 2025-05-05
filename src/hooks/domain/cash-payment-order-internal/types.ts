@@ -11,8 +11,12 @@
     receivedByFullName?: string;
     receivedByPosition?: string;
     incomeExpenditureId: string;
+    incomeExpenditureType?: string;
     remark?: string;
     isUsed: boolean;
+    receivedByName?: string;
+    masterBankId?: string;
+    masterBankName?: string;
     cashPaymentOrderInternalTotalAmount?: number;
     odd?: number;
     cashPaymentOrderInternalDetails: CashPaymentOrderInternalDetailItemRes[];
@@ -23,10 +27,12 @@ export interface CashPaymentOrderInternalCreateReq {
     cashPaymentOrderInternalDate: string;
     statusId: string;
     deliveryById: string;
-    receivedById: string;
+    receivedById?: string;
     incomeExpenditureId: string;
     remark?: string;
     isUsed: boolean;
+    receivedByName?: string;
+    masterBankId?: string;
     cashPaymentOrderInternalTotalAmount?: number;
     odd?: number;
     cashPaymentOrderInternalDetails: CashPaymentOrderInternalDetailReq[];
@@ -38,10 +44,12 @@ export interface CashPaymentOrderInternalUpdateReq {
     cashPaymentOrderInternalDate: string;
     statusId: string;
     deliveryById: string;
-    receivedById: string;
+    receivedById?: string;
     incomeExpenditureId: string;
     remark?: string;
     isUsed: boolean;
+    receivedByName?: string;
+    masterBankId?: string;
     cashPaymentOrderInternalTotalAmount?: number;
     odd?: number;
     cashPaymentOrderInternalDetails: CashPaymentOrderInternalDetailReq[];
@@ -67,4 +75,8 @@ export interface CashPaymentOrderInternalDetailReq {
     moneyQuantity?: number;
     totalAmount?: number;
     orderIndex?: number;
+}
+
+export interface CashPaymentOrderInternalStatusUpdateReq {
+    statusId: string;
 }
