@@ -681,7 +681,10 @@
       "createCashPaymentOrderInternal": "Tạo bảng kê chi tiền nội bộ",
       "editCashPaymentOrderInternal": "Chỉnh sửa bảng kê chi tiền nội bộ",
       "selectCurrency": "Chọn loại tiền",
-      "genusType": "Loại chi"
+      "genusType": "Loại chi",
+      "cashDepositOrderLoTo": "Bảng kê nộp tiền - Lô tô",
+      "addCashDepositOrderLoTo": "Tạo mới bảng kê nộp tiền - Lô tô",
+      "updateCashDepositOrderLoTo": "Chỉnh sửa bảng kê nộp tiền - Lô tô"
     },
     "com": {
       "redundant": "Thừa",
