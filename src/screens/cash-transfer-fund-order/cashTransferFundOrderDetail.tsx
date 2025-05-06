@@ -3,6 +3,11 @@
     Box,
     Button,
     ButtonText,
+    CheckIcon,
+    Checkbox,
+    CheckboxIcon,
+    CheckboxIndicator,
+    CheckboxLabel,
     Divider,
     Fab,
     FabIcon,
@@ -42,13 +47,20 @@ import { CashTransferFundOrderDetailRes, CashTransferFundOrderUpdateReq, CashTra
 import CurrencyInput from "../../components/system/curency-input/curency-input";
 import CmInput from "../../components/ui/cm-input/cm-input";
 import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
+import { CheckBox } from "react-native-web";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import { useCashDepositOrder } from "../../hooks/domain/cash-deposit-order/useCashDepositOrder";
 const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.DetailCashDepositOrder> }) => {
     const [isLoadingEdit, setIsLoading] = useState<boolean>(false);
     const [actualAmountPaidFund, setActualAmountPaidFund] = useState<number>(null);
     const [tabIndex, setTabIndex] = useState(0);
+    const [isDialogOpenSuccess, setIsDialogOpenSuccess] = useState(false);
+    const [ids, setIds] = useState<string[]>([]);
     const [cashTransferFundOrderDetail, setCashTransferFundOrderDetail] = useState<CashTransferFundOrderDetailRes[]>([]);
     const [isEdit, setIsEdit] = useState(false);
     const [isShare, setIsShare] = useState(false);
+    const { useDeleteManyCashDepositOrder } = useCashDepositOrder()
+    const { mutateAsync: deleteManyAsync } = useDeleteManyCashDepositOrder();
     const { useUpdateCashTransferFundOrder, useCashTransferFundOrderById, useUpdateStatusCashTransferFundOrder, useDeleteCashTransferFundOrder, useExportToPdfCashTransferFundOrder } = useCashTransferFundOrder();
     const { data: res, error, isLoading, isError, refetch, isSuccess } = useCashTransferFundOrderById(route.params.id);
     const { refetch: exportToFileAsync, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportToPdfCashTransferFundOrder(route.params.id);
@@ -64,6 +76,7 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
     const toast = useToast()
     const [refreshing, setRefreshing] = useState(false);
     const [isDelete, setIsDelete] = useState(false);
+    const [isDeleteMany, setIsDeleteMany] = useState(false);
     const [isRecall, setIsRecall] = useState(false);
     useEffect(() => {
         if (isSuccess && res) {
@@ -93,6 +106,24 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
         await deleteAsync({ id: res.cashTransferFundOrderId! });
         navigation.goBack();
     }
+    const handleDeleteMany = async () => {
+        try {
+            if (ids.length === 0) {
+                alert(t('lottery.pleaseSelect'));
+                return;
+            }
+            setIsLoading(true);
+            await deleteManyAsync({ ids: ids });
+            setIds([]);
+            setIsDeleteMany(false);
+            setIsLoading(false);
+            refetch();
+        } catch (error) {
+            setIsLoading(false);
+            alert(t('message.pleaseTryAgain'));
+        }
+    };
+
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -482,9 +513,35 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                             <FabIcon as={AddIcon} className="h-4 w-4" />
                             <FabLabel>{t('lottery.addRewardedOrder')}</FabLabel>
                         </Fab>}
+                        {ids.length > 0 && <HStack className="justify-end">
+                            <Button
+                                className="mx-3 bg-red-600 hover:bg-red-700 active:bg-red-800"
+                                size="md"
+                                variant="solid"
+                                onPress={() => setIsDeleteMany(true)}
+                                disabled={isLoadingEdit}
+                            >
+                                {!isLoadingEdit ? <ButtonText>{t('lottery.delete')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                            </Button>
+                        </HStack>}
+                        {ids.length > 0 && <Divider />}
                         <FlatList
                             data={res.details}
-                            renderItem={({ item, index }) => winningPrizeItem({ item, index, onNavigate: navigateToEditCashDepositOrder })}
+                            renderItem={({ item, index }) => (
+                                winningPrizeItem({
+                                    item,
+                                    index,
+                                    onNavigate: navigateToEditCashDepositOrder,
+                                    onCheckboxChange: (value) => {
+                                        setIds((prev) =>
+                                            value
+                                                ? [...prev, item.cashDepositOrderId]
+                                                : prev.filter((id) => id !== item.cashDepositOrderId)
+                                        );
+                                    },
+                                })
+                            )}
+
                             keyExtractor={(item, index) => `${index}`}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
                         />
@@ -558,7 +615,24 @@ const DetailCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
                 </View>
                 }
             </Footer>
-
+            <CustomAlertDialog
+                isOpen={isDeleteMany}
+                onClose={() => setIsDeleteMany(false)}
+                title={t('lottery.delete')}
+                description={t('lottery.doYouWantToSaveChange')}
+                cancelText={t('lottery.close')}
+                onCancel={() => setIsDeleteMany(false)}
+                confirmText={t('lottery.save')}
+                onConfirm={() => handleDeleteMany()}
+            />
+            <CustomAlertDialog
+                isOpen={isDialogOpenSuccess}
+                onClose={() => setIsDialogOpenSuccess(false)}
+                title={t('lottery.savedSuccessfully')}
+                description={t('lottery.dataSuccessfully')}
+                cancelText={t('lottery.close')}
+                onCancel={() => setIsDialogOpenSuccess(false)}
+            />
         </View>
 
     );
@@ -602,81 +676,71 @@ const StatusMenu = ({ statusName, statusId, onStatusChange }) => {
         </Menu>
     );
 };
-const winningPrizeItem = ({ item, index, onNavigate }: {
+const winningPrizeItem = ({ item, index, onNavigate, onCheckboxChange }: {
     item: CashTransferFundOrderDetailRes,
     index: number,
     onNavigate: (id: string) => void
+    onCheckboxChange?: (value: boolean) => void
 }) => {
     return (
-        <VStack className="border border-border-300 rounded-lg p-4 justify-between gap-5 m-3" space="sm">
-            <Text onPress={() => onNavigate(item.cashDepositOrderId)}
-                className="text-md font-medium text-blue-500 underline">
-                {index + 1}. {t('lottery.rewardedOrder')}: {item.cashDepositOrderId ?? '_'}
-            </Text>
-            <HStack className="gap-2">
-                <VStack className="flex-1 gap-2">
-                    <Text
-                        className="font-medium text-slate-500"
-                    >
-                        {t('lottery.ticketRewardOrderDate')}
-                    </Text>
-                    <Text
-                        numberOfLines={1} // Limit to 2 lines
-                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                    >
-                        {
-                            item?.cashDepositOrderDate ? moment(item?.cashDepositOrderDate).format('DD/MM/YYYY') : '_'
-                        }
-                    </Text>
-                </VStack>
-                <VStack className="flex-1 gap-2">
-                    <Text
-                        className="font-medium text-slate-500"
-                    >
-                        {t('lottery.status')}
-                    </Text>
-                    {/* <StatusMenu statusName={item.statusName} statusId={item.statusId} onStatusChange={null} /> */}
-                    <Box className={`items-center border border-border-300 rounded-lg py-2 px-5 ${item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_NEW'
-                        ? 'bg-gray-700'
-                        : item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_APPROVED'
-                            ? 'bg-cyan-700'
-                            : item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_DONE'
-                                ? 'bg-green-600'
-                                : ''
-                        }`}>
-                        <Text className="text-typography-0">{t(item.statusName)}</Text>
-                    </Box>
-                </VStack>
-            </HStack>
-            <HStack className="gap-2">
-                <VStack className="flex-1 gap-2">
-                    <Text
-                        className="font-medium text-slate-500"
-                    >
-                        {t('lottery.customer')}
-                    </Text>
-                    <Text
-                        numberOfLines={1} // Limit to 2 lines
-                        ellipsizeMode="tail" // Add "..." at the end if truncated
-                    >
+        <HStack
+            className="border border-border-300 rounded-lg p-4 gap-5 m-3 items-center"
+            space="sm"
+        >
+            {/* Checkbox nằm bên trái */}
+            <Checkbox
+                size="md"
+                isInvalid={false}
+                isDisabled={false}
+                // isChecked={showSelected}
+                onChange={onCheckboxChange}
+                value=""
+            >
+                <CheckboxIndicator>
+                    <CheckboxIcon as={CheckIcon} />
+                </CheckboxIndicator>
+            </Checkbox>
+
+            {/* Nội dung bên phải checkbox */}
+            <VStack className="flex-1 gap-2">
+                <Text
+                    onPress={() => onNavigate(item.cashDepositOrderId)}
+                    className="text-md font-medium text-blue-500 underline"
+                >
+                    {index + 1}. {t('lottery.rewardedOrder')}: {item.cashDepositOrderId ?? '_'}
+                </Text>
+
+                <HStack className="gap-2 justify-between">
+                    <Text numberOfLines={1} ellipsizeMode="tail">
                         {item?.businessAgencyName ?? '_'}
                     </Text>
-                </VStack>
-                <VStack className="flex-1 gap-2">
-                    <Text
-                        className="font-medium text-slate-500"
-                    >
-                        {t('lottery.submitter')}
+                    <Text numberOfLines={1} ellipsizeMode="tail">
+                        {item?.cashDepositOrderDate
+                            ? moment(item?.cashDepositOrderDate).format('DD/MM/YYYY')
+                            : '_'}
                     </Text>
-                    <Text
-                        numberOfLines={1} // Limit to 2 lines
-                        ellipsizeMode="tail" // Add "..." at the end if truncated
+                </HStack>
+
+                <HStack className="gap-2 justify-between">
+                    <Box
+                        className={`items-center border border-border-300 rounded-lg py-2 px-5 ${item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_NEW'
+                            ? 'bg-gray-700'
+                            : item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_APPROVED'
+                                ? 'bg-cyan-700'
+                                : item.statusId === 'CASH_DEPOSIT_ORDER_STATUS_DONE'
+                                    ? 'bg-green-600'
+                                    : ''
+                            }`}
                     >
-                        {item?.businessAgencyMemberName ?? '_'}
+                        <Text className="text-typography-0">{t(item.statusName)}</Text>
+                    </Box>
+                    <Text numberOfLines={1} ellipsizeMode="tail">
+                        {toDotNumberUnit(item.cashDepositTotalAmount)}
                     </Text>
-                </VStack>
-            </HStack>
-        </VStack>
+                </HStack>
+            </VStack>
+        </HStack>
+
     );
 };
 export default DetailCashTransferFundOrder;

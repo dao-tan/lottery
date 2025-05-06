@@ -83,14 +83,14 @@ const MobileProfilePage = () => {
             openLogoutAlertDialog={openLogoutAlertDialog}
             setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
           />
-          <Button className="w-full m-3 bg-red-500"
+          {/* <Button className="w-full m-3 bg-red-500"
             action="secondary"
             onPress={() => {
               setOpenDeleteAlertDialog(true);
             }}
           >
             <ButtonText>{t("lottery.deleteAccount")}</ButtonText>
-          </Button>
+          </Button> */}
           <Text className="text-red-500 text-md text-center pt-3">
             {t("lottery.version")}: {versionNumber}
           </Text>

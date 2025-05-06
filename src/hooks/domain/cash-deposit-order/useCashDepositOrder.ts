@@ -71,7 +71,18 @@ const useDeleteCashDepositOrder = () => {
         },
     });
 }
-
+const useDeleteManyCashDepositOrder = () => {
+    const client = useQueryClient();
+    return useMutation({
+        mutationFn: ({ ids }: { ids: string[] }) =>
+            CashDepositOrderRepo.deleteMany(ids),
+        onSuccess: (_,) => {
+            client.invalidateQueries({
+                queryKey: [CashDepositOrderQueryKeys.cashDepositOrderById],
+            });
+        },
+    });
+}
 // const useUpdateWorkflowRequestTicketReturnCounting1StOrderMutation = () => {
 //     const client = useQueryClient();
 //     return useMutation({
@@ -199,6 +210,7 @@ export const useCashDepositOrder = () => {
         useExportReportToHtmlCashDepositOrder,
         useCashDifferenceSummaryReport,
         useExportExcelCashDifferenceSummaryReport,
-        useExportCashDifferenceSummaryReport
+        useExportCashDifferenceSummaryReport,
+        useDeleteManyCashDepositOrder
     }
 }
