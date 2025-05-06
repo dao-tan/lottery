@@ -10,6 +10,7 @@ import {
     Button,
     ButtonIcon,
     ButtonText,
+    Divider,
     Heading,
     HStack,
     Icon,
@@ -26,7 +27,7 @@ import {
 } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t, use } from "i18next";
-import { QrCodeIcon } from "lucide-react-native";
+import { Divide, QrCodeIcon } from "lucide-react-native";
 import { ActivityIndicator } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmScannerQrCode from "@/src/components/system/scanner/scaner";
@@ -61,8 +62,20 @@ const TicketRewardScreen = () => {
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const [idSelected, setIdSelected] = useState<string>();
     const [isProcessing, setIsProcessing] = useState<boolean>(false);
-    const [ticketPeriodId, setTicketPeriodId] = useState<string>(null);
     const [ticketReward, setTicketReward] = useState<TicketPeriodRes>(null);
+    const rewardOrder = {
+        'REWARD_TYPE_8': {
+            label: 'Giải tám', order: 1
+        },
+        'REWARD_TYPE_7': { label: 'Giải bảy', order: 2 },
+        'REWARD_TYPE_6': { label: 'Giải sáu', order: 3 },
+        'REWARD_TYPE_5': { label: 'Giải năm', order: 4 },
+        'REWARD_TYPE_4': { label: 'Giải tư', order: 5 },
+        'REWARD_TYPE_3': { label: 'Giải ba', order: 6 },
+        'REWARD_TYPE_2': { label: 'Giải nhì', order: 7 },
+        'REWARD_TYPE_1': { label: 'Giải nhất', order: 8 },
+        'REWARD_TYPE_DB': { label: 'Giải Đặc Biệt', order: 9 }
+    };
 
 
     // on Refresh
@@ -91,10 +104,15 @@ const TicketRewardScreen = () => {
                     ? curr
                     : prev;
             });
-            setTicketPeriodId(closestTicketPeriod.ticketPeriodId);
             setTicketReward(closestTicketPeriod);
         }
     }, [isSuccess, res])
+    const handleTicketReward = (id: string) => {
+        const selectedTicketPeriod = res.find((item) => item.ticketPeriodId === id);
+        if (selectedTicketPeriod) {
+            setTicketReward(selectedTicketPeriod);
+        }
+    }
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -108,53 +126,129 @@ const TicketRewardScreen = () => {
                         label={t("lottery.ticketPeriod")}
                         type="select"
                         onInputChange={function (value: string): void {
-                            setTicketPeriodId(value);
+                            handleTicketReward(value);
                         }}
-                        inputText={ticketPeriodId}
+                        inputText={ticketReward?.ticketPeriodId ?? ''}
                         options={res?.map((e) => ({
                             label: e.ticketPeriodId ?? '',
                             value: e.ticketPeriodId ?? "",
                         }))} />
+                </HStack>
+                <HStack space="md" className="px-4 justify-between">
+                    <Text className="text-black-500 text-md">
+                        {t('lottery.ticketPeriod')}
+                    </Text>
+                    <Text className="text-black-500 text-md">
+                        {t('lottery.rewardDate')}
+                    </Text>
+                </HStack>
+                <HStack space="md" className=" px-4 justify-between">
+                    <Text className="text-black-500 text-md">
+                        {ticketReward?.createDate ? ` ${moment(ticketReward?.rewardDate).format('DD/MM/YYYY')}` : ''}
+                    </Text>
+                    <Text className="text-black-500 text-md">
+                        {ticketReward?.createDate ? ` ${moment(ticketReward?.rewardDate).format('DD/MM/YYYY')}` : ''}
+                    </Text>
                 </HStack>
 
                 {isLoading ? <RotatingLogoLoading /> : (isError) ?
                     <Refresh onPress={refetch} /> : (
                         <ScrollView className="px-4" refreshControl={
                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                        }>
-                            <HStack className="gap-5 justify-between">
-                                <Text className="font-semibold uppercase text-black">{t('lottery.prize')}</Text>
-                                <Text className="font-semibold uppercase  text-black">{t('lottery.result')}</Text>
-                            </HStack>
+                        } showsVerticalScrollIndicator={false}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12, paddingTop: 16 }}>
+                                {/* Tiêu đề: Giải thưởng */}
+                                <Text
+                                    style={{
+                                        fontWeight: 'bold',
+                                        textTransform: 'uppercase',
+                                        marginRight: 8,
+                                        minWidth: 100,
+                                    }}
+                                >
+                                    {t('lottery.prize')}
+                                </Text>
+                                <Text
+                                    style={{
+                                        fontWeight: 'bold',
+                                        textTransform: 'uppercase',
+                                        color: 'black',
+                                        flex: 1,
+                                    }}
+                                >
+                                    {t('lottery.result')}
+                                </Text>
+                            </View>
                             {
-                                ticketReward?.ticketPeriodRewards.map((item) => {
+                                ticketReward?.ticketPeriodRewards.map((item, index) => {
                                     return (
-                                        <VStack
-                                            key={item.ticketPeriodRewardId}>
-                                            <VStack className="gap-5 justify-between">
-                                                {
-                                                    item.ticketPeriodRewardDetails.filter((e) => e.rewardTypeId).map((itemDetail) => {
-                                                        return (
-                                                            <HStack key={itemDetail.ticketPeriodRewardDetailId} className="gap-5">
-                                                                <Text className="font-semibold uppercase text-black">{itemDetail.rewardTypeId}</Text>
-                                                                {
-                                                                    itemDetail.values.map((itemValue) => {
-                                                                        return (
-                                                                            <HStack key={itemValue} className="gap-5">
-                                                                                <Text className="font-semibold uppercase text-black">{itemValue}</Text>
-                                                                            </HStack>
-                                                                        )
-                                                                    })
-                                                                }
+                                        <VStack key={index} className="gap-5">
+                                            {
+                                                Object.entries(rewardOrder)
+                                                    .filter(([rewardTypeId]) => rewardTypeId !== 'REWARD_TYPE_KK' && rewardTypeId !== 'REWARD_TYPE_PDB')
+                                                    .sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0))
+                                                    .map(([rewardTypeId, rewardMeta], detailIndex, arr) => {
+                                                        const itemDetail = item.ticketPeriodRewardDetails.find(d => d.rewardTypeId === rewardTypeId);
 
-                                                            </HStack>
-                                                        )
-                                                    }
-                                                    )
-                                                }
-                                            </VStack>
+                                                        const values = itemDetail?.values || []; // có thể là mảng rỗng
+                                                        const isRed = rewardTypeId === 'REWARD_TYPE_8' || rewardTypeId === 'REWARD_TYPE_DB';
+
+                                                        return (
+                                                            <View key={rewardTypeId}>
+                                                                <View
+                                                                    style={{
+                                                                        flexDirection: 'row',
+                                                                        flexWrap: 'wrap',
+                                                                        marginBottom: 12,
+                                                                    }}
+                                                                >
+                                                                    <Text
+                                                                        style={{
+                                                                            marginRight: 8,
+                                                                            minWidth: 100,
+                                                                        }}
+                                                                        className='text-indigo-600 text-xl font-medium'
+                                                                    >
+                                                                        {rewardMeta.label}
+                                                                    </Text>
+
+                                                                    {/* Kết quả */}
+                                                                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', flex: 1 }}>
+                                                                        {
+                                                                            values.length > 0 ? (
+                                                                                values.map((itemValue, idx) => (
+                                                                                    <View
+                                                                                        key={idx}
+                                                                                        style={{
+                                                                                            paddingHorizontal: 7,
+                                                                                            marginRight: 10,
+                                                                                            marginBottom: 4,
+                                                                                        }}
+                                                                                    >
+                                                                                        <Text
+                                                                                            className={`font-medium text-2xl ${isRed ? 'text-red-600' : 'text-gray-800'}`}
+                                                                                        >
+                                                                                            {itemValue}
+                                                                                        </Text>
+                                                                                    </View>
+                                                                                ))
+                                                                            ) : (
+                                                                                <Text className="text-gray-400 italic">Không có</Text>
+                                                                            )
+                                                                        }
+                                                                    </View>
+                                                                </View>
+
+                                                                {/* Divider giữa các dòng */}
+                                                                {detailIndex !== arr.length - 1 && (
+                                                                    <Divider className="w-full h-[1px] bg-gray-200 mb-2" />
+                                                                )}
+                                                            </View>
+                                                        );
+                                                    })
+                                            }
                                         </VStack>
-                                    )
+                                    );
                                 })
                             }
                         </ScrollView>
