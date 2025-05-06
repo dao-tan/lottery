@@ -686,7 +686,10 @@
       "recoverReturnedTicketsFromAgents": "Thu hồi vé trả lại từ đại lý",
       "returnedTicketRecoveryReport": "Báo cáo thu hồi vé trả lại",
       "prizeOpeningResults": "Kết quả mở thưởng",
-      "result": "Kết quả"
+      "result": "Kết quả",
+      "cashDepositOrderLoTo": "Bảng kê nộp tiền - Lô tô",
+      "addCashDepositOrderLoTo": "Tạo mới bảng kê nộp tiền - Lô tô",
+      "updateCashDepositOrderLoTo": "Chỉnh sửa bảng kê nộp tiền - Lô tô"
     },
     "com": {
       "redundant": "Thừa",

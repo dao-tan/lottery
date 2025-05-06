@@ -348,6 +348,18 @@ const CreateCashDepositOrder = ({ route }: { route: RouteProp<RootStackParamList
                                     validationSchema={schema}
                                     errors={errors}
                                 />
+                                <CmFormInput
+                                    className="w-full ios:pb-20 android:pb-10"
+                                    name="remark"
+                                    control={control}
+                                    type='textarea'
+                                    label={t("lottery.description")}
+                                    isReadOnly={isLoading}
+                                    onInputChange={(value: string) => {
+                                    }}
+                                    validationSchema={schema}
+                                    errors={errors}
+                                />
                             </VStack>
                         </ScrollView>
 

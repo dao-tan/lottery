@@ -50,6 +50,12 @@ const BudgetScreen = () => {
             link: "/cash-deposit-orders"
         },
         {
+            icon: ReceiptIcon,
+            label: t('lottery.cashDepositOrderLoTo'),
+            path: Paths.CashDepositOrderLoto,
+            link: "/cash-deposit-order-lotos"
+        },
+        {
             icon: FolderSyncIcon,
             label: t('lottery.cashTransferFundOrder'),
             path: Paths.CashTransferFundOrder,

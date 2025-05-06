@@ -186,6 +186,9 @@ import CashPaymentOrderInternalScreen from "@/src/screens/cash-payment-order-int
 import DetailCashPaymentOrderInternalScreen from "@/src/screens/cash-payment-order-internal/cashPaymentOrderInternalDetail";
 import { CreateCashPaymentOrderInternalScreen } from "@/src/screens/cash-payment-order-internal/createCashPaymentOrderInternal";
 import TicketRewardScreen from "../src/screens/ticket-reward/ticket-reward";
+import CashDepositOrderLoto from "@/src/screens/cash-deposit-order-loto/cashDepositOrderLoto";
+import DetailCashDepositOrderLoto from "@/src/screens/cash-deposit-order-loto/cashDepositOrderLotoDetail";
+import CreateCashDepositOrderLoto from "@/src/screens/cash-deposit-order-loto/createCashDepositOrderLoto";
 
 export const navigationRef = createNavigationContainerRef();
 
@@ -423,10 +426,14 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.FileView} component={FileView} />
                                         {/*Danh mục loại tiền*/}
                                         <Stack.Screen name={Paths.MoneyType} component={MoneyType} />
-                                        {/*Danh mục loại tiền*/}
+                                        {/*Bảng kê nộp tiền*/}
                                         <Stack.Screen name={Paths.CashDepositOrder} component={CashDepositOrder} />
                                         <Stack.Screen name={Paths.DetailCashDepositOrder} component={DetailCashDepositOrder} />
                                         <Stack.Screen name={Paths.CreateCashDepositOrder} component={CreateCashDepositOrder} />
+                                        {/*Bảng kê nộp tiền lô tô*/}
+                                        <Stack.Screen name={Paths.CashDepositOrderLoto} component={CashDepositOrderLoto} />
+                                        <Stack.Screen name={Paths.DetailCashDepositOrderLoto} component={DetailCashDepositOrderLoto} />
+                                        <Stack.Screen name={Paths.CreateCashDepositOrderLoto} component={CreateCashDepositOrderLoto} />
 
                                         { /*Biên bản tổng hợp bàn giao tiền mặt vào quỹ*/}
                                         <Stack.Screen name={Paths.CashTransferFundOrder} component={CashTransferFundOrder} />

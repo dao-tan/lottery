@@ -4,7 +4,8 @@
     startDate?: string;
     endDate?: string;
     statusId?: string;
-    isUsed?: boolean
+    isUsed?: boolean;
+    isLoTo?: boolean;
     agencyId?: string;
 }
 
@@ -22,6 +23,7 @@ export interface CashDepositOrderRes {
     receivedByPosition?: string;
     remark?: string;
     isUsed: boolean;
+    isLoTo?: boolean;
     cashDepositTotalAmount?: number;
     cashDepositOrderDetails: CashDepositOrderDetailRes[];
 }
@@ -35,6 +37,7 @@ export interface AgencyCashDepositOrderRes {
     businessAgencyMemberName?: string;
     remark?: string;
     isUsed: boolean;
+    isLoTo?: boolean;
     cashDepositTotalAmount?: number;
     cashDepositOrderDetails: AgencyCashDepositOrderDetailRes[];
 }
@@ -48,6 +51,7 @@ export interface CashDepositOrderCreateReq {
     receivedById?: string;
     remark?: string;
     isUsed: boolean;
+    isLoTo?: boolean;
     cashDepositTotalAmount?: number;
     cashDepositOrderDetails: CashDepositOrderDetailCreateReq[];
 }
@@ -61,6 +65,7 @@ export interface CashDepositOrderUpdateReq {
     receivedById?: string;
     remark?: string;
     isUsed: boolean;
+    isLoTo?: boolean;
     cashDepositTotalAmount?: number;
     cashDepositOrderDetails: CashDepositOrderDetailUpdateReq[];
 }

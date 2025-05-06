@@ -158,6 +158,10 @@ export const enum Paths {
   CashDepositOrder = "CashDepositOrder",
   DetailCashDepositOrder = "DetailCashDepositOrder",
   CreateCashDepositOrder = "CreateCashDepositOrder",
+  //Bảng kê nộp tiền Lô tô
+  CashDepositOrderLoto = "CashDepositOrderLoto",
+  DetailCashDepositOrderLoto = "DetailCashDepositOrderLoto",
+  CreateCashDepositOrderLoto = "CreateCashDepositOrderLoto",
   //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
   CashTransferFundOrder = "CashTransferFundOrder",
   DetailCashTransferFundOrder = "DetailCashTransferFundOrder",

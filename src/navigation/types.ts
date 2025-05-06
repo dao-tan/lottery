@@ -157,10 +157,14 @@ export type RootStackParamList = {
   [Paths.FileView]: { url: string, title: string };
   //Danh mục loại tiền
   [Paths.MoneyType]: undefined;
-  //
+  //Bảng kê nộp tiền
   [Paths.CashDepositOrder]: undefined;
   [Paths.DetailCashDepositOrder]: { id: string };
   [Paths.CreateCashDepositOrder]: { action: Actions, id?: string, type?: string, cashTransferFundOrderId?: string };
+  //Bảng kê nộp tiền Lô tô
+  [Paths.CashDepositOrderLoto]: undefined;
+  [Paths.DetailCashDepositOrderLoto]: { id: string };
+  [Paths.CreateCashDepositOrderLoto]: { action: Actions, id?: string, type?: string, cashDepositOrderId?: string };
   //Biên bản tổng hợp bàn giao tiền mặt vào quỹ
   [Paths.CashTransferFundOrder]: undefined;
   [Paths.DetailCashTransferFundOrder]: { id: string };
