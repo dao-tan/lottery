@@ -224,6 +224,8 @@ export type RootStackParamList = {
   [Paths.RequestDestroyTicketOrder]: undefined;
   [Paths.DetailRequestDestroyTicketOrder]: { id: string };
   [Paths.CreateRequestDestroyTicketOrder]: { action: Actions, id?: string };
+  //ket qua mo thuong
+  [Paths.TicketRewardScreen]: undefined;
 };
 
 

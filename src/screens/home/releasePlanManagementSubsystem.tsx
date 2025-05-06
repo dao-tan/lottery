@@ -23,6 +23,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
+import DashboardOptions from "../../components/ui/dashboard/dash-board-option";
 
 const ReleasePlanManagementSubsystem = () => {
     const { useGetMenuPage } = useMenuPage();
@@ -94,56 +95,12 @@ const ReleasePlanManagementSubsystem = () => {
             </HStack> */}
             <ScrollView refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-            }>
-                <VStack className="gap-5">
-                    {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
-                </VStack>
+            } showsVerticalScrollIndicator={false}>
+                {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} title={t('lottery.releasePlanManagementSubsystem')} />}
             </ScrollView>
         </VStack>
 
 
     );
 };
-const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: string; path: keyof RootStackParamList }[] }) => {
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const navigate = (path: keyof RootStackParamList) => {
-        if (path == null) return;
-        navigation.navigate(path);
-    };
-
-    return (
-        <Box className="rounded-xl border border-border-300 p-5 bg-gray-50">
-            <HStack className="flex-wrap justify-between">
-                {options.map((e, index) => (
-                    <Pressable
-                        key={index}
-                        onPress={() => navigate(e.path)}
-                        style={{
-                            width: '30%', // Mỗi mục chiếm 30% chiều rộng để vừa 3 mục trong mỗi hàng
-                            marginBottom: 16, // Khoảng cách giữa các hàng
-                        }}
-                    >
-                        <VStack className="items-center gap-2">
-                            <Box className="bg-blue-200 p-5 rounded-xl border border-border-0">
-                                <Icon
-                                    as={e.icon}
-                                    size="2xl"
-                                    className="text-typography-400 items-center text-primary"
-                                />
-                            </Box>
-                            <Text
-                                className="text-center text-black"
-                                numberOfLines={2} // Giới hạn text hiển thị tối đa 2 dòng
-                                ellipsizeMode="tail" // Nếu text quá dài, cắt ở cuối và thêm '...'
-                            >
-                                {e.label}
-                            </Text>
-                        </VStack>
-                    </Pressable>
-                ))}
-            </HStack>
-        </Box>
-    );
-};
-
 export default ReleasePlanManagementSubsystem;

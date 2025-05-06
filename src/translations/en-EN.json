@@ -644,7 +644,9 @@
       "ticketNotMetConditionAmount": "Amount of tickets not eligible for prize claims",
       "ticketDetails": "Lottery ticket details",
       "version": "Version",
-      "agencyOverview": "Overview"
+      "agencyOverview": "Overview",
+      "recoverReturnedTicketsFromAgents": "Recover returned tickets from agents",
+      "returnedTicketRecoveryReport": "Returned Ticket Recovery Report"
     },
     "com": {
       "redundant": "Excess",

@@ -175,7 +175,7 @@ export const enum Paths {
   DetailSummaryCashDepositOrderInternal = "DetailSummaryCashDepositOrderInternal",
   CreateSummaryCashDepositOrderInternal = "CreateSummaryCashDepositOrderInternal",
   CreateSummaryCashDepositOrderInternalDetail = "CreateCashDepositOrderInternalDetail",
-  
+
   CashDepositOrderInternalScreen = "CashDepositOrderInternalScreen",
   DetailCashDepositOrderInternalScreen = "DetailCashDepositOrderInternalScreen",
   CreateCashDepositOrderInternalScreen = "CreateCashDepositOrderInternalScreen",
@@ -214,4 +214,6 @@ export const enum Paths {
   RequestDestroyTicketOrder = "RequestDestroyTicketOrder",
   DetailRequestDestroyTicketOrder = "DetailRequestDestroyTicketOrder",
   CreateRequestDestroyTicketOrder = "CreateRequestDestroyTicketOrder",
+  //Ket qua mo thuong
+  TicketRewardScreen = "TicketRewardScreen",
 }

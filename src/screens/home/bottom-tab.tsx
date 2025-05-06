@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StatusBar, Platform, ActivityIndicator } from "react-native";
+import { StatusBar, Platform, ActivityIndicator, View, TouchableOpacity } from "react-native";
 import {
   Plus,
   MessageCircle,
@@ -28,7 +28,6 @@ import MobileBottomTabs from "./mobile-bottom-tabs";
 import React from "react";
 import { t } from "i18next";
 import TicketReturnScreen from "./ticket-return";
-import AgencyScreen from "./agency";
 import RewardScreen from "./reward";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
@@ -46,10 +45,9 @@ import { Paths } from "../../navigation/paths";
 import { UserRes } from "../../hooks/domain/user/types";
 import Refresh from "../../components/ui/error/error";
 import AgencyOverviewScreen from "./agency_overview";
-// import DeviceInfo from 'react-native-device-info';
-// import messaging from '@react-native-firebase/messaging';
-
-
+import Carousel from 'react-native-reanimated-carousel';
+import { Dimensions } from "react-native";
+import { useIsFocused } from "@react-navigation/native";
 const bottomTabs = [
   // {
   //   icon: HomeIcon,
@@ -223,13 +221,13 @@ const BottomTab = () => {
   return (
     <Box className="flex-1 w-full">
       <StatusBar />
-
-      <Image
+      <MyImageSlider />
+      {/* <Image
         source={require("@/assets/images/banner.jpg")}
         className="w-full"
         alt="Radial Gradient"
         resizeMode="contain"
-      />
+      /> */}
       {isCurrentUserLoading ? <ActivityIndicator className="items-center" size="small" /> : (isCurrentUserError) ? <Refresh onPress={refetch} /> : <Pressable onPress={() => userRes ? navigationToProfileDetail(userRes.user) : null}>
         <HStack className="justify-between items-center px-5 py-2">
           <HStack space="md" className="flex-1">
@@ -317,4 +315,45 @@ const BottomTab = () => {
     </Box >
   );
 };
+
+
+
+const MyImageSlider = () => {
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+  const { width } = Dimensions.get('window');
+  const images = [
+    {
+      source: require('@/assets/images/banner.jpg'),
+      onPress: () => console.log('Clicked banner 1'),
+    },
+    {
+      source: require('@/assets/images/kqxs.png'),
+      onPress: () => navigation.navigate(Paths.TicketRewardScreen),
+    },
+  ];
+
+  return (
+    <Carousel
+      loop
+      autoPlay
+      autoPlayInterval={2000} // chuyển sau mỗi 3s
+      scrollAnimationDuration={1000} // mượt
+      width={width}
+      height={65}
+      data={images}
+      renderItem={({ item }) => (
+        <TouchableOpacity onPress={item.onPress} activeOpacity={0.8}>
+          <Image
+            source={item.source}
+            className="w-full"
+            alt="Radial Gradient"
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
+      )}
+    />
+  );
+};
+
+
 export default BottomTab;

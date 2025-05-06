@@ -58,6 +58,25 @@ export interface TicketPeriodRes {
     ticketTypeName?: string;
     ticketTypePriceName?: string;
     ticketTypePricePrice: number;
+    isPrintingPlan?: boolean;
+    ticketPeriodRewards?: TicketPeriodRewardRes[];
+}
+export interface TicketPeriodRewardRes {
+    ticketPeriodRewardId?: string;
+    ticketPeriodId?: string;
+    ticketPeriodRewardImageUrl?: string;
+    ticketPeriodRewardStatusId?: string;
+    requestId?: string;
+    rewardDate?:string;
+    ticketPeriodRewardDetails?: TicketPeriodRewardDetailRes[];
+}
+export interface TicketPeriodRewardDetailRes {
+    ticketPeriodRewardDetailId?: string;
+    rewardTypeId?: string;
+    ticketPeriodRewardId?: string;
+    prizeStructureDetailId?: string;
+    requestId?: string;
+    values?: string[];
 }
 export interface ReturnOrderParams
 {

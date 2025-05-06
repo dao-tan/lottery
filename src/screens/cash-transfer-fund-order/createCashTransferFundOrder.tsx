@@ -19,7 +19,7 @@ import CalendarPicker from "@/src/components/system/calendar/calendar";
 import { CashDepositOrderDetailCreateReq } from '../../hooks/domain/cash-deposit-order/types';
 import { isNullOrWhiteSpace } from '../../common/util/util';
 import { useCashTransferFundOrder } from '../../hooks/domain/cash-transfer-fund-order/useCashTransferFundOrder';
-import { CashTransferFundOrderCreateReq, CashTransferFundOrderUpdateReq } from '../../hooks/domain/cash-transfer-fund-order/types';
+import { CashTransferFundOrderCreateReq, CashTransferFundOrderDetailUpdateReq, CashTransferFundOrderUpdateReq } from '../../hooks/domain/cash-transfer-fund-order/types';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 
 const CreateCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateCashTransferFundOrder> }) => {
@@ -144,6 +144,7 @@ const CreateCashTransferFundOrder = ({ route }: { route: RouteProp<RootStackPara
             if (action == Actions.Edit) {
                 setIsLoading(true);
                 console.log(payload);
+                payload.details = res?.details as CashTransferFundOrderDetailUpdateReq[];
                 if (!payload.cashTransferFundOrderId) { alert(t('Mã không tồn tại')); return; }
                 await updateTicketReturnOrder1StAsync({ id: payload.cashTransferFundOrderId!, body: payload as CashTransferFundOrderUpdateReq })
                 setIsLoading(false);

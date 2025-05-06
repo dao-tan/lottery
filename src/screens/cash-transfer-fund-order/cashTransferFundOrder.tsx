@@ -27,14 +27,13 @@
     VStack
 } from '@common-ui';
 import React, { useState } from 'react';
-import { getDefaultDates } from "@/src/common/time/time";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { Actions, RootStackParamList } from "@/src/navigation/types";
 import { debounce } from "lodash";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
-import { ActivityIndicator, FlatList, Pressable } from "react-native";
+import { FlatList, Pressable } from "react-native";
 import { FilterIcon, QrCodeIcon } from "lucide-react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
@@ -44,9 +43,9 @@ import { useCashTransferFundOrder } from '../../hooks/domain/cash-transfer-fund-
 import { CashTransferFundOrderRes } from '../../hooks/domain/cash-transfer-fund-order/types';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
+import { toDotNumberUnit } from '../../common/util/util';
 
 const CashTransferFundOrder = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => setShowActionsheet(false);
@@ -64,8 +63,8 @@ const CashTransferFundOrder = () => {
         hasCashCountingOrder?: boolean
     }>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: moment().startOf('month').toISOString(),
+        endDate: moment().endOf('month').toISOString(),
         status: null,
         zoneId: null,
         recievedUserIds: null,
@@ -104,34 +103,29 @@ const CashTransferFundOrder = () => {
                     numberOfLines={2} // Limit to 2 lines
                     ellipsizeMode="tail" // Add "..." at the end if truncated
                 >
-                    {t('lottery.recordCode')}  #{item.cashTransferFundOrderId}
+                    {item.zoneName}
                 </Text>
                 <HStack className="justify-between" space="md" reversed={false} >
-                    <Box
-                        // className="border border-border-300 rounded-lg bg-primary-500 py-2 px-5"
-                        className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_NEW'
-                            ? "bg-gray-700" : item.statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE' ? "bg-green-600"
-                                : ""
-                            }`}
+                    <Text className="text-md text-black">
+                        #{item.cashTransferFundOrderId}</Text>
+                    <Text className="text-md text-black">
+                        {item.cashTransferFundOrderDate ? moment(item.cashTransferFundOrderDate).format('DD/MM/YYYY') : '_'}
+                    </Text>
+                </HStack>
+                <HStack className="justify-between" space="md" >
+                    <Box className={`border border-border-300 rounded-lg  py-2 px-5 ${item.statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_NEW'
+                        ? "bg-gray-700" : item.statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_APPROVED' ? "bg-cyan-700" : item.statusId === 'CASH_TRANSFER_FUND_ORDER_STATUS_DONE' ? "bg-green-600"
+                            : ""
+                        }`}
                     >
                         <Text className='text-typography-0'>
                             {t(item.statusName ?? '_')}
                         </Text>
                     </Box>
-                    <VStack className='gap-1 items-end'>
-                        <Text className="text-md text-black">
-                            {item.cashTransferFundOrderDate ? moment(item.cashTransferFundOrderDate).format('DD/MM/YYYY') : '_'}
-                        </Text>
-                        <Text
-                            numberOfLines={2}
-                            ellipsizeMode="tail"
-                            className="text-md text-black">
-                            {item.zoneName ?? '_'}
-                        </Text>
-                    </VStack>
-                </HStack>
-                <HStack className="justify-between" space="md" reversed={false} >
-                    <VStack className='gap-1'>
+                    <Text className="text-md text-black">
+                        {item.totalAmount ? toDotNumberUnit(item.totalAmount ?? 0) : '_'}
+                    </Text>
+                    {/* <VStack className='gap-1'>
                         <Text className="text-md text-black">
                             {t('lottery.shipper')}
                         </Text>
@@ -152,7 +146,7 @@ const CashTransferFundOrder = () => {
                             className="text-md text-black">
                             {item.receivedUserName ?? '_'}
                         </Text>
-                    </VStack>
+                    </VStack> */}
                 </HStack>
             </VStack>
         </Pressable>

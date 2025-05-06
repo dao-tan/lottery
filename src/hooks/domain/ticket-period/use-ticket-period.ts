@@ -14,6 +14,13 @@ const userGetAllTicketPeriod = (params?: { ticketPeriodId?: string, startDate?: 
     queryFn: () => TicketPeriodService.get(params),
   });
 };
+const useGetAllTicketRewardByTicketPeriod= (params?: { ticketPeriodId: string}) => {
+  return useQuery({
+    queryKey: [TicketPeriodKey.getTicketPeriodById,params],
+    queryFn: () => TicketPeriodService.get(params),
+    enabled: !!params?.ticketPeriodId,
+  });
+};
 
 
 export const useTicketPeriod = () => {
@@ -25,5 +32,6 @@ export const useTicketPeriod = () => {
   return {
     invalidateQuery,
     userGetAllTicketPeriod,
+    useGetAllTicketRewardByTicketPeriod
   };
 }

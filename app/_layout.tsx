@@ -185,6 +185,7 @@ import { CreateCashDepositOrderInternalScreen } from "@/src/screens/cash-deposit
 import CashPaymentOrderInternalScreen from "@/src/screens/cash-payment-order-internal/cashPaymentOrderInternal";
 import DetailCashPaymentOrderInternalScreen from "@/src/screens/cash-payment-order-internal/cashPaymentOrderInternalDetail";
 import { CreateCashPaymentOrderInternalScreen } from "@/src/screens/cash-payment-order-internal/createCashPaymentOrderInternal";
+import TicketRewardScreen from "../src/screens/ticket-reward/ticket-reward";
 
 export const navigationRef = createNavigationContainerRef();
 
@@ -264,7 +265,6 @@ function MainAppComponent() {
                                     <Stack.Navigator screenOptions={{ headerShown: false }}>
                                         <Stack.Screen component={SignIn} name={Paths.SignIn} />
                                         <Stack.Screen component={Feedback} name={Paths.Feedback} />
-
                                         <Stack.Screen component={SignUp} name={Paths.SignUp} />
                                         <Stack.Screen component={BottomTab} name={Paths.Home} />
                                         <Stack.Screen component={HomeScreen} name={Paths.Dashboard} />
@@ -487,7 +487,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.RequestDestroyTicketOrder} component={RequestDestroyTicketOrder} />
                                         <Stack.Screen name={Paths.DetailRequestDestroyTicketOrder} component={DetailRequestDestroyTicketOrder} />
                                         <Stack.Screen name={Paths.CreateRequestDestroyTicketOrder} component={CreateRequestDestroyTicketOrder} />
-
+                                        {/* Ket qua mo thuong */}
+                                        <Stack.Screen name={Paths.TicketRewardScreen} component={TicketRewardScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

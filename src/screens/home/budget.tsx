@@ -37,17 +37,12 @@ import { Paths } from "../../navigation/paths";
 import * as Updates from 'expo-updates';
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
+import DashboardOptions, { DashboardOptions3 } from "../../components/ui/dashboard/dash-board-option";
 
 const BudgetScreen = () => {
     const { useGetMenuPage } = useMenuPage();
     const { data: menuPermissions, isLoading, refetch: getMenu } = useGetMenuPage();
     const options = [
-        {
-            icon: CircleDollarSignIcon,
-            label: t('lottery.moneyType'),
-            path: Paths.MoneyType,
-            link: "/money-types"
-        },
         {
             icon: ReceiptIcon,
             label: t('lottery.cashDepositOrder'),
@@ -67,13 +62,23 @@ const BudgetScreen = () => {
             path: Paths.CashCountingOrder,
             link: "/cash-counting-orders"
         },
-        // Biên bản kiểm đếm tiền mặt
+        //Phiếu tổng hợp bảng kê tiền mặt
         {
-            icon: BarChartIcon,
-            label: t('lottery.cashDifferenceSummaryReport'),
-            path: Paths.CashDifferenceSummaryReport,
-            link: "/cash-difference-summary-report"
+            icon: CircuitBoardIcon,
+            label: t('lottery.cashSummaryOrder'),
+            path: Paths.CashSummaryOrder,
+            link: "/cash-summary-order"
         },
+        //Danh muc loại tiền
+        {
+            icon: CircleDollarSignIcon,
+            label: t('lottery.moneyType'),
+            path: Paths.MoneyType,
+            link: "/money-types"
+        },
+    ];
+    const options3 = [
+
         //Báo cáo xác nhận kiểm đếm tiền mặt
         {
             icon: BarChart2Icon,
@@ -81,6 +86,15 @@ const BudgetScreen = () => {
             path: Paths.CashCountConfirmationReport,
             link: "/cash-count-confirmation-report"
         },
+        //Bao cao tong hop chenh lech tien mat
+        {
+            icon: BarChartIcon,
+            label: t('lottery.cashDifferenceSummaryReport'),
+            path: Paths.CashDifferenceSummaryReport,
+            link: "/cash-difference-summary-report"
+        },
+    ];
+    const options2 = [
         //Bảng kê nộp tiền - Nội bộ
         {
             icon: CircleDollarSignIcon,
@@ -95,19 +109,6 @@ const BudgetScreen = () => {
             path: Paths.CashPaymentOrderInternalScreen,
             link: "/cash-payment-order-internal"
         },
-        //Bảng kê chi tiền - Nội bộ
-        // {
-        //     icon: BarChart2Icon,
-        //     label: t('lottery.cashPaymentOrderInternal'),
-        //     path: Paths.CashCountConfirmationReport,
-        //     link: "/summary-cash-payment-order-internal"
-        // },
-        {
-            icon: CircuitBoardIcon,
-            label: t('lottery.cashSummaryOrder'),
-            path: Paths.CashSummaryOrder,
-            link: "/cash-summary-order"
-        },
 
     ];
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -116,7 +117,15 @@ const BudgetScreen = () => {
         menuPermissions: menuPermissions,  // Array of menu permission data
         menu: t('lottery.moneyType') // Menu key
     });
-
+    const filteredOptions2 = filterOptionsBasedOnPermissions({
+        options: options2,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data
+        menu: t('lottery.moneyType') // Menu key
+    }); const filteredOptions3 = filterOptionsBasedOnPermissions({
+        options: options3,  // Array of options
+        menuPermissions: menuPermissions,  // Array of menu permission data
+        menu: t('lottery.moneyType') // Menu key
+    });
     const [refreshing, setRefreshing] = useState(false);
     const onRefresh = useCallback(() => {
         setRefreshing(true);
@@ -146,9 +155,12 @@ const BudgetScreen = () => {
             </HStack> */}
             <ScrollView refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-            }>
+            } showsVerticalScrollIndicator={false}>
                 <VStack className="gap-5">
-                    {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />}
+                    {/* {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} />} */}
+                    {filteredOptions.length > 0 && <DashboardOptions options={filteredOptions} title="Thu chi và đối soát" />}
+                    {filteredOptions2.length > 0 && <DashboardOptions3 options={filteredOptions2} title="Thu chi nội bộ" />}
+                    {filteredOptions3.length > 0 && <DashboardOptions3 options={filteredOptions3} title="Báo cáo" />}
 
                 </VStack>
             </ScrollView>
@@ -188,47 +200,7 @@ const BudgetScreen = () => {
 
 
     );
-};
-const DashboardOptions = ({ options }: { options: { icon: LucideIcon; label: string; path: keyof RootStackParamList }[] }) => {
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const navigate = (path: keyof RootStackParamList) => {
-        if (path == null) return;
-        navigation.navigate(path);
-    };
 
-    return (
-        <Box className="rounded-xl border border-border-300 p-5 bg-gray-50">
-            <HStack className="flex-wrap justify-between">
-                {options.map((e, index) => (
-                    <Pressable
-                        key={index}
-                        onPress={() => navigate(e.path)}
-                        style={{
-                            width: '30%', // Mỗi mục chiếm 30% chiều rộng để vừa 3 mục trong mỗi hàng
-                            marginBottom: 16, // Khoảng cách giữa các hàng
-                        }}
-                    >
-                        <VStack className="items-center gap-2">
-                            <Box className="bg-blue-200 p-5 rounded-xl border border-border-0">
-                                <Icon
-                                    as={e.icon}
-                                    size="2xl"
-                                    className="text-typography-400 items-center text-primary"
-                                />
-                            </Box>
-                            <Text
-                                className="text-center text-black"
-                                numberOfLines={2} // Giới hạn text hiển thị tối đa 2 dòng
-                                ellipsizeMode="tail" // Nếu text quá dài, cắt ở cuối và thêm '...'
-                            >
-                                {e.label}
-                            </Text>
-                        </VStack>
-                    </Pressable>
-                ))}
-            </HStack>
-        </Box>
-    );
 };
 
 export default BudgetScreen;
