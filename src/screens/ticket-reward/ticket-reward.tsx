@@ -136,7 +136,7 @@ const TicketRewardScreen = () => {
                 </HStack>
                 <HStack space="md" className="px-4 justify-between">
                     <Text className="text-black-500 text-md">
-                        {t('lottery.ticketPeriod')}
+                        {t('lottery.ticketPeriodId')}
                     </Text>
                     <Text className="text-black-500 text-md">
                         {t('lottery.rewardDate')}

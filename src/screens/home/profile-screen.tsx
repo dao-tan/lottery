@@ -20,6 +20,11 @@ import {
   CloseIcon,
   AlertDialogFooter,
   RefreshControl,
+  Box,
+  Badge,
+  BadgeText,
+  BadgeIcon,
+  AlertDialogBody,
 } from "@common-ui";
 import LogoutAlertDialog from "./logout-alert-dialog";
 import { API_URL } from "../../services/instance";
@@ -27,18 +32,23 @@ import { CommonActions, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { UserRes } from "../../hooks/domain/user/types";
 import { t } from "i18next";
 import { removeItem } from "../../common/local_storage";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { versionNumber } from "../../common/util/util";
+import { BadgeCheckIcon } from "lucide-react-native";
+import * as Updates from 'expo-updates';
+import { ActivityIndicator } from "react-native/Libraries/Components/ActivityIndicator/ActivityIndicator";
 
 const MobileProfilePage = () => {
   const { useGetMenuPage } = useMenuPage();
+  const [isLoadingUpdate, setIsLoadingUpdate] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { data: menuPermissions, refetch: getMenu } = useGetMenuPage();
-
+  const [isNewVersion, setIsNewVersion] = useState(false);
   const [isScannerOpen, setScannerOpen] = useState(false);
   const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
     useState(false);
@@ -71,6 +81,36 @@ const MobileProfilePage = () => {
       await getMenu();
     }, 2000);
   }, []);
+  const checkForUpdates = async () => {
+    try {
+      if (!__DEV__) {
+        const update = await Updates.checkForUpdateAsync();
+        if (update.isAvailable) {
+          setIsNewVersion(true);
+        } else {
+          console.log('Ứng dụng chưa có gì mới');
+        }
+      }
+    } catch (e) {
+      setIsNewVersion(false);
+      console.error('Error checking for updates:', e);
+    }
+  };
+  const handleUpdate = async () => {
+    try {
+      setIsLoadingUpdate(true)
+      await Updates.fetchUpdateAsync();
+      await Updates.reloadAsync();
+      setIsDialogOpen(false);
+      setIsLoadingUpdate(false)
+    } catch (e) {
+      setIsDialogOpen(false);
+      setIsLoadingUpdate(false)
+    }
+  }
+  useEffect(() => {
+    checkForUpdates();
+  }, []);
   return (
     <ScrollView refreshControl={
       <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -91,9 +131,15 @@ const MobileProfilePage = () => {
           >
             <ButtonText>{t("lottery.deleteAccount")}</ButtonText>
           </Button> */}
-          <Text className="text-red-500 text-md text-center pt-3">
-            {t("lottery.version")}: {versionNumber}
-          </Text>
+          <HStack className="mt-5">
+            <Text className="text-red-500 text-md text-center pt-3">
+              {t("lottery.version")}: {versionNumber}
+            </Text>
+            {isNewVersion && <Badge size="sm" variant="solid" action="success" className="ml-1">
+              <BadgeText onPress={handleUpdate} className="font-bold">{t('lottery.newVersionAvailable')}</BadgeText>
+              <BadgeIcon onPress={handleUpdate} as={BadgeCheckIcon} size="lg" className="ml-1" />
+            </Badge>}
+          </HStack>
         </VStack>
       </VStack>
       <LogoutAlertDialog
@@ -115,6 +161,41 @@ const MobileProfilePage = () => {
             </Button>
             <Button action="negative" onPress={handleLogout}>
               <ButtonText className="text-white">{t("lottery.yes")}</ButtonText>
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      {/* Cap nhat phien ban moi */}
+      <AlertDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} size="md">
+        <AlertDialogBackdrop />
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <Heading className="text-typography-950 font-semibold" size="md">
+              {t("lottery.updateTheApplication")}
+            </Heading>
+          </AlertDialogHeader>
+          <AlertDialogBody className="mt-3 mb-4">
+            <Text size="sm">
+              {!isLoadingUpdate ? t("lottery.newUpdateAvailable") : t("lottery.theApplicationIsBeingUpdated")}
+            </Text>
+
+          </AlertDialogBody>
+          <AlertDialogFooter className="">
+            <Button
+              variant="outline"
+              action="secondary"
+              onPress={() => setIsDialogOpen(false)}
+              size="sm"
+              disabled={isLoadingUpdate}
+            >
+              {!isLoadingUpdate ? <ButtonText>{t('lottery.cancel')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+            </Button>
+            <Button size="sm" disabled={isLoadingUpdate} onPress={() => {
+              handleUpdate();
+            }}>
+              {/* <ButtonText>{t('lottery.update')}</ButtonText> */}
+              {!isLoadingUpdate ? <ButtonText>{t('lottery.update')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

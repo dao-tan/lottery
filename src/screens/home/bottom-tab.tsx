@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { StatusBar, Platform, ActivityIndicator, View, TouchableOpacity } from "react-native";
+import { StatusBar, Platform, ActivityIndicator, TouchableOpacity } from "react-native";
 import {
   Plus,
-  MessageCircle,
   User,
   SlidersHorizontal,
   PrinterIcon,
@@ -10,7 +9,6 @@ import {
   FolderIcon,
   DatabaseBackupIcon,
   LayoutDashboardIcon,
-  BellIcon,
 } from "lucide-react-native";
 import {
   Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText,
@@ -20,7 +18,6 @@ import {
   AvatarImage,
   VStack,
   Pressable,
-  AddIcon,
   Icon
 } from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
@@ -34,7 +31,6 @@ import ReleasePlanManagementSubsystem from "./releasePlanManagementSubsystem";
 import ReportScreen from "./report-screen";
 import * as Updates from 'expo-updates';
 import BudgetScreen from "./budget";
-import HomeScreen from "./home-screen";
 import StorageScreen from "./storage";
 import { API_URL } from "../../services/instance";
 import { useUser } from "../../hooks";
@@ -47,7 +43,6 @@ import Refresh from "../../components/ui/error/error";
 import AgencyOverviewScreen from "./agency_overview";
 import Carousel from 'react-native-reanimated-carousel';
 import { Dimensions } from "react-native";
-import { useIsFocused } from "@react-navigation/native";
 const bottomTabs = [
   // {
   //   icon: HomeIcon,

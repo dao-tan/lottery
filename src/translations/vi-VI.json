@@ -689,7 +689,8 @@
       "result": "Kết quả",
       "cashDepositOrderLoTo": "Bảng kê nộp tiền - Lô tô",
       "addCashDepositOrderLoTo": "Tạo mới bảng kê nộp tiền - Lô tô",
-      "updateCashDepositOrderLoTo": "Chỉnh sửa bảng kê nộp tiền - Lô tô"
+      "updateCashDepositOrderLoTo": "Chỉnh sửa bảng kê nộp tiền - Lô tô",
+      "newVersionAvailable": "Đã có phiên bản mới"
     },
     "com": {
       "redundant": "Thừa",
