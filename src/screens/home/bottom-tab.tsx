@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StatusBar, Platform, ActivityIndicator, TouchableOpacity } from "react-native";
+import { StatusBar, Platform, ActivityIndicator, TouchableOpacity, PermissionsAndroid } from "react-native";
 import {
   Plus,
   User,
@@ -43,6 +43,9 @@ import Refresh from "../../components/ui/error/error";
 import AgencyOverviewScreen from "./agency_overview";
 import Carousel from 'react-native-reanimated-carousel';
 import { Dimensions } from "react-native";
+import messaging, { getMessaging, getToken } from '@react-native-firebase/messaging';
+import { getApp } from "@react-native-firebase/app";
+
 const bottomTabs = [
   // {
   //   icon: HomeIcon,
@@ -117,44 +120,45 @@ const BottomTab = () => {
   const { data: userRes, isLoading: isCurrentUserLoading, isError: isCurrentUserError, refetch } = useGetCurrentUserQuery();
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
-  // useEffect(() => {
-  //   const fetchUniqueId = async () => {
-  //     const id = await DeviceInfo.getUniqueId();
-  //     console.log(id);
-  //   };
+  useEffect(() => {
+    // const fetchUniqueId = async () => {
+    //   const id = await DeviceInfo.getUniqueId();
+    //   console.log(id);
+    // };
 
-  //   fetchUniqueId();
-  // }, []);
-  // const requestUserPermission = async () => {
-  //   if (Platform.OS === 'android') {
-  //     // Chỉ yêu cầu quyền trên Android API 33+
-  //     if (Platform.Version >= 33) {
-  //       await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
-  //     }
-  //   }
+    //  fetchUniqueId();
+  }, []);
+  const requestUserPermission = async () => {
+    if (Platform.OS === 'android') {
+      // Chỉ yêu cầu quyền trên Android API 33+
+      if (Platform.Version >= 33) {
+        await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+      }
+    }
 
-  //   // Yêu cầu quyền thông báo trên cả iOS và Android
-  //   const authStatus = await messaging().requestPermission();
-  //   const enabled =
-  //     authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-  //     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+    // Yêu cầu quyền thông báo trên cả iOS và Android
+    const authStatus = await messaging().requestPermission();
+    const enabled =
+      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-  //   if (enabled) {
-  //     console.log('Authorization status:', authStatus);
-  //     try {
-  //       const token = await messaging().getToken();
-  //       console.log('FCM token:', token);
-  //     } catch (error) {
-  //       console.error('Lỗi lấy FCM token:', error);
-  //     }
-  //   } else {
-  //     console.log('Người dùng từ chối quyền thông báo.');
-  //   }
-  // };
+    if (enabled) {
+      console.log('Authorization status:', authStatus);
+      try {
+        const messaging = getMessaging(getApp());
+        const token = await getToken(messaging);
+        console.log('FCM token:', token);
+      } catch (error) {
+        console.error('Lỗi lấy FCM token:', error);
+      }
+    } else {
+      console.log('Người dùng từ chối quyền thông báo.');
+    }
+  };
 
-  // useEffect(() => {
-  //   requestUserPermission();
-  // }, []);
+  useEffect(() => {
+    requestUserPermission();
+  }, []);
   useEffect(() => {
     if (Platform.OS === "web") {
       document.body.style.overflow = "hidden";
@@ -213,6 +217,28 @@ const BottomTab = () => {
   const navigatorToDashboard = () => {
     navigation.navigate(Paths.Dashboard,)
   }
+  useEffect(() => {
+    // App opened from background notification
+    const unsubscribe = messaging().onNotificationOpenedApp(remoteMessage => {
+      console.log('Notification caused app to open from background state:', remoteMessage);
+      // Navigate or handle logic here
+    });
+
+    // App opened from quit state
+    messaging()
+      .getInitialNotification()
+      .then(remoteMessage => {
+        if (remoteMessage) {
+          console.log('Notification caused app to open from quit state:', remoteMessage);
+          // Navigate or handle logic here
+        }
+      });
+
+    return unsubscribe;
+  }, []);
+
+
+
   return (
     <Box className="flex-1 w-full">
       <StatusBar />
@@ -349,6 +375,4 @@ const MyImageSlider = () => {
     />
   );
 };
-
-
 export default BottomTab;
