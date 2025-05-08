@@ -118,12 +118,6 @@ const TicketPeriodReport = () => {
             setTableData(transformedData);
         }
     }, [getReportSuccess, res]);
-    // useEffect(() => {
-    //     if (ticketPeriods) {
-    //         setLocalParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
-    //         setParams((prev) => ({ ...prev, ticketPeriodId: ticketPeriods[0]?.ticketPeriodId }));
-    //     }
-    // }, [ticketPeriods])
     useEffect(() => {
         if (ticketPeriods && getTicketPeriodSuccess) {
             const now = moment();
@@ -132,7 +126,6 @@ const TicketPeriodReport = () => {
                     ? curr
                     : prev;
             });
-            setLocalParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
             setParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
         }
     }, [getTicketPeriodSuccess, ticketPeriods])

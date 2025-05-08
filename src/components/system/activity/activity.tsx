@@ -65,6 +65,7 @@ const CmActivity: React.FC<CustomCmActivityProps> = ({
                         </HStack>
                     </VStack>
                 )}
+                showsVerticalScrollIndicator={false}
                 ItemSeparatorComponent={() => <Box className="h-4" />} // Adds spacing between items
                 contentContainerStyle={{ paddingVertical: 10 }} // Adds padding to the list
                 refreshControl={

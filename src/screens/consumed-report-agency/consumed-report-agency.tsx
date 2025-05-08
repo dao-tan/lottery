@@ -27,7 +27,6 @@ const ConsumedReportAgency = () => {
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isTicketPeriodSuccess } = userGetAllTicketPeriod({ ticketPeriodStatusId: 'TICKET_PERIOD_STATUS_CONFIRMED' });
     const [selectedMonth] = useState<string>((moment().month() + 1).toString());
-    const [selectedTicketPeriod, setSelectedTicketPeriod] = useState<string>(null);
     const [selectedQuarter] = useState<string>(moment().quarter().toString());
     const [selectedYear] = useState<string>(moment().year().toString());
     const [listYears] = useState<CmSelectType[]>(Array.from({ length: 5 }, (_, i) => ({
@@ -109,19 +108,17 @@ const ConsumedReportAgency = () => {
         }, 2000);
     }, []);
     useEffect(() => {
-        if (ticketPeriods?.length > 0 && isTicketPeriodSuccess && currentAgency) {
-
-            setFilterTicketPeriods(prev => {
-                if (prev.ticketPeriodId !== ticketPeriods[0].ticketPeriodId) {
-                    setSelectedTicketPeriod(ticketPeriods[0].ticketPeriodId)
-                    return { ...prev, ticketPeriodId: ticketPeriods[0].ticketPeriodId, agencyId: currentAgency.businessAgencyId };
-                }
-                return prev;
+        if (ticketPeriods && isTicketPeriodSuccess && currentAgency) {
+            const now = moment();
+            const closestTicketPeriod = ticketPeriods.reduce((prev, curr) => {
+                return Math.abs(moment(curr.rewardDate).diff(now)) < Math.abs(moment(prev.rewardDate).diff(now))
+                    ? curr
+                    : prev;
             });
-            console.log(filterTicketPeriods);
-
+            setParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
+            filterTicketPeriods.ticketPeriodId = closestTicketPeriod.ticketPeriodId;
         }
-    }, [ticketPeriods, isTicketPeriodSuccess, currentAgency]);
+    }, [isTicketPeriodSuccess, ticketPeriods, currentAgency])
 
     useEffect(() => {
         if (currentAgency && !isNullOrWhiteSpace(currentAgency.businessAgencyId)) {
@@ -580,7 +577,7 @@ const ConsumedReportAgency = () => {
                                         value: e.id ?? "",
                                     }))}
                                     onInputChange={function (value: string): void {
-                                        onChangeYearQuarter(value, selectedMonth);
+                                        onChangeYearQuarter(value, selectedQuarter);
                                     }}
                                 />
                                 <CmInput

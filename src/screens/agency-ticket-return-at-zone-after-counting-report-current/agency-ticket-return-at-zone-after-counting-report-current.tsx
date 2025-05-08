@@ -15,6 +15,7 @@ import { RootStackParamList } from '../../navigation/types';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 import { useTicketReturnCounting2stOrder } from '../../hooks/domain/ticket-return-counting-2st-order/useTicketReturnCounting2stOrder';
 import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
+import moment from 'moment';
 
 const TicketReturnAtZoneAfterCountingCurrentAgencyReport = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -94,16 +95,16 @@ const TicketReturnAtZoneAfterCountingCurrentAgencyReport = () => {
 
     }, [currentAgency]);
     useEffect(() => {
-        if (ticketPeriods?.length > 0 && isTicketPeriodSuccess) {
-            setSelectedPeriod(ticketPeriods[0].ticketPeriodId)
-            setParams(prev => {
-                if (prev.ticketPeriodId !== ticketPeriods[0].ticketPeriodId) {
-                    return { ...prev, ticketPeriodId: ticketPeriods[0].ticketPeriodId };
-                }
-                return prev; // Tránh re-render không cần thiết
+        if (ticketPeriods && isTicketPeriodSuccess) {
+            const now = moment();
+            const closestTicketPeriod = ticketPeriods.reduce((prev, curr) => {
+                return Math.abs(moment(curr.rewardDate).diff(now)) < Math.abs(moment(prev.rewardDate).diff(now))
+                    ? curr
+                    : prev;
             });
+            setParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
         }
-    }, [ticketPeriods, isTicketPeriodSuccess]);
+    }, [isTicketPeriodSuccess, ticketPeriods])
     useEffect(() => {
         if (isCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
             setIsDialogOpenUserNotExistAgency(true);

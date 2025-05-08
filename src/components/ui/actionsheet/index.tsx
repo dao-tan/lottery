@@ -24,7 +24,7 @@ import {
   createMotionAnimatedComponent,
 } from '@legendapp/motion';
 import { useMemo } from 'react';
-import React = require('react');
+import React from "react"
 
 type IPrimitiveIcon = {
   height?: number | string;

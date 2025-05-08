@@ -49,7 +49,7 @@ import { shareAsync } from 'expo-sharing';
 import { Edit, PrinterIcon } from "lucide-react-native";
 import moment from "moment/moment";
 import { ReadingConfig, doReadNumber } from "../../common/read-vietnamese-number";
-import { sampleImageBase64, toDotNumberUnit } from "../../common/util/util";
+import { toDotNumberUnit } from "../../common/util/util";
 import { CmActivity } from "../../components/system/activity/activity";
 import { CmDocument } from "../../components/system/document/document";
 import SystemApprovalListPopup from "../../components/system/system-approval-list/popup-approval-list";

@@ -2,12 +2,11 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
-import { ActivityIndicator, FlatList } from "react-native";
+import { FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { FilterIcon } from 'lucide-react-native';
 import { isNullOrWhiteSpace, toDotNumberUnit } from '../../common/util/util';
-import { useTicketType } from '../../hooks/domain/ticket-type/use-ticket-type';
 import { PrizeStructureTotalRewardReportRes } from '../../hooks/domain/prize-structure/types';
 import { useTicketRewardWorkOrder } from '../../hooks/domain/ticket-reward-work-order/use-ticket-reward-work-order';
 import moment from 'moment';
@@ -18,19 +17,7 @@ import CommonActionSheet from '../../components/ui/common-action-sheet/common-ac
 import { CmSelectType } from '../../hooks/domain/common-code/types';
 import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
-const sortOrder = [
-    'REWARD_TYPE_8',
-    'REWARD_TYPE_7',
-    'REWARD_TYPE_6',
-    'REWARD_TYPE_5',
-    'REWARD_TYPE_4',
-    'REWARD_TYPE_3',
-    'REWARD_TYPE_2',
-    'REWARD_TYPE_1',
-    'REWARD_TYPE_DB',
-    'REWARD_TYPE_PDB',
-    'REWARD_TYPE_KK'
-];
+
 const TotalRewardReportAgency = () => {
     const [selectedMonth] = useState<string>((moment().month() + 1).toString());
     const [selectedQuarter] = useState<string>(moment().quarter().toString());
@@ -49,35 +36,6 @@ const TotalRewardReportAgency = () => {
         { id: '3', name: t('lottery.3rdQuarter') },
         { id: '4', name: t('lottery.4thQuarter') },
     ]);
-    const [filterWeek, setFilterWeek] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }>({
-        startDate: null,
-        endDate: null,
-        agencyId: null,
-        isAgency: true,
-        ticketTypePriceId: null
-    })
-    const [filterMonthlies, setFilterMonthlies] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }>({
-        startDate: null,
-        endDate: null,
-        agencyId: null,
-        isAgency: true,
-        ticketTypePriceId: null
-    })
-    const [filterQuarters, setFilterQuarters] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }>({
-        startDate: null,
-        endDate: null,
-        agencyId: null,
-        isAgency: true,
-        ticketTypePriceId: null
-
-    })
-    const [filterYears, setFilterYears] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string, agencyId?: string, isAgency?: boolean }>({
-        startDate: null,
-        endDate: null,
-        agencyId: null,
-        isAgency: true,
-        ticketTypePriceId: null
-    })
     const [tabIndex, setTabIndex] = useState(0);
     const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
     const [showActionsheet, setShowActionsheet] = useState(false)
@@ -91,32 +49,15 @@ const TotalRewardReportAgency = () => {
             isAgency: true,
             agencyId: null,
             ticketTypePriceId: null,
-            startDate: moment().startOf('month').toISOString(),
-            endDate: moment().endOf('month').toISOString(),
+            startDate: moment().startOf('week').toISOString(),
+            endDate: moment().endOf('week').toISOString(),
         }
     );
-    const [localParams, setLocalParams] = useState<{ ticketTypePriceId?: string, startDate?: string, endDate?: string }>({
-        ticketTypePriceId: null,
-        startDate: moment().startOf('month').toISOString(),
-        endDate: moment().endOf('month').toISOString(),
-    });
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetCurrentUserAgencyQuery } = useAgency();
     const { data: currentAgency, isError: isCurrentAgencyError, error: userAgencyError, isSuccess: isCurrentAgencySuccess } = useGetCurrentUserAgencyQuery()
-    const { useTicketTypeByIdQuery } = useTicketType();
-    const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading, refetch: getTicketType } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const { useGetTotalRewardReportByWeekAgency, useGetTotalRewardReportByMonthAgency, useGetTotalRewardReportByQuarterAgency, useGetTotalRewardReportByYearAgency } = useTicketRewardWorkOrder();
-    // const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetTotalRewardReportByWeekAgency(
-    //     params,
-    // );
-    const { data: dataWeek, isLoading: isDataByWeekLoading, error: dataTicketPeriodErr, isError: isDataByWeekError, error: dataTicketPeriodError, isSuccess } = useGetTotalRewardReportByWeekAgency(filterWeek)
-    const { data: dataMonthly, isLoading: isDataByMonthLoading, error: dataMonthlyErr, isError: isDataMonthlyError, error: dataMonthlyError } = useGetTotalRewardReportByMonthAgency(filterMonthlies)
-    const { data: dataQuarter, isLoading: isDataByQuarterLoading, error: dataQuarterErr, isError: isDataQuarterError, error: dataQuarterError } = useGetTotalRewardReportByQuarterAgency(filterQuarters)
-    const { data: dataYearly, isLoading: isDataByYearLoading, error: dataYearlyErr, isError: isDataByYearlyError, error: dataYearlyError } = useGetTotalRewardReportByYearAgency(filterYears)
-    // @ ------------------ Queries & Mutations ------------------ @ //
-
-
-
+    const { data: res, isLoading: isLoadingReport, error: dataTicketPeriodErr, isError: isErrorReport, error: dataTicketPeriodError, isSuccess } = useGetTotalRewardReportByWeekAgency(params)
     // @ ------------------ Hooks ------------------ @ //
     useEffect(() => {
         if (isCurrentAgencyError && userAgencyError.message.includes("lottery.userNotInAgency")) {
@@ -127,10 +68,6 @@ const TotalRewardReportAgency = () => {
                 ...prev,
                 agencyId: currentAgency.businessAgencyId
             }));
-            filterWeek.agencyId = currentAgency.businessAgencyId;
-            filterMonthlies.agencyId = currentAgency.businessAgencyId;
-            filterQuarters.agencyId = currentAgency.businessAgencyId;
-            filterYears.agencyId = currentAgency.businessAgencyId;
         }
     }, [isCurrentAgencyError, isCurrentAgencySuccess]);
 
@@ -139,18 +76,15 @@ const TotalRewardReportAgency = () => {
         setTimeout(async () => {
             setRefreshing(false);
             //  await refetch();
-            await getTicketType();
+            // await getTicketType();
         }, 2000);
     }, []);
 
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
     const handleFilter = () => {
-        setParams(localParams);
         setShowActionsheet(false);
     };
-    const [tableData, setTableData] = useState<PrizeStructureTotalRewardReportRes[]>([]);
-
     useEffect(() => {
         if (currentAgency && !isNullOrWhiteSpace(currentAgency.businessAgencyId)) {
             setParams(prev => ({
@@ -161,17 +95,9 @@ const TotalRewardReportAgency = () => {
         }
 
     }, [currentAgency]);
-
-    useEffect(() => {
-        if (ticketTypePrices || isGetByTicketTypeIdSuccess) {
-            setLocalParams((prev) => ({ ...prev, ticketTypePriceId: ticketTypePrices[0]?.ticketTypePriceId }));
-            setParams((prev) => ({ ...prev, ticketTypePriceId: ticketTypePrices[0]?.ticketTypePriceId }));
-
-        }
-    }, [isGetByTicketTypeIdSuccess, ticketTypePrices])
     const totalPrice = () => {
-        if (!tableData) return;
-        return tableData.reduce(
+        if (!res) return;
+        return res.reduce(
             (total, data) => total + (data.ticketExpenseAmount || 0),
             0
         );
@@ -181,6 +107,18 @@ const TotalRewardReportAgency = () => {
         return (price * 100) / total;
     }
     const calculateTotal = (reportData: PrizeStructureTotalRewardReportRes[], rewardScaleFn: (expense: number) => number) => {
+        if (!reportData || reportData.length === 0) {
+            return {
+                rewardScale: 0,
+                ticketAmount: 0,
+                ticketExpenseAmount: 0,
+                ticketNotEligableAmount: 0,
+                ticketQuantity: 0,
+                ticketQuantityExpense: 0,
+                ticketQuantityNotEligable: 0,
+                winnerPersonalIncomeTax: 0,
+            };
+        }
         return reportData.reduce(
             (total, data) => {
                 total.ticketAmount += data.ticketAmount || 0;
@@ -205,7 +143,7 @@ const TotalRewardReportAgency = () => {
             }
         );
     };
-    const totals = useMemo(() => calculateTotal(tableData, rewardScale), [tableData]);
+    const totals = useMemo(() => calculateTotal(res, rewardScale), [res]);
 
     const onChangeYearMonth = (selectedYear: string, selectedMonth: string) => {
         if (!selectedYear || !selectedMonth || isNaN(Number(selectedYear)) || isNaN(Number(selectedMonth))) {
@@ -213,7 +151,7 @@ const TotalRewardReportAgency = () => {
         }
         const year = parseInt(selectedYear, 10);
         const month = parseInt(selectedMonth, 10) - 1;
-        setFilterMonthlies({
+        setParams({
             agencyId: params.agencyId,
             isAgency: true,
             startDate: moment().year(year).month(month).startOf('month').toISOString(),
@@ -227,7 +165,7 @@ const TotalRewardReportAgency = () => {
 
         const year = parseInt(selectedYear, 10);
         const quarter = parseInt(selectedQuarter, 10);
-        setFilterQuarters({
+        setParams({
             agencyId: params.agencyId,
             isAgency: true,
             startDate: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
@@ -239,7 +177,7 @@ const TotalRewardReportAgency = () => {
             return;
         }
         const year = parseInt(selectedYear, 10);
-        setFilterYears({
+        setParams({
             agencyId: params.agencyId,
             isAgency: true,
             startDate: moment().year(year).startOf('year').toISOString(),
@@ -424,12 +362,6 @@ const TotalRewardReportAgency = () => {
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
                 <MobileHeader title={t('lottery.totalRewardReport')}
-                    rightComponent={
-                        <Pressable onPress={() => setShowActionsheet(true)
-                        }>
-                            <Icon as={FilterIcon} className="text-primary" size='xl' />
-                        </Pressable>
-                    }
                 />
                 <CustomSegmentedControl
                     values={[t('lottery.byWeek'), t('lottery.byMonth'), t('lottery.byQuarter'), t('lottery.byYear')]}
@@ -439,277 +371,147 @@ const TotalRewardReportAgency = () => {
                             setTabIndex(index);
                             const year = moment().year();   // Lấy năm hiện tại
                             const month = moment().month(); // Lấy tháng hiện tại (0-11, cần +1 nếu cần 1-12)
-                            if (index == 1) {
-                                setFilterMonthlies((prev) => ({
+                            if (index == 0) {
+                                setParams((prev) => ({
                                     ...prev,
-                                    ticketTypePriceId: ticketTypePrices[0].ticketTypePriceId,
+                                    startDate: moment().startOf('week').toISOString(),
+                                    endDate: moment().endOf('week').toISOString(),
+                                }));
+                                return;
+                            }
+                            if (index == 1) {
+                                setParams((prev) => ({
+                                    ...prev,
+                                    // ticketTypePriceId: ticketTypePrices[0].ticketTypePriceId,
                                     startDate: moment().year(year).month(month).startOf('month').toISOString(),
                                     endDate: moment().year(year).month(month).endOf('month').toISOString(),
                                 }));
                                 return;
                             }
-                            // if (index == 0 && ticketPeriods) {
-                            //     setFilterTicketPeriods((prev) => ({
-                            //         ...prev,
-                            //         startDate: null,
-                            //         endDate: null,
-                            //     }));
-                            //     return;
-                            // }
                             if (index == 2) {
                                 const currentQuarter = moment().quarter(); // quý hiện tại: 1, 2, 3, 4
                                 const currentYear = moment().year();
-                                setFilterQuarters((prev) => ({
+                                setParams((prev) => ({
                                     ...prev,
                                     startDate: moment().year(currentYear).quarter(currentQuarter).startOf('quarter').toISOString(),
                                     endDate: moment().year(currentYear).quarter(currentQuarter).endOf('quarter').toISOString(),
-                                    ticketTypePriceId: ticketTypePrices[0].ticketTypePriceId
+                                    // ticketTypePriceId: ticketTypePrices[0].ticketTypePriceId
                                 }));
                                 return;
                             }
                             if (index == 3) {
-                                setFilterYears((prev) => ({
+                                setParams((prev) => ({
                                     ...prev,
                                     startDate: moment().year(year).month(selectedQuarter).startOf('year').toISOString(),
                                     endDate: moment().year(year).month(selectedQuarter).endOf('year').toISOString(),
-                                    ticketTypePriceId: ticketTypePrices[0].ticketTypePriceId
+                                    // ticketTypePriceId: ticketTypePrices[0].ticketTypePriceId
                                 }));
                                 return;
                             }
                         }}
                 />
-
-
-                {tabIndex == 0 && (isDataByWeekLoading ? <RotatingLogoLoading /> : isDataByWeekError ? <Refresh onPress={onRefresh} /> :
-                    (
-                        <VStack className="flex-1 gap-2">
-                            <HStack className='w-full gap-2 px-2'>
-                                {/* <CmInput
-                                    className="flex-1"
-                                    type="datepicker"
-                                    inputText={localParams.startDate ?? ''}
-                                    onInputChange={function (value: string): void {
-                                        // localParams.startDate = value;
-                                        setParams((prev) => ({ ...prev, startDate: value }));
-                                        console.log(params);
-
-                                    }}
-                                />
-                                <CmInput
-                                    className="flex-1"
-                                    inputText={localParams.endDate ?? ''}
-                                    type="datepicker"
-                                    placeholder={t("lottery.toDate")}
-                                    onInputChange={function (value: string): void {
-                                        // localParams.endDate = value;
-                                        setParams((prev) => ({ ...prev, endDate: value }));
-                                    }}
-                                /> */}
-                                <CmInput
-                                    className="flex-1"
-                                    type="daterangepicker"
-                                    // defaultValue={`${moment().startOf('week').format('DD/MM/YYYY')} - ${moment().endOf('week').format('DD/MM/YYYY')}`}
-                                    onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
-                                        setFilterWeek((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
-                                    }}
-                                />
-                            </HStack>
-                            <FlatList
-                                data={dataWeek}
-                                renderItem={renderSummaryItem}
-                                keyExtractor={(item, index) => `${index}`}
-                                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+                <VStack className='w-full px-3'>
+                    {tabIndex == 0 && <HStack className='w-full'>
+                        <CmInput
+                            className="flex-1"
+                            type="daterangepicker"
+                            inputText={`${moment().startOf('week').format('DD/MM/YYYY')} - ${moment().endOf('week').format('DD/MM/YYYY')}`}
+                            onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                                setParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 1 && <HStack className='w-full gap-2'>
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearMonth(value, selectedMonth);
+                            }}
+                        />
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedMonth}
+                            options={listMonths?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearMonth(selectedYear, value);
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 2 && <HStack className='w-full gap-2'>
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearQuarter(value, selectedQuarter);
+                            }}
+                        />
+                        <CmInput
+                            className="flex-1"
+                            type="select"
+                            defaultValue={selectedQuarter}
+                            options={listQuarters?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYearQuarter(selectedYear, value);
+                            }}
+                        />
+                    </HStack>}
+                    {tabIndex == 3 &&
+                        <CmInput
+                            className="w-full"
+                            type="select"
+                            defaultValue={selectedYear}
+                            options={listYears?.map((e) => ({
+                                label: e.name ?? "",
+                                value: e.id ?? "",
+                            }))}
+                            onInputChange={function (value: string): void {
+                                onChangeYear(value);
+                            }}
+                        />}
+                </VStack>
+                {isLoadingReport ? <RotatingLogoLoading /> : (isErrorReport) ? <Refresh onPress={onRefresh} /> : (
+                    res && <FlatList
+                        data={res}
+                        renderItem={renderSummaryItem}
+                        keyExtractor={(item, index) => `${index}`}
+                        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+                        showsVerticalScrollIndicator={false}
+                    />
+                )}
+                <Footer>
+                    {(Array.isArray(res)) && (
+                        res.length > 0 && <VStack
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                            space="sm">
+                            <Button
+                                size="md"
+                                variant="solid"
+                                onPress={() => setShowTotal(true)}
                             >
-
-                            </FlatList>
+                                {<ButtonText>{t('lottery.total')}</ButtonText>}
+                            </Button>
                         </VStack>
-                    )
-
-                )}
-                {tabIndex == 1 && (isDataByMonthLoading ? <RotatingLogoLoading /> : isDataMonthlyError ? <Refresh onPress={onRefresh} /> :
-                    (
-                        <VStack className="flex-1 gap-2">
-                            <HStack className='w-full gap-2 px-2'>
-                                <CmInput
-                                    className="flex-1"
-                                    type="select"
-                                    inputText={selectedYear}
-                                    options={listYears?.map((e) => ({
-                                        label: e.name ?? "",
-                                        value: e.id ?? "",
-                                    }))}
-                                    onInputChange={function (value: string): void {
-                                        onChangeYearMonth(value, selectedMonth);
-                                    }}
-                                />
-                                <CmInput
-                                    className="flex-1"
-                                    type="select"
-                                    inputText={selectedMonth}
-                                    options={listMonths?.map((e) => ({
-                                        label: e.name ?? "",
-                                        value: e.id ?? "",
-                                    }))}
-                                    onInputChange={function (value: string): void {
-                                        onChangeYearMonth(selectedYear, value);
-
-                                    }}
-                                />
-                            </HStack>
-                            <FlatList
-                                data={dataMonthly}
-                                renderItem={renderSummaryItem}
-                                keyExtractor={(item, index) => `${index}`}
-                                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-                            />
-                        </VStack>
-                    )
-                )}
-                {tabIndex == 2 && (isDataByQuarterLoading ? <RotatingLogoLoading /> : isDataQuarterError ? <Refresh onPress={onRefresh} /> :
-                    (
-                        <VStack className="flex-1 gap-2">
-                            <HStack className='w-full gap-2 px-2'>
-                                <CmInput
-                                    className="flex-1"
-                                    type="select"
-                                    inputText={selectedYear}
-                                    options={listYears?.map((e) => ({
-                                        label: e.name ?? "",
-                                        value: e.id ?? "",
-                                    }))}
-                                    onInputChange={function (value: string): void {
-                                        onChangeYearQuarter(value, selectedMonth);
-                                    }}
-                                />
-                                <CmInput
-                                    className="flex-1"
-                                    type="select"
-                                    inputText={selectedQuarter}
-                                    options={listQuarters?.map((e) => ({
-                                        label: e.name ?? "",
-                                        value: e.id ?? "",
-                                    }))}
-                                    onInputChange={function (value: string): void {
-                                        onChangeYearQuarter(selectedYear, value);
-                                    }}
-                                />
-                            </HStack>
-                            <FlatList
-                                data={dataQuarter}
-                                renderItem={renderSummaryItem}
-                                keyExtractor={(item, index) => `${index}`}
-                                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-                            />
-                        </VStack>
-                    )
-
-                )}
-                {tabIndex == 3 && (isDataByYearLoading ? <RotatingLogoLoading /> : isDataByYearlyError ? <Refresh onPress={onRefresh} /> :
-                    (
-                        <VStack className="flex-1 gap-2">
-                            <HStack className='w-full gap-2 px-2'>
-                                <CmInput
-                                    className="w-full"
-                                    type="select"
-                                    inputText={selectedYear}
-                                    options={listYears?.map((e) => ({
-                                        label: e.name ?? "",
-                                        value: e.id ?? "",
-                                    }))}
-                                    onInputChange={function (value: string): void {
-                                        onChangeYear(value);
-                                    }}
-                                />
-                            </HStack>
-                            <FlatList
-                                data={dataYearly}
-                                renderItem={renderSummaryItem}
-                                keyExtractor={(item, index) => `${index}`}
-                                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-                            />
-                        </VStack>
-                    )
-
-                )}
-                {(tabIndex === 0 && dataWeek?.length > 0) ||
-                    (tabIndex === 1 && dataMonthly?.length > 0) ||
-                    (tabIndex === 2 && dataQuarter?.length > 0) ||
-                    (tabIndex === 3 && dataYearly?.length > 0) && (
-                        <Button
-                            className="mx-5"
-                            size="md"
-                            variant="solid"
-                            onPress={() => setShowTotal(true)}
-                        >
-                            <ButtonText>{t('lottery.total')}</ButtonText>
-                        </Button>
                     )}
-
-
+                </Footer>
             </VStack>
-            {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
-                <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <VStack className=" w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
-
-                                        setShowActionsheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text className="text-slate-900 bold" size="xl">{t('com.filterKit')}</Text>
-                            </HStack>
-                            <Text onPress={() => {
-                                setLocalParams((prevParams) => ({
-                                    ...prevParams,
-                                    startDate: moment().startOf('month').toISOString(),
-                                    endDate: moment().endOf('month').toISOString(),
-                                }));
-                            }}>{t("lottery.reset")}</Text>
-                        </HStack>
-                    </VStack>
-                    <VStack className="py-5 gap-2">
-                        <HStack className="w-full justify-between gap-5 pb-3">
-                            <CmInput
-                                isShowNotSelectedOption={false}
-                                className="flex-1"
-                                label={t("lottery.faceValue")}
-                                type="select"
-                                onInputChange={function (value: string): void {
-                                    setParams(prev => ({
-                                        ...prev,
-                                        ticketPeriodId: value
-                                    }));
-                                }}
-                                inputText={params.ticketTypePriceId}
-                                options={ticketTypePrices?.map((e) => ({
-                                    label: e.name ?? '',
-                                    value: e.ticketTypePriceId ?? "",
-                                }))} />
-                        </HStack>
-
-                    </VStack>
-                    <Button
-                        className="w-full mx-10 mt-10  "
-                        size="md"
-                        variant="solid"
-                        onPress={handleFilter}
-                    >
-                        <ButtonText>{t('lottery.choose')}</ButtonText>
-                    </Button>
-                </ActionsheetContent>
-
-            </Actionsheet>}
             <CommonActionSheet title={t('lottery.total')} isOpen={showTotal} onClose={handleClose} >
                 <Text
                     className="font-medium text-slate-800"
@@ -821,7 +623,7 @@ const TotalRewardReportAgency = () => {
                 <Text
                     className="font-medium text-typography-900"
                 >
-                    {t('lottery.winningTicketsActuallyPayOut')}: {totals.rewardScale.toFixed(1)}
+                    {t('lottery.proportionComparedToValueDuringTheBonusPeriod')}: {totals.rewardScale.toFixed(1)}
                 </Text>
                 <Text
                     className="font-medium text-typography-900"

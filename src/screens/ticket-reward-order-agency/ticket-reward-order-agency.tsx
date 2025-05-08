@@ -46,8 +46,8 @@ import { getDefaultDates } from "../../common/time/time";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import moment from "moment";
 const TicketRewardOrderAgencyScreen = () => {
-    const { startOfMonth, endOfMonth } = getDefaultDates();
     const [showActionsheet, setShowActionsheet] = useState(false);
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false);
     const handleClose = () => {
@@ -72,20 +72,16 @@ const TicketRewardOrderAgencyScreen = () => {
     const [isScannerOpen, setScannerOpen] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
 
-    const [localParams, setLocalParams] = useState<RewardOrderParams>({
+
+    const [params, setParams] = useState<RewardOrderParams>({
         textSearch: null,
-        startDate: startOfMonth,
-        endDate: endOfMonth,
+        startDate: moment().startOf('month').toISOString(),
+        endDate: moment().endOf('month').toISOString(),
         statusId: null,
         customerTypeId: null,
         isUsed: true,
         agencyId: null,
     });
-
-    const [params, setParams] = useState<RewardOrderParams>({
-        ...localParams,
-    });
-
     const { data: res, error, isLoading, isError, refetch } = useGetAllTicketRewardOrderAgencyQuery(params);
 
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -102,7 +98,7 @@ const TicketRewardOrderAgencyScreen = () => {
     };
 
     const handleFilter = () => {
-        setParams(localParams);
+        // setParams(localParams);
         setShowActionsheet(false);
     };
 
@@ -134,7 +130,7 @@ const TicketRewardOrderAgencyScreen = () => {
             <CmScannerQrCode
                 isOpen={isScannerOpen}
                 onInputChange={(e) => {
-                    setLocalParams((prevParams) => ({
+                    setParams((prevParams) => ({
                         ...prevParams,
                         textSearch: e,
                     }));
@@ -263,11 +259,11 @@ const TicketRewardOrderAgencyScreen = () => {
                                 <Text
                                     className="text-primary text-md"
                                     onPress={() =>
-                                        setLocalParams((prev) => ({
+                                        setParams((prev) => ({
                                             ...prev,
                                             statusId: null,
-                                            startDate: startOfMonth,
-                                            endDate: endOfMonth,
+                                            startDate: moment().startOf('month').toISOString(),
+                                            endDate: moment().endOf('month').toISOString(),
                                         }))
                                     }
                                 >
@@ -276,60 +272,104 @@ const TicketRewardOrderAgencyScreen = () => {
                             </HStack>
                         </Box>
 
-                        <VStack className="py-5 gap-3 px-4">
-                            <HStack className="w-full justify-between gap-5 pb-3">
-                                <CmInput
-                                    className="flex-1"
-                                    label={t("lottery.fromDate")}
-                                    type="datepicker"
-                                    inputText={localParams.startDate ?? ''}
-                                    onInputChange={(value: string) =>
-                                        setLocalParams((prev) => ({
-                                            ...prev,
-                                            startDate: value,
-                                        }))
-                                    }
-                                />
-                                <CmInput
-                                    className="flex-1"
-                                    inputText={localParams.endDate ?? ''}
-                                    label={t("lottery.toDate")}
-                                    type="datepicker"
-                                    onInputChange={(value: string) =>
-                                        setLocalParams((prev) => ({
-                                            ...prev,
-                                            endDate: value,
-                                        }))
-                                    }
-                                />
-                            </HStack>
+                        <HStack className="px-3 py-2   items-center justify-between">
+                            <CmInput
+                                label={t('lottery.fromDate')}
+                                className="flex-1"
+                                type="daterangepicker"
+                                inputText={`${moment(params.startDate).format('DD/MM/YYYY')} - ${moment(params.endDate).format('DD/MM/YYYY')}`}
+                                onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                                    setParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
+                                }}
+                            />
+                        </HStack>
 
-                            <Divider />
-                            <Pressable onPress={() => setShowActionsheetStatus(true)}>
-                                <HStack className="w-full justify-between gap-2">
-                                    <Text>{t('lottery.status')}</Text>
-                                    <HStack className="gap-3">
-                                        <Text>
-                                            {localParams.statusId === "TICKET_REWARD_ORDER_STATUS_NEW"
-                                                ? t("lottery.new")
-                                                : localParams.statusId === "TICKET_REWARD_ORDER_STATUS_APPROVED"
-                                                    ? t("lottery.approval")
-                                                    : localParams.statusId === "TICKET_REWARD_ORDER_STATUS_DONE"
-                                                        ? t("lottery.done")
-                                                        : t("lottery.all")}
-                                        </Text>
-                                        <Icon as={ChevronRightIcon} className="text-slate-900" />
-                                    </HStack>
-                                </HStack>
-                            </Pressable>
-                        </VStack>
-
-                        <Button className="m-4" onPress={handleFilter}>
-                            {t("common.apply")}
+                        <Button
+                            className="w-full mx-10 mt-10  "
+                            size="md"
+                            variant="solid"
+                            onPress={handleFilter}
+                        >
+                            <ButtonText>{t('lottery.close')}</ButtonText>
                         </Button>
                     </ActionsheetContent>
                 </Actionsheet>
             )}
+            {showActionsheetStatus && <Actionsheet isOpen={showActionsheetStatus} onClose={handleCloseStatus}>
+                <ActionsheetBackdrop />
+                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
+                    <ActionsheetDragIndicatorWrapper>
+                        <ActionsheetDragIndicator />
+                    </ActionsheetDragIndicatorWrapper>
+                    <Box className=" w-full">
+                        <HStack
+                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
+                            space="md"
+                        >
+                            <HStack className="items-center" space="xl">
+                                <Pressable
+                                    onPress={() => {
+
+                                        setShowActionsheetStatus(false)
+                                    }}
+                                >
+                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                                </Pressable>
+                                <Text onPress={() => {
+                                    console.log(params);
+
+                                }} className="text-slate-900 bold" size="xl">{t('lottery.status')}</Text>
+                            </HStack>
+                        </HStack>
+                    </Box>
+                    <ActionsheetItem onPress={() => {
+                        handleCloseStatus();
+                        setParams((prevParams) => ({
+                            ...prevParams,
+                            statusId: null,
+                        }));
+
+                    }}>
+                        <ActionsheetItemText className="text-base text-primary">-- {t('lottery.doNotSelect')} --</ActionsheetItemText>
+                    </ActionsheetItem>
+                    <ActionsheetItem onPress={() => {
+                        handleCloseStatus();
+                        setParams((prevParams) => ({
+                            ...prevParams,
+                            statusId: 'TICKET_REWARD_ORDER_STATUS_NEW',
+                        }));
+
+                    }}>
+                        <ActionsheetItemText className="text-base">{t('lottery.new')}</ActionsheetItemText>
+                    </ActionsheetItem>
+                    <ActionsheetItem onPress={() => {
+                        handleCloseStatus()
+                        setParams((prevParams) => ({
+                            ...prevParams,
+                            statusId: 'TICKET_REWARD_ORDER_STATUS_APPROVED',
+                        }));
+                    }}>
+                        <ActionsheetItemText className="text-base">{t('lottery.approval')}</ActionsheetItemText>
+                    </ActionsheetItem>
+                    <ActionsheetItem onPress={() => {
+                        handleCloseStatus();
+                        setParams((prevParams) => ({
+                            ...prevParams,
+                            statusId: 'TICKET_REWARD_ORDER_STATUS_DONE',
+                        }));
+                    }}>
+                        <ActionsheetItemText className="text-base">{t('lottery.done')}</ActionsheetItemText>
+                    </ActionsheetItem>
+                </ActionsheetContent>
+            </Actionsheet>}
+            <CustomAlertDialog
+                isOpen={isDialogOpenUserNotExistAgency}
+                onClose={handleClose}
+                title={t('lottery.userIsNotInTheAgent')}
+                description={t('lottery.uerCurrentlyLoggedInIsNotInTheAgent')}
+                cancelText={t('lottery.close')}
+                onCancel={() => handleClose}
+            />
         </View>
     );
 };
