@@ -14,7 +14,7 @@ import { useNavigation } from "expo-router";
 import { t } from "i18next";
 import { FileIcon } from "lucide-react-native";
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { View, ActivityIndicator, ScrollView, RefreshControl, Pressable } from "react-native";
 import CustomSegmentedControl from "../../components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { CmSelectType } from "../../hooks/domain/common-code/types";
@@ -40,30 +40,32 @@ const TicketConsumptionResultSummaryReportScreen = () => {
     ]);
     const { userGetAllTicketPeriod } = useTicketPeriod();
     const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading } = userGetAllTicketPeriod({ ticketPeriodStatusId: "TICKET_PERIOD_STATUS_CONFIRMED" });
-    const [localParams, setLocalParams] = useState<{
+    const [params, setParams] = useState<{
         ticketPeriodId?: string,
         startDate?: string,
-        endDate?: string
+        endDate?: string,
+        type: string
     }>({
         ticketPeriodId: null,
+        type: 'ticketPeriod',
     });
     const { useGetTicketConsumptionResultSummaryReport, useExportExcelTicketConsumptionResultSummaryReportQuery } = useTicketReturnOrderCompany();
 
     const { data: res, error, isLoading, isError, refetch } = useGetTicketConsumptionResultSummaryReport(
-        localParams,
+        params,
     );
     const { refetch: exportExcel, isLoading: isExportLoading, isSuccess: isExportSuccess, isError: isExportError } = useExportExcelTicketConsumptionResultSummaryReportQuery(
-        localParams,
+        params,
     );
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshing, setRefreshing] = useState(false);
 
     const handleSearch = async () => {
         await refetch();
     };
     const [tabIndex, setTabIndex] = useState(0);
 
-    const onRefresh = React.useCallback(() => {
+    const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
             setRefreshing(false);
@@ -104,7 +106,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                     ? curr
                     : prev;
             });
-            setLocalParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
+            setParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
         }
     }, [isGetAllTicketPeriodSuccess, ticketPeriods])
     const onChangeYearMonth = (selectedYear: string, selectedMonth: string) => {
@@ -113,10 +115,12 @@ const TicketConsumptionResultSummaryReportScreen = () => {
         }
         const year = parseInt(selectedYear, 10);
         const month = parseInt(selectedMonth, 10) - 1; // Moment.js months are 0-based
-        setLocalParams({
+        setParams({
             ticketPeriodId: null,
             startDate: moment().year(year).month(month).startOf('month').toISOString(),
             endDate: moment().year(year).month(month).endOf('month').toISOString(),
+            type: 'month',
+
             // type:'month'
         });
     }
@@ -127,12 +131,11 @@ const TicketConsumptionResultSummaryReportScreen = () => {
 
         const year = parseInt(selectedYear, 10);
         const quarter = parseInt(selectedQuarter, 10);
-        setLocalParams({
+        setParams({
             ticketPeriodId: null,
-            // startDate: moment().year(year).month(quarter).startOf('quarter').toISOString(),
-            // endDate: moment().year(year).month(quarter).endOf('quarter').toISOString(),
             startDate: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
             endDate: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
+            type: 'quarter'
         });
     }
     const onChangeYear = (selectedYear: string) => {
@@ -140,10 +143,11 @@ const TicketConsumptionResultSummaryReportScreen = () => {
             return;
         }
         const year = parseInt(selectedYear, 10);
-        setLocalParams({
+        setParams({
             ticketPeriodId: null,
             startDate: moment().year(year).startOf('year').toISOString(),
             endDate: moment().year(year).endOf('year').toISOString(),
+            type: 'year'
         });
     }
 
@@ -158,40 +162,49 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                     onChange={
                         (index) => {
                             setTabIndex(index);
-                            const year = moment().year();   // Lấy năm hiện tại
-                            const month = moment().month(); // Lấy tháng hiện tại (0-11, cần +1 nếu cần 1-12)
-                            if (index == 1) {
-                                setLocalParams({
-                                    ticketPeriodId: null,
-                                    startDate: moment().year(year).month(month).startOf('month').toISOString(),
-                                    endDate: moment().year(year).month(month).endOf('month').toISOString(),
-                                });
-                                return;
-                            }
+                            const year = moment().year();
+                            const month = moment().month(); // 0-based
+                            const quarter = moment().quarter(); // 1-based
                             if (index == 0 && ticketPeriods) {
-                                setLocalParams((prev) => ({
+                                setParams((prev) => ({
                                     ...prev,
                                     ticketPeriodId: ticketPeriods[0].ticketPeriodId,
                                     startDate: null,
                                     endDate: null,
+                                    type: 'ticketPeriod'
                                 }));
                                 return;
                             }
-                            if (index == 2) {
-                                setLocalParams((prev) => ({
+                            if (index === 1) {
+                                setParams((prev) => ({
                                     ...prev,
-                                    startDate: moment().year(year).month(selectedQuarter).startOf('quarter').toISOString(),
-                                    endDate: moment().year(year).month(selectedQuarter).endOf('quarter').toISOString(),
+                                    startDate: moment().year(year).month(month).startOf('month').toISOString(),
+                                    endDate: moment().year(year).month(month).endOf('month').toISOString(),
+                                    type: 'month',
                                     ticketPeriodId: null
                                 }));
                                 return;
                             }
-                            if (index == 3) {
-                                setLocalParams({
-                                    startDate: moment().year(year).month(selectedQuarter).startOf('year').toISOString(),
-                                    endDate: moment().year(year).month(selectedQuarter).endOf('year').toISOString(),
+
+                            if (index === 2) {
+                                setParams((prev) => ({
+                                    ...prev,
+                                    startDate: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
+                                    endDate: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
+                                    type: 'quarter',
                                     ticketPeriodId: null
-                                });
+                                }));
+                                return;
+                            }
+
+                            if (index === 3) {
+                                setParams((prev) => ({
+                                    ...prev,
+                                    startDate: moment().year(year).startOf('year').toISOString(),
+                                    endDate: moment().year(year).endOf('year').toISOString(),
+                                    type: 'year',
+                                    ticketPeriodId: null
+                                }));
                                 return;
                             }
                         }}
@@ -202,13 +215,13 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                         // label={t("lottery.ticketPeriod")}
                         isShowNotSelectedOption={false}
                         type="select"
-                        inputText={localParams.ticketPeriodId}
+                        inputText={params.ticketPeriodId}
                         options={ticketPeriods?.map((e) => ({
                             label: e.ticketPeriodId ?? "",
                             value: e.ticketPeriodId ?? "",
                         }))}
                         onInputChange={function (value: string): void {
-                            setLocalParams((prev) => ({ ...prev, ticketPeriodId: value }));
+                            setParams((prev) => ({ ...prev, ticketPeriodId: value }));
                         }}
                     />}
                     {tabIndex == 1 && <HStack className='w-full gap-2'>
@@ -247,7 +260,7 @@ const TicketConsumptionResultSummaryReportScreen = () => {
                                 value: e.id ?? "",
                             }))}
                             onInputChange={function (value: string): void {
-                                onChangeYearQuarter(value, selectedMonth);
+                                onChangeYearQuarter(value, selectedQuarter);
                             }}
                         />
                         <CmInput

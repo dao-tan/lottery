@@ -13,10 +13,9 @@ import WebView from "react-native-webview"
 import { RootStackParamList } from "../../../navigation/types";
 import { Paths } from "../../../navigation/paths";
 import MobileHeader from "../../ui/header/header";
-// import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import { ActivityIndicator, Linking, Platform } from "react-native";
-import { getItem } from "../../../common/local_storage";
 export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths.FileView> }) => {
     const url = route.params.url;
     const [isDownloading, setIsDownloading] = useState<boolean>(false);
@@ -24,14 +23,14 @@ export const FileView = ({ route }: { route: RouteProp<RootStackParamList, Paths
     const downloadFile = async () => {
         try {
             setIsDownloading(true);
-            // const fileName = url.split('/').pop(); // Lấy tên file từ URL
-            // const fileUri = FileSystem.documentDirectory + fileName;
-            // const { uri } = await FileSystem.downloadAsync(url, fileUri);
-            // if (await Sharing.isAvailableAsync()) {
-            //     await Sharing.shareAsync(uri);
-            // } else {
-            alert("Tính năng chia sẻ không khả dụng trên thiết bị này");
-            // }
+            const fileName = url.split('/').pop(); // Lấy tên file từ URL
+            const fileUri = FileSystem.documentDirectory + fileName;
+            const { uri } = await FileSystem.downloadAsync(url, fileUri);
+            if (await Sharing.isAvailableAsync()) {
+                await Sharing.shareAsync(uri);
+            } else {
+                alert("Tính năng chia sẻ không khả dụng trên thiết bị này");
+            }
             setIsDownloading(false);
         } catch (error) {
             alert("Tải không thành công");

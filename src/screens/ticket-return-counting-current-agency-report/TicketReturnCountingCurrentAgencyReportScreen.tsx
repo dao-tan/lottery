@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useState } from 'react';
-import { Box, Divider, HStack, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
+import { Divider, HStack, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator } from "react-native";
@@ -17,6 +17,7 @@ import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from 'expo-router';
 import { RootStackParamList } from '../../navigation/types';
+import moment from 'moment';
 
 const TicketReturnCountingCurrentAgencyReportScreen = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -38,7 +39,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
 
 
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: getTicket } = userGetAllTicketPeriod();
+    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, isSuccess: isTicketPeriodSuccess, refetch: getTicket } = userGetAllTicketPeriod();
     // @ ------------------ Queries & Mutations ------------------ @ //
 
 
@@ -49,6 +50,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
         setTimeout(async () => {
             setRefreshing(false);
             await refetch();
+            await getTicket();
         }, 2000);
     }, []);
 
@@ -99,15 +101,22 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
             setIsDialogOpenUserNotExistAgency(true);
         }
     }, [isCurrentAgencyError]);
-
+    useEffect(() => {
+        if (ticketPeriods && isTicketPeriodSuccess) {
+            const now = moment();
+            const closestTicketPeriod = ticketPeriods.reduce((prev, curr) => {
+                return Math.abs(moment(curr.rewardDate).diff(now)) < Math.abs(moment(prev.rewardDate).diff(now))
+                    ? curr
+                    : prev;
+            });
+            setParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
+        }
+    }, [isTicketPeriodSuccess, ticketPeriods])
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
                 space="xl">
-                <Box>
-                    <MobileHeader title={t('lottery.ticketReturnCountingCurrentAgencyReport')} />
-                </Box>
-
+                <MobileHeader title={t('lottery.ticketReturnCountingCurrentAgencyReport')} />
                 <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
@@ -117,6 +126,7 @@ const TicketReturnCountingCurrentAgencyReportScreen = () => {
                             label: e.ticketPeriodId ?? '',
                             value: e.ticketPeriodId ?? "",
                         }))}
+                        inputText={params.ticketPeriodId}
                         onInputChange={function (value: string): void {
                             setParams(prev => ({
                                 ...prev,

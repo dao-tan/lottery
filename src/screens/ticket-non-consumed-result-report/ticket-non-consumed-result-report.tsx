@@ -316,7 +316,7 @@ const TicketNonConsumedResultReport = () => {
                                 value: e.id ?? "",
                             }))}
                             onInputChange={function (value: string): void {
-                                onChangeYearQuarter(value, selectedMonth);
+                                onChangeYearQuarter(value, selectedQuarter);
                             }}
                         />
                         <CmInput

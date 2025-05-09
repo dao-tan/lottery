@@ -1,5 +1,5 @@
 ﻿import React, { useCallback, useEffect, useState } from 'react';
-import { Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
+import { Button, ButtonText, HStack, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
 import { ActivityIndicator, FlatList } from "react-native";
@@ -13,14 +13,13 @@ import CustomAlertDialog from '../../components/ui/custom_dialog/custom_dialog';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useNavigation } from 'expo-router';
 import { RootStackParamList } from '../../navigation/types';
-import { useTicketDistributionPlan } from '../../hooks/domain/ticket-distribution-plan/use-ticket-distribution-plan';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
-import moment from 'moment';
 import { useTicketReturnCounting1StOrder } from '../../hooks/domain/ticket-return-counting-1st-order/useTicketReturnCounting1stOrder';
 import { useTicketReturnOrderCompany } from '../../hooks/domain/ticket-return-order-company/use-ticket-return-order-company';
 import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import { Footer } from '@expo/html-elements';
 import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
+import moment from 'moment';
 
 const AgencyTicketReturnAtZoneReport = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -40,7 +39,6 @@ const AgencyTicketReturnAtZoneReport = () => {
     const [refreshing, setRefreshing] = useState(false);
     const [isShowTotalZone, setIsShowTotalZone] = useState(false);
     const [tabIndex, setTabIndex] = useState(0);
-    const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
     const [params, setParams] = useState<{ ticketPeriodId: string, agencyId: string }>({ ticketPeriodId: null, agencyId: null });
     const [totalDistributedTicketQuantityCurrent, setTotalDistributedTicketQuantityCurrent] = useState<number>(0);
     const [totalDistributedTicketQuantityPrevious, setTotalDistributedTicketQuantityPrevious] = useState<number>(0);
@@ -98,17 +96,16 @@ const AgencyTicketReturnAtZoneReport = () => {
 
     }, [currentAgency]);
     useEffect(() => {
-        if (ticketPeriods?.length > 0 && isTicketPeriodSuccess) {
-            setSelectedPeriod(ticketPeriods[0].ticketPeriodId)
-            setParams(prev => {
-                if (prev.ticketPeriodId !== ticketPeriods[0].ticketPeriodId) {
-                    return { ...prev, ticketPeriodId: ticketPeriods[0].ticketPeriodId };
-                }
-                return prev; // Tránh re-render không cần thiết
+        if (ticketPeriods && isTicketPeriodSuccess) {
+            const now = moment();
+            const closestTicketPeriod = ticketPeriods.reduce((prev, curr) => {
+                return Math.abs(moment(curr.rewardDate).diff(now)) < Math.abs(moment(prev.rewardDate).diff(now))
+                    ? curr
+                    : prev;
             });
+            setParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
         }
-    }, [ticketPeriods, isTicketPeriodSuccess]);
-
+    }, [isTicketPeriodSuccess, ticketPeriods])
 
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
@@ -232,7 +229,7 @@ const AgencyTicketReturnAtZoneReport = () => {
                             label: e.ticketPeriodId,
                             value: e.ticketPeriodId ?? "",
                         }))}
-                        inputText={selectedPeriod ?? ""}
+                        inputText={params.ticketPeriodId ?? ""}
                     />
                 </HStack>}
                 <CustomSegmentedControl
@@ -345,7 +342,7 @@ const AgencyTicketReturnAtZoneReport = () => {
                                 </VStack>
                                 <VStack className="flex-1 gap-2">
                                     <Text
-                                        className="font-medium text-slate-500"
+                                        className="font-medium text-typography-900"
                                     >
                                         {t('lottery.diffRevenueFromLastPeriod')}:
                                     </Text>
@@ -637,15 +634,6 @@ const AgencyTicketReturnAtZoneReport = () => {
                         </Text>
                     </VStack>
                 </VStack>
-
-                <Button
-                    className="w-full mx-10 mt-10  "
-                    size="md"
-                    variant="solid"
-                    onPress={() => setIsShowTotalZone(false)}
-                >
-                    <ButtonText>{t('lottery.close')}</ButtonText>
-                </Button>
             </CommonActionSheet>}
         </View >
     );

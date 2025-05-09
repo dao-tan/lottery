@@ -188,7 +188,7 @@ const SummaryCashDepositOrderInternal = () => {
                     label={t('lottery.fromDate')}
                     className="flex-1"
                     type="daterangepicker"
-                    inputText={`${moment(params.startDate).format('DD/MM/YYY')} - ${moment(params.endDate).format('DD/MM/YYY')}`}
+                    inputText={`${moment(params.startDate).format('DD/MM/YYYY')} - ${moment(params.endDate).format('DD/MM/YYYY')}`}
                     onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
                         setParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
                     }}

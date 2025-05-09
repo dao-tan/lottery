@@ -364,7 +364,7 @@ const CashDifferenceSummaryReport = () => {
                 <CmInput
                     className="flex-1"
                     type="daterangepicker"
-                    inputText={`${moment(params.start).format('DD/MM/YYY')} - ${moment(params.end).format('DD/MM/YYY')}`}
+                    inputText={`${moment(params.start).format('DD/MM/YYYY')} - ${moment(params.end).format('DD/MM/YYYY')}`}
                     onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
                         setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
                     }}

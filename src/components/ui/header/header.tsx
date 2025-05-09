@@ -30,7 +30,7 @@ const MobileHeader = ({ title, rightComponent }: MobileHeaderProps) => {
                     // onPressOut={() => setIsPressed(false)}
                     className={`p-2 rounded-full bg-background-50 ${isPressed ? 'bg-background-200' : ''}`}
                 >
-                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
+                    <Icon as={ChevronLeftIcon} className="text-slate-900" size="xl" />
                 </Pressable>
                 <Text
                     className="text-slate-900 bold"

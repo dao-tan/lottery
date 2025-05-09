@@ -17,6 +17,7 @@ import { Paths } from '../../navigation/paths';
 import { Footer } from '@expo/html-elements';
 import { FileIcon, FilterIcon } from 'lucide-react-native';
 import moment from "moment";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const TicketReturnByZoneReportScreen = () => {
     const { startOfMonth, endOfMonth } = getDefaultDates();
@@ -193,10 +194,10 @@ const TicketReturnByZoneReportScreen = () => {
                 {/* </HStack> */}
 
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError) ? <Refresh onPress={refetch} /> : (
                     res && <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                    }>
+                    } showsVerticalScrollIndicator={false}>
                         <VStack className="gap-5 px-4">
                             {res.map((item, index) => {
                                 return (

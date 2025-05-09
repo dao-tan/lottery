@@ -23,10 +23,8 @@ const CommonActionSheet: React.FC<CommonActionSheetProps> = ({ isOpen, onClose, 
                         space="md"
                     >
                         <HStack className="items-center" space="xl">
-                            <Icon onPress={onClose} as={ChevronLeftIcon} className="text-slate-900" />
-                            {title && <Text className="text-slate-900 bold" size="xl">{t(title)}
-
-                            </Text>
+                            <Icon onPress={onClose} as={ChevronLeftIcon} size="xl" className="text-slate-900" />
+                            {title && <Text className="text-slate-900 bold" size="xl">{t(title)}</Text>
                             }
                         </HStack>
                         {isShowReset && <Text onPress={() => {

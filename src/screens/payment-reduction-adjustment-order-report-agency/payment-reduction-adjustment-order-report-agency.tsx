@@ -15,10 +15,11 @@ import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { useNavigation } from "expo-router";
 import { RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
+import { Footer } from "@expo/html-elements";
 
 const PaymentReductionAdjustmentReportAgency = () => {
     const [isDialogOpenUserNotExistAgency, setIsDialogOpenUserNotExistAgency] = useState(false);
-    const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
     // @ ------------------ States ------------------ @ //
     const [refreshing, setRefreshing] = useState(false);
     const [params, setParams] = useState<{ agencyId?: string, startDate?: string, endDate?: string }>(
@@ -186,7 +187,7 @@ const PaymentReductionAdjustmentReportAgency = () => {
                 <MobileHeader title={t('lottery.paymentAdjustmentOrderReport')}
                 />
                 <HStack space="md" className="items-center w-full px-4">
-                    <CmInput
+                    {/* <CmInput
                         className="flex-1"
                         type="datepicker"
                         inputText={localParams.startDate ?? ''}
@@ -206,20 +207,52 @@ const PaymentReductionAdjustmentReportAgency = () => {
                             // localParams.endDate = value;
                             setParams((prev) => ({ ...prev, endDate: value }));
                         }}
+                    /> */}
+                    <CmInput
+                        className="flex-1"
+                        type="daterangepicker"
+                        inputText={`${moment(localParams.startDate).format('DD/MM/YYYY')} - ${moment(localParams.endDate).format('DD/MM/YYYY')}`}
+                        onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                            setParams((prev) => ({ ...prev, startDate: fromDate, endDate: toDate }));
+                        }}
                     />
                 </HStack>
-
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={onRefresh} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError) ? <Refresh onPress={onRefresh} /> : (
                     res && <FlatList
                         data={res}
                         renderItem={renderSummaryItem}
                         keyExtractor={(item, index) => `${index}`}
                         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-                    >
-
-                    </FlatList>
+                        showsVerticalScrollIndicator={false}
+                    />
                 )}
+                <Footer>
+                    {(Array.isArray(res)) && (
+                        res.length > 0 && <VStack
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                            space="sm">
+                            <HStack className="justify-between">
+                                <VStack>
+                                    <Text>
+                                        {t('lottery.quantity(ticket)')}
+                                    </Text>
+                                    <Text className="text-lg text-black">
+                                        {toDotNumberUnit(totalQuantity())}
+                                    </Text>
+                                </VStack>
+                                <VStack className="items-end">
+                                    <Text>
+                                        {t('lottery.value(d)')}.quicklyReportReturnedAndRecalledTickets
+                                    </Text>
+                                    <Text className="text-lg text-black">
+                                        {toDotNumberUnit(totalPrice())}
+                                    </Text>
+                                </VStack>
+                            </HStack>
 
+                        </VStack>
+                    )}
+                </Footer>
             </VStack>
 
             <CustomAlertDialog

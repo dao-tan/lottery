@@ -2,13 +2,12 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, HStack, Icon, Pressable, RefreshControl, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
-import { ActivityIndicator, FlatList } from "react-native";
+import { FlatList } from "react-native";
 import Refresh from "@/src/components/ui/error/error";
 import CmInput from "@/src/components/ui/cm-input/cm-input";
 import { FilterIcon } from 'lucide-react-native';
 import { toDotNumberUnit } from '../../common/util/util';
 import { useTicketType } from '../../hooks/domain/ticket-type/use-ticket-type';
-import { getDefaultDates } from '../../common/time/time';
 import { useTicketTransferExpertise } from '../../hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order';
 import { QuantityByPrizeStructureDetailRes, StubsCompareReportRes } from '../../hooks/domain/ticket-comparison/types';
 import moment from 'moment';
@@ -16,19 +15,8 @@ import { orderBy } from 'lodash';
 import { RotatingLogoLoading } from '../../components/ui/rotating-logo-loading/rotating-logo-loading';
 import CustomSegmentedControl from '../../components/ui/CustomSegmentedControl/CustomSegmentedControl';
 import { CmSelectType } from '../../hooks/domain/common-code/types';
-const sortOrder = [
-    'REWARD_TYPE_8',
-    'REWARD_TYPE_7',
-    'REWARD_TYPE_6',
-    'REWARD_TYPE_5',
-    'REWARD_TYPE_4',
-    'REWARD_TYPE_3',
-    'REWARD_TYPE_2',
-    'REWARD_TYPE_1',
-    'REWARD_TYPE_DB',
-    'REWARD_TYPE_PDB',
-    'REWARD_TYPE_KK'
-];
+import { Footer } from '@expo/html-elements';
+import CommonActionSheet from '../../components/ui/common-action-sheet/common-action-sheet';
 const TicketRewardTransferAppriseReport = () => {
     const [selectedMonth] = useState<string>((moment().month() + 1).toString());
     const [selectedQuarter] = useState<string>(moment().quarter().toString());
@@ -46,12 +34,16 @@ const TicketRewardTransferAppriseReport = () => {
         { id: '2', name: t('lottery.2ndQuarter') },
         { id: '3', name: t('lottery.3rdQuarter') },
         { id: '4', name: t('lottery.4thQuarter') },
-    ]); const [showActionsheet, setShowActionsheet] = useState(false)
+    ]);
+    const [showTotal, setShowTotal] = useState(false)
+    const [typeFilter, setTypeFilter] = useState<string>(null)
+    const [showActionsheet, setShowActionsheet] = useState(false)
     const [showDetail, setShowDetail] = useState(false)
 
     const handleClose = () => {
         setShowActionsheet(false);
-        setShowDetail(false)
+        setShowDetail(false);
+        setShowTotal(false);
     };
     // @ ------------------ States ------------------ @ //
     const [refreshing, setRefreshing] = useState(false);
@@ -66,7 +58,7 @@ const TicketRewardTransferAppriseReport = () => {
 
     // @ ------------------ Queries & Mutations ------------------ @ //
     const { useGetTransferExpertiseReports } = useTicketTransferExpertise();
-    const { data: res, error, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetTransferExpertiseReports(
+    const { data: res, isLoading, isError, refetch, isSuccess: getReportSuccess } = useGetTransferExpertiseReports(
         params,
     );
     const { useTicketTypeByIdQuery } = useTicketType();
@@ -91,10 +83,6 @@ const TicketRewardTransferAppriseReport = () => {
 
 
     // @ ------------------ Functions & Callback functions ------------------ @ //
-    const handleFilter = () => {
-        //   setParams(localParams);
-        setShowActionsheet(false);
-    };
     useEffect(() => {
         if (ticketTypePrices || isGetByTicketTypeIdSuccess) {
             setParams((prev) => ({ ...prev, ticketTypePriceId: ticketTypePrices[0]?.ticketTypePriceId }));
@@ -162,11 +150,10 @@ const TicketRewardTransferAppriseReport = () => {
         }
         const year = parseInt(selectedYear, 10);
         const month = parseInt(selectedMonth, 10) - 1; // Moment.js months are 0-based
-
         setParams((prev) => ({
             ...prev,
-            startDate: moment().year(year).month(month).startOf('month').toISOString(),
-            endDate: moment().year(year).month(month).endOf('month').toISOString(),
+            start: moment().year(year).month(month).startOf('month').toISOString(),
+            end: moment().year(year).month(month).endOf('month').toISOString(),
         }));
     }
     const onChangeYearQuarter = (selectedYear: string, selectedQuarter: string) => {
@@ -176,11 +163,10 @@ const TicketRewardTransferAppriseReport = () => {
 
         const year = parseInt(selectedYear, 10);
         const quarter = parseInt(selectedQuarter, 10);
-
         setParams((prev) => ({
             ...prev,
-            startDate: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
-            endDate: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
+            start: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
+            end: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
         }));
     }
     const onChangeYear = (selectedYear: string) => {
@@ -188,13 +174,28 @@ const TicketRewardTransferAppriseReport = () => {
             return;
         }
         const year = parseInt(selectedYear, 10);
-
         setParams((prev) => ({
             ...prev,
-            startDate: moment().year(year).startOf('year').toISOString(),
-            endDate: moment().year(year).endOf('year').toISOString(),
+            start: moment().year(year).startOf('year').toISOString(),
+            end: moment().year(year).endOf('year').toISOString(),
         }));
     }
+    const sumColumn = (
+        data: StubsCompareReportRes[],
+        columnName: keyof StubsCompareReportRes
+    ): number => {
+        if (!data || data.length === 0) {
+            return 0;
+        }
+
+        return data.reduce((prev, curr) => {
+            const value = curr[columnName];
+            if (typeof value !== 'number' || isNaN(value)) {
+                return prev;
+            }
+            return prev + value;
+        }, 0);
+    };
     const renderSummaryItem = ({ item, index }: { item: StubsCompareReportRes; index: number }) => (
         <VStack key={index} className="border border-border-300 rounded-lg m-2 px-4 py-2 justify-between gap-2" space="sm">
             <HStack className="gap-2">
@@ -284,65 +285,75 @@ const TicketRewardTransferAppriseReport = () => {
                 <CustomSegmentedControl
                     values={[t('lottery.byWeek'), t('lottery.byMonth'), t('lottery.byQuarter'), t('lottery.byYear')]}
                     selectedIndex={tabIndex}
-                    onChange={
-                        (index) => {
-                            setTabIndex(index);
-                            const year = moment().year();   // Lấy năm hiện tại
-                            const month = moment().month(); // Lấy tháng hiện tại (0-11, cần +1 nếu cần 1-12)
-                            if (index == 1) {
-                                setParams((prev) => ({
-                                    ...prev,
-                                    start: moment().year(year).month(month).startOf('month').toISOString(),
-                                    end: moment().year(year).month(month).endOf('month').toISOString(),
-                                }));
-                                return;
-                            }
-                            if (index == 0 && ticketTypePrices) {
-                                setParams((prev) => ({
-                                    ...prev,
-                                    start: moment().year(year).month(month).startOf('week').toISOString(),
-                                    end: moment().year(year).month(month).endOf('week').toISOString(),
-                                }));
-                                return;
-                            }
-                            if (index == 2) {
-                                setParams((prev) => ({
-                                    ...prev,
-                                    start: moment().year(year).month(selectedQuarter).startOf('quarter').toISOString(),
-                                    end: moment().year(year).month(selectedQuarter).endOf('quarter').toISOString(),
-                                }));
-                                return;
-                            }
-                            if (index == 3) {
+                    onChange={(index) => {
+                        setTabIndex(index);
+                        const year = moment().year();
+                        const month = moment().month(); // 0-based
+                        const quarter = moment().quarter(); // 1-based
 
-                                setParams((prev) => ({
-                                    ...prev,
-                                    start: moment().year(year).month(selectedQuarter).startOf('year').toISOString(),
-                                    end: moment().year(year).month(selectedQuarter).endOf('year').toISOString(),
-                                }));
-                                return;
-                            }
-                        }}
+                        if (index === 0) {
+                            setParams((prev) => ({
+                                ...prev,
+                                start: moment().startOf('week').toISOString(),
+                                end: moment().endOf('week').toISOString(),
+                            }));
+                            setTypeFilter(`Từ ngày ${moment().startOf('week').format('DD/MM/YYYY')} đến ngày ${moment().endOf('week').format('DD/MM/YYYY')}`);
+                            return;
+                        }
+
+                        if (index === 1) {
+                            setParams((prev) => ({
+                                ...prev,
+                                start: moment().year(year).month(month).startOf('month').toISOString(),
+                                end: moment().year(year).month(month).endOf('month').toISOString(),
+                            }));
+                            setTypeFilter(`Tháng ${month + 1}/${year}`);
+                            return;
+                        }
+
+                        if (index === 2) {
+                            setParams((prev) => ({
+                                ...prev,
+                                start: moment().year(year).quarter(quarter).startOf('quarter').toISOString(),
+                                end: moment().year(year).quarter(quarter).endOf('quarter').toISOString(),
+                            }));
+                            setTypeFilter(`Quý ${quarter}/${year}`);
+                            return;
+                        }
+
+                        if (index === 3) {
+                            setParams((prev) => ({
+                                ...prev,
+                                start: moment().year(year).startOf('year').toISOString(),
+                                end: moment().year(year).endOf('year').toISOString(),
+                            }));
+                            setTypeFilter(`Năm ${year}`);
+                            return;
+                        }
+                    }}
                 />
                 {/* <HStack space="md" className="items-center w-full px-4">
                     <CmInput
                         className="flex-1"
                         type="daterangepicker"
-                        inputText={`${moment(params.start).format('DD/MM/YYY')} - ${moment(params.end).format('DD/MM/YYY')}`}
+                        inputText={`${moment(params.start).format('DD/MM/YYYY')} - ${moment(params.end).format('DD/MM/YYYY')}`}
                         onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
                             setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
                         }}
                     />
                 </HStack> */}
-                <HStack className='w-full px-3'>
-                    {tabIndex == 0 && <CmInput
-                        className="flex-1"
-                        type="daterangepicker"
-                        inputText={`${moment(params.start).format('DD/MM/YYY')} - ${moment(params.end).format('DD/MM/YYY')}`}
-                        onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
-                            setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
-                        }}
-                    />}
+                <VStack className='w-full px-3'>
+                    {tabIndex == 0 && <HStack className='w-full'>
+                        <CmInput
+                            className="flex-1"
+                            type="daterangepicker"
+                            inputText={`${moment().startOf('week').format('DD/MM/YYYY')} - ${moment().endOf('week').format('DD/MM/YYYY')}`}
+                            onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                                setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
+                                setTypeFilter(`Từ ngày ${(moment(fromDate).format('DD/MM/YYYY'))} đến ngày ${(moment(toDate).format('DD/MM/YYYY'))}`);
+                            }}
+                        />
+                    </HStack>}
                     {tabIndex == 1 && <HStack className='w-full gap-2'>
                         <CmInput
                             className="flex-1"
@@ -354,6 +365,7 @@ const TicketRewardTransferAppriseReport = () => {
                             }))}
                             onInputChange={function (value: string): void {
                                 onChangeYearMonth(value, selectedMonth);
+                                setTypeFilter(`Tháng ${selectedMonth}/${value}`);
                             }}
                         />
                         <CmInput
@@ -366,6 +378,7 @@ const TicketRewardTransferAppriseReport = () => {
                             }))}
                             onInputChange={function (value: string): void {
                                 onChangeYearMonth(selectedYear, value);
+                                setTypeFilter(`Tháng ${value}/${selectedYear}`);
                             }}
                         />
                     </HStack>}
@@ -379,7 +392,8 @@ const TicketRewardTransferAppriseReport = () => {
                                 value: e.id ?? "",
                             }))}
                             onInputChange={function (value: string): void {
-                                onChangeYearQuarter(value, selectedMonth);
+                                onChangeYearQuarter(value, selectedQuarter);
+                                setTypeFilter(`Quý ${selectedQuarter}/${value}`);
                             }}
                         />
                         <CmInput
@@ -392,6 +406,7 @@ const TicketRewardTransferAppriseReport = () => {
                             }))}
                             onInputChange={function (value: string): void {
                                 onChangeYearQuarter(selectedYear, value);
+                                setTypeFilter(`Quý ${value}/${selectedYear}`);
                             }}
                         />
                     </HStack>}
@@ -406,10 +421,10 @@ const TicketRewardTransferAppriseReport = () => {
                             }))}
                             onInputChange={function (value: string): void {
                                 onChangeYear(value);
+                                setTypeFilter(`Năm ${value}`);
                             }}
                         />}
-
-                </HStack>
+                </VStack>
                 {isLoading || isTicketTypeLoading ? (
                     <RotatingLogoLoading />
                 ) : isError ? (
@@ -422,8 +437,22 @@ const TicketRewardTransferAppriseReport = () => {
                         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
                     />
                 ) : null}
-
-
+                <Footer>
+                    {(Array.isArray(res)) && (
+                        res.length > 0 && <VStack
+                            className="border-t border-border-300 rounded-lg px-4 pt-3 justify-between gap-1"
+                            space="sm">
+                            <Button
+                                size="md"
+                                variant="solid"
+                                onPress={() => setShowTotal(true)}
+                                disabled={isLoading}
+                            >
+                                {!isLoading ? <ButtonText>{t('lottery.total')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
+                            </Button>
+                        </VStack>
+                    )}
+                </Footer>
             </VStack>
 
             {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
@@ -541,10 +570,8 @@ const TicketRewardTransferAppriseReport = () => {
                                 </VStack>
                             </HStack>)}
                             keyExtractor={(item, index) => `${index}`}
-                        >
-
-                        </FlatList>
-
+                            showsVerticalScrollIndicator={false}
+                        />
                     </VStack>
                     <Button
                         className="w-full mx-10 mt-10  "
@@ -556,7 +583,43 @@ const TicketRewardTransferAppriseReport = () => {
                     </Button>
                 </ActionsheetContent>
             </Actionsheet>}
+            {showTotal && <CommonActionSheet title={t('lottery.total')} isOpen={showTotal} onClose={handleClose}>
+                <Text className='text-lg font-bold text-slate-800 underline'>{`${t('lottery.ticketRewardTransferAppriseReport')} ${typeFilter || '-'}`}</Text>
+                <HStack className="flex-1 gap-2">
+                    <VStack className="flex-1 gap-2">
+                        <Text
+                            className="font-medium text-slate-800"
+                        >
+                            {t('lottery.value(d)')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                            className='text-typography-900'
+                        >
+                            {toDotNumberUnit(sumColumn(res, 'totalPrice'))}
+                        </Text>
+                    </VStack>
+                    <VStack className="flex-1 gap-2">
+                        <Text
+                            className="font-medium text-slate-800"
+                        >
+                            {t('lottery.quantity(ticket)')}
+                        </Text>
+                        <Text
+                            numberOfLines={1}
+                            ellipsizeMode="tail"
+                        >
+                            {toDotNumberUnit(sumColumn(res, 'totalTicket'))}
+                        </Text>
+                    </VStack>
+                </HStack>
 
+                <Text className="font-medium text-slate-800"
+                >
+                    {t('lottery.proportionComparedToValueDuringTheBonusPeriod')}: {rewardScale(sumColumn(res, 'totalPrice')).toFixed(1)}%
+                </Text>
+            </CommonActionSheet>}
         </View>
     );
 };

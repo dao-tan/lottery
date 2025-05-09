@@ -19,6 +19,8 @@ import { toDotNumberUnit } from "../../common/util/util";
 import { Paths } from "@/src/navigation/paths";
 import { Footer } from "@expo/html-elements";
 import moment from "moment";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
+import CommonActionSheet from "../../components/ui/common-action-sheet/common-action-sheet";
 interface TicketReturnAtZoneByPeriodReportGroup extends TicketReturnAtZoneByPeriodReportRes {
     isHeader: boolean;
     child?: TicketReturnAtZoneByPeriodReportRes[];
@@ -320,87 +322,76 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
                 </HStack>
 
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError) ? <Refresh onPress={refetch} /> : (
                     (Array.isArray(tableData)) && <FlatList
                         data={tableData}
                         renderItem={renderSummaryItem}
                         keyExtractor={(item, index) => `${index}`}
                         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-                    >
-                    </FlatList>
+                        showsVerticalScrollIndicator={false}
+                    />
                 )
                 }
                 {/* Tổng cộng */}
-                <Actionsheet
-                    isOpen={modalTotal}
-                    onClose={() => setModalTotal(false)}
-                    className="flex justify-end"
-                >
-                    <ActionsheetBackdrop></ActionsheetBackdrop>
-                    <ActionsheetContent >
-                        <ActionsheetDragIndicatorWrapper>
-                            <ActionsheetDragIndicator />
-                        </ActionsheetDragIndicatorWrapper>
-                        <View className="bg-white  p-2 rounded-lg w-full ">
-                            <VStack>
-                                <Text
-                                    className="text-typography-900 text-base font-bold"
-                                    numberOfLines={2}
-                                    ellipsizeMode="tail"
-                                >
-                                    {t('lottery.thisPeriod')}:
-                                </Text>
-                                <HStack className="mx-4 items-center">
-                                    <Text
-                                        className="text-typography-900 text-base font-medium"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {t('lottery.rewardedOrderReturnAmount')}: {new Intl.NumberFormat('de-DE').format(totalNewRewardedOrderReturnAmount()) ?? 0}
-                                    </Text>
-                                </HStack>
-                                <HStack className="mx-4 items-center">
-                                    <Text
-                                        className="text-typography-900 text-base font-medium"
-                                        numberOfLines={2}
-                                        ellipsizeMode="tail"
-                                    >
-                                        {t('lottery.ticketReturnByNumberAmount')}: {new Intl.NumberFormat('de-DE').format(totalNewTicketReturnAmount()) ?? 0}
-                                    </Text>
-                                </HStack>
-                            </VStack>
-                            <Divider className="my-4"></Divider>
-                            <VStack>
-                                <Text className="text-typography-900 text-base font-bold">
-                                    {t('lottery.prevPeriod')}:
-                                </Text>
+                {modalTotal && <CommonActionSheet title={t('lottery.total')} isOpen={modalTotal} onClose={() => setModalTotal(false)} isShowReset={false}>
+                    <VStack>
+                        <Text
+                            className="text-typography-900 text-base font-bold"
+                            numberOfLines={2}
+                            ellipsizeMode="tail"
+                        >
+                            {t('lottery.thisPeriod')}:
+                        </Text>
+                        <HStack className="mx-4 items-center">
+                            <Text
+                                className="text-typography-900 text-base font-medium"
+                                numberOfLines={2}
+                                ellipsizeMode="tail"
+                            >
+                                {t('lottery.rewardedOrderReturnAmount')}: {new Intl.NumberFormat('de-DE').format(totalNewRewardedOrderReturnAmount()) ?? 0}
+                            </Text>
+                        </HStack>
+                        <HStack className="mx-4 items-center">
+                            <Text
+                                className="text-typography-900 text-base font-medium"
+                                numberOfLines={2}
+                                ellipsizeMode="tail"
+                            >
+                                {t('lottery.ticketReturnByNumberAmount')}: {new Intl.NumberFormat('de-DE').format(totalNewTicketReturnAmount()) ?? 0}
+                            </Text>
+                        </HStack>
+                    </VStack>
+                    <Divider className="my-4"></Divider>
+                    <VStack>
+                        <Text className="text-typography-900 text-base font-bold">
+                            {t('lottery.prevPeriod')}:
+                        </Text>
 
-                                <HStack className="justify-between" space="md" reversed={false} >
-                                    <Text className="mx-4 text-md text-black font-medium">
-                                        {t('lottery.rewardedOrderReturnAmount')}: {new Intl.NumberFormat('de-DE').format(totalOldRewardedOrderReturnAmount()) ?? 0}
-                                    </Text>
-                                </HStack>
-                                <HStack className="justify-between" space="md" reversed={false} >
-                                    <Text className="mx-4 text-typography-900 text-base font-medium">
-                                        {t('lottery.increase/decrease')}: {new Intl.NumberFormat('de-DE').format(totalRewardedOrderReturnDifference()) ?? 0}
-                                    </Text>
-                                </HStack>
+                        <HStack className="justify-between" space="md" reversed={false} >
+                            <Text className="mx-4 text-md text-black font-medium">
+                                {t('lottery.rewardedOrderReturnAmount')}: {new Intl.NumberFormat('de-DE').format(totalOldRewardedOrderReturnAmount()) ?? 0}
+                            </Text>
+                        </HStack>
+                        <HStack className="justify-between" space="md" reversed={false} >
+                            <Text className="mx-4 text-typography-900 text-base font-medium">
+                                {t('lottery.increase/decrease')}: {new Intl.NumberFormat('de-DE').format(totalRewardedOrderReturnDifference()) ?? 0}
+                            </Text>
+                        </HStack>
 
-                                <HStack className="justify-between" space="md" reversed={false} >
-                                    <Text className="mx-4 text-md text-black font-medium">
-                                        {t('lottery.ticketReturnByNumberAmount')}: {new Intl.NumberFormat('de-DE').format(totalOldTicketReturnAmount()) ?? 0}
-                                    </Text>
-                                </HStack>
+                        <HStack className="justify-between" space="md" reversed={false} >
+                            <Text className="mx-4 text-md text-black font-medium">
+                                {t('lottery.ticketReturnByNumberAmount')}: {new Intl.NumberFormat('de-DE').format(totalOldTicketReturnAmount()) ?? 0}
+                            </Text>
+                        </HStack>
 
-                                <HStack className="justify-between" space="md" reversed={false} >
-                                    <Text className="mx-4 text-md text-black font-medium">
-                                        {t('lottery.increase/decrease')}: {new Intl.NumberFormat('de-DE').format(totalTicketReturnDifference()) ?? 0}
-                                    </Text>
-                                </HStack>
-                            </VStack>
-                        </View>
-                    </ActionsheetContent>
-                </Actionsheet>
+                        <HStack className="justify-between" space="md" reversed={false} >
+                            <Text className="mx-4 text-md text-black font-medium">
+                                {t('lottery.increase/decrease')}: {new Intl.NumberFormat('de-DE').format(totalTicketReturnDifference()) ?? 0}
+                            </Text>
+                        </HStack>
+                    </VStack>
+                </CommonActionSheet>}
+
                 <Actionsheet
                     isOpen={modalVisible}
                     onClose={() => setModalVisible(false)}
@@ -523,7 +514,7 @@ const TicketReturnAtZoneByTicketPeriodReportScreen = () => {
                                 )}
                             />
                             <Button className="mt-2" onPress={() => setModalVisible(false)}>
-                                <Text className="text-white">Close</Text>
+                                <Text className="text-white">{t('lottery.close')}</Text>
                             </Button>
                         </View>
 
