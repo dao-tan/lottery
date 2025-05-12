@@ -44,7 +44,7 @@ import AgencyOverviewScreen from "./agency_overview";
 import Carousel from 'react-native-reanimated-carousel';
 import { Dimensions } from "react-native";
 import messaging, { getMessaging, getToken } from '@react-native-firebase/messaging';
-import { getApp } from "@react-native-firebase/app";
+import notifee, { AndroidImportance } from '@notifee/react-native';
 
 const bottomTabs = [
   // {
@@ -129,36 +129,92 @@ const BottomTab = () => {
     //  fetchUniqueId();
   }, []);
   const requestUserPermission = async () => {
-    if (Platform.OS === 'android') {
-      // Chỉ yêu cầu quyền trên Android API 33+
-      if (Platform.Version >= 33) {
+    try {
+      if (Platform.OS === 'android' && Platform.Version >= 33) {
         await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
       }
-    }
 
-    // Yêu cầu quyền thông báo trên cả iOS và Android
-    const authStatus = await messaging().requestPermission();
-    const enabled =
-      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+      const authStatus = await messaging().requestPermission();
+      const enabled =
+        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-    if (enabled) {
-      console.log('Authorization status:', authStatus);
-      try {
-        const messaging = getMessaging(getApp());
-        const token = await getToken(messaging);
-        console.log('FCM token:', token);
-      } catch (error) {
-        console.error('Lỗi lấy FCM token:', error);
+      if (enabled) {
+        const token = await messaging().getToken();
+        console.log('✅ FCM Token:', token);
+        return true;
+      } else {
+        console.warn('⚠️ Notification permission not granted');
+        return false;
       }
-    } else {
-      console.log('Người dùng từ chối quyền thông báo.');
+    } catch (error) {
+      console.error('❌ Error requesting permission:', error);
+      return false;
     }
   };
 
+
   useEffect(() => {
-    requestUserPermission();
+    const setupFCM = async () => {
+      // 1. Xin quyền thông báo
+      const authStatus = await messaging().requestPermission();
+      const enabled =
+        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+      if (enabled) {
+        console.log('✅ Notification permission granted.');
+      }
+
+      // 2. Tạo notification channel cho Android
+      await notifee.createChannel({
+        id: 'default',
+        name: 'Default Channel',
+        importance: AndroidImportance.HIGH,
+      });
+
+      // 3. Khi app đang mở (foreground)
+      const unsubscribeOnMessage = messaging().onMessage(async remoteMessage => {
+        console.log('📲 FCM Received in foreground:', remoteMessage);
+
+        // Hiển thị thông báo custom
+        await notifee.displayNotification({
+          title: remoteMessage.notification?.title || 'Thông báo mới',
+          body: remoteMessage.notification?.body || '',
+          android: {
+            channelId: 'default',
+            pressAction: {
+              id: 'default',
+            },
+          },
+        });
+      });
+
+      // 4. Khi user bấm thông báo mở app từ background
+      const unsubscribeOnNotificationOpened = messaging().onNotificationOpenedApp(remoteMessage => {
+        if (remoteMessage) {
+          console.log('🔄 App opened from background:', remoteMessage);
+          // TODO: Điều hướng tùy thuộc vào remoteMessage.data
+        }
+      });
+
+      // 5. Khi user bấm thông báo mở app từ trạng thái kill
+      const initialNotification = await messaging().getInitialNotification();
+      if (initialNotification) {
+        console.log('🚀 App opened from quit state:', initialNotification);
+        // TODO: Điều hướng tùy thuộc vào initialNotification.data
+      }
+
+      // Cleanup
+      return () => {
+        unsubscribeOnMessage();
+        unsubscribeOnNotificationOpened();
+      };
+    };
+
+    setupFCM();
   }, []);
+
   useEffect(() => {
     if (Platform.OS === "web") {
       document.body.style.overflow = "hidden";
@@ -217,28 +273,6 @@ const BottomTab = () => {
   const navigatorToDashboard = () => {
     navigation.navigate(Paths.Dashboard,)
   }
-  useEffect(() => {
-    // App opened from background notification
-    const unsubscribe = messaging().onNotificationOpenedApp(remoteMessage => {
-      console.log('Notification caused app to open from background state:', remoteMessage);
-      // Navigate or handle logic here
-    });
-
-    // App opened from quit state
-    messaging()
-      .getInitialNotification()
-      .then(remoteMessage => {
-        if (remoteMessage) {
-          console.log('Notification caused app to open from quit state:', remoteMessage);
-          // Navigate or handle logic here
-        }
-      });
-
-    return unsubscribe;
-  }, []);
-
-
-
   return (
     <Box className="flex-1 w-full">
       <StatusBar />
