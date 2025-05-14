@@ -18,7 +18,10 @@ import {
   AvatarImage,
   VStack,
   Pressable,
-  Icon
+  Icon,
+  BellIcon,
+  Badge,
+  BadgeText
 } from "../../components/ui";
 import MobileProfilePage from "./profile-screen";
 import MobileBottomTabs from "./mobile-bottom-tabs";
@@ -43,8 +46,11 @@ import Refresh from "../../components/ui/error/error";
 import AgencyOverviewScreen from "./agency_overview";
 import Carousel from 'react-native-reanimated-carousel';
 import { Dimensions } from "react-native";
-import messaging, { getMessaging, getToken } from '@react-native-firebase/messaging';
+import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
+import { useNotification } from "../../hooks/domain/notification/use-notification";
+import DeviceInfo from 'react-native-device-info';
+import { NotificationTokenReq } from "../../hooks/domain/notification/types";
 
 const bottomTabs = [
   // {
@@ -112,6 +118,8 @@ const bottomTabs = [
 ];
 
 const BottomTab = () => {
+  const { useCreateTokenNotification, useGetNotificationCountUnread } = useNotification();
+  const { mutate: createTokenNotification } = useCreateTokenNotification();
   const { useGetMenuPage } = useMenuPage();
   const { data: menuPermissions, isLoading, isSuccess: isGetMenuSuccess } = useGetMenuPage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -119,15 +127,34 @@ const BottomTab = () => {
   const { useGetCurrentUserQuery } = useUser();
   const { data: userRes, isLoading: isCurrentUserLoading, isError: isCurrentUserError, refetch } = useGetCurrentUserQuery();
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-
+  const [token, setToken] = useState<string | null>(null);
+  const { data: totalCountUnread } = useGetNotificationCountUnread();
   useEffect(() => {
-    // const fetchUniqueId = async () => {
-    //   const id = await DeviceInfo.getUniqueId();
-    //   console.log(id);
-    // };
+    const fetchUniqueId = async () => {
+      try {
+        const id = await DeviceInfo.getUniqueId();
+        const deviceName =
+          Platform.OS === 'ios'
+            ? DeviceInfo.getSystemName()
+            : await DeviceInfo.getDeviceName(); // <-- fixed: await this on Android
 
-    //  fetchUniqueId();
-  }, []);
+        const req: NotificationTokenReq = {
+          tokenFirebase: token,
+          deviceId: id,
+          deviceName,
+        };
+
+        console.log('NotificationTokenReq', req);
+        createTokenNotification({ req: req });
+      } catch (error) {
+        console.error('Error creating token notification:', error);
+      }
+    };
+    if (token) {
+      fetchUniqueId();
+    }
+  }, [token]);
+
   const requestUserPermission = async () => {
     try {
       if (Platform.OS === 'android' && Platform.Version >= 33) {
@@ -141,6 +168,7 @@ const BottomTab = () => {
 
       if (enabled) {
         const token = await messaging().getToken();
+        setToken(token);
         console.log('✅ FCM Token:', token);
         return true;
       } else {
@@ -211,7 +239,7 @@ const BottomTab = () => {
         unsubscribeOnNotificationOpened();
       };
     };
-
+    requestUserPermission();
     setupFCM();
   }, []);
 
@@ -273,6 +301,9 @@ const BottomTab = () => {
   const navigatorToDashboard = () => {
     navigation.navigate(Paths.Dashboard,)
   }
+  const navigatorToNotification = () => {
+    navigation.navigate(Paths.NotificationScreen,)
+  }
   return (
     <Box className="flex-1 w-full">
       <StatusBar />
@@ -314,14 +345,32 @@ const BottomTab = () => {
           </HStack>
 
           <HStack space="md">
-            <Pressable onPress={navigatorToDashboard} className="p-3 rounded-xl border border-border-300">
+            {/* Dashboard Button */}
+            <Pressable
+              onPress={navigatorToDashboard}
+              className="p-3 rounded-xl border border-border-300 items-center justify-center"
+            >
               <Icon as={PieChartIcon} className="text-typography-800 w-6 h-6" />
             </Pressable>
 
-            {/* <Pressable className="p-3 rounded-xl border border-border-300">
+            {/* Notification Button with Badge */}
+            <Pressable
+              onPress={navigatorToNotification}
+              className="relative p-3 rounded-xl border border-border-300 items-center justify-center"
+            >
+              {/* Notification Icon */}
               <Icon as={BellIcon} className="text-typography-800 w-6 h-6" />
-            </Pressable> */}
+
+              {/* Notification Badge */}
+              <Badge
+                variant="solid"
+                className="absolute top-0 right-0 left-0 flex items-center justify-center h-3"
+              >
+                <BadgeText className="flex items-center justify-center shrink-0 min-w-8 h-5 px-1 ml-4 mt-2 rounded-full bg-indigo-600 text-indigo-50 text-sm font-medium">{totalCountUnread > 100 ? '99+' : totalCountUnread}</BadgeText>
+              </Badge>
+            </Pressable>
           </HStack>
+
         </HStack>
 
       </Pressable>}
@@ -410,3 +459,4 @@ const MyImageSlider = () => {
   );
 };
 export default BottomTab;
+

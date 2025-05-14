@@ -16,6 +16,8 @@ import { AuthorizedOfficerReportRes } from "../../hooks/domain/ticket-reward/typ
 import { FilterIcon } from "lucide-react-native";
 import { Footer } from "@expo/html-elements";
 import CommonActionSheet from "../../components/ui/common-action-sheet/common-action-sheet";
+import { useWorkingWeek } from "../../hooks/domain/working-week/use-working-week";
+import CmSelectWorkingWeek from "../../components/ui/cm-input/cm-select-working-week";
 
 const RewardAuthorizationReport = () => {
     const [typeFilter, setTypeFilter] = useState<string>(null)
@@ -39,16 +41,26 @@ const RewardAuthorizationReport = () => {
         { id: '4', name: t('lottery.4thQuarter') },
     ]);
     const [tabIndex, setTabIndex] = useState(0);
+    const { useGetAllWorkingWeekQuery } = useWorkingWeek();
+    const { data: workingWeeks, isSuccess: isWorkingWeekSuccess, isLoading: isWorkingWeekLoading, refetch: getWorkingWeek } = useGetAllWorkingWeekQuery({ isUsed: true });
     const { useGetRewardAuthorizationReport } = useTicketReward();
     const { useTicketTypeByIdQuery } = useTicketType();
     const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
     const handleClose = () => { setShowActionsheet(false); setShowTotal(false) };
 
-    const [params, setParams] = useState<{ start: string, end: string, ticketTypePriceId: string, type: string }>({
+    const [params, setParams] = useState<{ start: string, end: string, ticketTypePriceId: string, type: string, workingWeekId: string }>({
         start: moment().startOf('week').toISOString(),
         end: moment().endOf('week').toISOString(),
         ticketTypePriceId: null,
-        type: 'week'
+        type: 'week',
+        workingWeekId: null
+    });
+    const [localParams, setLocalParams] = useState<{ start: string, end: string, ticketTypePriceId: string, type: string, workingWeekId: string }>({
+        start: moment().startOf('week').toISOString(),
+        end: moment().endOf('week').toISOString(),
+        ticketTypePriceId: null,
+        type: 'week',
+        workingWeekId: null
     });
     const { data: res, error, isLoading, isError, refetch } = useGetRewardAuthorizationReport(
         params,
@@ -70,6 +82,7 @@ const RewardAuthorizationReport = () => {
         if (isGetByTicketTypeIdSuccess && ticketTypePrices?.length > 0) {
             const firstTicketTypePriceId = ticketTypePrices[0]?.ticketTypePriceId ?? null;
             setParams((prev) => ({ ...prev, ticketTypePriceId: firstTicketTypePriceId }));
+            setLocalParams((prev) => ({ ...prev, ticketTypePriceId: firstTicketTypePriceId }));
         }
     }, [isGetByTicketTypeIdSuccess, ticketTypePrices]);
 
@@ -118,7 +131,32 @@ const RewardAuthorizationReport = () => {
             return typeof value === 'number' && !isNaN(value) ? prev + value : prev;
         }, 0);
     };
-
+    useEffect(() => {
+        if (isWorkingWeekSuccess && workingWeeks.length > 0) {
+            const today = new Date();
+            const currentWeek = workingWeeks.find((e) => {
+                const start = new Date(e.startDate);
+                const end = new Date(e.endDate);
+                return start <= today && today <= end;
+            });
+            const selectedWeekId = currentWeek?.workingWeekId ?? workingWeeks[0].workingWeekId;
+            setLocalParams((prev) => ({
+                ...prev,
+                start: currentWeek?.startDate,
+                end: currentWeek?.endDate,
+                workingWeekId: selectedWeekId,
+                type: 'week'
+            }));
+            setParams((prev) => ({
+                ...prev,
+                start: currentWeek?.startDate,
+                end: currentWeek?.endDate,
+                workingWeekId: selectedWeekId,
+                type: 'week'
+            }));
+            setTypeFilter(`Từ ngày ${moment(currentWeek?.startDate).format('DD/MM/YYYY')} đến ngày ${moment(currentWeek?.endDate).format('DD/MM/YYYY')}`);
+        }
+    }, [isWorkingWeekSuccess, workingWeeks]);
     const renderSummaryItem = ({ item, index }: { item: AuthorizedOfficerReportRes; index: number }) => (
         <VStack key={index} className="gap-5 px-4 py-2">
             <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
@@ -180,11 +218,13 @@ const RewardAuthorizationReport = () => {
                         if (index === 0) {
                             setParams((prev) => ({
                                 ...prev,
-                                start: moment().startOf('week').toISOString(),
-                                end: moment().endOf('week').toISOString(),
-                                type: 'week'
+                                start: localParams.start,
+                                end: localParams.end,
+                                workingWeekId: localParams.workingWeekId,
+                                type: 'week',
+                                ticketTypePriceId: localParams.ticketTypePriceId
                             }));
-                            setTypeFilter(`Từ ngày ${moment().startOf('week').format('DD/MM/YYYY')} đến ngày ${moment().endOf('week').format('DD/MM/YYYY')}`);
+                            setTypeFilter(`Từ ngày ${moment(localParams.start).format('DD/MM/YYYY')} đến ngày ${moment(localParams.end).format('DD/MM/YYYY')}`);
                             return;
                         }
 
@@ -224,7 +264,7 @@ const RewardAuthorizationReport = () => {
                 />
                 <VStack className='w-full px-3'>
                     {tabIndex == 0 && <HStack className='w-full'>
-                        <CmInput
+                        {/* <CmInput
                             className="flex-1"
                             type="daterangepicker"
                             inputText={`${moment().startOf('isoWeek').format('DD/MM/YYYY')} - ${moment().endOf('isoWeek').format('DD/MM/YYYY')}`}
@@ -233,6 +273,31 @@ const RewardAuthorizationReport = () => {
                                 setTypeFilter(`Từ ngày ${(moment(fromDate).format('DD/MM/YYYY'))} đến ngày ${(moment(toDate).format('DD/MM/YYYY'))}`);
 
                             }}
+                        /> */}
+                        <CmSelectWorkingWeek
+                            isReadOnly={isLoading}
+                            className="flex-1"
+                            placeholder={t("lottery.chooseTicketPeriod")}
+                            isRequired={true}
+                            options={workingWeeks}
+                            onInputChange={(value) => {
+                                setParams((prev) => ({
+                                    ...prev,
+                                    start: value?.startDate,
+                                    end: value?.endDate,
+                                    workingWeekId: value?.workingWeekId,
+                                    type: 'week'
+                                }));
+                                setLocalParams((prev) => ({
+                                    ...prev,
+                                    start: value?.startDate,
+                                    end: value?.endDate,
+                                    type: 'week',
+                                    workingWeekId: value?.workingWeekId,
+                                }));
+                                setTypeFilter(`Từ ngày ${moment(value?.startDate).format('DD/MM/YYYY')} đến ngày ${moment(value?.endDate).format('DD/MM/YYYY')}`);
+                            }}
+                            inputText={localParams?.workingWeekId}
                         />
                     </HStack>}
                     {tabIndex == 1 && <HStack className='w-full gap-2'>
@@ -446,11 +511,9 @@ const RewardAuthorizationReport = () => {
                             {t('lottery.stockInAmount')}:
                         </Text>
                         <Text className="text-md text-black font-semibold">
-                            {toDotNumberUnit(sumColumn(res, 'paidPrizeAmount'))}
+                            {toDotNumberUnit(sumColumn(res, 'paidPrizeAmount') - sumColumn(res, 'nonEligibleTicketAmount'))}
                         </Text>
                     </VStack>
-
-
                 </CommonActionSheet>}
             </VStack>
 
@@ -459,7 +522,4 @@ const RewardAuthorizationReport = () => {
     );
 
 };
-
-
-
 export default RewardAuthorizationReport;

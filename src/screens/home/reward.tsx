@@ -104,7 +104,7 @@ const RewardScreen = () => {
             path: Paths.TicketTransferStorageOrderScreen,
             link: "/ticket-transfer-storage-order"
         },
-        //Phiếu bàn giao vé trúng thẩm định
+        //Biên bản bàn giao vé trúng thưởng
         {
             icon: MonitorCheckIcon,
             label: t('lottery.ticketTransferExpertiseOrder'),

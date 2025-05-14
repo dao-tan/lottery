@@ -1,20 +1,11 @@
 import React, { useCallback, useState } from "react";
 import {
-    Box,
-    HStack,
-    Icon,
-    Pressable,
     RefreshControl,
     ScrollView,
-    Text,
-    View,
     VStack,
 } from "@common-ui";
-import { BarChartIcon, ClipboardCheck, FileLineChartIcon, FolderSyncIcon, LucideFileBarChart2, LucideGanttChart, LucideIcon, PieChartIcon, ScatterChartIcon, } from "lucide-react-native";
+import { BarChartIcon, ClipboardCheck, FileLineChartIcon, FolderSyncIcon, LucideFileBarChart2, LucideGanttChart, PieChartIcon, ScatterChartIcon, } from "lucide-react-native";
 import { t } from "i18next";
-import { RootStackParamList } from "../../navigation/types";
-import { StackNavigationProp } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";

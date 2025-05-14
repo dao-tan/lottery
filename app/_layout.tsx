@@ -194,6 +194,7 @@ import messaging from '@react-native-firebase/messaging';
 
 global.Buffer = Buffer;
 import process from 'process';
+import NotificationScreen from "../src/screens/notification/notification";
 global.process = process;
 messaging().setBackgroundMessageHandler(async remoteMessage => {
     console.log('Message handled in the background!', remoteMessage);
@@ -502,6 +503,8 @@ function MainAppComponent() {
                                         <Stack.Screen name={Paths.CreateRequestDestroyTicketOrder} component={CreateRequestDestroyTicketOrder} />
                                         {/* Ket qua mo thuong */}
                                         <Stack.Screen name={Paths.TicketRewardScreen} component={TicketRewardScreen} />
+                                        <Stack.Screen name={Paths.NotificationScreen} component={NotificationScreen} />
+
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

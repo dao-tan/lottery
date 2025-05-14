@@ -17,7 +17,8 @@ const useTicketTransferExpertiseByIdQuery = (id: string) => {
   });
 };
 
-const useGetAllTicketTransferExpertiseQuery = (param: SearchParam) => {
+const useGetAllTicketTransferExpertiseQuery = (param: {textSearch?: string,stubsComparedDateStartDate?: string,stubsComparedDateEndDate?: string,statusId?: string,receiverIds?: string[],deliverIds?: string[], orderStartDate?: string,
+        orderEndDate?: string, isUsed?: boolean, hasTicketTransferStorageOrder?: boolean, typePrice?: string}) => {
   return useQuery({
     queryKey: [TicketTransferExpertiseKey.allTicketTransferExpertise, param],
     queryFn: () => TicketTransferExpertiseOrderService.getAll(param),

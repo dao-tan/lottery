@@ -220,4 +220,6 @@ export const enum Paths {
   CreateRequestDestroyTicketOrder = "CreateRequestDestroyTicketOrder",
   //Ket qua mo thuong
   TicketRewardScreen = "TicketRewardScreen",
+  //Thong bao
+  NotificationScreen  = "NotificationScreen",
 }
