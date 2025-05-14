@@ -20,8 +20,6 @@ import {
     ChevronLeftIcon,
     Divider,
     View,
-    Button,
-    ButtonText,
     ActionsheetItem,
     ActionsheetItemText,
     ChevronRightIcon,
@@ -32,67 +30,53 @@ import {
     FilterIcon,
     QrCodeIcon,
 } from "lucide-react-native";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
 import { Paths } from "../../navigation/paths";
 import { useState } from "react";
 import React from "react";
-import { ActivityIndicator, Pressable } from "react-native";
+import { Pressable } from "react-native";
 import { t } from "i18next";
 import MobileHeader from "../../components/ui/header/header";
-import { RewardOrderParams } from "../../hooks/domain/ticket-reward-order/types";
 import { debounce } from 'lodash';
 import CmInput from "../../components/ui/cm-input/cm-input";
 import Refresh from "../../components/ui/error/error";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { useTicketTransferExpertise } from "../../hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
-import { SearchParam } from "../../hooks/domain/ticket-transfer-expertise-order/type";
 import moment from "moment";
-
+import CommonActionSheet from "../../components/ui/common-action-sheet/common-action-sheet";
+import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
+type SearchParam = {
+    textSearch?: string;
+    stubsComparedDateStartDate?: string;
+    stubsComparedDateEndDate?: string;
+    statusId?: string;
+    receiverIds?: string[];
+    deliverIds?: string[];
+    orderStartDate?: string;
+    orderEndDate?: string;
+    isUsed?: boolean;
+    hasTicketTransferStorageOrder?: boolean;
+    typePrice?: string;
+};
 const TicketTransferExpertiseOrderScreen = () => {
     const [showActionsheet, setShowActionsheet] = useState(false)
     const [showActionsheetStatus, setShowActionsheetStatus] = useState(false)
     const handleClose = () => setShowActionsheet(false);
     const handleCloseStatus = () => setShowActionsheetStatus(false);
     const { useGetAllTicketTransferExpertiseQuery } = useTicketTransferExpertise();
-    const [localParams, setLocalParams] = useState<SearchParam>({
-        textSearch: null,
-        startDate: moment().weekday(1).startOf('day').toISOString(),
-        endDate: moment().weekday(7).endOf('day').toISOString(),
-        statusId: null,
-    });
     const [params, setParams] = useState<SearchParam>({
-        textSearch: null,
-        startDate: moment().weekday(1).startOf('day').toISOString(),
-        endDate: moment().weekday(7).endOf('day').toISOString(),
-        statusId: null,
+        textSearch: undefined,
+        orderStartDate: moment().weekday(1).startOf('day').toISOString(),
+        orderEndDate: moment().weekday(7).endOf('day').toISOString(),
+        statusId: undefined,
     });
     const { data: res, error, isLoading, isError, refetch } = useGetAllTicketTransferExpertiseQuery(
         params,
     );
     const [isScannerOpen, setScannerOpen] = useState(false); // State to toggle camera
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-    type userSchemaDetails = z.infer<typeof userSchema>;
-    const userSchema = z.object({
-        process: z
-            .string()
-            .min(1, "Country is required")
-            .max(100, "Country must be less than 100 characters"),
-    });
-
-    const {
-        control,
-        formState: { errors },
-        handleSubmit,
-        reset,
-    } = useForm<userSchemaDetails>({
-        resolver: zodResolver(userSchema),
-    });
-
     const navigate = () => {
         navigation.navigate(Paths.TicketTransferExpertiseOrderCreateScreen, { action: Actions.New });
     };
@@ -108,27 +92,20 @@ const TicketTransferExpertiseOrderScreen = () => {
     const handleSearch = (text: string) => {
         debouncedSearch(text);
     };
-    const handleFilter = () => {
-        console.log(localParams);
-        setParams(localParams);
-        setShowActionsheet(false);
-    };
+
 
     const onRefresh = React.useCallback(() => {
-        // setRefreshing(true);
-        // setTimeout(async () => {
-        //     setRefreshing(false);
-        //     await refetch();
-        // }, 2000);
+        setRefreshing(true);
+        setTimeout(async () => {
+            setRefreshing(false);
+            await refetch();
+        }, 2000);
     }, []);
 
     if (isScannerOpen) {
         return (<CmScannerQrCode isOpen={isScannerOpen} onInputChange={(e) => {
             console.log(e);
-            setLocalParams((prevParams) => ({
-                ...prevParams,
-                textSearch: e,
-            }));
+
             setParams((prevParams) => ({
                 ...prevParams,
                 textSearch: e,
@@ -166,10 +143,10 @@ const TicketTransferExpertiseOrderScreen = () => {
                     </Input>
                 </HStack>
 
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
+                {isLoading ? <RotatingLogoLoading /> : (isError || !res) ? <Refresh onPress={refetch} /> : (
                     res ? <ScrollView refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                    }>
+                    } showsVerticalScrollIndicator={false}>
                         <VStack className="gap-5 px-4">
                             {Array.isArray(res) && res.length > 0 ? (
                                 res.map((item, index) => {
@@ -224,88 +201,40 @@ const TicketTransferExpertiseOrderScreen = () => {
             >
                 <FabIcon onPress={navigate} as={AddIcon} className="h-4 w-4" />
             </Fab>
-            {showActionsheet && <Actionsheet isOpen={showActionsheet} onClose={handleClose}>
-                <ActionsheetBackdrop />
-                <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
-                    <Box className=" w-full">
-                        <HStack
-                            className="py-2 px-3 border-b border-border-100 bg-background-0 items-center justify-between"
-                            space="md"
-                        >
-                            <HStack className="items-center" space="xl">
-                                <Pressable
-                                    onPress={() => {
+            {showActionsheet && <CommonActionSheet isOpen={showActionsheet} isShowReset={true} onClose={handleClose} onReset={() => {
+                setParams((prevParams) => ({
+                    ...prevParams,
+                    statusId: null,
+                    orderStartDate: moment().weekday(1).startOf('day').toISOString(),
+                    orderEndDate: moment().weekday(7).endOf('day').toISOString(),
+                }));
+            }}>
 
-                                        setShowActionsheet(false)
-                                    }}
-                                >
-                                    <Icon as={ChevronLeftIcon} className="text-slate-900" />
-                                </Pressable>
-                                <Text onPress={() => {
-                                    console.log(params);
-
-                                }} className="text-slate-900 bold" size="xl">{t('lottery.winningPrize')}</Text>
+                <HStack className="w-full justify-between gap-5 pb-3">
+                    <CmInput
+                        label={t('lottery.fromDate')}
+                        className="flex-1"
+                        type="daterangepicker"
+                        inputText={`${moment(params.orderStartDate).format('DD/MM/YYYY')} - ${moment(params.orderEndDate).format('DD/MM/YYYY')}`}
+                        onInputRangeCalendarChange={function (fromDate: string, toDate: string): void {
+                            setParams((prev) => ({ ...prev, orderStartDate: fromDate, orderEndDate: toDate }));
+                        }}
+                    />
+                </HStack>
+                <VStack className="gap-5">
+                    <Divider />
+                    <Pressable onPress={() => setShowActionsheetStatus(true)}>
+                        <HStack className="w-full justify-between gap-2">
+                            <Text>{t('lottery.status')}</Text>
+                            <HStack className="gap-3">
+                                <Text>{params.statusId == "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW" ? t("lottery.new") : params.statusId == "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE" ? t("lottery.done") : t("lottery.all")}</Text>
+                                <Icon as={ChevronRightIcon} className="text-slate-900" />
                             </HStack>
-                            <Text onPress={() => {
-                                setLocalParams((prevParams) => ({
-                                    ...prevParams,
-                                    statusId: null,
-                                    startDate: moment().weekday(1).startOf('day').toISOString(),
-                                    endDate: moment().weekday(7).endOf('day').toISOString(),
-                                }));
-                            }}>{t("lottery.reset")}</Text>
                         </HStack>
-                    </Box>
-                    <VStack className="py-5 gap-3">
-                        <HStack className="w-full justify-between gap-5 pb-3">
-                            <CmInput
-                                className="flex-1"
-
-                                label={t("lottery.fromDate")}
-                                type="datepicker"
-                                inputText={localParams.startDate ?? ''}
-                                onInputChange={function (value: string): void {
-                                    localParams.startDate = value;
-                                }}
-                            />
-                            <CmInput
-                                className="flex-1"
-                                inputText={localParams.endDate ?? ''}
-                                label={t("lottery.toDate")}
-                                type="datepicker"
-                                onInputChange={function (value: string): void {
-                                    localParams.endDate = value;
-                                }}
-                            />
-                        </HStack>
-                        <VStack className="gap-5">
-                            <Divider />
-                            <Pressable onPress={() => setShowActionsheetStatus(true)}>
-                                <HStack className="w-full justify-between gap-2">
-                                    <Text>{t('lottery.status')}</Text>
-                                    <HStack className="gap-3">
-                                        <Text>{localParams.statusId == "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW" ? t("lottery.new") : localParams.statusId == "TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE" ? t("lottery.done") : t("lottery.all")}</Text>
-                                        <Icon as={ChevronRightIcon} className="text-slate-900" />
-                                    </HStack>
-                                </HStack>
-                            </Pressable>
-                            <Divider />
-                        </VStack>
-                    </VStack>
-
-                    <Button
-                        className="w-full mx-10 mt-10  "
-                        size="md"
-                        variant="solid"
-                        onPress={handleFilter}
-                    >
-                        <ButtonText>{t('lottery.choose')}</ButtonText>
-                    </Button>
-                </ActionsheetContent>
-            </Actionsheet>}
+                    </Pressable>
+                    <Divider />
+                </VStack>
+            </CommonActionSheet>}
             {showActionsheetStatus && <Actionsheet isOpen={showActionsheetStatus} onClose={handleCloseStatus}>
                 <ActionsheetBackdrop />
                 <ActionsheetContent className="w-full ios:pb-20 android:pb-10">
@@ -335,7 +264,7 @@ const TicketTransferExpertiseOrderScreen = () => {
                     </Box>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();
-                        setLocalParams((prevParams) => ({
+                        setParams((prevParams) => ({
                             ...prevParams,
                             statusId: null,
                         }));
@@ -345,7 +274,7 @@ const TicketTransferExpertiseOrderScreen = () => {
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();
-                        setLocalParams((prevParams) => ({
+                        setParams((prevParams) => ({
                             ...prevParams,
                             statusId: 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_NEW',
                         }));
@@ -355,7 +284,7 @@ const TicketTransferExpertiseOrderScreen = () => {
                     </ActionsheetItem>
                     <ActionsheetItem onPress={() => {
                         handleCloseStatus();
-                        setLocalParams((prevParams) => ({
+                        setParams((prevParams) => ({
                             ...prevParams,
                             statusId: 'TICKET_TRANSFER_EXPERTISE_ORDER_STATUS_DONE',
                         }));

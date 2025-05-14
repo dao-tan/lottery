@@ -155,6 +155,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                                         </View>
                                     )}
                                     contentContainerStyle={{ paddingBottom: 10 }}
+                                    showsVerticalScrollIndicator={false}
                                 />
                                 {/* <Button
                                     className="w-full mx-10 mt-10  "

@@ -17,6 +17,8 @@ import { FilterIcon } from "lucide-react-native";
 import CommonActionSheet from "../../components/ui/common-action-sheet/common-action-sheet";
 import { Footer } from "@expo/html-elements";
 import { RewardDetailReportRes } from "../../hooks/domain/ticket-reward/types";
+import { useWorkingWeek } from "../../hooks/domain/working-week/use-working-week";
+import CmSelectWorkingWeek from "../../components/ui/cm-input/cm-select-working-week";
 
 const TicketRewardDetailReportScreen = () => {
     const [tabIndex, setTabIndex] = useState(0);
@@ -42,17 +44,21 @@ const TicketRewardDetailReportScreen = () => {
     const { useGetRewardDetailReport } = useTicketReward();
     const { useTicketTypeByIdQuery } = useTicketType();
     const { data: ticketTypePrices, isSuccess: isGetByTicketTypeIdSuccess, isLoading: isTicketTypeLoading } = useTicketTypeByIdQuery('ITEM_TYPE_VTT');
-    // const [localParams, setLocalParams] = useState<{ start: string, end: string, ticketTypePriceId: string, type:string }>({
-    //     start: moment().startOf('week').toISOString(),
-    //     end: moment().endOf('week').toISOString(),
-    //     ticketTypePriceId: null,
-    //     type: 'week'
-    // });
-    const [params, setParams] = useState<{ start: string, end: string, ticketTypePriceId: string, type: string }>({
+    const [localParams, setLocalParams] = useState<{ start: string, end: string, ticketTypePriceId: string, type: string, workingWeekId: string }>({
         start: moment().startOf('week').toISOString(),
         end: moment().endOf('week').toISOString(),
         ticketTypePriceId: null,
-        type: 'week'
+        type: 'week',
+        workingWeekId: null
+    });
+    const { useGetAllWorkingWeekQuery } = useWorkingWeek();
+    const { data: workingWeeks, isSuccess: isWorkingWeekSuccess, isLoading: isWorkingWeekLoading, refetch: getWorkingWeek } = useGetAllWorkingWeekQuery({ isUsed: true });
+    const [params, setParams] = useState<{ start: string, end: string, ticketTypePriceId: string, type: string, workingWeekId: string }>({
+        start: moment().startOf('week').toISOString(),
+        end: moment().endOf('week').toISOString(),
+        ticketTypePriceId: null,
+        type: 'week',
+        workingWeekId: null
     });
     const { data: res, error, isLoading, isError, refetch } = useGetRewardDetailReport(
         params,
@@ -60,11 +66,6 @@ const TicketRewardDetailReportScreen = () => {
     const [showActionsheet, setShowActionsheet] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
     const handleClose = () => { setShowActionsheet(false); setShowTotal(false) };
-
-    const handleSearch = async () => {
-        await refetch();
-    };
-
     const onRefresh = useCallback(() => {
         setRefreshing(true);
         setTimeout(async () => {
@@ -77,6 +78,7 @@ const TicketRewardDetailReportScreen = () => {
         if (isGetByTicketTypeIdSuccess && ticketTypePrices?.length > 0) {
             const firstTicketTypePriceId = ticketTypePrices[0]?.ticketTypePriceId ?? null;
             setParams((prev) => ({ ...prev, ticketTypePriceId: firstTicketTypePriceId }));
+            setLocalParams((prev) => ({ ...prev, ticketTypePriceId: firstTicketTypePriceId }));
         }
     }, [isGetByTicketTypeIdSuccess, ticketTypePrices]);
     const onChangeYearMonth = (selectedYear: string, selectedMonth: string) => {
@@ -133,7 +135,32 @@ const TicketRewardDetailReportScreen = () => {
             return prev + value;
         }, 0);
     };
-
+    useEffect(() => {
+        if (isWorkingWeekSuccess && workingWeeks.length > 0) {
+            const today = new Date();
+            const currentWeek = workingWeeks.find((e) => {
+                const start = new Date(e.startDate);
+                const end = new Date(e.endDate);
+                return start <= today && today <= end;
+            });
+            const selectedWeekId = currentWeek?.workingWeekId ?? workingWeeks[0].workingWeekId;
+            setLocalParams((prev) => ({
+                ...prev,
+                start: currentWeek?.startDate,
+                end: currentWeek?.endDate,
+                workingWeekId: selectedWeekId,
+                type: 'week'
+            }));
+            setParams((prev) => ({
+                ...prev,
+                start: currentWeek?.startDate,
+                end: currentWeek?.endDate,
+                workingWeekId: selectedWeekId,
+                type: 'week'
+            }));
+            setTypeFilter(`Từ ngày ${moment(currentWeek?.startDate).format('DD/MM/YYYY')} đến ngày ${moment(currentWeek?.endDate).format('DD/MM/YYYY')}`);
+        }
+    }, [isWorkingWeekSuccess, workingWeeks]);
     const renderSummaryItem = ({ item, index }: { item: any; index: number }) => (
         <VStack key={index} className="gap-5 px-4 py-2">
             <VStack className="border border-border-300 rounded-lg px-4 py-2 justify-between gap-3" space="sm">
@@ -257,11 +284,13 @@ const TicketRewardDetailReportScreen = () => {
                         if (index === 0) {
                             setParams((prev) => ({
                                 ...prev,
-                                start: moment().startOf('week').toISOString(),
-                                end: moment().endOf('week').toISOString(),
-                                type: 'week'
+                                start: localParams.start,
+                                end: localParams.end,
+                                workingWeekId: localParams.workingWeekId,
+                                type: 'week',
+                                ticketTypePriceId: localParams.ticketTypePriceId
                             }));
-                            setTypeFilter(`Từ ngày ${moment().startOf('week').format('DD/MM/YYYY')} đến ngày ${moment().endOf('week').format('DD/MM/YYYY')}`);
+                            setTypeFilter(`Từ ngày ${moment(localParams.start).format('DD/MM/YYYY')} đến ngày ${moment(localParams.end).format('DD/MM/YYYY')}`);
                             return;
                         }
 
@@ -328,7 +357,7 @@ const TicketRewardDetailReportScreen = () => {
                 /> */}
                 <VStack className='w-full px-3'>
                     {tabIndex == 0 && <HStack className='w-full'>
-                        <CmInput
+                        {/* <CmInput
                             className="flex-1"
                             type="daterangepicker"
                             inputText={`${moment().startOf('week').format('DD/MM/YYYY')} - ${moment().endOf('week').format('DD/MM/YYYY')}`}
@@ -336,6 +365,31 @@ const TicketRewardDetailReportScreen = () => {
                                 setParams((prev) => ({ ...prev, start: fromDate, end: toDate }));
                                 setTypeFilter(`Từ ngày ${(moment(fromDate).format('DD/MM/YYYY'))} đến ngày ${(moment(toDate).format('DD/MM/YYYY'))}`);
                             }}
+                        /> */}
+                        <CmSelectWorkingWeek
+                            isReadOnly={isLoading}
+                            className="flex-1"
+                            placeholder={t("lottery.chooseTicketPeriod")}
+                            isRequired={true}
+                            options={workingWeeks}
+                            onInputChange={(value) => {
+                                setParams((prev) => ({
+                                    ...prev,
+                                    start: value?.startDate,
+                                    end: value?.endDate,
+                                    workingWeekId: value?.workingWeekId,
+                                    type: 'week'
+                                }));
+                                setLocalParams((prev) => ({
+                                    ...prev,
+                                    start: value?.startDate,
+                                    end: value?.endDate,
+                                    type: 'week',
+                                    workingWeekId: value?.workingWeekId,
+                                }));
+                                setTypeFilter(`Từ ngày ${moment(value?.startDate).format('DD/MM/YYYY')} đến ngày ${moment(value?.endDate).format('DD/MM/YYYY')}`);
+                            }}
+                            inputText={localParams?.workingWeekId}
                         />
                     </HStack>}
                     {tabIndex == 1 && <HStack className='w-full gap-2'>

@@ -72,9 +72,6 @@ const CmInput: React.FC<CmInputProps> = ({
 
     // Đồng bộ giá trị inputText vào state value
     useEffect(() => {
-        // if (isNullOrWhiteSpace(inputText)) {
-        //     setValue(null);
-        // }
         if (inputText !== undefined && inputText !== null) {
             setValue(inputText);
         }
@@ -111,39 +108,13 @@ const CmInput: React.FC<CmInputProps> = ({
             setCalendarVisible(false); // Đóng lịch
         }
     };
-
-
-    const handleBlur = () => {
-        // Xử lý logic khi ô input mất focus (nếu cần)
-    };
-    const itemsPerPage = 15; // Số item mỗi trang
-    const [currentPage, setCurrentPage] = useState(1); // Trang hiện tại
     const [searchTerm, setSearchTerm] = useState(""); // Từ khóa tìm kiếm
-    // Phân trang option
-
     const filteredOptions = useMemo(() => {
         if (!searchTerm.trim()) return options;
         return options.filter((option) =>
             normalizeString(option.label).toLowerCase().includes(searchTerm.toLowerCase())
         );
     }, [searchTerm, options]);
-    const paginatedOptions = React.useMemo(() => {
-        const startIndex = (currentPage - 1) * itemsPerPage;
-        const endIndex = startIndex + itemsPerPage;
-        return filteredOptions.slice(startIndex, endIndex);
-    }, [currentPage, filteredOptions]);
-
-    const totalPages = Math.ceil(filteredOptions.length / itemsPerPage);
-
-    const handlePageChange = (direction: "next" | "prev") => {
-        if (direction === "next" && currentPage < totalPages) {
-            setCurrentPage((prev) => prev + 1);
-        }
-        if (direction === "prev" && currentPage > 1) {
-            setCurrentPage((prev) => prev - 1);
-        }
-    };
-
     return (
         <FormControl className={className}>
             {label &&
@@ -152,58 +123,6 @@ const CmInput: React.FC<CmInputProps> = ({
                     {isRequired && <FormControlLabelText className="text-red-600">*</FormControlLabelText>}
                 </FormControlLabel>}
             {type === "select" ? (
-                // <Select
-                //     onValueChange={(val) => handleChange(val)}
-                //     selectedValue={options?.find((option) => {
-                //         return option.value === defaultValue
-                //     })?.label ?? value}
-                // >
-                //     <SelectTrigger className="w-full justify-between" variant="outline" size="md">
-                //         <SelectInput placeholder={t(placeholder)} />
-                //         <Icon className="mr-3" as={ChevronDownIcon} size="md" />
-                //     </SelectTrigger>
-                //     <SelectPortal>
-                //         <SelectBackdrop />
-                //         <SelectContent className="max-h-[90%] min-h-[90%] overflow-y-auto text-black text-xl">
-                //             <Input className='my-3 mx-3' variant="outline" size="md">
-                //                 <InputField onChangeText={(text) => {
-                //                     setSearchTerm(text);
-                //                     setCurrentPage(1); // Reset về trang đầu
-                //                 }}
-                //                 />
-                //             </Input>
-                //             {paginatedOptions.length > 0 ? (
-                //                 <>
-                //                     {paginatedOptions.map((option, index) => (
-                //                         <SelectItem key={index} label={option.label} value={option.value} />
-                //                     ))}
-                //                     {
-                //                         options.length > 10 ? <HStack className='py-5 items-end gap-3'>
-                //                             {currentPage > 1 && <Button
-                //                                 disabled={currentPage === 1}
-                //                                 onPress={() => handlePageChange("prev")}
-                //                                 className="flex-1 px-3 py-1 text-sm border rounded"
-                //                             >
-                //                                 <ButtonText> {t("lottery.previous")}</ButtonText>
-
-                //                             </Button>}
-                //                             <Button
-                //                                 disabled={currentPage === totalPages}
-                //                                 onPress={() => handlePageChange("next")}
-                //                                 className="flex-1 px-3 py-1 text-sm border rounded"
-                //                             >
-                //                                 <ButtonText> {t("lottery.next")}</ButtonText>
-                //                             </Button>
-                //                         </HStack> : null
-                //                     }
-
-                //                 </>
-                //             ) : (
-                //                 <></>
-                //             )}
-                //         </SelectContent>
-                //     </SelectPortal>
-                // </Select>
                 <Select
                     className={isReadOnly ? "opacity-70" : ""}
                     isDisabled={isReadOnly}
@@ -227,12 +146,9 @@ const CmInput: React.FC<CmInputProps> = ({
                                     onChangeText={(text) => {
                                         let value = normalizeString(text);
                                         setSearchTerm(value);
-                                        setCurrentPage(1); // Reset về trang đầu
                                     }}
                                 />
                             </Input>
-
-                            {/* Danh sách option */}
 
                             {
                                 isShowNotSelectedOption && <SelectItem className="px-15" label={`- ${t('lottery.notSelected')} - `} value={null} />
@@ -246,6 +162,7 @@ const CmInput: React.FC<CmInputProps> = ({
                                     </View>
                                 )}
                                 contentContainerStyle={{ paddingBottom: 10 }}
+                                showsVerticalScrollIndicator={false}
                             />
 
                         </SelectContent>
@@ -262,7 +179,6 @@ const CmInput: React.FC<CmInputProps> = ({
                                     readOnly={true}
                                     placeholder={placeholder}
                                     onChangeText={handleChange}
-                                    onBlur={handleBlur}
                                     onSubmitEditing={handleInPutPress}
                                     onPressIn={() => setCalendarVisible(true)}
                                     onKeyPress={() => setCalendarVisible(true)}
@@ -296,7 +212,6 @@ const CmInput: React.FC<CmInputProps> = ({
                                     readOnly={true}
                                     placeholder={placeholder}
                                     onChangeText={handleChange}
-                                    onBlur={handleBlur}
                                     onSubmitEditing={handleInPutPress}
                                     onPressIn={() => setCalendarVisible(true)}
                                     onKeyPress={() => setCalendarVisible(true)}
@@ -328,7 +243,6 @@ const CmInput: React.FC<CmInputProps> = ({
                         keyboardType={keyboardType}
                         value={value}
                         placeholder={placeholder}
-                        onBlur={handleBlur}
                         onSubmitEditing={handleKeyPress}
                         returnKeyType="done"
                         onPress={handleInPutPress}
@@ -342,7 +256,6 @@ const CmInput: React.FC<CmInputProps> = ({
                         keyboardType={keyboardType}
                         value={value}
                         placeholder={placeholder}
-                        onBlur={handleBlur}
                         onSubmitEditing={handleKeyPress}
                         returnKeyType="done"
                         onPress={handleInPutPress}

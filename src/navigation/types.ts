@@ -63,7 +63,7 @@ export type RootStackParamList = {
   [Paths.CreateReturnCountingTicketResultScreen]: { id?: string, action: Actions };
 
 
-  [Paths.ReturnTicketCountingScreen]: undefined //Màn hình kiểm đếm vé trả lại
+  [Paths.ReturnTicketCountingScreen]: {codeNumber?: string, tabIndex?:number}; //Màn hình kiểm đếm vé trả lại
 
   //Báo cáo kết quả kiểm đếm vé xổ số truyền thống không tiêu thụ hết
   [Paths.TicketNonConsumedResultReport]: undefined;
@@ -230,6 +230,8 @@ export type RootStackParamList = {
   [Paths.CreateRequestDestroyTicketOrder]: { action: Actions, id?: string };
   //ket qua mo thuong
   [Paths.TicketRewardScreen]: undefined;
+  //Thong bao
+  [Paths.NotificationScreen]: undefined;
 };
 
 

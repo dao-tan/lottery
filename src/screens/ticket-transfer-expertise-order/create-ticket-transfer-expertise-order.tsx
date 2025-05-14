@@ -8,7 +8,6 @@ import {
     Button,
     ButtonText,
     Divider,
-    Heading,
     HStack,
     Pressable,
     ScrollView,
@@ -36,7 +35,6 @@ import { TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderDeta
 import { useTicketTransferExpertise } from "@/src/hooks/domain/ticket-transfer-expertise-order/use-ticket-transfer-expertise-order";
 import { useTicketType } from "@/src/hooks/domain/ticket-type/use-ticket-type";
 import { Footer } from "@expo/html-elements";
-import SegmentedControl from "@react-native-segmented-control/segmented-control";
 import { usePaymentProposalTicketUnusual } from "../../hooks/domain/payment-proposal-ticket-unusual/usePaymentProposalTicketUnusual";
 import { RouteProp, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -48,7 +46,6 @@ import CmFormInput from "../../components/ui/cm-input/cm-form-input";
 import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
 import { AgencyMemberRes } from "../../hooks/domain/agency/types";
 import { useAgency } from "../../hooks/domain/agency/use-agency";
-import { useCommonCode } from "../../hooks/domain/common-code/use-common-code";
 import { Paths } from "../../navigation/paths";
 import { Actions, RootStackParamList } from "../../navigation/types";
 import { Platform } from "react-native";
