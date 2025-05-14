@@ -189,10 +189,16 @@ import TicketRewardScreen from "../src/screens/ticket-reward/ticket-reward";
 import CashDepositOrderLoto from "@/src/screens/cash-deposit-order-loto/cashDepositOrderLoto";
 import DetailCashDepositOrderLoto from "@/src/screens/cash-deposit-order-loto/cashDepositOrderLotoDetail";
 import CreateCashDepositOrderLoto from "@/src/screens/cash-deposit-order-loto/createCashDepositOrderLoto";
+import { Buffer } from 'buffer';
+import messaging from '@react-native-firebase/messaging';
 
+global.Buffer = Buffer;
+import process from 'process';
+global.process = process;
+messaging().setBackgroundMessageHandler(async remoteMessage => {
+    console.log('Message handled in the background!', remoteMessage);
+});
 export const navigationRef = createNavigationContainerRef();
-
-
 export function resetToSignIn() {
     if (navigationRef.isReady()) {
         navigationRef.dispatch(
