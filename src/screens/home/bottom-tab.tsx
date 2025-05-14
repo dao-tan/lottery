@@ -362,14 +362,19 @@ const BottomTab = () => {
               <Icon as={BellIcon} className="text-typography-800 w-6 h-6" />
 
               {/* Notification Badge */}
-              <Badge
-                variant="solid"
-                className="absolute top-0 right-0 left-0 flex items-center justify-center h-3"
-              >
-                <BadgeText className="flex items-center justify-center shrink-0 min-w-8 h-5 px-1 ml-4 mt-2 rounded-full bg-indigo-600 text-indigo-50 text-sm font-medium">{totalCountUnread > 100 ? '99+' : totalCountUnread}</BadgeText>
-              </Badge>
+              {totalCountUnread > 0 && (
+                <Badge
+                  variant="solid"
+                  className="absolute -top-1 -right-1 px-1 min-w-[20px] h-6 bg-indigo-600 rounded-full flex items-center justify-center"
+                >
+                  <BadgeText className="text-indigo-50 text-xs font-medium text-center">
+                    {totalCountUnread > 99 ? '99+' : totalCountUnread + 10}
+                  </BadgeText>
+                </Badge>
+              )}
             </Pressable>
           </HStack>
+
 
         </HStack>
 
