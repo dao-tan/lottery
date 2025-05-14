@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Text, Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, ActionsheetItem, ActionsheetItemText, Box, Checkbox, CheckboxIcon, CheckboxIndicator, CheckboxLabel, CheckIcon, ChevronLeftIcon, HStack, Icon, Pressable, Divider, VStack, ScrollView, Avatar, AvatarFallbackText, AvatarImage, Button, ButtonText } from "../../ui";
+import { Text, Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Box, Checkbox, CheckboxIcon, CheckboxIndicator, CheckIcon, ChevronLeftIcon, HStack, Icon, Pressable, Divider, VStack, ScrollView, Avatar, AvatarFallbackText, AvatarImage, Button, ButtonText } from "../../ui";
 import React from "react";
 import { useUser } from "../../../hooks";
 import { t } from "i18next";
 import { UserRes } from "../../../hooks/domain/user/types";
 import { API_URL } from "../../../services/instance";
-import { ActivityIndicator, ListRenderItemInfo } from "react-native";
+import { ActivityIndicator } from "react-native";
 import Refresh from "../../ui/error/error";
 import CmInput from "../../ui/cm-input/cm-input";
 import { FlatList } from "react-native-gesture-handler";

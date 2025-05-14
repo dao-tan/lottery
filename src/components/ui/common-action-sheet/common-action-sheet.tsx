@@ -41,7 +41,7 @@ const CommonActionSheet: React.FC<CommonActionSheetProps> = ({ isOpen, onClose, 
                 </ScrollView>
 
                 {/* Nút ở dưới cùng */}
-                <View className="w-full p-4 border-t border-gray-300">
+                <View className="w-full py-4 border-t border-gray-300">
                     <Button onPress={onClose} className="w-full">
                         <ButtonText>{t('lottery.close')}</ButtonText>
                     </Button>

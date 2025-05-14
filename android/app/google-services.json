@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "962389970392",
+    "project_id": "binhphuoc-lottery",
+    "storage_bucket": "binhphuoc-lottery.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:962389970392:android:9f88ee8ff8580379ed36ad",
+        "android_client_info": {
+          "package_name": "com.techpro.xosobinhphuoc.v2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMoNNY2HaggFb35cyZBAFrqnMVml4nabk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

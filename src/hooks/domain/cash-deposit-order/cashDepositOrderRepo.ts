@@ -29,14 +29,14 @@ export const CashDepositOrderRepo = {
     async delete(id: string) {
         return (await apiClient.delete<Response<CashDepositOrderRes>>(`api/cash-deposit-orders/${encodeURIComponent(id)}`)).data.data
     },
-   async deleteMany(ids: string[]) {
-  return (
-    await apiClient.delete<Response<boolean>>(
-      `api/cash-deposit-orders/delete-many`,
-       {data: ids}
-    )
-  ).data.data;
-},
+    async deleteMany(ids: string[]) {
+        return (
+            await apiClient.delete<Response<boolean>>(
+                `api/cash-deposit-orders/delete-many`,
+                { data: ids }
+            )
+        ).data.data;
+    },
     async updateStatus(id: string, req: CashDepositOrderStatusUpdateReq) {
         return (await apiClient.put<Response<CashDepositOrderRes>>(`api/cash-deposit-orders/${encodeURIComponent(id)}/status`, req)).data.data
     },

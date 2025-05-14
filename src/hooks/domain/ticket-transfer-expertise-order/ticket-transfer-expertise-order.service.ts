@@ -1,12 +1,12 @@
 import { apiClient } from "../../../services/instance"; // Adjust this line if you're using axios instead
 import { Response } from "../../response.types";
-import { SearchParam } from "../paymen-order/types";
 import { TicketRewardedWorkOrderDetailTicketRes, TicketTransferExpertiseOrderCreateReq, TicketTransferExpertiseOrderRes, TicketTransferExpertiseOrderUpdateReq, TicketTransferExpertiseOrderUpdateWorkflowRequestReq } from "./type";
 import { StubsCompareReportRes } from "../ticket-comparison/types";
 
 
 export const TicketTransferExpertiseOrderService = {
-    async getAll(param: SearchParam) {
+    async getAll(param: {textSearch?: string,stubsComparedDateStartDate?: string,stubsComparedDateEndDate?: string,statusId?: string,receiverIds?: string[],deliverIds?: string[], orderStartDate?: string,
+        orderEndDate?: string, isUsed?: boolean, hasTicketTransferStorageOrder?: boolean, typePrice?: string}) {
         var res = (await apiClient.get<Response<TicketTransferExpertiseOrderRes[]>>('api/ticket-transfer-expertise-orders', {
             params: { ...param }
         })).data.data;

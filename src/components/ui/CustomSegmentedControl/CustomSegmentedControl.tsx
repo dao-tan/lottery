@@ -6,7 +6,8 @@ const CustomSegmentedControl = ({ style, values, selectedIndex, onChange, }: { s
         <SegmentedControl
             style={{
                 height: 40,
-                margin: 10,
+                margin: 5,
+
                 borderRadius: 8,
                 ...style, // Allow overriding default styles
             }}

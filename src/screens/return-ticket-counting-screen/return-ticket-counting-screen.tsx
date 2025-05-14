@@ -10,11 +10,13 @@ import Refresh from '@/src/components/ui/error/error';
 import { ScrollView } from 'react-native-gesture-handler';
 import { TicketReturnCounting2stOrderDetailReturnCountingScreenRes } from '@/src/hooks/domain/return-ticket-counting-screen/types';
 import { useUser } from '@/src/hooks';
-import { UserRes } from '@/src/hooks/domain/user/types';
 import { debounce, set } from 'lodash';
 import moment from 'moment';
 import { toDotNumberUnit } from '@/src/common/util/util';
 import CmInput from '@/src/components/ui/cm-input/cm-input';
+import { RootStackParamList } from '../../navigation/types';
+import { Paths } from '../../navigation/paths';
+import { RouteProp } from '@react-navigation/native';
 interface ReturnTicketCountingScreenParams {
     codeNumber?: string;
     exceptStatusId?: string;
@@ -24,17 +26,14 @@ interface ReturnTicketCountingScreenParams {
     performerId?: string;
     isCompleted?: boolean;
 }
-const ReturnTicketCountingScreen = () => {
+const ReturnTicketCountingScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.ReturnTicketCountingScreen> }) => {
     const {
         useGetCurrentUserQuery
     } = useUser();
     const {
         useGetDetails,
     } = useTicketReturnCountingScreen();
-    const [currentTab, setCurrentTab] = useState<'processing' | 'reject' | 'completed'>('processing')
-
-
-    const [tabIndex, setTabIndex] = useState(0);
+    const [tabIndex, setTabIndex] = useState(route?.params?.tabIndex ?? 0);
     const { data: currentUser } = useGetCurrentUserQuery();
     const [params, setParams] = useState<ReturnTicketCountingScreenParams>({
         exceptStatusId: null,
@@ -42,7 +41,7 @@ const ReturnTicketCountingScreen = () => {
         startDate: null,
         endDate: null,
         isCompleted: null,
-        performerId: currentUser?.id,
+        performerId: currentUser?.user.id,
         statusId: 'CODE_NUMBER_STATUS_NEW'
     });
     const handleSearch = (params: ReturnTicketCountingScreenParams) => {
@@ -54,8 +53,6 @@ const ReturnTicketCountingScreen = () => {
     }
     const { data: detailsData, isLoading: isLoading, refetch: refetch, isError: isError } = useGetDetails(params ?? null);
     useEffect(() => {
-
-
         if (tabIndex == 0) {
             setParams({
                 codeNumber: params.codeNumber,
@@ -63,7 +60,7 @@ const ReturnTicketCountingScreen = () => {
                 endDate: null,
                 exceptStatusId: null,
                 isCompleted: null,
-                performerId: currentUser?.id,
+                performerId: currentUser?.user.id,
                 statusId: 'CODE_NUMBER_STATUS_NEW'
             })
         }
@@ -73,7 +70,7 @@ const ReturnTicketCountingScreen = () => {
                 exceptStatusId: null,
                 isCompleted: null,
                 statusId: 'CODE_NUMBER_STATUS_REJECTED',
-                performerId: currentUser?.id,
+                performerId: currentUser?.user.id,
                 startDate: null,
                 endDate: null
             })
@@ -84,74 +81,81 @@ const ReturnTicketCountingScreen = () => {
                 exceptStatusId: null,
                 isCompleted: null,
                 statusId: 'CODE_NUMBER_STATUS_APPROVED',
-                performerId: currentUser?.id,
+                performerId: currentUser?.user.id,
                 startDate: params.startDate ?? moment().startOf('day').toISOString(),
                 endDate: params.endDate ?? moment().endOf('day').toISOString()
             })
         }
         refetch();
     }, [tabIndex])
-
+    useEffect(() => {
+        setParams((prev) => ({
+            ...prev,
+            codeNumber: route.params.codeNumber,
+        }));
+    }, [])
     // const [newOrRejectedData, setNewOrRejectedData] = useState<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>();
     // const [completedData, setCompletedData] = useState<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>();
     return (
-        <View className='h-full w-full bg-background-0'>
-            <VStack className="flex-1 gap-3">
-                <Box className="">
-                    <MobileHeader
-                        title={t('lottery.returnTicketCountingScreen')}
-                    />
-                </Box>
+        <View className="h-full w-full bg-background-0">
+            <MobileHeader title={t('lottery.returnTicketCountingScreen')} />
+
+            <VStack className="gap-3 px-3 pb-4 flex-1">
                 <CustomSegmentedControl
                     values={[t('com.processing'), t('com.reject'), t('com.completed')]}
-                    onChange={setTabIndex}
+                    onChange={(index: number) => {
+                        setTabIndex(index);
+                        setParams((prev) => ({
+                            ...prev,
+                            codeNumber: '',
+                        }));
+                    }}
                     selectedIndex={tabIndex}
                 />
-                {isLoading ? <ActivityIndicator className="items-center" size="small" /> : isError ?
-                    <Refresh onPress={refetch} /> :
-                    <ScrollView>
-                        {tabIndex == 0 && (<TabScreen currentTab={'processing'} data={detailsData} />)}
-                        {tabIndex == 1 && (<TabScreen currentTab={'rejected'} data={detailsData} />)}
-                        {tabIndex == 2 && (
-                            <VStack className='flex gap-3'>
-                                <HStack className="w-full justify-between gap-3 px-3">
-                                    <CmInput
-                                        className="flex-1"
-                                        label={t("lottery.fromDate")}
-                                        type="datepicker"
-                                        inputText={params.startDate ?? ''}
-                                        onInputChange={function (value: string): void {
-                                            handleSearch({ ...params, startDate: moment(value).startOf('day').toISOString() });
-                                        }}
-                                    />
-                                    <CmInput
-                                        className="flex-1"
-                                        inputText={params.endDate ?? ''}
-                                        label={t("lottery.toDate")}
-                                        type="datepicker"
-                                        onInputChange={function (value: string): void {
-                                            handleSearch({ ...params, endDate: moment(value).endOf('day').toISOString() });
-                                        }}
-                                    />
+                <CmInput
+                    className="w-full"
+                    type="text"
+                    placeholder={t("placeholder.enterEncodeTicket")}
+                    inputText={params.codeNumber}
+                    onInputChange={(value: string) => {
+                        handleSearch({ ...params, codeNumber: value });
+                    }}
+                />
 
-                                </HStack>
-                                <CmInput
-                                    className='flex-1 px-3  w-full'
-                                    type='text'
-                                    // label={t("lottery.encodeTicketOrder")}
-                                    placeholder={t("placeholder.enterEncodeTicket")}
-                                    inputText={params.codeNumber ?? ''}
-                                    onInputChange={function (value: string): void {
-                                        handleSearch({ ...params, codeNumber: value });
-                                    }}
-                                >
-
-                                </CmInput>
-                                <TabScreen currentTab={'completed'} data={detailsData} />
-                            </VStack>
-                        )}
+                {/* Nội dung cuộn */}
+                {isLoading ? (
+                    <View className="items-center py-4">
+                        <ActivityIndicator size="small" />
+                    </View>
+                ) : isError ? (
+                    <Refresh onPress={refetch} />
+                ) : (
+                    <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+                        <VStack className="gap-4">
+                            {tabIndex === 0 && (
+                                <TabScreen currentTab="processing" data={detailsData} />
+                            )}
+                            {tabIndex === 1 && (
+                                <TabScreen currentTab="rejected" data={detailsData} />
+                            )}
+                            {tabIndex === 2 && (
+                                <VStack className="gap-3">
+                                    <CmInput
+                                        type="daterangepicker"
+                                        inputText={`${moment(params.startDate).format('DD/MM/YYYY')} - ${moment(params.endDate).format('DD/MM/YYYY')}`}
+                                        onInputRangeCalendarChange={(fromDate, toDate) => {
+                                            handleSearch({
+                                                ...params,
+                                                startDate: moment(fromDate).startOf('day').toISOString(),
+                                                endDate: moment(toDate).endOf('day').toISOString(),
+                                            });
+                                        }} className={''} />
+                                    <TabScreen currentTab="completed" data={detailsData} />
+                                </VStack>
+                            )}
+                        </VStack>
                     </ScrollView>
-                }
+                )}
             </VStack>
         </View>
     );
@@ -161,7 +165,7 @@ const TabScreen = ({ currentTab, data }: { currentTab: string, data: TicketRetur
         <VStack className='flex-1  '>
             {data?.map((item, index) => {
                 return (
-                    <Pressable key={index} className="flex-row justify-between items-center p-3 rounded-md border border-border-300  m-3">
+                    <Pressable key={index} className="flex-row justify-between items-center p-3 rounded-md border border-border-300">
                         <VStack className="flex-1 gap-4">
                             <HStack >
                                 <Text className="text-md font-medium">{t('lottery.encodeTicketOrder')}</Text>
