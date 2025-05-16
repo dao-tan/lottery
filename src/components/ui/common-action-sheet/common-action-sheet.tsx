@@ -7,9 +7,11 @@ interface CommonActionSheetProps {
     children;
     onReset?: () => void;
     title?: string,
-    isShowReset?: boolean
+    isShowReset?: boolean,
+    titleBottom?: string,
+    onConfirm?: () => void;
 }
-const CommonActionSheet: React.FC<CommonActionSheetProps> = ({ isOpen, onClose, onReset, children, title, isShowReset = false }) => {
+const CommonActionSheet: React.FC<CommonActionSheetProps> = ({ isOpen, onClose, onReset, children, title, isShowReset = false, titleBottom, onConfirm }) => {
     return (
         <Actionsheet isOpen={isOpen} onClose={onClose}>
             <ActionsheetBackdrop />
@@ -42,8 +44,8 @@ const CommonActionSheet: React.FC<CommonActionSheetProps> = ({ isOpen, onClose, 
 
                 {/* Nút ở dưới cùng */}
                 <View className="w-full py-4 border-t border-gray-300">
-                    <Button onPress={onClose} className="w-full">
-                        <ButtonText>{t('lottery.close')}</ButtonText>
+                    <Button onPress={titleBottom ? onConfirm : onClose} className="w-full">
+                        <ButtonText>{t(titleBottom ?? 'lottery.close')}</ButtonText>
                     </Button>
                 </View>
             </ActionsheetContent>

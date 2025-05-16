@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, Button, ButtonText, ChevronLeftIcon, Divider, HStack, Icon, Pressable, RefreshControl, ScrollView, Text, View, VStack } from "@common-ui";
 import MobileHeader from "@/src/components/ui/header/header";
 import { t } from "i18next";
@@ -18,6 +18,7 @@ import { RootStackParamList } from '../../navigation/types';
 import { Footer } from '@expo/html-elements';
 import { Paths } from '../../navigation/paths';
 import { FileIcon } from 'lucide-react-native';
+import moment from 'moment';
 
 const TicketReturnCountingByAgencyReportScreen = () => {
     const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -67,7 +68,7 @@ const TicketReturnCountingByAgencyReportScreen = () => {
     };
 
     const { userGetAllTicketPeriod } = useTicketPeriod();
-    const { data: ticketPeriods, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, refetch: getAllTicketPeriod } = userGetAllTicketPeriod();
+    const { data: ticketPeriods, isSuccess: isGetAllTicketPeriodSuccess, isLoading: isTicketPeriodLoading, isError: isTicketPeriodError, refetch: getAllTicketPeriod } = userGetAllTicketPeriod();
     // @ ------------------ Queries & Mutations ------------------ @ //
 
 
@@ -106,8 +107,17 @@ const TicketReturnCountingByAgencyReportScreen = () => {
     }
 
 
-    // @ ------------------ Functions & Callback functions ------------------ @ //
-
+    useEffect(() => {
+        if (ticketPeriods && isGetAllTicketPeriodSuccess) {
+            const now = moment();
+            const closestTicketPeriod = ticketPeriods.reduce((prev, curr) => {
+                return Math.abs(moment(curr.rewardDate).diff(now)) < Math.abs(moment(prev.rewardDate).diff(now))
+                    ? curr
+                    : prev;
+            });
+            setParams((prev) => ({ ...prev, ticketPeriodId: closestTicketPeriod.ticketPeriodId }));
+        }
+    }, [isGetAllTicketPeriodSuccess, ticketPeriods])
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="pb-2 self-center mb-2 md:mb-2"
@@ -124,6 +134,7 @@ const TicketReturnCountingByAgencyReportScreen = () => {
                                 ticketPeriodId: value
                             }));
                         }}
+                        inputText={params.ticketPeriodId}
                         options={ticketPeriods?.map((e) => ({
                             label: e.ticketPeriodId ?? '',
                             value: e.ticketPeriodId ?? "",

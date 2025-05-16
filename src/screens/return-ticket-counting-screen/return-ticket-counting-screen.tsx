@@ -91,7 +91,7 @@ const ReturnTicketCountingScreen = ({ route }: { route: RouteProp<RootStackParam
     useEffect(() => {
         setParams((prev) => ({
             ...prev,
-            codeNumber: route.params.codeNumber,
+            codeNumber: route?.params?.codeNumber,
         }));
     }, [])
     // const [newOrRejectedData, setNewOrRejectedData] = useState<TicketReturnCounting2stOrderDetailReturnCountingScreenRes[]>();

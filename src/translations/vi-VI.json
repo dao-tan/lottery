@@ -690,7 +690,16 @@
       "cashDepositOrderLoTo": "Bảng kê nộp tiền - Lô tô",
       "addCashDepositOrderLoTo": "Tạo mới bảng kê nộp tiền - Lô tô",
       "updateCashDepositOrderLoTo": "Chỉnh sửa bảng kê nộp tiền - Lô tô",
-      "newVersionAvailable": "Đã có phiên bản mới"
+      "newVersionAvailable": "Đã có phiên bản mới",
+      "notificationConfig": "Cấu hình thông báo",
+      "countAndConfirmReturnedTickets": "KIỂM ĐẾM VÀ XÁC NHẬN VÉ TRẢ LẠI",
+      "setupNotificationReturnedTickets": "Thiết lập nhận thông báo liên quan công việc kiểm đếm và xác nhận kết quả kiểm đếm vé trả lại",
+      "returnedTicketCountCompleted": "Hoàn thành kiểm đếm phiếu mã hoá",
+      "returnedTicketConfirmed": "Phiếu mã hoá đã được xác nhận",
+      "returnedTicketRejected": "Phiếu mã hoá bị từ chối",
+      "returnedTicketRecountCompleted": "Hoàn thành kiểm đếm phiếu mã hoá bị trả lại",
+      "case": "Trường hợp",
+      "app": "App"
     },
     "com": {
       "redundant": "Thừa",
