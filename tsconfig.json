@@ -15,6 +15,9 @@
       "@/assets/*": [
         "../../packages/shared/assets/*",
         "./assets/*"
+      ],
+      "tailwind.config": [
+        "./tailwind.config.js"
       ]
     }
   },

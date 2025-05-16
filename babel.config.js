@@ -1,12 +1,9 @@
-const imageBabel = require("@unitools/babel-plugin-universal-image");
-const path = require("path");
-
 module.exports = function (api) {
   api.cache(true);
   return {
     presets: [
-      ["babel-preset-expo", { jsxImportSource: "nativewind" }],
-      "nativewind/babel",
+      ['babel-preset-expo', { jsxImportSource: 'nativewind' }],
+      'nativewind/babel'
     ],
     plugins: [
       [
@@ -18,7 +15,8 @@ module.exports = function (api) {
             "@unitools/link": "@unitools/link-expo",
              '@': './',
           '@common-ui': './src/components/ui/index.ts',
-          '@/assets': './assets',
+            '@/assets': './assets',
+          "tailwind.config": "./tailwind.config.js"
           },
         },
       ],
