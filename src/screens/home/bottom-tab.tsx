@@ -51,6 +51,7 @@ import notifee, { AndroidImportance } from '@notifee/react-native';
 import { useNotification } from "../../hooks/domain/notification/use-notification";
 import DeviceInfo from 'react-native-device-info';
 import { NotificationTokenReq } from "../../hooks/domain/notification/types";
+import { setItem } from "../../common/local_storage";
 
 const bottomTabs = [
   // {
@@ -119,7 +120,7 @@ const bottomTabs = [
 
 const BottomTab = () => {
   const { useCreateTokenNotification, useGetNotificationCountUnread } = useNotification();
-  const { mutate: createTokenNotification } = useCreateTokenNotification();
+  const { mutateAsync: createTokenNotification } = useCreateTokenNotification();
   const { useGetMenuPage } = useMenuPage();
   const { data: menuPermissions, isLoading, isSuccess: isGetMenuSuccess } = useGetMenuPage();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -143,9 +144,8 @@ const BottomTab = () => {
           deviceId: id,
           deviceName,
         };
-
-        console.log('NotificationTokenReq', req);
-        createTokenNotification({ req: req });
+        const idToken = await createTokenNotification({ req: req });
+        if (idToken) await setItem('idToken', idToken);
       } catch (error) {
         console.error('Error creating token notification:', error);
       }

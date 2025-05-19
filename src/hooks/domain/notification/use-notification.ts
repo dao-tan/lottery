@@ -8,7 +8,8 @@ import { NotificationTokenReq } from './types';
 const enum NotificationKey {
   getAllNotification = 'getAllNotification',
   getNotificationCountUnread = 'getNotificationCountUnread',
-  getCurrentUserAgency = 'getCurrentUserAgency'
+  deleteTokenNotification = 'deleteTokenNotification',
+  createTokenNotification = 'createTokenNotification'
 }
 const useGetAllNotificationQuery = () => {
   return useQuery({
@@ -24,8 +25,7 @@ const useGetNotificationCountUnread = () => {
 };
 const useCreateTokenNotification = () => {
   return useMutation({
-    retry: true,
-    mutationKey: [NotificationKey.getAllNotification],
+    mutationKey: [NotificationKey.createTokenNotification],
     mutationFn: async ({ req }: {req: NotificationTokenReq}) => {
       try {
         const response = await NotificationService.tokenNotifications(req);
@@ -41,7 +41,24 @@ const useCreateTokenNotification = () => {
     },
   });
 };
-
+const useDeleteTokenNotification = () => {
+  return useMutation({
+    mutationKey: [NotificationKey.deleteTokenNotification],
+    mutationFn: async ({idToken}:{idToken: string}) => {
+      try {
+        const response = await NotificationService.deleteNotificationsToken(idToken);
+        return response;
+      } catch (error:any) {
+        console.log(error);
+        if (error.response?.data?.errors) {
+          const errorMessage = error.response.data.errors[0].key;
+          throw errorMessage;
+        }
+        throw new Error("An unexpected error occurred");
+      }
+    },
+  });
+};
 export const useNotification = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: NotificationKey[]) =>
@@ -52,6 +69,7 @@ export const useNotification = () => {
     invalidateQuery,
     useGetAllNotificationQuery,
     useCreateTokenNotification,
-    useGetNotificationCountUnread
+    useGetNotificationCountUnread,
+    useDeleteTokenNotification
   };
 };

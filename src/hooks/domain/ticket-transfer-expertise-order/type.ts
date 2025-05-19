@@ -63,7 +63,23 @@ export interface TicketTransferExpertiseOrderCreateReq {
     remark: string | null;
     requestId: string | null;
     isUsed: boolean;
+    typePrize: string | null;
+    workingWeekId?: string;
     ticketTransferExpertiseOrderDetails: TicketTransferExpertiseOrderDetailCreateReq[];
+    ticketTransferExpertiseOrderMembers: TicketTransferExpertiseOrderMemberCreateReq[];
+}
+export interface TicketTransferExpertiseOrderMemberCreateReq {
+    ticketTransferExpertiseOrderMemberId?: string;
+    ticketTransferExpertiseOrderId?: string;
+    userId?: string;
+    isDelivery?: boolean;
+}
+
+export interface TicketTransferExpertiseOrderMemberUpdateReq {
+    ticketTransferExpertiseOrderMemberId?: string;
+    ticketTransferExpertiseOrderId?: string;
+    userId?: string;
+    isDelivery?: boolean;
 }
 export interface TicketTransferExpertiseOrderDetailCreateReq {
     ticketTransferExpertiseOrderId: string | null;
@@ -87,8 +103,10 @@ export interface TicketTransferExpertiseOrderUpdateReq {
     remark: string | null;
     requestId: string | null;
     isUsed: boolean;
+    typePrize: string | null;
+    workingWeekId?: string;
     ticketTransferExpertiseOrderDetails: TicketTransferExpertiseOrderDetailUpdateReq[];
-}
+    ticketTransferExpertiseOrderMembers: TicketTransferExpertiseOrderMemberCreateReq[];}
 export interface TicketTransferExpertiseOrderDetailUpdateReq {
     ticketTransferExpertiseOrderDetailId: string | null;
     ticketTransferExpertiseOrderId: string | null;

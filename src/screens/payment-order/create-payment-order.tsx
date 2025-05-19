@@ -73,7 +73,7 @@ import { Platform } from "react-native";
 import { RotatingLogoLoading } from "../../components/ui/rotating-logo-loading/rotating-logo-loading";
 
 const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamList, Paths.CreateTicketRewardOrderScreen> }) => {
-    const [tabIndex, setTabIndex] = React.useState(0);
+    const [tabIndex, setTabIndex] = useState(0);
     const action = route.params.action;
     const customerCreateSchema = z.object({
         paymentOrderId: z.string(),//MA BANG KE
@@ -169,17 +169,6 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         'ACTUAL_CASH_PAY',
         'BANK_TRANSFER_REQUEST_ODER'
     ];
-    const shouldFetchData = action === Actions.New;
-    // const { data: incomeRes, isLoading: isIncomeLoading, isSuccess: isIncomeSuccess } =
-    //     useIncomeByTypeQuery(
-    //         { textSearch: '', typeId: 'INCOME' },
-    //         { enabled: shouldFetchData } // Chỉ thực thi khi `shouldFetchData` là `true`
-    //     );
-    // const { data: expenditureRes, isLoading: isExpenditureLoading, isSuccess: isExpenditureSuccess } =
-    //     useExpenditureByTypeQuery(
-    //         { textSearch: '', typeId: 'EXPENDITURE' },
-    //         { enabled: shouldFetchData }
-    //     );
     const { useGetAllAgencyQuery } = useAgency();
     const { data: agencies, isSuccess: isGetAllAgencySuccess, isLoading: isAgencyLoading, isError: isAgencyError } = useGetAllAgencyQuery({ isUsed: true });
     const [expenditures, setExpenditures] = useState<PaymentOrderDetailRes[]>([
@@ -412,8 +401,8 @@ const CreatePaymentOrderScreen = ({ route }: { route: RouteProp<RootStackParamLi
         }
 
     };
-    const [showActionSheet, setShowActionSheet] = React.useState(false)
-    const [showActionSheetExpense, setShowActionSheetExpense] = React.useState(false)
+    const [showActionSheet, setShowActionSheet] = useState(false)
+    const [showActionSheetExpense, setShowActionSheetExpense] = useState(false)
 
     const handleClose = () => {
         setShowActionSheet(false);

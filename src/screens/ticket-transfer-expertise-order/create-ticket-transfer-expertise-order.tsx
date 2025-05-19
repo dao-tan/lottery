@@ -86,7 +86,11 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
         remark: null,
         requestId: null,
         isUsed: true,
-        ticketTransferExpertiseOrderDetails: []
+        typePrize: null,
+        workingWeekId: null,
+        ticketTransferExpertiseOrderDetails: [],
+        ticketTransferExpertiseOrderMembers: [],
+
     });
 
     const [isLoadingTicketCompare, setIsLoadingTicketCompare] = useState(false);
@@ -386,10 +390,7 @@ const TicketTransferExpertiseOrderCreateScreen = ({ route }: { route: RouteProp<
     return (
         <View className="h-full w-full bg-background-0">
             <VStack className="flex-1">
-
-                <Box>
-                    <MobileHeader title={t('lottery.ticketTransferExpertiseOrder')} />
-                </Box>
+                <MobileHeader title={t('lottery.ticketTransferExpertiseOrder')} />
                 <CustomSegmentedControl
                     values={[t('lottery.general'), t('lottery.handoverInformation')]}
                     selectedIndex={tabIndex}

@@ -2,15 +2,11 @@ import {
   HStack,
   Text,
   Heading,
-  Avatar,
   VStack,
   Icon,
-  Pressable,
   Divider,
   Button,
   ButtonText,
-  AvatarFallbackText,
-  AvatarImage,
   ScrollView,
   AlertDialog,
   AlertDialogBackdrop,
@@ -20,40 +16,44 @@ import {
   CloseIcon,
   AlertDialogFooter,
   RefreshControl,
-  Box,
   Badge,
   BadgeText,
   BadgeIcon,
   AlertDialogBody,
 } from "@common-ui";
-import LogoutAlertDialog from "./logout-alert-dialog";
-import { API_URL } from "../../services/instance";
 import { CommonActions, useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/types";
 import { Paths } from "../../navigation/paths";
-import React, { useCallback, useEffect, useState } from "react";
-import { UserRes } from "../../hooks/domain/user/types";
+import { useCallback, useEffect, useState } from "react";
 import { t } from "i18next";
-import { removeItem } from "../../common/local_storage";
+import { getItem, removeItem } from "../../common/local_storage";
 import CmScannerQrCode from "../../components/system/scanner/scaner";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { versionNumber } from "../../common/util/util";
 import { BadgeCheckIcon } from "lucide-react-native";
 import * as Updates from 'expo-updates';
-import { ActivityIndicator } from "react-native/Libraries/Components/ActivityIndicator/ActivityIndicator";
+import { useNotification } from "../../hooks/domain/notification/use-notification";
+import CustomAlertDialog from "../../components/ui/custom_dialog/custom_dialog";
+import React from "react";
+import { ActivityIndicator } from "react-native";
 
 const MobileProfilePage = () => {
   const { useGetMenuPage } = useMenuPage();
   const [isLoadingUpdate, setIsLoadingUpdate] = useState(false);
+  const [isSignOutLoading, setIsSignOutLoading] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const { data: menuPermissions, refetch: getMenu } = useGetMenuPage();
+  const { refetch: getMenu } = useGetMenuPage();
+  const { useDeleteTokenNotification } = useNotification();
+  const { mutateAsync: deleteTokenFirebase } = useDeleteTokenNotification();
   const [isNewVersion, setIsNewVersion] = useState(false);
   const [isScannerOpen, setScannerOpen] = useState(false);
-  const [openLogoutAlertDialog, setOpenLogoutAlertDialog] =
-    useState(false);
+  const [openLogoutAlertDialog, setOpenLogoutAlertDialog] = useState(false);
   const [openDeleteAlertDialog, setOpenDeleteAlertDialog] =
     useState(false);
+  const [params, setParams] = useState<{ idToken: string }>({
+    idToken: null,
+  });
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const handleLogout = () => {
     removeItem('tokenUser');
@@ -108,8 +108,32 @@ const MobileProfilePage = () => {
       setIsLoadingUpdate(false)
     }
   }
+  const handleDeleteTokenFirebase = async () => {
+    setIsSignOutLoading(true);
+    try {
+      if (params?.idToken) {
+        console.log('Xoá token firebase:', params.idToken);
+        await deleteTokenFirebase({ idToken: params.idToken });
+      }
+    } catch (e) {
+      console.error('Lỗi xoá token firebase:', e);
+    } finally {
+      handleLogout();
+      setIsSignOutLoading(false);
+    }
+  };
+
+
+  const getTokenFirebase = async () => {
+    var idToken = await getItem('idToken')
+    setParams((prevParams) => ({
+      ...prevParams,
+      idToken: idToken,
+    }));
+  }
   useEffect(() => {
     checkForUpdates();
+    getTokenFirebase();
   }, []);
   return (
     <ScrollView refreshControl={
@@ -142,10 +166,20 @@ const MobileProfilePage = () => {
           </HStack>
         </VStack>
       </VStack>
-      <LogoutAlertDialog
+      <CustomAlertDialog
+        isOpen={openLogoutAlertDialog}
+        onClose={() => setOpenLogoutAlertDialog(false)}
+        title={t('lottery.logOut')}
+        description={t('lottery.logOutDes')}
+        cancelText={t('lottery.cancel')}
+        onCancel={() => setOpenLogoutAlertDialog(false)}
+        confirmText={t('lottery.logOut')}
+        onConfirm={handleDeleteTokenFirebase}
+      />
+      {/* <LogoutAlertDialog
         setOpenLogoutAlertDialog={setOpenLogoutAlertDialog}
         openLogoutAlertDialog={openLogoutAlertDialog}
-      />
+      /> */}
       <AlertDialog closeOnOverlayClick={false} isOpen={openDeleteAlertDialog} onClose={() => setOpenDeleteAlertDialog(false)}>
         <AlertDialogBackdrop />
         <AlertDialogContent className="p-4">
@@ -159,8 +193,8 @@ const MobileProfilePage = () => {
             <Button variant="outline" action="secondary" onPress={() => setOpenDeleteAlertDialog(false)}>
               <ButtonText>{t("lottery.cancel")}</ButtonText>
             </Button>
-            <Button action="negative" onPress={handleLogout}>
-              <ButtonText className="text-white">{t("lottery.yes")}</ButtonText>
+            <Button action="negative" onPress={() => handleDeleteTokenFirebase()}>
+              {!isSignOutLoading ? <ButtonText className="text-white">{t('lottery.yes')}</ButtonText> : <ActivityIndicator className="items-center" size="small" />}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -201,35 +235,6 @@ const MobileProfilePage = () => {
         </AlertDialogContent>
       </AlertDialog>
     </ScrollView>
-  );
-};
-
-const ProfileCard = ({ userDetailRes }: { userDetailRes: UserRes }) => {
-  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-  const navigationToProfileDetail = () => {
-    navigation.navigate(Paths.ProfileDetailScreen, { userDetailRes })
-  }
-  return (
-    <Pressable onPress={navigationToProfileDetail}>
-      <HStack className="justify-between items-center" >
-        <HStack space="md">
-
-          <Avatar size="md" >
-            <AvatarFallbackText>{userDetailRes.fullName}</AvatarFallbackText>
-            <AvatarImage
-              source={{
-                uri: API_URL! + userDetailRes?.imageUrl,
-              }}
-            />
-          </Avatar>
-
-          <VStack>
-            <Text>{userDetailRes?.fullName}</Text>
-            <Text>Email: {userDetailRes?.email}</Text>
-          </VStack>
-        </HStack>
-      </HStack>
-    </Pressable>
   );
 };
 

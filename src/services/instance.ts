@@ -41,30 +41,30 @@ apiClient.interceptors.response.use(
       error.response.status === 401
     ) {
       try {
-        console.error('🔥 Interceptor Caught Error:', error.response?.status);
-        const accessToken = JSON.parse(
-          await getItem('tokenUser')
-        );
-        const refreshToken = JSON.parse(
-          await getItem('refreshToken')
-        );
-        const refreshedTokenResponse = await apiClient.post(
-          "/api/auth/Refresh",
-          {
-            'accessToken': accessToken, 'refreshToken': refreshToken
-          }
-        );
+        // console.error('🔥 Interceptor Caught Error:', error.response?.status, error);
+        // const accessToken = JSON.parse(
+        //   await getItem('tokenUser')
+        // );
+        // const refreshToken = JSON.parse(
+        //   await getItem('refreshToken')
+        // );
+        // const refreshedTokenResponse = await apiClient.post(
+        //   "/api/auth/Refresh",
+        //   {
+        //     'accessToken': accessToken, 'refreshToken': refreshToken
+        //   }
+        // );
 
-        const newAccessToken = refreshedTokenResponse.data.newAccessToken;
-        if (!newAccessToken) {
+        // const newAccessToken = refreshedTokenResponse.data.newAccessToken;
+        // if (!newAccessToken) {
           showErrorToast(t('message.tokenExpired'));
           removeItem('tokenUser');
           return Promise.reject(error);
-        } else {
-          setItem('tokenUser', JSON.stringify(newAccessToken));
-        }
-        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-        return apiClient(originalRequest);
+        // } else {
+        //   setItem('tokenUser', JSON.stringify(newAccessToken));
+        // }
+        // originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+        // return apiClient(originalRequest);
       } catch (refreshError) {
         showErrorToast(t('message.tokenExpired'));
         setTimeout(() => {

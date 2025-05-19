@@ -207,7 +207,7 @@ const NotificationScreen = () => {
                             {t('lottery.returnedTicketCountCompleted')}
                         </Text>
                         <HStack className="flex-1 justify-between px-3">
-                            <Checkbox
+                            <Checkbox className="text-primary"
                                 size="md"
                                 isChecked={notificationSetting?.ticketReturnCompletedCounting?.email ?? false}
                                 onChange={(checked: boolean) => {

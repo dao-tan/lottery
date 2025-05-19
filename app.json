@@ -2,7 +2,7 @@
   "expo": {
     "name": "Xổ số Bình Phước",
     "slug": "binhphuoc-lottery",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/images/app-icon.jpg",
     "scheme": "lottery",
@@ -19,7 +19,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.techpro.xosobinhphuoc",
-      "buildNumber": "81"
+      "buildNumber": "85"
     },
     "android": {
       "adaptiveIcon": {
