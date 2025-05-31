@@ -33,7 +33,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>85</string>
+    <string>87</string>
     <key>FirebaseAppDelegateProxyEnabled</key>
     <false/>
     <key>LSMinimumSystemVersion</key>
@@ -60,7 +60,6 @@
     <key>UIBackgroundModes</key>
     <array>
       <string>remote-notification</string>
-      <string>audio</string>
     </array>
     <key>UILaunchStoryboardName</key>
     <string>SplashScreen</string>
