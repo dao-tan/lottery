@@ -1508,6 +1508,8 @@ PODS:
     - Yoga
   - react-native-fast-crypto (2.2.0):
     - React
+  - react-native-network-info (5.2.1):
+    - React
   - react-native-pager-view (6.5.1):
     - DoubleConversion
     - glog
@@ -2291,6 +2293,7 @@ DEPENDENCIES:
   - React-microtasksnativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/microtasks`)
   - react-native-compressor (from `../node_modules/react-native-compressor`)
   - react-native-fast-crypto (from `../node_modules/react-native-fast-crypto`)
+  - react-native-network-info (from `../node_modules/react-native-network-info`)
   - react-native-pager-view (from `../node_modules/react-native-pager-view`)
   - react-native-randombytes (from `../node_modules/react-native-randombytes`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
@@ -2489,6 +2492,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-compressor"
   react-native-fast-crypto:
     :path: "../node_modules/react-native-fast-crypto"
+  react-native-network-info:
+    :path: "../node_modules/react-native-network-info"
   react-native-pager-view:
     :path: "../node_modules/react-native-pager-view"
   react-native-randombytes:
@@ -2655,6 +2660,7 @@ SPEC CHECKSUMS:
   React-microtasksnativemodule: d80ff86c8902872d397d9622f1a97aadcc12cead
   react-native-compressor: 62a26d9e0f8c4c81761dc5a4fd447b1caf05e660
   react-native-fast-crypto: 6b448866f5310cf203714a21147ef67f735bea8e
+  react-native-network-info: 23b4f34419d7998727c9e50bf8dee3c1bd3f975a
   react-native-pager-view: 9517b214fb7321493339fbcf53a30abd54fea07b
   react-native-randombytes: 3c8f3e89d12487fd03a2f966c288d495415fc116
   react-native-safe-area-context: c68127652d8b9a26a28ac9597167a3ad90bcd713

@@ -154,7 +154,6 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             await onPressPrepare();
             // Print the image (center-aligned)
             SunmiPrinterLibrary.setAlignment('center');
-            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
             SunmiPrinterLibrary.lineWrap(1);
             SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');
@@ -285,7 +284,6 @@ const DetailTicketRewardOrderScreen = ({ route }: { route: RouteProp<RootStackPa
             const result = doReadNumber(config, res?.totalAmount?.toString() ?? '0')
             // Print the image (center-aligned)
             SunmiPrinterLibrary.setAlignment('center');
-            SunmiPrinterLibrary.printImage(sampleImageBase64, 100, 'grayscale');
             SunmiPrinterLibrary.lineWrap(1);
             SunmiPrinterLibrary.setTextStyle('bold', true);
             SunmiPrinterLibrary.printText('Công ty XSKT Bình Phước\n');

@@ -232,6 +232,13 @@ export type RootStackParamList = {
   [Paths.TicketRewardScreen]: undefined;
   //Thong bao
   [Paths.NotificationScreen]: undefined;
+  //Hr
+  [Paths.EmployeeProfileScreen]: undefined;
+  [Paths.EditEmployeeProfileScreen]: { action: Actions, id?: string };
+
+  //Contract
+  [Paths.ContractScreen]: undefined;
+  [Paths.DetailContractScreen]: { id: string };
 };
 
 
