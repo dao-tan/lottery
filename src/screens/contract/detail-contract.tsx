@@ -21,7 +21,7 @@ import React, { useCallback, useEffect } from "react";
 import { t } from "i18next";
 import { useState } from "react";
 import { ActivityIndicator } from "react-native";
-import { useEmployeesProfile } from "../../hooks/domain/employee-profile/use-employee-profile-agency";
+import { useEmployeesProfile } from "../../hooks/domain/employee-profile/use-employee-profile";
 import CustomSegmentedControl from "../../components/ui/CustomSegmentedControl/CustomSegmentedControl";
 import { API_URL } from "../../services/instance";
 import moment from "moment";

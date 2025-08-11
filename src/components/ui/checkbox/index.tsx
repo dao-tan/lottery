@@ -71,48 +71,16 @@ const checkboxStyle = tva({
   },
 });
 
-const FALLBACK_PRIMARY = '#0093D8';
-
 const checkboxIndicatorStyle = tva({
-  base: `
-    justify-center items-center border-outline-400 bg-transparent rounded
-    web:data-[focus-visible=true]:outline-none
-    web:data-[focus-visible=true]:ring-2
-    web:data-[focus-visible=true]:ring-indicator-primary
-
-    data-[checked=true]:bg-[${FALLBACK_PRIMARY}]
-    data-[checked=true]:border-[${FALLBACK_PRIMARY}]
-
-    data-[hover=true]:data-[checked=false]:border-outline-500
-    data-[hover=true]:bg-transparent
-    data-[hover=true]:data-[invalid=true]:border-error-700
-
-    data-[hover=true]:data-[checked=true]:bg-[${FALLBACK_PRIMARY}]
-    data-[hover=true]:data-[checked=true]:border-[${FALLBACK_PRIMARY}]
-
-    data-[hover=true]:data-[checked=true]:data-[disabled=true]:border-[${FALLBACK_PRIMARY}]
-    data-[hover=true]:data-[checked=true]:data-[disabled=true]:bg-[${FALLBACK_PRIMARY}]
-
-    data-[hover=true]:data-[checked=true]:data-[disabled=true]:opacity-40
-    data-[hover=true]:data-[checked=true]:data-[disabled=true]:data-[invalid=true]:border-error-700
-    data-[hover=true]:data-[disabled=true]:border-outline-400
-    data-[hover=true]:data-[disabled=true]:data-[invalid=true]:border-error-700
-
-    data-[active=true]:data-[checked=true]:bg-[${FALLBACK_PRIMARY}]
-    data-[active=true]:data-[checked=true]:border-[${FALLBACK_PRIMARY}]
-
-    data-[invalid=true]:border-error-700
-    data-[disabled=true]:opacity-40
-  `,
+  base: 'justify-center items-center border-outline-400 bg-transparent rounded web:data-[focus-visible=true]:outline-none web:data-[focus-visible=true]:ring-2 web:data-[focus-visible=true]:ring-indicator-primary data-[checked=true]:bg-primary-600 data-[checked=true]:border-primary-600 data-[hover=true]:data-[checked=false]:border-outline-500 data-[hover=true]:bg-transparent data-[hover=true]:data-[invalid=true]:border-error-700 data-[hover=true]:data-[checked=true]:bg-primary-700 data-[hover=true]:data-[checked=true]:border-primary-700 data-[hover=true]:data-[checked=true]:data-[disabled=true]:border-primary-600 data-[hover=true]:data-[checked=true]:data-[disabled=true]:bg-primary-600 data-[hover=true]:data-[checked=true]:data-[disabled=true]:opacity-40 data-[hover=true]:data-[checked=true]:data-[disabled=true]:data-[invalid=true]:border-error-700 data-[hover=true]:data-[disabled=true]:border-outline-400 data-[hover=true]:data-[disabled=true]:data-[invalid=true]:border-error-700 data-[active=true]:data-[checked=true]:bg-primary-800 data-[active=true]:data-[checked=true]:border-primary-800 data-[invalid=true]:border-error-700 data-[disabled=true]:opacity-40',
   parentVariants: {
     size: {
-      lg: 'w-7 h-7 border-[3px]',
-      md: 'w-6 h-6 border-2',
-      sm: 'w-5 h-5 border-2',
+      lg: 'w-6 h-6 border-[3px]',
+      md: 'w-5 h-5 border-2',
+      sm: 'w-4 h-4 border-2',
     },
   },
 });
-
 
 const checkboxLabelStyle = tva({
   base: 'text-typography-600 data-[checked=true]:text-typography-900 data-[hover=true]:text-typography-900 data-[hover=true]:data-[checked=true]:text-typography-900 data-[hover=true]:data-[checked=true]:data-[disabled=true]:text-typography-900 data-[hover=true]:data-[disabled=true]:text-typography-400 data-[active=true]:text-typography-900 data-[active=true]:data-[checked=true]:text-typography-900 data-[disabled=true]:opacity-40 web:select-none',

@@ -4,12 +4,12 @@ import { MaritalStatusService } from './marital-status.service';
 
 
 const enum MaritalStatusKey {
-  getReligions = 'getReligions',
+  getMaritalStatuses = 'getMaritalStatuses',
 }
 
 const useGetMaritalStatuses = () => {
   return useQuery({
-    queryKey: [MaritalStatusKey.getReligions],
+    queryKey: [MaritalStatusKey.getMaritalStatuses],
     queryFn: () => MaritalStatusService.getMaritalStatuses(),
   });
 };

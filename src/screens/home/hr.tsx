@@ -16,7 +16,7 @@ import { Paths } from "../../navigation/paths";
 import { useMenuPage } from "../../hooks/domain/menu-page/use-menu-page";
 import { filterOptionsBasedOnPermissions } from "../../common/util/filter-permission";
 import DashboardOptions from "../../components/ui/dashboard/dash-board-option";
-import { useEmployeesProfile } from "../../hooks/domain/employee-profile/use-employee-profile-agency";
+import { useEmployeesProfile } from "../../hooks/domain/employee-profile/use-employee-profile";
 
 const HrScreen = () => {
     const { useGetMenuPage } = useMenuPage();

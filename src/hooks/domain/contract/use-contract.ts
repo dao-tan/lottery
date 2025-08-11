@@ -5,12 +5,12 @@ import { ContractService } from './contract.service';
 
 
 export const enum ContractKey {
-  getContract = 'getContract',
+  getContractByUser = 'getContractByUser',
   getContractById = 'getContractById',
 }
 const useGetContracts = (userId: string) => {
   return useQuery({
-    queryKey: [ContractKey.getContract],
+    queryKey: [ContractKey.getContractByUser],
     queryFn: async () => {
       try {
         const response = await ContractService.getContracts(userId);
@@ -22,6 +22,7 @@ const useGetContracts = (userId: string) => {
         }
       }
     },
+    enabled: !!userId,
   });
 }
 const useGetContractById = (contractId: string) => {

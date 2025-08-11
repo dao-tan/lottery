@@ -1,4 +1,4 @@
 export interface EthnicRes {
-    id: string;
+    ethnicId: string;
     name: string;
 }

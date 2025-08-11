@@ -69,12 +69,12 @@ const formControlErrorIconStyle = tva({
   base: 'text-error-700 fill-none',
   variants: {
     size: {
-      '2xs': 'h-3 w-3',
-      'xs': 'h-3.5 w-3.5',
-      'sm': 'h-4 w-4',
-      'md': 'h-[18px] w-[18px]',
-      'lg': 'h-5 w-5',
-      'xl': 'h-6 w-6',
+      '2xs': 'h-5 w-5',
+      'xs': 'h-5.5 w-5.5',
+      'sm': 'h-6 w-6',
+      'md': 'h-[120px] w-[20px]',
+      'lg': 'h-7 w-7',
+      'xl': 'h-8 w-8',
     },
   },
 });

@@ -1,4 +1,4 @@
-export interface CmSelectType {
-    id: string ;
+export interface NationalityRes {
+    nationalityId: string ;
     name: string;
 }

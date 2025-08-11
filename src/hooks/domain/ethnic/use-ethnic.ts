@@ -4,12 +4,12 @@ import { EthnicService } from './ethnic.service';
 
 
 const enum EthnicKey {
-  getCollection = 'getCollection',
+  getEthnics = 'getEthnics',
 }
 
 const useGetEthnics = () => {
   return useQuery({
-    queryKey: [EthnicKey.getCollection],
+    queryKey: [EthnicKey.getEthnics],
     queryFn: () => EthnicService.getEthnics(),
   });
 };

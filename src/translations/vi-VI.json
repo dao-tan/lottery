@@ -752,7 +752,10 @@
       "contractTerm": "Thời hạn HĐ",
       "salaryBasic": "Lương cơ bản",
       "salarySocialInsurance": "Lương đóng BH",
-      "maritalStatus": "Tình trạng hôn nhân"
+      "maritalStatus": "Tình trạng hôn nhân",
+      "phoneNumberInvalid": "Số điện thoại không hợp lệ",
+      "emailInvalid": "Email không hợp lệ",
+      "pleaseInputNameAndRelationship": "Vui lòng nhập tên và quan hệ"
     },
     "com": {
       "redundant": "Thừa",

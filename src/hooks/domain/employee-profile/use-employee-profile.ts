@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { UserReq } from '../user/types';
 import { EmployeesProfileService } from './employee-profile.service';
+import { EmployeesProfileUpdateReq } from './types';
 
 
 
@@ -8,6 +9,7 @@ export const enum EmployeeProfileKey {
   getEmployeesProfileUserCurrent = 'getEmployeesProfileUserCurrent',
   getEmployeesProfileWorkInfo = 'getEmployeesProfileWorkInfo',
   getEmployeesProfileById = 'getEmployeesProfileById',
+  updateEmployeeProfile = 'updateEmployeeProfile',
 
 }
 const useGetEmployeesProfileUserCurrent = () => {
@@ -44,7 +46,7 @@ const useGetEmployeesProfileWorkInfo = (employeeId: string) => {
 }
 const useGetEmployeesProfileById = (employeeId: string) => {
   return useQuery({
-    queryKey: [EmployeeProfileKey.getEmployeesProfileById],
+    queryKey: [EmployeeProfileKey.getEmployeesProfileById,employeeId],
     queryFn: async () => {
       try {
         const response = await EmployeesProfileService.getEmployeesProfileById(employeeId);
@@ -58,6 +60,22 @@ const useGetEmployeesProfileById = (employeeId: string) => {
     },
   });
 }
+const useUpdateEmployeeProfile = () => {
+  const client = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ employeeId, req }: { req: EmployeesProfileUpdateReq, employeeId: string }) =>
+      EmployeesProfileService.update(req, employeeId),
+
+    onSuccess: (_, { employeeId }) => {
+  [
+    [EmployeeProfileKey.getEmployeesProfileUserCurrent],
+    [EmployeeProfileKey.getEmployeesProfileById, employeeId]
+  ].forEach(key => client.invalidateQueries({ queryKey: key }));
+},
+
+  });
+};
 export const useEmployeesProfile = () => {
   const client = useQueryClient();
   const invalidateQuery = (queryKeys: EmployeeProfileKey[]) =>
@@ -68,6 +86,7 @@ export const useEmployeesProfile = () => {
     invalidateQuery,
     useGetEmployeesProfileUserCurrent,
     useGetEmployeesProfileWorkInfo,
-    useGetEmployeesProfileById
+    useGetEmployeesProfileById,
+    useUpdateEmployeeProfile
   };
 };
