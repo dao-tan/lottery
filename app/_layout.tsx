@@ -195,6 +195,10 @@ import messaging from '@react-native-firebase/messaging';
 global.Buffer = Buffer;
 import process from 'process';
 import NotificationScreen from "../src/screens/notification/notification";
+import EmployeeProfileScreen from "../src/screens/employee-profile/employee-profile";
+import ContractScreen from "../src/screens/contract/contract";
+import DetailContractScreen from "../src/screens/contract/detail-contract";
+import EditEmployeeProfileScreen from "../src/screens/employee-profile/edit-employee-profile";
 global.process = process;
 messaging().setBackgroundMessageHandler(async remoteMessage => {
     console.log('Message handled in the background!', remoteMessage);
@@ -504,7 +508,12 @@ function MainAppComponent() {
                                         {/* Ket qua mo thuong */}
                                         <Stack.Screen name={Paths.TicketRewardScreen} component={TicketRewardScreen} />
                                         <Stack.Screen name={Paths.NotificationScreen} component={NotificationScreen} />
-
+                                        {/* Hr */}
+                                        <Stack.Screen name={Paths.EmployeeProfileScreen} component={EmployeeProfileScreen} />
+                                        <Stack.Screen name={Paths.EditEmployeeProfileScreen} component={EditEmployeeProfileScreen} />
+                                        {/* Contract */}
+                                        <Stack.Screen name={Paths.ContractScreen} component={ContractScreen} />
+                                        <Stack.Screen name={Paths.DetailContractScreen} component={DetailContractScreen} />
                                     </Stack.Navigator >
                                 </NavigationContainer >
                             </NavigationIndependentTree >

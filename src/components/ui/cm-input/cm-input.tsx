@@ -124,7 +124,7 @@ const CmInput: React.FC<CmInputProps> = ({
                 </FormControlLabel>}
             {type === "select" ? (
                 <Select
-                    className={isReadOnly ? "opacity-70" : ""}
+                    className={isReadOnly ? "opacity-70 text-xl" : ""}
                     isDisabled={isReadOnly}
                     onValueChange={(val) => { handleChange(val); setSearchTerm('') }}
                     selectedValue={t(options.find((option) => option.value === value)?.label ?? value)}
@@ -140,9 +140,9 @@ const CmInput: React.FC<CmInputProps> = ({
                                 <SelectDragIndicator />
                             </SelectDragIndicatorWrapper>
                             {/* Ô tìm kiếm */}
-                            <Input className="my-3 mx-3" variant="outline" size="md">
+                            <Input className="my-3 mx-3" variant="outline" size="xl">
                                 <InputField
-                                    size="md"
+                                    size="xl"
                                     onChangeText={(text) => {
                                         let value = normalizeString(text);
                                         setSearchTerm(value);
@@ -158,7 +158,7 @@ const CmInput: React.FC<CmInputProps> = ({
                                 keyExtractor={(item) => item.value}
                                 renderItem={({ item }) => (
                                     <View className="flex-row items-center">
-                                        <SelectItem label={t(item.label)} value={item.value} />
+                                        <SelectItem className='text-xl' label={t(item.label)} value={item.value} />
                                     </View>
                                 )}
                                 contentContainerStyle={{ paddingBottom: 10 }}
@@ -239,7 +239,7 @@ const CmInput: React.FC<CmInputProps> = ({
                 type == 'text' ? <Input isReadOnly={isReadOnly}>
 
                     <InputField
-                        className={`text - typography - 900 text - xl ${isReadOnly ? 'opacity-70' : ''}`}
+                        className={`text - typography - 900 text-xl ${isReadOnly ? 'opacity-70' : ''}`}
                         keyboardType={keyboardType}
                         value={value}
                         placeholder={placeholder}

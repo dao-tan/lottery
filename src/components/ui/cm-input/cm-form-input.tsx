@@ -121,7 +121,7 @@ const CmFormInput: React.FC<CmFormInputProps> = ({
                         selectedValue={options.find((option) => option.value === value)?.label ?? value}
                     >
                         <SelectTrigger className="w-full justify-between" variant="outline" size="md">
-                            <SelectInput placeholder={placeholder} />
+                            <SelectInput placeholder={t(placeholder)} />
                             <Icon className="mr-3" as={ChevronDownIcon} size="md" />
                         </SelectTrigger>
                         <SelectPortal preventScroll={true} closeOnOverlayClick={true}>

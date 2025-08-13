@@ -5,8 +5,6 @@ import {Response} from '../../response.types'
 export const UserServices = {
 async getUserCurrent ()  {
         const response = await apiClient.get<Response<{ user: UserRes, agencyName?: string }>>(`/api/current-user`);
-        console.log(response.data.data.user);
-
     return {user: response.data.data.user, agencyName: response.data.data.agencyName};
 },
 

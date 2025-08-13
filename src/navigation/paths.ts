@@ -221,5 +221,10 @@ export const enum Paths {
   //Ket qua mo thuong
   TicketRewardScreen = "TicketRewardScreen",
   //Thong bao
-  NotificationScreen  = "NotificationScreen",
+  NotificationScreen = "NotificationScreen",
+  //
+  EmployeeProfileScreen = "EmployeeProfileScreen",
+  EditEmployeeProfileScreen= "EditEmployeeProfileScreen",
+  ContractScreen = "ContractScreen",
+  DetailContractScreen = "DetailContractScreen",
 }

@@ -17,7 +17,7 @@ export function filterOptionsBasedOnPermissions({
         textColor?: string;
     }[];
     menuPermissions: ChildElement[];
-    menu: 'nav.agency' | 'nav.rewardControl' | 'nav.releasePlanManagementSubsystem' | 'nav.reports' | 'nav.recoverUnsoldTicketsFromAgents'
+    menu: 'nav.hr' | 'nav.agency' | 'nav.rewardControl' | 'nav.releasePlanManagementSubsystem' | 'nav.reports' | 'nav.recoverUnsoldTicketsFromAgents'
 }) {
     const checkPermissionsRecursively = (children: ChildElement[], link: string): boolean => {
         if (children.some(child => (child.link && link) && child.link === link)) {

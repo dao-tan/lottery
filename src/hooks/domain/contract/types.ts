@@ -1,0 +1,41 @@
+export interface ContractRes {
+  contractVersionId?: string;
+  parentVersionId?: string ;
+  parentVersionName?: string ;
+  parentVersionCode?: string ;
+  contractVersionCode?: string;
+  signingDate?: string;
+  departmentId?: string;
+  departmentName?: string;
+  contractTypeId?: string;
+  contractTypeName?: string;
+  contractVersionName?: string;
+  employeeId?: string;
+  employeeName?: string;
+  employeeCode?: string;
+  jobPositionId?: string;
+  jobPositionName?: string;
+  jobTitleId?: string;
+  jobTitleName?: string;
+  contractPeriodId?: string;
+  contractPeriodName?: string;
+  workTypeId?: string;
+  workTypeName?: string;
+  effectiveDate?: string;
+  expiryDate?: string;
+  signedById?: string;
+  signedByName?: string;
+  signedByJobTitle?: string;
+  signingStatusId?: string;
+  signingStatusName?: string;
+  contractStatusId?: string;
+  contractStatusName?: string;
+  contractStatusColor?: string;
+  salaryBasic?: number;
+  salarySocialInsurance?: number;
+  salaryRate?: number;
+  abstract?: string | null;
+  remark?: string | null;
+  isUsed?: boolean;
+  inverseParentVersion?: any[]; // Empty array in sample, adjust if known
+}

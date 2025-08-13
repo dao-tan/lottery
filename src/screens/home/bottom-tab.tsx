@@ -9,6 +9,8 @@ import {
   FolderIcon,
   DatabaseBackupIcon,
   LayoutDashboardIcon,
+  PersonStandingIcon,
+  HomeIcon,
 } from "lucide-react-native";
 import {
   Image, Text, AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogHeader, Box, Heading, AlertDialogFooter, Button, ButtonText,
@@ -52,14 +54,16 @@ import { useNotification } from "../../hooks/domain/notification/use-notificatio
 import DeviceInfo from 'react-native-device-info';
 import { NotificationTokenReq } from "../../hooks/domain/notification/types";
 import { setItem } from "../../common/local_storage";
+import HrScreen from "./hr";
+import AttendanceScreen from "../attendance/attendance";
 
 const bottomTabs = [
-  // {
-  //   icon: HomeIcon,
-  //   label: t('lottery.home'),
-  //   screen: <HomeScreen />,
-  //   permission: null, // Requires `nav.rewardControl` permission
-  // },
+  {
+    icon: HomeIcon,
+    label: t('lottery.attendance'),
+    screen: <AttendanceScreen />,
+    permission: null, // Requires `nav.rewardControl` permission
+  },
   {
     icon: SlidersHorizontal,
     label: t('lottery.reward'),
@@ -108,6 +112,12 @@ const bottomTabs = [
     label: t('lottery.storage'),
     screen: <StorageScreen />,//tu them vao
     permission: t('lottery.storage') || t('master.archive'), // Always visible
+  },
+  {
+    icon: PersonStandingIcon,
+    label: t('lottery.hr'),
+    screen: <HrScreen />,//tu them vao
+    permission: t('lottery.hr') || t('Nhân sự'), // Always visible
   },
   {
     icon: User,
